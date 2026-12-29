@@ -1,0 +1,944 @@
+{
+  "runId": "run-870dde87-7df2-4da8-8ff3-060994570e97",
+  "designId": "design-d6449a3e-0565-3258-a6a5-a965c1041ae0",
+  "candidateId": "candidate-2a167494-4925-4976-bea8-6cb4abd16706",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "specId": "spec-125686d1-454a-37af-8b50-b02c6f19bff2",
+  "planId": "plan-453936f5-4d03-3b70-8ea9-cf61a4484964",
+  "receipt": {
+    "allocation": "f5311e4d-7d96-487b-85e6-83f6c49f1b77",
+    "reservedGt": 15,
+    "rootJobId": "job-e6acff17-128f-455d-9f67-0c096e7de270",
+    "runId": "run-870dde87-7df2-4da8-8ff3-060994570e97",
+    "candidateId": "candidate-2a167494-4925-4976-bea8-6cb4abd16706",
+    "specId": "spec-125686d1-454a-37af-8b50-b02c6f19bff2",
+    "member": 0,
+    "role": "dut",
+    "specRevision": "rev-db511306-01d9-38ec-82d9-5dc32ee0b8f4",
+    "planId": "plan-453936f5-4d03-3b70-8ea9-cf61a4484964"
+  },
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 7,
+      "y": 81,
+      "z": 6
+    }
+  },
+  "ports": {
+    "trigger": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 7,
+        "y": 82,
+        "z": 6
+      },
+      "drive": {
+        "x": 6,
+        "y": 82,
+        "z": 6
+      }
+    },
+    "ready": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+X",
+      "local": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 9,
+        "y": 82,
+        "z": 6
+      }
+    },
+    "start": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 7,
+        "y": 82,
+        "z": 10
+      },
+      "drive": {
+        "x": 6,
+        "y": 82,
+        "z": 10
+      }
+    }
+  },
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 7,
+        "y": 81,
+        "z": 6
+      },
+      "block": "minecraft:stone",
+      "owner": "channel",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 8,
+        "y": 81,
+        "z": 6
+      },
+      "block": "minecraft:stone",
+      "owner": "channel",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 9,
+        "y": 81,
+        "z": 6
+      },
+      "block": "minecraft:stone",
+      "owner": "channel",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 4
+      },
+      "world": {
+        "x": 7,
+        "y": 81,
+        "z": 10
+      },
+      "block": "minecraft:stone",
+      "owner": "launch",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 8,
+        "y": 82,
+        "z": 6
+      },
+      "block": "minecraft:repeater",
+      "owner": "channel",
+      "actualState": "Block{minecraft:repeater}[delay=1,facing=west,locked=false,powered=false]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 7,
+        "y": 82,
+        "z": 6
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "channel",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=none,power=0,south=none,west=side]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 9,
+        "y": 82,
+        "z": 6
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "channel",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=none,power=0,south=none,west=side]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 7,
+        "y": 82,
+        "z": 10
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "launch",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=side,power=0,south=side,west=side]",
+      "canSurvive": true
+    }
+  ],
+  "initialContentsByTrial": [
+    []
+  ],
+  "spatialSamples": [],
+  "injections": [],
+  "teardown": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "nativeTime": 1646,
+      "action": {
+        "gt": 0,
+        "kind": "drive",
+        "port": "start",
+        "data": {
+          "payload": "Bool",
+          "value": 0
+        },
+        "source": {
+          "file": "src/station.rsl",
+          "line": 50,
+          "column": 9,
+          "start": 1275,
+          "end": 1298,
+          "path": "Feedback",
+          "reason": "teardown",
+          "chain": [
+            "Feedback"
+          ]
+        }
+      },
+      "driveReadback": {
+        "order": 5,
+        "gt": 0,
+        "nativeTime": 1646,
+        "phase": "teardown",
+        "stage": "teardown",
+        "requestedPort": "start",
+        "port": "start",
+        "requested": 0,
+        "driverWorld": {
+          "x": 6,
+          "y": 82,
+          "z": 10
+        },
+        "driver": 0,
+        "contactWorld": {
+          "x": 7,
+          "y": 82,
+          "z": 10
+        },
+        "contact": 0,
+        "status": "APPLIED",
+        "effectiveGt": 0,
+        "effectiveNativeTime": 1646,
+        "source": {
+          "file": "src/station.rsl",
+          "line": 50,
+          "column": 9,
+          "start": 1275,
+          "end": 1298,
+          "path": "Feedback",
+          "reason": "teardown",
+          "chain": [
+            "Feedback"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "default",
+      "gt": 2,
+      "nativeTime": 1648,
+      "complete": true
+    }
+  ],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "default",
+      "gt": -2,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": 7,
+            "y": 81,
+            "z": 6
+          },
+          "max": {
+            "x": 9,
+            "y": 82,
+            "z": 10
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 2,
+      "duration": 5,
+      "nativeT0": 1641,
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -2,
+          "phase": "pre",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "post",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "trigger": 0,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 0,
+            "start": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "trigger": 15,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "values": {
+            "trigger": 15,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "post",
+          "values": {
+            "trigger": 15,
+            "ready": 0,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "pre",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "post",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 0
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "post",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 15
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 15
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "pre",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 15
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 15
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "post",
+          "values": {
+            "trigger": 15,
+            "ready": 15,
+            "start": 15
+          },
+          "drivers": {
+            "trigger": 15,
+            "start": 15
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "gt": -2,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:air",
+          "port": "trigger",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 2,
+          "gt": -2,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 82,
+            "z": 10
+          },
+          "block": "minecraft:air",
+          "port": "start",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 3,
+          "gt": 1,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:redstone_block",
+          "port": "trigger",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 4,
+          "gt": 1,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 7,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "trigger",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 5,
+          "gt": 3,
+          "phase": "tick",
+          "kind": "dispatch",
+          "world": {
+            "x": 8,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:repeater"
+        },
+        {
+          "seq": 6,
+          "gt": 3,
+          "phase": "tick",
+          "kind": "repeater",
+          "world": {
+            "x": 8,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:repeater",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 7,
+          "gt": 3,
+          "phase": "tick",
+          "kind": "power",
+          "world": {
+            "x": 9,
+            "y": 82,
+            "z": 6
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "ready",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 8,
+          "gt": 4,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 82,
+            "z": 10
+          },
+          "block": "minecraft:redstone_block",
+          "port": "start",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 9,
+          "gt": 4,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 7,
+            "y": 82,
+            "z": 10
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "start",
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "driveReadbacks": [
+        {
+          "order": 1,
+          "requestSeq": 1,
+          "gt": -2,
+          "nativeTime": 1639,
+          "phase": "action",
+          "stage": "setup",
+          "requestedPort": "trigger",
+          "port": "trigger",
+          "requested": 0,
+          "driverWorld": {
+            "x": 6,
+            "y": 82,
+            "z": 6
+          },
+          "driver": 0,
+          "contactWorld": {
+            "x": 7,
+            "y": 82,
+            "z": 6
+          },
+          "contact": 0,
+          "status": "APPLIED",
+          "effectiveGt": -2,
+          "effectiveNativeTime": 1639,
+          "source": {
+            "file": "src/station.rsl",
+            "line": 36,
+            "column": 9,
+            "start": 930,
+            "end": 955,
+            "path": "Feedback",
+            "reason": "setup",
+            "chain": [
+              "Feedback"
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "requestSeq": 2,
+          "gt": -2,
+          "nativeTime": 1639,
+          "phase": "action",
+          "stage": "setup",
+          "requestedPort": "start",
+          "port": "start",
+          "requested": 0,
+          "driverWorld": {
+            "x": 6,
+            "y": 82,
+            "z": 10
+          },
+          "driver": 0,
+          "contactWorld": {
+            "x": 7,
+            "y": 82,
+            "z": 10
+          },
+          "contact": 0,
+          "status": "APPLIED",
+          "effectiveGt": -2,
+          "effectiveNativeTime": 1639,
+          "source": {
+            "file": "src/station.rsl",
+            "line": 37,
+            "column": 9,
+            "start": 964,
+            "end": 987,
+            "path": "Feedback",
+            "reason": "setup",
+            "chain": [
+              "Feedback"
+            ]
+          }
+        },
+        {
+          "order": 3,
+          "requestSeq": 3,
+          "gt": 1,
+          "nativeTime": 1642,
+          "phase": "action",
+          "stage": "timeline",
+          "requestedPort": "trigger",
+          "port": "trigger",
+          "requested": 15,
+          "driverWorld": {
+            "x": 6,
+            "y": 82,
+            "z": 6
+          },
+          "driver": 15,
+          "contactWorld": {
+            "x": 7,
+            "y": 82,
+            "z": 6
+          },
+          "contact": 15,
+          "status": "APPLIED",
+          "effectiveGt": 1,
+          "effectiveNativeTime": 1642,
+          "source": {
+            "file": "src/station.rsl",
+            "line": 42,
+            "column": 9,
+            "start": 1051,
+            "end": 1075,
+            "path": "Feedback",
+            "reason": "timeline",
+            "chain": [
+              "Feedback"
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "requestSeq": 8,
+          "gt": 4,
+          "nativeTime": 1645,
+          "phase": "action",
+          "stage": "timeline",
+          "requestedPort": "start",
+          "port": "start",
+          "requested": 15,
+          "driverWorld": {
+            "x": 6,
+            "y": 82,
+            "z": 10
+          },
+          "driver": 15,
+          "contactWorld": {
+            "x": 7,
+            "y": 82,
+            "z": 10
+          },
+          "contact": 15,
+          "status": "APPLIED",
+          "effectiveGt": 4,
+          "effectiveNativeTime": 1645,
+          "source": {
+            "file": "src/station.rsl",
+            "line": 44,
+            "column": 9,
+            "start": 1144,
+            "end": 1166,
+            "path": "Feedback",
+            "reason": "timeline",
+            "chain": [
+              "Feedback"
+            ]
+          }
+        }
+      ],
+      "inputVersion": 1,
+      "feedback": [
+        {
+          "check": 0,
+          "fromGt": 1,
+          "deadlineGt": 9,
+          "phase": "post",
+          "gt": 3,
+          "outcome": "MATCH",
+          "reads": {
+            "ready": 15
+          }
+        }
+      ]
+    }
+  ],
+  "advancedGt": 9,
+  "maxGt": 15,
+  "tickUsage": [
+    {
+      "trial": "default",
+      "startNativeTime": 1639,
+      "nativeT0": 1641,
+      "endNativeTime": 1648,
+      "setupGt": 2,
+      "timelineGt": 5,
+      "teardownGt": 2,
+      "advancedGt": 9,
+      "complete": true
+    }
+  ],
+  "eventCounts": {
+    "default": 9
+  }
+}

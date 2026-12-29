@@ -1,0 +1,25 @@
+module demo.state
+component StatePair {
+    input clk: Clock
+    input reset: Signal<Bool>
+    output low: Signal<Bool>
+    output high: Signal<Bool>
+    logic {
+        state p: Bool = false
+        state q: Bool = false
+        timing on rising(clk) {
+            setup = 260gt
+            hold = 16gt
+            validAfter = 14gt
+            minPeriod = 300gt
+            minHigh = 6gt
+            minLow = 6gt
+        }
+        on rising(clk) {
+            p = reset ? false : !p
+            q = reset ? false : (q ^ p)
+        }
+        low = p
+        high = q
+    }
+}

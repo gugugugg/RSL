@@ -1,0 +1,153 @@
+{
+  "machine": "workshop.sorter.Warehouse",
+  "release": "v1.2-stage8",
+  "minecraft": "26.4.1",
+  "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "bounds": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 11,
+        "y": 5,
+        "z": 6
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 11,
+        "y": 5,
+        "z": 6
+      }
+    }
+  ],
+  "blocks": {
+    "minecraft:barrel": 10,
+    "minecraft:coal_block": 1,
+    "minecraft:comparator": 8,
+    "minecraft:deepslate_tiles": 112,
+    "minecraft:diamond_block": 1,
+    "minecraft:emerald_block": 1,
+    "minecraft:glass": 100,
+    "minecraft:gold_block": 1,
+    "minecraft:hopper": 38,
+    "minecraft:iron_block": 1,
+    "minecraft:lapis_block": 1,
+    "minecraft:light_gray_stained_glass": 9,
+    "minecraft:lime_concrete": 1,
+    "minecraft:orange_concrete": 1,
+    "minecraft:redstone_ore": 1,
+    "minecraft:redstone_wall_torch": 8,
+    "minecraft:redstone_wire": 24,
+    "minecraft:repeater": 16,
+    "minecraft:sea_lantern": 3,
+    "minecraft:smooth_stone": 10,
+    "minecraft:stone": 56,
+    "minecraft:waxed_copper_block": 1,
+    "minecraft:waxed_oxidized_cut_copper": 9
+  },
+  "blocksTotal": 413,
+  "blueprintCells": 413,
+  "candidateId": "candidate-f91c7aed-7322-4c01-82c6-9de2867b7867",
+  "revision": "rev-d6917e07-a1fe-33a9-a2ed-fb24e1b41732",
+  "physicalRoundtrip": {
+    "nbt": {
+      "matchedBlocksAndStates": 413
+    },
+    "litematic": {
+      "matchedBlocksAndStates": 413
+    }
+  },
+  "tests": [
+    {
+      "runId": "run-edcf0939-e19d-4e57-bf4a-d1a37b5c88ed",
+      "candidateId": "candidate-f91c7aed-7322-4c01-82c6-9de2867b7867",
+      "specId": "spec-8fd956a0-21a9-3b26-a9f7-6a3eae0c7372",
+      "test": "workshop.sorter.Mixed",
+      "status": "PASS",
+      "advancedGt": 463,
+      "assertions": 64,
+      "complete": true,
+      "replayed": true,
+      "parameters": {
+        "lanes": {
+          "type": "Int",
+          "value": "8"
+        },
+        "goods": [
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:iron_ingot",
+              "marker": "minecraft:iron_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:gold_ingot",
+              "marker": "minecraft:gold_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:redstone",
+              "marker": "minecraft:redstone_ore"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:diamond",
+              "marker": "minecraft:diamond_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:copper_ingot",
+              "marker": "minecraft:waxed_copper_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:emerald",
+              "marker": "minecraft:emerald_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:coal",
+              "marker": "minecraft:coal_block"
+            }
+          },
+          {
+            "type": "$local$workshop.sorter.Bin",
+            "fields": {
+              "item": "minecraft:lapis_lazuli",
+              "marker": "minecraft:lapis_block"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "testsTotal": 64,
+  "rebuiltCellsAndOriginsIdentical": true
+}

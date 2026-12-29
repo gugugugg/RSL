@@ -1,0 +1,151 @@
+Pair<Int>(right=2,left=1).right
+Pair<Int>(right=2,left=1) == Pair<Int>(1,2)
+direct([true,false,true,true])
+direct<Int>([1,2,3])
+direct<Int,4>([1,2,3])
+viaAlias([true,false,true,true])
+bits(Bits<4>(1),Bits<8>(1))
+bits(Bits<8>(1),Bits<4>(1))
+bits<8>(Bits<4>(1),Bits<8>(1))
+complex(Bits<4>(1))
+complex<3>(Bits<4>(1))
+called<3>(Bits<4>(1))
+named(b=4,a=10)
+named(a=10,b=4)
+named(2,a=2,b=4)
+named(foo=3,a=5,b=7)
+safe(0)
+a.take(aa.Pair(3))
+a.take(b.Pair(-1))
+a.mode(aa.Mode.Open)
+a.mode(b.Mode.Open)
+a.checkWidth(0)
+a.through<Pair<Int>>(Pair<Int>(2,3)).right
+a.through(Pair<Int>(2,3)).right
+enumMatch(Mode.Open)
+match Mode.Open { Mode.Open => 1, _ => 2 }
+match Mode.Open { Mode.Open => 1 }
+match Mode.Open { Mode.Open => 1, b.Mode.Closed => 2 }
+m.ceilDiv(5,2)
+math.ceilDiv(5,2)
+let result = Ok(1)
+let result: Result<Int,String> = Ok(1)
+let result: Result<Optional<Int>,String> = Ok(None)
+let list = [Ok(1), tryAs<Int>(2)]
+let vari = [(3 as Int8), (4 as UInt8)]
+let vari = [(4 as UInt8), (3 as Int8)]
+let nested = [[(3 as Int8)], [(4 as UInt8)]]
+let s = [true,3]
+let empty: Array<Bool,0> = []
+let tuple = (1, false)
+let dz: Duration[1gt..<1s] = 2rt
+let unitx: Length = 3 * unit.block
+let x: Wide = 0
+let x: Wide = 6
+let x: Wide = 10
+shadow(2)
+copy()
+nested()
+bad()
+restrict()
+sum()
+[1,2,3][2..=0 step -1]
+Bits<4>(11)[3..=0 step -1]
+Bits<4>(11)[1..<1]
+Bits<4>(11)[0..=2 step 2]
+let row = array(5,i => i*i)
+let incs = [1,2,3].map(inc)
+let kept = [1,2,3].filter(i => i != 2)
+let sum = (0..<5).fold(0, (a,i) => a+i)
+let set = Set(1,2,1,3).remove(2).insert(2).fold(0,(a,i) => a*10+i)
+let map = Map((3,"c"),(1,"a"),(2,"b")).put(1,"A").keys()
+let sum = (0..<5).map(i => Map((0,5),(1,10),(2,15),(3,20),(4,25))[i])
+let t = (1gt..=5gt step 2gt).map(t => t + 1gt)
+let eq = Set(1,2) == Set(2,1)
+let eq = Map((1,2),(3,4)) == Map((3,4),(1,2))
+let eq = Mode.Open == a.Mode.Open
+let check = match tryAs<UInt8>(256) { Ok(value) => value, Err(msg) => 1 }
+let check = match tryAs<UInt8>(3) { Ok(value) => value, Err(msg) => 1 }
+bits(Bits<1>(0),Bits<1>(1))
+let mixed = true ? (2 as Int8) : (255 as UInt8)
+let mixed = false ? (2 as Int8) : (255 as UInt8)
+let mixed = true ? (255 as UInt8) : (2 as Int8)
+let mixed = false ? (255 as UInt8) : (2 as Int8)
+let bad = false ? missing() : 1
+let lazy = true ? 1 : 3 div 0
+let lazy = false ? 3 div 0 : 1
+let bad = false ? "Hi" : 1
+let empty = array(0,i => i+1)
+let empty = List<Int>().map(i => i+1)
+let empty = [1,2].filter(i => i>3)
+let app = List(1,2).append(3)
+let merged = tryAs<Int>(3) == Ok(3)
+let merged = [Some(1), None]
+let empty = Map<Int,String>()
+let empty = Set<Int>()
+let slice = Set(3,1,2)[1..=0 step -1]
+let slice = Map((3,"C"),(1,"A"),(2,"B"))[1..=0 step -1]
+let select: Array<Bool,3> = [true,false,true]
+let select = 3 * wall.s
+let select = (1 as UInt8) + (2 as Int8)
+let select = (0..<6).filter(i => i % 2 == 0).fold(0,(sum,i) => sum+i)
+let p = a.Pair(1) == aa.Pair(1)
+let p = a.Pair(1) == b.Pair(1)
+let p = a.Mode.Open == aa.Mode.Open
+let p = a.Mode.Open == b.Mode.Open
+let ok = Pair<Bool>(true,false).left
+let eq = [(1,2),(3,4)] == [(1,2),(3,4)]
+let res = true ? mc.stone : mc.glass
+let res = false ? mc.stone : mc.glass
+let b: Block = mc.glass
+let expected = [mc.stone, mc.glass]
+let missing = [1,2][1..<1]
+let options = Set(1,2) & Set(3,4)
+let empty = Set(1).difference(Set(1))
+let empty = Map((1,2)) - Map((1,3))
+let sort = Map((1,2),(3,4)).union(Map((3,9),(5,8))).values()
+let nested = [(1,2),(3,4)][1][0]
+let ranges = (1..=6 step 2)[1..<3]
+let t = [1,2,3].slice(0,2)
+let t = [1,2,3].slice(1,1)
+let t = (0..<5).slice(0,3)
+let opt = [Ok(Some(1)), tryAs<Optional<Int>>(Some(2))]
+let normal = true ? Ok(1) : Err("bad")
+let zero = false ? Ok(1) : Err("bad")
+let bad = Ok(None)
+let bad = match a.Mode.Open { a.Mode.Open => 1, Mode.Closed => 0 }
+let bool = false && 1 div 0 == 1
+let bool = true || 1 div 0 == 1
+let bool = true && 1 div 0 == 1
+let bool = false || 1 div 0 == 1
+let test = true ? (127 as Int8) : (1 as UInt8)
+later([1,2],(3 as Int8))
+first((3 as Int8),[1,2])
+sizeOf(Pair<Array<Bool,2>>([true,false],[false,true]))
+earlier<0>(3 div 0)
+changing()
+byValue([1,2])
+writeParam([1,2])
+table()
+compatible(Provider)
+compatible(Wrong)
+concrete(Provider)
+facing(Socket)
+let omitted = [1,2,3][2..=0]
+let lazy = false ? [1,2,3][2..=0] : List(7)
+let scalar = "a😀c"[1]
+let reversed = "a😀c"[2..=0 step -1]
+let aliases = [Pair<Int>(1,2), Pair<Int64>(3,4)]
+let decimal = Pair<Float>(1.1,2.0) == Pair<Float64>(1.1,2.0)
+let unit:Pair<Bit> = Pair<Bits<1>>(Bit(true),Bit(false))
+let limited:Pair<PositiveInt> = Pair<Width>(1,2)
+emptyTransforms(List<Int>(1,2))
+emptyTransforms(List<Pair<Int>>())
+emptyGen(true)
+west(Pin)
+west(WestSelf)
+dynamicLength(0)
+dynamicLength(3)
+let noComponents = array(0,Provider(4))
+let noBlocks = array(0,mc.glass)
+let noResults = List<Int>().map(v => mc.stone)

@@ -1,0 +1,61 @@
+{
+  "specId": "spec-7387cce8-b916-477e-b5c6-d5deeeb71707",
+  "name": "NoSupport",
+  "target": "NoSupport",
+  "environment": "Lab",
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "conditions": {
+    "chunks": "loaded"
+  },
+  "trials": [
+    {
+      "id": "unsupported",
+      "warmup": 0,
+      "duration": 2,
+      "actions": [
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "input",
+          "data": {
+            "value": 7
+          },
+          "source": {
+            "file": "material.txt",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 23,
+            "path": "unsupported",
+            "reason": "missing support",
+            "chain": []
+          }
+        }
+      ],
+      "checks": []
+    }
+  ],
+  "dependencies": {
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.2-stage1",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "portTypes": [
+      {
+        "name": "input",
+        "direction": "input",
+        "type": "Signal<Power>",
+        "readonly": false
+      }
+    ]
+  }
+}

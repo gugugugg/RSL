@@ -1,0 +1,77 @@
+{
+  "check": {
+    "status": "STATIC_OK",
+    "entry": "bench.logic.Adder",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compilerBuild": "v1.2-stage1",
+    "sources": [
+      "src/bank.rsl",
+      "src/lanes.rsl",
+      "src/signals.rsl",
+      "src/store.rsl"
+    ],
+    "cells": 43546
+  },
+  "adder": {
+    "status": "STATIC_OK",
+    "entry": "bench.logic.Adder",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compilerBuild": "v1.2-stage1",
+    "designId": "design-59ca9135-a09f-3178-a894-5ef5936844ac",
+    "candidateId": "candidate-b03ae77f-63b5-4b1e-8e97-838700be7312",
+    "cells": 43546,
+    "query": {
+      "status": "LOADED",
+      "candidateId": "candidate-b03ae77f-63b5-4b1e-8e97-838700be7312",
+      "verifiedPorts": 31
+    }
+  },
+  "lanes": {
+    "status": "STATIC_OK",
+    "entry": "bench.lanes.Pins",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compilerBuild": "v1.2-stage1",
+    "designId": "design-465bb28f-d76a-3b05-bb92-220d06aae4a5",
+    "candidateId": "candidate-9028c18c-344e-482f-b784-a8ca317511de",
+    "cells": 32,
+    "query": {
+      "status": "LOADED",
+      "candidateId": "candidate-9028c18c-344e-482f-b784-a8ca317511de",
+      "verifiedPorts": 4
+    }
+  },
+  "store": {
+    "status": "STATIC_OK",
+    "entry": "bench.store.Pins",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compilerBuild": "v1.2-stage1",
+    "designId": "design-7d639da0-6802-3989-9f7b-8843d49dc284",
+    "candidateId": "candidate-8a3131c2-8ba3-4202-87ba-069e59157bc1",
+    "cells": 1710,
+    "query": {
+      "status": "LOADED",
+      "candidateId": "candidate-8a3131c2-8ba3-4202-87ba-069e59157bc1",
+      "verifiedPorts": 2
+    }
+  },
+  "panel": {
+    "status": "STATIC_OK",
+    "entry": "bench.signals.Panel",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compilerBuild": "v1.2-stage1",
+    "designId": "design-33c80641-c9d0-34ea-bd70-a4ae70537eed",
+    "candidateId": "candidate-2d591cb1-e2a4-4922-b649-9872acc83856",
+    "cells": 10,
+    "query": {
+      "status": "LOADED",
+      "candidateId": "candidate-2d591cb1-e2a4-4922-b649-9872acc83856",
+      "verifiedPorts": 5
+    }
+  },
+  "rows": 64
+}

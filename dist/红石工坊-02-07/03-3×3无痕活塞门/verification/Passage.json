@@ -1,0 +1,86 @@
+{
+  "machine": "workshop.vault.Vault",
+  "release": "v1.2-stage8",
+  "minecraft": "26.4.1",
+  "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "bounds": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 12,
+        "y": 11,
+        "z": 10
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 12,
+        "y": 11,
+        "z": 10
+      }
+    }
+  ],
+  "blocks": {
+    "minecraft:comparator": 2,
+    "minecraft:deepslate_bricks": 265,
+    "minecraft:deepslate_tiles": 131,
+    "minecraft:lever": 1,
+    "minecraft:light_gray_concrete": 9,
+    "minecraft:light_gray_concrete_powder": 10,
+    "minecraft:piston": 3,
+    "minecraft:polished_deepslate": 116,
+    "minecraft:redstone_lamp": 1,
+    "minecraft:redstone_torch": 2,
+    "minecraft:redstone_wall_torch": 4,
+    "minecraft:redstone_wire": 31,
+    "minecraft:repeater": 15,
+    "minecraft:sea_lantern": 8,
+    "minecraft:smooth_stone": 50,
+    "minecraft:sticky_piston": 6,
+    "minecraft:stone": 36,
+    "minecraft:waxed_cut_copper": 18,
+    "minecraft:waxed_oxidized_cut_copper": 31
+  },
+  "blocksTotal": 739,
+  "blueprintCells": 745,
+  "candidateId": "candidate-c27090a0-9f67-49c1-bd65-3a2131fa2458",
+  "revision": "rev-e0dec52e-fc6c-305c-bc7e-042c41397eab",
+  "physicalRoundtrip": {
+    "nbt": {
+      "matchedBlocksAndStates": 739
+    },
+    "litematic": {
+      "matchedBlocksAndStates": 739
+    }
+  },
+  "tests": [
+    {
+      "runId": "run-a9b36a08-6c00-4fe0-9848-ffcdedf81711",
+      "candidateId": "candidate-c27090a0-9f67-49c1-bd65-3a2131fa2458",
+      "specId": "spec-57bf46b2-c043-3f19-96bb-3f90a8e75673",
+      "test": "workshop.vault.Passage",
+      "status": "PASS",
+      "advancedGt": 1425,
+      "assertions": 292,
+      "complete": true,
+      "replayed": true,
+      "parameters": {}
+    }
+  ],
+  "testsTotal": 292,
+  "rebuiltCellsAndOriginsIdentical": true
+}

@@ -1,0 +1,1117 @@
+{
+  "same": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "stone-tag": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-ec3ed997-9847-38a3-b13f-f0d9753c318e",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:stone",
+        "change": "added"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "oak_log-tag": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-a4596b6b-f67e-3564-9011-ebb58da4c88d",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:oak_log",
+        "change": "added"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "used": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-66039210-32f7-38fa-84df-ef9451a158dc",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "block minecraft:repeater"
+    ],
+    "usedChanges": [
+      {
+        "kind": "block",
+        "id": "minecraft:repeater",
+        "change": "modified",
+        "domains": {
+          "delay": {
+            "compiled": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "running": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        },
+        "defaults": {},
+        "rules": {},
+        "changedFields": [
+          "properties"
+        ],
+        "firstUse": {
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          },
+          "owner": "row[0].path.bed",
+          "state": {
+            "powered": "false",
+            "locked": "false",
+            "delay": "2",
+            "facing": "west"
+          },
+          "source": {
+            "file": ".rsl/packages/official/rsl/std/0.1.0/src/timing.rsl",
+            "line": 14,
+            "column": 20,
+            "start": 344,
+            "end": 378,
+            "path": "row[0].path.bed",
+            "reason": "assign",
+            "chain": [
+              "row[0].path.bed"
+            ]
+          }
+        }
+      }
+    ],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "unused": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-18770509-5385-3fce-9f79-a207d3a831f4",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [
+      {
+        "kind": "block",
+        "id": "minecraft:oak_log",
+        "change": "modified",
+        "domains": {
+          "axis": {
+            "compiled": [
+              "x",
+              "y",
+              "z"
+            ],
+            "running": [
+              "y",
+              "z"
+            ]
+          }
+        },
+        "defaults": {},
+        "rules": {},
+        "changedFields": [
+          "properties"
+        ]
+      }
+    ],
+    "semanticGaps": []
+  },
+  "both": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-aec35b48-0a3b-3796-8096-e179d120e5b5",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "block minecraft:repeater"
+    ],
+    "usedChanges": [
+      {
+        "kind": "block",
+        "id": "minecraft:repeater",
+        "change": "modified",
+        "domains": {
+          "delay": {
+            "compiled": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "running": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        },
+        "defaults": {},
+        "rules": {},
+        "changedFields": [
+          "properties"
+        ],
+        "firstUse": {
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          },
+          "owner": "row[0].path.bed",
+          "state": {
+            "powered": "false",
+            "locked": "false",
+            "delay": "2",
+            "facing": "west"
+          },
+          "source": {
+            "file": ".rsl/packages/official/rsl/std/0.1.0/src/timing.rsl",
+            "line": 14,
+            "column": 20,
+            "start": 344,
+            "end": 378,
+            "path": "row[0].path.bed",
+            "reason": "assign",
+            "chain": [
+              "row[0].path.bed"
+            ]
+          }
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "block",
+        "id": "minecraft:oak_log",
+        "change": "modified",
+        "domains": {
+          "axis": {
+            "compiled": [
+              "x",
+              "y",
+              "z"
+            ],
+            "running": [
+              "y",
+              "z"
+            ]
+          }
+        },
+        "defaults": {},
+        "rules": {},
+        "changedFields": [
+          "properties"
+        ]
+      }
+    ],
+    "semanticGaps": []
+  },
+  "bank-only": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-e602038b-d3bb-3ad9-ba02-0e629457242b",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [
+      {
+        "kind": "item",
+        "id": "minecraft:stone",
+        "change": "modified"
+      },
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "modified"
+      },
+      {
+        "kind": "tag minecraft:item",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "added"
+      },
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "stone-in-inventory": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-e602038b-d3bb-3ad9-ba02-0e629457242b",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:break_sound",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:rarity",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "minecraft:stone"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "item minecraft:stone"
+    ],
+    "usedChanges": [
+      {
+        "kind": "item",
+        "id": "minecraft:stone",
+        "change": "modified",
+        "firstUse": {
+          "player": "player.Flint",
+          "slot": 3,
+          "item": "minecraft:stone"
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "modified"
+      },
+      {
+        "kind": "tag minecraft:item",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "added"
+      },
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "pickaxe-in-inventory": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-e602038b-d3bb-3ad9-ba02-0e629457242b",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "#minecraft:incorrect_for_iron_tool",
+      "#minecraft:iron_tool_materials",
+      "#minecraft:mineable/pickaxe",
+      "minecraft:air",
+      "minecraft:attack_animation",
+      "minecraft:attack_damage",
+      "minecraft:attack_speed",
+      "minecraft:attribute_modifiers",
+      "minecraft:break_sound",
+      "minecraft:damage",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:interact_animation",
+      "minecraft:iron_pickaxe",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_damage",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:rarity",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "minecraft:tool",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects",
+      "minecraft:weapon"
+    ],
+    "referencesByRegistry": {
+      "minecraft:attribute": [
+        "minecraft:attack_damage",
+        "minecraft:attack_speed"
+      ],
+      "minecraft:block": [
+        "#minecraft:incorrect_for_iron_tool",
+        "#minecraft:mineable/pickaxe",
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:damage",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantable",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_damage",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:repairable",
+        "minecraft:tool",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects",
+        "minecraft:weapon"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "#minecraft:iron_tool_materials",
+        "minecraft:iron_pickaxe",
+        "minecraft:stone"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "item minecraft:stone",
+      "tag minecraft:block minecraft:mineable/pickaxe"
+    ],
+    "usedChanges": [
+      {
+        "kind": "item",
+        "id": "minecraft:stone",
+        "change": "modified",
+        "firstUse": {
+          "player": "player.Flint",
+          "slot": 3,
+          "item": "minecraft:stone"
+        }
+      },
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "modified",
+        "firstUse": {
+          "player": "player.Flint",
+          "slot": 4,
+          "item": "minecraft:iron_pickaxe",
+          "component": "minecraft:tool"
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "tag minecraft:item",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "added"
+      },
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "tool-overridden": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-e602038b-d3bb-3ad9-ba02-0e629457242b",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "#minecraft:iron_tool_materials",
+      "minecraft:air",
+      "minecraft:attack_animation",
+      "minecraft:attack_damage",
+      "minecraft:attack_speed",
+      "minecraft:attribute_modifiers",
+      "minecraft:break_sound",
+      "minecraft:damage",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:interact_animation",
+      "minecraft:iron_pickaxe",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_damage",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:rarity",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "minecraft:tool",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects",
+      "minecraft:weapon"
+    ],
+    "referencesByRegistry": {
+      "minecraft:attribute": [
+        "minecraft:attack_damage",
+        "minecraft:attack_speed"
+      ],
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:damage",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantable",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_damage",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:repairable",
+        "minecraft:tool",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects",
+        "minecraft:weapon"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "#minecraft:iron_tool_materials",
+        "minecraft:iron_pickaxe",
+        "minecraft:stone"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "item minecraft:stone"
+    ],
+    "usedChanges": [
+      {
+        "kind": "item",
+        "id": "minecraft:stone",
+        "change": "modified",
+        "firstUse": {
+          "player": "player.Flint",
+          "slot": 3,
+          "item": "minecraft:stone"
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "tag minecraft:block",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "modified"
+      },
+      {
+        "kind": "tag minecraft:item",
+        "id": "minecraft:mineable/pickaxe",
+        "change": "added"
+      },
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "registry-block": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-91d8444b-1c36-31da-9b09-85c7087e9fe4",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "registry minecraft:block minecraft:stone"
+    ],
+    "usedChanges": [
+      {
+        "kind": "registry minecraft:block",
+        "id": "minecraft:stone",
+        "change": "removed",
+        "firstUse": {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "owner": "row[0].path.bed",
+          "state": {},
+          "source": {
+            "file": ".rsl/packages/official/rsl/std/0.1.0/src/timing.rsl",
+            "line": 8,
+            "column": 30,
+            "start": 197,
+            "end": 205,
+            "path": "row[0].path.bed",
+            "reason": "assign",
+            "chain": [
+              "row[0].path.bed"
+            ]
+          }
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      },
+      {
+        "kind": "registry minecraft:entity_type",
+        "id": "minecraft:slime",
+        "change": "removed"
+      },
+      {
+        "kind": "registry minecraft:item",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "registry-block-item": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-91d8444b-1c36-31da-9b09-85c7087e9fe4",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "#minecraft:iron_tool_materials",
+      "minecraft:air",
+      "minecraft:attack_animation",
+      "minecraft:attack_damage",
+      "minecraft:attack_speed",
+      "minecraft:attribute_modifiers",
+      "minecraft:break_sound",
+      "minecraft:damage",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantable",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:interact_animation",
+      "minecraft:iron_pickaxe",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_damage",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:rarity",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repairable",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "minecraft:tool",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects",
+      "minecraft:weapon"
+    ],
+    "referencesByRegistry": {
+      "minecraft:attribute": [
+        "minecraft:attack_damage",
+        "minecraft:attack_speed"
+      ],
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:damage",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantable",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_damage",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:repairable",
+        "minecraft:tool",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects",
+        "minecraft:weapon"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "#minecraft:iron_tool_materials",
+        "minecraft:iron_pickaxe",
+        "minecraft:stone"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "registry minecraft:block minecraft:stone",
+      "registry minecraft:item minecraft:stone"
+    ],
+    "usedChanges": [
+      {
+        "kind": "registry minecraft:block",
+        "id": "minecraft:stone",
+        "change": "removed",
+        "firstUse": {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "owner": "row[0].path.bed",
+          "state": {},
+          "source": {
+            "file": ".rsl/packages/official/rsl/std/0.1.0/src/timing.rsl",
+            "line": 8,
+            "column": 30,
+            "start": 197,
+            "end": 205,
+            "path": "row[0].path.bed",
+            "reason": "assign",
+            "chain": [
+              "row[0].path.bed"
+            ]
+          }
+        }
+      },
+      {
+        "kind": "registry minecraft:item",
+        "id": "minecraft:stone",
+        "change": "removed",
+        "firstUse": {
+          "player": "player.Flint",
+          "slot": 3,
+          "item": "minecraft:stone"
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      },
+      {
+        "kind": "registry minecraft:entity_type",
+        "id": "minecraft:slime",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "registry-entity": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-91d8444b-1c36-31da-9b09-85c7087e9fe4",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:slime",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:entity_type": [
+        "minecraft:slime"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [
+      "registry minecraft:block minecraft:stone",
+      "registry minecraft:entity_type minecraft:slime"
+    ],
+    "usedChanges": [
+      {
+        "kind": "registry minecraft:block",
+        "id": "minecraft:stone",
+        "change": "removed",
+        "firstUse": {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "owner": "row[0].path.bed",
+          "state": {},
+          "source": {
+            "file": ".rsl/packages/official/rsl/std/0.1.0/src/timing.rsl",
+            "line": 8,
+            "column": 30,
+            "start": 197,
+            "end": 205,
+            "path": "row[0].path.bed",
+            "reason": "assign",
+            "chain": [
+              "row[0].path.bed"
+            ]
+          }
+        }
+      },
+      {
+        "kind": "registry minecraft:entity_type",
+        "id": "minecraft:slime",
+        "change": "removed",
+        "firstUse": {
+          "trial": "default",
+          "gt": 0,
+          "action": "inject",
+          "port": "mob",
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 115,
+            "column": 9,
+            "start": 2936,
+            "end": 3005,
+            "path": "Entity",
+            "reason": "timeline",
+            "chain": [
+              "Entity"
+            ]
+          }
+        }
+      }
+    ],
+    "unusedChanges": [
+      {
+        "kind": "registry minecraft:block_sound_set",
+        "id": "minecraft:stone",
+        "change": "removed"
+      },
+      {
+        "kind": "registry minecraft:item",
+        "id": "minecraft:stone",
+        "change": "removed"
+      }
+    ],
+    "semanticGaps": []
+  }
+}

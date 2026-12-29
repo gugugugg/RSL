@@ -1,0 +1,7 @@
+module field.delay
+
+
+machine PulseRack {
+    self[0,0,0] = mc.chest
+    inventory self[0,0,0] { slot[0] = stack(mc.stone, 5) }
+}

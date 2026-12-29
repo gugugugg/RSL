@@ -1,0 +1,9 @@
+module verification.rig
+
+structure Cart {
+    entity cart = spawn(mc.item, at=Point(-0.5,-1.0,-0.5), item=stack(mc.gold_ingot,1),width=1.0,height=1.0)
+}
+machine PulseRack {
+    place Cart() as first at (0,0,0)
+    place Cart() as second at (2,0,0) mirror X
+}

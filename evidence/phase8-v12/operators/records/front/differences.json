@@ -1,0 +1,218 @@
+[
+  {
+    "table": "results.tsv",
+    "case": "used",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "used\tERR\tdev.rsl.lang.SyntaxError: used.rsl:8:5: MACHINE_REUSE: 复用整机 Exchange 须通过元件明确转出公开端口或分区",
+    "after": "used\tERR\tdev.rsl.lang.SyntaxError: used.rsl:8:5: PART_MAPPING: 多分区实例不能使用整体定位。请用 parts 分别映射 [home, away]"
+  },
+  {
+    "table": "results.tsv",
+    "case": "map",
+    "oldStatus": "ERR",
+    "newStatus": "OK",
+    "before": "map\tERR\tdev.rsl.lang.SyntaxError: map.rsl:8:5: PART_MAPPING: 已识别分区映射，当前尚不支持多分区实例展开",
+    "after": "map\tOK\t2 parts 2 cells [] ports unit@0,0,0=stone,unit@0,0,0=glass inventories 0"
+  },
+  {
+    "table": "results.tsv",
+    "case": "holder",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "holder\tERR\tdev.rsl.lang.SyntaxError: holder.rsl:7:5: ATTACHED_INVENTORY: main/0,0,0 已在 holder.rsl:6:5 预装库存。整体替换须先撤去原装载，当前不支持自动改绑",
+    "after": "holder\tERR\tdev.rsl.lang.SyntaxError: holder.rsl:7:5: ATTACHED_INVENTORY: main/0,0,0 已在 holder.rsl:6:5 声明初装。整体替换前请撤去旧声明，或将声明改到新持有者之后"
+  },
+  {
+    "table": "results.tsv",
+    "case": "readOnlyParameter",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "readOnlyParameter\tERR\tdev.rsl.lang.SyntaxError: readOnlyParameter.rsl:11:14: READONLY: 只读视图不能修改区域",
+    "after": "readOnlyParameter\tERR\tdev.rsl.lang.SyntaxError: readOnlyParameter.rsl:11:14: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "results.tsv",
+    "case": "publicReadonly",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "publicReadonly\tERR\tdev.rsl.lang.SyntaxError: publicReadonly.rsl:50:11: READONLY: 只读视图不能修改区域",
+    "after": "publicReadonly\tERR\tdev.rsl.lang.SyntaxError: publicReadonly.rsl:50:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "results.tsv",
+    "case": "requireFalse",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "requireFalse\tERR\tdev.rsl.lang.SyntaxError: requireFalse.rsl:48:9: NO_SOLUTION: 硬约束不满足",
+    "after": "requireFalse\tERR\tdev.rsl.lang.SyntaxError: requireFalse.rsl:48:9: NO_SOLUTION:  [] 硬约束不满足"
+  },
+  {
+    "table": "results.tsv",
+    "case": "ShiftedFace",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "ShiftedFace\tERR\tdev.rsl.lang.SyntaxError: ShiftedFace.rsl:28:11: INTERFACE: app.WrongPosition 不满足 app.Header，ShiftedFace.rsl:4:5: IMPL_CONTACT: data 接触格不符，要求 0,0,0，实际 1,0,0",
+    "after": "ShiftedFace\tERR\tdev.rsl.lang.SyntaxError: ShiftedFace.rsl:28:11: INTERFACE: app.WrongPosition 不满足 app.Header，ShiftedFace.rsl:4:5: IMPL_CONTACT: data 相对锚点接触格不符，要求 main/0,0,0，实际 main/1,0,0"
+  },
+  {
+    "table": "results.tsv",
+    "case": "Reordered",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "Reordered\tERR\tdev.rsl.lang.SyntaxError: Reordered.rsl:67:11: INTERFACE: app.Flipped 不满足 app.Word，Reordered.rsl:60:5: IMPL_CONTACT: data[0] 接触格不符，要求 0,0,0，实际 1,0,0",
+    "after": "Reordered\tERR\tdev.rsl.lang.SyntaxError: Reordered.rsl:67:11: INTERFACE: app.Flipped 不满足 app.Word，Reordered.rsl:60:5: IMPL_CONTACT: data[0] 相对锚点接触格不符，要求 main/0,0,0，实际 main/1,0,0"
+  },
+  {
+    "table": "results.tsv",
+    "case": "unknownSupport",
+    "oldStatus": "OK",
+    "newStatus": "OK",
+    "before": "unknownSupport\tOK\t[{\"block\":\"minecraft:sand\",\"operation\":\"support\",\"rule\":\"UNSUPPORTED\",\"part\":\"main\",\"position\":{\"x\":12,\"y\":0,\"z\":0},\"instance\":\"rack.unit\",\"source\":{\"file\":\".rsl/packages/local/bob/parts/2.0/src/b.rsl\",\"line\":3,\"column\":16,\"start\":51,\"end\":58,\"path\":\"rack.unit\",\"reason\":\"assign\",\"chain\":[\"rack.unit\"]},\"count\":1}]",
+    "after": "unknownSupport\tOK\t[{\"block\":\"minecraft:sand\",\"operation\":\"support\",\"rule\":\"UNSUPPORTED\",\"part\":\"main\",\"position\":{\"x\":12,\"y\":0,\"z\":0},\"instance\":\"rack.unit\",\"owner\":\"rack.unit\",\"source\":{\"file\":\".rsl/packages/local/bob/parts/2.0/src/b.rsl\",\"line\":3,\"column\":16,\"start\":51,\"end\":58,\"path\":\"rack.unit\",\"reason\":\"assign\",\"chain\":[\"rack.unit\"]},\"count\":1,\"scope\":\"IMPLEMENTATION\",\"status\":\"UNKNOWN\",\"id\":\"requirement-b99f5c6b-436a-3707-806e-794c919ca902\"}]"
+  },
+  {
+    "table": "review.tsv",
+    "case": "area_Cloak_existing",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "area_Cloak_existing\tERR\tdev.rsl.lang.SyntaxError: area_Cloak_existing.rsl:26:11: READONLY: 只读视图不能修改区域",
+    "after": "area_Cloak_existing\tERR\tdev.rsl.lang.SyntaxError: area_Cloak_existing.rsl:26:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "arr",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "arr\tERR\tdev.rsl.lang.SyntaxError: arr.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "arr\tERR\tdev.rsl.lang.SyntaxError: arr.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "arrElem",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "arrElem\tERR\tdev.rsl.lang.SyntaxError: arrElem.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "arrElem\tERR\tdev.rsl.lang.SyntaxError: arrElem.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "Cloak_export_s_exit",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "Cloak_export_s_exit\tERR\tdev.rsl.lang.SyntaxError: Cloak_export_s_exit.rsl:26:11: READONLY: 只读视图不能修改区域",
+    "after": "Cloak_export_s_exit\tERR\tdev.rsl.lang.SyntaxError: Cloak_export_s_exit.rsl:26:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "Cloak_locked_s_exit",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "Cloak_locked_s_exit\tERR\tdev.rsl.lang.SyntaxError: Cloak_locked_s_exit.rsl:27:11: READONLY: 只读视图不能修改区域",
+    "after": "Cloak_locked_s_exit\tERR\tdev.rsl.lang.SyntaxError: Cloak_locked_s_exit.rsl:27:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "Locker_locked_s_exit",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "Locker_locked_s_exit\tERR\tdev.rsl.lang.SyntaxError: Locker_locked_s_exit.rsl:27:11: READONLY: 只读视图不能修改区域",
+    "after": "Locker_locked_s_exit\tERR\tdev.rsl.lang.SyntaxError: Locker_locked_s_exit.rsl:27:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "record",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "record\tERR\tdev.rsl.lang.SyntaxError: record.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "record\tERR\tdev.rsl.lang.SyntaxError: record.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roArrayAssign",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roArrayAssign\tERR\tdev.rsl.lang.SyntaxError: roArrayAssign.rsl:27:11: READONLY: 只读视图不能修改区域",
+    "after": "roArrayAssign\tERR\tdev.rsl.lang.SyntaxError: roArrayAssign.rsl:27:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roAs",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roAs\tERR\tdev.rsl.lang.SyntaxError: roAs.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roAs\tERR\tdev.rsl.lang.SyntaxError: roAs.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roFn",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roFn\tERR\tdev.rsl.lang.SyntaxError: roFn.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roFn\tERR\tdev.rsl.lang.SyntaxError: roFn.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roIf",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roIf\tERR\tdev.rsl.lang.SyntaxError: roIf.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roIf\tERR\tdev.rsl.lang.SyntaxError: roIf.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roList",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roList\tERR\tdev.rsl.lang.SyntaxError: roList.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roList\tERR\tdev.rsl.lang.SyntaxError: roList.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roMap",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roMap\tERR\tdev.rsl.lang.SyntaxError: roMap.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roMap\tERR\tdev.rsl.lang.SyntaxError: roMap.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roOptional",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roOptional\tERR\tdev.rsl.lang.SyntaxError: roOptional.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roOptional\tERR\tdev.rsl.lang.SyntaxError: roOptional.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roSlice",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roSlice\tERR\tdev.rsl.lang.SyntaxError: roSlice.rsl:25:11: READONLY: 只读视图不能修改区域",
+    "after": "roSlice\tERR\tdev.rsl.lang.SyntaxError: roSlice.rsl:25:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "roVar",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "roVar\tERR\tdev.rsl.lang.SyntaxError: roVar.rsl:26:11: READONLY: 只读视图不能修改区域",
+    "after": "roVar\tERR\tdev.rsl.lang.SyntaxError: roVar.rsl:26:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "typed",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "typed\tERR\tdev.rsl.lang.SyntaxError: typed.rsl:24:11: READONLY: 只读视图不能修改区域",
+    "after": "typed\tERR\tdev.rsl.lang.SyntaxError: typed.rsl:24:11: READONLY: 只读对象不能预装库存"
+  },
+  {
+    "table": "review.tsv",
+    "case": "areaReadOnlyBefore",
+    "oldStatus": "ERR",
+    "newStatus": "ERR",
+    "before": "areaReadOnlyBefore\tERR\tdev.rsl.lang.SyntaxError: areaReadOnlyBefore.rsl:27:11: READONLY: 只读视图不能修改区域",
+    "after": "areaReadOnlyBefore\tERR\tdev.rsl.lang.SyntaxError: areaReadOnlyBefore.rsl:27:11: READONLY: 只读对象不能预装库存"
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "blocked": {
+    "status": "ERROR",
+    "reasons": [
+      {
+        "code": "DRIVE_READBACK",
+        "responsibility": "input",
+        "status": "ERROR"
+      }
+    ],
+    "expected": "INVALID_STIMULUS",
+    "actual": "INVALID_STIMULUS",
+    "path": "blocked/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": true,
+    "proposed": false,
+    "charged": {
+      "PREPARATION": 1
+    }
+  },
+  "environment": {
+    "status": "ERROR",
+    "reasons": [
+      {
+        "code": "SITE_FAIL",
+        "responsibility": "environment",
+        "status": "ERROR"
+      }
+    ],
+    "expected": "UNMET_ENVIRONMENT",
+    "actual": "UNMET_ENVIRONMENT",
+    "path": "environment/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": true,
+    "proposed": false,
+    "charged": {
+      "PREPARATION": 1
+    }
+  },
+  "missing": {
+    "status": "INCONCLUSIVE",
+    "reasons": [
+      {
+        "code": "MISSING_DATA",
+        "responsibility": "evidence",
+        "status": "INCONCLUSIVE"
+      },
+      {
+        "code": "MISSING_DATA",
+        "responsibility": "evidence",
+        "status": "INCONCLUSIVE"
+      }
+    ],
+    "expected": "INSUFFICIENT_EVIDENCE",
+    "actual": "INSUFFICIENT_EVIDENCE",
+    "path": "missing/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": true,
+    "proposed": false,
+    "charged": {
+      "PREPARATION": 1
+    }
+  },
+  "interrupted": {
+    "status": "ERROR",
+    "reasons": [
+      {
+        "code": "TICK_USAGE",
+        "responsibility": "runner",
+        "status": "ERROR"
+      }
+    ],
+    "expected": "EXECUTOR_FAILURE",
+    "actual": "EXECUTOR_FAILURE",
+    "path": "interrupted/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": true,
+    "proposed": false,
+    "charged": {
+      "PREPARATION": 1
+    }
+  },
+  "mixed": {
+    "status": "FAIL",
+    "reasons": [
+      {
+        "code": "MISSING_DATA",
+        "responsibility": "evidence",
+        "status": "INCONCLUSIVE"
+      },
+      {
+        "code": "TIMING_LATE",
+        "responsibility": "candidate",
+        "status": "FAIL"
+      }
+    ],
+    "expected": "INSUFFICIENT_EVIDENCE",
+    "actual": "INSUFFICIENT_EVIDENCE",
+    "path": "mixed/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": true,
+    "proposed": false,
+    "charged": {
+      "PREPARATION": 1
+    }
+  },
+  "original": {
+    "status": "FAIL",
+    "reasons": [
+      {
+        "code": "TIMING_LATE",
+        "responsibility": "candidate",
+        "status": "FAIL"
+      }
+    ],
+    "expected": "PREVIEW",
+    "actual": "PREVIEW",
+    "path": "original/preview.json",
+    "originalRun": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "control": false,
+    "proposed": true,
+    "charged": {
+      "PHYSICAL": 16,
+      "REGION": 56,
+      "PREPARATION": 35
+    }
+  }
+}

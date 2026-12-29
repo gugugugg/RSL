@@ -1,0 +1,17 @@
+repositories {
+    mavenCentral()
+    maven { url = 'https://libraries.minecraft.net/' }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+}
+
+tasks.register('checkPrototype', JavaExec) {
+    group = 'verification'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.rsl.sim.PrototypeCheck'
+    args rootProject.file(providers.gradleProperty('rslDir').getOrElse('.lab/results')).absolutePath
+    args providers.gradleProperty('rslRounds').get(), providers.gradleProperty('rslWindow').get()
+}

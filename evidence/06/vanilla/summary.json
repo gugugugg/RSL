@@ -1,0 +1,409 @@
+{
+  "minecraft": "26.4.1",
+  "server": "net.minecraft.gametest.framework.GameTestServer",
+  "serverModCheck": "Probably not. Server jar signature and brand is untouched",
+  "published": false,
+  "packs": [
+    "vanilla",
+    "file/fixture",
+    "minecart_improvements",
+    "redstone_experiments",
+    "trade_rebalance"
+  ],
+  "enabledFeatures": [
+    "minecraft:trade_rebalance",
+    "minecraft:vanilla"
+  ],
+  "redstoneExperiments": false,
+  "classpath": [
+    "test",
+    "server.jar",
+    "lib/authlib-13.0.85.jar",
+    "lib/azure-json-1.4.0.jar",
+    "lib/brigadier-1.3.11.jar",
+    "lib/commons-codec-1.23.0.jar",
+    "lib/commons-io-2.22.0.jar",
+    "lib/commons-lang3-3.22.0.jar",
+    "lib/datafixerupper-11.0.22.jar",
+    "lib/failureaccess-1.0.3.jar",
+    "lib/fastutil-8.5.19.jar",
+    "lib/gson-2.15.0.jar",
+    "lib/guava-33.8.0-jre.jar",
+    "lib/jna-5.19.1-mojang.jar",
+    "lib/jna-platform-5.19.1-mojang.jar",
+    "lib/joml-1.10.9.jar",
+    "lib/jopt-simple-5.0.4.jar",
+    "lib/jspecify-1.0.1.jar",
+    "lib/jtracy-1.14.42.jar",
+    "lib/log4j-api-2.26.0.jar",
+    "lib/log4j-core-2.26.0.jar",
+    "lib/log4j-slf4j2-impl-2.26.0.jar",
+    "lib/logging-1.7.12.jar",
+    "lib/lz4-java-1.12.1-mojang.jar",
+    "lib/msal4j-1.24.1.jar",
+    "lib/netty-buffer-4.2.19.Final.jar",
+    "lib/netty-codec-base-4.2.19.Final.jar",
+    "lib/netty-codec-compression-4.2.19.Final.jar",
+    "lib/netty-codec-http-4.2.19.Final.jar",
+    "lib/netty-common-4.2.19.Final.jar",
+    "lib/netty-handler-4.2.19.Final.jar",
+    "lib/netty-resolver-4.2.19.Final.jar",
+    "lib/netty-transport-4.2.19.Final.jar",
+    "lib/netty-transport-classes-epoll-4.2.19.Final.jar",
+    "lib/netty-transport-classes-kqueue-4.2.19.Final.jar",
+    "lib/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar",
+    "lib/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar",
+    "lib/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar",
+    "lib/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar",
+    "lib/netty-transport-native-unix-common-4.2.19.Final.jar",
+    "lib/oshi-common-7.7.2.jar",
+    "lib/oshi-core-ffm-7.7.2.jar",
+    "lib/slf4j-api-2.0.20.jar"
+  ],
+  "interaction": "offline ServerPlayer, EmbeddedChannel, ServerboundUseItemOnPacket",
+  "adder": {
+    "designId": "design-c1070938-47e4-3ed5-99e9-f1d557a3c0d6",
+    "candidateId": "candidate-89f206eb-fc4b-4149-b50e-41a0ffe87c35"
+  },
+  "counter": {
+    "designId": "design-c5833596-074e-34ee-bdaf-8dc7cb8d497b",
+    "candidateId": "candidate-19d41fa7-df5a-4c90-87ae-b4547fef738e"
+  },
+  "portPositions": {
+    "a": {
+      "x": 1026,
+      "y": 129,
+      "z": 1030
+    },
+    "b": {
+      "x": 1034,
+      "y": 129,
+      "z": 1024
+    },
+    "sum": {
+      "x": 1030,
+      "y": 129,
+      "z": 1027
+    },
+    "carry": {
+      "x": 1030,
+      "y": 129,
+      "z": 1039
+    },
+    "clk": {
+      "x": 1065,
+      "y": 130,
+      "z": 1030
+    },
+    "reset": {
+      "x": 1070,
+      "y": 130,
+      "z": 1030
+    },
+    "count[0]": {
+      "x": 1059,
+      "y": 133,
+      "z": 1030
+    },
+    "count[1]": {
+      "x": 1065,
+      "y": 133,
+      "z": 1030
+    },
+    "count[2]": {
+      "x": 1071,
+      "y": 133,
+      "z": 1030
+    },
+    "count[3]": {
+      "x": 1077,
+      "y": 133,
+      "z": 1030
+    }
+  },
+  "leverPositions": {
+    "a": {
+      "x": 1025,
+      "y": 129,
+      "z": 1030
+    },
+    "b": {
+      "x": 1035,
+      "y": 129,
+      "z": 1024
+    },
+    "clk": {
+      "x": 1066,
+      "y": 130,
+      "z": 1030
+    },
+    "reset": {
+      "x": 1071,
+      "y": 130,
+      "z": 1030
+    }
+  },
+  "origins": {
+    "counter": {
+      "x": 1056,
+      "y": 128,
+      "z": 1024
+    },
+    "adder": {
+      "x": 1026,
+      "y": 128,
+      "z": 1024
+    }
+  },
+  "machineCells": 416,
+  "totalWithFixtures": 427,
+  "playerMode": "SURVIVAL",
+  "restoredStates": 427,
+  "result": "PASS",
+  "checks": 162,
+  "clicks": 56,
+  "snapshots": [
+    {
+      "gameTime": 2227,
+      "count": 0,
+      "reset": 0,
+      "sum": 0,
+      "carry": 0,
+      "a": 0,
+      "b": 0,
+      "at": "truth-0",
+      "clk": 0
+    },
+    {
+      "gameTime": 2273,
+      "count": 0,
+      "reset": 0,
+      "sum": 10,
+      "carry": 0,
+      "a": 15,
+      "b": 0,
+      "at": "truth-1",
+      "clk": 0
+    },
+    {
+      "gameTime": 2319,
+      "count": 0,
+      "reset": 0,
+      "sum": 0,
+      "carry": 15,
+      "a": 15,
+      "b": 15,
+      "at": "truth-2",
+      "clk": 0
+    },
+    {
+      "gameTime": 2365,
+      "count": 0,
+      "reset": 0,
+      "sum": 10,
+      "carry": 0,
+      "a": 0,
+      "b": 15,
+      "at": "truth-3",
+      "clk": 0
+    },
+    {
+      "gameTime": 2411,
+      "count": 0,
+      "reset": 0,
+      "sum": 0,
+      "carry": 15,
+      "a": 15,
+      "b": 15,
+      "at": "truth-4",
+      "clk": 0
+    },
+    {
+      "gameTime": 2659,
+      "count": 3,
+      "reset": 0,
+      "sum": 0,
+      "carry": 15,
+      "a": 15,
+      "b": 15,
+      "at": "before-unload",
+      "clk": 0
+    },
+    {
+      "gameTime": 2767,
+      "count": 3,
+      "reset": 0,
+      "sum": 0,
+      "carry": 15,
+      "a": 15,
+      "b": 15,
+      "at": "immediately-reloaded",
+      "clk": 0
+    },
+    {
+      "gameTime": 2791,
+      "count": 3,
+      "reset": 0,
+      "sum": 0,
+      "carry": 15,
+      "a": 15,
+      "b": 15,
+      "at": "settled-reload",
+      "clk": 0
+    },
+    {
+      "gameTime": 2893,
+      "count": 4,
+      "reset": 0,
+      "sum": 0,
+      "carry": 0,
+      "a": 0,
+      "b": 0,
+      "at": "after-102",
+      "clk": 0
+    },
+    {
+      "gameTime": 2905,
+      "count": 0,
+      "reset": 15,
+      "sum": 0,
+      "carry": 0,
+      "a": 0,
+      "b": 0,
+      "at": "after-114",
+      "clk": 0
+    },
+    {
+      "gameTime": 2937,
+      "count": 1,
+      "reset": 0,
+      "sum": 0,
+      "carry": 0,
+      "a": 0,
+      "b": 0,
+      "at": "after-146",
+      "clk": 15
+    },
+    {
+      "gameTime": 2957,
+      "count": 1,
+      "reset": 0,
+      "sum": 0,
+      "carry": 0,
+      "a": 0,
+      "b": 0,
+      "at": "after-166",
+      "clk": 0
+    }
+  ],
+  "chunks": [
+    {
+      "entities": true,
+      "present": true,
+      "x": 64,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2159,
+      "z": 64,
+      "ticking": true,
+      "objectId": 752482519,
+      "sameObject": true
+    },
+    {
+      "entities": true,
+      "present": true,
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2159,
+      "z": 64,
+      "ticking": true,
+      "objectId": 437013582,
+      "sameObject": true
+    },
+    {
+      "entities": true,
+      "present": true,
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2159,
+      "z": 64,
+      "ticking": true,
+      "objectId": 395970718,
+      "sameObject": true
+    },
+    {
+      "entities": false,
+      "present": false,
+      "x": 64,
+      "forced": false,
+      "stage": "absent",
+      "gameTime": 2661,
+      "z": 64,
+      "ticking": false,
+      "objectId": 0,
+      "sameObject": false
+    },
+    {
+      "entities": false,
+      "present": false,
+      "x": 66,
+      "forced": false,
+      "stage": "absent",
+      "gameTime": 2661,
+      "z": 64,
+      "ticking": false,
+      "objectId": 0,
+      "sameObject": false
+    },
+    {
+      "entities": false,
+      "present": false,
+      "x": 67,
+      "forced": false,
+      "stage": "absent",
+      "gameTime": 2661,
+      "z": 64,
+      "ticking": false,
+      "objectId": 0,
+      "sameObject": false
+    },
+    {
+      "entities": true,
+      "present": true,
+      "x": 64,
+      "forced": true,
+      "stage": "reloaded",
+      "gameTime": 2767,
+      "z": 64,
+      "ticking": true,
+      "objectId": 1395368205,
+      "sameObject": false
+    },
+    {
+      "entities": true,
+      "present": true,
+      "x": 66,
+      "forced": true,
+      "stage": "reloaded",
+      "gameTime": 2767,
+      "z": 64,
+      "ticking": true,
+      "objectId": 211856410,
+      "sameObject": false
+    },
+    {
+      "entities": true,
+      "present": true,
+      "x": 67,
+      "forced": true,
+      "stage": "reloaded",
+      "gameTime": 2767,
+      "z": 64,
+      "ticking": true,
+      "objectId": 1910283324,
+      "sameObject": false
+    }
+  ]
+}

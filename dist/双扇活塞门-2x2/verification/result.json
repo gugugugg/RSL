@@ -1,0 +1,327 @@
+{
+  "machine": "workshop.threshold.Threshold",
+  "target": {
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.2-stage8",
+    "semanticRevision": "rsl-1.0-draft.2"
+  },
+  "blocks": {
+    "minecraft:deepslate_tiles": 48,
+    "minecraft:lever": 1,
+    "minecraft:redstone_torch": 2,
+    "minecraft:redstone_wire": 14,
+    "minecraft:sea_lantern": 4,
+    "minecraft:smooth_stone": 34,
+    "minecraft:sticky_piston": 4,
+    "minecraft:stone": 18,
+    "minecraft:stone_pressure_plate": 4,
+    "minecraft:waxed_oxidized_cut_copper": 4
+  },
+  "total": 133,
+  "mcp": {
+    "transport": "stdio",
+    "check": "STATIC_OK",
+    "compile": "STATIC_OK",
+    "simulation": {
+      "candidateId": "candidate-73ed3636-ee44-4a9f-85fe-4298cf71de84",
+      "specId": "spec-ba4c8422-8d71-3126-8544-293b4e94cb7b",
+      "runId": "run-5a00b92b-3f6d-42b9-bc6b-846f702540b7",
+      "test": "workshop.threshold.RoundTrip",
+      "complete": true,
+      "assertions": 88,
+      "advancedGt": 224,
+      "status": "PASS"
+    },
+    "cases": [
+      {
+        "id": "case-1",
+        "checksPassed": 20,
+        "pistonSignalsByGameTick": [
+          [
+            0,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            16,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            32,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            49,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "case-2",
+        "checksPassed": 20,
+        "pistonSignalsByGameTick": [
+          [
+            0,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            16,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            32,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            49,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "case-3",
+        "checksPassed": 20,
+        "pistonSignalsByGameTick": [
+          [
+            0,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            16,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            32,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            49,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "case-4",
+        "checksPassed": 20,
+        "pistonSignalsByGameTick": [
+          [
+            0,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            16,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            32,
+            [
+              15,
+              15,
+              15,
+              15
+            ]
+          ],
+          [
+            49,
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "extraChecks": [
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      },
+      {
+        "operation": "connection",
+        "status": "PASS"
+      }
+    ],
+    "projectImportReplay": "PASS",
+    "recompiledCellsWithOriginsIdentical": true
+  },
+  "roundTrip": {
+    "nbtMatchedBlocks": 133,
+    "litematicWithExchangeManifestMatchedBlocks": 133,
+    "rslReserveCells": 4
+  },
+  "client": {
+    "world": "new flat singleplayer, peaceful",
+    "placement": "/place template workshop:threshold 0 -63 0",
+    "rslModLoaded": false,
+    "mode": "survival",
+    "input": "Fabric Client GameTest forward key, teleported only to starting points and to inspect the lever",
+    "orderOfPlates": [
+      "x4 z1",
+      "x5 z1",
+      "x4 z3",
+      "x5 z3"
+    ],
+    "orderOfGapCells": [
+      "x4 lower",
+      "x5 lower",
+      "x4 upper",
+      "x5 upper"
+    ],
+    "lever": "PASS",
+    "walks": [
+      {
+        "path": "front x4",
+        "approachZ": -1.5,
+        "exitZ": 6.013425978365039,
+        "firstPlateGt": 216,
+        "fullOpeningGt": 218,
+        "centerGt": 226,
+        "closedAtCheckGt": 278,
+        "minimumHp": 20.0
+      },
+      {
+        "path": "rear x5",
+        "approachZ": 6.5,
+        "exitZ": -1.0134259783650377,
+        "firstPlateGt": 301,
+        "fullOpeningGt": 303,
+        "centerGt": 311,
+        "closedAtCheckGt": 363,
+        "minimumHp": 20.0
+      },
+      {
+        "path": "front x5",
+        "approachZ": -1.5,
+        "exitZ": 6.013425978365039,
+        "firstPlateGt": 386,
+        "fullOpeningGt": 388,
+        "centerGt": 396,
+        "closedAtCheckGt": 448,
+        "minimumHp": 20.0
+      },
+      {
+        "path": "rear x4",
+        "approachZ": 6.5,
+        "exitZ": -1.0134259783650377,
+        "firstPlateGt": 471,
+        "fullOpeningGt": 473,
+        "centerGt": 481,
+        "closedAtCheckGt": 533,
+        "minimumHp": 20.0
+      }
+    ]
+  },
+  "saveReopen": {
+    "status": "PASS",
+    "input": "fresh extraction, new survival player, hold forward from spawn",
+    "start": [
+      4.5,
+      -60.0,
+      -5.5
+    ],
+    "finish": [
+      4.5,
+      -60.0,
+      7.09272130059477
+    ],
+    "minimumHp": 20.0,
+    "closedAfter": true
+  }
+}

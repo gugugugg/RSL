@@ -1,0 +1,642 @@
+{
+  "version": "0.1.0",
+  "scope": "local",
+  "tasks": 94,
+  "byPhase": [
+    4,
+    18,
+    19,
+    11,
+    15,
+    13,
+    14
+  ],
+  "archive": "RSL-0.1.0.zip",
+  "entries": 96,
+  "developmentProfile": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "releaseProfile": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "catalog": {
+    "blocks": 1311,
+    "items": 1686,
+    "entities": 163
+  },
+  "checks": {
+    "A01": {
+      "coverage": "compile and round trip",
+      "orientations": {
+        "compiled": 96,
+        "rotations": 24,
+        "mirrored": 24,
+        "details": "orientations.json"
+      },
+      "diagnostics": 20
+    },
+    "A02": {
+      "coverage": "real Minecraft and automated client",
+      "runs": [
+        {
+          "case": "twin",
+          "runId": "run-029135f8-b5bd-4e3c-b414-7a3f66fdc50a",
+          "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+          "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+          "candidateId": "candidate-451c01ef-a89e-497d-9aee-25d113c7abda",
+          "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "status": "FAIL",
+          "assertions": 7,
+          "ports": {
+            "inA": "PASS",
+            "inB": "PASS",
+            "outA": "PASS",
+            "outB": "FAIL"
+          }
+        },
+        {
+          "case": "tamper",
+          "runId": "run-781f9503-2389-4955-b56f-b5c6d0615ee9",
+          "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+          "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+          "candidateId": "candidate-c3aa3a5b-260b-4c01-9064-7334e29c11d4",
+          "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "status": "FAIL",
+          "assertions": 7,
+          "ports": {
+            "inA": "PASS",
+            "inB": "PASS",
+            "outA": "PASS",
+            "outB": "FAIL"
+          }
+        },
+        {
+          "case": "alternative",
+          "runId": "run-cf274bba-829b-4725-9847-50315cd457bd",
+          "specId": "spec-e4f67c32-ab28-3d08-84ce-83926f4787bf",
+          "planId": "plan-6b9d7ef3-1620-3676-b762-0a18093aec94",
+          "candidateId": "candidate-c3aa3a5b-260b-4c01-9064-7334e29c11d4",
+          "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "status": "PASS",
+          "assertions": 7,
+          "ports": {
+            "inA": "PASS",
+            "inB": "PASS",
+            "outA": "PASS",
+            "outB": "PASS"
+          }
+        },
+        {
+          "case": "repair",
+          "runId": "run-35d2c674-931a-4311-8674-3950e0689edf",
+          "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+          "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+          "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+          "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 8
+          },
+          "status": "PASS",
+          "assertions": 7,
+          "ports": {
+            "inA": "PASS",
+            "inB": "PASS",
+            "outA": "PASS",
+            "outB": "PASS"
+          }
+        }
+      ],
+      "client": "KnotClient, non-development, official-named cached client"
+    },
+    "A03": {
+      "coverage": "native outputs, setup counterexample evaluated on recorded waveform",
+      "contractCases": 49,
+      "adder": "candidate-89f206eb-fc4b-4149-b50e-41a0ffe87c35",
+      "counter": "candidate-19d41fa7-df5a-4c90-87ae-b4547fef738e",
+      "swapped": "DRIVE_MISMATCH",
+      "logicOutputTicks": 3713
+    },
+    "A04": {
+      "coverage": "two separate 16-lane native interference scenes",
+      "routes": [
+        {
+          "scene": "array16",
+          "specId": "spec-3ebd2be1-537f-34a1-ad10-184d8ff30c42",
+          "parent": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+          "child": "candidate-e4ff1a33-d86f-46f7-9f57-dd3aa49463eb",
+          "work": 2056,
+          "changedCells": 22,
+          "runs": [
+            {
+              "runId": "run-e0ad7be1-be8e-4393-a8a5-6257cc3b1b61",
+              "result": "FAIL",
+              "assertions": 576,
+              "failedAssertions": 18
+            },
+            {
+              "runId": "run-04b77d73-820e-46b1-b74e-f73fde38c5fd",
+              "result": "PASS",
+              "assertions": 576,
+              "failedAssertions": 0
+            }
+          ]
+        },
+        {
+          "scene": "alternate16",
+          "specId": "spec-831d0853-40c8-3a0a-8fa7-288915120bfb",
+          "parent": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+          "child": "candidate-b05a60f0-4768-4e4a-ae69-769f4671f89b",
+          "work": 2058,
+          "changedCells": 22,
+          "runs": [
+            {
+              "runId": "run-88ac3ff4-835e-4fb2-b50d-90876da7bf25",
+              "result": "FAIL",
+              "assertions": 576,
+              "failedAssertions": 18
+            },
+            {
+              "runId": "run-01d07dcd-402c-4169-b2e6-afeee0b89211",
+              "result": "PASS",
+              "assertions": 576,
+              "failedAssertions": 0
+            }
+          ]
+        }
+      ]
+    },
+    "A05": {
+      "coverage": "controlled item trials and limited natural samples",
+      "controls": {
+        "a05-inject": "PASS",
+        "a05-leak-r2": "FAIL",
+        "a05-zero": "INCONCLUSIVE"
+      },
+      "naturalWindowsPerSite": 2
+    },
+    "A06": {
+      "coverage": "rsl.twin-delay.item-hopper/1",
+      "snapshot": {
+        "runId": "resume",
+        "source": "snapshot",
+        "samples": 78,
+        "events": 24,
+        "level": "L3",
+        "verified": true,
+        "interval": "pre(2)..post(40)"
+      },
+      "relayCandidate": "candidate-3bd220b9-ec0d-4eb6-81b4-0d3887cff3ae",
+      "transfers": 4
+    },
+    "A07": {
+      "coverage": "Netty EmbeddedChannel PLAY",
+      "connections": 3,
+      "multipart": "supply-pair",
+      "deployment": "3add28b8-e291-4069-b3fe-4d1456856261"
+    },
+    "A08": {
+      "coverage": "automated survival player, vanilla game without Fabric and RSL",
+      "report": {
+        "run": "run-20261228-050022-528",
+        "gameChecks": 162,
+        "reload": {
+          "unloadedAndReplaced": [
+            [
+              64,
+              64
+            ],
+            [
+              66,
+              64
+            ],
+            [
+              67,
+              64
+            ]
+          ],
+          "machineCells": 416,
+          "equalBlockStates": 427
+        },
+        "interactionsAlignedWithLeverPositionsAndWaveform": 56
+      }
+    },
+    "A09": {
+      "coverage": "authorized parameters, local routing, implementation choice",
+      "samples": [
+        {
+          "candidateId": "candidate-451c01ef-a89e-497d-9aee-25d113c7abda",
+          "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "runId": "run-029135f8-b5bd-4e3c-b414-7a3f66fdc50a",
+          "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+          "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+          "status": "FAIL",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "source": "b.tail",
+          "samples": 26,
+          "matched": [
+            "cli",
+            "java",
+            "sdk",
+            "mcp"
+          ]
+        },
+        {
+          "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+          "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+          "runId": "run-35d2c674-931a-4311-8674-3950e0689edf",
+          "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+          "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+          "status": "PASS",
+          "observedEdges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 8
+          },
+          "source": "b.tail",
+          "samples": 26,
+          "matched": [
+            "cli",
+            "java",
+            "sdk",
+            "mcp"
+          ]
+        }
+      ],
+      "tools": 32,
+      "compiledProjects": 10,
+      "backends": [
+        "off",
+        "local",
+        "cloud"
+      ]
+    },
+    "A10": {
+      "coverage": "QEMU guest on same physical host",
+      "windows": "run-2378ff6c-79d0-4a34-9991-0965a29a3b7a",
+      "linux": "run-c7924dcf-22d1-4aa2-be0b-bf7efa3c3c93",
+      "origin": "run-35d2c674-931a-4311-8674-3950e0689edf",
+      "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+      "samples": 50,
+      "events": 16,
+      "exchange": [
+        "nbt",
+        "litematic"
+      ],
+      "roundtripExamples": 4
+    }
+  },
+  "notRun": [
+    "separate physical computer",
+    "two human accounts",
+    "personal launcher and saves",
+    "Litematica client paste",
+    "512/1024 lane native measurement"
+  ],
+  "evidence": [
+    {
+      "title": "版本档案离线读取",
+      "ids": [
+        "1.01",
+        "1.02"
+      ],
+      "files": [
+        "evidence/01/profiles/0.1.0.json",
+        "evidence/07/library/release.md"
+      ]
+    },
+    {
+      "title": "输入跨区块的手工参照与校准",
+      "ids": [
+        "1.03",
+        "1.04"
+      ],
+      "files": [
+        "evidence/01/reference/summary.json",
+        "evidence/01/runner/summary.json"
+      ]
+    },
+    {
+      "title": "工程、语法与验收冻结",
+      "ids": [
+        "2.01",
+        "2.02",
+        "2.03",
+        "2.04",
+        "2.05",
+        "2.06"
+      ],
+      "files": [
+        "evidence/02/release/verification.json",
+        "evidence/02/release/forged-verdict.json"
+      ]
+    },
+    {
+      "title": "逐格展开、归属与独立蓝图",
+      "ids": [
+        "2.07",
+        "2.08",
+        "2.09",
+        "2.10"
+      ],
+      "files": [
+        "evidence/02/release/twin/candidate.rsbp",
+        "evidence/07/release/twin-fail/java-results.json"
+      ]
+    },
+    {
+      "title": "独立实测、对照、追踪与单处修复",
+      "ids": [
+        "2.11",
+        "2.12",
+        "2.13",
+        "2.14",
+        "2.15",
+        "2.16"
+      ],
+      "files": [
+        "evidence/02/release/verification.json",
+        "evidence/02/release/difference.json",
+        "evidence/07/interfaces/comparison.json"
+      ]
+    },
+    {
+      "title": "只读投影、波形、事件与修订",
+      "ids": [
+        "2.17",
+        "2.18"
+      ],
+      "files": [
+        "evidence/02/ui/production/verification.json",
+        "evidence/02/ui/projection-repaired.png"
+      ]
+    },
+    {
+      "title": "类型、表达式、模块与包锁",
+      "ids": [
+        "3.01",
+        "3.02",
+        "3.03",
+        "3.04",
+        "3.05"
+      ],
+      "files": [
+        "evidence/03/language/README.md",
+        "evidence/07/archive/results/archive-check.json"
+      ]
+    },
+    {
+      "title": "坐标、写入、初装与占用",
+      "ids": [
+        "3.06",
+        "3.07",
+        "3.08",
+        "3.09",
+        "3.10"
+      ],
+      "files": [
+        "evidence/03/space/results/report.json",
+        "evidence/03/space/results/diagnostics.json"
+      ]
+    },
+    {
+      "title": "接口、逻辑综合、实际输入与时钟",
+      "ids": [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15",
+        "3.16"
+      ],
+      "files": [
+        "evidence/03/contracts/results.json",
+        "evidence/03/logic-review.json",
+        "evidence/03/counter/clock-review.md"
+      ]
+    },
+    {
+      "title": "阵列、分类器与结构 NBT",
+      "ids": [
+        "3.17",
+        "3.18",
+        "3.19"
+      ],
+      "files": [
+        "evidence/04/results/verification.json",
+        "evidence/03/sorter/sorter-check.json",
+        "evidence/07/archive/README.md"
+      ]
+    },
+    {
+      "title": "布局、预算、选址和连接规则",
+      "ids": [
+        "4.01",
+        "4.02",
+        "4.03",
+        "4.04",
+        "4.05",
+        "4.06",
+        "4.07"
+      ],
+      "files": [
+        "evidence/04/README.md",
+        "evidence/04/results/cascade/physical-check.json"
+      ]
+    },
+    {
+      "title": "实测反馈、增量重算与规模校准",
+      "ids": [
+        "4.08",
+        "4.09",
+        "4.10",
+        "4.11"
+      ],
+      "files": [
+        "evidence/04/results/verification.json",
+        "evidence/04/results/costs.json",
+        "evidence/07/release/route/verification.json"
+      ]
+    },
+    {
+      "title": "独立副本、场地与玩家操作",
+      "ids": [
+        "5.01",
+        "5.02",
+        "5.03"
+      ],
+      "files": [
+        "evidence/05/world/README.md",
+        "evidence/05/history/relay/relay.json"
+      ]
+    },
+    {
+      "title": "十种测试体、缺测与交互调试",
+      "ids": [
+        "5.04",
+        "5.05"
+      ],
+      "files": [
+        "evidence/05/testbenches/release/review.json",
+        "evidence/05/testbenches/release/missing-records.json",
+        "evidence/05/debug/verification.json",
+        "evidence/02/ui/live-event-marker.png"
+      ]
+    },
+    {
+      "title": "回放、重跑、快照分支与传送",
+      "ids": [
+        "5.06",
+        "5.07",
+        "5.08",
+        "5.09",
+        "5.10"
+      ],
+      "files": [
+        "evidence/05/history/history.json",
+        "evidence/05/history/without-swap-l2.json",
+        "evidence/05/history/relay/relay.json"
+      ]
+    },
+    {
+      "title": "过滤、真实掉落、玩家参与和自然采样",
+      "ids": [
+        "5.11",
+        "5.12",
+        "5.13",
+        "5.14",
+        "5.15"
+      ],
+      "files": [
+        "evidence/03/sorter/README.md",
+        "evidence/05/farm/README.md",
+        "evidence/05/farm/report.json"
+      ]
+    },
+    {
+      "title": "分区投影、差异、材料和施工演练",
+      "ids": [
+        "6.01",
+        "6.02",
+        "6.03",
+        "6.04",
+        "6.05"
+      ],
+      "files": [
+        "evidence/06/ui/build-differences.png",
+        "evidence/06/ui/cross-nether.png",
+        "evidence/06/build/multipart/summary.json",
+        "evidence/06/build/rehearsal/receipt.json"
+      ]
+    },
+    {
+      "title": "权限、施工、断线和对账",
+      "ids": [
+        "6.06",
+        "6.07",
+        "6.08",
+        "6.09",
+        "6.10",
+        "6.11",
+        "6.12"
+      ],
+      "files": [
+        "evidence/06/build/README.md",
+        "evidence/06/build/server/recovery.json",
+        "evidence/06/build/connections/recheck/connections.json"
+      ]
+    },
+    {
+      "title": "原版生存交互和重载",
+      "ids": [
+        "6.13"
+      ],
+      "files": [
+        "evidence/06/vanilla/release/verification.json",
+        "evidence/06/vanilla/release/README.md"
+      ]
+    },
+    {
+      "title": "任务、四种工具入口与游戏授权",
+      "ids": [
+        "7.01",
+        "7.02",
+        "7.03",
+        "7.04",
+        "7.05"
+      ],
+      "files": [
+        "evidence/07/jobs/verification.json",
+        "evidence/07/jobs/first-violation.json",
+        "evidence/07/release/verification.json",
+        "evidence/06/build/scopes/bridge.json"
+      ]
+    },
+    {
+      "title": "标准库、语义检索、候选隔离和提升",
+      "ids": [
+        "7.06",
+        "7.07"
+      ],
+      "files": [
+        "evidence/07/library/release.json",
+        "evidence/07/library/semantic.json",
+        "evidence/07/archive/candidate/verification.json"
+      ]
+    },
+    {
+      "title": "受限修改、三类修复和助手入口",
+      "ids": [
+        "7.08",
+        "7.09",
+        "7.10",
+        "7.11"
+      ],
+      "files": [
+        "evidence/07/assistant/README.md",
+        "evidence/07/release/route/verification.json",
+        "evidence/07/release/implementation/verification.json",
+        "evidence/07/assistant/off/verification.json"
+      ]
+    },
+    {
+      "title": "多区域交换与离线复验",
+      "ids": [
+        "7.12",
+        "7.13"
+      ],
+      "files": [
+        "evidence/07/archive/results/archive-check.json",
+        "evidence/07/archive/release/comparison.json",
+        "evidence/07/archive/guest/verification.json"
+      ]
+    },
+    {
+      "title": "成品清单、依赖与解压复核",
+      "ids": [
+        "7.14"
+      ],
+      "files": [
+        "evidence/07/release/packaging.json",
+        "evidence/07/engine/install-check.json",
+        "evidence/07/release/README.md"
+      ]
+    }
+  ]
+}

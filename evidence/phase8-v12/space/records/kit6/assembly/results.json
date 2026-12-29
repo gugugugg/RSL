@@ -1,0 +1,7568 @@
+{
+  "summary": {
+    "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "minecraft": "26.4.1",
+    "status": "PASS",
+    "legacyProfile": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "cases": 97,
+    "poses": 96,
+    "roundTripCells": 384,
+    "failures": 0
+  },
+  "cases": [
+    {
+      "case": "unknown",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -3,
+            "y": 2,
+            "z": 1
+          },
+          "max": {
+            "x": -3,
+            "y": 2,
+            "z": 1
+          },
+          "runMin": {
+            "x": -3,
+            "y": 2,
+            "z": 1
+          },
+          "runMax": {
+            "x": -3,
+            "y": 2,
+            "z": 1
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-8db3a315-9a54-4a92-83ca-7c491cc889e4",
+      "designId": "design-29e6a154-d253-371a-b588-87c6397c83ac",
+      "resumed": true,
+      "readBack": true,
+      "pending": [
+        {
+          "part": "main",
+          "pos": {
+            "x": -3,
+            "y": 2,
+            "z": 1
+          },
+          "owner": "lamp",
+          "block": "minecraft:observer",
+          "state": {
+            "facing": "south",
+            "powered": "false"
+          },
+          "transform": {
+            "xAxis": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "offset": {
+              "x": -3,
+              "y": 2,
+              "z": 1
+            }
+          },
+          "unknown": true,
+          "message": "No block transform adapter for minecraft:observer",
+          "source": {
+            "file": "src/unknown.rsl",
+            "start": 98,
+            "end": 141,
+            "line": 7,
+            "column": 5,
+            "endLine": 7,
+            "endColumn": 48
+          },
+          "origin": {
+            "file": "src/unknown.rsl",
+            "line": 4,
+            "column": 19,
+            "start": 60,
+            "end": 71,
+            "path": "lamp",
+            "reason": "assign",
+            "chain": [
+              "lamp"
+            ]
+          },
+          "id": "requirement-f360fc45-29d0-3a22-b70c-6f6456caf4a1",
+          "operation": "transform",
+          "scope": "IMPLEMENTATION",
+          "instance": "lamp",
+          "rule": "UNSUPPORTED",
+          "status": "UNKNOWN",
+          "count": 1
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "earlyload",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "max": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "runMax": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-ecf452ce-bdbf-4ac9-b6c6-c967df02cff9",
+      "designId": "design-62c94f36-5ce6-3c57-9269-8858445fbdf6",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "itercart",
+      "expected": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 0,
+      "entities": 4,
+      "holders": 0,
+      "candidateId": "candidate-39005e6d-32ab-44fd-8116-44688ea28b01",
+      "designId": "design-7752c900-167b-3fa7-9fc5-b70ab949f53d",
+      "resumed": true,
+      "readBack": true,
+      "names": [
+        "roller[0]",
+        "roller[1]",
+        "roller[2]",
+        "roller[3]"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "aliascart",
+      "expected": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 0,
+      "entities": 1,
+      "holders": 0,
+      "candidateId": "candidate-f17eb553-ccdb-4862-996d-4d29c554f0c1",
+      "designId": "design-94df6493-43d5-39b6-98ff-d8e78ce8d414",
+      "resumed": true,
+      "readBack": true,
+      "names": [
+        "roller"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "autoanchor",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -9,
+            "y": 1,
+            "z": 0
+          },
+          "max": {
+            "x": -9,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": -9,
+            "y": 1,
+            "z": 0
+          },
+          "runMax": {
+            "x": -9,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-911b0841-2767-4222-b62a-1e35574058c5",
+      "designId": "design-d5614cf5-1d67-3c29-9d8d-8fceaefc0061",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "six",
+      "expected": 16,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          }
+        }
+      ],
+      "cells": 16,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-f6f85241-e2e1-4a45-83fa-08b6531b1f02",
+      "designId": "design-c33d671d-4deb-3802-bc05-96e23caed446",
+      "resumed": true,
+      "readBack": true,
+      "testbench": "Timing",
+      "initialContentsUnchanged": true,
+      "status": "PASS"
+    },
+    {
+      "case": "turn",
+      "expected": 4,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 7,
+            "y": -4,
+            "z": 0
+          },
+          "min": {
+            "x": -2,
+            "y": -1,
+            "z": -18
+          },
+          "max": {
+            "x": 5,
+            "y": 1,
+            "z": -12
+          },
+          "runMin": {
+            "x": -2,
+            "y": -1,
+            "z": -18
+          },
+          "runMax": {
+            "x": 5,
+            "y": 1,
+            "z": -12
+          }
+        }
+      ],
+      "cells": 4,
+      "entities": 1,
+      "holders": 0,
+      "candidateId": "candidate-eee3d660-5118-4071-8e8b-9eacf362263b",
+      "designId": "design-89173da2-0fce-38a7-9bd6-a861b5790bd1",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "axis",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 1,
+            "y": 2,
+            "z": 3
+          },
+          "max": {
+            "x": 1,
+            "y": 2,
+            "z": 3
+          },
+          "runMin": {
+            "x": 1,
+            "y": 2,
+            "z": 3
+          },
+          "runMax": {
+            "x": 1,
+            "y": 2,
+            "z": 3
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-0e1580e3-2dd1-4073-9c59-e0b878d005fb",
+      "designId": "design-d86a76c4-0ca6-329a-8e17-7895199d8d44",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "region",
+      "expected": 11,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -3,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 3,
+            "y": 2,
+            "z": 0
+          },
+          "runMin": {
+            "x": -3,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 3,
+            "y": 2,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 11,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-95ed8081-0750-438c-8ab1-03024d76ef54",
+      "designId": "design-5174b26b-5d3a-3f1a-9825-ef5cc4fd04a9",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "hole",
+      "expected": 3,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 3,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-97a944b4-df64-4f24-a15a-a47e77c4abd1",
+      "designId": "design-13d80a99-7013-3431-8e89-9c73bca1d4c8",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "lateral",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          },
+          "max": {
+            "x": -7,
+            "y": 1,
+            "z": 5
+          },
+          "runMin": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          },
+          "runMax": {
+            "x": -7,
+            "y": 1,
+            "z": 5
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-b260d827-a799-42a9-96c0-f4c4a42bc9fa",
+      "designId": "design-852f9da0-dabe-3bc3-ad2d-4dc0ee388c37",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "late",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          },
+          "max": {
+            "x": -7,
+            "y": 1,
+            "z": 5
+          },
+          "runMin": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          },
+          "runMax": {
+            "x": -7,
+            "y": 1,
+            "z": 5
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-e760c188-a3f5-47cd-b993-f5578ccf4f3e",
+      "designId": "design-6d8fab76-73d7-3bdb-9b89-94d9bfee0423",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "pairport",
+      "expected": 4,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": 0,
+            "y": 1,
+            "z": 1
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": 0,
+            "y": 1,
+            "z": 1
+          }
+        }
+      ],
+      "cells": 4,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-ad4bcb0b-ca0b-46a3-80d0-60d40387a6c5",
+      "designId": "design-ef1f6c14-084f-3969-8cbe-f9831db2bd1e",
+      "resumed": true,
+      "readBack": true,
+      "ports": [
+        {
+          "name": "direct",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 1
+          },
+          "face": "+X",
+          "owner": "b",
+          "readonly": false
+        },
+        {
+          "name": "pass",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": -1
+          },
+          "face": "-Z",
+          "owner": "c.contact",
+          "readonly": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "group",
+      "expected": 23,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 11,
+            "y": 64,
+            "z": 13
+          },
+          "max": {
+            "x": 11,
+            "y": 66,
+            "z": 22
+          },
+          "runMin": {
+            "x": 11,
+            "y": 64,
+            "z": 13
+          },
+          "runMax": {
+            "x": 11,
+            "y": 66,
+            "z": 22
+          }
+        }
+      ],
+      "cells": 23,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-52449f94-5722-47ef-871f-513eed04b560",
+      "designId": "design-530ff103-8ac9-3b3b-b2ac-5bcf87eff690",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "typed",
+      "expected": 4,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -2,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": -2,
+            "y": 0,
+            "z": 2
+          },
+          "runMin": {
+            "x": -2,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": -2,
+            "y": 0,
+            "z": 2
+          }
+        }
+      ],
+      "cells": 4,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-6c1841fe-48c9-443e-a1b8-6a7bd96dae5b",
+      "designId": "design-c08785d3-b3d4-3ec2-8751-9548bb4cd87e",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "patches",
+      "expected": 7,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 7,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-73527932-f367-4db3-9127-fec69f2ea587",
+      "designId": "design-3a5a294d-317a-309f-90d1-15b6a8939502",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "merged",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "max": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          },
+          "runMax": {
+            "x": -5,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-db587d20-66a3-45f7-ab0a-a107a68d33bd",
+      "designId": "design-cc651362-71fc-3255-94cf-0ec4427060c3",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "shared",
+      "expected": 3,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 3,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-ee4ba58b-bb6a-466c-b8c3-8bf1043949e9",
+      "designId": "design-adf7b5b4-10c1-3c4f-9e70-09bce43c8026",
+      "resumed": true,
+      "readBack": true,
+      "shared": {
+        "path": "",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "owners": [
+          "a",
+          "b"
+        ],
+        "sources": [
+          {
+            "block": {
+              "file": "src/shared.rsl",
+              "line": 4,
+              "column": 19,
+              "start": 61,
+              "end": 69,
+              "path": "a",
+              "reason": "assign",
+              "chain": [
+                "a"
+              ]
+            }
+          },
+          {
+            "block": {
+              "file": "src/shared.rsl",
+              "line": 4,
+              "column": 19,
+              "start": 61,
+              "end": 69,
+              "path": "b",
+              "reason": "assign",
+              "chain": [
+                "b"
+              ]
+            }
+          }
+        ],
+        "condition": "requirement-8ff4ed13-5260-3d49-81f1-f2a80968bf64",
+        "worldPos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "replacement",
+      "expected": 3,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 3,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-9878e2fa-1f7f-4b88-b83e-d296c84522a1",
+      "designId": "design-f5a58859-6845-352d-9965-17ddc94465c3",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "bound",
+      "expected": 10,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -7,
+            "y": 0,
+            "z": -2
+          },
+          "max": {
+            "x": -7,
+            "y": 1,
+            "z": 2
+          },
+          "runMin": {
+            "x": -7,
+            "y": 0,
+            "z": -2
+          },
+          "runMax": {
+            "x": -7,
+            "y": 1,
+            "z": 2
+          }
+        }
+      ],
+      "cells": 10,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-bcbc15c0-7e7d-41a2-8315-df82dfbf4790",
+      "designId": "design-6730c74f-9ad9-3bf9-8a66-891e5b409a82",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "cargo",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": 11,
+            "y": 1,
+            "z": 7
+          },
+          "runMin": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "runMax": {
+            "x": 11,
+            "y": 1,
+            "z": 7
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 4,
+      "holders": 2,
+      "candidateId": "candidate-3088a09a-0e8b-43d9-b6d3-a070b9483124",
+      "designId": "design-649da010-097f-387f-8054-949732e86999",
+      "resumed": true,
+      "readBack": true,
+      "keepExisting": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 0,
+            "z": 2
+          },
+          "slot": 24
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": -4,
+            "y": 0,
+            "z": 6
+          },
+          "slot": 24
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "tailcart",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": 11,
+            "y": 1,
+            "z": 7
+          },
+          "runMin": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "runMax": {
+            "x": 11,
+            "y": 1,
+            "z": 7
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 4,
+      "holders": 2,
+      "candidateId": "candidate-0b581c82-0798-4455-b055-89a1e4d2aea1",
+      "designId": "design-ce226649-63ca-3dd2-9d84-31cb5984bb73",
+      "resumed": true,
+      "readBack": true,
+      "keepExisting": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 0,
+            "z": 2
+          },
+          "slot": 24
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 4
+          },
+          "slot": 1,
+          "entity": "east.cart"
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": -4,
+            "y": 0,
+            "z": 6
+          },
+          "slot": 24
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": -2,
+            "y": 1,
+            "z": 6
+          },
+          "slot": 1,
+          "entity": "west.cart"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "dosing",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": -5,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-41eacf2f-fd71-4e56-97b0-43dff80970ec",
+      "designId": "design-7579306b-70b3-3154-bd0f-8af7dabb8aa5",
+      "resumed": true,
+      "readBack": true,
+      "testbench": "Dosing",
+      "initialContentsUnchanged": true,
+      "status": "PASS"
+    },
+    {
+      "case": "wagon",
+      "expected": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": -1,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 0,
+      "entities": 1,
+      "holders": 0,
+      "candidateId": "candidate-8ab67010-140c-4553-8d3b-52a36b1f1bc4",
+      "designId": "design-7c70f7f1-9eb4-314f-b640-b77c24df6b4b",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "halfopen",
+      "expected": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          },
+          "max": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          },
+          "runMin": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          },
+          "runMax": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          }
+        }
+      ],
+      "cells": 0,
+      "entities": 1,
+      "holders": 0,
+      "candidateId": "candidate-1fad4f10-2dc9-4fe7-84bc-e6e5b1c6a7c6",
+      "designId": "design-0a08e57f-a0c3-3c64-a780-d86492aa043c",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "motionpath",
+      "expected": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -4,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 2,
+            "z": 1
+          }
+        }
+      ],
+      "cells": 0,
+      "entities": 1,
+      "holders": 0,
+      "candidateId": "candidate-41a43fb3-a1f2-4a05-8797-4c71ba82c5c4",
+      "designId": "design-8f0e54bc-bdd5-37b4-899b-2cb530d9420f",
+      "resumed": true,
+      "readBack": true,
+      "spaceUsage": {
+        "main": {
+          "initial": {
+            "materials": {
+              "boxes": []
+            },
+            "air": {
+              "boxes": []
+            },
+            "min": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "max": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "fixedBounds": {
+              "boxes": []
+            }
+          },
+          "entities": [
+            {
+              "name": "runner",
+              "owner": "",
+              "min": [
+                -0.9900000095367432,
+                0.0,
+                1.0099999904632568
+              ],
+              "maxExclusive": [
+                -0.009999990463256836,
+                0.699999988079071,
+                1.9900000095367432
+              ],
+              "cells": {
+                "boxes": [
+                  {
+                    "lo": {
+                      "x": -1,
+                      "y": 0,
+                      "z": 1
+                    },
+                    "hi": {
+                      "x": -1,
+                      "y": 0,
+                      "z": 1
+                    }
+                  }
+                ]
+              },
+              "shape": "default",
+              "source": {
+                "file": "src/motionpath.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 49,
+                "end": 188,
+                "path": "runner",
+                "reason": "entity",
+                "chain": [
+                  "runner"
+                ]
+              },
+              "rail": "unbound"
+            }
+          ],
+          "transit": [
+            {
+              "kind": "travel",
+              "owner": "",
+              "name": "runner",
+              "cells": {
+                "boxes": [
+                  {
+                    "lo": {
+                      "x": -4,
+                      "y": 0,
+                      "z": 1
+                    },
+                    "hi": {
+                      "x": -1,
+                      "y": 1,
+                      "z": 1
+                    }
+                  }
+                ]
+              },
+              "source": {
+                "file": "src/motionpath.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 49,
+                "end": 188,
+                "path": "runner",
+                "reason": "entity",
+                "chain": [
+                  "runner"
+                ]
+              }
+            }
+          ],
+          "mechanical": [],
+          "clearance": [
+            {
+              "kind": "clearance",
+              "owner": "",
+              "name": "runner",
+              "cells": {
+                "boxes": [
+                  {
+                    "lo": {
+                      "x": -4,
+                      "y": 2,
+                      "z": 1
+                    },
+                    "hi": {
+                      "x": -1,
+                      "y": 2,
+                      "z": 1
+                    }
+                  }
+                ]
+              },
+              "source": {
+                "file": "src/motionpath.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 49,
+                "end": 188,
+                "path": "runner",
+                "reason": "entity",
+                "chain": [
+                  "runner"
+                ]
+              }
+            }
+          ],
+          "runMin": {
+            "x": -4,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 2,
+            "z": 1
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "motor",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-add5e03b-9b50-4c0f-831d-1aed2cdccabc",
+      "designId": "design-36794878-a9c0-3dfd-8c87-536132ea4046",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "mover",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-5415b129-0545-4b2b-913c-3e9935db6297",
+      "designId": "design-5ebbc8b7-f1ef-325d-b9b2-90dbd97ee9fa",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "four",
+      "expected": 6,
+      "parts": [
+        {
+          "id": "east",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "min": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "max": {
+            "x": 4,
+            "y": 2,
+            "z": 2
+          },
+          "runMin": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "runMax": {
+            "x": 4,
+            "y": 2,
+            "z": 2
+          }
+        },
+        {
+          "id": "south",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "id": "west",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "min": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "max": {
+            "x": 4,
+            "y": 2,
+            "z": 2
+          },
+          "runMin": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "runMax": {
+            "x": 4,
+            "y": 2,
+            "z": 2
+          }
+        },
+        {
+          "id": "north",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        }
+      ],
+      "cells": 6,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-7d5c9a2e-3d32-4c10-977b-29abc9e0cb29",
+      "designId": "design-f5e44d04-3748-3231-b621-2589b5318036",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "mapped",
+      "expected": 6,
+      "parts": [
+        {
+          "id": "hub",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": -10,
+            "y": 1,
+            "z": 0
+          },
+          "min": {
+            "x": -7,
+            "y": 2,
+            "z": -1
+          },
+          "max": {
+            "x": 14,
+            "y": 3,
+            "z": 0
+          },
+          "runMin": {
+            "x": -7,
+            "y": 2,
+            "z": -1
+          },
+          "runMax": {
+            "x": 14,
+            "y": 3,
+            "z": 0
+          }
+        },
+        {
+          "id": "south",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "id": "north",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        }
+      ],
+      "cells": 6,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-b9fca06f-5910-4d6a-8b87-2b1790f600fe",
+      "designId": "design-a47f00ea-e843-3931-a55f-a726d701e07a",
+      "resumed": true,
+      "readBack": true,
+      "ports": [
+        {
+          "name": "a",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "hub",
+          "pos": {
+            "x": -7,
+            "y": 3,
+            "z": -1
+          },
+          "face": "-Z",
+          "owner": "left.core.home.tx.track",
+          "readonly": false
+        },
+        {
+          "name": "b",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "hub",
+          "pos": {
+            "x": 14,
+            "y": 3,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right.core.home.tx.track",
+          "readonly": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "mappednet",
+      "expected": 24,
+      "parts": [
+        {
+          "id": "south",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "id": "north",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          },
+          "runMax": {
+            "x": -1,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "id": "hub",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": -10,
+            "y": 1,
+            "z": 0
+          },
+          "min": {
+            "x": -6,
+            "y": 2,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 3,
+            "z": 0
+          },
+          "runMin": {
+            "x": -6,
+            "y": 2,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 3,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 24,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-30050782-9a34-44b9-ade3-49ae4b13460a",
+      "designId": "design-62d0ba7c-7c19-3203-987a-0f866857f52d",
+      "resumed": true,
+      "readBack": true,
+      "ports": [
+        {
+          "name": "a",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "hub",
+          "pos": {
+            "x": -6,
+            "y": 3,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left.core.home.tx.track",
+          "readonly": false
+        },
+        {
+          "name": "b",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "hub",
+          "pos": {
+            "x": 4,
+            "y": 3,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right.core.home.tx.track",
+          "readonly": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "cascade16",
+      "expected": 32,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 15,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 15,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 32,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-0ed3f726-c941-4e1c-b745-ed35221f7a63",
+      "designId": "design-5296f788-df86-39ef-9891-4cab265ef5d8",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "exposed",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-4a8db401-bc3b-480b-95a2-99a66110e96f",
+      "designId": "design-3000c44f-2cf7-3643-8006-ed28c97f65c8",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "upright",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-9518d44a-6341-436b-86c3-2d91b9b07d49",
+      "designId": "design-73530e38-0a07-378f-98c0-f616e01f782c",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "map",
+      "expected": 2,
+      "parts": [
+        {
+          "id": "west",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "east",
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-21e584f6-a7df-4839-b9c5-065c6f6af5f6",
+      "designId": "design-b0e9aefc-2205-34f0-abd3-8b6cb771e3f7",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "policy",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-646bc582-a305-40ac-9567-8d4064f6cac3",
+      "designId": "design-8656d422-6576-33f7-8e63-5e4b27ab89ab",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "impl",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 0,
+      "candidateId": "candidate-1e9c5cca-8bbe-41ec-8536-8fd0b26474c6",
+      "designId": "design-d27d000e-d56c-3907-a2ab-73c47884473e",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "hold",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-15cd6a87-5579-4580-a700-efd7473658f8",
+      "designId": "design-c1646480-93cd-36c4-bb4b-8d8a0c9e3eab",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "relocate",
+      "expected": 1,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 1,
+      "entities": 0,
+      "holders": 1,
+      "candidateId": "candidate-d14f5428-564a-460c-8ac5-bc28d1f3dfb9",
+      "designId": "design-f1bf72b4-408d-3013-b6fe-21a51060f0cf",
+      "resumed": true,
+      "readBack": true,
+      "status": "PASS"
+    },
+    {
+      "case": "attached",
+      "expected": "structure/ATTACHED_BINDING",
+      "diagnostic": "ATTACHED_BINDING",
+      "stage": "structure",
+      "message": "src/attached.rsl:13:5: ATTACHED_BINDING main/0,0,0 a src/attached.rsl:4:19 与 b src/attached.rsl:8:19 被替换的一方仍有绑定、初装或空间保护",
+      "source": {
+        "file": "src/attached.rsl",
+        "start": 291,
+        "end": 331,
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 45
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "oldalias",
+      "expected": "structure/UNKNOWN_OR_PRIVATE",
+      "diagnostic": "UNKNOWN_OR_PRIVATE",
+      "stage": "structure",
+      "message": "src/oldalias.rsl:12:15: UNKNOWN_OR_PRIVATE: safe",
+      "source": {
+        "file": "src/oldalias.rsl",
+        "start": 264,
+        "end": 272,
+        "line": 12,
+        "column": 15,
+        "endLine": 12,
+        "endColumn": 23
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "oldparent",
+      "expected": "structure/OWNERSHIP",
+      "diagnostic": "OWNERSHIP",
+      "stage": "structure",
+      "message": "src/oldparent.rsl:12:5: OWNERSHIP: -5,1,0 属于 wrapper.safe，请通过有写权的实例装载",
+      "source": {
+        "file": "src/oldparent.rsl",
+        "start": 254,
+        "end": 311,
+        "line": 12,
+        "column": 5,
+        "endLine": 12,
+        "endColumn": 62
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "oldprivate",
+      "expected": "frontend/UNKNOWN_OR_PRIVATE",
+      "diagnostic": "UNKNOWN_OR_PRIVATE",
+      "stage": "frontend",
+      "message": "src/oldprivate.rsl:12:15: UNKNOWN_OR_PRIVATE: Keeper.safe 未声明或不可见",
+      "source": {
+        "file": "src/oldprivate.rsl",
+        "start": 264,
+        "end": 276,
+        "line": 12,
+        "column": 15,
+        "endLine": 12,
+        "endColumn": 27
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "colanchor",
+      "expected": "structure/DEFAULT_ANCHOR",
+      "diagnostic": "DEFAULT_ANCHOR",
+      "stage": "structure",
+      "message": "src/colanchor.rsl:4:5: DEFAULT_ANCHOR a, b 缺少唯一的 default anchor",
+      "source": {
+        "file": "src/colanchor.rsl",
+        "start": 46,
+        "end": 67,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 26
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "dbanchor",
+      "expected": "structure/MULTIPLE_DEFAULT_ANCHORS",
+      "diagnostic": "MULTIPLE_DEFAULT_ANCHORS",
+      "stage": "structure",
+      "message": "src/dbanchor.rsl:5:5: MULTIPLE_DEFAULT_ANCHORS: a 与 b",
+      "source": {
+        "file": "src/dbanchor.rsl",
+        "start": 80,
+        "end": 109,
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 34
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "repanchor",
+      "expected": "frontend/DUPLICATE",
+      "diagnostic": "DUPLICATE",
+      "stage": "frontend",
+      "message": "src/repanchor.rsl:5:5: DUPLICATE: a 已在 src/repanchor.rsl:4:5 声明",
+      "source": {
+        "file": "src/repanchor.rsl",
+        "start": 72,
+        "end": 93,
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 26
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "negative",
+      "expected": "structure/ORIENTATION",
+      "diagnostic": "ORIENTATION",
+      "stage": "structure",
+      "message": "src/negative.rsl:4:21: ORIENTATION: q Up and forward must be perpendicular",
+      "source": {
+        "file": "src/negative.rsl",
+        "start": 86,
+        "end": 130,
+        "line": 4,
+        "column": 21,
+        "endLine": 4,
+        "endColumn": 65
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "zero",
+      "expected": "structure/SOURCE_ERROR/Size",
+      "diagnostic": "SOURCE_ERROR",
+      "stage": "structure",
+      "message": "src/zero.rsl:3:28: Invalid operands for Size must be positive: [Pos[x=0, y=0, z=1]]",
+      "source": {
+        "file": "src/zero.rsl",
+        "start": 52,
+        "end": 63,
+        "line": 3,
+        "column": 28,
+        "endLine": 3,
+        "endColumn": 39
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "badstep",
+      "expected": "structure/SOURCE_ERROR/step",
+      "diagnostic": "SOURCE_ERROR",
+      "stage": "structure",
+      "message": "src/badstep.rsl:4:18: Range step must be nonzero and point toward the end（降序范围需指定负步长）",
+      "source": {
+        "file": "src/badstep.rsl",
+        "start": 62,
+        "end": 76,
+        "line": 4,
+        "column": 18,
+        "endLine": 4,
+        "endColumn": 32
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "badpos",
+      "expected": "frontend/OPERATOR",
+      "diagnostic": "OPERATOR",
+      "stage": "frontend",
+      "message": "src/badpos.rsl:8:22: OPERATOR: 不支持 Pos + Pos",
+      "source": {
+        "file": "src/badpos.rsl",
+        "start": 218,
+        "end": 242,
+        "line": 8,
+        "column": 22,
+        "endLine": 8,
+        "endColumn": 46
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "gate",
+      "expected": "layout/NO_SOLUTION",
+      "diagnostic": "NO_SOLUTION",
+      "stage": "layout",
+      "message": "src/gate.rsl:4:1: NO_SOLUTION: tip requires -1,0,0..-1,0,0 outside 0,0,0..0,0,0",
+      "source": {
+        "file": "src/gate.rsl",
+        "start": 64,
+        "end": 209,
+        "line": 4,
+        "column": 1,
+        "endLine": 8,
+        "endColumn": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "fixedgate",
+      "expected": "layout/NO_SOLUTION",
+      "diagnostic": "NO_SOLUTION",
+      "stage": "layout",
+      "message": "src/fixedgate.rsl:4:1: NO_SOLUTION: tip requires -1,0,0..-1,0,0 outside 0,0,0..0,0,0",
+      "source": {
+        "file": "src/fixedgate.rsl",
+        "start": 64,
+        "end": 226,
+        "line": 4,
+        "column": 1,
+        "endLine": 8,
+        "endColumn": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "cycle",
+      "expected": "structure/RECURSION",
+      "diagnostic": "RECURSION",
+      "stage": "structure",
+      "message": "src/cycle.rsl:3:24: RECURSION: verification.rig.PulseRack -> verification.rig.Nest -> verification.rig.Nest",
+      "source": {
+        "file": "src/cycle.rsl",
+        "start": 48,
+        "end": 54,
+        "line": 3,
+        "column": 24,
+        "endLine": 3,
+        "endColumn": 30
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "foreign",
+      "expected": "structure/OWNERSHIP",
+      "diagnostic": "OWNERSHIP",
+      "stage": "structure",
+      "message": "src/foreign.rsl:6:5: OWNERSHIP: 0,0,0 属于 bin，请通过有写权的实例装载",
+      "source": {
+        "file": "src/foreign.rsl",
+        "start": 123,
+        "end": 172,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 54
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "readarea",
+      "expected": "frontend/READONLY",
+      "diagnostic": "READONLY",
+      "stage": "frontend",
+      "message": "src/readarea.rsl:7:15: READONLY: 只读对象不能预装库存",
+      "source": {
+        "file": "src/readarea.rsl",
+        "start": 191,
+        "end": 198,
+        "line": 7,
+        "column": 15,
+        "endLine": 7,
+        "endColumn": 22
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "early",
+      "expected": "frontend/EARLY_SIZE",
+      "diagnostic": "EARLY_SIZE",
+      "stage": "frontend",
+      "message": "src/early.rsl:9:18: EARLY_SIZE: 布局前不能读取未确定的尺寸",
+      "source": {
+        "file": "src/early.rsl",
+        "start": 246,
+        "end": 256,
+        "line": 9,
+        "column": 18,
+        "endLine": 9,
+        "endColumn": 28
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "repeat",
+      "expected": "structure/CONFLICT",
+      "diagnostic": "CONFLICT",
+      "stage": "structure",
+      "message": "src/repeat.rsl:6:5: CONFLICT: main/-4,0,0 verification.rig.PulseRack 与 src/repeat.rsl:5:24 verification.rig.PulseRack 冲突",
+      "source": {
+        "file": "src/repeat.rsl",
+        "start": 106,
+        "end": 129,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 28
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "airvs",
+      "expected": "structure/CONFLICT",
+      "diagnostic": "CONFLICT",
+      "stage": "structure",
+      "message": "src/airvs.rsl:6:5: CONFLICT: main/-5,1,0 verification.rig.PulseRack 与 src/airvs.rsl:3:17 first 冲突",
+      "source": {
+        "file": "src/airvs.rsl",
+        "start": 122,
+        "end": 145,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 28
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "barrelshares",
+      "expected": "structure/UNSHAREABLE",
+      "diagnostic": "UNSHAREABLE",
+      "stage": "structure",
+      "message": "src/barrelshares.rsl:9:5: UNSHAREABLE main/0,0,0 a src/barrelshares.rsl:4:19 与 b src/barrelshares.rsl:4:19 必须为无独立身份且状态一致的静态格",
+      "source": {
+        "file": "src/barrelshares.rsl",
+        "start": 158,
+        "end": 196,
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 43
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "cover",
+      "expected": "structure/ATTACHED_INVENTORY",
+      "diagnostic": "ATTACHED_INVENTORY",
+      "stage": "structure",
+      "message": "src/cover.rsl:7:5: ATTACHED_INVENTORY: main/2,1,0 已在 src/cover.rsl:6:5 预装库存。整体替换须先撤去原装载，当前不支持自动改绑",
+      "source": {
+        "file": "src/cover.rsl",
+        "start": 170,
+        "end": 221,
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 56
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "boundclear",
+      "expected": "structure/ATTACHED_INVENTORY",
+      "diagnostic": "ATTACHED_INVENTORY",
+      "stage": "structure",
+      "message": "src/boundclear.rsl:7:5: ATTACHED_INVENTORY: main/3,0,0 已在 src/boundclear.rsl:6:5 预装库存。整体替换须先撤去原装载，当前不支持自动改绑",
+      "source": {
+        "file": "src/boundclear.rsl",
+        "start": 167,
+        "end": 203,
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 41
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "coincident",
+      "expected": "structure/CONFLICT",
+      "diagnostic": "CONFLICT",
+      "stage": "structure",
+      "message": "src/coincident.rsl:9:5: CONFLICT main/0,0,0 a src/coincident.rsl:4:19 与 b src/coincident.rsl:4:19 未声明共享或替换",
+      "source": {
+        "file": "src/coincident.rsl",
+        "start": 157,
+        "end": 195,
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 43
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "duplicate",
+      "expected": "structure/DUPLICATE_SLOT",
+      "diagnostic": "DUPLICATE_SLOT",
+      "stage": "structure",
+      "message": "src/duplicate.rsl:14:9: DUPLICATE_SLOT: east.cart slot 3 在 src/duplicate.rsl:13:9 已赋值",
+      "source": {
+        "file": "src/duplicate.rsl",
+        "start": 398,
+        "end": 430,
+        "line": 14,
+        "column": 9,
+        "endLine": 14,
+        "endColumn": 41
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "badcount",
+      "expected": "structure/INVENTORY_RANGE",
+      "diagnostic": "INVENTORY_RANGE",
+      "stage": "structure",
+      "message": "src/badcount.rsl:5:5: INVENTORY_RANGE: ItemStack minecraft:stone count 9 exceeds applicable stack range 1..7",
+      "source": {
+        "file": "src/badcount.rsl",
+        "start": 75,
+        "end": 124,
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 54
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "badcapacity",
+      "expected": "structure/INVENTORY_RANGE",
+      "diagnostic": "INVENTORY_RANGE",
+      "stage": "structure",
+      "message": "src/badcapacity.rsl:13:9: INVENTORY_RANGE: east.cart slot 5 超出 0..4",
+      "source": {
+        "file": "src/badcapacity.rsl",
+        "start": 373,
+        "end": 389,
+        "line": 13,
+        "column": 9,
+        "endLine": 13,
+        "endColumn": 25
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "badtype",
+      "expected": "structure/INVENTORY_RANGE",
+      "diagnostic": "INVENTORY_RANGE",
+      "stage": "structure",
+      "message": "src/badtype.rsl:7:9: INVENTORY_RANGE: main/1,0,0 slot 1: minecraft:furnace slot 1 cannot accept minecraft:stone ×9",
+      "source": {
+        "file": "src/badtype.rsl",
+        "start": 163,
+        "end": 179,
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "naked",
+      "expected": "structure/ENTITY_ITEM",
+      "diagnostic": "ENTITY_ITEM",
+      "stage": "structure",
+      "message": "src/naked.rsl:16:5: ENTITY_ITEM: 请为掉落物提供 item = stack(...)",
+      "source": {
+        "file": "src/naked.rsl",
+        "start": 441,
+        "end": 495,
+        "line": 16,
+        "column": 5,
+        "endLine": 16,
+        "endColumn": 59
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "marked",
+      "expected": "structure/SHAPE",
+      "diagnostic": "SHAPE",
+      "stage": "structure",
+      "message": "src/marked.rsl:3:21: SHAPE: 未适配实体需要声明 width 与 height",
+      "source": {
+        "file": "src/marked.rsl",
+        "start": 45,
+        "end": 95,
+        "line": 3,
+        "column": 21,
+        "endLine": 3,
+        "endColumn": 71
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "fluidbad",
+      "expected": "structure/RESOURCE",
+      "diagnostic": "RESOURCE",
+      "stage": "structure",
+      "message": "src/fluidbad.rsl:3:53: RESOURCE: Fluid 未知流体 minecraft:stone",
+      "source": {
+        "file": "src/fluidbad.rsl",
+        "start": 77,
+        "end": 90,
+        "line": 3,
+        "column": 53,
+        "endLine": 3,
+        "endColumn": 66
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "biomebad",
+      "expected": "structure/RESOURCE",
+      "diagnostic": "RESOURCE",
+      "stage": "structure",
+      "message": "src/biomebad.rsl:3:88: RESOURCE: Biome 未知生物群系 minecraft:stone",
+      "source": {
+        "file": "src/biomebad.rsl",
+        "start": 112,
+        "end": 122,
+        "line": 3,
+        "column": 88,
+        "endLine": 3,
+        "endColumn": 98
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "blockbad",
+      "expected": "structure/RESOURCE",
+      "diagnostic": "RESOURCE",
+      "stage": "structure",
+      "message": "src/blockbad.rsl:3:68: RESOURCE: BlockEntity Unknown property of minecraft:stone: facing",
+      "source": {
+        "file": "src/blockbad.rsl",
+        "start": 92,
+        "end": 110,
+        "line": 3,
+        "column": 68,
+        "endLine": 3,
+        "endColumn": 86
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "wrongkind",
+      "expected": "frontend/RESOURCE",
+      "diagnostic": "RESOURCE",
+      "stage": "frontend",
+      "message": "src/wrongkind.rsl:3:49: RESOURCE: block 不能使用 Item 资源",
+      "source": {
+        "file": "src/wrongkind.rsl",
+        "start": 73,
+        "end": 77,
+        "line": 3,
+        "column": 49,
+        "endLine": 3,
+        "endColumn": 53
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "overrun",
+      "expected": "structure/MOTION_BOUNDS",
+      "diagnostic": "MOTION_BOUNDS",
+      "stage": "structure",
+      "message": "src/overrun.rsl:3:1: MOTION_BOUNDS:  main/1,0,0 超出运行边界 Pos[x=1, y=1, z=1]",
+      "source": {
+        "file": "src/overrun.rsl",
+        "start": 25,
+        "end": 119,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "dust",
+      "expected": "layout/MOTION_CONFLICT",
+      "diagnostic": "MOTION_CONFLICT",
+      "stage": "layout",
+      "message": "src/dust.rsl:4:25: MOTION_CONFLICT main/1,0,0  minecraft:piston 与  minecraft:redstone_wire src/dust.rsl:5:19 空间冲突",
+      "source": {
+        "file": "src/dust.rsl",
+        "start": 69,
+        "end": 78,
+        "line": 4,
+        "column": 25,
+        "endLine": 4,
+        "endColumn": 34
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "cartwall",
+      "expected": "layout/ENTITY_COLLISION",
+      "diagnostic": "ENTITY_COLLISION",
+      "stage": "layout",
+      "message": "src/cartwall.rsl:4:5: ENTITY_COLLISION main/-1,0,1  runner 与  minecraft:stone src/cartwall.rsl:6:20 空间冲突",
+      "source": {
+        "file": "src/cartwall.rsl",
+        "start": 49,
+        "end": 188,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 144
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "blocked",
+      "expected": "layout/MOTION_CONFLICT",
+      "diagnostic": "MOTION_CONFLICT",
+      "stage": "layout",
+      "message": "src/blocked.rsl:4:5: MOTION_CONFLICT main/-4,0,1  runner 与  minecraft:stone src/blocked.rsl:6:20 空间冲突",
+      "source": {
+        "file": "src/blocked.rsl",
+        "start": 49,
+        "end": 188,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 144
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "clearance",
+      "expected": "layout/CLEARANCE",
+      "diagnostic": "CLEARANCE",
+      "stage": "layout",
+      "message": "src/clearance.rsl:4:5: CLEARANCE main/-4,2,1  runner 与  minecraft:stone src/clearance.rsl:6:20 空间冲突",
+      "source": {
+        "file": "src/clearance.rsl",
+        "start": 49,
+        "end": 188,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 144
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "motornone",
+      "expected": "layout/MOTION_CONFLICT",
+      "diagnostic": "MOTION_CONFLICT",
+      "stage": "layout",
+      "message": "src/motornone.rsl:4:25: MOTION_CONFLICT main/1,0,0 second minecraft:piston 与 first minecraft:piston src/motornone.rsl:4:25 空间冲突",
+      "source": {
+        "file": "src/motornone.rsl",
+        "start": 65,
+        "end": 74,
+        "line": 4,
+        "column": 25,
+        "endLine": 4,
+        "endColumn": 34
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "motorfalse",
+      "expected": "structure/SHARING_GUARD",
+      "diagnostic": "SHARING_GUARD",
+      "stage": "structure",
+      "message": "src/motorfalse.rsl:9:60: SHARING_GUARD: 互斥条件为假",
+      "source": {
+        "file": "src/motorfalse.rsl",
+        "start": 254,
+        "end": 259,
+        "line": 9,
+        "column": 60,
+        "endLine": 9,
+        "endColumn": 65
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "bedbad",
+      "expected": "physical/PARTNER",
+      "diagnostic": "PARTNER",
+      "stage": "physical",
+      "message": "src/bedbad.rsl:6:25: PARTNER main 11,65,22 minecraft:red_bed Missing matching half at 11,65,21",
+      "source": {
+        "file": "src/bedbad.rsl",
+        "start": 137,
+        "end": 147,
+        "line": 6,
+        "column": 25,
+        "endLine": 6,
+        "endColumn": 35
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "doorbad",
+      "expected": "physical/PARTNER",
+      "diagnostic": "PARTNER",
+      "stage": "physical",
+      "message": "src/doorbad.rsl:16:25: PARTNER main 11,65,15 minecraft:oak_door Incompatible facing at 11,66,15",
+      "source": {
+        "file": "src/doorbad.rsl",
+        "start": 725,
+        "end": 736,
+        "line": 16,
+        "column": 25,
+        "endLine": 16,
+        "endColumn": 36
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "pistonbad",
+      "expected": "physical/PARTNER",
+      "diagnostic": "PARTNER",
+      "stage": "physical",
+      "message": "src/pistonbad.rsl:11:25: PARTNER main 11,65,18 minecraft:sticky_piston An extended piston needs a matching head and base at 11,66,18",
+      "source": {
+        "file": "src/pistonbad.rsl",
+        "start": 401,
+        "end": 417,
+        "line": 11,
+        "column": 25,
+        "endLine": 11,
+        "endColumn": 41
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "chestbad",
+      "expected": "physical/PARTNER",
+      "diagnostic": "PARTNER",
+      "stage": "physical",
+      "message": "src/chestbad.rsl:13:25: PARTNER main 11,65,17 minecraft:chest Missing paired chest at 11,65,18",
+      "source": {
+        "file": "src/chestbad.rsl",
+        "start": 539,
+        "end": 547,
+        "line": 13,
+        "column": 25,
+        "endLine": 13,
+        "endColumn": 33
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "railbad",
+      "expected": "physical/SUPPORT",
+      "diagnostic": "SUPPORT",
+      "stage": "physical",
+      "message": "src/railbad.rsl:8:25: SUPPORT main 11,65,20 minecraft:rail minecraft:stone_slab has no support face at 11,65,19",
+      "source": {
+        "file": "src/railbad.rsl",
+        "start": 265,
+        "end": 272,
+        "line": 8,
+        "column": 25,
+        "endLine": 8,
+        "endColumn": 32
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "supportbad",
+      "expected": "physical/SUPPORT",
+      "diagnostic": "SUPPORT",
+      "stage": "physical",
+      "message": "src/supportbad.rsl:5:19: SUPPORT main -7,1,5 minecraft:repeater minecraft:stone_slab has no support face at -7,0,5",
+      "source": {
+        "file": "src/supportbad.rsl",
+        "start": 113,
+        "end": 147,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 53
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "partnet",
+      "expected": "structure/CROSS_PART",
+      "diagnostic": "CROSS_PART",
+      "stage": "structure",
+      "message": "src/partnet.rsl:43:5: CROSS_PART 不同分区之间需要显式物理连接器",
+      "source": {
+        "file": "src/partnet.rsl",
+        "start": 1072,
+        "end": 1109,
+        "line": 43,
+        "column": 5,
+        "endLine": 43,
+        "endColumn": 42
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "dimension",
+      "expected": "structure/PART_DIMENSION",
+      "diagnostic": "PART_DIMENSION",
+      "stage": "structure",
+      "message": "src/dimension.rsl:33:9: PART_DIMENSION: local minecraft:overworld 不能并入 hub minecraft:the_nether",
+      "source": {
+        "file": "src/dimension.rsl",
+        "start": 807,
+        "end": 856,
+        "line": 33,
+        "column": 9,
+        "endLine": 33,
+        "endColumn": 58
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "unmapped",
+      "expected": "structure/PART_MAPPING",
+      "diagnostic": "PART_MAPPING",
+      "stage": "structure",
+      "message": "src/unmapped.rsl:32:5: PART_MAPPING: 缺少分区 [far]",
+      "source": {
+        "file": "src/unmapped.rsl",
+        "start": 773,
+        "end": 865,
+        "line": 32,
+        "column": 5,
+        "endLine": 34,
+        "endColumn": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "repeated",
+      "expected": "frontend/DUPLICATE",
+      "diagnostic": "DUPLICATE",
+      "stage": "frontend",
+      "message": "src/repeated.rsl:35:9: DUPLICATE: 重复映射分区 far",
+      "source": {
+        "file": "src/repeated.rsl",
+        "start": 889,
+        "end": 892,
+        "line": 35,
+        "column": 9,
+        "endLine": 35,
+        "endColumn": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "namecollision",
+      "expected": "frontend/DUPLICATE",
+      "diagnostic": "DUPLICATE",
+      "stage": "frontend",
+      "message": "src/namecollision.rsl:38:16: DUPLICATE: south 已在 src/namecollision.rsl:34:16 声明",
+      "source": {
+        "file": "src/namecollision.rsl",
+        "start": 980,
+        "end": 985,
+        "line": 38,
+        "column": 16,
+        "endLine": 38,
+        "endColumn": 21
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "privatepart",
+      "expected": "structure/PART_REQUIRED",
+      "diagnostic": "PART_REQUIRED",
+      "stage": "structure",
+      "message": "src/privatepart.rsl:5:5: PART_REQUIRED: 本层已有显式分区，实物须放入目标 part",
+      "source": {
+        "file": "src/privatepart.rsl",
+        "start": 105,
+        "end": 125,
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "cascade",
+      "expected": "structure/BOUNDS/15,0,0",
+      "diagnostic": "BOUNDS",
+      "stage": "structure",
+      "message": "src/cascade.rsl:25:1: BOUNDS:  main/15,0,0 outside Pos[x=15, y=2, z=1]",
+      "source": {
+        "file": "src/cascade.rsl",
+        "start": 663,
+        "end": 1017,
+        "line": 25,
+        "column": 1,
+        "endLine": 35,
+        "endColumn": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "private",
+      "expected": "layout/PRIVATE",
+      "diagnostic": "PRIVATE",
+      "stage": "layout",
+      "message": "src/private.rsl:9:5: PRIVATE: 0,1,0 属于封装实例 box.mask，请通过公开端口连接或转出",
+      "source": {
+        "file": "src/private.rsl",
+        "start": 167,
+        "end": 214,
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 52
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "face",
+      "expected": "physical/ORIENTATION",
+      "diagnostic": "ORIENTATION",
+      "stage": "physical",
+      "message": "src/face.rsl:15:5: ORIENTATION line main/0,0,1 Unsupported orientation for minecraft:redstone_wire with local up +Z",
+      "source": {
+        "file": "src/face.rsl",
+        "start": 424,
+        "end": 469,
+        "line": 15,
+        "column": 5,
+        "endLine": 15,
+        "endColumn": 50
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "holder",
+      "expected": "structure/ATTACHED_INVENTORY",
+      "diagnostic": "ATTACHED_INVENTORY",
+      "stage": "structure",
+      "message": "src/holder.rsl:7:5: ATTACHED_INVENTORY: main/0,0,0 已在 src/holder.rsl:6:5 预装库存。整体替换须先撤去原装载，当前不支持自动改绑",
+      "source": {
+        "file": "src/holder.rsl",
+        "start": 137,
+        "end": 168,
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 36
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "used",
+      "expected": "structure/PART_MAPPING",
+      "diagnostic": "PART_MAPPING",
+      "stage": "structure",
+      "message": "src/used.rsl:8:5: PART_MAPPING: 多分区实例不能使用整体定位。请用 parts 分别映射 [home, away]",
+      "source": {
+        "file": "src/used.rsl",
+        "start": 183,
+        "end": 218,
+        "line": 8,
+        "column": 5,
+        "endLine": 8,
+        "endColumn": 40
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "lateral:Holder",
+      "expected": "physical/ORIENTATION",
+      "diagnostic": "ORIENTATION",
+      "stage": "physical",
+      "message": "src/lateral.rsl:8:5: ORIENTATION plank main/0,0,1 Unsupported orientation for minecraft:repeater with local up +Z",
+      "source": {
+        "file": "src/lateral.rsl",
+        "start": 147,
+        "end": 190,
+        "line": 8,
+        "column": 5,
+        "endLine": 8,
+        "endColumn": 48
+      },
+      "status": "PASS"
+    }
+  ],
+  "orientations": [
+    {
+      "path": "arm0.leaf",
+      "up": "+X",
+      "forward": "+Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -15,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -13.5,
+        9.25,
+        -1.5
+      ],
+      "velocity": [
+        -2.0,
+        -1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        78.25,
+        32.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm1.leaf",
+      "up": "+X",
+      "forward": "+Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -47,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -45.5,
+        9.25,
+        -27.5
+      ],
+      "velocity": [
+        -2.0,
+        -1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        78.25,
+        64.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm2.leaf",
+      "up": "+X",
+      "forward": "+Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -65,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -65.5,
+        9.25,
+        -1.5
+      ],
+      "velocity": [
+        2.0,
+        -1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        78.25,
+        84.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm3.leaf",
+      "up": "+X",
+      "forward": "+Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -111,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -109.5,
+        3.75,
+        -1.5
+      ],
+      "velocity": [
+        -2.0,
+        1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        72.75,
+        128.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm4.leaf",
+      "up": "+X",
+      "forward": "-Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -143,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -141.5,
+        3.75,
+        -27.5
+      ],
+      "velocity": [
+        -2.0,
+        1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        72.75,
+        160.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm5.leaf",
+      "up": "+X",
+      "forward": "-Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -175,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -173.5,
+        3.75,
+        -1.5
+      ],
+      "velocity": [
+        -2.0,
+        1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        72.75,
+        192.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm6.leaf",
+      "up": "+X",
+      "forward": "-Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -193,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -193.5,
+        3.75,
+        -27.5
+      ],
+      "velocity": [
+        2.0,
+        1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        72.75,
+        212.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm7.leaf",
+      "up": "+X",
+      "forward": "-Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -239,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -237.5,
+        9.25,
+        -27.5
+      ],
+      "velocity": [
+        -2.0,
+        -1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        78.25,
+        256.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm8.leaf",
+      "up": "+X",
+      "forward": "+Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -271,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -269.5,
+        -6.5,
+        -11.75
+      ],
+      "velocity": [
+        -2.0,
+        3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        62.5,
+        288.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm9.leaf",
+      "up": "+X",
+      "forward": "+Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -303,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -301.5,
+        19.5,
+        -11.75
+      ],
+      "velocity": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        88.5,
+        320.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm10.leaf",
+      "up": "+X",
+      "forward": "+Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -321,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -321.5,
+        -6.5,
+        -11.75
+      ],
+      "velocity": [
+        2.0,
+        3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        62.5,
+        340.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm11.leaf",
+      "up": "+X",
+      "forward": "+Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -367,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -365.5,
+        -6.5,
+        -17.25
+      ],
+      "velocity": [
+        -2.0,
+        3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        62.5,
+        384.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm12.leaf",
+      "up": "+X",
+      "forward": "-Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -399,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -397.5,
+        19.5,
+        -17.25
+      ],
+      "velocity": [
+        -2.0,
+        -3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        88.5,
+        416.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm13.leaf",
+      "up": "+X",
+      "forward": "-Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -431,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -429.5,
+        -6.5,
+        -17.25
+      ],
+      "velocity": [
+        -2.0,
+        3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        62.5,
+        448.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm14.leaf",
+      "up": "+X",
+      "forward": "-Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -449,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -449.5,
+        19.5,
+        -17.25
+      ],
+      "velocity": [
+        2.0,
+        -3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        88.5,
+        468.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm15.leaf",
+      "up": "+X",
+      "forward": "-Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -495,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -493.5,
+        19.5,
+        -11.75
+      ],
+      "velocity": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        88.5,
+        512.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm16.leaf",
+      "up": "-X",
+      "forward": "+Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -513,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -513.5,
+        9.25,
+        -27.5
+      ],
+      "velocity": [
+        2.0,
+        -1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        78.25,
+        532.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm17.leaf",
+      "up": "-X",
+      "forward": "+Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -545,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -545.5,
+        9.25,
+        -1.5
+      ],
+      "velocity": [
+        2.0,
+        -1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        78.25,
+        564.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm18.leaf",
+      "up": "-X",
+      "forward": "+Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -591,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -589.5,
+        9.25,
+        -27.5
+      ],
+      "velocity": [
+        -2.0,
+        -1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        78.25,
+        608.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm19.leaf",
+      "up": "-X",
+      "forward": "+Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -609,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -609.5,
+        3.75,
+        -27.5
+      ],
+      "velocity": [
+        2.0,
+        1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        72.75,
+        628.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm20.leaf",
+      "up": "-X",
+      "forward": "-Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -641,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -641.5,
+        3.75,
+        -1.5
+      ],
+      "velocity": [
+        2.0,
+        1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        72.75,
+        660.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm21.leaf",
+      "up": "-X",
+      "forward": "-Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -673,
+          "y": 6,
+          "z": -23
+        }
+      },
+      "point": [
+        -673.5,
+        3.75,
+        -27.5
+      ],
+      "velocity": [
+        2.0,
+        1.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        72.75,
+        692.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm22.leaf",
+      "up": "-X",
+      "forward": "-Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -719,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -717.5,
+        3.75,
+        -1.5
+      ],
+      "velocity": [
+        -2.0,
+        1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        72.75,
+        736.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm23.leaf",
+      "up": "-X",
+      "forward": "-Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -737,
+          "y": 6,
+          "z": -7
+        }
+      },
+      "point": [
+        -737.5,
+        9.25,
+        -1.5
+      ],
+      "velocity": [
+        2.0,
+        -1.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        78.25,
+        756.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm24.leaf",
+      "up": "-X",
+      "forward": "+Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -769,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -769.5,
+        19.5,
+        -11.75
+      ],
+      "velocity": [
+        2.0,
+        -3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        88.5,
+        788.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm25.leaf",
+      "up": "-X",
+      "forward": "+Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -801,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -801.5,
+        -6.5,
+        -11.75
+      ],
+      "velocity": [
+        2.0,
+        3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        62.5,
+        820.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm26.leaf",
+      "up": "-X",
+      "forward": "+Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -847,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -845.5,
+        19.5,
+        -11.75
+      ],
+      "velocity": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        88.5,
+        864.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm27.leaf",
+      "up": "-X",
+      "forward": "+Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -865,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -865.5,
+        19.5,
+        -17.25
+      ],
+      "velocity": [
+        2.0,
+        -3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        88.5,
+        884.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm28.leaf",
+      "up": "-X",
+      "forward": "-Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -897,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -897.5,
+        -6.5,
+        -17.25
+      ],
+      "velocity": [
+        2.0,
+        3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        62.5,
+        916.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm29.leaf",
+      "up": "-X",
+      "forward": "-Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -929,
+          "y": 14,
+          "z": -15
+        }
+      },
+      "point": [
+        -929.5,
+        19.5,
+        -17.25
+      ],
+      "velocity": [
+        2.0,
+        -3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        88.5,
+        948.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm30.leaf",
+      "up": "-X",
+      "forward": "-Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -975,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -973.5,
+        -6.5,
+        -17.25
+      ],
+      "velocity": [
+        -2.0,
+        3.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        62.5,
+        992.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm31.leaf",
+      "up": "-X",
+      "forward": "-Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -993,
+          "y": -2,
+          "z": -15
+        }
+      },
+      "point": [
+        -993.5,
+        -6.5,
+        -11.75
+      ],
+      "velocity": [
+        2.0,
+        3.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        62.5,
+        1012.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm32.leaf",
+      "up": "+Y",
+      "forward": "+X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1032,
+          "y": -1,
+          "z": -23
+        }
+      },
+      "point": [
+        -1028.75,
+        0.5,
+        -27.5
+      ],
+      "velocity": [
+        -1.0,
+        -2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        69.5,
+        1047.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm33.leaf",
+      "up": "+Y",
+      "forward": "+X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1064,
+          "y": -1,
+          "z": -7
+        }
+      },
+      "point": [
+        -1060.75,
+        0.5,
+        -1.5
+      ],
+      "velocity": [
+        -1.0,
+        -2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        69.5,
+        1079.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm34.leaf",
+      "up": "+Y",
+      "forward": "+X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1096,
+          "y": 13,
+          "z": -23
+        }
+      },
+      "point": [
+        -1092.75,
+        12.5,
+        -27.5
+      ],
+      "velocity": [
+        -1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        81.5,
+        1111.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm35.leaf",
+      "up": "+Y",
+      "forward": "+X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1128,
+          "y": -1,
+          "z": -23
+        }
+      },
+      "point": [
+        -1130.25,
+        0.5,
+        -27.5
+      ],
+      "velocity": [
+        1.0,
+        -2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        69.5,
+        1149.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm36.leaf",
+      "up": "+Y",
+      "forward": "-X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1160,
+          "y": -1,
+          "z": -7
+        }
+      },
+      "point": [
+        -1162.25,
+        0.5,
+        -1.5
+      ],
+      "velocity": [
+        1.0,
+        -2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        69.5,
+        1181.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm37.leaf",
+      "up": "+Y",
+      "forward": "-X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1192,
+          "y": -1,
+          "z": -23
+        }
+      },
+      "point": [
+        -1194.25,
+        0.5,
+        -27.5
+      ],
+      "velocity": [
+        1.0,
+        -2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        69.5,
+        1213.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm38.leaf",
+      "up": "+Y",
+      "forward": "-X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1224,
+          "y": 13,
+          "z": -7
+        }
+      },
+      "point": [
+        -1226.25,
+        12.5,
+        -1.5
+      ],
+      "velocity": [
+        1.0,
+        2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        81.5,
+        1245.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm39.leaf",
+      "up": "+Y",
+      "forward": "-X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1256,
+          "y": -1,
+          "z": -7
+        }
+      },
+      "point": [
+        -1252.75,
+        0.5,
+        -1.5
+      ],
+      "velocity": [
+        -1.0,
+        -2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        69.5,
+        1271.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm40.leaf",
+      "up": "+Y",
+      "forward": "+Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1280,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1274.5,
+        0.5,
+        -11.75
+      ],
+      "velocity": [
+        -3.0,
+        -2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        69.5,
+        1293.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm41.leaf",
+      "up": "+Y",
+      "forward": "+Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1328,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1332.5,
+        0.5,
+        -11.75
+      ],
+      "velocity": [
+        3.0,
+        -2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        69.5,
+        1351.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm42.leaf",
+      "up": "+Y",
+      "forward": "+Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1344,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1338.5,
+        12.5,
+        -11.75
+      ],
+      "velocity": [
+        -3.0,
+        2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        81.5,
+        1357.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm43.leaf",
+      "up": "+Y",
+      "forward": "+Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1376,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1370.5,
+        0.5,
+        -17.25
+      ],
+      "velocity": [
+        -3.0,
+        -2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        69.5,
+        1389.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm44.leaf",
+      "up": "+Y",
+      "forward": "-Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1424,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1428.5,
+        0.5,
+        -17.25
+      ],
+      "velocity": [
+        3.0,
+        -2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        69.5,
+        1447.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm45.leaf",
+      "up": "+Y",
+      "forward": "-Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1440,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1434.5,
+        0.5,
+        -17.25
+      ],
+      "velocity": [
+        -3.0,
+        -2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        69.5,
+        1453.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm46.leaf",
+      "up": "+Y",
+      "forward": "-Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1488,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1492.5,
+        12.5,
+        -17.25
+      ],
+      "velocity": [
+        3.0,
+        2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        81.5,
+        1511.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm47.leaf",
+      "up": "+Y",
+      "forward": "-Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1520,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1524.5,
+        0.5,
+        -11.75
+      ],
+      "velocity": [
+        3.0,
+        -2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        69.5,
+        1543.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm48.leaf",
+      "up": "-Y",
+      "forward": "+X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1544,
+          "y": 13,
+          "z": -7
+        }
+      },
+      "point": [
+        -1540.75,
+        12.5,
+        -1.5
+      ],
+      "velocity": [
+        -1.0,
+        2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        81.5,
+        1559.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm49.leaf",
+      "up": "-Y",
+      "forward": "+X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1576,
+          "y": 13,
+          "z": -23
+        }
+      },
+      "point": [
+        -1572.75,
+        12.5,
+        -27.5
+      ],
+      "velocity": [
+        -1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        81.5,
+        1591.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm50.leaf",
+      "up": "-Y",
+      "forward": "+X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1608,
+          "y": -1,
+          "z": -7
+        }
+      },
+      "point": [
+        -1604.75,
+        0.5,
+        -1.5
+      ],
+      "velocity": [
+        -1.0,
+        -2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        69.5,
+        1623.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm51.leaf",
+      "up": "-Y",
+      "forward": "+X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1640,
+          "y": 13,
+          "z": -7
+        }
+      },
+      "point": [
+        -1642.25,
+        12.5,
+        -1.5
+      ],
+      "velocity": [
+        1.0,
+        2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        81.5,
+        1661.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm52.leaf",
+      "up": "-Y",
+      "forward": "-X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1672,
+          "y": 13,
+          "z": -23
+        }
+      },
+      "point": [
+        -1674.25,
+        12.5,
+        -27.5
+      ],
+      "velocity": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        81.5,
+        1693.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm53.leaf",
+      "up": "-Y",
+      "forward": "-X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "offset": {
+          "x": -1704,
+          "y": 13,
+          "z": -7
+        }
+      },
+      "point": [
+        -1706.25,
+        12.5,
+        -1.5
+      ],
+      "velocity": [
+        1.0,
+        2.0,
+        -3.0
+      ],
+      "world": [
+        -495.5,
+        81.5,
+        1725.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm54.leaf",
+      "up": "-Y",
+      "forward": "-X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1736,
+          "y": -1,
+          "z": -23
+        }
+      },
+      "point": [
+        -1738.25,
+        0.5,
+        -27.5
+      ],
+      "velocity": [
+        1.0,
+        -2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        69.5,
+        1757.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm55.leaf",
+      "up": "-Y",
+      "forward": "-X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -1768,
+          "y": 13,
+          "z": -23
+        }
+      },
+      "point": [
+        -1764.75,
+        12.5,
+        -27.5
+      ],
+      "velocity": [
+        -1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        -469.5,
+        81.5,
+        1783.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm56.leaf",
+      "up": "-Y",
+      "forward": "+Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1808,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1812.5,
+        12.5,
+        -11.75
+      ],
+      "velocity": [
+        3.0,
+        2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        81.5,
+        1831.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm57.leaf",
+      "up": "-Y",
+      "forward": "+Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1824,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1818.5,
+        12.5,
+        -11.75
+      ],
+      "velocity": [
+        -3.0,
+        2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        81.5,
+        1837.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm58.leaf",
+      "up": "-Y",
+      "forward": "+Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1872,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1876.5,
+        0.5,
+        -11.75
+      ],
+      "velocity": [
+        3.0,
+        -2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        69.5,
+        1895.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm59.leaf",
+      "up": "-Y",
+      "forward": "+Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1904,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1908.5,
+        12.5,
+        -17.25
+      ],
+      "velocity": [
+        3.0,
+        2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        81.5,
+        1927.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm60.leaf",
+      "up": "-Y",
+      "forward": "-Z",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1920,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1914.5,
+        12.5,
+        -17.25
+      ],
+      "velocity": [
+        -3.0,
+        2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        81.5,
+        1933.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm61.leaf",
+      "up": "-Y",
+      "forward": "-Z",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1968,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -1972.5,
+        12.5,
+        -17.25
+      ],
+      "velocity": [
+        3.0,
+        2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        81.5,
+        1991.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm62.leaf",
+      "up": "-Y",
+      "forward": "-Z",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -1984,
+          "y": -1,
+          "z": -15
+        }
+      },
+      "point": [
+        -1978.5,
+        0.5,
+        -17.25
+      ],
+      "velocity": [
+        -3.0,
+        -2.0,
+        1.0
+      ],
+      "world": [
+        -479.75,
+        69.5,
+        1997.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm63.leaf",
+      "up": "-Y",
+      "forward": "-Z",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2016,
+          "y": 13,
+          "z": -15
+        }
+      },
+      "point": [
+        -2010.5,
+        12.5,
+        -11.75
+      ],
+      "velocity": [
+        -3.0,
+        2.0,
+        -1.0
+      ],
+      "world": [
+        -485.25,
+        81.5,
+        2029.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm64.leaf",
+      "up": "+Z",
+      "forward": "+X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2056,
+          "y": 14,
+          "z": -22
+        }
+      },
+      "point": [
+        -2052.75,
+        19.5,
+        -20.5
+      ],
+      "velocity": [
+        -1.0,
+        -3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        88.5,
+        2071.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm65.leaf",
+      "up": "+Z",
+      "forward": "+X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2088,
+          "y": -2,
+          "z": -22
+        }
+      },
+      "point": [
+        -2084.75,
+        -6.5,
+        -20.5
+      ],
+      "velocity": [
+        -1.0,
+        3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        62.5,
+        2103.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm66.leaf",
+      "up": "+Z",
+      "forward": "+X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2120,
+          "y": 14,
+          "z": -8
+        }
+      },
+      "point": [
+        -2116.75,
+        19.5,
+        -8.5
+      ],
+      "velocity": [
+        -1.0,
+        -3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        88.5,
+        2135.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm67.leaf",
+      "up": "+Z",
+      "forward": "+X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2152,
+          "y": 14,
+          "z": -22
+        }
+      },
+      "point": [
+        -2154.25,
+        19.5,
+        -20.5
+      ],
+      "velocity": [
+        1.0,
+        -3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        88.5,
+        2173.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm68.leaf",
+      "up": "+Z",
+      "forward": "-X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2184,
+          "y": -2,
+          "z": -22
+        }
+      },
+      "point": [
+        -2186.25,
+        -6.5,
+        -20.5
+      ],
+      "velocity": [
+        1.0,
+        3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        62.5,
+        2205.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm69.leaf",
+      "up": "+Z",
+      "forward": "-X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2216,
+          "y": 14,
+          "z": -22
+        }
+      },
+      "point": [
+        -2218.25,
+        19.5,
+        -20.5
+      ],
+      "velocity": [
+        1.0,
+        -3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        88.5,
+        2237.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm70.leaf",
+      "up": "+Z",
+      "forward": "-X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2248,
+          "y": -2,
+          "z": -8
+        }
+      },
+      "point": [
+        -2250.25,
+        -6.5,
+        -8.5
+      ],
+      "velocity": [
+        1.0,
+        3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        62.5,
+        2269.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm71.leaf",
+      "up": "+Z",
+      "forward": "-X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2280,
+          "y": -2,
+          "z": -22
+        }
+      },
+      "point": [
+        -2276.75,
+        -6.5,
+        -20.5
+      ],
+      "velocity": [
+        -1.0,
+        3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        62.5,
+        2295.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm72.leaf",
+      "up": "+Z",
+      "forward": "+Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2320,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2324.5,
+        9.25,
+        -20.5
+      ],
+      "velocity": [
+        3.0,
+        -1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        78.25,
+        2343.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm73.leaf",
+      "up": "+Z",
+      "forward": "+Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2336,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2330.5,
+        9.25,
+        -20.5
+      ],
+      "velocity": [
+        -3.0,
+        -1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        78.25,
+        2349.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm74.leaf",
+      "up": "+Z",
+      "forward": "+Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2384,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2388.5,
+        9.25,
+        -8.5
+      ],
+      "velocity": [
+        3.0,
+        -1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        78.25,
+        2407.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm75.leaf",
+      "up": "+Z",
+      "forward": "+Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2416,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2420.5,
+        3.75,
+        -20.5
+      ],
+      "velocity": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        72.75,
+        2439.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm76.leaf",
+      "up": "+Z",
+      "forward": "-Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2432,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2426.5,
+        3.75,
+        -20.5
+      ],
+      "velocity": [
+        -3.0,
+        1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        72.75,
+        2445.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm77.leaf",
+      "up": "+Z",
+      "forward": "-Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2480,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2484.5,
+        3.75,
+        -20.5
+      ],
+      "velocity": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        72.75,
+        2503.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm78.leaf",
+      "up": "+Z",
+      "forward": "-Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2496,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2490.5,
+        3.75,
+        -8.5
+      ],
+      "velocity": [
+        -3.0,
+        1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        72.75,
+        2509.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm79.leaf",
+      "up": "+Z",
+      "forward": "-Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2528,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2522.5,
+        9.25,
+        -20.5
+      ],
+      "velocity": [
+        -3.0,
+        -1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        78.25,
+        2541.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm80.leaf",
+      "up": "-Z",
+      "forward": "+X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2568,
+          "y": -2,
+          "z": -8
+        }
+      },
+      "point": [
+        -2564.75,
+        -6.5,
+        -8.5
+      ],
+      "velocity": [
+        -1.0,
+        3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        62.5,
+        2583.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm81.leaf",
+      "up": "-Z",
+      "forward": "+X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2600,
+          "y": 14,
+          "z": -8
+        }
+      },
+      "point": [
+        -2596.75,
+        19.5,
+        -8.5
+      ],
+      "velocity": [
+        -1.0,
+        -3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        88.5,
+        2615.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm82.leaf",
+      "up": "-Z",
+      "forward": "+X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2632,
+          "y": -2,
+          "z": -22
+        }
+      },
+      "point": [
+        -2628.75,
+        -6.5,
+        -20.5
+      ],
+      "velocity": [
+        -1.0,
+        3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        62.5,
+        2647.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm83.leaf",
+      "up": "-Z",
+      "forward": "+X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2664,
+          "y": -2,
+          "z": -8
+        }
+      },
+      "point": [
+        -2666.25,
+        -6.5,
+        -8.5
+      ],
+      "velocity": [
+        1.0,
+        3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        62.5,
+        2685.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm84.leaf",
+      "up": "-Z",
+      "forward": "-X",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2696,
+          "y": 14,
+          "z": -8
+        }
+      },
+      "point": [
+        -2698.25,
+        19.5,
+        -8.5
+      ],
+      "velocity": [
+        1.0,
+        -3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        88.5,
+        2717.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm85.leaf",
+      "up": "-Z",
+      "forward": "-X",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2728,
+          "y": -2,
+          "z": -8
+        }
+      },
+      "point": [
+        -2730.25,
+        -6.5,
+        -8.5
+      ],
+      "velocity": [
+        1.0,
+        3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        62.5,
+        2749.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm86.leaf",
+      "up": "-Z",
+      "forward": "-X",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2760,
+          "y": 14,
+          "z": -22
+        }
+      },
+      "point": [
+        -2762.25,
+        19.5,
+        -20.5
+      ],
+      "velocity": [
+        1.0,
+        -3.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        88.5,
+        2781.25
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm87.leaf",
+      "up": "-Z",
+      "forward": "-X",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "offset": {
+          "x": -2792,
+          "y": 14,
+          "z": -8
+        }
+      },
+      "point": [
+        -2788.75,
+        19.5,
+        -8.5
+      ],
+      "velocity": [
+        -1.0,
+        -3.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        88.5,
+        2807.75
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm88.leaf",
+      "up": "-Z",
+      "forward": "+Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2816,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2810.5,
+        9.25,
+        -8.5
+      ],
+      "velocity": [
+        -3.0,
+        -1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        78.25,
+        2829.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm89.leaf",
+      "up": "-Z",
+      "forward": "+Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2864,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2868.5,
+        9.25,
+        -8.5
+      ],
+      "velocity": [
+        3.0,
+        -1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        78.25,
+        2887.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm90.leaf",
+      "up": "-Z",
+      "forward": "+Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2880,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -2874.5,
+        9.25,
+        -20.5
+      ],
+      "velocity": [
+        -3.0,
+        -1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        78.25,
+        2893.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm91.leaf",
+      "up": "-Z",
+      "forward": "+Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2912,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2906.5,
+        3.75,
+        -8.5
+      ],
+      "velocity": [
+        -3.0,
+        1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        72.75,
+        2925.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm92.leaf",
+      "up": "-Z",
+      "forward": "-Y",
+      "mirror": "",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2960,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2964.5,
+        3.75,
+        -8.5
+      ],
+      "velocity": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        72.75,
+        2983.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm93.leaf",
+      "up": "-Z",
+      "forward": "-Y",
+      "mirror": "X",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -2976,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -2970.5,
+        3.75,
+        -8.5
+      ],
+      "velocity": [
+        -3.0,
+        1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        72.75,
+        2989.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm94.leaf",
+      "up": "-Z",
+      "forward": "-Y",
+      "mirror": "Y",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -3024,
+          "y": 6,
+          "z": -22
+        }
+      },
+      "point": [
+        -3028.5,
+        3.75,
+        -20.5
+      ],
+      "velocity": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "world": [
+        -476.5,
+        72.75,
+        3047.5
+      ],
+      "verifiedCells": 4
+    },
+    {
+      "path": "arm95.leaf",
+      "up": "-Z",
+      "forward": "-Y",
+      "mirror": "Z",
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -3056,
+          "y": 6,
+          "z": -8
+        }
+      },
+      "point": [
+        -3060.5,
+        9.25,
+        -8.5
+      ],
+      "velocity": [
+        3.0,
+        -1.0,
+        2.0
+      ],
+      "world": [
+        -488.5,
+        78.25,
+        3079.5
+      ],
+      "verifiedCells": 4
+    }
+  ],
+  "errors": []
+}

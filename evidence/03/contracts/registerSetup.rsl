@@ -1,0 +1,22 @@
+module demo.register
+component Top {
+    input clk: Clock
+    input reset: Signal<Bool>
+    input data: Signal<Bool>
+    output out: Signal<Bool>
+    logic {
+        state q: Bool = false
+        timing on rising(clk) {
+            setup = 16gt
+            hold = 16gt
+            validAfter = 12gt
+            minPeriod = 200gt
+            minHigh = 6gt
+            minLow = 6gt
+        }
+        on rising(clk) {
+            q = reset ? false : data
+        }
+        out = q
+    }
+}

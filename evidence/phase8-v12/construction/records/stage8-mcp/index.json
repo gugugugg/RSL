@@ -1,0 +1,92 @@
+{
+  "release": "RSL-0.1.0-v1.2-stage8",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "minecraft": "26.4.1",
+  "serverMods": {
+    "connections": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "interrupt": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "reconnect": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "restore": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "yard": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "freight": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ],
+    "circuits": [
+      "rsl-fabric-0.1.0.jar",
+      "fabric-api-0.170.0+26.4.1.jar",
+      "fabric-gametest-api-v1-4.0.56+d014d2f6ed.jar"
+    ]
+  },
+  "suite": {
+    "yard": {
+      "status": "PASS",
+      "seconds": 40.09
+    },
+    "freight": {
+      "status": "PASS",
+      "seconds": 36.92
+    },
+    "connections": {
+      "status": "PASS",
+      "seconds": 36.22
+    },
+    "interrupt": {
+      "status": "PASS",
+      "seconds": 35.47
+    },
+    "reconnect": {
+      "status": "PASS",
+      "seconds": 38.77
+    },
+    "restore": {
+      "status": "PASS",
+      "seconds": 41.34
+    },
+    "circuits": {
+      "status": "PASS",
+      "seconds": 56.33
+    },
+    "vanilla": {
+      "status": "PASS",
+      "seconds": 29.86
+    }
+  },
+  "package": {
+    "mod": "rsl-fabric-0.1.0.jar",
+    "bytes": 1129079,
+    "reference": "RSL-0.1.0-v1.2-stage8.zip",
+    "filesCompared": 135
+  },
+  "client": {
+    "status": "NOT_RUN"
+  },
+  "actors": {
+    "client": null,
+    "connections": "Netty EmbeddedChannel PLAY",
+    "server": "GameTest ServerPlayer",
+    "vanilla": "GameTest Survival UseItemOn",
+    "humanPlayers": 0
+  }
+}

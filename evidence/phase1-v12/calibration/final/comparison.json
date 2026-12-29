@@ -1,0 +1,862 @@
+{
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "seed": 0,
+  "environment": {
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "packs": [
+      "vanilla",
+      "fabric-convention-tags-v2",
+      "fabric-gametest-api-v1",
+      "minecart_improvements",
+      "redstone_experiments",
+      "trade_rebalance"
+    ],
+    "features": [
+      "minecraft:trade_rebalance",
+      "minecraft:vanilla"
+    ],
+    "fabricAPI": "0.170.0+26.4.1",
+    "settings": {
+      "difficulty": "PEACEFUL",
+      "simulationDistance": "0",
+      "maxChainedNeighborUpdates": "1000000",
+      "gamerule.minecraft:spawn_mobs": "false",
+      "gamerule.minecraft:random_tick_speed": "0"
+    }
+  },
+  "cases": {
+    "original": {
+      "status": "PASS",
+      "pose": {
+        "id": "original",
+        "mount": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "axis": "+X"
+      },
+      "candidateId": "candidate-1553c9ea-e1ce-4e5f-848d-908fca209b21",
+      "specId": "spec-30a8ac07-a2d7-4e5a-9add-e73e61bfb4e3",
+      "runs": {
+        "reference-on": {
+          "runId": "original-reference-on",
+          "nativeT0": 1160,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-on": {
+          "runId": "original-runner-on",
+          "nativeT0": 3385,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-b143205c-ba92-38f3-b037-7a22b40db1fc"
+        },
+        "reference-off": {
+          "runId": "original-reference-off",
+          "nativeT0": 3797,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-off": {
+          "runId": "original-runner-off",
+          "nativeT0": 2034,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-b143205c-ba92-38f3-b037-7a22b40db1fc"
+        }
+      },
+      "comparisons": {
+        "bothEnabled": {
+          "left": "original-reference-on",
+          "right": "original-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "COMPARED",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "bothDisabled": {
+          "left": "original-reference-off",
+          "right": "original-runner-off",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "referenceProbeEffect": {
+          "left": "original-reference-off",
+          "right": "original-reference-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "runnerProbeEffect": {
+          "left": "original-runner-off",
+          "right": "original-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        }
+      }
+    },
+    "east-inside": {
+      "status": "PASS",
+      "pose": {
+        "id": "east-inside",
+        "mount": {
+          "x": 6,
+          "y": 80,
+          "z": 6
+        },
+        "axis": "+X"
+      },
+      "candidateId": "candidate-4d2e4029-14bd-4de0-9645-23ff66675d36",
+      "specId": "spec-8f943b5d-d94a-4909-8704-852f2b8a7205",
+      "runs": {
+        "reference-on": {
+          "runId": "east-inside-reference-on",
+          "nativeT0": 4221,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-on": {
+          "runId": "east-inside-runner-on",
+          "nativeT0": 2334,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-1d022547-c842-31fd-b417-8baed41ed1cc"
+        },
+        "reference-off": {
+          "runId": "east-inside-reference-off",
+          "nativeT0": 2812,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-off": {
+          "runId": "east-inside-runner-off",
+          "nativeT0": 1512,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-1d022547-c842-31fd-b417-8baed41ed1cc"
+        }
+      },
+      "comparisons": {
+        "bothEnabled": {
+          "left": "east-inside-reference-on",
+          "right": "east-inside-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "COMPARED",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "bothDisabled": {
+          "left": "east-inside-reference-off",
+          "right": "east-inside-runner-off",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "referenceProbeEffect": {
+          "left": "east-inside-reference-off",
+          "right": "east-inside-reference-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "runnerProbeEffect": {
+          "left": "east-inside-runner-off",
+          "right": "east-inside-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        }
+      }
+    },
+    "east-edge": {
+      "status": "PASS",
+      "pose": {
+        "id": "east-edge",
+        "mount": {
+          "x": 14,
+          "y": 80,
+          "z": 6
+        },
+        "axis": "+X"
+      },
+      "candidateId": "candidate-99a7f1b5-c20d-4aad-bb0e-eac8f384457a",
+      "specId": "spec-8b021136-ff53-46ed-aa39-1face3739831",
+      "runs": {
+        "reference-on": {
+          "runId": "east-edge-reference-on",
+          "nativeT0": 1391,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-on": {
+          "runId": "east-edge-runner-on",
+          "nativeT0": 1507,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-148a08f1-b5eb-3263-9362-55f76d8e75be"
+        },
+        "reference-off": {
+          "runId": "east-edge-reference-off",
+          "nativeT0": 2895,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-off": {
+          "runId": "east-edge-runner-off",
+          "nativeT0": 1762,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-148a08f1-b5eb-3263-9362-55f76d8e75be"
+        }
+      },
+      "comparisons": {
+        "bothEnabled": {
+          "left": "east-edge-reference-on",
+          "right": "east-edge-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "COMPARED",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "bothDisabled": {
+          "left": "east-edge-reference-off",
+          "right": "east-edge-runner-off",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "referenceProbeEffect": {
+          "left": "east-edge-reference-off",
+          "right": "east-edge-reference-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "runnerProbeEffect": {
+          "left": "east-edge-runner-off",
+          "right": "east-edge-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        }
+      }
+    },
+    "south-inside": {
+      "status": "PASS",
+      "pose": {
+        "id": "south-inside",
+        "mount": {
+          "x": 6,
+          "y": 80,
+          "z": 6
+        },
+        "axis": "+Z"
+      },
+      "candidateId": "candidate-311952aa-5123-438b-8e21-1290c23b6043",
+      "specId": "spec-6d9ca8cd-33a1-4dcf-b9aa-109584cfa35b",
+      "runs": {
+        "reference-on": {
+          "runId": "south-inside-reference-on",
+          "nativeT0": 1382,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-on": {
+          "runId": "south-inside-runner-on",
+          "nativeT0": 2003,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-1dbe9132-3fff-3f7c-b654-fff539078419"
+        },
+        "reference-off": {
+          "runId": "south-inside-reference-off",
+          "nativeT0": 2313,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-off": {
+          "runId": "south-inside-runner-off",
+          "nativeT0": 1975,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-1dbe9132-3fff-3f7c-b654-fff539078419"
+        }
+      },
+      "comparisons": {
+        "bothEnabled": {
+          "left": "south-inside-reference-on",
+          "right": "south-inside-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "COMPARED",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "bothDisabled": {
+          "left": "south-inside-reference-off",
+          "right": "south-inside-runner-off",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "referenceProbeEffect": {
+          "left": "south-inside-reference-off",
+          "right": "south-inside-reference-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "runnerProbeEffect": {
+          "left": "south-inside-runner-off",
+          "right": "south-inside-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        }
+      }
+    },
+    "south-edge": {
+      "status": "PASS",
+      "pose": {
+        "id": "south-edge",
+        "mount": {
+          "x": 6,
+          "y": 80,
+          "z": 14
+        },
+        "axis": "+Z"
+      },
+      "candidateId": "candidate-52b398a0-1ad4-4d64-92cb-2246b02288b9",
+      "specId": "spec-31b4ac28-4f7f-4b4a-80e1-69aebf1d1aea",
+      "runs": {
+        "reference-on": {
+          "runId": "south-edge-reference-on",
+          "nativeT0": 667,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-on": {
+          "runId": "south-edge-runner-on",
+          "nativeT0": 1965,
+          "events": {
+            "drive": 4,
+            "power": 4,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-af90ab74-20a2-3481-a8f4-b6586c819ede"
+        },
+        "reference-off": {
+          "runId": "south-edge-reference-off",
+          "nativeT0": 701,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          }
+        },
+        "runner-off": {
+          "runId": "south-edge-runner-off",
+          "nativeT0": 738,
+          "events": {
+            "drive": 4
+          },
+          "boundaries": 50,
+          "firstRise": {
+            "inA": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "inB": {
+              "gt": 0,
+              "phase": "post"
+            },
+            "outA": {
+              "gt": 8,
+              "phase": "pre"
+            },
+            "outB": {
+              "gt": 10,
+              "phase": "pre"
+            }
+          },
+          "planId": "plan-af90ab74-20a2-3481-a8f4-b6586c819ede"
+        }
+      },
+      "comparisons": {
+        "bothEnabled": {
+          "left": "south-edge-reference-on",
+          "right": "south-edge-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "COMPARED",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "bothDisabled": {
+          "left": "south-edge-reference-off",
+          "right": "south-edge-runner-off",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "referenceProbeEffect": {
+          "left": "south-edge-reference-off",
+          "right": "south-edge-reference-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        },
+        "runnerProbeEffect": {
+          "left": "south-edge-runner-off",
+          "right": "south-edge-runner-on",
+          "boundaries": 50,
+          "operations": 4,
+          "eventOrder": "UNOBSERVABLE",
+          "firstDifference": null,
+          "firstBoundaryDifference": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "count": 54,
+  "compiled": [
+    {
+      "entry": "std.build.Actuator",
+      "status": "STATIC_OK",
+      "designId": "design-a4065c5e-2beb-364c-9388-a9ee4390a036",
+      "candidateId": "candidate-43859648-cd94-4a03-8175-bea203f9c94a",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 2,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 2
+    },
+    {
+      "entry": "std.build.DoorBay",
+      "status": "STATIC_OK",
+      "designId": "design-0520abf0-8e44-3807-bcaa-5a743b3ecb59",
+      "candidateId": "candidate-5047daf2-c6f6-4e6c-9957-48079b52666c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 5,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 6
+    },
+    {
+      "entry": "std.build.MirroredEntry",
+      "status": "STATIC_OK",
+      "designId": "design-bfed8a8d-0a9e-37fa-834c-266cb1a5bf75",
+      "candidateId": "candidate-2b5c3ab6-2555-4aa2-b066-3fc4bf5e2952",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 10,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 12
+    },
+    {
+      "entry": "std.build.ServiceWalk",
+      "status": "STATIC_OK",
+      "designId": "design-53f58ec1-441d-3e79-a256-1ddf6ad1135d",
+      "candidateId": "candidate-85695d72-d31e-4cb6-99e9-d2316a7d382e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "length": {
+          "type": "Int",
+          "value": "4"
+        }
+      },
+      "cells": 12,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 12
+    },
+    {
+      "entry": "std.build.SupportRow",
+      "status": "STATIC_OK",
+      "designId": "design-8abde086-27d3-3b2b-944e-62720d59ad34",
+      "candidateId": "candidate-a40d3426-d7cb-4726-a32a-eec259e937f1",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "length": {
+          "type": "Int",
+          "value": "4"
+        },
+        "transparent": false
+      },
+      "cells": 8,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 8
+    },
+    {
+      "entry": "std.farm.Assays",
+      "status": "STATIC_OK",
+      "designId": "design-9e48a668-7e1a-391e-929d-f7ecfbe17b77",
+      "candidateId": "candidate-a86d17b2-b9fc-4e20-8b8c-b2ec10100ee8",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 3,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 12
+    },
+    {
+      "entry": "std.farm.Catchment",
+      "status": "STATIC_OK",
+      "designId": "design-28eaeab7-dac3-3a73-b6e1-fb87a3d15e9f",
+      "candidateId": "candidate-6946cd89-67ce-49de-ae30-582da2f608ad",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 196,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 256
+    },
+    {
+      "entry": "std.farm.Pit",
+      "status": "STATIC_OK",
+      "designId": "design-d2694cbc-e535-34bc-91de-14c66c1d9b60",
+      "candidateId": "candidate-bd2c9e1d-8d37-445d-b542-1e067da551c2",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 196,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 256
+    },
+    {
+      "entry": "std.farm.Platform",
+      "status": "STATIC_OK",
+      "designId": "design-755b91cf-a348-3fd0-815c-c1389c109da3",
+      "candidateId": "candidate-d4d03324-472a-4b5f-a877-5c5c2c89d558",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 604,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 2560
+    },
+    {
+      "entry": "std.farm.SlimeFarm",
+      "status": "STATIC_OK",
+      "designId": "design-938b0c1d-3284-3715-9310-e37c8c9fa5eb",
+      "candidateId": "candidate-aa2acd4b-9124-4803-9fcd-0cb85adb9239",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 999,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "machine",
+      "volume": 2720
+    },
+    {
+      "entry": "std.logic.And",
+      "status": "STATIC_OK",
+      "designId": "design-80b9e8b7-a974-3eab-8f4d-e5a12546a6a2",
+      "candidateId": "candidate-23d983c2-d7f1-4892-8613-78e6393b2230",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 152,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 3225
+    },
+    {
+      "entry": "std.logic.Counter",
+      "status": "STATIC_OK",
+      "designId": "design-f1c0d102-3a21-3d51-8d55-6fec8a3be7e0",
+      "candidateId": "candidate-5bd91db8-cd84-4bdb-b451-34efd14b2aa7",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "4"
+        }
+      },
+      "cells": 318,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 2002
+    },
+    {
+      "entry": "std.logic.HalfAdder",
+      "status": "STATIC_OK",
+      "designId": "design-0fb8efc6-3de5-37eb-8946-efa95862dafb",
+      "candidateId": "candidate-e8ba0d23-802f-4522-aa2a-ab41b109cbe8",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 98,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 288
+    },
+    {
+      "entry": "std.logic.Inverter",
+      "status": "STATIC_OK",
+      "designId": "design-4413fdab-2407-35c9-a778-848bf2f6d62f",
+      "candidateId": "candidate-cd034c68-7f56-4d22-900f-9415ab99ae1d",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 50,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 675
+    },
+    {
+      "entry": "std.logic.Or",
+      "status": "STATIC_OK",
+      "designId": "design-e710f57d-929f-3fed-8ab3-3705c9547dc5",
+      "candidateId": "candidate-42e47795-2e6c-4dc4-a6f5-86e289ed9443",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 276,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 5985
+    },
+    {
+      "entry": "std.logic.Register",
+      "status": "STATIC_OK",
+      "designId": "design-de0e9aa5-d9b6-3f94-9479-0fb9f7178148",
+      "candidateId": "candidate-ebb8c793-5856-4319-a2b5-ac080fdcee8b",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "4"
+        },
+        "lead": {
+          "type": "Duration",
+          "value": "254",
+          "denominator": "1"
+        },
+        "stable": {
+          "type": "Duration",
+          "value": "18",
+          "denominator": "1"
+        },
+        "settle": {
+          "type": "Duration",
+          "value": "16",
+          "denominator": "1"
+        },
+        "period": {
+          "type": "Duration",
+          "value": "254",
+          "denominator": "1"
+        }
+      },
+      "cells": 18846,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 953968
+    },
+    {
+      "entry": "std.logic.Selector",
+      "status": "STATIC_OK",
+      "designId": "design-6a57f3e1-7025-3ab3-9813-6c0d37358779",
+      "candidateId": "candidate-9b7b2d20-60f4-462a-af0d-0501531719ee",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 544,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 11475
+    },
+    {
+      "entry": "std.logistics.Collector",
+      "status": "STATIC_OK",
+      "designId": "design-d300c89a-4e8e-338c-9a7a-23d24ba24a9d",
+      "candidateId": "candidate-971c9fb8-dde3-4f0c-a643-559ceb8a8eff",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 2,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 2
+    },
+    {
+      "entry": "std.logistics.FilterHopper",
+      "status": "STATIC_OK",
+      "designId": "design-c6a0e5d9-a5a5-36ce-bd98-32a814bc14e0",
+      "candidateId": "candidate-a3570529-3b1b-496c-96df-fc92bc04d7a4",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 1,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 1
+    },
+    {
+      "entry": "std.logistics.HopperChain",
+      "status": "STATIC_OK",
+      "designId": "design-e38a843a-4c42-3388-b679-6222d6f9f671",
+      "candidateId": "candidate-c1abc6b7-5194-4e52-9b19-8944044f028e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "length": {
+          "type": "Int",
+          "value": "4"
+        }
+      },
+      "cells": 5,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 5
+    },
+    {
+      "entry": "std.logistics.RailRun",
+      "status": "STATIC_OK",
+      "designId": "design-2bf31164-8e1b-38af-bb36-b1596ed9b890",
+      "candidateId": "candidate-d5e3ef5a-2468-4d8f-9f7d-51eb3869f1e7",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "length": {
+          "type": "Int",
+          "value": "8"
+        }
+      },
+      "cells": 24,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 24
+    },
+    {
+      "entry": "std.logistics.SeededBuffer",
+      "status": "STATIC_OK",
+      "designId": "design-cac9bd9b-673d-3cee-bf43-70e776ce3a5c",
+      "candidateId": "candidate-6e80234a-7046-4080-98ee-a6fe77f9011a",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "count": {
+          "type": "Int",
+          "value": "16"
+        }
+      },
+      "cells": 1,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 1
+    },
+    {
+      "entry": "std.logistics.SlottedBarrel",
+      "status": "STATIC_OK",
+      "designId": "design-d787615a-b7c6-3130-aa44-beee9f838239",
+      "candidateId": "candidate-0dd41b94-ed68-4044-ba00-d3c3c54df62c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "index": {
+          "type": "Int",
+          "value": "9"
+        },
+        "amount": {
+          "type": "Int",
+          "value": "12"
+        }
+      },
+      "cells": 1,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 1
+    },
+    {
+      "entry": "std.portal.Gate",
+      "status": "STATIC_OK",
+      "designId": "design-ec9a6e32-d07f-3847-a24a-295a9c9eb266",
+      "candidateId": "candidate-6e71d7c2-451a-478d-8ea3-2495c6077b4c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 44,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 60
+    },
+    {
+      "entry": "std.portal.PortalReceiver",
+      "status": "STATIC_OK",
+      "designId": "design-a456aed4-898b-3874-a3a4-6414735da464",
+      "candidateId": "candidate-f20fff50-3783-4612-9401-91d0cd1707f8",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 44,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 60
+    },
+    {
+      "entry": "std.portal.PortalSender",
+      "status": "STATIC_OK",
+      "designId": "design-0db660e7-cf95-3f8a-b0bc-d6cf22bf9e98",
+      "candidateId": "candidate-184c5a4e-d740-4729-afa7-df3fa8ddbf68",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 44,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 60
+    },
+    {
+      "entry": "std.portal.Relay",
+      "status": "STATIC_OK",
+      "designId": "design-c9c67fd5-866f-35f6-81cd-ab96a8f1c385",
+      "candidateId": "candidate-cf865f7c-013d-46a5-9547-1e261e388b6b",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 88,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "machine",
+      "volume": 120
+    },
+    {
+      "entry": "std.routing.Array16",
+      "status": "STATIC_OK",
+      "designId": "design-97e2dae4-5d7f-3016-83f2-4cd14faf2862",
+      "candidateId": "candidate-a5bdde1a-707c-4cea-aae1-c94a378389c9",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 1367,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 14112
+    },
+    {
+      "entry": "std.routing.Bend",
+      "status": "STATIC_OK",
+      "designId": "design-bf5fe7a4-2ce7-329f-99a0-fa26ae85c772",
+      "candidateId": "candidate-9b24730b-02a4-4325-a431-9fb99eca3c53",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 6,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 8
+    },
+    {
+      "entry": "std.routing.Drop",
+      "status": "STATIC_OK",
+      "designId": "design-c0be7150-a52e-3218-8687-a7ea94cd088b",
+      "candidateId": "candidate-91fd6878-2393-4ab9-869d-b070ddbc1bf1",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 5,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 6
+    },
+    {
+      "entry": "std.routing.Restore",
+      "status": "STATIC_OK",
+      "designId": "design-05a39f2e-2a6f-3aba-bcaa-6520a554a989",
+      "candidateId": "candidate-cc185f1c-7dea-48e4-9586-701936c3f40b",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "delay": {
+          "type": "Duration",
+          "value": "2",
+          "denominator": "1"
+        }
+      },
+      "cells": 12,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 18
+    },
+    {
+      "entry": "std.routing.Riser",
+      "status": "STATIC_OK",
+      "designId": "design-24c995ee-70e0-3aa4-a9e0-1113392aedff",
+      "candidateId": "candidate-c1df4b0c-948c-4655-9060-3867c66304e0",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 5,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 6
+    },
+    {
+      "entry": "std.routing.SignalArray",
+      "status": "STATIC_OK",
+      "designId": "design-6c9a0f9f-e3f8-3e14-848f-eb5f1f9a8cff",
+      "candidateId": "candidate-a7d42307-b90e-4902-8ca0-d084cc192757",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "lanes": {
+          "type": "Int",
+          "value": "6"
+        },
+        "pitch": {
+          "type": "Int",
+          "value": "3"
+        },
+        "tail": {
+          "type": "Duration",
+          "value": "4",
+          "denominator": "1"
+        }
+      },
+      "cells": 48,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 128
+    },
+    {
+      "entry": "std.sorting.SlimeSorter",
+      "status": "STATIC_OK",
+      "designId": "design-8c9fa098-9824-350c-a9fd-f0ab936cbfea",
+      "candidateId": "candidate-f6f77cf2-b00c-418d-a2da-6b5d2dc581a1",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 36,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 140
+    },
+    {
+      "entry": "std.timing.Bed",
+      "status": "STATIC_OK",
+      "designId": "design-3eff4847-34e0-364d-821b-07cd3a056aaf",
+      "candidateId": "candidate-12ab5665-9ed1-4c8c-a2ae-35f491aa1c53",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "length": {
+          "type": "Int",
+          "value": "4"
+        }
+      },
+      "cells": 4,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "structure",
+      "volume": 8
+    },
+    {
+      "entry": "std.timing.Cascade",
+      "status": "STATIC_OK",
+      "designId": "design-fd9ecdd1-03c4-3858-ba69-6e37c7c90f6b",
+      "candidateId": "candidate-02f766af-c554-47fe-9bad-a6f435d8a0f5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 16,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "machine",
+      "volume": 16
+    },
+    {
+      "entry": "std.timing.Lane",
+      "status": "STATIC_OK",
+      "designId": "design-591f6d30-9eaf-3ac9-a60d-df0cc5d4a885",
+      "candidateId": "candidate-2d3cc92d-347b-4700-b0d2-fb569cd1e5a6",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "tail": {
+          "type": "Duration",
+          "value": "4",
+          "denominator": "1"
+        }
+      },
+      "cells": 8,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "component",
+      "volume": 8
+    },
+    {
+      "entry": "std.timing.Track",
+      "status": "STATIC_OK",
+      "designId": "design-bf4e87d4-481a-3c78-bce5-2c215b4f1ea5",
+      "candidateId": "candidate-f1c0c6b1-5dda-48e8-a5bc-9fba4e3858c5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {
+        "tail": {
+          "type": "Duration",
+          "value": "4",
+          "denominator": "1"
+        }
+      },
+      "cells": 8,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "redstone",
+      "volume": 8
+    },
+    {
+      "entry": "std.timing.TwinDelay",
+      "status": "STATIC_OK",
+      "designId": "design-63278e66-c624-37ed-9868-584e272ba7fc",
+      "candidateId": "candidate-242c961c-9b02-4c40-b9ae-37974e21c7c4",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "parameters": {},
+      "cells": 16,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "entryKind": "machine",
+      "volume": 24
+    }
+  ],
+  "hardFilters": true,
+  "untestedScope": true,
+  "integration": [
+    {
+      "kind": "integration-test",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "orientation": "identity",
+      "parameters": {
+        "lanes": {
+          "type": "Int",
+          "value": "7"
+        },
+        "pitch": {
+          "type": "Int",
+          "value": "4"
+        },
+        "tail": {
+          "type": "Duration",
+          "value": "6",
+          "denominator": "1"
+        }
+      },
+      "environment": {
+        "name": "pulse.pier.Apron",
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded",
+          "dimensions": {
+            "main": "minecraft:overworld"
+          }
+        },
+        "mounts": {
+          "main": {
+            "x": -48,
+            "y": 87,
+            "z": 29
+          }
+        }
+      },
+      "test": "pulse.pier.Passage",
+      "specId": "spec-cce21c16-a2c3-302c-a925-baf1a1b3e24e",
+      "runId": "run-09bfe2d3-1279-4070-8fee-f60f4912f83f",
+      "candidateId": "candidate-64ab8bcb-d444-4ea9-8269-6100f4badf10",
+      "host": "pulse.pier.Interlock",
+      "instance": "sweep",
+      "status": "PASS",
+      "observedGt": 10,
+      "expectedGt": 10,
+      "evidence": "evidence/phase8-v12/exchange/interlock.rsproj",
+      "scope": "首路上升沿与断电恢复，采样阶段 pre。其余六路未接探针。"
+    },
+    {
+      "kind": "integration-test",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "orientation": "identity",
+      "parameters": {
+        "lanes": {
+          "type": "Int",
+          "value": "7"
+        },
+        "pitch": {
+          "type": "Int",
+          "value": "4"
+        },
+        "tail": {
+          "type": "Duration",
+          "value": "6",
+          "denominator": "1"
+        }
+      },
+      "environment": {
+        "name": "pulse.pier.Apron",
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded",
+          "dimensions": {
+            "main": "minecraft:overworld"
+          }
+        },
+        "mounts": {
+          "main": {
+            "x": -48,
+            "y": 87,
+            "z": 29
+          }
+        }
+      },
+      "test": "pulse.pier.Passage",
+      "specId": "spec-b17646fb-1c05-384a-bdd6-990dd2f4d3a2",
+      "runId": "run-2aa1b7de-a88c-4d31-b995-c9f06b57220f",
+      "candidateId": "candidate-64ab8bcb-d444-4ea9-8269-6100f4badf10",
+      "host": "pulse.pier.Interlock",
+      "instance": "sweep",
+      "status": "FAIL",
+      "observedGt": 10,
+      "expectedGt": 8,
+      "evidence": "evidence/phase8-v12/exchange/early.rsproj",
+      "scope": "首路上升沿与断电恢复，采样阶段 pre。其余六路未接探针。"
+    }
+  ]
+}

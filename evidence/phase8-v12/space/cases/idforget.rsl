@@ -1,0 +1,9 @@
+module verification.rig
+
+structure Tile {
+    self[0,0,0] = mc.stone
+}
+machine PulseRack {
+    self[4,0,0]=mc.glass
+    let forgotten=Tile()
+}

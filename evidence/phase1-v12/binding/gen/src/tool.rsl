@@ -1,0 +1,10 @@
+module survey
+machine Model<N: PositiveInt> {
+  self[0..<N,0,0] = mc.stone
+}
+environment Meadow {
+  world = empty(mc.overworld)
+  chunks = loaded
+}
+testbench Small for Model<3>() in Meadow() { timeline { expect true } }
+testbench Large for Model<7>() in Meadow() { timeline { expect true } }

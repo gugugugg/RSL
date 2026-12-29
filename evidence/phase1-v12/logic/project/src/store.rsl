@@ -1,0 +1,26 @@
+module bench.store
+component Previous {
+    input clk: Clock
+    input data: Signal<Bit>
+    output result: Signal<Bit>
+    logic {
+        state stored: Bit = 0
+        timing on rising(clk) {
+            setup = 500gt
+            hold = 500gt
+            validAfter = 500gt
+            minPeriod = 1000gt
+        }
+        on rising(clk) {
+            stored = data
+        }
+        result = stored
+    }
+}
+machine Pins {
+    place Previous() as first at (0,0,0)
+    expose first.data as entry
+    place Previous() as second at (8,0,-5) forward -X mirror X
+    connect first.result -> second.data auto
+    expose second.result as exit
+}

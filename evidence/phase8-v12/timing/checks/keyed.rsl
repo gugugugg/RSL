@@ -1,0 +1,60 @@
+module field.delay
+
+component Spur() {
+    self[0..=6, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[2, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[3, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[4, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[5, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[6, 1, 0] = mc.redstone_wire
+    self[0..=2, 0, 4] = mc.stone
+    self[0, 1, 4] = mc.redstone_wire
+    self[1, 1, 4] = block(mc.comparator, facing = "west")
+    self[2, 1, 4] = mc.redstone_wire
+    input touch: Signal<Bool> at self[0, 1, 0] face -X
+    output tip: Signal<Bool> at self[6, 1, 0] face +X
+    input tag: Signal<Power> at self[0, 1, 4] face -X
+    output echoed: Signal<Power> at self[2, 1, 4] face +X
+}
+
+machine PulseRack() {
+    place Spur() as gate at (3, 0, 2)
+    expose gate.touch as start
+    expose gate.tip as arrival
+    expose gate.tag as ticket
+    expose gate.echoed as reply
+    require latency(start, arrival, from = rising, to = rising,
+        pairing = keyed, requestKey = ticket, responseKey = reply) <= 17gt
+}
+
+environment Court {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(32, 74, 96)
+}
+
+testbench Arrival for PulseRack() in Court() {
+    cases (first) in [3, 7] {
+        setup {
+            drive dut.start = false
+            drive dut.ticket = first
+            wait 12gt
+        }
+        timeline {
+            drive dut.start = true
+            wait 3gt
+            drive dut.start = false
+            wait 4gt
+            drive dut.ticket = 7
+            drive dut.start = true
+            wait 3gt
+            drive dut.start = false
+            wait 1gt
+            drive dut.ticket = first
+            wait 11gt
+            report dut.reply.value
+        }
+    }
+}

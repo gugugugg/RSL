@@ -1,0 +1,8 @@
+module verification.rig
+
+machine PulseRack {
+    self[0,0,0]=mc.stone
+    self[0,1,0]=mc.redstone_wire
+    output tap: Signal<Bool> at self[0,1,0] face +X
+    override self[0,1,0]=mc.stone
+}

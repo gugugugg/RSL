@@ -1,0 +1,105 @@
+{
+  "baseRevision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+  "revision": "rev-2e353ce4-0cd9-347e-89c6-eae0c7cb0396",
+  "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+  "parentCandidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+  "candidateId": "candidate-33dc0c96-5411-4620-a221-ade836350b57",
+  "physicalChanges": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "3",
+      "after": "2",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "instanceChanges": [
+    {
+      "path": "b.tail",
+      "before": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "b.tail"
+    },
+    {
+      "path": "b.path.tail",
+      "before": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "b.tail"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "span": {
+        "file": "src/twin.rsl",
+        "start": 721,
+        "end": 737,
+        "line": 27,
+        "column": 11,
+        "endLine": 27,
+        "endColumn": 27
+      },
+      "before": "Lane(tail = 3rt)",
+      "after": "Lane(tail = 2rt)"
+    }
+  ],
+  "proposalId": "proposal-8de554ba-67f5-3925-a1d7-3a4420e7fddc",
+  "authorization": {
+    "actor": "local",
+    "rootJobId": "job-6fd46626-c640-48b3-8380-414731cf16de",
+    "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+    "baseRevision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+    "role": "dut",
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "paths": [
+      "b.tail"
+    ]
+  }
+}

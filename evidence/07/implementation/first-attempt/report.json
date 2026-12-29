@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "status": "ERROR",
+  "measurementOnly": false,
+  "specId": "spec-321e98e6-14de-3387-9882-14d595cff0c2",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "candidateId": "candidate-b95dc0d1-cb92-4833-a569-e0aca0167cf6",
+  "designId": "design-02b497ec-2a25-3770-9b01-472bfd45804b",
+  "runId": "run-a87a4157-6aa1-485c-8356-c68bfcd1122c",
+  "test": "demo.implementation.Isolation",
+  "runs": 1,
+  "environment": {
+    "name": "demo.implementation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 128,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded"
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 128,
+              "z": 0
+            },
+            "max": {
+              "x": 3,
+              "y": 129,
+              "z": 3
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 5,
+  "ports": {
+    "inA": "ERROR",
+    "inB": "ERROR",
+    "outA": "PASS",
+    "outB": "PASS"
+  },
+  "observedEdges": {},
+  "inputs": {
+    "default": {
+      "inA": 15,
+      "inB": 0
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 67,
+        "column": 9,
+        "start": 1818,
+        "end": 1859,
+        "path": "Isolation",
+        "reason": "setup",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "outA",
+        "outB"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 12,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 72,
+        "column": 9,
+        "start": 1936,
+        "end": 1974,
+        "path": "Isolation",
+        "reason": "timeline",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "status": "ERROR",
+      "ports": [
+        "inA",
+        "inB"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 12,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 73,
+        "column": 9,
+        "start": 1983,
+        "end": 2023,
+        "path": "Isolation",
+        "reason": "timeline",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "outA",
+        "outB"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 24,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 77,
+        "column": 9,
+        "start": 2109,
+        "end": 2147,
+        "path": "Isolation",
+        "reason": "timeline",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "inA",
+        "inB"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 24,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 78,
+        "column": 9,
+        "start": 2156,
+        "end": 2196,
+        "path": "Isolation",
+        "reason": "timeline",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "outA",
+        "outB"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "trial": "default",
+      "code": "TEST_INPUT",
+      "source": {
+        "file": "src/pair.rsl",
+        "line": 72,
+        "column": 9,
+        "start": 1936,
+        "end": 1974,
+        "path": "Isolation",
+        "reason": "timeline",
+        "chain": [
+          "Isolation"
+        ]
+      },
+      "firstViolationGt": 12,
+      "evaluatedGt": 12,
+      "ports": [
+        "inA",
+        "inB"
+      ]
+    }
+  ],
+  "trace": "observations.json",
+  "profileCheck": {
+    "compiled": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:overworld",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "{\n  \"format\": 1,\n  \"language\": \"1.0\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"requires\": []\n    }\n  }\n}\n"
+    ],
+    "changedMods": {
+      "dev_rsl_rsl-core": {
+        "running": "0.1.0"
+      },
+      "rsl_probe": {
+        "compiled": "0.1.0-dev",
+        "running": "0.1.0"
+      }
+    },
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": []
+  }
+}

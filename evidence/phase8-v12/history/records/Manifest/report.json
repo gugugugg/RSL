@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-cdaf9497-e7cf-36b2-8db7-a5e49fafec2f",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "candidateId": "candidate-e55720c1-9b68-4c67-b0eb-25fb09406bd4",
+  "designId": "design-fecaae6c-2384-38ab-a851-e146789f72ef",
+  "runId": "run-be72d3df-758b-4b60-ab0b-41732e201f16",
+  "test": "dock.warehouse.Manifest",
+  "runs": 1,
+  "environment": {
+    "name": "dock.warehouse.Receiving",
+    "mounts": {
+      "main": {
+        "x": 135,
+        "y": 74,
+        "z": -52
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "dimensions": {
+        "main": "minecraft:overworld"
+      },
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 0,
+            "z": 1
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 8,
+          "z": -4,
+          "volume": {
+            "min": {
+              "x": 135,
+              "y": 74,
+              "z": -52
+            },
+            "max": {
+              "x": 137,
+              "y": 78,
+              "z": -50
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 2,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 193,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 26,
+        "column": 9,
+        "start": 736,
+        "end": 778,
+        "path": "Manifest",
+        "reason": "timeline",
+        "chain": [
+          "Manifest"
+        ]
+      },
+      "evaluatedGt": 193,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@1,0,1"
+          ],
+          "batches": [
+            "envelope"
+          ],
+          "cursorSeq": -1,
+          "intake": 24,
+          "minimum": 8,
+          "maximum": 8,
+          "firstDelivery": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 16,
+      "created": 8,
+      "removed": 0,
+      "net": 8,
+      "ending": 24,
+      "states": 17,
+      "peakStates": 24,
+      "gaps": [],
+      "trial": "default",
+      "group": 0,
+      "gt": 0,
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 25,
+        "column": 9,
+        "start": 656,
+        "end": 727,
+        "path": "Manifest",
+        "reason": "timeline",
+        "chain": [
+          "Manifest"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 0,
+          "mode": "eventually",
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "batch",
+                "name": "envelope"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "z": 1
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "8"
+              }
+            },
+            "checkIndex": 0,
+            "groupIndex": 0
+          },
+          "fromGt": 0,
+          "deadlineGt": 1200,
+          "cursorSeq": 2,
+          "source": {
+            "file": "src/warehouse.rsl",
+            "line": 25,
+            "column": 9,
+            "start": 656,
+            "end": 727,
+            "path": "Manifest",
+            "reason": "timeline",
+            "chain": [
+              "Manifest"
+            ]
+          }
+        }
+      ],
+      "mode": "eventually"
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 4,
+        "column": 5,
+        "start": 48,
+        "end": 68,
+        "path": "",
+        "reason": "size",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "size = Size(3, 5, 3)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "size",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.warehouse.DockCart",
+      "definition": "dock.warehouse.DockCart",
+      "id": "acceptance/requirement-b1eb031b-49af-3cb5-a20e-12a8ec183ccc",
+      "value": {
+        "x": 3,
+        "y": 5,
+        "z": 3
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-b1eb031b-49af-3cb5-a20e-12a8ec183ccc",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-b1eb031b-49af-3cb5-a20e-12a8ec183ccc"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 4,
+        "column": 5,
+        "start": 48,
+        "end": 68,
+        "path": "",
+        "reason": "size",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "size = Size(3, 5, 3)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "size",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.warehouse.DockCart",
+      "definition": "dock.warehouse.DockCart",
+      "id": "requirement-b1eb031b-49af-3cb5-a20e-12a8ec183ccc",
+      "value": {
+        "x": 3,
+        "y": 5,
+        "z": 3
+      }
+    },
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 6,
+        "column": 21,
+        "start": 129,
+        "end": 138,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:rail",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 1
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 213,
+        "end": 220,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-2dabcec2-64cc-3100-9603-ec92fc5312ed",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "initialStateChanges": [],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 388,
+      "expectedBoundaries": 388,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "profileCheck": {
+    "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:barrel",
+      "minecraft:break_sound",
+      "minecraft:chest_minecart",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:hopper",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:paper",
+      "minecraft:rail",
+      "minecraft:rarity",
+      "minecraft:repair_cost",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:hopper",
+        "minecraft:rail"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:entity_type": [
+        "minecraft:chest_minecart"
+      ],
+      "minecraft:item": [
+        "minecraft:paper"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-a25f3010-0b38-36d9-b664-13bb5ff5f295",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-be72d3df-758b-4b60-ab0b-41732e201f16",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 388,
+        "events": 51,
+        "duration": 193,
+        "snapshots": []
+      }
+    ]
+  },
+  "rootJobId": "job-9a73367a-3416-4cc9-b2ff-72d8aba5668b",
+  "specRevision": "rev-043ef042-d617-3a95-a08f-6daf58488963",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 193,
+  "reservedGt": 1200,
+  "mapping": {},
+  "candidateRevision": "rev-043ef042-d617-3a95-a08f-6daf58488963"
+}

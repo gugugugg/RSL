@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "seed": 0,
+  "minY": -64,
+  "maxY": 319,
+  "rules": {
+    "spawnMobs": false,
+    "randomTickSpeed": 0,
+    "difficulty": "PEACEFUL"
+  },
+  "chunks": [
+    {
+      "part": "east",
+      "dimension": "minecraft:overworld",
+      "x": 12,
+      "z": -5,
+      "volume": {
+        "min": {
+          "x": 201,
+          "y": 80,
+          "z": -80
+        },
+        "max": {
+          "x": 201,
+          "y": 81,
+          "z": -80
+        }
+      },
+      "buildHeight": "PASS",
+      "biomes": [
+        "minecraft:desert"
+      ],
+      "slimeChunk": false,
+      "checks": [
+        {
+          "scope": {
+            "min": {
+              "x": 201,
+              "y": 80,
+              "z": -80
+            },
+            "max": {
+              "x": 201,
+              "y": 81,
+              "z": -80
+            }
+          },
+          "rule": {
+            "part": "east",
+            "area": {
+              "min": {
+                "x": 201,
+                "y": 80,
+                "z": -80
+              },
+              "max": {
+                "x": 201,
+                "y": 81,
+                "z": -80
+              }
+            },
+            "field": "dimension",
+            "allowed": [
+              "minecraft:overworld"
+            ],
+            "minY": -64,
+            "maxY": 319,
+            "source": {
+              "instance": "left.core",
+              "span": {
+                "file": "src/worldmulti.rsl",
+                "start": 406,
+                "end": 478,
+                "line": 16,
+                "column": 9,
+                "endLine": 18,
+                "endColumn": 10
+              },
+              "text": "dimension == mc.overworld",
+              "part": "east",
+              "volume": {
+                "min": {
+                  "x": 201,
+                  "y": 80,
+                  "z": -80
+                },
+                "max": {
+                  "x": 201,
+                  "y": 81,
+                  "z": -80
+                }
+              },
+              "statementSpan": {
+                "file": "src/worldmulti.rsl",
+                "start": 442,
+                "end": 467,
+                "line": 17,
+                "column": 13,
+                "endLine": 17,
+                "endColumn": 38
+              },
+              "obligation": "requirement-a511e066-81e3-3d33-ba74-e3838d8b223e"
+            },
+            "op": "==",
+            "fromGt": 0,
+            "untilGt": 2147483647
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "part": "west",
+      "dimension": "minecraft:overworld",
+      "x": -13,
+      "z": 5,
+      "volume": {
+        "min": {
+          "x": -199,
+          "y": 80,
+          "z": 80
+        },
+        "max": {
+          "x": -199,
+          "y": 81,
+          "z": 80
+        }
+      },
+      "buildHeight": "PASS",
+      "biomes": [
+        "minecraft:desert"
+      ],
+      "slimeChunk": false,
+      "checks": [
+        {
+          "scope": {
+            "min": {
+              "x": -199,
+              "y": 80,
+              "z": 80
+            },
+            "max": {
+              "x": -199,
+              "y": 81,
+              "z": 80
+            }
+          },
+          "rule": {
+            "part": "west",
+            "area": {
+              "min": {
+                "x": -199,
+                "y": 80,
+                "z": 80
+              },
+              "max": {
+                "x": -199,
+                "y": 81,
+                "z": 80
+              }
+            },
+            "field": "dimension",
+            "allowed": [
+              "minecraft:overworld"
+            ],
+            "minY": -64,
+            "maxY": 319,
+            "source": {
+              "instance": "right.core",
+              "span": {
+                "file": "src/worldmulti.rsl",
+                "start": 406,
+                "end": 478,
+                "line": 16,
+                "column": 9,
+                "endLine": 18,
+                "endColumn": 10
+              },
+              "text": "dimension == mc.overworld",
+              "part": "west",
+              "volume": {
+                "min": {
+                  "x": -199,
+                  "y": 80,
+                  "z": 80
+                },
+                "max": {
+                  "x": -199,
+                  "y": 81,
+                  "z": 80
+                }
+              },
+              "statementSpan": {
+                "file": "src/worldmulti.rsl",
+                "start": 442,
+                "end": 467,
+                "line": 17,
+                "column": 13,
+                "endLine": 17,
+                "endColumn": 38
+              },
+              "obligation": "requirement-a2902fdf-8ba2-3dd9-b3c9-073285a92bd4"
+            },
+            "op": "==",
+            "fromGt": 0,
+            "untilGt": 2147483647
+          },
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "part": "south",
+      "dimension": "minecraft:the_nether",
+      "x": 6,
+      "z": -3,
+      "volume": {
+        "min": {
+          "x": 99,
+          "y": 65,
+          "z": -39
+        },
+        "max": {
+          "x": 99,
+          "y": 65,
+          "z": -39
+        }
+      },
+      "buildHeight": "PASS",
+      "biomes": [
+        "minecraft:basalt_deltas"
+      ],
+      "slimeChunk": false,
+      "checks": []
+    },
+    {
+      "part": "north",
+      "dimension": "minecraft:the_nether",
+      "x": -7,
+      "z": 2,
+      "volume": {
+        "min": {
+          "x": -101,
+          "y": 65,
+          "z": 41
+        },
+        "max": {
+          "x": -101,
+          "y": 65,
+          "z": 41
+        }
+      },
+      "buildHeight": "PASS",
+      "biomes": [
+        "minecraft:basalt_deltas"
+      ],
+      "slimeChunk": false,
+      "checks": []
+    }
+  ],
+  "conflicts": [],
+  "unknown": [],
+  "assumptions": {},
+  "dimensions": {
+    "east": "minecraft:overworld",
+    "south": "minecraft:the_nether",
+    "west": "minecraft:overworld",
+    "north": "minecraft:the_nether"
+  }
+}

@@ -1,0 +1,49 @@
+module atelier.quay
+
+structure Post {
+    size = Size(1, 2, 1)
+    self[0, 0, 0] = mc.stone
+}
+
+redstone Control(armed: Bool) {
+    place Post() as pillar at (0, 0, 0)
+    pillar[0, 1, 0] = block(mc.lever, face = "floor", facing = "north", powered = armed)
+}
+
+component Marker(armed: Bool = false) {
+    place Control(armed) as circuit at (0, 0, 0)
+    output lamp: Signal<Bool> at circuit[0, 1, 0] face +X
+}
+
+machine QuaySignals {
+    place Marker(armed = false) as berth at (0, 0, 0)
+    place Marker(armed = false) as reserve at (4, 0, 0)
+    expose berth.lamp as boarding
+    expose reserve.lamp as standby
+}
+
+machine Warehouse {
+    place Marker() as sign at (1, 0, -3)
+    expose sign.lamp as occupied
+}
+
+environment Docks {
+    world = empty(mc.overworld)
+    mount = Pos(-18, 87, 32)
+    chunks = loaded
+}
+
+testbench WarehouseDark for Warehouse() in Docks() {
+    timeline {
+        wait 5gt
+        expect !dut.occupied.value
+    }
+}
+
+testbench QuayBoarding for QuaySignals() in Docks() {
+    timeline {
+        wait 6gt
+        expect dut.boarding.value
+        expect !dut.standby.value
+    }
+}

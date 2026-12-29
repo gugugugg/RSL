@@ -1,0 +1,65 @@
+{
+  "candidateId": "candidate-351f0bfb-b37c-4bed-a6c0-76ee2944168a",
+  "specId": "spec-30c665a4-bc49-338e-964c-f3c633190cf0",
+  "runId": "run-7edd52b0-d342-4379-a6f0-8a24f7064f59",
+  "revision": "rev-1d0e139b-87de-3581-97db-da737ec18fb0",
+  "verdict": "PASS",
+  "redactions": [
+    "acceptance#provider",
+    "acceptance#session_token",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/execution.json#provider",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/execution.json#session_token",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/history.rsev#private",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/history.rsev#initialStateChanges",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/history.rsev#keepExisting",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/history.rsev#credentials",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/observations.json#initialStateChanges",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/observations.json#keepExisting",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/report.json#initialStateChanges",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/report.json#provider",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/report.json#session_token",
+    "scenario#provider",
+    "scenario#session_token",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/site.json#provider",
+    "run-7edd52b0-d342-4379-a6f0-8a24f7064f59/site.json#session_token"
+  ],
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-7edd52b0-d342-4379-a6f0-8a24f7064f59",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 92,
+        "events": 15,
+        "duration": 29,
+        "snapshots": []
+      }
+    ]
+  },
+  "coverage": {
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateId": "candidate-351f0bfb-b37c-4bed-a6c0-76ee2944168a",
+    "runId": "run-7edd52b0-d342-4379-a6f0-8a24f7064f59",
+    "status": "PASS",
+    "specId": "spec-30c665a4-bc49-338e-964c-f3c633190cf0",
+    "parameters": {
+      "lines": {
+        "type": "Int",
+        "value": "7"
+      },
+      "step": {
+        "type": "Int",
+        "value": "4"
+      }
+    },
+    "orientation": "identity",
+    "environment": [
+      "pulse.pier.Apron"
+    ],
+    "report": "runs/run-7edd52b0-d342-4379-a6f0-8a24f7064f59/report.json",
+    "test": [
+      "pulse.pier.Passage"
+    ]
+  }
+}

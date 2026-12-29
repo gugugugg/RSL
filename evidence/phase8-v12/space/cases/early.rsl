@@ -1,0 +1,11 @@
+module verification.rig
+
+structure Rail {
+    self[0,0,0] = mc.stone
+    self[1,0,0] = mc.glass
+}
+machine PulseRack {
+    place Rail() as entry at (-3,0,0) flexible within box((-3,0,0),(-1,0,0)) allow rotations [(+Y,+X),(+Y,+Z)]
+    let extent = entry.size
+    self[8,0,0] = mc.gold_block
+}

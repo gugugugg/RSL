@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "project": "mylab",
+  "entry": "app.Selected",
+  "candidateId": "candidate-338da713-3649-4bf5-a68f-44a537e5d286",
+  "designId": "design-7a814c0f-0b41-3a7d-80d6-1a909376bfcd",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "specId": "spec-946b4021-58c1-3f99-98f7-f97e9f40b073",
+  "blueprint": "out/candidates/selected.rsbp",
+  "spec": "out/specs/selected.json",
+  "profile": "profiles/lab-fabric.json",
+  "memberCount": 1,
+  "missingRevisions": [],
+  "currentSemantics": true,
+  "redactions": [],
+  "externalBaselines": [],
+  "revision": "rev-585775c6-5445-3494-ba79-95a29e5a5a45",
+  "sourceFiles": [
+    "src/work.rsl"
+  ],
+  "runs": [],
+  "included": [],
+  "omitted": [],
+  "missingDependencies": [
+    "metal/tile"
+  ],
+  "missingDependencySources": [
+    ".rsl/packages/project/metal/tile/1/src/spare.rsl"
+  ],
+  "missingFiles": [],
+  "missingAttachments": [],
+  "semanticRevision": "rsl-1.0-draft.2",
+  "canRead": true,
+  "canCompile": false,
+  "canRetest": true,
+  "canDeploy": true,
+  "compatibility": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:iron_block",
+      "minecraft:overworld",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:iron_block",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": [],
+    "deployment": {
+      "status": "COMPATIBLE",
+      "candidateId": "candidate-338da713-3649-4bf5-a68f-44a537e5d286",
+      "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "compatible": true,
+      "conflicts": [],
+      "missing": [],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "missing": {
+      "read": [],
+      "compile": [
+        "PROJECT $FINAL\\front-final\\packages\\replay-4kzbg_da\\damaged\\rsl.lock 的 mylab -> studio/panels@1 -> metal/tile@1 锁定字段 sourceFiles 已变化：[\"src/part.rsl\",\"src/spare.rsl\"] -> [\"src/part.rsl\"]，请预览依赖更新",
+        "missingDependencies metal/tile",
+        "missingDependencySources .rsl/packages/project/metal/tile/1/src/spare.rsl"
+      ],
+      "retest": [],
+      "deploy": []
+    },
+    "profileDiagnostics": [],
+    "candidateId": "candidate-338da713-3649-4bf5-a68f-44a537e5d286",
+    "designId": "design-7a814c0f-0b41-3a7d-80d6-1a909376bfcd",
+    "specId": "spec-946b4021-58c1-3f99-98f7-f97e9f40b073",
+    "canRead": true,
+    "canCompile": false,
+    "canRetest": true,
+    "canDeploy": true,
+    "revalidate": []
+  },
+  "indexedRuns": []
+}

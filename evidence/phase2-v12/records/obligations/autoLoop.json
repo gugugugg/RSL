@@ -1,0 +1,5043 @@
+{
+  "metadata": {
+    "language": "1.0",
+    "compiler": "0.1.0",
+    "minecraft": "26.4.1",
+    "obligations": [
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 9,
+          "column": 5,
+          "start": 285,
+          "end": 335,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+        "policy": "strict",
+        "captures": {},
+        "scope": "PUBLIC",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "PASS",
+        "instance": "gate",
+        "definition": "field.delay.Spur",
+        "id": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+        "name": "gate.touch",
+        "port": "touch",
+        "contactFixed": true,
+        "owner": "gate",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-X",
+        "worldPos": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "worldFace": "-X"
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 10,
+          "column": 5,
+          "start": 341,
+          "end": 390,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+        "policy": "strict",
+        "captures": {},
+        "scope": "PUBLIC",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "PASS",
+        "instance": "gate",
+        "definition": "field.delay.Spur",
+        "id": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+        "name": "gate.tip",
+        "port": "tip",
+        "contactFixed": true,
+        "owner": "gate",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "worldPos": {
+          "x": 6,
+          "y": 1,
+          "z": 2
+        },
+        "worldFace": "+X"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 14,
+          "column": 5,
+          "start": 444,
+          "end": 526,
+          "path": "",
+          "reason": "placement",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "place Spur(width = span) as gate at (3, 0, 2) flexible within box((3,0,2),(3,0,2))",
+        "policy": "strict",
+        "captures": {},
+        "scope": "CALLER",
+        "operation": "placement",
+        "rule": "LAYOUT",
+        "status": "PASS",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-87e4be6b-9d9f-3579-bf8f-133fac9dfd18",
+        "target": "gate",
+        "mode": "flexible",
+        "readonly": false,
+        "orientation": {
+          "rotate": 0,
+          "readonly": false
+        },
+        "arrangement": {
+          "pin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 2
+          },
+          "within": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": 3,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": 3,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          },
+          "deferred": true
+        },
+        "transform": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 2
+          }
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 0,
+            "value": {
+              "type": "Int",
+              "value": "4"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          }
+        },
+        "scope": "CALLER",
+        "operation": "latency",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-b4dd18bd-754c-3c65-94c0-3ef226abae57",
+        "awaits": [
+          "latency"
+        ],
+        "predicate": {
+          "operator": "<=",
+          "left": {
+            "measurement": 0
+          },
+          "right": {
+            "value": {
+              "type": "Duration",
+              "value": "9",
+              "denominator": "1"
+            }
+          }
+        },
+        "measurements": [
+          {
+            "kind": "latency",
+            "path": "",
+            "part": "main",
+            "sourcePort": "start",
+            "sourcePath": "start",
+            "destinationPort": "arrival",
+            "destinationPath": "arrival",
+            "from": "rising",
+            "to": "rising",
+            "sourceContact": {
+              "name": "start",
+              "part": "main",
+              "owner": "gate",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "face": "-X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 15,
+                "column": 5,
+                "start": 532,
+                "end": 558,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            },
+            "destinationContact": {
+              "name": "arrival",
+              "part": "main",
+              "owner": "gate",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 6,
+                "y": 1,
+                "z": 2
+              },
+              "face": "+X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 564,
+                "end": 590,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        ],
+        "measurementSources": [
+          {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 21,
+            "start": 692,
+            "end": 743,
+            "path": "",
+            "reason": "latency",
+            "chain": [
+              ""
+            ]
+          }
+        ],
+        "comparison": "<=",
+        "limit": {
+          "type": "Duration",
+          "value": "9",
+          "denominator": "1"
+        },
+        "limitSource": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "limit",
+          "chain": [
+            "ceiling",
+            "ceiling @ src/rack.rsl:17:29",
+            " @ src/rack.rsl:20:76",
+            "[i=4] #0"
+          ]
+        },
+        "sourcePort": "start",
+        "destinationPort": "arrival",
+        "sourcePath": "start",
+        "destinationPath": "arrival",
+        "from": "rising",
+        "to": "rising",
+        "limitGt": 9,
+        "sourceContact": {
+          "name": "start",
+          "part": "main",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        },
+        "destinationContact": {
+          "name": "arrival",
+          "part": "main",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 1,
+            "value": {
+              "type": "Int",
+              "value": "3"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "15",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0"
+            ]
+          }
+        },
+        "scope": "CALLER",
+        "operation": "latency",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-571b8c31-5df1-325a-8209-e6278bd130b2",
+        "awaits": [
+          "latency"
+        ],
+        "predicate": {
+          "operator": "<=",
+          "left": {
+            "measurement": 0
+          },
+          "right": {
+            "value": {
+              "type": "Duration",
+              "value": "15",
+              "denominator": "1"
+            }
+          }
+        },
+        "measurements": [
+          {
+            "kind": "latency",
+            "path": "",
+            "part": "main",
+            "sourcePort": "start",
+            "sourcePath": "start",
+            "destinationPort": "arrival",
+            "destinationPath": "arrival",
+            "from": "rising",
+            "to": "rising",
+            "sourceContact": {
+              "name": "start",
+              "part": "main",
+              "owner": "gate",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "face": "-X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 15,
+                "column": 5,
+                "start": 532,
+                "end": 558,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            },
+            "destinationContact": {
+              "name": "arrival",
+              "part": "main",
+              "owner": "gate",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 6,
+                "y": 1,
+                "z": 2
+              },
+              "face": "+X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 564,
+                "end": 590,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        ],
+        "measurementSources": [
+          {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 21,
+            "start": 692,
+            "end": 743,
+            "path": "",
+            "reason": "latency",
+            "chain": [
+              ""
+            ]
+          }
+        ],
+        "comparison": "<=",
+        "limit": {
+          "type": "Duration",
+          "value": "15",
+          "denominator": "1"
+        },
+        "limitSource": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "limit",
+          "chain": [
+            "ceiling",
+            "ceiling @ src/rack.rsl:17:29",
+            "ceiling @ src/rack.rsl:21:23",
+            "[i=4] #0",
+            "ceiling @ src/rack.rsl:17:29",
+            " @ src/rack.rsl:20:76",
+            "[i=3] #1"
+          ]
+        },
+        "sourcePort": "start",
+        "destinationPort": "arrival",
+        "sourcePath": "start",
+        "destinationPath": "arrival",
+        "from": "rising",
+        "to": "rising",
+        "limitGt": 15,
+        "sourceContact": {
+          "name": "start",
+          "part": "main",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        },
+        "destinationContact": {
+          "name": "arrival",
+          "part": "main",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 15,
+          "column": 5,
+          "start": 532,
+          "end": 558,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.touch as start",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "scope": "PUBLIC",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "PASS",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-4bb2f4b7-c524-337f-8080-6b98a96654db",
+        "name": "start",
+        "port": "start",
+        "contactFixed": false,
+        "target": "gate.touch",
+        "owner": "gate",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "face": "-X",
+        "worldPos": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "worldFace": "-X"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 564,
+          "end": 590,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.tip as arrival",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "scope": "PUBLIC",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "PASS",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-27bedcec-56a3-3541-ad9f-f19020be281e",
+        "name": "arrival",
+        "port": "arrival",
+        "contactFixed": false,
+        "target": "gate.tip",
+        "owner": "gate",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 6,
+          "y": 1,
+          "z": 2
+        },
+        "face": "+X",
+        "worldPos": {
+          "x": 6,
+          "y": 1,
+          "z": 2
+        },
+        "worldFace": "+X"
+      }
+    ],
+    "pendingChecks": [
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 0,
+            "value": {
+              "type": "Int",
+              "value": "4"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          }
+        },
+        "scope": "CALLER",
+        "operation": "latency",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-b4dd18bd-754c-3c65-94c0-3ef226abae57",
+        "awaits": [
+          "latency"
+        ],
+        "predicate": {
+          "operator": "<=",
+          "left": {
+            "measurement": 0
+          },
+          "right": {
+            "value": {
+              "type": "Duration",
+              "value": "9",
+              "denominator": "1"
+            }
+          }
+        },
+        "measurements": [
+          {
+            "kind": "latency",
+            "path": "",
+            "part": "main",
+            "sourcePort": "start",
+            "sourcePath": "start",
+            "destinationPort": "arrival",
+            "destinationPath": "arrival",
+            "from": "rising",
+            "to": "rising",
+            "sourceContact": {
+              "name": "start",
+              "part": "main",
+              "owner": "gate",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "face": "-X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 15,
+                "column": 5,
+                "start": 532,
+                "end": 558,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            },
+            "destinationContact": {
+              "name": "arrival",
+              "part": "main",
+              "owner": "gate",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 6,
+                "y": 1,
+                "z": 2
+              },
+              "face": "+X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 564,
+                "end": 590,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        ],
+        "measurementSources": [
+          {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 21,
+            "start": 692,
+            "end": 743,
+            "path": "",
+            "reason": "latency",
+            "chain": [
+              ""
+            ]
+          }
+        ],
+        "comparison": "<=",
+        "limit": {
+          "type": "Duration",
+          "value": "9",
+          "denominator": "1"
+        },
+        "limitSource": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "limit",
+          "chain": [
+            "ceiling",
+            "ceiling @ src/rack.rsl:17:29",
+            " @ src/rack.rsl:20:76",
+            "[i=4] #0"
+          ]
+        },
+        "sourcePort": "start",
+        "destinationPort": "arrival",
+        "sourcePath": "start",
+        "destinationPath": "arrival",
+        "from": "rising",
+        "to": "rising",
+        "limitGt": 9,
+        "sourceContact": {
+          "name": "start",
+          "part": "main",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        },
+        "destinationContact": {
+          "name": "arrival",
+          "part": "main",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 1,
+            "value": {
+              "type": "Int",
+              "value": "3"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "15",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0"
+            ]
+          }
+        },
+        "scope": "CALLER",
+        "operation": "latency",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "field.delay.PulseRack",
+        "definition": "field.delay.PulseRack",
+        "id": "requirement-571b8c31-5df1-325a-8209-e6278bd130b2",
+        "awaits": [
+          "latency"
+        ],
+        "predicate": {
+          "operator": "<=",
+          "left": {
+            "measurement": 0
+          },
+          "right": {
+            "value": {
+              "type": "Duration",
+              "value": "15",
+              "denominator": "1"
+            }
+          }
+        },
+        "measurements": [
+          {
+            "kind": "latency",
+            "path": "",
+            "part": "main",
+            "sourcePort": "start",
+            "sourcePath": "start",
+            "destinationPort": "arrival",
+            "destinationPath": "arrival",
+            "from": "rising",
+            "to": "rising",
+            "sourceContact": {
+              "name": "start",
+              "part": "main",
+              "owner": "gate",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "face": "-X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 15,
+                "column": 5,
+                "start": 532,
+                "end": 558,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            },
+            "destinationContact": {
+              "name": "arrival",
+              "part": "main",
+              "owner": "gate",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 6,
+                "y": 1,
+                "z": 2
+              },
+              "face": "+X",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 564,
+                "end": 590,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        ],
+        "measurementSources": [
+          {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 21,
+            "start": 692,
+            "end": 743,
+            "path": "",
+            "reason": "latency",
+            "chain": [
+              ""
+            ]
+          }
+        ],
+        "comparison": "<=",
+        "limit": {
+          "type": "Duration",
+          "value": "15",
+          "denominator": "1"
+        },
+        "limitSource": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "limit",
+          "chain": [
+            "ceiling",
+            "ceiling @ src/rack.rsl:17:29",
+            "ceiling @ src/rack.rsl:21:23",
+            "[i=4] #0",
+            "ceiling @ src/rack.rsl:17:29",
+            " @ src/rack.rsl:20:76",
+            "[i=3] #1"
+          ]
+        },
+        "sourcePort": "start",
+        "destinationPort": "arrival",
+        "sourcePath": "start",
+        "destinationPath": "arrival",
+        "from": "rising",
+        "to": "rising",
+        "limitGt": 15,
+        "sourceContact": {
+          "name": "start",
+          "part": "main",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        },
+        "destinationContact": {
+          "name": "arrival",
+          "part": "main",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      }
+    ],
+    "layout": {
+      "placements": {
+        "gate": {
+          "at": {
+            "x": 3,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "gate.touch": {
+          "name": "gate.touch",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "owner": "gate",
+          "readonly": false
+        },
+        "gate.tip": {
+          "name": "gate.tip",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "owner": "gate",
+          "readonly": false
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "start": "gate.touch",
+        "arrival": "gate.tip"
+      },
+      "latencies": [
+        {
+          "from": "start",
+          "to": "arrival",
+          "limitGt": 9
+        },
+        {
+          "from": "start",
+          "to": "arrival",
+          "limitGt": 15
+        }
+      ],
+      "reserved": [],
+      "links": [],
+      "timing": {
+        "start->arrival": {
+          "gt": 6,
+          "latestGt": 15,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 8.0,
+        "materials": 8.0,
+        "repeaters": 2.0,
+        "delay": 6.0,
+        "latency": 6.0,
+        "wire": 2.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "domains": {
+        "gate": {
+          "anchors": {
+            "min": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            },
+            "max": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          },
+          "turns": [
+            0
+          ],
+          "basis": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "choices": [
+            "d"
+          ]
+        }
+      },
+      "selectedConditions": {
+        "gate": {
+          "entityOnly": false,
+          "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd"
+        }
+      },
+      "requirements": {},
+      "occupied": [],
+      "motion": [],
+      "connectorChoices": {},
+      "transforms": {
+        "gate": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 2
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 50000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 30,
+        "counts": {
+          "REGION": 8,
+          "ITERATION": 1,
+          "WIDEN": 1,
+          "PREPARATION": 20,
+          "CANDIDATE": 1,
+          "PLACEMENT": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 49970,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "work": {
+        "limits": {
+          "work": 50000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 30,
+        "counts": {
+          "REGION": 8,
+          "ITERATION": 1,
+          "WIDEN": 1,
+          "PREPARATION": 20,
+          "CANDIDATE": 1,
+          "PLACEMENT": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 49970,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    },
+    "anchors": {
+      "gate": {
+        "default": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "named": {},
+        "up": "+Y"
+      },
+      "": {
+        "default": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "named": {},
+        "up": "+Y"
+      }
+    },
+    "instancePlacements": [
+      {
+        "instance": "gate",
+        "parent": "",
+        "part": "main",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "mode": "flexible",
+        "source": {
+          "file": "src/rack.rsl",
+          "start": 444,
+          "end": 526,
+          "line": 14,
+          "column": 5,
+          "endLine": 14,
+          "endColumn": 87
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-87e4be6b-9d9f-3579-bf8f-133fac9dfd18"
+      },
+      {
+        "solver": {
+          "layout": {
+            "placements": {
+              "gate": {
+                "at": {
+                  "x": 3,
+                  "y": 0,
+                  "z": 2
+                },
+                "yaw": 0,
+                "implementation": 0
+              }
+            },
+            "ports": {
+              "gate.touch": {
+                "name": "gate.touch",
+                "direction": "input",
+                "type": "Signal<Bool>",
+                "part": "main",
+                "pos": {
+                  "x": 3,
+                  "y": 1,
+                  "z": 2
+                },
+                "face": "-X",
+                "owner": "gate",
+                "readonly": false
+              },
+              "gate.tip": {
+                "name": "gate.tip",
+                "direction": "output",
+                "type": "Signal<Bool>",
+                "part": "main",
+                "pos": {
+                  "x": 6,
+                  "y": 1,
+                  "z": 2
+                },
+                "face": "+X",
+                "owner": "gate",
+                "readonly": false
+              }
+            },
+            "site": "local",
+            "facts": {},
+            "exposed": {
+              "start": "gate.touch",
+              "arrival": "gate.tip"
+            },
+            "latencies": [
+              {
+                "from": "start",
+                "to": "arrival",
+                "limitGt": 9
+              },
+              {
+                "from": "start",
+                "to": "arrival",
+                "limitGt": 15
+              }
+            ],
+            "reserved": [],
+            "links": [],
+            "timing": {
+              "start->arrival": {
+                "gt": 6,
+                "latestGt": 15,
+                "power": 15
+              }
+            },
+            "estimates": {
+              "volume": 8.0,
+              "materials": 8.0,
+              "repeaters": 2.0,
+              "delay": 6.0,
+              "latency": 6.0,
+              "wire": 2.0
+            },
+            "measurements": {},
+            "unknown": [],
+            "priority": "PRIORITY",
+            "objectives": {},
+            "domains": {
+              "gate": {
+                "anchors": {
+                  "min": {
+                    "x": 3,
+                    "y": 0,
+                    "z": 2
+                  },
+                  "max": {
+                    "x": 3,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "turns": [
+                  0
+                ],
+                "basis": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                },
+                "choices": [
+                  "d"
+                ]
+              }
+            },
+            "selectedConditions": {
+              "gate": {
+                "entityOnly": false,
+                "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd"
+              }
+            },
+            "requirements": {},
+            "occupied": [],
+            "motion": [],
+            "connectorChoices": {},
+            "transforms": {
+              "gate": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 3,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            },
+            "atGeneration": {
+              "limits": {
+                "work": 50000,
+                "deadlineEpochMs": 0,
+                "expansions": 0,
+                "candidates": 0,
+                "iterations": 0,
+                "simulationTicks": 0,
+                "modelUnits": 0
+              },
+              "used": 30,
+              "counts": {
+                "REGION": 8,
+                "ITERATION": 1,
+                "WIDEN": 1,
+                "PREPARATION": 20,
+                "CANDIDATE": 1,
+                "PLACEMENT": 1
+              },
+              "action": "accept physical layout",
+              "cancelled": false,
+              "allocated": 0,
+              "remaining": 49970,
+              "reservations": {},
+              "meteringVersion": "rsl-work-1.2.1"
+            },
+            "work": {
+              "limits": {
+                "work": 50000,
+                "deadlineEpochMs": 0,
+                "expansions": 0,
+                "candidates": 0,
+                "iterations": 0,
+                "simulationTicks": 0,
+                "modelUnits": 0
+              },
+              "used": 30,
+              "counts": {
+                "REGION": 8,
+                "ITERATION": 1,
+                "WIDEN": 1,
+                "PREPARATION": 20,
+                "CANDIDATE": 1,
+                "PLACEMENT": 1
+              },
+              "action": "accept physical layout",
+              "cancelled": false,
+              "allocated": 0,
+              "remaining": 49970,
+              "reservations": {},
+              "meteringVersion": "rsl-work-1.2.1"
+            },
+            "outcome": "STATIC_OK",
+            "physicalCandidates": 1
+          }
+        },
+        "part": "main",
+        "work": {
+          "limits": {
+            "work": 50000,
+            "deadlineEpochMs": 0,
+            "expansions": 0,
+            "candidates": 0,
+            "iterations": 0,
+            "simulationTicks": 0,
+            "modelUnits": 0
+          },
+          "used": 30,
+          "counts": {
+            "REGION": 8,
+            "ITERATION": 1,
+            "WIDEN": 1,
+            "PREPARATION": 20,
+            "CANDIDATE": 1,
+            "PLACEMENT": 1
+          },
+          "action": "accept physical layout",
+          "cancelled": false,
+          "allocated": 0,
+          "remaining": 49970,
+          "reservations": {},
+          "meteringVersion": "rsl-work-1.2.1"
+        }
+      }
+    ],
+    "connections": [],
+    "operations": [
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 14,
+          "column": 5,
+          "start": 444,
+          "end": 526,
+          "path": "",
+          "reason": "place",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "place Spur(width = span) as gate at (3, 0, 2) flexible within box((3,0,2),(3,0,2))",
+        "policy": "strict",
+        "captures": {
+          "span": {
+            "type": "Duration",
+            "value": "4",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "span": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "default",
+            "chain": [
+              "span"
+            ]
+          }
+        },
+        "kind": "place",
+        "ordinal": 0,
+        "definition": "field.delay.PulseRack",
+        "target": "gate",
+        "access": "private",
+        "readonly": false
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 4,
+          "column": 5,
+          "start": 61,
+          "end": 89,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "self[0..=3, 0, 0] = mc.stone",
+        "policy": "strict",
+        "captures": {},
+        "kind": "assign",
+        "ordinal": 1,
+        "definition": "field.delay.Spur",
+        "owner": "gate",
+        "intent": "write",
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "hi": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+              }
+            }
+          ]
+        },
+        "block": "minecraft:stone",
+        "state": {}
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 5,
+          "column": 5,
+          "start": 95,
+          "end": 127,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "self[0, 1, 0] = mc.redstone_wire",
+        "policy": "strict",
+        "captures": {},
+        "kind": "assign",
+        "ordinal": 2,
+        "definition": "field.delay.Spur",
+        "owner": "gate",
+        "intent": "write",
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "hi": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ]
+        },
+        "block": "minecraft:redstone_wire",
+        "state": {
+          "east": "none",
+          "north": "none",
+          "power": "0",
+          "south": "none",
+          "west": "none"
+        }
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 6,
+          "column": 5,
+          "start": 133,
+          "end": 183,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "self[1, 1, 0] = repeater(output = +X, delay = 1rt)",
+        "policy": "strict",
+        "captures": {},
+        "kind": "assign",
+        "ordinal": 3,
+        "definition": "field.delay.Spur",
+        "owner": "gate",
+        "intent": "write",
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "hi": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ]
+        },
+        "block": "minecraft:repeater",
+        "state": {
+          "delay": "1",
+          "facing": "west",
+          "locked": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 7,
+          "column": 5,
+          "start": 189,
+          "end": 241,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "self[2, 1, 0] = repeater(output = +X, delay = width)",
+        "policy": "strict",
+        "captures": {
+          "width": {
+            "type": "Duration",
+            "value": "4",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "width": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "argument",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11"
+            ]
+          }
+        },
+        "kind": "assign",
+        "ordinal": 4,
+        "definition": "field.delay.Spur",
+        "owner": "gate",
+        "intent": "write",
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              },
+              "hi": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ]
+        },
+        "block": "minecraft:repeater",
+        "state": {
+          "delay": "2",
+          "facing": "west",
+          "locked": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 8,
+          "column": 5,
+          "start": 247,
+          "end": 279,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "self[3, 1, 0] = mc.redstone_wire",
+        "policy": "strict",
+        "captures": {},
+        "kind": "assign",
+        "ordinal": 5,
+        "definition": "field.delay.Spur",
+        "owner": "gate",
+        "intent": "write",
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "hi": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ]
+        },
+        "block": "minecraft:redstone_wire",
+        "state": {
+          "east": "none",
+          "north": "none",
+          "power": "0",
+          "south": "none",
+          "west": "none"
+        }
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 9,
+          "column": 5,
+          "start": 285,
+          "end": 335,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+        "policy": "strict",
+        "captures": {},
+        "kind": "port",
+        "ordinal": 6,
+        "definition": "field.delay.Spur"
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 10,
+          "column": 5,
+          "start": 341,
+          "end": 390,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+        "policy": "strict",
+        "captures": {},
+        "kind": "port",
+        "ordinal": 7,
+        "definition": "field.delay.Spur"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 15,
+          "column": 5,
+          "start": 532,
+          "end": 558,
+          "path": "",
+          "reason": "expose",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.touch as start",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "kind": "expose",
+        "ordinal": 8,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 564,
+          "end": 590,
+          "path": "",
+          "reason": "expose",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.tip as arrival",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "kind": "expose",
+        "ordinal": 9,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 596,
+          "end": 623,
+          "path": "",
+          "reason": "var",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "var ceiling: Duration = 9gt",
+        "policy": "strict",
+        "captures": {},
+        "kind": "var",
+        "ordinal": 10,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 18,
+          "column": 5,
+          "start": 628,
+          "end": 806,
+          "path": "",
+          "reason": "generate",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "generate {\n        for i in 4..=3 step -1 {\n            require latency(start, arrival, from = rising, to = rising) <= ceiling\n            ceiling = ceiling + 6gt\n        }\n    }",
+        "policy": "strict",
+        "captures": {},
+        "kind": "generate",
+        "ordinal": 11,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 19,
+          "column": 9,
+          "start": 647,
+          "end": 800,
+          "path": "",
+          "reason": "for",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "for i in 4..=3 step -1 {\n            require latency(start, arrival, from = rising, to = rising) <= ceiling\n            ceiling = ceiling + 6gt\n        }",
+        "policy": "strict",
+        "captures": {},
+        "kind": "for",
+        "ordinal": 12,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "require",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 0,
+            "value": {
+              "type": "Int",
+              "value": "4"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          }
+        },
+        "kind": "require",
+        "ordinal": 13,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 21,
+          "column": 13,
+          "start": 767,
+          "end": 790,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 0,
+            "value": {
+              "type": "Int",
+              "value": "4"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "ceiling = ceiling + 6gt",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          }
+        },
+        "kind": "assign",
+        "ordinal": 14,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 13,
+          "start": 684,
+          "end": 754,
+          "path": "",
+          "reason": "require",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 1,
+            "value": {
+              "type": "Int",
+              "value": "3"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "15",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0"
+            ]
+          }
+        },
+        "kind": "require",
+        "ordinal": 15,
+        "definition": "field.delay.PulseRack"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 21,
+          "column": 13,
+          "start": 767,
+          "end": 790,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 1,
+            "value": {
+              "type": "Int",
+              "value": "3"
+            },
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 19,
+              "column": 9,
+              "start": 647,
+              "end": 800,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "text": "ceiling = ceiling + 6gt",
+        "policy": "strict",
+        "captures": {
+          "ceiling": {
+            "type": "Duration",
+            "value": "15",
+            "denominator": "1"
+          }
+        },
+        "captureOrigins": {
+          "ceiling": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0"
+            ]
+          }
+        },
+        "kind": "assign",
+        "ordinal": 16,
+        "definition": "field.delay.PulseRack"
+      }
+    ],
+    "traceData": {
+      "instances": [
+        {
+          "path": "",
+          "definition": "field.delay.PulseRack",
+          "kind": "machine",
+          "part": "main",
+          "parameters": {
+            "span": {
+              "numerator": 4,
+              "denominator": 1,
+              "dimension": {
+                "game": 1,
+                "wall": 0,
+                "length": 0,
+                "angle": 0,
+                "items": 0
+              }
+            }
+          },
+          "origins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "definitionSpan": {
+            "file": "src/rack.rsl",
+            "start": 397,
+            "end": 809,
+            "line": 13,
+            "column": 1,
+            "endLine": 24,
+            "endColumn": 2
+          },
+          "defaults": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "parameterDeclarations": {
+            "span": {
+              "file": "src/rack.rsl",
+              "start": 415,
+              "end": 435,
+              "line": 13,
+              "column": 19,
+              "endLine": 13,
+              "endColumn": 39
+            }
+          },
+          "indices": [],
+          "stack": [
+            "field.delay.PulseRack"
+          ]
+        },
+        {
+          "path": "gate",
+          "definition": "field.delay.Spur",
+          "kind": "component",
+          "part": "main",
+          "parameters": {
+            "width": {
+              "numerator": 4,
+              "denominator": 1,
+              "dimension": {
+                "game": 1,
+                "wall": 0,
+                "length": 0,
+                "angle": 0,
+                "items": 0
+              }
+            }
+          },
+          "origins": {
+            "width": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "argument",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:13:36",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11"
+              ]
+            }
+          },
+          "definitionSpan": {
+            "file": "src/rack.rsl",
+            "start": 22,
+            "end": 393,
+            "line": 3,
+            "column": 1,
+            "endLine": 11,
+            "endColumn": 2
+          },
+          "defaults": {},
+          "parameterDeclarations": {
+            "width": {
+              "file": "src/rack.rsl",
+              "start": 37,
+              "end": 52,
+              "line": 3,
+              "column": 16,
+              "endLine": 3,
+              "endColumn": 31
+            }
+          },
+          "indices": [],
+          "stack": [
+            "field.delay.PulseRack",
+            "field.delay.Spur"
+          ]
+        }
+      ],
+      "chains": [
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "argument",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 24,
+            "start": 463,
+            "end": 467,
+            "path": "width",
+            "reason": "argument",
+            "chain": [
+              "width"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          ],
+          "indices": [],
+          "ordinal": 0
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "argument",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 11,
+            "start": 450,
+            "end": 468,
+            "path": "gate.width",
+            "reason": "argument",
+            "chain": [
+              "gate.width"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "argument",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:13:36",
+                "width @ src/rack.rsl:14:24"
+              ]
+            }
+          ],
+          "indices": [],
+          "ordinal": 0
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 4,
+            "column": 25,
+            "start": 81,
+            "end": 83,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:4:25"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 4,
+            "column": 25,
+            "start": 81,
+            "end": 89,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 1,
+          "selected": {
+            "file": "src/rack.rsl",
+            "line": 4,
+            "column": 25,
+            "start": 81,
+            "end": 83,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          }
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 113,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:5:21"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 127,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 2,
+          "selected": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 113,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          }
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 3
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 39,
+            "start": 167,
+            "end": 169,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 39,
+            "start": 167,
+            "end": 169,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 3
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 51,
+            "start": 179,
+            "end": 182,
+            "path": "gate",
+            "reason": "delay",
+            "chain": [
+              "gate"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 51,
+            "start": 179,
+            "end": 182,
+            "path": "gate",
+            "reason": "delay",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 3
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 21,
+            "start": 205,
+            "end": 241,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 21,
+            "start": 205,
+            "end": 241,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 4
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 39,
+            "start": 223,
+            "end": 225,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 39,
+            "start": 223,
+            "end": 225,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 4
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ src/rack.rsl:13:36",
+              "gate @ src/rack.rsl:7:51"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 51,
+            "start": 235,
+            "end": 240,
+            "path": "gate",
+            "reason": "delay",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "argument",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:13:36",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11"
+              ]
+            }
+          ],
+          "indices": [],
+          "ordinal": 4
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 8,
+            "column": 21,
+            "start": 263,
+            "end": 265,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:8:21"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 8,
+            "column": 21,
+            "start": 263,
+            "end": 279,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 5,
+          "selected": {
+            "file": "src/rack.rsl",
+            "line": 8,
+            "column": 21,
+            "start": 263,
+            "end": 265,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          }
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "binding",
+            "chain": [
+              "ceiling"
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 10
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "limit",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              " @ src/rack.rsl:20:76",
+              "[i=4] #0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 76,
+            "start": 747,
+            "end": 754,
+            "path": "",
+            "reason": "limit",
+            "chain": [
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 17,
+              "column": 29,
+              "start": 620,
+              "end": 623,
+              "path": "ceiling",
+              "reason": "binding",
+              "chain": [
+                "ceiling"
+              ]
+            }
+          ],
+          "indices": [
+            {
+              "path": "",
+              "name": "i",
+              "ordinal": 0,
+              "value": {
+                "type": "Int",
+                "value": "4"
+              },
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 19,
+                "column": 9,
+                "start": 647,
+                "end": 800,
+                "path": "",
+                "reason": "iteration",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "ordinal": 13
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 21,
+            "column": 23,
+            "start": 777,
+            "end": 790,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 17,
+              "column": 29,
+              "start": 620,
+              "end": 623,
+              "path": "ceiling",
+              "reason": "binding",
+              "chain": [
+                "ceiling"
+              ]
+            }
+          ],
+          "indices": [
+            {
+              "path": "",
+              "name": "i",
+              "ordinal": 0,
+              "value": {
+                "type": "Int",
+                "value": "4"
+              },
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 19,
+                "column": 9,
+                "start": 647,
+                "end": 800,
+                "path": "",
+                "reason": "iteration",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "ordinal": 14
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "limit",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0",
+              "ceiling @ src/rack.rsl:17:29",
+              " @ src/rack.rsl:20:76",
+              "[i=3] #1"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 20,
+            "column": 76,
+            "start": 747,
+            "end": 754,
+            "path": "",
+            "reason": "limit",
+            "chain": [
+              ""
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 17,
+              "column": 29,
+              "start": 620,
+              "end": 623,
+              "path": "ceiling",
+              "reason": "assignment",
+              "chain": [
+                "ceiling",
+                "ceiling @ src/rack.rsl:17:29",
+                "ceiling @ src/rack.rsl:21:23",
+                "[i=4] #0"
+              ]
+            }
+          ],
+          "indices": [
+            {
+              "path": "",
+              "name": "i",
+              "ordinal": 1,
+              "value": {
+                "type": "Int",
+                "value": "3"
+              },
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 19,
+                "column": 9,
+                "start": 647,
+                "end": 800,
+                "path": "",
+                "reason": "iteration",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "ordinal": 15
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 29,
+            "start": 620,
+            "end": 623,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=4] #0",
+              "ceiling @ src/rack.rsl:17:29",
+              "ceiling @ src/rack.rsl:21:23",
+              "[i=3] #1"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 21,
+            "column": 23,
+            "start": 777,
+            "end": 790,
+            "path": "ceiling",
+            "reason": "assignment",
+            "chain": [
+              "ceiling"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 17,
+              "column": 29,
+              "start": 620,
+              "end": 623,
+              "path": "ceiling",
+              "reason": "assignment",
+              "chain": [
+                "ceiling",
+                "ceiling @ src/rack.rsl:17:29",
+                "ceiling @ src/rack.rsl:21:23",
+                "[i=4] #0"
+              ]
+            }
+          ],
+          "indices": [
+            {
+              "path": "",
+              "name": "i",
+              "ordinal": 1,
+              "value": {
+                "type": "Int",
+                "value": "3"
+              },
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 19,
+                "column": 9,
+                "start": 647,
+                "end": 800,
+                "path": "",
+                "reason": "iteration",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "ordinal": 16
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 4,
+            "column": 25,
+            "start": 81,
+            "end": 83,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:4:25",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 4,
+            "column": 25,
+            "start": 81,
+            "end": 83,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:4:25"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 4,
+              "column": 25,
+              "start": 81,
+              "end": 83,
+              "path": "gate",
+              "reason": "assign",
+              "chain": [
+                "gate @ src/rack.rsl:4:25"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 113,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:5:21",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 113,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:5:21"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 5,
+              "column": 21,
+              "start": 111,
+              "end": 113,
+              "path": "gate",
+              "reason": "assign",
+              "chain": [
+                "gate @ src/rack.rsl:5:21"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 21,
+              "start": 149,
+              "end": 183,
+              "path": "gate",
+              "reason": "assign",
+              "chain": [
+                "gate"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 51,
+            "start": 179,
+            "end": 182,
+            "path": "gate",
+            "reason": "delay",
+            "chain": [
+              "gate",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 51,
+            "start": 179,
+            "end": 182,
+            "path": "gate",
+            "reason": "delay",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 51,
+              "start": 179,
+              "end": 182,
+              "path": "gate",
+              "reason": "delay",
+              "chain": [
+                "gate"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 39,
+            "start": 167,
+            "end": 169,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 39,
+            "start": 167,
+            "end": 169,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 39,
+              "start": 167,
+              "end": 169,
+              "path": "gate",
+              "reason": "output",
+              "chain": [
+                "gate"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 21,
+            "start": 205,
+            "end": 241,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 21,
+            "start": 205,
+            "end": 241,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 7,
+              "column": 21,
+              "start": 205,
+              "end": 241,
+              "path": "gate",
+              "reason": "assign",
+              "chain": [
+                "gate"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ src/rack.rsl:13:36",
+              "gate @ src/rack.rsl:7:51",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ src/rack.rsl:13:36",
+              "gate @ src/rack.rsl:7:51"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "delay",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:13:36",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11",
+                "span @ src/rack.rsl:13:36",
+                "gate @ src/rack.rsl:7:51"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 39,
+            "start": 223,
+            "end": 225,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 7,
+            "column": 39,
+            "start": 223,
+            "end": 225,
+            "path": "gate",
+            "reason": "output",
+            "chain": [
+              "gate"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 7,
+              "column": 39,
+              "start": 223,
+              "end": 225,
+              "path": "gate",
+              "reason": "output",
+              "chain": [
+                "gate"
+              ]
+            }
+          ],
+          "indices": []
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 8,
+            "column": 21,
+            "start": 263,
+            "end": 265,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:8:21",
+              "gate at 3,0,2 yaw 0"
+            ]
+          },
+          "use": {
+            "file": "src/rack.rsl",
+            "line": 8,
+            "column": 21,
+            "start": 263,
+            "end": 265,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate @ src/rack.rsl:8:21"
+            ]
+          },
+          "inputs": [
+            {
+              "file": "src/rack.rsl",
+              "line": 8,
+              "column": 21,
+              "start": 263,
+              "end": 265,
+              "path": "gate",
+              "reason": "assign",
+              "chain": [
+                "gate @ src/rack.rsl:8:21"
+              ]
+            }
+          ],
+          "indices": []
+        }
+      ],
+      "ports": [
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 285,
+            "end": 335,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "name": "gate.touch",
+          "port": "touch",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 341,
+            "end": 390,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "name": "gate.tip",
+          "port": "tip",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.touch as start",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-4bb2f4b7-c524-337f-8080-6b98a96654db",
+          "name": "start",
+          "port": "start",
+          "contactFixed": false,
+          "target": "gate.touch",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.tip as arrival",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-27bedcec-56a3-3541-ad9f-f19020be281e",
+          "name": "arrival",
+          "port": "arrival",
+          "contactFixed": false,
+          "target": "gate.tip",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X"
+        }
+      ],
+      "transforms": [
+        {
+          "instance": "gate",
+          "parent": "",
+          "part": "main",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "transform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          },
+          "mode": "flexible",
+          "source": {
+            "file": "src/rack.rsl",
+            "start": 444,
+            "end": 526,
+            "line": 14,
+            "column": 5,
+            "endLine": 14,
+            "endColumn": 87
+          },
+          "indices": [],
+          "access": "private",
+          "readonly": false,
+          "obligation": "requirement-87e4be6b-9d9f-3579-bf8f-133fac9dfd18",
+          "worldTransform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          },
+          "automatic": true
+        }
+      ],
+      "networks": [
+        {
+          "name": "start",
+          "kind": "expose",
+          "path": "",
+          "from": "gate.touch",
+          "to": "start",
+          "part": "main",
+          "points": [
+            {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            }
+          ],
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 532,
+            "end": 558,
+            "path": "",
+            "reason": "expose",
+            "chain": [
+              ""
+            ]
+          }
+        },
+        {
+          "name": "arrival",
+          "kind": "expose",
+          "path": "",
+          "from": "gate.tip",
+          "to": "arrival",
+          "part": "main",
+          "points": [
+            {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            }
+          ],
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 564,
+            "end": 590,
+            "path": "",
+            "reason": "expose",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      ],
+      "slots": [],
+      "entities": []
+    },
+    "unchecked": [],
+    "entry": "field.delay.PulseRack"
+  },
+  "cells": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 4,
+          "column": 25,
+          "start": 81,
+          "end": 83,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:4:25",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 4,
+          "column": 25,
+          "start": 81,
+          "end": 83,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:4:25",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 4,
+          "column": 25,
+          "start": 81,
+          "end": 83,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:4:25",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 4,
+          "column": 25,
+          "start": 81,
+          "end": 83,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:4:25",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 5,
+          "column": 21,
+          "start": 111,
+          "end": 113,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:5:21",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "1",
+        "locked": "false"
+      },
+      "owner": "gate",
+      "sources": {
+        "delay": {
+          "file": "src/rack.rsl",
+          "line": 6,
+          "column": 51,
+          "start": 179,
+          "end": 182,
+          "path": "gate",
+          "reason": "delay",
+          "chain": [
+            "gate",
+            "gate at 3,0,2 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/rack.rsl",
+          "line": 6,
+          "column": 39,
+          "start": 167,
+          "end": 169,
+          "path": "gate",
+          "reason": "output",
+          "chain": [
+            "gate",
+            "gate at 3,0,2 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 6,
+          "column": 21,
+          "start": 149,
+          "end": 183,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "2",
+        "locked": "false"
+      },
+      "owner": "gate",
+      "sources": {
+        "delay": {
+          "file": "src/rack.rsl",
+          "line": 13,
+          "column": 36,
+          "start": 432,
+          "end": 435,
+          "path": "span",
+          "reason": "delay",
+          "chain": [
+            "span",
+            "span @ src/rack.rsl:13:36",
+            "width @ src/rack.rsl:14:24",
+            "gate.width @ src/rack.rsl:14:11",
+            "span @ src/rack.rsl:13:36",
+            "gate @ src/rack.rsl:7:51",
+            "gate at 3,0,2 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/rack.rsl",
+          "line": 7,
+          "column": 39,
+          "start": 223,
+          "end": 225,
+          "path": "gate",
+          "reason": "output",
+          "chain": [
+            "gate",
+            "gate at 3,0,2 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 7,
+          "column": 21,
+          "start": 205,
+          "end": 241,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "gate",
+      "sources": {
+        "block": {
+          "file": "src/rack.rsl",
+          "line": 8,
+          "column": 21,
+          "start": 263,
+          "end": 265,
+          "path": "gate",
+          "reason": "assign",
+          "chain": [
+            "gate @ src/rack.rsl:8:21",
+            "gate at 3,0,2 yaw 0"
+          ]
+        }
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "-X",
+      "owner": "gate",
+      "readonly": false
+    },
+    {
+      "name": "arrival",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "gate",
+      "readonly": false
+    }
+  ],
+  "attachments": [],
+  "entities": [],
+  "budget": {
+    "limits": {
+      "work": 50000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 38,
+    "counts": {
+      "REGION": 16,
+      "ITERATION": 1,
+      "WIDEN": 1,
+      "PREPARATION": 20,
+      "CANDIDATE": 1,
+      "PLACEMENT": 1
+    },
+    "action": "write main/6,1,2",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 49962,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "frozen": [
+    {
+      "path": "gate",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 9,
+        "column": 5,
+        "start": 285,
+        "end": 335,
+        "path": "gate",
+        "reason": "port",
+        "chain": [
+          "gate"
+        ]
+      },
+      "indices": [],
+      "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "UNKNOWN",
+      "instance": "gate",
+      "definition": "field.delay.Spur",
+      "id": "acceptance/requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+      "name": "gate.touch",
+      "port": "touch",
+      "contactFixed": true,
+      "owner": "gate",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+      "originalStatus": "PASS"
+    },
+    {
+      "path": "gate",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 10,
+        "column": 5,
+        "start": 341,
+        "end": 390,
+        "path": "gate",
+        "reason": "port",
+        "chain": [
+          "gate"
+        ]
+      },
+      "indices": [],
+      "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "UNKNOWN",
+      "instance": "gate",
+      "definition": "field.delay.Spur",
+      "id": "acceptance/requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+      "name": "gate.tip",
+      "port": "tip",
+      "contactFixed": true,
+      "owner": "gate",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+      "originalStatus": "PASS"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 444,
+        "end": 526,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Spur(width = span) as gate at (3, 0, 2) flexible within box((3,0,2),(3,0,2))",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "UNKNOWN",
+      "instance": "field.delay.PulseRack",
+      "definition": "field.delay.PulseRack",
+      "id": "acceptance/requirement-87e4be6b-9d9f-3579-bf8f-133fac9dfd18",
+      "target": "gate",
+      "mode": "flexible",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 3,
+          "y": 0,
+          "z": 2
+        },
+        "within": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 3,
+                "y": 0,
+                "z": 2
+              },
+              "hi": {
+                "x": 3,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        },
+        "deferred": true
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-87e4be6b-9d9f-3579-bf8f-133fac9dfd18",
+      "originalStatus": "PASS"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 20,
+        "column": 13,
+        "start": 684,
+        "end": 754,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [
+        {
+          "path": "",
+          "name": "i",
+          "ordinal": 0,
+          "value": {
+            "type": "Int",
+            "value": "4"
+          },
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 19,
+            "column": 9,
+            "start": 647,
+            "end": 800,
+            "path": "",
+            "reason": "iteration",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      ],
+      "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+      "policy": "strict",
+      "captures": {
+        "ceiling": {
+          "type": "Duration",
+          "value": "9",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "ceiling": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "binding",
+          "chain": [
+            "ceiling"
+          ]
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "field.delay.PulseRack",
+      "definition": "field.delay.PulseRack",
+      "id": "acceptance/requirement-b4dd18bd-754c-3c65-94c0-3ef226abae57",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "arrival",
+          "destinationPath": "arrival",
+          "from": "rising",
+          "to": "rising"
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 21,
+          "start": 692,
+          "end": 743,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/rack.rsl",
+        "line": 17,
+        "column": 29,
+        "start": 620,
+        "end": 623,
+        "path": "ceiling",
+        "reason": "limit",
+        "chain": [
+          "ceiling",
+          "ceiling @ src/rack.rsl:17:29",
+          " @ src/rack.rsl:20:76",
+          "[i=4] #0"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "arrival",
+      "sourcePath": "start",
+      "destinationPath": "arrival",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "originalScope": "CALLER",
+      "originId": "requirement-b4dd18bd-754c-3c65-94c0-3ef226abae57",
+      "originalStatus": "UNKNOWN"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 20,
+        "column": 13,
+        "start": 684,
+        "end": 754,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [
+        {
+          "path": "",
+          "name": "i",
+          "ordinal": 1,
+          "value": {
+            "type": "Int",
+            "value": "3"
+          },
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 19,
+            "column": 9,
+            "start": 647,
+            "end": 800,
+            "path": "",
+            "reason": "iteration",
+            "chain": [
+              ""
+            ]
+          }
+        }
+      ],
+      "text": "require latency(start, arrival, from = rising, to = rising) <= ceiling",
+      "policy": "strict",
+      "captures": {
+        "ceiling": {
+          "type": "Duration",
+          "value": "15",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "ceiling": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 29,
+          "start": 620,
+          "end": 623,
+          "path": "ceiling",
+          "reason": "assignment",
+          "chain": [
+            "ceiling",
+            "ceiling @ src/rack.rsl:17:29",
+            "ceiling @ src/rack.rsl:21:23",
+            "[i=4] #0"
+          ]
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "field.delay.PulseRack",
+      "definition": "field.delay.PulseRack",
+      "id": "acceptance/requirement-571b8c31-5df1-325a-8209-e6278bd130b2",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "15",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "arrival",
+          "destinationPath": "arrival",
+          "from": "rising",
+          "to": "rising"
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/rack.rsl",
+          "line": 20,
+          "column": 21,
+          "start": 692,
+          "end": 743,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "15",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/rack.rsl",
+        "line": 17,
+        "column": 29,
+        "start": 620,
+        "end": 623,
+        "path": "ceiling",
+        "reason": "limit",
+        "chain": [
+          "ceiling",
+          "ceiling @ src/rack.rsl:17:29",
+          "ceiling @ src/rack.rsl:21:23",
+          "[i=4] #0",
+          "ceiling @ src/rack.rsl:17:29",
+          " @ src/rack.rsl:20:76",
+          "[i=3] #1"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "arrival",
+      "sourcePath": "start",
+      "destinationPath": "arrival",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 15,
+      "originalScope": "CALLER",
+      "originId": "requirement-571b8c31-5df1-325a-8209-e6278bd130b2",
+      "originalStatus": "UNKNOWN"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 532,
+        "end": 558,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose gate.touch as start",
+      "policy": "strict",
+      "captures": {
+        "gate": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "gate"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "UNKNOWN",
+      "instance": "field.delay.PulseRack",
+      "definition": "field.delay.PulseRack",
+      "id": "acceptance/requirement-4bb2f4b7-c524-337f-8080-6b98a96654db",
+      "name": "start",
+      "port": "start",
+      "contactFixed": false,
+      "target": "gate.touch",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-4bb2f4b7-c524-337f-8080-6b98a96654db",
+      "originalStatus": "PASS"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/rack.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 564,
+        "end": 590,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose gate.tip as arrival",
+      "policy": "strict",
+      "captures": {
+        "gate": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "gate"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "UNKNOWN",
+      "instance": "field.delay.PulseRack",
+      "definition": "field.delay.PulseRack",
+      "id": "acceptance/requirement-27bedcec-56a3-3541-ad9f-f19020be281e",
+      "name": "arrival",
+      "port": "arrival",
+      "contactFixed": false,
+      "target": "gate.tip",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-27bedcec-56a3-3541-ad9f-f19020be281e",
+      "originalStatus": "PASS"
+    }
+  ]
+}

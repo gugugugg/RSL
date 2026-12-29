@@ -1,0 +1,51 @@
+OK nested-array-record generation=true frozen=true
+OK nested-map-array generation=true frozen=true
+OK nested-map-record generation=true frozen=true
+OK nested-tuple generation=true frozen=true
+OK branch-and-shadow generation=true frozen=true
+OK nested-field-bounds generation=dev.rsl.lang.SyntaxError: src/rack.rsl:5:15: VALUE_RANGE: 值 4 不能进入 Int[0..=3]，Invalid operands for outside ..=3: [4] frozen=dev.rsl.lang.SyntaxError: src/rack.rsl:5:15: VALUE_RANGE: 值 4 不能进入 Int[0..=3]，Invalid operands for outside ..=3: [4]
+OK nested-bit-overflow generation=dev.rsl.lang.SyntaxError: src/rack.rsl:4:15: VALUE_RANGE: 值 128 不能进入 Int8，Integer overflow: 128 outside Int8 frozen=dev.rsl.lang.SyntaxError: src/rack.rsl:4:15: VALUE_RANGE: 值 128 不能进入 Int8，Integer overflow: 128 outside Int8
+OK optional-fail generation=true frozen=true
+OK variant-family generation=true frozen=true
+OK optional-pass generation=true frozen=true
+OK enum-type generation=true frozen=true
+OK enum-ok generation=true frozen=true
+OK exact-underscore generation=true frozen=true
+OK nominal-arg generation=true frozen=true
+OK record-ok generation=true frozen=true
+OK short-circuit generation=true frozen=true
+OK index-read generation=true frozen=true
+OK pos-args generation=true frozen=true
+OK size generation=true frozen=true
+OK spatial-parameter generation=true frozen=true
+OK point generation=true frozen=true
+OK vec generation=true frozen=true
+OK box generation=true frozen=true
+OK translation generation=true frozen=true
+OK unicode-length generation=true frozen=true
+OK len-set generation=true frozen=true
+OK len-map generation=true frozen=true
+OK alias-guard generation=true frozen=true
+OK generic-callback generation=true frozen=true
+OK generic-transform generation=true frozen=true
+OK generic-filter generation=true frozen=true
+OK generic-fold generation=true frozen=true
+OK generic-capacity generation=true frozen=true
+OK generic-call generation=true frozen=true
+OK var-from-restricted generation=true frozen=true
+OK nested-generic generation=true frozen=true
+OK record-entry-ok input=false reads=1 result=true
+OK record-entry-bounds input=true reads=1 result=java.lang.IllegalArgumentException: Invalid operands for outside 0..=3: [4]
+OK saved-record-bounds input=true reads=1 result=java.lang.IllegalArgumentException: Invalid operands for outside 0..=3: [4]
+OK saved-pos input=false reads=0 result=true
+OK saved-point input=false reads=0 result=true
+OK saved-vec input=false reads=0 result=true
+OK saved-region input=false reads=0 result=true
+OK enum-shadow input=false reads=0 result=true
+OK unused-observation input=true reads=0 result=true
+OK selected-arithmetic input=true reads=1 result=java.lang.IllegalArgumentException: Division by zero（除数不能为零）
+OK lazy-arithmetic input=false reads=1 result=true
+OK pos-sampled input=true reads=1 result=true
+OK variant-sampled input=false reads=1 result=true
+OK variant-sampled-fail input=true reads=1 result=false
+pass 50

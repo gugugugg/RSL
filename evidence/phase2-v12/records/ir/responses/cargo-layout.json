@@ -1,0 +1,158 @@
+{
+  "status": "IR_OK",
+  "stage": "layout",
+  "entry": "review.field.Survey",
+  "irId": "ir-7e621ecf-4bc4-4666-8267-f3e117e67a35",
+  "designId": "design-941b27ce-7451-3003-abe5-98675c47e781",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "instances": 2,
+  "operations": 4,
+  "networks": 0,
+  "obligations": 1,
+  "previous": {
+    "stage": "logic",
+    "irId": "ir-ae837e81-0949-43ea-83a2-bb4e0e9be60e",
+    "designId": "design-941b27ce-7451-3003-abe5-98675c47e781"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-7b2f9870-bc16-4a4a-b92a-14e4b7eaa7e1",
+      "designId": "design-941b27ce-7451-3003-abe5-98675c47e781"
+    },
+    {
+      "stage": "logic",
+      "irId": "ir-ae837e81-0949-43ea-83a2-bb4e0e9be60e",
+      "designId": "design-941b27ce-7451-3003-abe5-98675c47e781"
+    }
+  ],
+  "revision": "rev-a03652e3-2d01-345b-aca4-e457901ff1db",
+  "candidateId": "candidate-31a77fe5-6314-4a13-8ea3-dc677acb1706",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": -10
+      },
+      "max": {
+        "x": 6,
+        "y": 17,
+        "z": 0
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": -10
+      },
+      "runMax": {
+        "x": 6,
+        "y": 17,
+        "z": 0
+      }
+    }
+  ],
+  "ports": [],
+  "rootJobId": "job-f55bff65-06a9-465d-9e2c-d6b55833aef0",
+  "comparison": {
+    "stage": "layout",
+    "beforeDesignId": "design-c9aad954-71be-3de4-8f30-b2a25ed44086",
+    "afterDesignId": "design-941b27ce-7451-3003-abe5-98675c47e781",
+    "changed": [
+      {
+        "key": "slot:morning/main/6,17,-10/12",
+        "change": "modified",
+        "before": {
+          "slot": 12,
+          "id": "minecraft:diamond",
+          "count": 9,
+          "components": {},
+          "owner": "morning",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 17,
+            "z": -10
+          }
+        },
+        "after": {
+          "slot": 12,
+          "id": "minecraft:diamond",
+          "count": 7,
+          "components": {},
+          "owner": "morning",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 17,
+            "z": -10
+          }
+        }
+      }
+    ],
+    "invalidated": [
+      "slot:morning/main/6,17,-10/12",
+      "blockEntities:morning/main/6,17,-10",
+      "layout:morning",
+      "check:morning",
+      "physical:morning",
+      "layout:$root",
+      "partition:main",
+      "physical:$root"
+    ],
+    "causes": {
+      "blockEntities:morning/main/6,17,-10": "slot:morning/main/6,17,-10/12",
+      "layout:morning": "blockEntities:morning/main/6,17,-10",
+      "check:morning": "blockEntities:morning/main/6,17,-10",
+      "physical:morning": "layout:morning",
+      "layout:$root": "layout:morning",
+      "partition:main": "physical:morning",
+      "physical:$root": "layout:$root"
+    }
+  },
+  "invalidated": [
+    "slot:morning/main/6,17,-10/12",
+    "blockEntities:morning/main/6,17,-10",
+    "layout:morning",
+    "check:morning",
+    "physical:morning",
+    "layout:$root",
+    "partition:main",
+    "physical:$root"
+  ],
+  "ir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\cargo-layout-after.json",
+  "message": "layout · 2 个实例，4 条操作 · F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\cargo-layout-after.json · 受影响 [\"slot:morning/main/6,17,-10/12\",\"blockEntities:morning/main/6,17,-10\",\"layout:morning\",\"check:morning\",\"physical:morning\",\"layout:$root\",\"partition:main\",\"physical:$root\"]",
+  "jobId": "job-f55bff65-06a9-465d-9e2c-d6b55833aef0",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 10,
+    "counts": {
+      "PREPARATION": 7,
+      "REGION": 3
+    },
+    "action": "write main/0,0,0",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999990,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\state\\jobs"
+}

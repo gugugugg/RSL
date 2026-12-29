@@ -1,0 +1,53 @@
+module verification.rig
+
+component Transmitter {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    output line: Signal<Bool> at self[0,1,0] face +X
+}
+component Receiver {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input line: Signal<Bool> at self[0,1,0] face -X
+}
+machine Cable {
+    place Transmitter() as tx at (0,0,0) fixed
+    place Receiver() as rx at (7,0,0) flexible within box((7,0,0),(10,0,0)) allow rotations [0]
+    connect tx.line -> rx.line auto
+    self[0,0,3] = mc.barrel
+    inventory self[0,0,3] { slot[4] = stack(mc.paper, 3) }
+    prefer pareto {
+        minimize materials()
+        maximize volume()
+    }
+}
+
+environment Workbench(x: Int) {
+    world = empty(mc.overworld)
+    mount = Pos(x,80,0)
+    chunks = loaded
+    player inspector at Point(5.5,87.0,1.5) mode creative {
+        setPlayerSlot(1,stack(mc.emerald,7))
+        setPlayerMode(spectator)
+    }
+}
+testbench CheckA for Cable() in Workbench(0) {
+    setup {
+        entity guest = spawn(mc.minecart,at=Point(1.5,1.0,3.5))
+        inject stack(mc.diamond,6) into dut[0,0,3] as sample
+        wait 2gt
+    }
+    timeline {
+        expect quantity(dut[0,0,3],mc.paper) == 3
+        expect quantity(dut[0,0,3],mc.diamond) == 6
+        wait 2gt
+    }
+}
+testbench CheckB for Cable() in Workbench(160) {
+    timeline {
+        expect quantity(dut[0,0,3],mc.paper) == 3
+        expect quantity(dut[0,0,3],mc.diamond) == 0
+        wait 2gt
+    }
+}
+

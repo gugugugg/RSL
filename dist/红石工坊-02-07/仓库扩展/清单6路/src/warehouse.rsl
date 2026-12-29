@@ -1,0 +1,106 @@
+module workshop.sorter
+
+record Bin {
+    item: Item
+    marker: Block
+}
+
+// The active list lives in shelves.rsl. These defaults fill extra lanes on request.
+fn presets() -> List<Bin> {
+    return list(
+        Bin(mc.iron_ingot, mc.iron_block),
+        Bin(mc.gold_ingot, mc.gold_block),
+        Bin(mc.redstone, mc.redstone_ore),
+        Bin(mc.diamond, mc.diamond_block),
+        Bin(mc.copper_ingot, mc.waxed_copper_block),
+        Bin(mc.emerald, mc.emerald_block),
+        Bin(mc.coal, mc.coal_block),
+        Bin(mc.lapis_lazuli, mc.lapis_block),
+        Bin(mc.quartz, mc.quartz_block),
+        Bin(mc.amethyst_shard, mc.amethyst_block),
+        Bin(mc.raw_iron, mc.raw_iron_block),
+        Bin(mc.raw_gold, mc.raw_gold_block),
+        Bin(mc.raw_copper, mc.raw_copper_block),
+        Bin(mc.slime_ball, mc.slime_block),
+        Bin(mc.bone_meal, mc.bone_block),
+        Bin(mc.wheat, mc.hay_block))
+}
+
+fn catalog(lanes: PositiveInt) -> List<Bin> {
+    var bins = shelves()
+    if lanes > len(bins) {
+        for extra in presets() {
+            if len(bins) < lanes && !contains(bins.map(b => b.item), extra.item) {
+                bins = append(bins, extra)
+            }
+        }
+    }
+    return slice(bins, 0, lanes)
+}
+
+machine Warehouse(lanes: PositiveInt = len(shelves()), goods: List<Bin> = catalog(lanes)) {
+    let width = len(goods)
+    let end = width + 2
+    let stop = stack(mc.stick, 1, custom_name = "RSL | 留在滤斗")
+
+    // The intake feeds a covered eastbound line. Rejected items drop at the far end.
+    self[1, 5, 0] = block(mc.barrel, facing = "north")
+    self[1, 4, 0] = block(mc.hopper, facing = "south")
+    self[1..<end, 4, 1] = block(mc.hopper, facing = "east")
+    self[end, 2..=4, 1] = block(mc.hopper, facing = "down")
+    self[end, 1, 1] = block(mc.hopper, facing = "north")
+    self[end, 1, 0] = block(mc.barrel, facing = "north")
+    expose self[1, 5, 0] as intake
+    expose self[end, 1, 0] as overflow
+
+    // Front faces north. The glass strip shows the line above the material labels.
+    self[0..=end + 1, 0, 0..=6] = mc.deepslate_tiles
+    self[1..=end, 5, 1..=6] = mc.glass
+    self[2..=end, 5, 0] = mc.waxed_oxidized_cut_copper
+    self[2..=end, 4, 0] = mc.light_gray_stained_glass
+    self[1, 3, 0] = mc.lime_concrete
+    self[1, 2, 0] = mc.sea_lantern
+    self[end, 2, 0] = mc.orange_concrete
+    self[1, 1, 0] = mc.smooth_stone
+    self[2..=end, 3, 0] = mc.smooth_stone
+    generate {
+        for post in [0, end + 1] {
+            self[post, 1..=3, 0] = mc.deepslate_tiles
+            self[post, 4, 0] = mc.sea_lantern
+            self[post, 1..=4, 1..=5] = mc.glass
+            self[post, 1..=4, 6] = mc.deepslate_tiles
+            self[post, 5, 0..=6] = mc.deepslate_tiles
+        }
+        for i in 0..<width {
+            let x = i + 2
+            let bin = goods[i]
+            self[x, 1, 0] = block(mc.barrel, facing = "north")
+            self[x, 2, 0] = bin.marker
+            // A separate unlocked hopper empties the gate even after it relocks.
+            self[x, 1, 1] = block(mc.hopper, facing = "north")
+            self[x, 2, 1] = block(mc.hopper, facing = "down", enabled = false)
+            self[x, 3, 1] = block(mc.hopper, facing = "south")
+            inventory self[x, 3, 1] {
+                slot[0] = stack(bin.item, 41)
+                slot[1] = stop
+                slot[2] = stop
+                slot[3] = stop
+                slot[4] = stop
+            }
+            // 41 + 4 units yield signal 2. From 42 + 4 through 64 + 4 it stays at 3.
+            // The final dust wakes only this lane's repeater, even during a backup.
+            self[x, 1, 2] = mc.stone
+            self[x, 1, 3] = block(mc.redstone_wall_torch, facing = "north")
+            self[x, 1, 4] = mc.stone
+            self[x, 1, 5] = repeater(output = -Z, delay = 1rt)
+            self[x, 1, 6] = mc.stone
+            self[x, 2, 2] = block(mc.repeater, facing = "south", delay = 1, powered = true)
+            self[x, 2, 3..=5] = mc.stone
+            self[x, 2, 6] = mc.redstone_wire
+            // Read through the solid block so the locking repeater fits below it.
+            self[x, 3, 2] = mc.stone
+            self[x, 3, 3] = block(mc.comparator, facing = "north")
+            self[x, 3, 4..=5] = mc.redstone_wire
+        }
+    }
+}

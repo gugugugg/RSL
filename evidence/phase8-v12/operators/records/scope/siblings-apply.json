@@ -1,0 +1,259 @@
+{
+  "affectedEntries": {
+    "demo.twin.TwinDelay": [
+      "Lanes @ src/twin.rsl:25:1"
+    ]
+  },
+  "authorization": {
+    "actor": "local",
+    "rootJobId": "job-8b798f91-15c0-4920-93db-eb28838ab953",
+    "candidateId": "candidate-ff2e476a-b202-41ad-baa9-2bf2fa078a67",
+    "baseRevision": "rev-27073747-7478-3c59-aac1-12eb0bda1c01",
+    "role": null,
+    "specId": null,
+    "paths": [
+      "first.rows[7].tail"
+    ]
+  },
+  "changes": [
+    {
+      "path": "first.rows[7].tail",
+      "before": "2rt",
+      "after": "3rt",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 19,
+        "column": 33,
+        "start": 514,
+        "end": 517,
+        "path": "first.rows[7].tail",
+        "reason": "default",
+        "chain": [
+          "first.rows[7].tail"
+        ]
+      },
+      "instance": "first.rows[7]",
+      "effectiveBefore": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      }
+    }
+  ],
+  "sourceChanges": [
+    {
+      "span": {
+        "file": "src/twin.rsl",
+        "start": 728,
+        "end": 734,
+        "line": 26,
+        "column": 26,
+        "endLine": 26,
+        "endColumn": 32
+      },
+      "before": "Lane()",
+      "after": "rslIndex => rslIndex == 7 ? Lane(tail = 3rt) : Lane()"
+    }
+  ],
+  "baseRevision": "rev-27073747-7478-3c59-aac1-12eb0bda1c01",
+  "parentCandidateId": "candidate-ff2e476a-b202-41ad-baa9-2bf2fa078a67",
+  "verification": "UNSPECIFIED",
+  "physicalChanges": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "2",
+      "after": "3",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 14
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "first.rows[7].tail"
+    },
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "2",
+      "after": "3",
+      "part": "main",
+      "pos": {
+        "x": 20,
+        "y": 1,
+        "z": 14
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "second.rows[7].tail"
+    }
+  ],
+  "instanceChanges": [
+    {
+      "path": "first.rows[7].tail",
+      "before": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "first.rows[7].tail"
+    },
+    {
+      "path": "first.rows[7].path.tail",
+      "before": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "first.rows[7].tail"
+    },
+    {
+      "path": "second.rows[7].tail",
+      "before": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "second.rows[7].tail"
+    },
+    {
+      "path": "second.rows[7].path.tail",
+      "before": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "second.rows[7].tail"
+    }
+  ],
+  "recompute": {
+    "entry": "demo.twin.TwinDelay",
+    "scope": "whole_candidate",
+    "attributes": [
+      "first.rows[7].tail"
+    ],
+    "acceptance": "UNSPECIFIED"
+  },
+  "revision": "rev-0f6f0d52-172f-35a2-a9d5-172021939ebb",
+  "status": "ERROR",
+  "applied": false,
+  "applicable": false,
+  "code": "OUT_OF_SCOPE",
+  "message": "OUT_OF_SCOPE second.rows[7].tail, second.rows[7].path.tail",
+  "unapproved": [
+    "second.rows[7].tail",
+    "second.rows[7].path.tail"
+  ],
+  "stopReason": "OUT_OF_SCOPE second.rows[7].tail, second.rows[7].path.tail",
+  "unfinished": [
+    {
+      "operation": "design_patch",
+      "action": "physical demo.twin.TwinDelay"
+    }
+  ],
+  "jobId": "job-8b798f91-15c0-4920-93db-eb28838ab953",
+  "rootJobId": "job-8b798f91-15c0-4920-93db-eb28838ab953",
+  "attempt": 2,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 2738,
+    "counts": {
+      "REGION": 1728,
+      "RECOMPUTE": 8,
+      "PHYSICAL": 256,
+      "CANDIDATE": 1,
+      "PREPARATION": 746
+    },
+    "action": "physical demo.twin.TwinDelay",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4997262,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/scope-final-state/jobs"
+}

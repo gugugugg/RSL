@@ -1,0 +1,14 @@
+[project]
+name = "dock.marsh"
+version = "0.1.0"
+language = "1.0"
+entry = "dock.marsh.Grotto"
+
+[target]
+minecraft = "26.4.1"
+loader = "fabric"
+profile = "profiles/lab-fabric.json"
+
+[dependencies]
+"rsl/std" = "0.1.0"
+

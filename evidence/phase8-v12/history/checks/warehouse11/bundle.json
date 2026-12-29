@@ -1,0 +1,1614 @@
+{
+  "runIds": [
+    "run-91cf5e76-edf6-4bcb-b172-aa1137c3764f",
+    "run-9848b63a-cde1-4d09-986b-c40d53c51a8e",
+    "run-b807bd0e-1166-4f9c-90f1-6451c97d515c",
+    "run-17dded8b-bd3f-4763-bf98-259d7860e388",
+    "run-4d518064-d54a-4c6e-a75d-902840f952b6"
+  ],
+  "comparisons": [],
+  "campaigns": {
+    "suites/trial11/warehouse-0-statistics.json": {
+      "planId": "sampling-dcca3864-7110-36a8-acd0-cea7f9756c2d",
+      "plan": {
+        "metric": "firstDelivery",
+        "group": 0,
+        "item": "minecraft:slime_ball",
+        "entity": "minecraft:slime",
+        "observer": "witness",
+        "requireAfk": true,
+        "frozen": [
+          {
+            "id": "Sortie852",
+            "worldSeed": 0,
+            "trialSeed": 852,
+            "arm": "natural",
+            "windowGt": 1566
+          },
+          {
+            "id": "Sortie853",
+            "worldSeed": 0,
+            "trialSeed": 853,
+            "arm": "natural",
+            "windowGt": 1566
+          }
+        ]
+      },
+      "metric": "firstDelivery",
+      "unit": "firstDelivery",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "Sortie852",
+          "raw": {
+            "id": "Sortie852",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-2",
+            "runId": "run-b807bd0e-1166-4f9c-90f1-6451c97d515c",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-0fa241ff-c8aa-37c3-b26d-a405d5e10b6c",
+            "candidateId": "candidate-089c3895-3cde-4945-98ef-cc49d35619a2",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 1566,
+            "trialSeed": 852,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 1566,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 37,
+              "windowGt": 1566
+            },
+            "trialDurationGt": 1800,
+            "trialWallMillis": 4047.0194,
+            "windowGt": 1566,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 1566
+            },
+            "atStationTicks": {
+              "witness": 1566
+            },
+            "participantTicks": {
+              "witness": 1566
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 17,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 18,
+                "toGt": 20,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 6
+              },
+              {
+                "name": "witness",
+                "fromGt": 21,
+                "toGt": 56,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 10
+              },
+              {
+                "name": "witness",
+                "fromGt": 57,
+                "toGt": 62,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 63,
+                "toGt": 77,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 16
+              },
+              {
+                "name": "witness",
+                "fromGt": 78,
+                "toGt": 85,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 86,
+                "toGt": 91,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 92,
+                "toGt": 1566,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 1566,
+            "afkGt": 1566,
+            "participatedGt": 1566,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-56378125-ae4b-379d-8add-c29b3ab4ced1",
+            "generated": 0,
+            "naturalSpawns": 0,
+            "initial": 16,
+            "ending": 16,
+            "net": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "intake": 8,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "unknown": 0,
+            "value": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "id": "Sortie853",
+          "raw": {
+            "id": "Sortie853",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-1",
+            "runId": "run-9848b63a-cde1-4d09-986b-c40d53c51a8e",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-2f8ffa96-0602-3480-a109-b966fa3d90d8",
+            "candidateId": "candidate-03c1a2ee-3e24-435a-afb6-7cdeab2f5b18",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 1566,
+            "trialSeed": 853,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 1566,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 37,
+              "windowGt": 1566
+            },
+            "trialDurationGt": 1800,
+            "trialWallMillis": 2374.1385,
+            "windowGt": 1566,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 1566
+            },
+            "atStationTicks": {
+              "witness": 1566
+            },
+            "participantTicks": {
+              "witness": 1566
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 4,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 3
+              },
+              {
+                "name": "witness",
+                "fromGt": 5,
+                "toGt": 14,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 4
+              },
+              {
+                "name": "witness",
+                "fromGt": 15,
+                "toGt": 23,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 24,
+                "toGt": 66,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 10
+              },
+              {
+                "name": "witness",
+                "fromGt": 67,
+                "toGt": 89,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 90,
+                "toGt": 90,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 91,
+                "toGt": 102,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 103,
+                "toGt": 1566,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 1566,
+            "afkGt": 1566,
+            "participatedGt": 1566,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-56378125-ae4b-379d-8add-c29b3ab4ced1",
+            "generated": 0,
+            "naturalSpawns": 0,
+            "initial": 16,
+            "ending": 16,
+            "net": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "intake": 8,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "unknown": 0,
+            "value": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 2,
+        "mean": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "maximum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p90": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "suites/trial11/warehouse-2-statistics.json": {
+      "planId": "sampling-0d437c7c-6b46-38ae-9e91-577b3d505efa",
+      "plan": {
+        "metric": "firstDelivery",
+        "group": 2,
+        "item": "minecraft:slime_ball",
+        "entity": "minecraft:slime",
+        "observer": "witness",
+        "requireAfk": true,
+        "frozen": [
+          {
+            "id": "Sortie852",
+            "worldSeed": 0,
+            "trialSeed": 852,
+            "arm": "natural",
+            "windowGt": 1800
+          },
+          {
+            "id": "Sortie853",
+            "worldSeed": 0,
+            "trialSeed": 853,
+            "arm": "natural",
+            "windowGt": 1800
+          }
+        ]
+      },
+      "metric": "firstDelivery",
+      "unit": "firstDelivery",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "Sortie852",
+          "raw": {
+            "id": "Sortie852",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-2",
+            "runId": "run-b807bd0e-1166-4f9c-90f1-6451c97d515c",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-0fa241ff-c8aa-37c3-b26d-a405d5e10b6c",
+            "candidateId": "candidate-089c3895-3cde-4945-98ef-cc49d35619a2",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 1800,
+            "wallMillis": 4047.0194,
+            "trialSeed": 852,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 1800,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 54,
+              "windowGt": 1800
+            },
+            "trialDurationGt": 1800,
+            "windowGt": 1800,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 1800
+            },
+            "atStationTicks": {
+              "witness": 1800
+            },
+            "participantTicks": {
+              "witness": 1800
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 17,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 18,
+                "toGt": 20,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 6
+              },
+              {
+                "name": "witness",
+                "fromGt": 21,
+                "toGt": 56,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 10
+              },
+              {
+                "name": "witness",
+                "fromGt": 57,
+                "toGt": 62,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 63,
+                "toGt": 77,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 16
+              },
+              {
+                "name": "witness",
+                "fromGt": 78,
+                "toGt": 85,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 86,
+                "toGt": 91,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 92,
+                "toGt": 1800,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 1800,
+            "afkGt": 1800,
+            "participatedGt": 1800,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-56378125-ae4b-379d-8add-c29b3ab4ced1",
+            "generated": 0,
+            "naturalSpawns": 1,
+            "initial": 16,
+            "ending": 16,
+            "net": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "intake": 16,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "unknown": 0,
+            "value": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "id": "Sortie853",
+          "raw": {
+            "id": "Sortie853",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-1",
+            "runId": "run-9848b63a-cde1-4d09-986b-c40d53c51a8e",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-2f8ffa96-0602-3480-a109-b966fa3d90d8",
+            "candidateId": "candidate-03c1a2ee-3e24-435a-afb6-7cdeab2f5b18",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 1800,
+            "wallMillis": 2374.1385,
+            "trialSeed": 853,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 1800,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 52,
+              "windowGt": 1800
+            },
+            "trialDurationGt": 1800,
+            "windowGt": 1800,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 1800
+            },
+            "atStationTicks": {
+              "witness": 1800
+            },
+            "participantTicks": {
+              "witness": 1800
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 4,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 3
+              },
+              {
+                "name": "witness",
+                "fromGt": 5,
+                "toGt": 14,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 4
+              },
+              {
+                "name": "witness",
+                "fromGt": 15,
+                "toGt": 23,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 24,
+                "toGt": 66,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 10
+              },
+              {
+                "name": "witness",
+                "fromGt": 67,
+                "toGt": 89,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 90,
+                "toGt": 90,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 91,
+                "toGt": 102,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 103,
+                "toGt": 1800,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 1800,
+            "afkGt": 1800,
+            "participatedGt": 1800,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-56378125-ae4b-379d-8add-c29b3ab4ced1",
+            "generated": 0,
+            "naturalSpawns": 0,
+            "initial": 16,
+            "ending": 16,
+            "net": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "intake": 16,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "unknown": 0,
+            "value": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 2,
+        "mean": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "maximum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p90": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "suites/voyage11/warehouse-0-statistics.json": {
+      "planId": "sampling-c112ce81-113a-39f2-9f2f-08b8a8748606",
+      "plan": {
+        "metric": "firstDelivery",
+        "group": 0,
+        "item": "minecraft:slime_ball",
+        "entity": "minecraft:slime",
+        "observer": "witness",
+        "requireAfk": true,
+        "frozen": [
+          {
+            "id": "Sortie852",
+            "worldSeed": 0,
+            "trialSeed": 852,
+            "arm": "natural",
+            "windowGt": 6966
+          },
+          {
+            "id": "Sortie853",
+            "worldSeed": 0,
+            "trialSeed": 853,
+            "arm": "natural",
+            "windowGt": 6966
+          }
+        ]
+      },
+      "metric": "firstDelivery",
+      "unit": "firstDelivery",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "Sortie852",
+          "raw": {
+            "id": "Sortie852",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-3",
+            "runId": "run-17dded8b-bd3f-4763-bf98-259d7860e388",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-9c863310-a86e-3a07-82f6-e1a9ec002981",
+            "candidateId": "candidate-1fbac090-c447-4f90-8e56-b15ef671571f",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 6966,
+            "trialSeed": 852,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 6966,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 583,
+              "windowGt": 6966
+            },
+            "trialDurationGt": 7200,
+            "trialWallMillis": 6829.4401,
+            "windowGt": 6966,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 6966
+            },
+            "atStationTicks": {
+              "witness": 6966
+            },
+            "participantTicks": {
+              "witness": 6966
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 1,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 2,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 2
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 24,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 25,
+                "toGt": 103,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 9
+              },
+              {
+                "name": "witness",
+                "fromGt": 104,
+                "toGt": 114,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 13
+              },
+              {
+                "name": "witness",
+                "fromGt": 115,
+                "toGt": 147,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 148,
+                "toGt": 148,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 149,
+                "toGt": 169,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 170,
+                "toGt": 6966,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 6966,
+            "afkGt": 6966,
+            "participatedGt": 6966,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-0cec1ca3-1205-3a12-8636-f78334dc4f7f",
+            "generated": 40,
+            "naturalSpawns": 6,
+            "initial": 16,
+            "ending": 56,
+            "net": 40,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 8
+            },
+            "intake": 8,
+            "inTransit": {
+              "minimum": 32,
+              "maximum": 40
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 8
+            },
+            "unknown": 8,
+            "value": {
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "Sortie853",
+          "raw": {
+            "id": "Sortie853",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-4",
+            "runId": "run-4d518064-d54a-4c6e-a75d-902840f952b6",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-505ed581-3fa7-3646-8518-ef01f5ac0a54",
+            "candidateId": "candidate-a9321425-c794-4e3f-a8a4-a328dd04bd3f",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 6966,
+            "trialSeed": 853,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 6966,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 98,
+              "windowGt": 6966
+            },
+            "trialDurationGt": 7200,
+            "trialWallMillis": 8323.4056,
+            "windowGt": 6966,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 6966
+            },
+            "atStationTicks": {
+              "witness": 6966
+            },
+            "participantTicks": {
+              "witness": 6966
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 23,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 24,
+                "toGt": 92,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 9
+              },
+              {
+                "name": "witness",
+                "fromGt": 93,
+                "toGt": 116,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 13
+              },
+              {
+                "name": "witness",
+                "fromGt": 117,
+                "toGt": 120,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 121,
+                "toGt": 137,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 138,
+                "toGt": 6966,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 6966,
+            "afkGt": 6966,
+            "participatedGt": 6966,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-0cec1ca3-1205-3a12-8636-f78334dc4f7f",
+            "generated": 4,
+            "naturalSpawns": 5,
+            "initial": 16,
+            "ending": 20,
+            "net": 4,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 4
+            },
+            "intake": 8,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 4
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 0,
+              "maximum": 4
+            },
+            "unknown": 4,
+            "value": {
+              "minimum": 0,
+              "maximum": 4
+            }
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 4.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 0.0,
+          "maximum": 6.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 0.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 0.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "suites/voyage11/warehouse-2-statistics.json": {
+      "planId": "sampling-ced07b71-91a0-3fcf-bb3b-767f82fe5576",
+      "plan": {
+        "metric": "firstDelivery",
+        "group": 2,
+        "item": "minecraft:slime_ball",
+        "entity": "minecraft:slime",
+        "observer": "witness",
+        "requireAfk": true,
+        "frozen": [
+          {
+            "id": "Sortie852",
+            "worldSeed": 0,
+            "trialSeed": 852,
+            "arm": "natural",
+            "windowGt": 7200
+          },
+          {
+            "id": "Sortie853",
+            "worldSeed": 0,
+            "trialSeed": 853,
+            "arm": "natural",
+            "windowGt": 7200
+          }
+        ]
+      },
+      "metric": "firstDelivery",
+      "unit": "firstDelivery",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "Sortie852",
+          "raw": {
+            "id": "Sortie852",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-3",
+            "runId": "run-17dded8b-bd3f-4763-bf98-259d7860e388",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-9c863310-a86e-3a07-82f6-e1a9ec002981",
+            "candidateId": "candidate-1fbac090-c447-4f90-8e56-b15ef671571f",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 7200,
+            "wallMillis": 6829.4401,
+            "trialSeed": 852,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 7200,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 641,
+              "windowGt": 7200
+            },
+            "trialDurationGt": 7200,
+            "windowGt": 7200,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 7200
+            },
+            "atStationTicks": {
+              "witness": 7200
+            },
+            "participantTicks": {
+              "witness": 7200
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 1,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 2,
+                "toGt": 2,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 2
+              },
+              {
+                "name": "witness",
+                "fromGt": 3,
+                "toGt": 24,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 25,
+                "toGt": 103,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 9
+              },
+              {
+                "name": "witness",
+                "fromGt": 104,
+                "toGt": 114,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 13
+              },
+              {
+                "name": "witness",
+                "fromGt": 115,
+                "toGt": 147,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 148,
+                "toGt": 148,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 17
+              },
+              {
+                "name": "witness",
+                "fromGt": 149,
+                "toGt": 169,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 170,
+                "toGt": 7200,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 7200,
+            "afkGt": 7200,
+            "participatedGt": 7200,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-0cec1ca3-1205-3a12-8636-f78334dc4f7f",
+            "generated": 40,
+            "naturalSpawns": 6,
+            "initial": 16,
+            "ending": 56,
+            "net": 40,
+            "firstDelivery": {
+              "minimum": 21,
+              "maximum": 37
+            },
+            "intake": 37,
+            "inTransit": {
+              "minimum": 3,
+              "maximum": 19
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 21,
+              "maximum": 37
+            },
+            "unknown": 16,
+            "value": {
+              "minimum": 21,
+              "maximum": 37
+            }
+          },
+          "measurement": {
+            "minimum": 21.0,
+            "maximum": 37.0
+          }
+        },
+        {
+          "id": "Sortie853",
+          "raw": {
+            "id": "Sortie853",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\stages11Verify\\relocated-4",
+            "runId": "run-4d518064-d54a-4c6e-a75d-902840f952b6",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-505ed581-3fa7-3646-8518-ef01f5ac0a54",
+            "candidateId": "candidate-a9321425-c794-4e3f-a8a4-a328dd04bd3f",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 7200,
+            "wallMillis": 8323.4056,
+            "trialSeed": 853,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 7200,
+              "phase": "pre",
+              "cursorSeq": 4,
+              "throughSeq": 304,
+              "windowGt": 7200
+            },
+            "trialDurationGt": 7200,
+            "windowGt": 7200,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 7200
+            },
+            "atStationTicks": {
+              "witness": 7200
+            },
+            "participantTicks": {
+              "witness": 7200
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 23,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 24,
+                "toGt": 92,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 9
+              },
+              {
+                "name": "witness",
+                "fromGt": 93,
+                "toGt": 116,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 13
+              },
+              {
+                "name": "witness",
+                "fromGt": 117,
+                "toGt": 120,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 121,
+                "toGt": 137,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 138,
+                "toGt": 7200,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 7200,
+            "afkGt": 7200,
+            "participatedGt": 7200,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "afk": {
+              "x": 232.5,
+              "y": 36.0,
+              "z": 296.5
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-0cec1ca3-1205-3a12-8636-f78334dc4f7f",
+            "generated": 14,
+            "naturalSpawns": 5,
+            "initial": 16,
+            "ending": 30,
+            "net": 14,
+            "firstDelivery": {
+              "minimum": 14,
+              "maximum": 14
+            },
+            "intake": 30,
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "lossBeforeDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTarget": {
+              "minimum": 14,
+              "maximum": 14
+            },
+            "unknown": 0,
+            "value": {
+              "minimum": 14,
+              "maximum": 14
+            }
+          },
+          "measurement": {
+            "minimum": 14.0,
+            "maximum": 14.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 17.5,
+          "maximum": 25.5
+        },
+        "minimum": {
+          "minimum": 14.0,
+          "maximum": 14.0
+        },
+        "maximum": {
+          "minimum": 21.0,
+          "maximum": 37.0
+        },
+        "median": {
+          "minimum": 14.0,
+          "maximum": 14.0
+        },
+        "p90": {
+          "minimum": 21.0,
+          "maximum": 37.0
+        },
+        "percentile": {
+          "minimum": 14.0,
+          "maximum": 14.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    }
+  }
+}

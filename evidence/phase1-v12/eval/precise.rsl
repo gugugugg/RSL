@@ -1,0 +1,64 @@
+module precise
+
+record Box<T> { value: T }
+fn wrap<T>(value: T) -> Box<T> { return Box<T>(value) }
+machine Inferred {
+  let side: Dir = +X
+  let building: Block = mc.stone
+  let shape: Size = (2,3,4)
+  let level: Power = 3
+  let a: Box<Dir> = Box(side)
+  let b: Box<Block> = Box(building)
+  let c: Box<Size> = Box(shape)
+  let d: Box<Power> = Box(level)
+  let e: Box<Dir> = wrap(side)
+  let f: Box<Power> = wrap(level)
+  let directions: List<Box<Dir>> = [side].map(wrap)
+  let levels: List<Box<Power>> = [level].map(wrap)
+  self[(a == e && d == f && a == directions[0] && d == levels[0]) ? c.value.x : 0, d.value, 0] = b.value
+}
+
+machine Counting {
+  var count = 0
+  var samples = 0
+  var total = 0gt
+  for i in 2147483648..=2147483650 { count = count+1 }
+  for t in 0gt..=1gt step 0.5gt {
+    samples = samples+1
+    total = total+t
+  }
+  let wide = 0..<2147483650
+  let last = wide.slice(2147483648,2147483650)
+  let checked = len(wide) == 2147483650 && wide[2147483648] == 2147483648 && last[1] == 2147483649
+  self[count, samples, total == 1.5gt && checked ? 1 : 0] = mc.stone
+}
+
+machine Distinct {
+  let same = Box<Power>(3) == Box<Int>(3)
+  self[0,0,0] = mc.stone
+}
+
+enum Mode { Small, Large }
+record Config {
+  label: String
+  mode: Mode
+  origin: Pos
+  samples: Array<Int8,2>
+  keys: Set<Power>
+  table: Map<Int,Box<Power>>
+  pair: (Int8,Duration)
+  state: Result<Optional<UInt8>,String>
+}
+machine Survey(cfg: Config) {
+  let first = cfg.table.keys()[0]
+  let valid = cfg.label == "4rt" && cfg.mode == Mode.Large && cfg.pair[1] == 0.5gt
+  self[cfg.origin.x, cfg.samples[1], valid ? cfg.table[first].value : 0] = mc.stone
+}
+environment Meadow(cfg: Config) {
+  world = empty(mc.overworld)
+  chunks = loaded
+  mount = cfg.origin
+}
+machine Batch<T,N:PositiveInt>(rows: Array<T,N>) {
+  self[N,0,0] = mc.stone
+}

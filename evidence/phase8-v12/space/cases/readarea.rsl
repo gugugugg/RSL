@@ -1,0 +1,8 @@
+module verification.rig
+
+structure Shelf { self[0,0,0] = mc.barrel }
+machine PulseRack {
+    place Shelf() as holder at (0,0,0)
+    let observe: readonly Region = holder[0,0,0]
+    inventory observe {slot[1]=stack(mc.gold_ingot,5)}
+}

@@ -1,0 +1,42 @@
+module field.delay
+
+component Spur(width: Duration) {
+    self[0..=3, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[2, 1, 0] = repeater(output = +X, delay = width)
+    self[3, 1, 0] = mc.redstone_wire
+    input touch: Signal<Bool> at self[0, 1, 0] face -X
+    output tip: Signal<Bool> at self[3, 1, 0] face +X
+}
+
+machine PulseRack(span: Duration = 2rt) {
+    place Spur(width = span) as gate at (3, 0, 2)
+    expose gate.touch as start
+    expose gate.tip as arrival
+}
+
+environment Court {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(32, 74, 96)
+}
+
+testbench Arrival for PulseRack() in Court() {
+    cases (armed) in [false, true, true] {
+        setup {
+            drive dut.start = false
+            wait 12gt
+        }
+        timeline {
+            drive dut.start = armed
+            wait 12gt
+            report dut.arrival.value
+            if dut.start.value {
+                expect dut.arrival.value
+            } else {
+                uncovered("relay", minimum = 2)
+            }
+        }
+    }
+}

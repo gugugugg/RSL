@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "measurementOnly": false,
+  "specId": "spec-d67d6ca5-76af-3f44-b5f1-761463d3ea6f",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "candidateId": "candidate-f044e603-f4e4-4592-b0ef-51e7181c448e",
+  "designId": "design-91c197ef-a1cb-3738-8e80-b88ce4fbf793",
+  "runId": "run-74639486-acc4-4fce-a986-a47ea7e514c9",
+  "test": "demo.validation.Entity",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.MobLab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "difficulty": "normal",
+      "naturalSpawning": false,
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 7,
+            "y": 1,
+            "z": 3
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "NORMAL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            },
+            "max": {
+              "x": 7,
+              "y": 81,
+              "z": 3
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 1,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {
+      "inA": 0,
+      "inB": 0
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 116,
+        "column": 9,
+        "start": 3014,
+        "end": 3061,
+        "path": "Entity",
+        "reason": "timeline",
+        "chain": [
+          "Entity"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "profileCheck": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-96bec60a-500f-3bfd-892e-229b924de99a",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:redstone_wire",
+      "minecraft:slime",
+      "minecraft:stone"
+    ],
+    "changedMods": {},
+    "changedSettings": {
+      "difficulty": {
+        "compiled": "PEACEFUL",
+        "running": "NORMAL"
+      }
+    },
+    "packsChanged": false,
+    "conflicts": []
+  },
+  "planId": "plan-1b098dc2-0d1c-3a15-866e-9b1895b5b76c"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.cascade.Cascade",
+  "designId": "design-bd95b98d-4ff1-3184-a172-f0490e1b200f",
+  "candidateId": "candidate-dec73e14-fa6c-48fa-9eb1-35bdf0e06a91",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "specId": "spec-25e83a94-5d2a-3cf1-b344-66cc7d9eee26",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      }
+    }
+  ],
+  "cells": 16,
+  "counts": {
+    "minecraft:redstone_wire": 4,
+    "minecraft:repeater": 4,
+    "minecraft:stone": 8
+  },
+  "ports": [
+    {
+      "name": "src",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "left"
+    },
+    {
+      "name": "dst",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "right"
+    }
+  ],
+  "tests": [
+    "demo.cascade.CascadeTiming"
+  ],
+  "unchecked": []
+}

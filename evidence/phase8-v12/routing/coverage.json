@@ -1,0 +1,102 @@
+{
+  "P01": {
+    "state": "verified",
+    "scope": "旋转并平移码头后，从件偏移转为沿负 Z 轴四格，端口仍朝负 X。混写 at 和 auto 定位到原行。",
+    "evidence": "results/policies.json"
+  },
+  "P02": {
+    "state": "verified",
+    "scope": "非对称结构只在换轴后装入。默认枚举正交旋转，指定轴对仅尝试授权姿态，固定错误姿态被拒。",
+    "evidence": "results/physical.json"
+  },
+  "P03": {
+    "state": "verified",
+    "scope": "模拟信号端口对接只定位，不增加传输边。显式连接增加一条边，重复连接的诊断含两处行列。",
+    "evidence": "results/policies.json"
+  },
+  "P05": {
+    "state": "verified",
+    "scope": "循环中登记体积上限 3 和 2，随后变量改为 99。固定和单点可移布局均报告 i=1 的实测体积 3 超过冻结上限 2。",
+    "evidence": "results/policies.json"
+  },
+  "P07": {
+    "state": "verified",
+    "scope": "硬约束先排除超量方案，整机和重复件再比较。调换声明次序仍并列，sum 和 max 分别选总值和最坏值最小者。内外层偏好相反时整机优先，从逻辑 IR 恢复到物理 IR 结果一致，见 results/nested.json。",
+    "evidence": "results/ranking.json"
+  },
+  "P08": {
+    "state": "verified",
+    "scope": "拒绝负权、全零权和体积用时长作尺度，见 results/policies.json。核对加权分数 2.5 与 3.2，另从同一参数下回读五份独立非支配实物及物理 IR。",
+    "evidence": "results/comparisons.zip"
+  },
+  "P17": {
+    "state": "verified",
+    "scope": "Shell、Unwrap 和 Escalation 拒绝容器越权，DoubleBit 和 MultiDriver 拒绝同一脚位多驱动。四类格位意图另见 ../space/records/mcp/terminal/assembly/results.json。",
+    "evidence": "../logic/static.json"
+  },
+  "P18": {
+    "state": "verified",
+    "scope": "多数逻辑替换的 Glitch 原生反例在另两位高电平时切换输入，额外边沿改变铜灯记忆，稳态等价仍被拒。",
+    "evidence": "../logic/records.json"
+  },
+  "P19": {
+    "state": "verified",
+    "scope": "终包原生试验和转向施工共用候选 a982a6ce，在 freight.testedCandidate 和 plannedCandidate 核对编号，逐一对照四件实体的位置、速度、朝向、槽位、物料和来源。",
+    "evidence": "../space/records/mcp/linked-final.json"
+  },
+  "P20": {
+    "state": "verified",
+    "scope": "固定冲突使首个实现退出并改选紧凑实现。无界场地绕过三格禁区，四轮扩大后把货箱放在距原点四格外，固定玻璃未动。",
+    "evidence": "verify.py"
+  },
+  "P21": {
+    "state": "verified",
+    "scope": "同一对端口的 Direct 和工程登记 Buffer 的 External 均有原生传输记录。WrongMedium 以空间通道传数字信号在逻辑阶段被拒，见 ../logic/static.json。",
+    "evidence": "../logic/records.json"
+  },
+  "P22": {
+    "state": "verified",
+    "scope": "两路汇合后的状态相同，西侧前缀会堵出口，恢复路径历史后经东侧通过。实物强度、零偏斜、瓶颈拆线与固定段不变均有对照。",
+    "evidence": "verify.py"
+  },
+  "P23": {
+    "state": "verified",
+    "scope": "同件及双实例的相邻手工粉线均定位短路，分开后实测旁线无信号，两项支撑待验转为通过。子件自动线 (3,1,0) 贴父件手工线 (3,1,1) 同样拒绝，间距改为 2 后通过静态复核。",
+    "evidence": "verify.py"
+  },
+  "P24": {
+    "state": "verified",
+    "scope": "授权后将近端 4gt 晚到改为 2gt，另修复 10 路、16 路与分支串扰。蓝图实物差异见 results/geometry.json。给旧报告时重跑原组并比对故障，修好首项却破坏另一项仍失败。未授权、输入夹具被挡或场地、档案、角色、场景不符时不改。",
+    "evidence": "results/native.json"
+  },
+  "P25": {
+    "state": "verified",
+    "scope": "同一根任务跨编译入口、重试及改策略不重置。暂停等待计入总时间并扣减可用时长，已用、在途和余额守恒。新委托独立。跨进程控制见 ../operators/records/cross/verification.json，原生在途与结算见 results/native.json。",
+    "evidence": "results/cost/jobs.json"
+  },
+  "P26": {
+    "state": "verified",
+    "scope": "4000 格填充在首候选前耗尽。候选上限一份只扣一次，单次与验收组按实际推进结算。较早的分支记录 ../history/records/branch/report.json 预约 85gt，实际推进 53gt。",
+    "evidence": "results/cost/jobs.json"
+  },
+  "P27": {
+    "state": "verified",
+    "scope": "在已有实物及 site.dry 未知项后耗尽和主动取消，均保留蓝图、未知项、未完成范围和计量。启发式停滞、下界矛盾与有限域耗尽另有依据。",
+    "evidence": "results/cost/jobs.json"
+  },
+  "P28": {
+    "state": "verified",
+    "scope": "相同请求去重，仅改槽位、速度或实体净空均另计。重复样本见 ../history/release-mcp/review/audit.json 的 sameRun，重新实测见 results/native.json 的 prior。施工单独验权见 ../construction/records/stage8-mcp/connections/events.json。",
+    "evidence": "results/ranking.json"
+  },
+  "P29": {
+    "state": "verified",
+    "scope": "Lag 实测输入和两级中继分别在 0、2、6gt 生效，8gt 到达输出。按事件反查 row=1、stage=1 的第十行 delay 修改，第 27 行连接的自动中继载明补强原因。",
+    "evidence": "results/native.json"
+  },
+  "P30": {
+    "state": "verified",
+    "scope": "依赖预览只列两张受影响网，原候选目录和蓝图不变。改变共享端、实现或连接器后重算分支和下游，复用远端独立网。档案和现场变化扩算，六组增量均经整机及全量对照，原件见 results/comparisons.zip。",
+    "evidence": "results/incremental.json"
+  }
+}

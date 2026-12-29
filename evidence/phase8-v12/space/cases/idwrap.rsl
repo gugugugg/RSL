@@ -1,0 +1,14 @@
+module verification.rig
+
+machine Runner {
+    self[0,0,0]=mc.stone
+    self[0,1,0]=mc.redstone_wire
+    output tap: Signal<Bool> at self[0,1,0] face +X
+}
+component Item {
+    place Runner() as line at (1,0,0)
+    expose line.tap as pass
+}
+machine PulseRack { place Item() as item at (-4,0,0)
+    expose item.pass as done
+}

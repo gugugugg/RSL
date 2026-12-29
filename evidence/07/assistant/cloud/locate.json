@@ -1,0 +1,306 @@
+{
+  "candidates": [
+    {
+      "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+      "status": "FAIL",
+      "blueprint": "candidates/candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6/candidate.rsbp",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "runId": "run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d",
+      "report": "runs/run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d/report.json",
+      "spec": "candidates/candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6/scenario.json"
+    }
+  ],
+  "changes": [],
+  "diagnostics": [
+    {
+      "trial": "default",
+      "code": "TIMING_LATE",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "delay",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:20:17",
+          "b.path.tail @ src/twin.rsl:15:50"
+        ]
+      },
+      "firstViolationGt": 8,
+      "evaluatedGt": 12,
+      "ports": [
+        "outB"
+      ],
+      "port": "outB",
+      "expectedGt": 8,
+      "observedGt": 10,
+      "probeWorld": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "upstreamWorld": {
+        "x": 2,
+        "y": 81,
+        "z": 2
+      },
+      "upstream": "b.path.bed",
+      "event": 15
+    }
+  ],
+  "components": [
+    "std.timing.Lane"
+  ],
+  "target": "双路中继器时序符合 Timing",
+  "actions": [
+    "search",
+    "generate",
+    "locate",
+    "repair",
+    "preview"
+  ],
+  "editableParameters": [
+    "b.tail"
+  ],
+  "status": "FAIL",
+  "work": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 0,
+    "counts": {},
+    "action": "ready",
+    "cancelled": false
+  },
+  "test": "Timing",
+  "previewCandidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+  "attempts": [
+    {
+      "stage": "initial",
+      "runId": "run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+      "status": "FAIL",
+      "report": "runs/run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d/report.json"
+    }
+  ],
+  "location": {
+    "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+    "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "port": {
+      "name": "outB",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "b.path"
+    },
+    "partId": "main",
+    "machinePos": {
+      "x": 3,
+      "y": 1,
+      "z": 2
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none",
+        "power": "0"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 444,
+          "end": 460,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "block": {
+        "file": "src/twin.rsl",
+        "line": 16,
+        "column": 20,
+        "start": 444,
+        "end": 460,
+        "path": "b.path.bed",
+        "reason": "assign",
+        "chain": [
+          "b.path.bed"
+        ]
+      }
+    }
+  },
+  "trace": {
+    "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+    "runId": "run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d",
+    "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+    "samples": [
+      {
+        "trial": "default",
+        "gt": 6,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 6,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 7,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 7,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 11,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 11,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 12,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 12,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      }
+    ],
+    "events": [
+      {
+        "seq": 15,
+        "gt": 10,
+        "phase": "tick",
+        "kind": "repeater",
+        "world": {
+          "x": 2,
+          "y": 81,
+          "z": 2
+        },
+        "block": "minecraft:repeater",
+        "before": 0,
+        "after": 15,
+        "trial": "default"
+      },
+      {
+        "seq": 16,
+        "gt": 10,
+        "phase": "tick",
+        "kind": "power",
+        "world": {
+          "x": 3,
+          "y": 81,
+          "z": 2
+        },
+        "block": "minecraft:redstone_wire",
+        "port": "outB",
+        "before": 0,
+        "after": 15,
+        "trial": "default"
+      }
+    ],
+    "offset": 0,
+    "total": 14
+  }
+}

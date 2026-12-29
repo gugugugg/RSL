@@ -1,0 +1,12 @@
+plugins { id 'application' }
+
+dependencies {
+    implementation project(':rsl-core')
+    implementation project(':rsl-compiler')
+    implementation project(':rsl-sim')
+}
+
+application {
+    mainClass = 'dev.rsl.tools.Main'
+    applicationName = 'rsl'
+}

@@ -1,0 +1,261 @@
+{
+  "language": "1.0",
+  "compiler": "0.1.0",
+  "minecraft": "26.4.1",
+  "requires": [
+    {
+      "instance": "left",
+      "part": "main",
+      "source": {
+        "file": "source.rsl",
+        "start": 381,
+        "end": 437,
+        "line": 12,
+        "column": 5,
+        "endLine": 14,
+        "endColumn": 6
+      },
+      "conditions": [
+        "quasiConnectivity()"
+      ],
+      "regions": {
+        "self": {
+          "min": {
+            "x": -3,
+            "y": 1,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        }
+      }
+    },
+    {
+      "instance": "right",
+      "part": "main",
+      "source": {
+        "file": "source.rsl",
+        "start": 381,
+        "end": 437,
+        "line": 12,
+        "column": 5,
+        "endLine": 14,
+        "endColumn": 6
+      },
+      "conditions": [
+        "quasiConnectivity()"
+      ],
+      "regions": {
+        "self": {
+          "min": {
+            "x": 12,
+            "y": 1,
+            "z": 0
+          },
+          "max": {
+            "x": 15,
+            "y": 2,
+            "z": 0
+          }
+        }
+      }
+    }
+  ],
+  "implementations": [
+    {
+      "instance": "left",
+      "interface": "Plunger",
+      "using": "demo.quasi.Quasi",
+      "explicit": true,
+      "alternatives": [
+        {
+          "name": "demo.quasi.Quasi",
+          "shape": {
+            "min": {
+              "x": -3,
+              "y": 1,
+              "z": 0
+            },
+            "max": {
+              "x": 0,
+              "y": 2,
+              "z": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "contacts": [
+              "d@-3,2,0-X",
+              "ram@0,1,0+X"
+            ],
+            "environment": [
+              "source.rsl:13:9"
+            ],
+            "timing": {}
+          },
+          "cells": 7
+        }
+      ],
+      "rejected": {}
+    },
+    {
+      "instance": "right",
+      "interface": "Plunger",
+      "using": "demo.quasi.Quasi",
+      "explicit": true,
+      "alternatives": [
+        {
+          "name": "demo.quasi.Quasi",
+          "shape": {
+            "min": {
+              "x": -3,
+              "y": 1,
+              "z": 0
+            },
+            "max": {
+              "x": 0,
+              "y": 2,
+              "z": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "contacts": [
+              "d@-3,2,0-X",
+              "ram@0,1,0+X"
+            ],
+            "environment": [
+              "source.rsl:13:9"
+            ],
+            "timing": {}
+          },
+          "cells": 7
+        }
+      ],
+      "rejected": {}
+    }
+  ],
+  "anchors": {
+    "left": {
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "named": {},
+      "up": "+Y"
+    },
+    "right": {
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "named": {},
+      "up": "+Y"
+    },
+    "": {
+      "default": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "named": {},
+      "up": "+Y"
+    }
+  },
+  "instancePlacements": [
+    {
+      "instance": "left",
+      "part": "main",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "mode": "fixed",
+      "source": {
+        "file": "source.rsl",
+        "start": 459,
+        "end": 507,
+        "line": 17,
+        "column": 5,
+        "endLine": 17,
+        "endColumn": 53
+      }
+    },
+    {
+      "instance": "right",
+      "part": "main",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 12,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "mode": "fixed",
+      "source": {
+        "file": "source.rsl",
+        "start": 512,
+        "end": 571,
+        "line": 18,
+        "column": 5,
+        "endLine": 18,
+        "endColumn": 64
+      }
+    }
+  ],
+  "connections": [],
+  "unchecked": [],
+  "entry": "demo.quasi.Pair"
+}

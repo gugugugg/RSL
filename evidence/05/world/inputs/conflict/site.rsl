@@ -1,0 +1,15 @@
+module demo.fixture
+
+structure SiteFixture {
+    size = Size(7, 4, 4)
+    default anchor base = Pos(0, 0, 0)
+    self[0..=6, 0, 0..=3] = mc.stone
+    self[1, 1, 1] = mc.repeater
+    self[3, 1, 1] = mc.chest
+    inventory self[3, 1, 1] {
+        slot[0] = stack(mc.slime_ball, 16)
+        slot[3] = stack(mc.iron_ingot, 7)
+    }
+    self[5, 1, 2] = mc.rail
+    entity collector = spawn(mc.hopper_minecart, at = Point(5.5, 1.1, 2.5))
+}

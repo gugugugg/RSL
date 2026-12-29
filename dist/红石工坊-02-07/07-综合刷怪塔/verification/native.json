@@ -1,0 +1,85 @@
+{
+  "machine": "workshop.tower.Nightfall",
+  "release": "v1.2-stage8",
+  "minecraft": "26.4.1",
+  "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "bounds": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 15,
+        "y": 37,
+        "z": 18
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 15,
+        "y": 37,
+        "z": 18
+      }
+    }
+  ],
+  "blocks": {
+    "minecraft:barrel": 2,
+    "minecraft:deepslate_bricks": 308,
+    "minecraft:deepslate_tile_slab": 222,
+    "minecraft:deepslate_tiles": 586,
+    "minecraft:dispenser": 36,
+    "minecraft:hopper": 36,
+    "minecraft:polished_blackstone_bricks": 334,
+    "minecraft:polished_deepslate": 68,
+    "minecraft:polished_tuff": 3,
+    "minecraft:redstone_wall_torch": 3,
+    "minecraft:redstone_wire": 51,
+    "minecraft:repeater": 33,
+    "minecraft:shroomlight": 14,
+    "minecraft:smooth_stone": 36,
+    "minecraft:soul_campfire": 36,
+    "minecraft:tinted_glass": 816,
+    "minecraft:tuff_bricks": 135,
+    "minecraft:waxed_cut_copper": 226
+  },
+  "blocksTotal": 2945,
+  "blueprintCells": 2945,
+  "candidateId": "candidate-78127b73-7a3f-471b-a65f-e2ed9fed038d",
+  "revision": "rev-eb461e3d-9255-33d8-b7d3-878038e5fe45",
+  "physicalRoundtrip": {
+    "nbt": {
+      "matchedBlocksAndStates": 2945
+    },
+    "litematic": {
+      "matchedBlocksAndStates": 2945
+    }
+  },
+  "tests": [
+    {
+      "runId": "run-6056f5d2-7db2-4c25-b21a-963bacb3dfd7",
+      "candidateId": "candidate-78127b73-7a3f-471b-a65f-e2ed9fed038d",
+      "specId": "spec-b391b371-5186-3179-9e2d-bf9f965972af",
+      "test": "workshop.tower.Harvest",
+      "status": "PASS",
+      "advancedGt": 4000,
+      "assertions": 14,
+      "complete": true,
+      "replayed": true,
+      "parameters": {}
+    }
+  ],
+  "testsTotal": 14,
+  "rebuiltCellsAndOriginsIdentical": true
+}

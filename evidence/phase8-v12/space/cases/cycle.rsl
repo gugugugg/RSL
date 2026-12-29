@@ -1,0 +1,4 @@
+module verification.rig
+
+structure Nest { place Nest() as next at (0,0,0) }
+machine PulseRack { place Nest() as root at (0,0,0) }

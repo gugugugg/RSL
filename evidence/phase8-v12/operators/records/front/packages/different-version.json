@@ -1,0 +1,55 @@
+{
+  "status": "ERROR",
+  "code": "TYPE_MISMATCH",
+  "message": "src/peer.rsl:6:34: TYPE_MISMATCH: 需要 Color (.rsl/packages/project/alice/paint/1/src/part.rsl:5:1)，得到 Color (.rsl/packages/project/alice/paint/2/src/part.rsl:5:1)",
+  "diagnostics": [
+    {
+      "code": "TYPE_MISMATCH",
+      "message": "src/peer.rsl:6:34: TYPE_MISMATCH: 需要 Color (.rsl/packages/project/alice/paint/1/src/part.rsl:5:1)，得到 Color (.rsl/packages/project/alice/paint/2/src/part.rsl:5:1)",
+      "source": {
+        "file": "src/peer.rsl",
+        "start": 164,
+        "end": 179,
+        "line": 6,
+        "column": 34,
+        "endLine": 6,
+        "endColumn": 49
+      },
+      "stage": "frontend",
+      "responsibility": "source",
+      "basis": "src/peer.rsl:6:34: TYPE_MISMATCH: 需要 Color (.rsl/packages/project/alice/paint/1/src/part.rsl:5:1)，得到 Color (.rsl/packages/project/alice/paint/2/src/part.rsl:5:1)"
+    }
+  ],
+  "stopReason": "src/peer.rsl:6:34: TYPE_MISMATCH: 需要 Color (.rsl/packages/project/alice/paint/1/src/part.rsl:5:1)，得到 Color (.rsl/packages/project/alice/paint/2/src/part.rsl:5:1)",
+  "unfinished": [
+    {
+      "operation": "design_compile",
+      "action": "read project and profile"
+    }
+  ],
+  "jobId": "job-dd94a17d-713a-46f0-aab0-99b62aa40104",
+  "rootJobId": "job-dd94a17d-713a-46f0-aab0-99b62aa40104",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 2,
+    "counts": {
+      "PREPARATION": 2
+    },
+    "action": "read project and profile",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999998,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/front-final-state/jobs"
+}

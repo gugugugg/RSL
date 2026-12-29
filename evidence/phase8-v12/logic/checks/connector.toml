@@ -1,0 +1,14 @@
+[project]
+name = "lab.transport"
+version = "1.3.2"
+language = "1.0"
+entry = "lab.transport.Chain"
+
+[target]
+minecraft = "26.4.1"
+loader = "fabric"
+profile = "profiles/lab-fabric.json"
+
+[connectors]
+Amplify = "lab.transport.Buffer(inp,out)"
+Decide = {entry="lab.transport.Limit",input="strength",output="above"}

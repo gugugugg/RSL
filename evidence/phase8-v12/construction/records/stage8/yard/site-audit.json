@@ -1,0 +1,7813 @@
+{
+  "fourParts": {
+    "baseline": {
+      "status": "PREVIEW",
+      "placementId": "1ddb364f-2f03-4950-843b-567154ede0dd",
+      "planRevision": 1,
+      "designId": "design-34184f83-a80b-3fcd-af00-2e7e8b353958",
+      "candidateId": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+      "mode": "creative",
+      "next": {
+        "step": 3,
+        "kind": "BLOCK",
+        "part": "east",
+        "world": {
+          "x": 201,
+          "y": 80,
+          "z": -80
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "south",
+            "use": "BLOCK",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "north",
+            "use": "BLOCK",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "east",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "west",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "east",
+            "use": "BLOCK",
+            "id": "minecraft:redstone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "west",
+            "use": "BLOCK",
+            "id": "minecraft:redstone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "south",
+          "pos": {
+            "x": 99,
+            "y": 65,
+            "z": -39
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 2,
+          "part": "north",
+          "pos": {
+            "x": -101,
+            "y": 65,
+            "z": 41
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 3,
+          "part": "east",
+          "pos": {
+            "x": 201,
+            "y": 80,
+            "z": -80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 4,
+          "part": "west",
+          "pos": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 5,
+          "part": "east",
+          "pos": {
+            "x": 201,
+            "y": 81,
+            "z": -80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:redstone_wire"
+        },
+        {
+          "step": 6,
+          "part": "west",
+          "pos": {
+            "x": -199,
+            "y": 81,
+            "z": 80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:redstone_wire"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "south",
+          "world": {
+            "x": 99,
+            "y": 65,
+            "z": -39
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 2,
+          "group": 2,
+          "part": "north",
+          "world": {
+            "x": -101,
+            "y": 65,
+            "z": 41
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "east",
+          "world": {
+            "x": 201,
+            "y": 80,
+            "z": -80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 4,
+          "group": 4,
+          "part": "west",
+          "world": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 5,
+          "group": 5,
+          "part": "east",
+          "world": {
+            "x": 201,
+            "y": 81,
+            "z": -80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:redstone_wire",
+            "state": {
+              "east": "none",
+              "north": "none",
+              "power": "0",
+              "south": "none",
+              "west": "none"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            3
+          ]
+        },
+        {
+          "step": 6,
+          "group": 6,
+          "part": "west",
+          "world": {
+            "x": -199,
+            "y": 81,
+            "z": 80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:redstone_wire",
+            "state": {
+              "east": "none",
+              "north": "none",
+              "power": "0",
+              "south": "none",
+              "west": "none"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            4
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "south": {
+            "structureRemaining": 1,
+            "total": 1
+          },
+          "north": {
+            "structureRemaining": 1,
+            "total": 1
+          },
+          "east": {
+            "structureRemaining": 2,
+            "total": 2
+          },
+          "west": {
+            "structureRemaining": 2,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "UNKNOWN": 6
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "east",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "min": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "max": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            },
+            "runMin": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "runMax": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            }
+          },
+          {
+            "id": "south",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "max": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMin": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMax": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            }
+          },
+          {
+            "id": "west",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "min": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "max": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            },
+            "runMin": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "runMax": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            }
+          },
+          {
+            "id": "north",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "max": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMin": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMax": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            }
+          }
+        ],
+        "anchors": {},
+        "dependencies": {},
+        "tests": [
+          "verification.rig.Grid"
+        ],
+        "connections": [],
+        "instancePlacements": [
+          {
+            "instance": "left.core.home.tx.track",
+            "parent": "left.core.home.tx",
+            "part": "east",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": -1,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 172,
+              "end": 205,
+              "line": 9,
+              "column": 5,
+              "endLine": 9,
+              "endColumn": 38
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-13a93327-9354-3158-a8e9-53eb3452ff46",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "left.core.home.tx",
+            "parent": "left.core",
+            "part": "east",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 365,
+              "end": 396,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 40
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-663ad06f-53a6-399e-a2f4-361c58838d83",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "left.core",
+            "parent": "left",
+            "part": "east",
+            "sourcePart": "home",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 642,
+              "end": 655,
+              "line": 25,
+              "column": 9,
+              "endLine": 25,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-09778583-50b6-3e4c-a477-72d81007a12a",
+            "parentPart": "local",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left.core",
+            "parent": "left",
+            "part": "south",
+            "sourcePart": "away",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 665,
+              "end": 676,
+              "line": 26,
+              "column": 9,
+              "endLine": 26,
+              "endColumn": 20
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-ba129b7a-935a-32ad-8f8a-26f554e667ce",
+            "parentPart": "far",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left",
+            "parent": "",
+            "part": "east",
+            "sourcePart": "local",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 781,
+              "end": 794,
+              "line": 32,
+              "column": 9,
+              "endLine": 32,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-bd2fe01d-1a4c-3782-a4c0-298da64ade67",
+            "parentPart": "east",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left",
+            "parent": "",
+            "part": "south",
+            "sourcePart": "far",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 804,
+              "end": 816,
+              "line": 33,
+              "column": 9,
+              "endLine": 33,
+              "endColumn": 21
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-d3f500e8-0c12-36e7-8f9b-c1a5f0960fc0",
+            "parentPart": "south",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right.core.home.tx.track",
+            "parent": "right.core.home.tx",
+            "part": "west",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": -1,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 172,
+              "end": 205,
+              "line": 9,
+              "column": 5,
+              "endLine": 9,
+              "endColumn": 38
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-147e5dc6-67f6-3dfe-8001-eb7919d3be01",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "right.core.home.tx",
+            "parent": "right.core",
+            "part": "west",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 365,
+              "end": 396,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 40
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-d464df42-229d-3a73-a5a3-ffe50b11cfad",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "right.core",
+            "parent": "right",
+            "part": "west",
+            "sourcePart": "home",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 642,
+              "end": 655,
+              "line": 25,
+              "column": 9,
+              "endLine": 25,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-5583f5ee-f8f2-3470-a659-2cc669be53f4",
+            "parentPart": "local",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right.core",
+            "parent": "right",
+            "part": "north",
+            "sourcePart": "away",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 665,
+              "end": 676,
+              "line": 26,
+              "column": 9,
+              "endLine": 26,
+              "endColumn": 20
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-bb4880f5-51da-350c-8491-a94d2cf22351",
+            "parentPart": "far",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right",
+            "parent": "",
+            "part": "west",
+            "sourcePart": "local",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 868,
+              "end": 881,
+              "line": 36,
+              "column": 9,
+              "endLine": 36,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-81a5ba29-8059-31e8-be8a-00f06f7422c7",
+            "parentPart": "west",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right",
+            "parent": "",
+            "part": "north",
+            "sourcePart": "far",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 891,
+              "end": 903,
+              "line": 37,
+              "column": 9,
+              "endLine": 37,
+              "endColumn": 21
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-c885469b-d53c-3d97-9b2b-687ec2a1e477",
+            "parentPart": "north",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld",
+            "minecraft:the_nether"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:redstone_wire",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "east": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "target": {
+            "x": 200,
+            "y": 80,
+            "z": -80
+          }
+        },
+        "north": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -100,
+            "y": 65,
+            "z": 40
+          }
+        },
+        "west": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "target": {
+            "x": -200,
+            "y": 80,
+            "z": 80
+          }
+        },
+        "south": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 100,
+            "y": 65,
+            "z": -40
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "sameDimension": {
+      "status": "ERROR",
+      "error": "java.lang.IllegalArgumentException: Overlapping placements minecraft:overworld@201,80,-80"
+    },
+    "differentDimensions": {
+      "status": "PREVIEW",
+      "placementId": "a153d506-48c7-4770-9b47-75b2371d3baa",
+      "planRevision": 1,
+      "designId": "design-34184f83-a80b-3fcd-af00-2e7e8b353958",
+      "candidateId": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "kind": "BLOCK",
+        "part": "east",
+        "world": {
+          "x": 201,
+          "y": 80,
+          "z": -80
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "north",
+            "use": "BLOCK",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "east",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "south",
+            "use": "BLOCK",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "west",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "east",
+            "use": "BLOCK",
+            "id": "minecraft:redstone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "west",
+            "use": "BLOCK",
+            "id": "minecraft:redstone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "north",
+          "pos": {
+            "x": -101,
+            "y": 65,
+            "z": 41
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 2,
+          "part": "east",
+          "pos": {
+            "x": 201,
+            "y": 80,
+            "z": -80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 3,
+          "part": "south",
+          "pos": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 4,
+          "part": "west",
+          "pos": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 5,
+          "part": "east",
+          "pos": {
+            "x": 201,
+            "y": 81,
+            "z": -80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:redstone_wire"
+        },
+        {
+          "step": 6,
+          "part": "west",
+          "pos": {
+            "x": -199,
+            "y": 81,
+            "z": 80
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:redstone_wire"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "north",
+          "world": {
+            "x": -101,
+            "y": 65,
+            "z": 41
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 2,
+          "group": 2,
+          "part": "east",
+          "world": {
+            "x": 201,
+            "y": 80,
+            "z": -80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "south",
+          "world": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 4,
+          "group": 4,
+          "part": "west",
+          "world": {
+            "x": -199,
+            "y": 80,
+            "z": 80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 5,
+          "group": 5,
+          "part": "east",
+          "world": {
+            "x": 201,
+            "y": 81,
+            "z": -80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:redstone_wire",
+            "state": {
+              "east": "none",
+              "north": "none",
+              "power": "0",
+              "south": "none",
+              "west": "none"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            2
+          ]
+        },
+        {
+          "step": 6,
+          "group": 6,
+          "part": "west",
+          "world": {
+            "x": -199,
+            "y": 81,
+            "z": 80
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "unknown": "unavailable"
+          },
+          "after": {
+            "id": "minecraft:redstone_wire",
+            "state": {
+              "east": "none",
+              "north": "none",
+              "power": "0",
+              "south": "none",
+              "west": "none"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            4
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "north": {
+            "structureRemaining": 1,
+            "total": 1
+          },
+          "east": {
+            "structureRemaining": 2,
+            "total": 2
+          },
+          "south": {
+            "structureRemaining": 1,
+            "total": 1
+          },
+          "west": {
+            "structureRemaining": 2,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "UNKNOWN": 6
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "east",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "min": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "max": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            },
+            "runMin": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "runMax": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            }
+          },
+          {
+            "id": "south",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "max": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMin": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMax": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            }
+          },
+          {
+            "id": "west",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "min": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "max": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            },
+            "runMin": {
+              "x": 4,
+              "y": 1,
+              "z": 2
+            },
+            "runMax": {
+              "x": 4,
+              "y": 2,
+              "z": 2
+            }
+          },
+          {
+            "id": "north",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "max": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMin": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            },
+            "runMax": {
+              "x": -1,
+              "y": 0,
+              "z": 1
+            }
+          }
+        ],
+        "anchors": {},
+        "dependencies": {},
+        "tests": [
+          "verification.rig.Grid"
+        ],
+        "connections": [],
+        "instancePlacements": [
+          {
+            "instance": "left.core.home.tx.track",
+            "parent": "left.core.home.tx",
+            "part": "east",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": -1,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 172,
+              "end": 205,
+              "line": 9,
+              "column": 5,
+              "endLine": 9,
+              "endColumn": 38
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-13a93327-9354-3158-a8e9-53eb3452ff46",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "left.core.home.tx",
+            "parent": "left.core",
+            "part": "east",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 365,
+              "end": 396,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 40
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-663ad06f-53a6-399e-a2f4-361c58838d83",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "left.core",
+            "parent": "left",
+            "part": "east",
+            "sourcePart": "home",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 642,
+              "end": 655,
+              "line": 25,
+              "column": 9,
+              "endLine": 25,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-09778583-50b6-3e4c-a477-72d81007a12a",
+            "parentPart": "local",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left.core",
+            "parent": "left",
+            "part": "south",
+            "sourcePart": "away",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 665,
+              "end": 676,
+              "line": 26,
+              "column": 9,
+              "endLine": 26,
+              "endColumn": 20
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-ba129b7a-935a-32ad-8f8a-26f554e667ce",
+            "parentPart": "far",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left",
+            "parent": "",
+            "part": "east",
+            "sourcePart": "local",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 781,
+              "end": 794,
+              "line": 32,
+              "column": 9,
+              "endLine": 32,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-bd2fe01d-1a4c-3782-a4c0-298da64ade67",
+            "parentPart": "east",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "left",
+            "parent": "",
+            "part": "south",
+            "sourcePart": "far",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 804,
+              "end": 816,
+              "line": 33,
+              "column": 9,
+              "endLine": 33,
+              "endColumn": 21
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-d3f500e8-0c12-36e7-8f9b-c1a5f0960fc0",
+            "parentPart": "south",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right.core.home.tx.track",
+            "parent": "right.core.home.tx",
+            "part": "west",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": -1,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 172,
+              "end": 205,
+              "line": 9,
+              "column": 5,
+              "endLine": 9,
+              "endColumn": 38
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-147e5dc6-67f6-3dfe-8001-eb7919d3be01",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "right.core.home.tx",
+            "parent": "right.core",
+            "part": "west",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            },
+            "mode": "fixed",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 365,
+              "end": 396,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 40
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-d464df42-229d-3a73-a5a3-ffe50b11cfad",
+            "parentPart": "home",
+            "sourcePart": "home",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              }
+            }
+          },
+          {
+            "instance": "right.core",
+            "parent": "right",
+            "part": "west",
+            "sourcePart": "home",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 642,
+              "end": 655,
+              "line": 25,
+              "column": 9,
+              "endLine": 25,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-5583f5ee-f8f2-3470-a659-2cc669be53f4",
+            "parentPart": "local",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right.core",
+            "parent": "right",
+            "part": "north",
+            "sourcePart": "away",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 665,
+              "end": 676,
+              "line": 26,
+              "column": 9,
+              "endLine": 26,
+              "endColumn": 20
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-bb4880f5-51da-350c-8491-a94d2cf22351",
+            "parentPart": "far",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right",
+            "parent": "",
+            "part": "west",
+            "sourcePart": "local",
+            "anchor": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 868,
+              "end": 881,
+              "line": 36,
+              "column": 9,
+              "endLine": 36,
+              "endColumn": 22
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-81a5ba29-8059-31e8-be8a-00f06f7422c7",
+            "parentPart": "west",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          {
+            "instance": "right",
+            "parent": "",
+            "part": "north",
+            "sourcePart": "far",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "transform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "mode": "as",
+            "source": {
+              "file": "src/worldmulti.rsl",
+              "start": 891,
+              "end": 903,
+              "line": 37,
+              "column": 9,
+              "endLine": 37,
+              "endColumn": 21
+            },
+            "indices": [],
+            "access": "private",
+            "readonly": false,
+            "obligation": "requirement-c885469b-d53c-3d97-9b2b-687ec2a1e477",
+            "parentPart": "north",
+            "worldTransform": {
+              "xAxis": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+              },
+              "yAxis": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "zAxis": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              },
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          }
+        ],
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld",
+            "minecraft:the_nether"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:redstone_wire",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "east": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "target": {
+            "x": 200,
+            "y": 80,
+            "z": -80
+          }
+        },
+        "north": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -100,
+            "y": 65,
+            "z": 40
+          }
+        },
+        "west": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "target": {
+            "x": -200,
+            "y": 80,
+            "z": 80
+          }
+        },
+        "south": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -198,
+            "y": 80,
+            "z": 79
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    }
+  },
+  "implicit": {
+    "before": {
+      "status": "PLANNED",
+      "placementId": "0ea65828-c42c-4ba3-8139-48c96be30260",
+      "planRevision": 1,
+      "deploymentId": "0ea65828-c42c-4ba3-8139-48c96be30260",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "implicit",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "world": {
+          "x": 98,
+          "y": 119,
+          "z": 105
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:comparator"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 119,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 120,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:comparator"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 119,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 120,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:comparator",
+            "state": {
+              "facing": "west",
+              "mode": "compare",
+              "powered": "false"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            1
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 2,
+            "total": 3
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "INCOMPLETE",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 1,
+        "MISSING": 2
+      },
+      "migrations": [
+        {
+          "step": 2,
+          "from": "minecraft:overworld@97,120,105",
+          "slot": 12,
+          "reason": "FOREIGN",
+          "item": "minecraft:diamond",
+          "count": 64,
+          "actual": {
+            "id": "minecraft:diamond",
+            "count": 64
+          },
+          "destination": "backpack[0]"
+        }
+      ],
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:barrel",
+            "minecraft:comparator",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 120,
+            "z": 105
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "implicit",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "apply": {
+      "status": "MIGRATE",
+      "placementId": "0ea65828-c42c-4ba3-8139-48c96be30260",
+      "planRevision": 1,
+      "deploymentId": "0ea65828-c42c-4ba3-8139-48c96be30260",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "implicit",
+      "mode": "creative",
+      "error": "Resolve inventory differences at minecraft:overworld@97,120,105 before powering the machine"
+    },
+    "actualDiamonds": 64
+  },
+  "clear": {
+    "before": {
+      "status": "PLANNED",
+      "placementId": "47cddeb3-a469-4b20-aac5-6db6445f9b77",
+      "planRevision": 1,
+      "deploymentId": "47cddeb3-a469-4b20-aac5-6db6445f9b77",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "clear",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "world": {
+          "x": 101,
+          "y": 119,
+          "z": 105
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:comparator"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 101,
+            "y": 119,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 101,
+            "y": 120,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:comparator"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 101,
+            "y": 119,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 101,
+            "y": 120,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:comparator",
+            "state": {
+              "facing": "west",
+              "mode": "compare",
+              "powered": "false"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            1
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 2,
+            "total": 3
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "INCOMPLETE",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 1,
+        "MISSING": 2
+      },
+      "migrations": [
+        {
+          "step": 2,
+          "from": "minecraft:overworld@100,120,105",
+          "slot": 12,
+          "reason": "FOREIGN",
+          "item": "minecraft:diamond",
+          "count": 64,
+          "actual": {
+            "id": "minecraft:diamond",
+            "count": 64
+          },
+          "destination": "backpack[0]"
+        }
+      ],
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:barrel",
+            "minecraft:comparator",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 100,
+            "y": 120,
+            "z": 105
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "clear",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "apply": {
+      "status": "MIGRATE",
+      "placementId": "47cddeb3-a469-4b20-aac5-6db6445f9b77",
+      "planRevision": 1,
+      "deploymentId": "47cddeb3-a469-4b20-aac5-6db6445f9b77",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "clear",
+      "mode": "creative",
+      "error": "Resolve inventory differences at minecraft:overworld@100,120,105 before powering the machine"
+    },
+    "actualDiamonds": 64
+  },
+  "keep": {
+    "before": {
+      "status": "PLANNED",
+      "placementId": "45e7e5fa-38fa-4fdb-84bf-1e64e483d3c1",
+      "planRevision": 1,
+      "deploymentId": "45e7e5fa-38fa-4fdb-84bf-1e64e483d3c1",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "keep",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "world": {
+          "x": 104,
+          "y": 119,
+          "z": 105
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:comparator"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 104,
+            "y": 119,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 104,
+            "y": 120,
+            "z": 105
+          },
+          "difference": "MISSING",
+          "target": "minecraft:comparator"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 104,
+            "y": 119,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 104,
+            "y": 120,
+            "z": 105
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:comparator",
+            "state": {
+              "facing": "west",
+              "mode": "compare",
+              "powered": "false"
+            }
+          },
+          "approval": false,
+          "dependsOn": [
+            1
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 2,
+          "at": {
+            "x": 103,
+            "y": 120,
+            "z": 105
+          },
+          "expected": {
+            "local": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "blockEntity": {
+              "part": "main",
+              "pos": {
+                "x": 103,
+                "y": 120,
+                "z": 105
+              },
+              "id": "minecraft:barrel",
+              "inventory": [],
+              "initialization": {
+                "capacity": 27,
+                "default": "new",
+                "emptySlots": [],
+                "keepExisting": [
+                  12
+                ]
+              }
+            }
+          },
+          "actual": {
+            "12": {
+              "id": "minecraft:diamond",
+              "count": 64
+            }
+          },
+          "difference": "MATCH",
+          "missing": 0
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 2,
+            "total": 3
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 1,
+        "MISSING": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:barrel",
+            "minecraft:comparator",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 103,
+            "y": 120,
+            "z": 105
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "keep",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "apply": {
+      "status": "COMPLETE",
+      "placementId": "45e7e5fa-38fa-4fdb-84bf-1e64e483d3c1",
+      "planRevision": 1,
+      "deploymentId": "45e7e5fa-38fa-4fdb-84bf-1e64e483d3c1",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "keep",
+      "mode": "creative",
+      "materials": [],
+      "diff": [],
+      "changes": [],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 2,
+          "at": {
+            "x": 103,
+            "y": 120,
+            "z": 105
+          },
+          "expected": {
+            "local": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "blockEntity": {
+              "part": "main",
+              "pos": {
+                "x": 103,
+                "y": 120,
+                "z": 105
+              },
+              "id": "minecraft:barrel",
+              "inventory": [],
+              "initialization": {
+                "capacity": 27,
+                "default": "new",
+                "emptySlots": [],
+                "keepExisting": [
+                  12
+                ]
+              }
+            }
+          },
+          "actual": {
+            "12": {
+              "id": "minecraft:diamond",
+              "count": 64
+            }
+          },
+          "difference": "MATCH",
+          "missing": 0
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 3,
+            "total": 3
+          }
+        },
+        "scope": "ALL",
+        "structure": "MATCH",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 3
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:barrel",
+            "minecraft:comparator",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 103,
+            "y": 120,
+            "z": 105
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "keep",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      },
+      "changed": 2,
+      "preserved": []
+    },
+    "actualDiamonds": 64
+  },
+  "sorter97": {
+    "preview": {
+      "status": "PLANNED",
+      "placementId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "planRevision": 1,
+      "deploymentId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "sorter",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "TEMP",
+        "part": "main",
+        "world": {
+          "x": 98,
+          "y": 130,
+          "z": 104
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "stand": {
+          "x": 97,
+          "y": 131,
+          "z": 104
+        },
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "TEMP",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "TEMP",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:hopper"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:redstone_block"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "SLOT",
+            "id": "minecraft:iron_ingot"
+          },
+          "needed": 41,
+          "inStock": 0,
+          "shortage": 41
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 130,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 99,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:hopper"
+        },
+        {
+          "step": 4,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:redstone_block"
+        },
+        {
+          "step": 5,
+          "part": "main",
+          "pos": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "DEFERRED",
+          "target": "minecraft:hopper"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 130,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 99,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:hopper",
+            "state": {
+              "enabled": "true",
+              "facing": "down"
+            }
+          },
+          "approval": false
+        },
+        {
+          "step": 4,
+          "group": 4,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:redstone_block",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 5,
+          "group": 5,
+          "part": "main",
+          "world": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "FILL",
+          "before": {
+            "waiting": true
+          },
+          "after": {
+            "id": "minecraft:hopper",
+            "state": {}
+          },
+          "approval": false,
+          "dependsOn": [
+            3
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 5,
+          "at": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "expected": {
+            "slot": 0,
+            "id": "minecraft:iron_ingot",
+            "count": 41,
+            "dependsOn": [
+              3
+            ]
+          },
+          "actual": {
+            "waiting": true
+          },
+          "difference": "DEFERRED",
+          "missing": 41
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "initialLoadRemaining": 1,
+            "matched": 2,
+            "structureRemaining": 4,
+            "total": 7
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "INCOMPLETE",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "DEFERRED": 1,
+        "MATCH": 2,
+        "MISSING": 4
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:hopper",
+            "minecraft:redstone_block",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": [
+            "minecraft:iron_ingot"
+          ]
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "sorter",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "batches": [
+      {
+        "status": "APPLIED",
+        "placementId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+        "planRevision": 1,
+        "deploymentId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+        "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+        "designId": "a07-site",
+        "candidateId": "sorter",
+        "mode": "creative",
+        "next": {
+          "step": 4,
+          "kind": "BLOCK",
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 131,
+            "z": 104
+          },
+          "block": "minecraft:redstone_block",
+          "item": "minecraft:redstone_block",
+          "dimension": "minecraft:overworld",
+          "difference": "MISSING",
+          "stand": {
+            "x": 99,
+            "y": 132,
+            "z": 104
+          },
+          "face": "find visible support",
+          "interactions": 1
+        },
+        "materials": [
+          {
+            "line": {
+              "part": "main",
+              "use": "BLOCK",
+              "id": "minecraft:redstone_block"
+            },
+            "needed": 1,
+            "inStock": 0,
+            "shortage": 1
+          },
+          {
+            "line": {
+              "part": "main",
+              "use": "SLOT",
+              "id": "minecraft:iron_ingot"
+            },
+            "needed": 41,
+            "inStock": 0,
+            "shortage": 41
+          }
+        ],
+        "diff": [
+          {
+            "step": 4,
+            "part": "main",
+            "pos": {
+              "x": 98,
+              "y": 131,
+              "z": 104
+            },
+            "difference": "MISSING",
+            "target": "minecraft:redstone_block"
+          },
+          {
+            "step": 5,
+            "part": "main",
+            "pos": {
+              "x": 97,
+              "y": 131,
+              "z": 104
+            },
+            "difference": "MISSING",
+            "target": "minecraft:hopper"
+          },
+          {
+            "step": 6,
+            "part": "main",
+            "pos": {
+              "x": 98,
+              "y": 130,
+              "z": 104
+            },
+            "difference": "OCCUPIED",
+            "target": "minecraft:air"
+          },
+          {
+            "step": 7,
+            "part": "main",
+            "pos": {
+              "x": 99,
+              "y": 131,
+              "z": 104
+            },
+            "difference": "OCCUPIED",
+            "target": "minecraft:air"
+          }
+        ],
+        "changes": [
+          {
+            "step": 4,
+            "group": 4,
+            "part": "main",
+            "world": {
+              "x": 98,
+              "y": 131,
+              "z": 104
+            },
+            "operation": "ADD",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "after": {
+              "id": "minecraft:redstone_block",
+              "state": {}
+            },
+            "approval": false
+          },
+          {
+            "step": 5,
+            "group": 5,
+            "part": "main",
+            "world": {
+              "x": 97,
+              "y": 131,
+              "z": 104
+            },
+            "operation": "FILL",
+            "before": {
+              "slot": 0,
+              "stack": {}
+            },
+            "after": {
+              "id": "minecraft:hopper",
+              "state": {}
+            },
+            "approval": false,
+            "dependsOn": [
+              3
+            ]
+          },
+          {
+            "step": 6,
+            "group": 6,
+            "part": "main",
+            "world": {
+              "x": 98,
+              "y": 130,
+              "z": 104
+            },
+            "operation": "REMOVE",
+            "before": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "after": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "approval": false,
+            "dependsOn": [
+              1
+            ]
+          },
+          {
+            "step": 7,
+            "group": 7,
+            "part": "main",
+            "world": {
+              "x": 99,
+              "y": 131,
+              "z": 104
+            },
+            "operation": "REMOVE",
+            "before": {
+              "id": "minecraft:glass",
+              "state": {}
+            },
+            "after": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "approval": false,
+            "dependsOn": [
+              2
+            ]
+          }
+        ],
+        "issues": [],
+        "initialLoad": [
+          {
+            "part": "main",
+            "step": 5,
+            "at": {
+              "x": 97,
+              "y": 131,
+              "z": 104
+            },
+            "expected": {
+              "slot": 0,
+              "id": "minecraft:iron_ingot",
+              "count": 41,
+              "dependsOn": [
+                3
+              ]
+            },
+            "actual": {
+              "slot": 0,
+              "stack": {}
+            },
+            "difference": "MISSING",
+            "missing": 41
+          }
+        ],
+        "entities": [],
+        "archive": false,
+        "delivery": {
+          "parts": {
+            "main": {
+              "initialLoadRemaining": 1,
+              "matched": 3,
+              "structureRemaining": 3,
+              "total": 7
+            }
+          },
+          "scope": "ALL",
+          "structure": "INCOMPLETE",
+          "initialLoad": "INCOMPLETE",
+          "startup": "NOT_RUN",
+          "function": "NOT_RUN",
+          "observationGt": 1633,
+          "settled": true,
+          "history": "CURRENT_DEPLOYMENT"
+        },
+        "counts": {
+          "MATCH": 3,
+          "MISSING": 2,
+          "OCCUPIED": 2
+        },
+        "overview": {
+          "parts": [
+            {
+              "id": "main",
+              "dimension": "minecraft:overworld",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 4,
+                "y": 1,
+                "z": 0
+              },
+              "runMin": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "runMax": {
+                "x": 4,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ],
+          "anchors": {},
+          "registry": {
+            "dimensions": [
+              "minecraft:overworld"
+            ],
+            "blocks": [
+              "minecraft:glass",
+              "minecraft:hopper",
+              "minecraft:redstone_block",
+              "minecraft:stone"
+            ],
+            "entities": [],
+            "items": [
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "claims": {},
+        "mounts": {
+          "main": {
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "target": {
+              "x": 97,
+              "y": 131,
+              "z": 104
+            }
+          }
+        },
+        "warnings": [],
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "deploymentCompatibility": {
+          "status": "COMPATIBLE",
+          "candidateId": "sorter",
+          "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+          "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+          "compatible": true,
+          "conflicts": [],
+          "missing": [],
+          "revalidate": [],
+          "authorization": "CHECK_IN_GAME"
+        },
+        "changed": 3,
+        "preserved": []
+      }
+    ]
+  },
+  "sorter102": {
+    "preview": {
+      "status": "PLANNED",
+      "placementId": "4360ccf6-61f0-4940-b98b-6bae94509698",
+      "planRevision": 1,
+      "deploymentId": "4360ccf6-61f0-4940-b98b-6bae94509698",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "sorter",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "TEMP",
+        "part": "main",
+        "world": {
+          "x": 103,
+          "y": 130,
+          "z": 104
+        },
+        "block": "minecraft:stone",
+        "item": "minecraft:stone",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "stand": {
+          "x": 102,
+          "y": 131,
+          "z": 104
+        },
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "TEMP",
+            "id": "minecraft:stone"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "TEMP",
+            "id": "minecraft:glass"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:hopper"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:redstone_block"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "SLOT",
+            "id": "minecraft:iron_ingot"
+          },
+          "needed": 41,
+          "inStock": 0,
+          "shortage": 41
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 103,
+            "y": 130,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:stone"
+        },
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 104,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:glass"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:hopper"
+        },
+        {
+          "step": 4,
+          "part": "main",
+          "pos": {
+            "x": 103,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:redstone_block"
+        },
+        {
+          "step": 5,
+          "part": "main",
+          "pos": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "DEFERRED",
+          "target": "minecraft:hopper"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 103,
+            "y": 130,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 104,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:hopper",
+            "state": {
+              "enabled": "true",
+              "facing": "down"
+            }
+          },
+          "approval": false
+        },
+        {
+          "step": 4,
+          "group": 4,
+          "part": "main",
+          "world": {
+            "x": 103,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:redstone_block",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 5,
+          "group": 5,
+          "part": "main",
+          "world": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "FILL",
+          "before": {
+            "waiting": true
+          },
+          "after": {
+            "id": "minecraft:hopper",
+            "state": {}
+          },
+          "approval": false,
+          "dependsOn": [
+            3
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 5,
+          "at": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          },
+          "expected": {
+            "slot": 0,
+            "id": "minecraft:iron_ingot",
+            "count": 41,
+            "dependsOn": [
+              3
+            ]
+          },
+          "actual": {
+            "waiting": true
+          },
+          "difference": "DEFERRED",
+          "missing": 41
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "initialLoadRemaining": 1,
+            "matched": 2,
+            "structureRemaining": 4,
+            "total": 7
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "INCOMPLETE",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "DEFERRED": 1,
+        "MATCH": 2,
+        "MISSING": 4
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:hopper",
+            "minecraft:redstone_block",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": [
+            "minecraft:iron_ingot"
+          ]
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 102,
+            "y": 131,
+            "z": 104
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "sorter",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "batches": [
+      {
+        "status": "COMPLETE",
+        "placementId": "4360ccf6-61f0-4940-b98b-6bae94509698",
+        "planRevision": 1,
+        "deploymentId": "4360ccf6-61f0-4940-b98b-6bae94509698",
+        "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+        "designId": "a07-site",
+        "candidateId": "sorter",
+        "mode": "creative",
+        "materials": [],
+        "diff": [],
+        "changes": [],
+        "issues": [],
+        "initialLoad": [
+          {
+            "part": "main",
+            "step": 5,
+            "at": {
+              "x": 102,
+              "y": 131,
+              "z": 104
+            },
+            "expected": {
+              "slot": 0,
+              "id": "minecraft:iron_ingot",
+              "count": 41,
+              "dependsOn": [
+                3
+              ]
+            },
+            "actual": {
+              "slot": 0,
+              "stack": {
+                "id": "minecraft:iron_ingot",
+                "count": 41
+              }
+            },
+            "difference": "MATCH",
+            "missing": 0
+          }
+        ],
+        "entities": [],
+        "archive": false,
+        "delivery": {
+          "parts": {
+            "main": {
+              "matched": 7,
+              "total": 7
+            }
+          },
+          "scope": "ALL",
+          "structure": "MATCH",
+          "initialLoad": "MATCH",
+          "startup": "NOT_RUN",
+          "function": "NOT_RUN",
+          "observationGt": 1633,
+          "settled": true,
+          "history": "CURRENT_DEPLOYMENT"
+        },
+        "counts": {
+          "MATCH": 7
+        },
+        "overview": {
+          "parts": [
+            {
+              "id": "main",
+              "dimension": "minecraft:overworld",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 4,
+                "y": 1,
+                "z": 0
+              },
+              "runMin": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "runMax": {
+                "x": 4,
+                "y": 1,
+                "z": 0
+              }
+            }
+          ],
+          "anchors": {},
+          "registry": {
+            "dimensions": [
+              "minecraft:overworld"
+            ],
+            "blocks": [
+              "minecraft:glass",
+              "minecraft:hopper",
+              "minecraft:redstone_block",
+              "minecraft:stone"
+            ],
+            "entities": [],
+            "items": [
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "claims": {},
+        "mounts": {
+          "main": {
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "target": {
+              "x": 102,
+              "y": 131,
+              "z": 104
+            }
+          }
+        },
+        "warnings": [],
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "deploymentCompatibility": {
+          "status": "COMPATIBLE",
+          "candidateId": "sorter",
+          "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+          "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+          "compatible": true,
+          "conflicts": [],
+          "missing": [],
+          "revalidate": [],
+          "authorization": "CHECK_IN_GAME"
+        },
+        "changed": 7,
+        "preserved": []
+      }
+    ]
+  },
+  "unlocked": {
+    "status": "LOCK_HOPPER",
+    "placementId": "b2504cd4-9e5a-41a3-ad4a-b847ff9a800b",
+    "planRevision": 1,
+    "deploymentId": "b2504cd4-9e5a-41a3-ad4a-b847ff9a800b",
+    "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+    "designId": "a07-site",
+    "candidateId": "unsafe",
+    "mode": "creative",
+    "error": "Lock hopper before filling minecraft:overworld@108,131,104"
+  },
+  "cycle": {
+    "status": "ERROR",
+    "error": "java.lang.IllegalArgumentException: Cyclic installation [minecraft:overworld@104,141,102 <- Pos[x=105, y=141, z=102], minecraft:overworld@105,141,102 <- Pos[x=104, y=141, z=102]]"
+  },
+  "profile": {
+    "selectedItem": "minecraft:stone",
+    "count": 1,
+    "oldLimit": 16,
+    "newLimit": 64,
+    "preview": {
+      "status": "RECOMPILE_REQUIRED",
+      "candidateId": "prior-stack",
+      "compiled": "rsl-4b506871-848c-383e-b056-94bf73152a60",
+      "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compatible": false,
+      "conflicts": [
+        "minecraft:item minecraft:stone"
+      ],
+      "missing": [],
+      "revalidate": [
+        "candidate",
+        "deployment",
+        "affectedRuns"
+      ],
+      "authorization": "CHECK_IN_GAME",
+      "error": "请按现场档案另存并复验受影响的候选，或补齐原档案和语义修订"
+    },
+    "plan": {
+      "status": "RECOMPILE_REQUIRED",
+      "candidateId": "prior-stack",
+      "compiled": "rsl-4b506871-848c-383e-b056-94bf73152a60",
+      "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compatible": false,
+      "conflicts": [
+        "minecraft:item minecraft:stone"
+      ],
+      "missing": [],
+      "revalidate": [
+        "candidate",
+        "deployment",
+        "affectedRuns"
+      ],
+      "authorization": "CHECK_IN_GAME",
+      "error": "请按现场档案另存并复验受影响的候选，或补齐原档案和语义修订"
+    }
+  },
+  "overlap": {
+    "first": {
+      "status": "APPLIED",
+      "placementId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "planRevision": 1,
+      "deploymentId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "overlap",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "kind": "ENTITY",
+        "part": "main",
+        "world": {
+          "x": 108,
+          "y": 135,
+          "z": 97
+        },
+        "block": "minecraft:armor_stand",
+        "item": "minecraft:armor_stand",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "face": "find visible support",
+        "orientation": "0.0°",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "ENTITY",
+            "id": "minecraft:armor_stand"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          },
+          "difference": "MISSING",
+          "target": "minecraft:armor_stand"
+        }
+      ],
+      "changes": [
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          },
+          "operation": "ENTITY",
+          "before": {},
+          "after": {
+            "id": "minecraft:armor_stand",
+            "state": {}
+          },
+          "approval": false
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [
+        {
+          "part": "main",
+          "step": 1,
+          "expected": {
+            "name": "left",
+            "part": "main",
+            "id": "minecraft:armor_stand",
+            "pos": {
+              "x": 108.45,
+              "y": 135.0,
+              "z": 97.5
+            },
+            "nbt": {
+              "yaw": 0.0,
+              "pitch": 0.0
+            },
+            "local": {
+              "x": 0.45,
+              "y": 0,
+              "z": 0.5
+            },
+            "world": [
+              108.45,
+              135.0,
+              97.5
+            ]
+          },
+          "actual": {
+            "uuid": "6d547bef-9180-4b2f-87f8-efbbc3c51263",
+            "position": [
+              108.45,
+              135.0,
+              97.5
+            ],
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "matches": true
+          },
+          "difference": "MATCH"
+        },
+        {
+          "part": "main",
+          "step": 2,
+          "expected": {
+            "name": "right",
+            "part": "main",
+            "id": "minecraft:armor_stand",
+            "pos": {
+              "x": 108.55,
+              "y": 135.0,
+              "z": 97.5
+            },
+            "nbt": {
+              "yaw": 0.0,
+              "pitch": 0.0
+            },
+            "local": {
+              "x": 0.55,
+              "y": 0,
+              "z": 0.5
+            },
+            "world": [
+              108.55,
+              135.0,
+              97.5
+            ]
+          },
+          "actual": {},
+          "difference": "MISSING"
+        }
+      ],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 1,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 1,
+        "MISSING": 1
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [],
+          "entities": [
+            "minecraft:armor_stand"
+          ],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "overlap",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      },
+      "changed": 1,
+      "preserved": []
+    },
+    "duplicateBinding": {
+      "status": "CONFLICT",
+      "placementId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "planRevision": 1,
+      "deploymentId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "overlap",
+      "mode": "creative",
+      "error": "Invalid entity binding"
+    },
+    "otherYaw": 80.0,
+    "otherBinding": {
+      "status": "STATE",
+      "placementId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "planRevision": 1,
+      "deploymentId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "overlap",
+      "mode": "creative",
+      "error": "Entity attributes differ"
+    },
+    "final": {
+      "status": "READY",
+      "placementId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "planRevision": 1,
+      "deploymentId": "22aad13d-8b29-4437-8a1d-341901b92641",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "overlap",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "kind": "ENTITY",
+        "part": "main",
+        "world": {
+          "x": 108,
+          "y": 135,
+          "z": 97
+        },
+        "block": "minecraft:armor_stand",
+        "item": "minecraft:armor_stand",
+        "dimension": "minecraft:overworld",
+        "difference": "BIND_REQUIRED",
+        "face": "find visible support",
+        "orientation": "0.0°",
+        "interactions": 0
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "ENTITY",
+            "id": "minecraft:armor_stand"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "diff": [
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          },
+          "difference": "BIND_REQUIRED",
+          "target": "minecraft:armor_stand"
+        }
+      ],
+      "changes": [
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          },
+          "operation": "ENTITY",
+          "before": {
+            "unbound": [
+              "e5b25148-e8f3-4289-92b4-1ce2e9d7426f"
+            ]
+          },
+          "after": {
+            "id": "minecraft:armor_stand",
+            "state": {}
+          },
+          "approval": false
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [
+        {
+          "part": "main",
+          "step": 1,
+          "expected": {
+            "name": "left",
+            "part": "main",
+            "id": "minecraft:armor_stand",
+            "pos": {
+              "x": 108.45,
+              "y": 135.0,
+              "z": 97.5
+            },
+            "nbt": {
+              "yaw": 0.0,
+              "pitch": 0.0
+            },
+            "local": {
+              "x": 0.45,
+              "y": 0,
+              "z": 0.5
+            },
+            "world": [
+              108.45,
+              135.0,
+              97.5
+            ]
+          },
+          "actual": {
+            "uuid": "6d547bef-9180-4b2f-87f8-efbbc3c51263",
+            "position": [
+              108.45,
+              135.0,
+              97.5
+            ],
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "matches": true
+          },
+          "difference": "MATCH"
+        },
+        {
+          "part": "main",
+          "step": 2,
+          "expected": {
+            "name": "right",
+            "part": "main",
+            "id": "minecraft:armor_stand",
+            "pos": {
+              "x": 108.55,
+              "y": 135.0,
+              "z": 97.5
+            },
+            "nbt": {
+              "yaw": 0.0,
+              "pitch": 0.0
+            },
+            "local": {
+              "x": 0.55,
+              "y": 0,
+              "z": 0.5
+            },
+            "world": [
+              108.55,
+              135.0,
+              97.5
+            ]
+          },
+          "actual": {
+            "unbound": [
+              "e5b25148-e8f3-4289-92b4-1ce2e9d7426f"
+            ]
+          },
+          "difference": "BIND_REQUIRED"
+        }
+      ],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 1,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "BIND_REQUIRED": 1,
+        "MATCH": 1
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [],
+          "entities": [
+            "minecraft:armor_stand"
+          ],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 108,
+            "y": 135,
+            "z": 97
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "overlap",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    }
+  },
+  "clearance": {
+    "blocked": {
+      "status": "CLEAR_REQUIRED",
+      "placementId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "planRevision": 1,
+      "deploymentId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "room",
+      "mode": "creative",
+      "error": "Approve step 1"
+    },
+    "stale": {
+      "status": "STALE_REVISION",
+      "placementId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "planRevision": 2,
+      "deploymentId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "room",
+      "mode": "creative",
+      "error": "Use revision 2"
+    },
+    "changed": {
+      "status": "APPLIED",
+      "placementId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "planRevision": 2,
+      "deploymentId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "room",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "kind": "RESERVE",
+        "part": "main",
+        "world": {
+          "x": 99,
+          "y": 124,
+          "z": 102
+        },
+        "block": "rsl:reserve",
+        "dimension": "minecraft:overworld",
+        "difference": "OCCUPIED",
+        "stand": {
+          "x": 98,
+          "y": 125,
+          "z": 102
+        },
+        "face": "find visible support",
+        "interactions": 0
+      },
+      "materials": [],
+      "diff": [
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 99,
+            "y": 124,
+            "z": 102
+          },
+          "difference": "OCCUPIED",
+          "target": "rsl:reserve"
+        }
+      ],
+      "changes": [
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 99,
+            "y": 124,
+            "z": 102
+          },
+          "operation": "KEEP_CLEAR",
+          "before": {
+            "id": "minecraft:bricks",
+            "state": {}
+          },
+          "after": {
+            "id": "rsl:reserve",
+            "state": {}
+          },
+          "approval": false
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 1,
+            "structureRemaining": 1,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 1,
+        "OCCUPIED": 1
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 124,
+            "z": 102
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "room",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      },
+      "changed": 1,
+      "preserved": []
+    },
+    "reserved": {
+      "status": "RESERVED",
+      "placementId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "planRevision": 2,
+      "deploymentId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "room",
+      "mode": "creative",
+      "error": "Obstruction at minecraft:overworld@99,124,102"
+    },
+    "undefined": "Block{minecraft:gold_block}",
+    "missingSupport": {
+      "status": "NEEDS_SUPPORT",
+      "placementId": "ecea2299-27e6-4ac5-9816-8a3208e6ba02",
+      "planRevision": 1,
+      "deploymentId": "ecea2299-27e6-4ac5-9816-8a3208e6ba02",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "support",
+      "mode": "creative",
+      "error": "minecraft:overworld@99,124,104"
+    }
+  },
+  "recipes": {
+    "selected": {
+      "minecraft:chest": {
+        "yield": 1,
+        "ingredients": {
+          "minecraft:oak_planks": 8
+        }
+      },
+      "minecraft:oak_planks": {
+        "yield": 4,
+        "ingredients": {
+          "minecraft:oak_log": 1
+        }
+      },
+      "minecraft:cake": {
+        "yield": 1,
+        "ingredients": {
+          "minecraft:wheat": 3,
+          "minecraft:sugar": 2,
+          "minecraft:milk_bucket": 3,
+          "minecraft:egg": 1
+        }
+      }
+    },
+    "plan": {
+      "status": "PLANNED",
+      "placementId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+      "planRevision": 1,
+      "deploymentId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "craft",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "TEMP",
+        "part": "main",
+        "world": {
+          "x": 100,
+          "y": 136,
+          "z": 104
+        },
+        "block": "minecraft:oak_planks",
+        "item": "minecraft:oak_planks",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "face": "find visible support",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "main",
+            "use": "TEMP",
+            "id": "minecraft:oak_planks"
+          },
+          "needed": 1,
+          "inStock": 1,
+          "shortage": 0
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:oak_planks"
+          },
+          "needed": 2,
+          "inStock": 0,
+          "shortage": 2
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "BLOCK",
+            "id": "minecraft:chest"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "main",
+            "use": "SLOT",
+            "id": "minecraft:cake"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        }
+      ],
+      "raw": {
+        "required": {
+          "minecraft:egg": 1,
+          "minecraft:milk_bucket": 3,
+          "minecraft:oak_log": 3,
+          "minecraft:sugar": 2,
+          "minecraft:wheat": 3
+        },
+        "spare": {
+          "minecraft:oak_planks": 2
+        },
+        "returns": {
+          "minecraft:bucket": 3
+        },
+        "batches": [
+          {
+            "item": "minecraft:oak_planks",
+            "needed": 2,
+            "usedSpare": 0,
+            "batches": 1,
+            "perBatch": 4,
+            "produced": 4,
+            "ingredients": {
+              "minecraft:oak_log": 1
+            },
+            "returns": {}
+          },
+          {
+            "item": "minecraft:oak_planks",
+            "needed": 8,
+            "usedSpare": 2,
+            "batches": 2,
+            "perBatch": 4,
+            "produced": 8,
+            "ingredients": {
+              "minecraft:oak_log": 2
+            },
+            "returns": {}
+          },
+          {
+            "item": "minecraft:chest",
+            "needed": 1,
+            "usedSpare": 0,
+            "batches": 1,
+            "perBatch": 1,
+            "produced": 1,
+            "ingredients": {
+              "minecraft:oak_planks": 8
+            },
+            "returns": {}
+          },
+          {
+            "item": "minecraft:cake",
+            "needed": 1,
+            "usedSpare": 0,
+            "batches": 1,
+            "perBatch": 1,
+            "produced": 1,
+            "ingredients": {
+              "minecraft:egg": 1,
+              "minecraft:milk_bucket": 3,
+              "minecraft:sugar": 2,
+              "minecraft:wheat": 3
+            },
+            "returns": {
+              "minecraft:bucket": 3
+            }
+          }
+        ]
+      },
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 100,
+            "y": 136,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:oak_planks"
+        },
+        {
+          "step": 2,
+          "part": "main",
+          "pos": {
+            "x": 97,
+            "y": 136,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:oak_planks"
+        },
+        {
+          "step": 3,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 136,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:oak_planks"
+        },
+        {
+          "step": 4,
+          "part": "main",
+          "pos": {
+            "x": 99,
+            "y": 136,
+            "z": 104
+          },
+          "difference": "MISSING",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 5,
+          "part": "main",
+          "pos": {
+            "x": 99,
+            "y": 136,
+            "z": 104
+          },
+          "difference": "DEFERRED",
+          "target": "minecraft:chest"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 100,
+            "y": 136,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:oak_planks",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 2,
+          "group": 2,
+          "part": "main",
+          "world": {
+            "x": 97,
+            "y": 136,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:oak_planks",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 3,
+          "group": 3,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 136,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:oak_planks",
+            "state": {}
+          },
+          "approval": false
+        },
+        {
+          "step": 4,
+          "group": 4,
+          "part": "main",
+          "world": {
+            "x": 99,
+            "y": 136,
+            "z": 104
+          },
+          "operation": "ADD",
+          "before": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:chest",
+            "state": {
+              "facing": "north",
+              "type": "single",
+              "waterlogged": "false"
+            }
+          },
+          "approval": false
+        },
+        {
+          "step": 5,
+          "group": 5,
+          "part": "main",
+          "world": {
+            "x": 99,
+            "y": 136,
+            "z": 104
+          },
+          "operation": "FILL",
+          "before": {
+            "waiting": true
+          },
+          "after": {
+            "id": "minecraft:chest",
+            "state": {}
+          },
+          "approval": false,
+          "dependsOn": [
+            4
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 5,
+          "at": {
+            "x": 99,
+            "y": 136,
+            "z": 104
+          },
+          "expected": {
+            "slot": 1,
+            "id": "minecraft:cake",
+            "count": 1,
+            "dependsOn": [
+              4
+            ]
+          },
+          "actual": {
+            "waiting": true
+          },
+          "difference": "DEFERRED",
+          "missing": 1
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "initialLoadRemaining": 1,
+            "matched": 1,
+            "structureRemaining": 4,
+            "total": 6
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "INCOMPLETE",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "DEFERRED": 1,
+        "MATCH": 1,
+        "MISSING": 4
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:chest",
+            "minecraft:oak_planks"
+          ],
+          "entities": [],
+          "items": [
+            "minecraft:cake"
+          ]
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 136,
+            "z": 104
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "craft",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "pages": [
+      {
+        "status": "MATERIALS",
+        "placementId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "planRevision": 1,
+        "deploymentId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+        "designId": "a07-site",
+        "candidateId": "craft",
+        "mode": "creative",
+        "page": 1,
+        "pages": 3,
+        "total": 15,
+        "entries": [
+          {
+            "section": "materials",
+            "row": {
+              "line": {
+                "part": "main",
+                "use": "TEMP",
+                "id": "minecraft:oak_planks"
+              },
+              "needed": 1,
+              "inStock": 1,
+              "shortage": 0
+            }
+          },
+          {
+            "section": "materials",
+            "row": {
+              "line": {
+                "part": "main",
+                "use": "BLOCK",
+                "id": "minecraft:oak_planks"
+              },
+              "needed": 2,
+              "inStock": 0,
+              "shortage": 2
+            }
+          },
+          {
+            "section": "materials",
+            "row": {
+              "line": {
+                "part": "main",
+                "use": "BLOCK",
+                "id": "minecraft:chest"
+              },
+              "needed": 1,
+              "inStock": 0,
+              "shortage": 1
+            }
+          },
+          {
+            "section": "materials",
+            "row": {
+              "line": {
+                "part": "main",
+                "use": "SLOT",
+                "id": "minecraft:cake"
+              },
+              "needed": 1,
+              "inStock": 0,
+              "shortage": 1
+            }
+          },
+          {
+            "section": "recipe",
+            "row": {
+              "item": "minecraft:oak_planks",
+              "needed": 2,
+              "usedSpare": 0,
+              "batches": 1,
+              "perBatch": 4,
+              "produced": 4,
+              "ingredients": {
+                "minecraft:oak_log": 1
+              },
+              "returns": {}
+            }
+          },
+          {
+            "section": "recipe",
+            "row": {
+              "item": "minecraft:oak_planks",
+              "needed": 8,
+              "usedSpare": 2,
+              "batches": 2,
+              "perBatch": 4,
+              "produced": 8,
+              "ingredients": {
+                "minecraft:oak_log": 2
+              },
+              "returns": {}
+            }
+          }
+        ]
+      },
+      {
+        "status": "MATERIALS",
+        "placementId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "planRevision": 1,
+        "deploymentId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+        "designId": "a07-site",
+        "candidateId": "craft",
+        "mode": "creative",
+        "page": 2,
+        "pages": 3,
+        "total": 15,
+        "entries": [
+          {
+            "section": "recipe",
+            "row": {
+              "item": "minecraft:chest",
+              "needed": 1,
+              "usedSpare": 0,
+              "batches": 1,
+              "perBatch": 1,
+              "produced": 1,
+              "ingredients": {
+                "minecraft:oak_planks": 8
+              },
+              "returns": {}
+            }
+          },
+          {
+            "section": "recipe",
+            "row": {
+              "item": "minecraft:cake",
+              "needed": 1,
+              "usedSpare": 0,
+              "batches": 1,
+              "perBatch": 1,
+              "produced": 1,
+              "ingredients": {
+                "minecraft:egg": 1,
+                "minecraft:milk_bucket": 3,
+                "minecraft:sugar": 2,
+                "minecraft:wheat": 3
+              },
+              "returns": {
+                "minecraft:bucket": 3
+              }
+            }
+          },
+          {
+            "section": "required",
+            "row": {
+              "id": "minecraft:egg",
+              "count": 1
+            }
+          },
+          {
+            "section": "required",
+            "row": {
+              "id": "minecraft:milk_bucket",
+              "count": 3
+            }
+          },
+          {
+            "section": "required",
+            "row": {
+              "id": "minecraft:oak_log",
+              "count": 3
+            }
+          },
+          {
+            "section": "required",
+            "row": {
+              "id": "minecraft:sugar",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "status": "MATERIALS",
+        "placementId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "planRevision": 1,
+        "deploymentId": "431481d2-ade0-488d-b19f-d66a951a97ae",
+        "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+        "designId": "a07-site",
+        "candidateId": "craft",
+        "mode": "creative",
+        "page": 3,
+        "pages": 3,
+        "total": 15,
+        "entries": [
+          {
+            "section": "required",
+            "row": {
+              "id": "minecraft:wheat",
+              "count": 3
+            }
+          },
+          {
+            "section": "spare",
+            "row": {
+              "id": "minecraft:oak_planks",
+              "count": 2
+            }
+          },
+          {
+            "section": "returns",
+            "row": {
+              "id": "minecraft:bucket",
+              "count": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "configuration": {
+    "plan": {
+      "status": "PLANNED",
+      "placementId": "ed557e56-9cb5-45d3-8928-9c862ba4d449",
+      "planRevision": 1,
+      "deploymentId": "ed557e56-9cb5-45d3-8928-9c862ba4d449",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "marked",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "world": {
+          "x": 105,
+          "y": 128,
+          "z": 100
+        },
+        "block": "minecraft:barrel",
+        "item": "minecraft:barrel",
+        "dimension": "minecraft:overworld",
+        "difference": "CONFIGURATION",
+        "face": "find visible support",
+        "orientation": "north",
+        "interactions": 1
+      },
+      "materials": [],
+      "raw": {
+        "required": {},
+        "spare": {},
+        "returns": {},
+        "batches": []
+      },
+      "diff": [
+        {
+          "step": 1,
+          "part": "main",
+          "pos": {
+            "x": 105,
+            "y": 128,
+            "z": 100
+          },
+          "difference": "CONFIGURATION",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "changes": [
+        {
+          "step": 1,
+          "group": 1,
+          "part": "main",
+          "world": {
+            "x": 105,
+            "y": 128,
+            "z": 100
+          },
+          "operation": "CHECK_OR_REPLACE",
+          "before": {
+            "id": "minecraft:barrel",
+            "state": {
+              "facing": "north",
+              "open": "false"
+            },
+            "blockEntity": "minecraft:barrel",
+            "configurationMismatch": true
+          },
+          "after": {
+            "id": "minecraft:barrel",
+            "state": {
+              "facing": "north",
+              "open": "false"
+            }
+          },
+          "approval": false
+        }
+      ],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "structureRemaining": 1,
+            "total": 1
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "CONFIGURATION": 1
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:barrel"
+          ],
+          "entities": [],
+          "items": []
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 105,
+            "y": 128,
+            "z": 100
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "marked",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      }
+    },
+    "diff": {
+      "status": "DIFF",
+      "placementId": "ed557e56-9cb5-45d3-8928-9c862ba4d449",
+      "planRevision": 1,
+      "deploymentId": "ed557e56-9cb5-45d3-8928-9c862ba4d449",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "marked",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 105,
+            "y": 128,
+            "z": 100
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "main",
+          "world": {
+            "x": 105,
+            "y": 128,
+            "z": 100
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "north",
+            "open": "false"
+          },
+          "actual": {
+            "id": "minecraft:barrel",
+            "state": {
+              "facing": "north",
+              "open": "false"
+            },
+            "blockEntity": "minecraft:barrel",
+            "configurationMismatch": true
+          },
+          "difference": "STATE_DIFFERENT",
+          "owner": "yard",
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "group": 1
+        }
+      ]
+    },
+    "newBarrel": {
+      "status": "UNOBTAINABLE",
+      "placementId": "d8377ca3-a280-4111-a9cc-aee64e9adae0",
+      "planRevision": 1,
+      "deploymentId": "d8377ca3-a280-4111-a9cc-aee64e9adae0",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "marked",
+      "mode": "survival",
+      "error": "Prepare the configured block in survival, then refresh minecraft:overworld@106,128,100"
+    },
+    "actualAfter": "Block{minecraft:air}",
+    "remaining": 1
+  },
+  "access": {
+    "revoked": {
+      "status": "FORBIDDEN",
+      "error": "No grant for this operation"
+    },
+    "hidden": {
+      "status": "DIFF",
+      "placementId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "planRevision": 1,
+      "deploymentId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "checksite",
+      "mode": "survival",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 107,
+            "y": 125,
+            "z": 100
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "main",
+          "world": {
+            "x": 107,
+            "y": 125,
+            "z": 100
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "difference": "MATCH",
+          "owner": "yard",
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "group": 1
+        },
+        {
+          "step": 2,
+          "part": "main",
+          "world": {
+            "x": 108,
+            "y": 125,
+            "z": 100
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "yard",
+          "local": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "group": 2
+        }
+      ]
+    },
+    "border": {
+      "status": "UNAVAILABLE",
+      "placementId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "planRevision": 1,
+      "deploymentId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "checksite",
+      "mode": "survival",
+      "error": "Protected, unloaded or different dimension: minecraft:overworld@108,125,100"
+    },
+    "changed": {
+      "status": "SITE_CHANGED",
+      "placementId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "planRevision": 1,
+      "deploymentId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "checksite",
+      "mode": "survival",
+      "error": "Recheck step 2 before continuing"
+    },
+    "tooFar": {
+      "status": "MOVE_CLOSER",
+      "placementId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "planRevision": 1,
+      "deploymentId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "checksite",
+      "mode": "survival",
+      "error": "minecraft:overworld@108,125,100"
+    },
+    "beforeResume": 1,
+    "resumed": {
+      "status": "COMPLETE",
+      "placementId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "planRevision": 1,
+      "deploymentId": "2f114bcc-6d08-43ab-be07-33b15f392275",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "checksite",
+      "mode": "survival",
+      "materials": [],
+      "raw": {
+        "required": {},
+        "spare": {},
+        "returns": {},
+        "batches": []
+      },
+      "diff": [],
+      "changes": [],
+      "issues": [],
+      "initialLoad": [],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 2,
+            "total": 2
+          }
+        },
+        "scope": "ALL",
+        "structure": "MATCH",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1633,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 2
+      },
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 107,
+            "y": 125,
+            "z": 100
+          }
+        }
+      },
+      "changed": 1,
+      "preserved": []
+    },
+    "afterResume": 0
+  },
+  "miningStart": {
+    "status": "MINING",
+    "placementId": "6eb6f403-ff6d-4ff3-a9ca-90c229e23955",
+    "planRevision": 1,
+    "deploymentId": "6eb6f403-ff6d-4ff3-a9ca-90c229e23955",
+    "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+    "designId": "a07-site",
+    "candidateId": "mine",
+    "mode": "survival",
+    "materials": [],
+    "raw": {
+      "required": {},
+      "spare": {},
+      "returns": {},
+      "batches": []
+    },
+    "diff": [],
+    "changes": [],
+    "issues": [],
+    "initialLoad": [],
+    "entities": [],
+    "archive": false,
+    "delivery": {
+      "parts": {
+        "main": {
+          "matched": 1,
+          "total": 1
+        }
+      },
+      "scope": "ALL",
+      "structure": "MATCH",
+      "initialLoad": "MATCH",
+      "startup": "NOT_RUN",
+      "function": "NOT_RUN",
+      "observationGt": 1633,
+      "settled": false,
+      "history": "CURRENT_DEPLOYMENT"
+    },
+    "counts": {
+      "MATCH": 1
+    },
+    "overview": {
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "anchors": {},
+      "registry": {
+        "dimensions": [
+          "minecraft:overworld"
+        ],
+        "blocks": [
+          "minecraft:stone"
+        ],
+        "entities": [],
+        "items": []
+      }
+    },
+    "claims": {},
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 108,
+          "y": 120,
+          "z": 104
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentCompatibility": {
+      "status": "COMPATIBLE",
+      "candidateId": "mine",
+      "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compatible": true,
+      "conflicts": [],
+      "missing": [],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "pendingStep": 1,
+    "pendingSequence": 2,
+    "reconciliation": {
+      "sequence": 2,
+      "step": 1,
+      "action": "UNDO",
+      "state": "NOT_EXECUTED",
+      "siteBefore": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "siteExpected": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "siteNow": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "stockBefore": {
+        "slot": 0,
+        "supply": false,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        }
+      },
+      "stockExpected": {
+        "observeToolAfterMining": true
+      },
+      "stockNow": {
+        "slot": 0,
+        "supply": false,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        }
+      },
+      "note": "PENDING"
+    },
+    "changed": 0,
+    "preserved": []
+  },
+  "chunkStart": {
+    "status": "APPLIED",
+    "placementId": "12705fe9-79dc-458a-b878-06492621ff0d",
+    "planRevision": 1,
+    "deploymentId": "12705fe9-79dc-458a-b878-06492621ff0d",
+    "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+    "designId": "a07-site",
+    "candidateId": "across",
+    "mode": "creative",
+    "next": {
+      "step": 2,
+      "kind": "BLOCK",
+      "part": "main",
+      "world": {
+        "x": 832,
+        "y": 142,
+        "z": 100
+      },
+      "block": "minecraft:wall_torch",
+      "item": "minecraft:torch",
+      "dimension": "minecraft:overworld",
+      "difference": "MISSING",
+      "stand": {
+        "x": 831,
+        "y": 143,
+        "z": 100
+      },
+      "face": "find visible support",
+      "support": {
+        "x": 831,
+        "y": 142,
+        "z": 100
+      },
+      "orientation": "east",
+      "interactions": 1
+    },
+    "materials": [
+      {
+        "line": {
+          "part": "main",
+          "use": "BLOCK",
+          "id": "minecraft:torch"
+        },
+        "needed": 1,
+        "inStock": 0,
+        "shortage": 1
+      }
+    ],
+    "raw": {
+      "required": {
+        "minecraft:torch": 1
+      },
+      "spare": {},
+      "returns": {},
+      "batches": []
+    },
+    "diff": [
+      {
+        "step": 2,
+        "part": "main",
+        "pos": {
+          "x": 832,
+          "y": 142,
+          "z": 100
+        },
+        "difference": "MISSING",
+        "target": "minecraft:wall_torch"
+      }
+    ],
+    "changes": [
+      {
+        "step": 2,
+        "group": 2,
+        "part": "main",
+        "world": {
+          "x": 832,
+          "y": 142,
+          "z": 100
+        },
+        "operation": "ADD",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "after": {
+          "id": "minecraft:wall_torch",
+          "state": {
+            "facing": "east"
+          }
+        },
+        "approval": false,
+        "dependsOn": [
+          1
+        ]
+      }
+    ],
+    "issues": [],
+    "initialLoad": [],
+    "entities": [],
+    "archive": false,
+    "delivery": {
+      "parts": {
+        "main": {
+          "matched": 1,
+          "structureRemaining": 1,
+          "total": 2
+        }
+      },
+      "scope": "ALL",
+      "structure": "INCOMPLETE",
+      "initialLoad": "MATCH",
+      "startup": "NOT_RUN",
+      "function": "NOT_RUN",
+      "observationGt": 1633,
+      "settled": true,
+      "history": "CURRENT_DEPLOYMENT"
+    },
+    "counts": {
+      "MATCH": 1,
+      "MISSING": 1
+    },
+    "overview": {
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "anchors": {},
+      "registry": {
+        "dimensions": [
+          "minecraft:overworld"
+        ],
+        "blocks": [
+          "minecraft:stone",
+          "minecraft:wall_torch"
+        ],
+        "entities": [],
+        "items": []
+      }
+    },
+    "claims": {},
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 831,
+          "y": 142,
+          "z": 100
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentCompatibility": {
+      "status": "COMPATIBLE",
+      "candidateId": "across",
+      "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compatible": true,
+      "conflicts": [],
+      "missing": [],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "changed": 1,
+    "preserved": []
+  },
+  "sorterLocked": {
+    "elapsedGt": 9,
+    "charged": {
+      "status": "APPLIED",
+      "placementId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "planRevision": 1,
+      "deploymentId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "sorter",
+      "mode": "creative",
+      "next": {
+        "step": 6,
+        "kind": "REMOVE_TEMP",
+        "part": "main",
+        "world": {
+          "x": 98,
+          "y": 130,
+          "z": 104
+        },
+        "block": "minecraft:air",
+        "dimension": "minecraft:overworld",
+        "difference": "OCCUPIED",
+        "face": "find visible support",
+        "interactions": 0
+      },
+      "materials": [],
+      "diff": [
+        {
+          "step": 6,
+          "part": "main",
+          "pos": {
+            "x": 98,
+            "y": 130,
+            "z": 104
+          },
+          "difference": "OCCUPIED",
+          "target": "minecraft:air"
+        },
+        {
+          "step": 7,
+          "part": "main",
+          "pos": {
+            "x": 99,
+            "y": 131,
+            "z": 104
+          },
+          "difference": "OCCUPIED",
+          "target": "minecraft:air"
+        }
+      ],
+      "changes": [
+        {
+          "step": 6,
+          "group": 6,
+          "part": "main",
+          "world": {
+            "x": 98,
+            "y": 130,
+            "z": 104
+          },
+          "operation": "REMOVE",
+          "before": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "approval": false,
+          "dependsOn": [
+            1
+          ]
+        },
+        {
+          "step": 7,
+          "group": 7,
+          "part": "main",
+          "world": {
+            "x": 99,
+            "y": 131,
+            "z": 104
+          },
+          "operation": "REMOVE",
+          "before": {
+            "id": "minecraft:glass",
+            "state": {}
+          },
+          "after": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "approval": false,
+          "dependsOn": [
+            2
+          ]
+        }
+      ],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 5,
+          "at": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "expected": {
+            "slot": 0,
+            "id": "minecraft:iron_ingot",
+            "count": 41,
+            "dependsOn": [
+              3
+            ]
+          },
+          "actual": {
+            "slot": 0,
+            "stack": {
+              "id": "minecraft:iron_ingot",
+              "count": 41
+            }
+          },
+          "difference": "MATCH",
+          "missing": 0
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 5,
+            "structureRemaining": 2,
+            "total": 7
+          }
+        },
+        "scope": "ALL",
+        "structure": "INCOMPLETE",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1642,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 5,
+        "OCCUPIED": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:hopper",
+            "minecraft:redstone_block",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": [
+            "minecraft:iron_ingot"
+          ]
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "sorter",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      },
+      "changed": 2,
+      "preserved": []
+    }
+  },
+  "sorterResumed": {
+    "elapsedGt": 19,
+    "finished": {
+      "status": "COMPLETE",
+      "placementId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "planRevision": 1,
+      "deploymentId": "6f3dc2f7-f02f-4472-b282-05b5285fdafe",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "sorter",
+      "mode": "creative",
+      "materials": [],
+      "diff": [],
+      "changes": [],
+      "issues": [],
+      "initialLoad": [
+        {
+          "part": "main",
+          "step": 5,
+          "at": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          },
+          "expected": {
+            "slot": 0,
+            "id": "minecraft:iron_ingot",
+            "count": 41,
+            "dependsOn": [
+              3
+            ]
+          },
+          "actual": {
+            "slot": 0,
+            "stack": {
+              "id": "minecraft:iron_ingot",
+              "count": 41
+            }
+          },
+          "difference": "MATCH",
+          "missing": 0
+        }
+      ],
+      "entities": [],
+      "archive": false,
+      "delivery": {
+        "parts": {
+          "main": {
+            "matched": 7,
+            "total": 7
+          }
+        },
+        "scope": "ALL",
+        "structure": "MATCH",
+        "initialLoad": "MATCH",
+        "startup": "NOT_RUN",
+        "function": "NOT_RUN",
+        "observationGt": 1652,
+        "settled": true,
+        "history": "CURRENT_DEPLOYMENT"
+      },
+      "counts": {
+        "MATCH": 7
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "main",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            "runMin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {},
+        "registry": {
+          "dimensions": [
+            "minecraft:overworld"
+          ],
+          "blocks": [
+            "minecraft:glass",
+            "minecraft:hopper",
+            "minecraft:redstone_block",
+            "minecraft:stone"
+          ],
+          "entities": [],
+          "items": [
+            "minecraft:iron_ingot"
+          ]
+        }
+      },
+      "claims": {},
+      "mounts": {
+        "main": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 97,
+            "y": 131,
+            "z": 104
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "deploymentCompatibility": {
+        "status": "COMPATIBLE",
+        "candidateId": "sorter",
+        "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compatible": true,
+        "conflicts": [],
+        "missing": [],
+        "revalidate": [],
+        "authorization": "CHECK_IN_GAME"
+      },
+      "changed": 2,
+      "preserved": []
+    }
+  },
+  "chunkUnloaded": {
+    "prerequisiteLoaded": false,
+    "targetLoaded": true,
+    "result": {
+      "status": "UNAVAILABLE",
+      "placementId": "12705fe9-79dc-458a-b878-06492621ff0d",
+      "planRevision": 1,
+      "deploymentId": "12705fe9-79dc-458a-b878-06492621ff0d",
+      "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+      "designId": "a07-site",
+      "candidateId": "across",
+      "mode": "creative",
+      "error": "Protected, unloaded or different dimension: minecraft:overworld@831,142,100"
+    }
+  },
+  "chunkResumed": {
+    "status": "COMPLETE",
+    "placementId": "12705fe9-79dc-458a-b878-06492621ff0d",
+    "planRevision": 1,
+    "deploymentId": "12705fe9-79dc-458a-b878-06492621ff0d",
+    "worldId": "world-b5bba9a5-0c52-4105-9716-3f9e88b5c2c3",
+    "designId": "a07-site",
+    "candidateId": "across",
+    "mode": "creative",
+    "materials": [],
+    "raw": {
+      "required": {},
+      "spare": {},
+      "returns": {},
+      "batches": []
+    },
+    "diff": [],
+    "changes": [],
+    "issues": [],
+    "initialLoad": [],
+    "entities": [],
+    "archive": false,
+    "delivery": {
+      "parts": {
+        "main": {
+          "matched": 2,
+          "total": 2
+        }
+      },
+      "scope": "ALL",
+      "structure": "MATCH",
+      "initialLoad": "MATCH",
+      "startup": "NOT_RUN",
+      "function": "NOT_RUN",
+      "observationGt": 1662,
+      "settled": true,
+      "history": "CURRENT_DEPLOYMENT"
+    },
+    "counts": {
+      "MATCH": 2
+    },
+    "overview": {
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "anchors": {},
+      "registry": {
+        "dimensions": [
+          "minecraft:overworld"
+        ],
+        "blocks": [
+          "minecraft:stone",
+          "minecraft:wall_torch"
+        ],
+        "entities": [],
+        "items": []
+      }
+    },
+    "claims": {},
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 831,
+          "y": 142,
+          "z": 100
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "deploymentCompatibility": {
+      "status": "COMPATIBLE",
+      "candidateId": "across",
+      "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compatible": true,
+      "conflicts": [],
+      "missing": [],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "changed": 1,
+    "preserved": []
+  },
+  "mined": {
+    "sequence": 2,
+    "deploymentId": "6eb6f403-ff6d-4ff3-a9ca-90c229e23955",
+    "candidateId": "mine",
+    "intent": {
+      "placementId": "6eb6f403-ff6d-4ff3-a9ca-90c229e23955",
+      "planRevision": 1,
+      "step": 1,
+      "actor": "00000000-0000-565e-0000-000000000001",
+      "mode": "survival",
+      "action": "UNDO",
+      "location": "minecraft:overworld@108,120,104",
+      "before": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "expected": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "inventory": {
+        "slot": 0,
+        "supply": false,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        }
+      },
+      "expectedInventory": {
+        "observeToolAfterMining": true
+      }
+    },
+    "actual": {
+      "id": "minecraft:air",
+      "state": {}
+    },
+    "inventory": {
+      "slot": 0,
+      "supply": false,
+      "take": 1,
+      "stack": {
+        "id": "minecraft:diamond_pickaxe",
+        "count": 1,
+        "components": {
+          "minecraft:damage": 1
+        }
+      },
+      "hand": 0,
+      "held": {
+        "id": "minecraft:diamond_pickaxe",
+        "count": 1,
+        "components": {
+          "minecraft:damage": 1
+        }
+      },
+      "recovery": {
+        "action": "SURVIVAL_MINING",
+        "beforeDrops": {},
+        "afterDrops": {
+          "4c78befe-de58-48d6-b494-99a2a0d3e271": {
+            "id": "minecraft:cobblestone",
+            "count": 1
+          }
+        },
+        "ticks": 29,
+        "toolBefore": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        "toolAfter": {
+          "id": "minecraft:diamond_pickaxe",
+          "count": 1,
+          "components": {
+            "minecraft:damage": 1
+          }
+        },
+        "return": "WORLD_DROPS"
+      }
+    },
+    "decision": "SKIP",
+    "note": "SURVIVAL_MINING"
+  },
+  "keepSignal": {
+    "at": {
+      "x": 104,
+      "y": 120,
+      "z": 105
+    },
+    "power": 1,
+    "diamonds": 64
+  },
+  "filter97": {
+    "at": {
+      "x": 97,
+      "y": 131,
+      "z": 104
+    },
+    "count": 41,
+    "drained": false
+  },
+  "filter102": {
+    "at": {
+      "x": 102,
+      "y": 131,
+      "z": 104
+    },
+    "count": 41,
+    "drained": false
+  }
+}

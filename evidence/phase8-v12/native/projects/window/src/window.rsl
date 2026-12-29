@@ -1,0 +1,17 @@
+module demo.relay
+
+
+environment Fixture {
+    world = empty(mc.overworld)
+    mount = Pos(61,76,8)
+    chunks = loaded
+}
+testbench Day for Fixture() {
+    setup {
+        wait 1200gt
+    }
+    timeline {
+        wait 72000gt
+        report 72000gt
+    }
+}

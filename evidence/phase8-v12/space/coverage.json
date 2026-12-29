@@ -1,0 +1,162 @@
+{
+  "S01": {
+    "state": "verified",
+    "scope": "位置相减后平移格点并检查类型，拒绝位置相加、零尺寸和无确定类型的坐标。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S02": {
+    "state": "verified",
+    "scope": "单一非零锚点用于普通放置、试验和施工，按名显选优先，歧义、多个默认锚点及重名报错。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S03": {
+    "state": "verified",
+    "scope": "同一窄条两种转向分别核对负下界、原点与锚点，布局前读取待定尺寸报错。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S04": {
+    "state": "verified",
+    "scope": "双层非零锚点覆盖 24 个正交姿态与 4 种镜像，共反查 384 格，另核对竖直前向默认上轴。",
+    "evidence": "records/rsl/terminal/assembly/roundtrip.json"
+  },
+  "S05": {
+    "state": "verified",
+    "scope": "同一候选双车在子件镜像再部署转向后，计划和实际落点、朝向及速度按车核对，横向速度分别为负 X 和正 X。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S06": {
+    "state": "verified",
+    "scope": "同一格父层新建接口朝 +X，子层转出接口朝 -Z，镜像总线的逻辑索引及切片另由 Mirrored 核对。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S07": {
+    "state": "verified",
+    "scope": "侧置中继器支架拒绝，外层复位可行，床、轨道、活塞、双箱和方向数据有正负对照，未知适配保留待验。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S08": {
+    "state": "verified",
+    "scope": "开闭区间、反向步长、单格和差集保留孔洞，固定和自动落在孔内均被拒绝，空半开区间无格。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S09": {
+    "state": "verified",
+    "scope": "负坐标现场读回由 -33 移到 -12，除候选号外蓝图内容一致，反向条件按环境责任报 SITE_FAIL，世界坐标生成材料拒绝，显式改材产生新设计。",
+    "evidence": "records/mcp/terminal-runs.json"
+  },
+  "S10": {
+    "state": "verified",
+    "scope": "空气合并与实物冲突按声明区分，布线绕过预留，现场仅清除获准的一格，未定义金块保留且预留砖块单列阻塞。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S11": {
+    "state": "verified",
+    "scope": "核对工程、体与单次写入优先级，整批冲突定位两处来源且未出候选，补丁和匹配替换只写命中项。",
+    "evidence": "records/rsl/terminal/batch.json"
+  },
+  "S12": {
+    "state": "verified",
+    "scope": "同态格须显式共用，双所有者只计一格，含自动件时同样生效，库存格拒绝共用，替换保留旧硬约束。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S13": {
+    "state": "verified",
+    "scope": "已装槽的容器允许定向补丁，与自动件混装保留配置和父层装载，直接重写和批量替换定位旧声明与新写入，合法改绑通过。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S14": {
+    "state": "verified",
+    "scope": "纯实体负坐标半开盒和镜像占格均已核对，形状未知无法自动放置，显式保守盒保留待验。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S15": {
+    "state": "verified",
+    "scope": "活塞前留空可行，越界、行程内固定粉及实心块内矿车被拦截，共享条件算出假值时拒绝，成立时仍保留互斥待验。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S16": {
+    "state": "verified",
+    "scope": "独测行为元件与纯环境，整机直接嵌套、重复或遗漏放置均拒绝，显式转出的元件可重复构造。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S17": {
+    "state": "verified",
+    "scope": "放入私有子件后旧句柄、父坐标与只读路径不能改写槽位，拥有者在移交前预装可保留。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S18": {
+    "state": "verified",
+    "scope": "两底座上的中继器均朝西、延迟二档且默认未锁，原生报告保留粉线初值 11 和 9 归零、显式 powered 失效及源码。",
+    "evidence": "records/mcp/terminal-reopen/report.json"
+  },
+  "S20": {
+    "state": "verified",
+    "scope": "子件离线生成待绑定，下界分区限定后原生运行仅挂载下界，主世界要求混入下界报冲突。",
+    "evidence": "records/mcp/terminal-reopen/summary.json"
+  },
+  "S22": {
+    "state": "verified",
+    "scope": "具名分区禁止外层实物，多端禁止单个落点，纯映射不增 main，额外普通放置创建并校验 main。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S24": {
+    "state": "verified",
+    "scope": "同一双端件经两层封装再复用，保留四区来源、锚点、条件与独立 PortalLink 配对，漏映、重映和重名报错。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S25": {
+    "state": "verified",
+    "scope": "同维两端试验及施工独立挂载，非零锚点与偏移各扣一次，故意撞到同一世界格时仅同维冲突。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S26": {
+    "state": "verified",
+    "scope": "两设备本地端错位并入 hub，两个远端独立，核对三区坐标和实际布线，异维及重叠被拒绝。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S27": {
+    "state": "verified",
+    "scope": "有类型参数传入状态、物品堆、流体、群系和维度，核对状态与附属数据，拒绝混用和未知标识。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "S28": {
+    "state": "verified",
+    "scope": "双份携货矿车与掉落物实测四个独立 UUID、轨道落点及数量，别名不增库存，裸掉落物报错。",
+    "evidence": "records/mcp/terminal-freight/summary.json"
+  },
+  "S29": {
+    "state": "verified",
+    "scope": "原桶 12 号槽有 64 颗钻石，省略和清空均须迁移且不丢物，保留时施工前后逐槽相符，原版比较器输出 1。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S30": {
+    "state": "verified",
+    "scope": "上限为 80 的物品叠放 65 件，编译、安装和施工一致，重复、越界、槽型与超限均拒绝。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "S31": {
+    "state": "verified",
+    "scope": "实测两轮初装均为 8 枚金锭，首轮临时矿车和 6 颗钻石只在注入后出现，同候选下界施工计划无额外实体或物品。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "D05": {
+    "state": "verified",
+    "scope": "四端试验读回正负坐标，双维传送门复用同一局部格，施工预览区分同维碰撞与跨维同格。",
+    "evidence": "records/mcp/linked-final.json"
+  },
+  "F29": {
+    "state": "verified",
+    "scope": "构造句柄按身份区分别名与同构对象，漏放、重复放置定位构造处，单次放置及未执行构造通过。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  },
+  "P15": {
+    "state": "verified",
+    "scope": "Cascade 末格与活塞行程越界拒绝，绕线有旁路时换位、压成单行后搜索受阻，空组和未选实体不能冒充已放置件。",
+    "evidence": "../routing/results/policies.json"
+  },
+  "P16": {
+    "state": "verified",
+    "scope": "在同一可选域联合放置带孔结构、插入件、矿车和活塞，空洞可用，撞石块或手工线进入行程时拒绝。",
+    "evidence": "records/rsl/terminal/assembly/results.json"
+  }
+}

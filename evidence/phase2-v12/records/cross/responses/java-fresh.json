@@ -1,0 +1,2281 @@
+{
+  "runId": "run-e180af5a-1a58-4954-8081-5f1ad32d6920",
+  "groupRunId": "run-e180af5a-1a58-4954-8081-5f1ad32d6920",
+  "specId": "spec-4e740347-ce21-3acf-9eb6-4b75096f0f71",
+  "rule": {
+    "all": [
+      {
+        "member": 0
+      },
+      {
+        "member": 1
+      }
+    ]
+  },
+  "revision": "rev-b6c70343-415c-3d34-8d83-8758778e40b1",
+  "bindings": {
+    "dut": "candidate-41166773-560d-403d-9694-757d9d6ec56b"
+  },
+  "status": "FAIL",
+  "rootJobId": "job-5ab893b6-4982-4939-8a17-4d775c6958ed",
+  "members": [
+    {
+      "schema": 1,
+      "measurementOnly": false,
+      "specId": "spec-4e740347-ce21-3acf-9eb6-4b75096f0f71",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "runId": "run-bb6fd63f-1666-4d9d-a302-d65733b615bd",
+      "test": "field.delay.Arrival",
+      "runs": 1,
+      "environment": {
+        "name": "field.delay.Court",
+        "mounts": {
+          "main": {
+            "x": 32,
+            "y": 74,
+            "z": 96
+          }
+        },
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded"
+        },
+        "assumptions": {},
+        "site": {
+          "status": "PASS",
+          "seed": 0,
+          "minY": -64,
+          "maxY": 319,
+          "rules": {
+            "spawnMobs": false,
+            "randomTickSpeed": 0,
+            "difficulty": "PEACEFUL"
+          },
+          "chunks": [
+            {
+              "part": "main",
+              "dimension": "minecraft:overworld",
+              "x": 2,
+              "z": 6,
+              "volume": {
+                "min": {
+                  "x": 35,
+                  "y": 74,
+                  "z": 98
+                },
+                "max": {
+                  "x": 38,
+                  "y": 75,
+                  "z": 98
+                }
+              },
+              "buildHeight": "PASS",
+              "biomes": [
+                "minecraft:desert"
+              ],
+              "slimeChunk": false,
+              "checks": []
+            }
+          ],
+          "conflicts": [],
+          "unknown": [],
+          "assumptions": {}
+        }
+      },
+      "assertions": 1,
+      "ports": {
+        "arrival": "FAIL"
+      },
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "inputs": {
+        "default": {
+          "start": 15
+        }
+      },
+      "checks": [
+        {
+          "trial": "default",
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 36,
+            "column": 9,
+            "start": 949,
+            "end": 1001,
+            "path": "Arrival",
+            "reason": "timeline",
+            "chain": [
+              "Arrival"
+            ]
+          },
+          "status": "FAIL",
+          "ports": [
+            "arrival"
+          ],
+          "edge": {
+            "port": "arrival",
+            "phase": "pre",
+            "requestedPhase": "pre",
+            "kind": "firstRise",
+            "gt": 6,
+            "expected": 8
+          }
+        }
+      ],
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "TIMING_EARLY",
+          "firstViolationGt": 6,
+          "evaluatedGt": 12,
+          "ports": [
+            "arrival"
+          ],
+          "port": "arrival",
+          "expectedGt": 8,
+          "observedGt": 6,
+          "assertionSource": {
+            "file": "src/rack.rsl",
+            "line": 36,
+            "column": 9,
+            "start": 949,
+            "end": 1001,
+            "path": "Arrival",
+            "reason": "timeline",
+            "chain": [
+              "Arrival"
+            ]
+          },
+          "observedPhase": "pre",
+          "requestedPhase": "pre",
+          "edgeKind": "firstRise",
+          "sourceStatus": "KNOWN",
+          "probeWorld": {
+            "x": 38,
+            "y": 75,
+            "z": 98
+          },
+          "upstreamStatus": "OBSERVED",
+          "partId": "main",
+          "probeMachinePos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "upstreamPath": [
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 6,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "block": "minecraft:redstone_wire",
+              "seq": 8,
+              "gt": 6,
+              "phase": "tick",
+              "world": {
+                "x": 38,
+                "y": 75,
+                "z": 98
+              },
+              "kind": "power",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 8,
+                "column": 21,
+                "start": 263,
+                "end": 279,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              }
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 5,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "block": "minecraft:repeater",
+              "seq": 7,
+              "gt": 6,
+              "phase": "tick",
+              "world": {
+                "x": 37,
+                "y": 75,
+                "z": 98
+              },
+              "kind": "repeater",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 13,
+                "column": 36,
+                "start": 432,
+                "end": 435,
+                "path": "span",
+                "reason": "delay",
+                "chain": [
+                  "span",
+                  "span @ src/rack.rsl:13:36",
+                  "width @ src/rack.rsl:14:24",
+                  "gate.width @ src/rack.rsl:14:11",
+                  "span @ src/rack.rsl:13:36",
+                  "gate @ src/rack.rsl:7:51"
+                ]
+              },
+              "effectiveValue": "2rt"
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "block": "minecraft:repeater",
+              "seq": 5,
+              "gt": 2,
+              "phase": "tick",
+              "world": {
+                "x": 36,
+                "y": 75,
+                "z": 98
+              },
+              "kind": "repeater",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 51,
+                "start": 179,
+                "end": 182,
+                "path": "gate",
+                "reason": "delay",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "effectiveValue": "1rt"
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "block": "minecraft:redstone_wire",
+              "seq": 3,
+              "gt": 0,
+              "phase": "action",
+              "world": {
+                "x": 35,
+                "y": 75,
+                "z": 98
+              },
+              "kind": "power",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              }
+            },
+            {
+              "seq": 2,
+              "gt": 0,
+              "phase": "action",
+              "kind": "drive",
+              "world": {
+                "x": 34,
+                "y": 75,
+                "z": 98
+              },
+              "block": "minecraft:redstone_block",
+              "port": "start",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 34,
+                "column": 9,
+                "start": 898,
+                "end": 920,
+                "path": "Arrival",
+                "reason": "timeline",
+                "chain": [
+                  "Arrival"
+                ]
+              }
+            }
+          ],
+          "upstream": "gate",
+          "upstreamMachinePos": {
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          "upstreamWorld": {
+            "x": 37,
+            "y": 75,
+            "z": 98
+          },
+          "probeEvent": 8,
+          "event": 7,
+          "provenance": {
+            "expansionStack": [
+              {
+                "path": "",
+                "definition": "field.delay.PulseRack",
+                "kind": "machine",
+                "part": "main",
+                "parameters": {
+                  "span": {
+                    "numerator": 4,
+                    "denominator": 1,
+                    "dimension": {
+                      "game": 1,
+                      "wall": 0,
+                      "length": 0,
+                      "angle": 0,
+                      "items": 0
+                    }
+                  }
+                },
+                "origins": {
+                  "span": {
+                    "file": "src/rack.rsl",
+                    "line": 13,
+                    "column": 36,
+                    "start": 432,
+                    "end": 435,
+                    "path": "span",
+                    "reason": "default",
+                    "chain": [
+                      "span"
+                    ]
+                  }
+                },
+                "definitionSpan": {
+                  "file": "src/rack.rsl",
+                  "start": 397,
+                  "end": 556,
+                  "line": 13,
+                  "column": 1,
+                  "endLine": 17,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {
+                  "span": {
+                    "file": "src/rack.rsl",
+                    "start": 415,
+                    "end": 435,
+                    "line": 13,
+                    "column": 19,
+                    "endLine": 13,
+                    "endColumn": 39
+                  }
+                },
+                "indices": [],
+                "stack": [
+                  "field.delay.PulseRack"
+                ]
+              },
+              {
+                "path": "gate",
+                "definition": "field.delay.Spur",
+                "kind": "component",
+                "part": "main",
+                "parameters": {
+                  "width": {
+                    "numerator": 4,
+                    "denominator": 1,
+                    "dimension": {
+                      "game": 1,
+                      "wall": 0,
+                      "length": 0,
+                      "angle": 0,
+                      "items": 0
+                    }
+                  }
+                },
+                "origins": {
+                  "width": {
+                    "file": "src/rack.rsl",
+                    "line": 13,
+                    "column": 36,
+                    "start": 432,
+                    "end": 435,
+                    "path": "span",
+                    "reason": "argument",
+                    "chain": [
+                      "span",
+                      "span @ src/rack.rsl:13:36",
+                      "width @ src/rack.rsl:14:24",
+                      "gate.width @ src/rack.rsl:14:11"
+                    ]
+                  }
+                },
+                "definitionSpan": {
+                  "file": "src/rack.rsl",
+                  "start": 22,
+                  "end": 393,
+                  "line": 3,
+                  "column": 1,
+                  "endLine": 11,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {
+                  "width": {
+                    "file": "src/rack.rsl",
+                    "start": 37,
+                    "end": 52,
+                    "line": 3,
+                    "column": 16,
+                    "endLine": 3,
+                    "endColumn": 31
+                  }
+                },
+                "indices": [],
+                "stack": [
+                  "field.delay.PulseRack",
+                  "field.delay.Spur"
+                ]
+              }
+            ],
+            "transforms": [
+              {
+                "instance": "gate",
+                "parent": "",
+                "part": "main",
+                "anchor": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "transform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 3,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "mode": "fixed",
+                "source": {
+                  "file": "src/rack.rsl",
+                  "start": 444,
+                  "end": 489,
+                  "line": 14,
+                  "column": 5,
+                  "endLine": 14,
+                  "endColumn": 50
+                },
+                "indices": [],
+                "access": "private",
+                "readonly": false,
+                "obligation": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+                "worldTransform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 3,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "automatic": false
+              }
+            ],
+            "argumentChain": [
+              {
+                "path": "gate",
+                "part": "main",
+                "source": {
+                  "file": "src/rack.rsl",
+                  "line": 13,
+                  "column": 36,
+                  "start": 432,
+                  "end": 435,
+                  "path": "span",
+                  "reason": "delay",
+                  "chain": [
+                    "span",
+                    "span @ src/rack.rsl:13:36",
+                    "width @ src/rack.rsl:14:24",
+                    "gate.width @ src/rack.rsl:14:11",
+                    "span @ src/rack.rsl:13:36",
+                    "gate @ src/rack.rsl:7:51"
+                  ]
+                },
+                "use": {
+                  "file": "src/rack.rsl",
+                  "line": 7,
+                  "column": 51,
+                  "start": 235,
+                  "end": 240,
+                  "path": "gate",
+                  "reason": "delay",
+                  "chain": [
+                    "gate"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/rack.rsl",
+                    "line": 13,
+                    "column": 36,
+                    "start": 432,
+                    "end": 435,
+                    "path": "span",
+                    "reason": "argument",
+                    "chain": [
+                      "span",
+                      "span @ src/rack.rsl:13:36",
+                      "width @ src/rack.rsl:14:24",
+                      "gate.width @ src/rack.rsl:14:11"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 4
+              },
+              {
+                "path": "",
+                "part": "main",
+                "source": {
+                  "file": "src/rack.rsl",
+                  "line": 13,
+                  "column": 36,
+                  "start": 432,
+                  "end": 435,
+                  "path": "span",
+                  "reason": "argument",
+                  "chain": [
+                    "span",
+                    "span @ src/rack.rsl:13:36",
+                    "width @ src/rack.rsl:14:24",
+                    "gate.width @ src/rack.rsl:14:11"
+                  ]
+                },
+                "use": {
+                  "file": "src/rack.rsl",
+                  "line": 14,
+                  "column": 11,
+                  "start": 450,
+                  "end": 468,
+                  "path": "gate.width",
+                  "reason": "argument",
+                  "chain": [
+                    "gate.width"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/rack.rsl",
+                    "line": 13,
+                    "column": 36,
+                    "start": 432,
+                    "end": 435,
+                    "path": "span",
+                    "reason": "argument",
+                    "chain": [
+                      "span",
+                      "span @ src/rack.rsl:13:36",
+                      "width @ src/rack.rsl:14:24"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 0
+              },
+              {
+                "path": "",
+                "part": "main",
+                "source": {
+                  "file": "src/rack.rsl",
+                  "line": 13,
+                  "column": 36,
+                  "start": 432,
+                  "end": 435,
+                  "path": "span",
+                  "reason": "argument",
+                  "chain": [
+                    "span",
+                    "span @ src/rack.rsl:13:36",
+                    "width @ src/rack.rsl:14:24"
+                  ]
+                },
+                "use": {
+                  "file": "src/rack.rsl",
+                  "line": 14,
+                  "column": 24,
+                  "start": 463,
+                  "end": 467,
+                  "path": "width",
+                  "reason": "argument",
+                  "chain": [
+                    "width"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/rack.rsl",
+                    "line": 13,
+                    "column": 36,
+                    "start": 432,
+                    "end": 435,
+                    "path": "span",
+                    "reason": "default",
+                    "chain": [
+                      "span"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 0
+              }
+            ],
+            "indices": [],
+            "lastUse": {
+              "file": "src/rack.rsl",
+              "line": 7,
+              "column": 51,
+              "start": 235,
+              "end": 240,
+              "path": "gate",
+              "reason": "delay",
+              "chain": [
+                "gate"
+              ]
+            },
+            "operation": 4,
+            "statement": {
+              "path": "gate",
+              "kind": "assign",
+              "policy": "strict",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 7,
+                "column": 5,
+                "start": 189,
+                "end": 241,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "text": "self[2, 1, 0] = repeater(output = +X, delay = width)",
+              "indices": [],
+              "owner": "gate",
+              "intent": "write"
+            },
+            "networks": [],
+            "ports": []
+          },
+          "effectiveValue": "2rt",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 13,
+            "column": 36,
+            "start": 432,
+            "end": 435,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:13:36",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ src/rack.rsl:13:36",
+              "gate @ src/rack.rsl:7:51"
+            ]
+          },
+          "stage": "evaluation",
+          "responsibility": "candidate",
+          "basis": "observations.json#trials/samples, events"
+        }
+      ],
+      "trace": "observations.json",
+      "status": "FAIL",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "obligations": [
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 285,
+            "end": 335,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "acceptance/requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "name": "gate.touch",
+          "port": "touch",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "originalScope": "PUBLIC",
+          "originId": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 341,
+            "end": 390,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "acceptance/requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "name": "gate.tip",
+          "port": "tip",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "originalScope": "PUBLIC",
+          "originId": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 5,
+            "start": 444,
+            "end": 489,
+            "path": "",
+            "reason": "placement",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "place Spur(width = span) as gate at (3, 0, 2)",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "placement",
+          "rule": "LAYOUT",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "target": "gate",
+          "mode": "fixed",
+          "readonly": false,
+          "orientation": {
+            "rotate": 0,
+            "readonly": false
+          },
+          "arrangement": {
+            "pin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            },
+            "deferred": false
+          },
+          "transform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          },
+          "originalScope": "CALLER",
+          "originId": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 495,
+            "end": 521,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.touch as start",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "name": "start",
+          "port": "start",
+          "contactFixed": false,
+          "target": "gate.touch",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "originalScope": "PUBLIC",
+          "originId": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 527,
+            "end": 553,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.tip as arrival",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "name": "arrival",
+          "port": "arrival",
+          "contactFixed": false,
+          "target": "gate.tip",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "originalScope": "PUBLIC",
+          "originId": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 285,
+            "end": 335,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "name": "gate.touch",
+          "port": "touch",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 341,
+            "end": 390,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "name": "gate.tip",
+          "port": "tip",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 5,
+            "start": 444,
+            "end": 489,
+            "path": "",
+            "reason": "placement",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "place Spur(width = span) as gate at (3, 0, 2)",
+          "policy": "strict",
+          "captures": {},
+          "scope": "CALLER",
+          "operation": "placement",
+          "rule": "LAYOUT",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "target": "gate",
+          "mode": "fixed",
+          "readonly": false,
+          "orientation": {
+            "rotate": 0,
+            "readonly": false
+          },
+          "arrangement": {
+            "pin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            },
+            "deferred": false
+          },
+          "transform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          }
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 495,
+            "end": 521,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.touch as start",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "name": "start",
+          "port": "start",
+          "contactFixed": false,
+          "target": "gate.touch",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 527,
+            "end": 553,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.tip as arrival",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "name": "arrival",
+          "port": "arrival",
+          "contactFixed": false,
+          "target": "gate.tip",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "block": "minecraft:redstone_wire",
+          "operation": "support",
+          "rule": "WORLD",
+          "part": "main",
+          "position": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "instance": "gate",
+          "owner": "gate",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 127,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "count": 2,
+          "scope": "IMPLEMENTATION",
+          "status": "PASS",
+          "id": "requirement-ee657631-be7f-3549-aad8-73aa620e6a61",
+          "basis": "observations.json#cells"
+        },
+        {
+          "block": "minecraft:repeater",
+          "operation": "support",
+          "rule": "WORLD",
+          "part": "main",
+          "position": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "instance": "gate",
+          "owner": "gate",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "count": 2,
+          "scope": "IMPLEMENTATION",
+          "status": "PASS",
+          "id": "requirement-a4a9527f-4894-3dd1-a445-a0153a699241",
+          "basis": "observations.json#cells"
+        }
+      ],
+      "profileCheck": {
+        "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+        "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+        "identical": true,
+        "status": "COMPATIBLE",
+        "references": [
+          "minecraft:air",
+          "minecraft:overworld",
+          "minecraft:redstone_block",
+          "minecraft:redstone_wire",
+          "minecraft:repeater",
+          "minecraft:stone"
+        ],
+        "referencesByRegistry": {
+          "minecraft:block": [
+            "minecraft:air",
+            "minecraft:redstone_block",
+            "minecraft:redstone_wire",
+            "minecraft:repeater",
+            "minecraft:stone"
+          ],
+          "minecraft:dimension": [
+            "minecraft:overworld"
+          ]
+        },
+        "changedMods": {},
+        "changedSettings": {},
+        "packsChanged": false,
+        "conflicts": [],
+        "usedChanges": [],
+        "unusedChanges": [],
+        "semanticGaps": []
+      },
+      "planId": "plan-dfb2e53f-2109-3c80-9688-03f1b338fe6b",
+      "rootJobId": "job-5ab893b6-4982-4939-8a17-4d775c6958ed",
+      "groupRunId": "run-e180af5a-1a58-4954-8081-5f1ad32d6920",
+      "specRevision": "rev-b6c70343-415c-3d34-8d83-8758778e40b1",
+      "member": 0,
+      "role": "dut",
+      "advancedGt": 24,
+      "reservedGt": 24,
+      "mapping": {
+        "start": {
+          "before": {
+            "part": "main",
+            "pos": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X"
+          },
+          "now": {
+            "part": "main",
+            "pos": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X"
+          },
+          "moved": false
+        },
+        "arrival": {
+          "before": {
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X"
+          },
+          "now": {
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X"
+          },
+          "moved": false
+        }
+      },
+      "candidateRevision": "rev-b6c70343-415c-3d34-8d83-8758778e40b1",
+      "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\runs\\run-bb6fd63f-1666-4d9d-a302-d65733b615bd\\report.json",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\runs\\run-bb6fd63f-1666-4d9d-a302-d65733b615bd\\candidate.rsbp"
+    },
+    {
+      "schema": 1,
+      "measurementOnly": false,
+      "specId": "spec-4e740347-ce21-3acf-9eb6-4b75096f0f71",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "runId": "run-bb7af43a-261b-4623-ac33-97df579b5ef1",
+      "test": "field.delay.Quiescent",
+      "runs": 1,
+      "environment": {
+        "name": "field.delay.Court",
+        "mounts": {
+          "main": {
+            "x": 32,
+            "y": 74,
+            "z": 96
+          }
+        },
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded"
+        },
+        "assumptions": {},
+        "site": {
+          "status": "PASS",
+          "seed": 0,
+          "minY": -64,
+          "maxY": 319,
+          "rules": {
+            "spawnMobs": false,
+            "randomTickSpeed": 0,
+            "difficulty": "PEACEFUL"
+          },
+          "chunks": [
+            {
+              "part": "main",
+              "dimension": "minecraft:overworld",
+              "x": 2,
+              "z": 6,
+              "volume": {
+                "min": {
+                  "x": 35,
+                  "y": 74,
+                  "z": 98
+                },
+                "max": {
+                  "x": 38,
+                  "y": 75,
+                  "z": 98
+                }
+              },
+              "buildHeight": "PASS",
+              "biomes": [
+                "minecraft:desert"
+              ],
+              "slimeChunk": false,
+              "checks": []
+            }
+          ],
+          "conflicts": [],
+          "unknown": [],
+          "assumptions": {}
+        }
+      },
+      "assertions": 1,
+      "ports": {
+        "arrival": "PASS"
+      },
+      "observedEdges": {},
+      "inputs": {
+        "default": {
+          "start": 0
+        }
+      },
+      "checks": [
+        {
+          "trial": "default",
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 47,
+            "column": 9,
+            "start": 1180,
+            "end": 1205,
+            "path": "Quiescent",
+            "reason": "timeline",
+            "chain": [
+              "Quiescent"
+            ]
+          },
+          "status": "PASS",
+          "ports": [
+            "arrival"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "trace": "observations.json",
+      "status": "PASS",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "obligations": [
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 285,
+            "end": 335,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "acceptance/requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "name": "gate.touch",
+          "port": "touch",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "originalScope": "PUBLIC",
+          "originId": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 341,
+            "end": 390,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "acceptance/requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "name": "gate.tip",
+          "port": "tip",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "originalScope": "PUBLIC",
+          "originId": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 5,
+            "start": 444,
+            "end": 489,
+            "path": "",
+            "reason": "placement",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "place Spur(width = span) as gate at (3, 0, 2)",
+          "policy": "strict",
+          "captures": {},
+          "scope": "ACCEPTANCE",
+          "operation": "placement",
+          "rule": "LAYOUT",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "target": "gate",
+          "mode": "fixed",
+          "readonly": false,
+          "orientation": {
+            "rotate": 0,
+            "readonly": false
+          },
+          "arrangement": {
+            "pin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            },
+            "deferred": false
+          },
+          "transform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          },
+          "originalScope": "CALLER",
+          "originId": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 495,
+            "end": 521,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.touch as start",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "name": "start",
+          "port": "start",
+          "contactFixed": false,
+          "target": "gate.touch",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "originalScope": "PUBLIC",
+          "originId": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 527,
+            "end": 553,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.tip as arrival",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "ACCEPTANCE",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "acceptance/requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "name": "arrival",
+          "port": "arrival",
+          "contactFixed": false,
+          "target": "gate.tip",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "originalScope": "PUBLIC",
+          "originId": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "originalStatus": "PASS",
+          "candidateCheckId": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 285,
+            "end": 335,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-e482e72f-9957-39f0-be82-d61fc66f1d2c",
+          "name": "gate.touch",
+          "port": "touch",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "gate",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 341,
+            "end": 390,
+            "path": "gate",
+            "reason": "port",
+            "chain": [
+              "gate"
+            ]
+          },
+          "indices": [],
+          "text": "output tip: Signal<Bool> at self[3, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "gate",
+          "definition": "field.delay.Spur",
+          "id": "requirement-c1175129-910c-36e0-84c2-0e01b0154708",
+          "name": "gate.tip",
+          "port": "tip",
+          "contactFixed": true,
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 14,
+            "column": 5,
+            "start": 444,
+            "end": 489,
+            "path": "",
+            "reason": "placement",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "place Spur(width = span) as gate at (3, 0, 2)",
+          "policy": "strict",
+          "captures": {},
+          "scope": "CALLER",
+          "operation": "placement",
+          "rule": "LAYOUT",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-0b895f0a-e010-30fd-ab62-9ab581c9a798",
+          "target": "gate",
+          "mode": "fixed",
+          "readonly": false,
+          "orientation": {
+            "rotate": 0,
+            "readonly": false
+          },
+          "arrangement": {
+            "pin": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            },
+            "deferred": false
+          },
+          "transform": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 3,
+              "y": 0,
+              "z": 2
+            }
+          }
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 495,
+            "end": 521,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.touch as start",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-82bbfb50-e954-31a2-b156-c8f0bf30661e",
+          "name": "start",
+          "port": "start",
+          "contactFixed": false,
+          "target": "gate.touch",
+          "owner": "gate",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "worldPos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "-X"
+        },
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 527,
+            "end": 553,
+            "path": "",
+            "reason": "port",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "text": "expose gate.tip as arrival",
+          "policy": "strict",
+          "captures": {
+            "gate": {
+              "type": "Instance",
+              "readonly": false,
+              "path": "gate"
+            }
+          },
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "field.delay.PulseRack",
+          "definition": "field.delay.PulseRack",
+          "id": "requirement-5b63dfd5-e1d8-3663-b2f1-68dad99c4768",
+          "name": "arrival",
+          "port": "arrival",
+          "contactFixed": false,
+          "target": "gate.tip",
+          "owner": "gate",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "worldPos": {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          "worldFace": "+X"
+        },
+        {
+          "block": "minecraft:redstone_wire",
+          "operation": "support",
+          "rule": "WORLD",
+          "part": "main",
+          "position": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "instance": "gate",
+          "owner": "gate",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 5,
+            "column": 21,
+            "start": 111,
+            "end": 127,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "count": 2,
+          "scope": "IMPLEMENTATION",
+          "status": "PASS",
+          "id": "requirement-ee657631-be7f-3549-aad8-73aa620e6a61",
+          "basis": "observations.json#cells"
+        },
+        {
+          "block": "minecraft:repeater",
+          "operation": "support",
+          "rule": "WORLD",
+          "part": "main",
+          "position": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "instance": "gate",
+          "owner": "gate",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 21,
+            "start": 149,
+            "end": 183,
+            "path": "gate",
+            "reason": "assign",
+            "chain": [
+              "gate"
+            ]
+          },
+          "count": 2,
+          "scope": "IMPLEMENTATION",
+          "status": "PASS",
+          "id": "requirement-a4a9527f-4894-3dd1-a445-a0153a699241",
+          "basis": "observations.json#cells"
+        }
+      ],
+      "profileCheck": {
+        "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+        "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+        "identical": true,
+        "status": "COMPATIBLE",
+        "references": [
+          "minecraft:air",
+          "minecraft:overworld",
+          "minecraft:redstone_block",
+          "minecraft:redstone_wire",
+          "minecraft:repeater",
+          "minecraft:stone"
+        ],
+        "referencesByRegistry": {
+          "minecraft:block": [
+            "minecraft:air",
+            "minecraft:redstone_block",
+            "minecraft:redstone_wire",
+            "minecraft:repeater",
+            "minecraft:stone"
+          ],
+          "minecraft:dimension": [
+            "minecraft:overworld"
+          ]
+        },
+        "changedMods": {},
+        "changedSettings": {},
+        "packsChanged": false,
+        "conflicts": [],
+        "usedChanges": [],
+        "unusedChanges": [],
+        "semanticGaps": []
+      },
+      "planId": "plan-fee35365-ff4c-3cba-ade4-d5ef60973cb0",
+      "rootJobId": "job-5ab893b6-4982-4939-8a17-4d775c6958ed",
+      "groupRunId": "run-e180af5a-1a58-4954-8081-5f1ad32d6920",
+      "specRevision": "rev-b6c70343-415c-3d34-8d83-8758778e40b1",
+      "member": 1,
+      "role": "dut",
+      "advancedGt": 24,
+      "reservedGt": 24,
+      "mapping": {
+        "start": {
+          "before": {
+            "part": "main",
+            "pos": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X"
+          },
+          "now": {
+            "part": "main",
+            "pos": {
+              "x": 3,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X"
+          },
+          "moved": false
+        },
+        "arrival": {
+          "before": {
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X"
+          },
+          "now": {
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X"
+          },
+          "moved": false
+        }
+      },
+      "candidateRevision": "rev-b6c70343-415c-3d34-8d83-8758778e40b1",
+      "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\runs\\run-bb7af43a-261b-4623-ac33-97df579b5ef1\\report.json",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\runs\\run-bb7af43a-261b-4623-ac33-97df579b5ef1\\candidate.rsbp"
+    }
+  ],
+  "unfinished": [],
+  "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\runs\\run-e180af5a-1a58-4954-8081-5f1ad32d6920\\report.json",
+  "jobId": "job-5ab893b6-4982-4939-8a17-4d775c6958ed",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 49,
+    "counts": {
+      "SIMULATION": 48,
+      "PREPARATION": 1
+    },
+    "action": "run run-bb7af43a-261b-4623-ac33-97df579b5ef1",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999951,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\state\\jobs"
+}

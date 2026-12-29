@@ -1,0 +1,146 @@
+{
+  "status": "READY",
+  "placementId": "81857657-de0a-4ce3-a975-166a0e6f3e0a",
+  "planRevision": 1,
+  "deploymentId": "81857657-de0a-4ce3-a975-166a0e6f3e0a",
+  "worldId": "world-5ac8c84c-2881-4b7c-bd9c-ec6c6261664d",
+  "designId": "design-f04c5876-e745-3661-a2fb-58e8e94ecc34",
+  "candidateId": "candidate-b228166f-bdbb-470c-9477-fc001ba36f9e",
+  "mode": "creative",
+  "materials": [],
+  "diff": [],
+  "changes": [],
+  "issues": [],
+  "initialLoad": [],
+  "entities": [],
+  "archive": false,
+  "delivery": {
+    "parts": {
+      "main": {
+        "matched": 318,
+        "total": 318
+      }
+    },
+    "scope": "ALL",
+    "structure": "MATCH",
+    "initialLoad": "MATCH",
+    "startup": "NOT_RUN",
+    "function": "NOT_RUN",
+    "observationGt": 4191,
+    "settled": true,
+    "history": "CURRENT_DEPLOYMENT"
+  },
+  "counts": {
+    "MATCH": 318
+  },
+  "overview": {
+    "parts": [
+      {
+        "id": "main",
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "min": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "max": {
+          "x": 21,
+          "y": 7,
+          "z": 12
+        },
+        "runMin": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "runMax": {
+          "x": 21,
+          "y": 7,
+          "z": 12
+        }
+      }
+    ],
+    "anchors": {},
+    "dependencies": {
+      "rsl/std": {
+        "id": "rsl/std",
+        "version": "0.1.0",
+        "source": "official",
+        "language": "1.0",
+        "minecraft": "26.4.1",
+        "loader": "fabric",
+        "requires": [],
+        "roots": {},
+        "sourceFiles": [
+          "src/build.rsl",
+          "src/farm.rsl",
+          "src/logic.rsl",
+          "src/logistics.rsl",
+          "src/portal.rsl",
+          "src/prelude.rsl",
+          "src/routing.rsl",
+          "src/sorting.rsl",
+          "src/timing.rsl"
+        ]
+      }
+    },
+    "tests": [
+      "demo.logic.CounterTiming",
+      "demo.logic.Truth"
+    ],
+    "connections": [],
+    "instancePlacements": [],
+    "registry": {
+      "dimensions": [
+        "minecraft:overworld"
+      ],
+      "blocks": [
+        "minecraft:comparator",
+        "minecraft:glass",
+        "minecraft:redstone_wall_torch",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone",
+        "minecraft:waxed_copper_bulb"
+      ],
+      "entities": [],
+      "items": []
+    }
+  },
+  "claims": {},
+  "mounts": {
+    "main": {
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "target": {
+        "x": 1056,
+        "y": 128,
+        "z": 1024
+      }
+    }
+  },
+  "warnings": [],
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "deploymentProfileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "compiledProfile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "deploymentCompatibility": {
+    "status": "COMPATIBLE",
+    "candidateId": "candidate-b228166f-bdbb-470c-9477-fc001ba36f9e",
+    "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "compatible": true,
+    "conflicts": [],
+    "missing": [],
+    "revalidate": [],
+    "authorization": "CHECK_IN_GAME"
+  }
+}

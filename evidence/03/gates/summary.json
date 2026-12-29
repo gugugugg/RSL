@@ -1,0 +1,1534 @@
+{
+  "minecraft": "26.4.1",
+  "server": "net.minecraft.gametest.framework.GameTestServer",
+  "serverModCheck": "Probably not. Server jar signature and brand is untouched",
+  "published": false,
+  "packs": [
+    "vanilla",
+    "file/fixture",
+    "minecart_improvements",
+    "redstone_experiments",
+    "trade_rebalance"
+  ],
+  "enabledFeatures": [
+    "minecraft:trade_rebalance",
+    "minecraft:vanilla"
+  ],
+  "redstoneExperiments": false,
+  "classpath": [
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\logic-dev\\test",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\server.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\authlib-13.0.85.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\azure-json-1.4.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\brigadier-1.3.11.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-codec-1.23.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-io-2.22.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-lang3-3.22.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\datafixerupper-11.0.22.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\failureaccess-1.0.3.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\fastutil-8.5.19.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\gson-2.15.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\guava-33.8.0-jre.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jna-5.19.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jna-platform-5.19.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\joml-1.10.9.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jopt-simple-5.0.4.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jspecify-1.0.1.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jtracy-1.14.42.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-api-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-core-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-slf4j2-impl-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\logging-1.7.12.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\lz4-java-1.12.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\msal4j-1.24.1.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-buffer-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-base-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-compression-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-http-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-common-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-handler-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-resolver-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-classes-epoll-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-classes-kqueue-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-unix-common-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\oshi-common-7.7.2.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\oshi-core-ffm-7.7.2.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\slf4j-api-2.0.20.jar"
+  ],
+  "interaction": "offline ServerPlayer, EmbeddedChannel, ServerboundUseItemOnPacket",
+  "circuit": {
+    "candidateId": "candidate-17c62a54-03bd-403f-a6fd-f950905e228a",
+    "designId": "design-901f96c4-d2e9-39ff-9493-80f403ced06e",
+    "name": "Gates"
+  },
+  "portPositions": {
+    "a[0]": {
+      "x": 1028,
+      "y": 129,
+      "z": 1028
+    },
+    "b[0]": {
+      "x": 1042,
+      "y": 129,
+      "z": 1028
+    },
+    "sel": {
+      "x": 1056,
+      "y": 129,
+      "z": 1028
+    },
+    "result[0]": {
+      "x": 1112,
+      "y": 129,
+      "z": 1054
+    },
+    "result[1]": {
+      "x": 1126,
+      "y": 129,
+      "z": 1060
+    },
+    "chosen": {
+      "x": 1182,
+      "y": 129,
+      "z": 1084
+    },
+    "less": {
+      "x": 1224,
+      "y": 129,
+      "z": 1102
+    }
+  },
+  "leverPositions": {
+    "a[0]": {
+      "x": 1028,
+      "y": 129,
+      "z": 1027
+    },
+    "b[0]": {
+      "x": 1042,
+      "y": 129,
+      "z": 1027
+    },
+    "sel": {
+      "x": 1056,
+      "y": 129,
+      "z": 1027
+    }
+  },
+  "origin": {
+    "x": 1028,
+    "y": 128,
+    "z": 1028
+  },
+  "machineCells": 2878,
+  "totalWithFixtures": 2887,
+  "playerMode": "SURVIVAL",
+  "result": "PASS",
+  "checks": 40,
+  "clicks": 7,
+  "snapshots": [
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 58,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 59,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 60,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 61,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 62,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 123,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 124,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 125,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 126,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 127,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 188,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 189,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 190,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 191,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 192,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 253,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 254,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 255,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 256,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 257,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 0,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 318,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 319,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 320,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 321,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      },
+      "pass": true,
+      "gt": 322,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 1
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 383,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 384,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 385,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 386,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 387,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 1,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 1,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 448,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 449,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 450,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 451,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 452,
+      "actual": {
+        "a[0]": 1,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 1,
+        "result[1]": 0,
+        "chosen": 1,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 513,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 514,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 515,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 516,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    },
+    {
+      "expected": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      },
+      "pass": true,
+      "gt": 517,
+      "actual": {
+        "a[0]": 0,
+        "b[0]": 0,
+        "sel": 1,
+        "result[0]": 0,
+        "result[1]": 0,
+        "chosen": 0,
+        "less": 0
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "x": 64,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 64,
+      "ticking": true,
+      "objectId": 288756950,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 64,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 1488740833,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 64,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 247205951,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 64,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1856745735,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 65,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 64,
+      "ticking": true,
+      "objectId": 1327138976,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 65,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 1955748811,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 65,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 448888974,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 65,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 701573464,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 65,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 840301386,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 64,
+      "ticking": true,
+      "objectId": 1421845184,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 1114414377,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 1649928149,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 64,
+      "ticking": true,
+      "objectId": 2139463550,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 1451592684,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 68,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 1881592256,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 69,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 756218206,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 70,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 65,
+      "ticking": true,
+      "objectId": 2126507501,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 70,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 69190461,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 1123134127,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 68,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 2022925222,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 69,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 2034383324,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 71,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 54402018,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 71,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1289055736,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 72,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 66,
+      "ticking": true,
+      "objectId": 800635287,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 72,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1197275493,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 877529959,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1393760955,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 68,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 957183311,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 69,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 431629530,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 70,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1575686585,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 73,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 375787133,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 74,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 67,
+      "ticking": true,
+      "objectId": 1142142707,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 74,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 214423135,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 66,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 153381031,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 67,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 798460440,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 68,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1995048247,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 69,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1152204955,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 70,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1852205561,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 71,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 2100488551,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 72,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1532463179,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 73,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1968222754,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 75,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 673457360,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    },
+    {
+      "x": 76,
+      "forced": true,
+      "stage": "installed",
+      "gameTime": 2026,
+      "z": 68,
+      "ticking": true,
+      "objectId": 1110940002,
+      "sameObject": true,
+      "entities": true,
+      "present": true
+    }
+  ]
+}

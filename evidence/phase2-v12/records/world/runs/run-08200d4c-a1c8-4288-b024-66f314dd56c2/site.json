@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "seed": 0,
+  "minY": -64,
+  "maxY": 319,
+  "rules": {
+    "spawnMobs": true,
+    "randomTickSpeed": 3,
+    "difficulty": "PEACEFUL"
+  },
+  "chunks": [
+    {
+      "part": "main",
+      "dimension": "minecraft:overworld",
+      "x": -5,
+      "z": 7,
+      "volume": {
+        "min": {
+          "x": -68,
+          "y": 96,
+          "z": 123
+        },
+        "max": {
+          "x": -65,
+          "y": 97,
+          "z": 123
+        }
+      },
+      "buildHeight": "PASS",
+      "biomes": [
+        "minecraft:desert"
+      ],
+      "slimeChunk": false,
+      "checks": []
+    }
+  ],
+  "conflicts": [],
+  "unknown": [],
+  "assumptions": {}
+}

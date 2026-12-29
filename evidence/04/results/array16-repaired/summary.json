@@ -1,0 +1,295 @@
+{
+  "runId": "array16-repaired",
+  "candidateId": "candidate-62eae180-0e72-4bb3-aa0e-3cd02db64849",
+  "parentId": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+  "triggerRunId": "array16",
+  "fixture": "array16-repaired",
+  "result": "PASS",
+  "origin": [
+    0,
+    128,
+    0
+  ],
+  "blocks": 1351,
+  "ports": 16,
+  "startGameTime": 17351,
+  "endGameTime": 17927,
+  "workLimit": 5000000,
+  "priorWork": 1480,
+  "simulationTicks": 576,
+  "preparationMs": 881.2589,
+  "installationMs": 158.5349,
+  "measuredRunMs": 1143.6202,
+  "measuredTicksPerSecond": 503.66371632820056,
+  "samplingMs": 97.9459,
+  "driveAndResetMs": 300.014,
+  "workAfterSimulation": 2056,
+  "chunks": 12,
+  "pattern": "one-hot",
+  "windowGt": 8,
+  "resetGt": 8,
+  "caseCount": 36,
+  "failedCases": 0,
+  "assertions": 576,
+  "failedAssertions": 0,
+  "interferenceLocal": [
+    5,
+    1,
+    9
+  ],
+  "feedbackRows": 0,
+  "cases": [
+    {
+      "case": "all-low",
+      "startGameTime": 17359,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "all-high",
+      "startGameTime": 17375,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X0",
+      "startGameTime": 17391,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X1",
+      "startGameTime": 17407,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X2",
+      "startGameTime": 17423,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X3",
+      "startGameTime": 17439,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X4",
+      "startGameTime": 17455,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X5",
+      "startGameTime": 17471,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X6",
+      "startGameTime": 17487,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X7",
+      "startGameTime": 17503,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z0",
+      "startGameTime": 17519,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z1",
+      "startGameTime": 17535,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z2",
+      "startGameTime": 17551,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z3",
+      "startGameTime": 17567,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z4",
+      "startGameTime": 17583,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z5",
+      "startGameTime": 17599,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z6",
+      "startGameTime": 17615,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z7",
+      "startGameTime": 17631,
+      "failedPorts": 0,
+      "scene": "clean",
+      "result": "PASS"
+    },
+    {
+      "case": "all-low",
+      "startGameTime": 17647,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "all-high",
+      "startGameTime": 17663,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X0",
+      "startGameTime": 17679,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X1",
+      "startGameTime": 17695,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X2",
+      "startGameTime": 17711,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X3",
+      "startGameTime": 17727,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X4",
+      "startGameTime": 17743,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X5",
+      "startGameTime": 17759,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X6",
+      "startGameTime": 17775,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-X7",
+      "startGameTime": 17791,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z0",
+      "startGameTime": 17807,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z1",
+      "startGameTime": 17823,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z2",
+      "startGameTime": 17839,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z3",
+      "startGameTime": 17855,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z4",
+      "startGameTime": 17871,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z5",
+      "startGameTime": 17887,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z6",
+      "startGameTime": 17903,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    },
+    {
+      "case": "only-Z7",
+      "startGameTime": 17919,
+      "failedPorts": 0,
+      "scene": "interference",
+      "result": "PASS"
+    }
+  ]
+}

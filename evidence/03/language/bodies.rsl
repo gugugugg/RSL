@@ -1,0 +1,84 @@
+module bodies
+
+fn helper() -> Int { return 2 }
+pub structure Bed(width: PositiveInt = helper()) {
+    size = Size(width, 2, 1)
+    self[0..<width, 0, 0] = mc.stone
+}
+
+pub redstone Bar {
+    self[0, 0, 0] = mc.glass
+}
+
+fn cell() -> Int { return 99 }
+
+pub component RepeaterArray(cell: Structure) {
+    let rows: Array<Structure,16> = array(16, cell())
+    generate {
+        for i in 0..<16 {
+            let z = 2 * i
+            place rows[i] at (0, 0, z)
+        }
+    }
+}
+
+pub redstone Reader(cell: readonly Structure) {
+    let factory = cell
+    let selected = factory()
+    place selected as view at (0, 0, 0)
+    let dimensions = view.size
+    self[dimensions.x, 0, 0] = mc.glass
+}
+
+pub redstone Writer(cell: Structure) {
+    place cell() as view at (0, 0, 0)
+    override view[0, 0, 0] = mc.glass
+}
+
+pub redstone Relay(cell: readonly Structure) {
+    place Writer(cell) as writer at (0, 0, 0)
+}
+
+pub component PrivateFrame {
+    place Bed() as pad at (1, 0, 0)
+}
+
+pub component PublicFrame {
+    pub place Bed() as pad at (1, 0, 0)
+}
+
+pub component VisibleFrame {
+    readonly place Bed() as pad at (1, 0, 0)
+}
+
+component SourcePort {
+    output out: Signal<Bool>
+}
+
+pub component Implements {
+    place Bed() as pad at (0, 0, 0)
+    output out: Signal<Bool> at pad[0, 0, 0] face +X
+}
+
+pub component Use(source: Component<SourcePort>) {
+    place source() as unit at (0, 0, 0)
+}
+
+pub structure Grain<T>(n: T) {
+    let width: T = n
+    size = (width, 1, 1)
+    self[0..<width, 0, 0] = mc.stone
+}
+
+pub fn shadow(original: Int) -> Int {
+    var n = original
+    if true { let n = 7 }
+    return n
+}
+
+pub component LoopA {
+    place LoopB() as b at (0, 0, 0)
+}
+component LoopB {
+    place LoopA() as a at (0, 0, 0)
+}

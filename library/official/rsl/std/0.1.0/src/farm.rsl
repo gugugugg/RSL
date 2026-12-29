@@ -1,0 +1,52 @@
+module std.farm
+
+pub environment CollectionBench(origin: Pos = Pos(0, 24, 0), spawn: Bool = false) {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = origin
+    difficulty = "normal"
+    naturalSpawning = spawn
+}
+
+pub fn observationTicks(warmup: Duration, window: Duration, repetitions: PositiveInt) -> Duration {
+    return warmup + window * repetitions
+}
+
+pub fn meetsYield(total: Int, windows: PositiveInt, targetPerWindow: Int) -> Bool {
+    return total >= windows * targetPerWindow
+}
+
+pub structure Catchment {
+    size = Size(16, 1, 16)
+    self[1..=13, 0, 1..=14] = block("minecraft:hopper", facing = "east")
+    self[14, 0, 1..=13] = block("minecraft:hopper", facing = "south")
+    self[14, 0, 14] = mc.barrel
+}
+
+pub structure Pit {
+    size = Size(16, 1, 16)
+    self[1..=14, 0, 1..=14] = mc.soul_campfire
+}
+
+pub structure Platform {
+    size = Size(16, 10, 16)
+    self[4..=11, 5, 4..=11] = mc.stone
+    self[0, 1..=9, 0..=15] = mc.glass
+    self[15, 1..=9, 0..=15] = mc.glass
+    self[1..=14, 1..=9, 0] = mc.glass
+    self[1..=14, 1..=9, 15] = mc.glass
+}
+
+pub structure Assays {
+    size = Size(1, 2, 6)
+    self[0, 0, 2] = mc.barrel
+    self[0, 1, 2] = mc.hopper
+    self[0, 1, 5] = block("minecraft:hopper", facing = "east")
+}
+
+pub machine SlimeFarm {
+    place Catchment() as collectors at (0, 0, 0)
+    place Pit() as killZone at (0, 1, 0)
+    place Platform() as spawnZone at (0, 0, 0)
+    place Assays() as assays at (16, 0, 0)
+}

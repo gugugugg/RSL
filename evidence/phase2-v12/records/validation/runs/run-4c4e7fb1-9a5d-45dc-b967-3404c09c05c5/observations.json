@@ -1,0 +1,2496 @@
+{
+  "runId": "run-4c4e7fb1-9a5d-45dc-b967-3404c09c05c5",
+  "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+  "candidateId": "candidate-2e474d72-d035-4948-a025-f8bb6d683d3e",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:barrel",
+      "minecraft:break_sound",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:emerald",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:provides_trim_material",
+      "minecraft:rarity",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:stone",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:redstone_wire",
+        "minecraft:stone"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:provides_trim_material",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "minecraft:emerald"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ],
+      "minecraft:trim_material": [
+        "minecraft:emerald"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "specId": "spec-9c635dab-75a8-3e19-abd4-aa6ceea4b7ae",
+  "planId": "plan-95fa4e89-4a25-3a6f-93c2-8bb5bfd4c30c",
+  "receipt": {
+    "allocation": "671648bf-d4c5-4b3e-b4ee-e160ef6b532f",
+    "reservedGt": 14,
+    "rootJobId": "job-9580f5d2-f96d-46d7-a034-ef76de9b22ac",
+    "runId": "run-4c4e7fb1-9a5d-45dc-b967-3404c09c05c5",
+    "candidateId": "candidate-2e474d72-d035-4948-a025-f8bb6d683d3e",
+    "specId": "spec-9c635dab-75a8-3e19-abd4-aa6ceea4b7ae",
+    "member": 0,
+    "role": "dut",
+    "specRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+    "planId": "plan-95fa4e89-4a25-3a6f-93c2-8bb5bfd4c30c"
+  },
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "ports": {
+    "inA": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 0
+      },
+      "drive": {
+        "x": -1,
+        "y": 81,
+        "z": 0
+      }
+    },
+    "inB": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 3
+      },
+      "drive": {
+        "x": -1,
+        "y": 81,
+        "z": 3
+      }
+    }
+  },
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "owner": "a",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "b",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 7,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 7,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "block": "minecraft:barrel",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:barrel}[facing=east,open=false]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "a",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=side,power=0,south=side,west=side]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 3
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "b",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=side,power=0,south=side,west=side]",
+      "canSurvive": true
+    }
+  ],
+  "initialContentsByTrial": [
+    [],
+    []
+  ],
+  "spatialSamples": [
+    {
+      "trial": "case-1",
+      "gt": -1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": -1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": -1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": -1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 0,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 0,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 0,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 0,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 2,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 2,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 2,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 2,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 3,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 3,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 3,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 3,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 4,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 4,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 4,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 4,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 5,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 5,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 5,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 4,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-1",
+      "gt": 5,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": -1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": -1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": -1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": -1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 0,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 0,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 0,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 0,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 2,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 2,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 2,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 2,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 3,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 3,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 3,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 3,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 4,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 4,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 4,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 4,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 5,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 5,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 5,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 7,
+      "stacks": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "entityCounts": {}
+    },
+    {
+      "trial": "case-2",
+      "gt": 5,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "loaded": true,
+      "block": "minecraft:stone",
+      "state": {},
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    }
+  ],
+  "injections": [
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "alias": "trialGoods",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "kind": "stack",
+      "id": "minecraft:emerald",
+      "count": 4,
+      "before": [],
+      "after": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "request": {
+        "kind": "stack",
+        "part": "main",
+        "pos": {
+          "x": 6,
+          "y": 1,
+          "z": 3
+        },
+        "id": "minecraft:emerald",
+        "count": 4
+      },
+      "nativeTime": 3151,
+      "effectiveNativeTime": 3151,
+      "effectiveGt": 1
+    },
+    {
+      "trial": "case-1/teardown",
+      "gt": 0,
+      "alias": "cleanup",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "kind": "stack",
+      "id": "minecraft:emerald",
+      "count": 1,
+      "before": [
+        {
+          "id": "minecraft:emerald",
+          "count": 4,
+          "slot": 0
+        }
+      ],
+      "after": [
+        {
+          "id": "minecraft:emerald",
+          "count": 5,
+          "slot": 0
+        }
+      ],
+      "request": {
+        "kind": "stack",
+        "part": "main",
+        "pos": {
+          "x": 6,
+          "y": 1,
+          "z": 3
+        },
+        "id": "minecraft:emerald",
+        "count": 1
+      },
+      "nativeTime": 3155,
+      "effectiveNativeTime": 3155,
+      "effectiveGt": 0
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "alias": "trialGoods",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "kind": "stack",
+      "id": "minecraft:emerald",
+      "count": 7,
+      "before": [],
+      "after": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "request": {
+        "kind": "stack",
+        "part": "main",
+        "pos": {
+          "x": 6,
+          "y": 1,
+          "z": 3
+        },
+        "id": "minecraft:emerald",
+        "count": 7
+      },
+      "nativeTime": 3159,
+      "effectiveNativeTime": 3159,
+      "effectiveGt": 1
+    },
+    {
+      "trial": "case-2/teardown",
+      "gt": 0,
+      "alias": "cleanup",
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "kind": "stack",
+      "id": "minecraft:emerald",
+      "count": 1,
+      "before": [
+        {
+          "id": "minecraft:emerald",
+          "count": 7,
+          "slot": 0
+        }
+      ],
+      "after": [
+        {
+          "id": "minecraft:emerald",
+          "count": 8,
+          "slot": 0
+        }
+      ],
+      "request": {
+        "kind": "stack",
+        "part": "main",
+        "pos": {
+          "x": 6,
+          "y": 1,
+          "z": 3
+        },
+        "id": "minecraft:emerald",
+        "count": 1
+      },
+      "nativeTime": 3163,
+      "effectiveNativeTime": 3163,
+      "effectiveGt": 0
+    }
+  ],
+  "teardown": [
+    {
+      "trial": "case-1",
+      "gt": 0,
+      "nativeTime": 3155,
+      "action": {
+        "gt": 0,
+        "kind": "inject",
+        "port": "cleanup",
+        "data": {
+          "kind": "stack",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 3
+          },
+          "id": "minecraft:emerald",
+          "count": 1
+        },
+        "source": {
+          "file": "src/validation.rsl",
+          "line": 49,
+          "column": 13,
+          "start": 1398,
+          "end": 1465,
+          "path": "Inventory",
+          "reason": "teardown",
+          "chain": [
+            "Inventory"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "case-1",
+      "gt": 1,
+      "nativeTime": 3156,
+      "complete": true
+    },
+    {
+      "trial": "case-2",
+      "gt": 0,
+      "nativeTime": 3163,
+      "action": {
+        "gt": 0,
+        "kind": "inject",
+        "port": "cleanup",
+        "data": {
+          "kind": "stack",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 3
+          },
+          "id": "minecraft:emerald",
+          "count": 1
+        },
+        "source": {
+          "file": "src/validation.rsl",
+          "line": 49,
+          "column": 13,
+          "start": 1398,
+          "end": 1465,
+          "path": "Inventory",
+          "reason": "teardown",
+          "chain": [
+            "Inventory"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "case-2",
+      "gt": 1,
+      "nativeTime": 3164,
+      "complete": true
+    }
+  ],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "case-1",
+      "gt": -1,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "gt": -1,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": 0,
+            "y": 80,
+            "z": 0
+          },
+          "max": {
+            "x": 7,
+            "y": 81,
+            "z": 3
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "case-1",
+      "warmup": 1,
+      "duration": 5,
+      "nativeT0": 3150,
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        }
+      ],
+      "events": [],
+      "driveReadbacks": [],
+      "inputVersion": 1,
+      "feedback": []
+    },
+    {
+      "id": "case-2",
+      "warmup": 1,
+      "duration": 5,
+      "nativeT0": 3158,
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        }
+      ],
+      "events": [],
+      "driveReadbacks": [],
+      "inputVersion": 1,
+      "feedback": []
+    }
+  ],
+  "advancedGt": 14,
+  "maxGt": 14,
+  "tickUsage": [
+    {
+      "trial": "case-1",
+      "startNativeTime": 3149,
+      "nativeT0": 3150,
+      "endNativeTime": 3156,
+      "setupGt": 1,
+      "timelineGt": 5,
+      "teardownGt": 1,
+      "advancedGt": 7,
+      "complete": true
+    },
+    {
+      "trial": "case-2",
+      "startNativeTime": 3157,
+      "nativeT0": 3158,
+      "endNativeTime": 3164,
+      "setupGt": 1,
+      "timelineGt": 5,
+      "teardownGt": 1,
+      "advancedGt": 7,
+      "complete": true
+    }
+  ],
+  "eventCounts": {
+    "case-1": 0,
+    "case-2": 0
+  }
+}

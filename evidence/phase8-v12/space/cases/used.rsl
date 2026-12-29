@@ -1,0 +1,9 @@
+module field.delay
+
+machine Exchange {
+    part home in mc.overworld { self[0,0,0] = mc.stone }
+    part away in mc.nether { self[0,0,0] = mc.glass }
+}
+machine PulseRack {
+    place Exchange() as unit at (0,0,0)
+}

@@ -1,0 +1,78 @@
+{
+  "status": "ERROR",
+  "diagnostics": [
+    {
+      "code": "DELAY",
+      "message": "src/survey.rsl:6:21: DELAY: 中继器只支持 1rt 到 4rt 的整档延时，实例 south.sensor 收到 5rt，实参来源 src/survey.rsl:31:34",
+      "source": {
+        "file": "src/survey.rsl",
+        "start": 155,
+        "end": 190,
+        "line": 6,
+        "column": 21,
+        "endLine": 6,
+        "endColumn": 56
+      },
+      "stage": "structure",
+      "responsibility": "source",
+      "basis": "src/survey.rsl:6:21: DELAY: 中继器只支持 1rt 到 4rt 的整档延时，实例 south.sensor 收到 5rt，实参来源 src/survey.rsl:31:34",
+      "instance": "south.sensor",
+      "effectiveValue": "5rt",
+      "sourceStatus": "KNOWN",
+      "argumentSource": {
+        "file": "src/survey.rsl",
+        "line": 31,
+        "column": 34,
+        "start": 1044,
+        "end": 1047,
+        "path": "phase",
+        "reason": "delay",
+        "chain": [
+          "phase",
+          "phase @ src/survey.rsl:31:34",
+          "tune @ src/survey.rsl:18:19",
+          "south.tune @ src/survey.rsl:18:11",
+          "phase @ src/survey.rsl:31:34",
+          "south.tune @ src/survey.rsl:12:17",
+          "south.sensor.tune @ src/survey.rsl:12:11",
+          "phase @ src/survey.rsl:31:34",
+          "south.sensor @ src/survey.rsl:6:51"
+        ]
+      }
+    }
+  ],
+  "stopReason": "ERROR at expand south.sensor assign src/survey.rsl:6:5",
+  "unfinished": [
+    {
+      "operation": "design_ir",
+      "action": "expand south.sensor assign src/survey.rsl:6:5"
+    }
+  ],
+  "jobId": "job-c22e136d-c0b4-4fd1-acbd-62bc2c3020ea",
+  "rootJobId": "job-c22e136d-c0b4-4fd1-acbd-62bc2c3020ea",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 12,
+    "counts": {
+      "PREPARATION": 8,
+      "REGION": 4
+    },
+    "action": "expand south.sensor assign src/survey.rsl:6:5",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999988,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\sources\\state\\jobs"
+}

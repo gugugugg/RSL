@@ -1,0 +1,90 @@
+{
+  "machine": "workshop.cane.Canehouse",
+  "release": "v1.2-stage8",
+  "minecraft": "26.4.1",
+  "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "bounds": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 13,
+        "y": 7,
+        "z": 6
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 13,
+        "y": 7,
+        "z": 6
+      }
+    }
+  ],
+  "blocks": {
+    "minecraft:azalea": 8,
+    "minecraft:bamboo_mosaic": 14,
+    "minecraft:chest": 2,
+    "minecraft:deepslate_tiles": 44,
+    "minecraft:flowering_azalea": 6,
+    "minecraft:glass": 80,
+    "minecraft:hopper": 10,
+    "minecraft:lantern": 2,
+    "minecraft:moss_block": 14,
+    "minecraft:mud": 8,
+    "minecraft:observer": 8,
+    "minecraft:piston": 8,
+    "minecraft:polished_deepslate": 98,
+    "minecraft:redstone_lamp": 8,
+    "minecraft:redstone_wire": 8,
+    "minecraft:sea_lantern": 2,
+    "minecraft:spruce_planks": 6,
+    "minecraft:stripped_dark_oak_log": 26,
+    "minecraft:sugar_cane": 8,
+    "minecraft:water": 8,
+    "minecraft:waxed_oxidized_cut_copper": 60,
+    "minecraft:waxed_oxidized_cut_copper_slab": 20,
+    "minecraft:waxed_weathered_cut_copper_stairs": 24
+  },
+  "blocksTotal": 472,
+  "blueprintCells": 472,
+  "candidateId": "candidate-084462c3-5487-4bd4-9865-b09638fab9fd",
+  "revision": "rev-3ce13c49-e826-34e2-8c72-d780bf18412c",
+  "physicalRoundtrip": {
+    "nbt": {
+      "matchedBlocksAndStates": 472
+    },
+    "litematic": {
+      "matchedBlocksAndStates": 472
+    }
+  },
+  "tests": [
+    {
+      "runId": "run-a4c6f278-9d14-44d9-8252-19ec67f9c943",
+      "candidateId": "candidate-084462c3-5487-4bd4-9865-b09638fab9fd",
+      "specId": "spec-b56ac15a-c4b2-3572-93fd-2924f6fca42b",
+      "test": "workshop.cane.NormalSeason",
+      "status": "PASS",
+      "advancedGt": 32903,
+      "assertions": 2,
+      "complete": true,
+      "replayed": true,
+      "parameters": {}
+    }
+  ],
+  "testsTotal": 2,
+  "rebuiltCellsAndOriginsIdentical": true
+}

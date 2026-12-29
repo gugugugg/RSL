@@ -1,0 +1,588 @@
+{
+  "specId": "spec-8d488dac-b6f4-3607-9760-d3fc4a0a7355",
+  "name": "dock.kiln.NoLoot",
+  "target": "dock.kiln.PumpkinKiln",
+  "environment": "dock.kiln.Turning",
+  "mounts": {
+    "main": {
+      "x": 38,
+      "y": 80,
+      "z": 27
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded",
+    "difficulty": "normal",
+    "naturalSpawning": false,
+    "dimensions": {
+      "main": "minecraft:overworld"
+    },
+    "coverage": [
+      "death_to_box"
+    ]
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 0,
+      "duration": 290,
+      "actions": [
+        {
+          "gt": 0,
+          "kind": "inject",
+          "port": "traveler",
+          "data": {
+            "kind": "entity",
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 7,
+              "z": 0
+            },
+            "id": "minecraft:silverfish",
+            "count": 1
+          },
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 73,
+            "column": 9,
+            "start": 2279,
+            "end": 2334,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        },
+        {
+          "gt": 210,
+          "kind": "evaluate",
+          "port": "",
+          "data": {
+            "slot": 0,
+            "expression": {
+              "op": "coerce",
+              "type": "Bool",
+              "arg": {
+                "op": ">",
+                "left": {
+                  "op": "logistics",
+                  "name": "count",
+                  "source": {
+                    "op": "logistics",
+                    "name": "deathDrops",
+                    "source": {
+                      "op": "batch",
+                      "name": "traveler"
+                    },
+                    "item": "minecraft:slime_ball"
+                  }
+                },
+                "right": {
+                  "op": "const",
+                  "value": {
+                    "type": "IntLiteral",
+                    "value": "0"
+                  }
+                }
+              }
+            }
+          },
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 77,
+            "column": 9,
+            "start": 2537,
+            "end": 2713,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        },
+        {
+          "gt": 290,
+          "kind": "uncovered",
+          "port": "death_to_box",
+          "data": {},
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 80,
+            "column": 13,
+            "start": 2678,
+            "end": 2703,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "gt": 0,
+          "mode": "eventually",
+          "window": 80,
+          "expression": {
+            "op": "logistics",
+            "name": "entered",
+            "source": {
+              "op": "batch",
+              "name": "traveler"
+            },
+            "region": {
+              "part": "main",
+              "positions": [
+                {
+                  "x": 0,
+                  "y": 2,
+                  "z": 0
+                },
+                {
+                  "x": 0,
+                  "y": 3,
+                  "z": 0
+                }
+              ]
+            },
+            "by": "point"
+          },
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 74,
+            "column": 9,
+            "start": 2343,
+            "end": 2402,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        },
+        {
+          "gt": 80,
+          "mode": "eventually",
+          "window": 130,
+          "expression": {
+            "op": "logistics",
+            "name": "killedIn",
+            "source": {
+              "op": "batch",
+              "name": "traveler"
+            },
+            "region": {
+              "part": "main",
+              "positions": [
+                {
+                  "x": 0,
+                  "y": 2,
+                  "z": 0
+                },
+                {
+                  "x": 0,
+                  "y": 3,
+                  "z": 0
+                }
+              ]
+            },
+            "by": "point"
+          },
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 75,
+            "column": 9,
+            "start": 2411,
+            "end": 2472,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        },
+        {
+          "gt": 210,
+          "mode": "eventually",
+          "window": 80,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "logistics",
+                "name": "deathDrops",
+                "source": {
+                  "op": "batch",
+                  "name": "traveler"
+                },
+                "item": "minecraft:slime_ball"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "logistics",
+              "name": "count",
+              "source": {
+                "op": "logistics",
+                "name": "deathDrops",
+                "source": {
+                  "op": "batch",
+                  "name": "traveler"
+                },
+                "item": "minecraft:slime_ball"
+              }
+            }
+          },
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 78,
+            "column": 13,
+            "start": 2570,
+            "end": 2648,
+            "path": "NoLoot",
+            "reason": "timeline",
+            "chain": [
+              "NoLoot"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.2-stage8",
+    "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {\n    \"std\": \"rsl/std\"\n  },\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"loader\": \"fabric\",\n      \"requires\": [],\n      \"roots\": {},\n      \"sourceFiles\": [\n        \"src/build.rsl\",\n        \"src/farm.rsl\",\n        \"src/logic.rsl\",\n        \"src/logistics.rsl\",\n        \"src/portal.rsl\",\n        \"src/prelude.rsl\",\n        \"src/routing.rsl\",\n        \"src/sorting.rsl\",\n        \"src/timing.rsl\"\n      ]\n    }\n  }\n}\n",
+    "profileId": "rsl-254fcc01-c701-34ea-b141-04bc48786575",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "testParameters": {},
+    "testOrigins": {},
+    "testParameterDeclarations": {},
+    "dock.kiln.Turning": "environment Turning {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(38, 80, 27)\n    difficulty = \"normal\"\n    naturalSpawning = false\n}",
+    "environmentParameters": {},
+    "environmentOrigins": {},
+    "environmentLayers": [
+      {
+        "order": 1,
+        "owner": "dock.kiln.Turning",
+        "key": "world",
+        "value": {
+          "kind": "empty",
+          "args": [
+            "minecraft:overworld"
+          ]
+        },
+        "source": {
+          "file": "src/brazier.rsl",
+          "line": 20,
+          "column": 5,
+          "start": 523,
+          "end": 550,
+          "path": "dock.kiln.Turning",
+          "reason": "environment",
+          "chain": [
+            "dock.kiln.Turning"
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "owner": "dock.kiln.Turning",
+        "key": "chunks",
+        "value": "loaded",
+        "source": {
+          "file": "src/brazier.rsl",
+          "line": 21,
+          "column": 5,
+          "start": 555,
+          "end": 570,
+          "path": "dock.kiln.Turning",
+          "reason": "environment",
+          "chain": [
+            "dock.kiln.Turning"
+          ]
+        }
+      },
+      {
+        "order": 3,
+        "owner": "dock.kiln.Turning",
+        "key": "mount[main]",
+        "value": {
+          "x": 38,
+          "y": 80,
+          "z": 27
+        },
+        "source": {
+          "file": "src/brazier.rsl",
+          "line": 22,
+          "column": 5,
+          "start": 575,
+          "end": 598,
+          "path": "dock.kiln.Turning",
+          "reason": "environment",
+          "chain": [
+            "dock.kiln.Turning"
+          ]
+        }
+      },
+      {
+        "order": 4,
+        "owner": "dock.kiln.Turning",
+        "key": "difficulty",
+        "value": "normal",
+        "source": {
+          "file": "src/brazier.rsl",
+          "line": 23,
+          "column": 5,
+          "start": 603,
+          "end": 624,
+          "path": "dock.kiln.Turning",
+          "reason": "environment",
+          "chain": [
+            "dock.kiln.Turning"
+          ]
+        }
+      },
+      {
+        "order": 5,
+        "owner": "dock.kiln.Turning",
+        "key": "naturalSpawning",
+        "value": false,
+        "source": {
+          "file": "src/brazier.rsl",
+          "line": 24,
+          "column": 5,
+          "start": 629,
+          "end": 652,
+          "path": "dock.kiln.Turning",
+          "reason": "environment",
+          "chain": [
+            "dock.kiln.Turning"
+          ]
+        }
+      }
+    ],
+    "environmentParameterDeclarations": {},
+    "environmentTypeArguments": [],
+    "dock.kiln.NoLoot": "testbench NoLoot for PumpkinKiln() in Turning() {\n    timeline {\n        inject entity(mc.silverfish) into dut.inlet as traveler\n        expect eventually entered(traveler, dut.hearth) within 80gt\n        expect eventually killedIn(traveler, dut.hearth) within 130gt\n        let drops = deathDrops(traveler, mc.slime_ball)\n        if drops.count > 0 {\n            expect eventually deliveredOnce(drops, dut.storage) == drops.count within 80gt\n        } else {\n            uncovered(\"death_to_box\")\n        }\n    }\n}",
+    "requiredDefinitions": [
+      "dock.kiln.NoLoot",
+      "dock.kiln.Turning"
+    ],
+    "fixedParameters": {},
+    "fixedTypeArguments": [],
+    "portTypes": [],
+    "interface": [],
+    "fixedAreas": {
+      "inlet": {
+        "part": "main",
+        "owner": "",
+        "readonly": false,
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 0,
+                "y": 7,
+                "z": 0
+              },
+              "hi": {
+                "x": 0,
+                "y": 7,
+                "z": 0
+              }
+            }
+          ]
+        }
+      },
+      "hearth": {
+        "part": "main",
+        "owner": "",
+        "readonly": false,
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 0,
+                "y": 2,
+                "z": 0
+              },
+              "hi": {
+                "x": 0,
+                "y": 3,
+                "z": 0
+              }
+            }
+          ]
+        }
+      },
+      "storage": {
+        "part": "main",
+        "owner": "",
+        "readonly": false,
+        "region": {
+          "boxes": [
+            {
+              "lo": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "hi": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "fixedTargets": [
+      {
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "slots": []
+      }
+    ],
+    "inputPolicy": {
+      "version": 1,
+      "timebase": "T0",
+      "unit": "gt",
+      "sampling": "pre,actions,post,tick",
+      "waitPhase": "post",
+      "resume": "nextOpenAction",
+      "trials": {
+        "default": {
+          "mode": "feedback",
+          "stateWaitChecks": [
+            0,
+            1,
+            2
+          ],
+          "script": {
+            "setup": [],
+            "timeline": [
+              {
+                "action": 0,
+                "needsOpen": true
+              },
+              {
+                "checks": [
+                  0
+                ]
+              },
+              {
+                "checks": [
+                  1
+                ]
+              },
+              {
+                "settlement": {
+                  "op": "logistics",
+                  "name": "deathDrops",
+                  "source": {
+                    "op": "batch",
+                    "name": "traveler"
+                  },
+                  "item": "minecraft:slime_ball"
+                },
+                "source": {
+                  "file": "src/brazier.rsl",
+                  "line": 76,
+                  "column": 9,
+                  "start": 2481,
+                  "end": 2528,
+                  "path": "NoLoot",
+                  "reason": "timeline",
+                  "chain": [
+                    "NoLoot"
+                  ]
+                }
+              },
+              {
+                "action": 1,
+                "needsOpen": false
+              },
+              {
+                "checks": [
+                  2
+                ],
+                "when": {
+                  "op": "slot",
+                  "slot": 0
+                }
+              },
+              {
+                "action": 2,
+                "needsOpen": false,
+                "when": {
+                  "op": "!",
+                  "arg": {
+                    "op": "slot",
+                    "slot": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "contractFormat": 2,
+    "timingSemantics": 1,
+    "fixedMounts": {
+      "main": {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "originalContacts": {},
+    "obligations": [],
+    "fixedHolders": [
+      {
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "block": "minecraft:barrel",
+        "owner": "",
+        "slots": []
+      }
+    ]
+  }
+}

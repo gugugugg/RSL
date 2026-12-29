@@ -1,0 +1,4859 @@
+{
+  "release": {
+    "build": "v1.2-stage8",
+    "version": "0.1.0",
+    "minecraft": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "files": 135,
+    "bytes": 7551710,
+    "tools": 54,
+    "examples": 14,
+    "offlineRebuildEqual": true
+  },
+  "scope": {
+    "verified": 253,
+    "total": 253,
+    "states": {
+      "verified": 253
+    },
+    "tasks": {
+      "verified": 86
+    },
+    "planned": 86,
+    "stages": {
+      "1": {
+        "name": "语言前端与基线校准",
+        "tasks": 11
+      },
+      "2": {
+        "name": "编译产物与验收身份",
+        "tasks": 9
+      },
+      "3": {
+        "name": "六体展开、装配与逻辑综合",
+        "tasks": 14
+      },
+      "4": {
+        "name": "原生运行、证据与调试",
+        "tasks": 15
+      },
+      "5": {
+        "name": "布局、布线与优化",
+        "tasks": 7
+      },
+      "6": {
+        "name": "游戏内投影、施工与多人恢复",
+        "tasks": 9
+      },
+      "7": {
+        "name": "外部 MCP、标准库与离线交换",
+        "tasks": 10
+      },
+      "8": {
+        "name": "联合验收与独立复核",
+        "tasks": 11
+      }
+    }
+  },
+  "calibrations": {
+    "probeRuns": 20,
+    "boundariesPerRun": 50,
+    "playerParticipationGt": {
+      "connected": 260,
+      "virtual": 260,
+      "loaded": 0
+    },
+    "zeroSamples": 3,
+    "restoreLevels": {
+      "restore": "L3",
+      "branch": "L3",
+      "missing": "L2"
+    },
+    "defaultWork": 5000000,
+    "routing": {
+      "runs": 60,
+      "candidates": 60,
+      "peakCase": "congested",
+      "peakNets": 64,
+      "peakWork": 11482,
+      "peakBlocks": 14599,
+      "peakCrossings": 1024,
+      "peakRipups": 32,
+      "highestHeapSampleBytes": 7549664
+    },
+    "farm": {
+      "samples": 2,
+      "zeroSamples": 2,
+      "windowGt": 1800,
+      "seeds": [
+        852,
+        853
+      ]
+    }
+  },
+  "outcomes": {
+    "A01": {
+      "PASS": 6,
+      "ERROR": 1
+    },
+    "logic": {
+      "PASS": 22,
+      "FAIL": 8,
+      "ERROR": 2
+    },
+    "native": {
+      "PASS": 32,
+      "FAIL": 9,
+      "MEASURE": 10,
+      "ERROR": 5,
+      "INCONCLUSIVE": 4
+    },
+    "timing": {
+      "PASS": 11,
+      "INCONCLUSIVE": 3,
+      "FAIL": 6,
+      "MEASURE": 1
+    },
+    "history": {
+      "MEASURE": 7,
+      "PASS": 15,
+      "FAIL": 6,
+      "INCONCLUSIVE": 3
+    },
+    "tutorial": {
+      "FAIL": 2,
+      "PASS": 3
+    },
+    "historyMcp": {
+      "MEASURE": 2,
+      "PASS": 6,
+      "FAIL": 1,
+      "INCONCLUSIVE": 1
+    },
+    "logicMcp": {
+      "PASS": 2,
+      "ERROR": 1
+    },
+    "independentMcp": {
+      "FAIL": 7,
+      "PASS": 12
+    },
+    "historyFinal": {
+      "PASS": 4,
+      "FAIL": 1,
+      "INCONCLUSIVE": 1
+    },
+    "logicFinal": {
+      "PASS": 7,
+      "ERROR": 1,
+      "FAIL": 2
+    }
+  },
+  "siteRejected": [
+    "conflict01",
+    "islands02"
+  ],
+  "routing": [
+    {
+      "label": "river16",
+      "failures": 18,
+      "after": 0,
+      "assertions": 576,
+      "changedCells": 22,
+      "runIds": [
+        "run-3709f480-0f8a-4d98-a95a-1002c69d98be",
+        "run-2ca6c822-8c2b-4b56-9f57-1204b4840095"
+      ]
+    },
+    {
+      "label": "river10",
+      "failures": 12,
+      "after": 0,
+      "assertions": 240,
+      "changedCells": 18,
+      "runIds": [
+        "run-764b599b-466b-48bb-9691-416c2a3b8e2a",
+        "run-8e73ea86-0766-45af-9733-8553119f9ca2"
+      ]
+    }
+  ],
+  "manualPlayers": 0,
+  "changes": {
+    "B01": "显式选择的工程、实物与展示结果一致",
+    "P26": "首次展开、搜索、验证和原生推进统一计量",
+    "T28": "以摘要定位上游，原规格复测与补充诊断分开保存",
+    "C20": "按玩家、候选、部署、模式与修订分别授权，外部调用沿用玩家权限",
+    "U01": "按明确的目标和报告选择候选、证据与修改预览",
+    "U08": "独立 MCP 客户端发现工具，断开后按编号取回任务与记录",
+    "U17": "只读操作保持工程和账本不变，施工权限与提升元件分开"
+  },
+  "clauses": {
+    "B01": {
+      "group": "工程基线与样例",
+      "description": "显式选择的工程、实物与展示结果一致",
+      "state": "verified",
+      "scope": "故意把入口和另一台机器的测试搭配，返回 WRONG_TARGET。无测试的指定入口可单独编译，环境试验保留自己的夹具编号。",
+      "evidence": "operators/records/groups/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R201",
+        "R314",
+        "R415"
+      ],
+      "additional": "operators/records/stdio/verification.json"
+    },
+    "B02": {
+      "group": "工程基线与样例",
+      "description": "分开机器初态、试验历史与部署，不回写夹具",
+      "state": "verified",
+      "scope": "同一份候选有 16 个投影格。冻结的安装记录另含 2 个驱动。更改工程文件后从旧编号读取，机器和夹具仍分别保持原值。",
+      "evidence": "operators/records/scope/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R201",
+        "R314"
+      ]
+    },
+    "B03": {
+      "group": "工程基线与样例",
+      "description": "五个模块可分建，编译器与游戏类隔离",
+      "state": "verified",
+      "scope": "在独立源码目录离线重建 5 个模块并重新打包。135 个文件逐字节相同。静态编译和复判可单独运行。",
+      "evidence": "operators/records/release/rebuild.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R101",
+        "R811"
+      ],
+      "additional": "operators/records/release/scan.json"
+    },
+    "B04": {
+      "group": "工程基线与样例",
+      "description": "仿真任务归属与多入口的统一执行",
+      "state": "verified",
+      "scope": "命令行建立任务，MCP 提交，Python 读取余额，再用原任务号重试。复现和复测各推进 24gt。",
+      "evidence": "operators/records/budget/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R201",
+        "R209",
+        "R701"
+      ]
+    },
+    "B05": {
+      "group": "工程基线与样例",
+      "description": "目标 Minecraft、Fabric、Java 和离线服务端",
+      "state": "verified",
+      "scope": "同一 Java 25、Minecraft 26.4.1 档案下运行独立世界，五种放置各有四种记录。长时运行另见原生专项中的 Day。",
+      "evidence": "operators/records/calibration/comparison.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R101",
+        "R111",
+        "R811"
+      ],
+      "additional": "operators/records/release/recompile.json"
+    },
+    "B06": {
+      "group": "工程基线与样例",
+      "description": "完整六体样例与独立的测试入口",
+      "state": "verified",
+      "scope": "另写带独立接点、位序和私有约束的工程，改变实例位置并从测试入口传参，重新绑定后在游戏中核对。",
+      "evidence": "operators/records/bindings/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R313",
+        "R314",
+        "R415",
+        "R801"
+      ]
+    },
+    "B07": {
+      "group": "工程基线与样例",
+      "description": "首沿时刻、上游定位、单实例修订和复测",
+      "state": "verified",
+      "scope": "在延长的导线上从迟到沿追到 path.lag。修改一个获授权的物理属性，原机复现和新机复验沿用同一规格。",
+      "evidence": "operators/records/groups/extended-location.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R203",
+        "R206",
+        "R414",
+        "R415",
+        "R802"
+      ],
+      "additional": "operators/records/projection/verification.json"
+    },
+    "F01": {
+      "group": "语言与求值",
+      "description": "区分布尔值、信号线路与采样值，缺失观测保留原因",
+      "state": "verified",
+      "scope": "编译同一驱动 7，Bool 拒绝、Power 接受。离线核对历史缺失的 Err 原因和实测低电平。",
+      "evidence": "timing/declarations.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R107",
+        "R406"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "F02": {
+      "group": "语言与求值",
+      "description": "UTF-8、英文标识符、注释及 Unicode 标量转义",
+      "state": "verified",
+      "scope": "82 份源码共核对 32,338 个原始词法单元。非法转义、代理码点及非英文标识符均在源码位置报错。",
+      "evidence": "operators/records/front/syntax/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R102"
+      ]
+    },
+    "F03": {
+      "group": "语言与求值",
+      "description": "按上下文区分保留字、赋值、块边界和必需续行",
+      "state": "verified",
+      "scope": "组合声明、下标赋值、语句续行和阶段块。保留字、非法续行及不完整模块均有拒绝记录。",
+      "evidence": "operators/records/front/syntax/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R102"
+      ]
+    },
+    "F04": {
+      "group": "语言与求值",
+      "description": "方向、泛型、范围与运算符按文法分组",
+      "state": "verified",
+      "scope": "比较负号和幂的优先级、算术与位运算分组。方向、泛型和范围切分另见同目录的语法记录。",
+      "evidence": "operators/records/front/numbers/NumericCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R102"
+      ]
+    },
+    "F05": {
+      "group": "语言与求值",
+      "description": "首选写法与格位简写归一，共用检查和来源",
+      "state": "verified",
+      "scope": "五种格位写法均产生相同的方块、归属与写入效果，保留各自的词元位置。",
+      "evidence": "operators/records/writes/normalized.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R102"
+      ]
+    },
+    "F06": {
+      "group": "语言与求值",
+      "description": "区分重绑、聚合值路径修改和嵌套句柄共享",
+      "state": "verified",
+      "scope": "对比集合值复制、嵌套成员修改与共享放置句柄。不可写目标的错误仍指向实际使用处。",
+      "evidence": "operators/records/front/instances/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R109"
+      ]
+    },
+    "F07": {
+      "group": "语言与求值",
+      "description": "只读权限随别名、成员和传参保留，放置后重新核权",
+      "state": "verified",
+      "scope": "通过别名、形参和嵌套句柄再次访问已放置对象的公开面与内部成员，逐例核对权限诊断。",
+      "evidence": "operators/records/front/instances/review.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R109"
+      ]
+    },
+    "F08": {
+      "group": "语言与求值",
+      "description": "有限展开只读已知结构，逻辑和寄存器分开处理",
+      "state": "verified",
+      "scope": "分别检查可用于生成的常量、逻辑线路和时序状态，静态阶段拒绝使用未完成的运行值。",
+      "evidence": "operators/records/front/semantics/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R108"
+      ]
+    },
+    "F09": {
+      "group": "语言与求值",
+      "description": "场地谓词按候选和部署求值，阶段动作不改蓝图",
+      "state": "verified",
+      "scope": "islands01 和 islands02 的蓝图逐字节一致，平移一格后场地拒绝，unknown01 保留未知。errors.json 另有错配字段、写只读实物的行列诊断。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R108",
+        "R313",
+        "R402"
+      ]
+    },
+    "F10": {
+      "group": "语言与求值",
+      "description": "纯函数跨生成和试验复用，逻辑仅预求已知实参",
+      "state": "verified",
+      "scope": "核对纯函数在生成和试验中的调用、提前求值和缺少返回。世界动作不能从纯函数执行。",
+      "evidence": "operators/records/front/semantics/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R108"
+      ]
+    },
+    "F11": {
+      "group": "语言与求值",
+      "description": "全分支静态检查，普通值短路，物理选择保留两路",
+      "state": "verified",
+      "scope": "短路分支仍做类型和名称检查。另在求值记录核对未执行表达式和物理两路选择。",
+      "evidence": "operators/records/front/semantics/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R108"
+      ]
+    },
+    "F12": {
+      "group": "语言与求值",
+      "description": "整数字面量先精确求值，已定型的运算逐结点检查",
+      "state": "verified",
+      "scope": "按结点核对幂、整除、取余、混合位宽和溢出，生成和静态表达式另有两份对照。",
+      "evidence": "operators/records/front/numbers/NumericCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R106"
+      ]
+    },
+    "F13": {
+      "group": "语言与求值",
+      "description": "浮点按目标精度直接舍入，试验和生成保持数值语义",
+      "state": "verified",
+      "scope": "核对目标精度、舍入和显式转换。与已绑定的运行值对比相同表达式的求值。",
+      "evidence": "operators/records/front/eval/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R106"
+      ]
+    },
+    "F14": {
+      "group": "语言与求值",
+      "description": "受限值入口、无损证明、显式转换与动态失败分流",
+      "state": "verified",
+      "scope": "核对类型范围、无损条件和不可隐式转换的反例，结合生成与运行求值区分失败阶段。",
+      "evidence": "operators/records/front/numbers/StaticCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R105",
+        "R106"
+      ]
+    },
+    "F15": {
+      "group": "语言与求值",
+      "description": "位组扩位、回绕、饱和及拆出进位",
+      "state": "verified",
+      "scope": "按精确整数结果检查位组扩位、回绕、饱和及进位拆分。四位计数实物另见逻辑专项。",
+      "evidence": "operators/records/front/numbers/NumericCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R107"
+      ]
+    },
+    "F16": {
+      "group": "语言与求值",
+      "description": "布尔、整数与位组显式转换，同宽运算和有序切片",
+      "state": "verified",
+      "scope": "比较同宽位运算、反向位片及显式真假值转换。位宽、位移和空切片错误另有边界记录。",
+      "evidence": "operators/records/front/numbers/NumericCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R107"
+      ]
+    },
+    "F17": {
+      "group": "语言与求值",
+      "description": "总线通道有序，载荷接入须有可查的编码映射",
+      "state": "verified",
+      "scope": "按六个接口逐一核对端口绑定。刻意删除端口、反转位序或破坏私有约束均在运行前拒绝。",
+      "evidence": "operators/records/bindings/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R107"
+      ]
+    },
+    "F18": {
+      "group": "语言与求值",
+      "description": "集合顺序、相等、切片、变换和有限遍历一致",
+      "state": "verified",
+      "scope": "对照集合成员、范围、插入顺序、相等性和有限遍历，检查重插与重写键的区别。",
+      "evidence": "operators/records/front/eval/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R110"
+      ]
+    },
+    "F19": {
+      "group": "语言与求值",
+      "description": "变体补齐类型，匹配穷尽并区分缺失、零与失败",
+      "state": "verified",
+      "scope": "编译独立及有目标的 Ok(1)、完整和错误枚举匹配，另用 TimingControls.java 区分首刻 post、全窗无沿和缺读。",
+      "evidence": "timing/declarations.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R105",
+        "R406"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "F20": {
+      "group": "语言与求值",
+      "description": "单位有理运算、整刻动作与物理档位分步检查",
+      "state": "verified",
+      "scope": "区分精确单位换算、离散游戏刻与中继器可用档位。生成、静态和运行时结果分开保留。",
+      "evidence": "operators/records/front/numbers/GenerationCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R106"
+      ]
+    },
+    "F21": {
+      "group": "语言与求值",
+      "description": "包根按锁项解析，同模块共享声明，文件内导入公开名",
+      "state": "verified",
+      "scope": "依赖加载器报错列出两级引用。对照锁定版本、不同发行者和同名私有声明，另见交换专项。",
+      "evidence": "operators/records/front/packages/loader.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R103"
+      ]
+    },
+    "F22": {
+      "group": "语言与求值",
+      "description": "最内层名称优先，局部与放置别名按块生效",
+      "state": "verified",
+      "scope": "核对局部遮蔽、循环别名和离块可见性，合法重复实例保持各自坐标和来源。",
+      "evidence": "operators/records/front/instances/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R103"
+      ]
+    },
+    "F23": {
+      "group": "语言与求值",
+      "description": "显式实参按书写顺序求一次，随后依次补齐默认值",
+      "state": "verified",
+      "scope": "逆序具名传参仍按形参取值。默认项、重复项、未知名和作用域顺序另有静态诊断。",
+      "evidence": "operators/records/front/eval/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R104"
+      ]
+    },
+    "F24": {
+      "group": "语言与求值",
+      "description": "别名透明保留限制，记录、枚举与接口按声明身份区分",
+      "state": "verified",
+      "scope": "同名类型经不同版本的锁项导入，拒绝互换。另以不同发行者重做，均报告 TYPE_MISMATCH。",
+      "evidence": "operators/records/front/packages/different-version.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R105"
+      ]
+    },
+    "F25": {
+      "group": "语言与求值",
+      "description": "泛型全显式或按直接结构位一致推断，复合式只验算",
+      "state": "verified",
+      "scope": "比较显式类型、直接结构位推断、重复推断冲突以及复合参数验算，保留反例位置。",
+      "evidence": "operators/records/front/semantics/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R105"
+      ]
+    },
+    "F26": {
+      "group": "语言与求值",
+      "description": "条件臂、匹配臂和数组元素共同确定静态类型",
+      "state": "verified",
+      "scope": "交换分支和数组元素的排列，核对公共类型与非法位宽，保留失败的子表达式。",
+      "evidence": "operators/records/front/numbers/StaticCases.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R105"
+      ]
+    },
+    "F27": {
+      "group": "语言与求值",
+      "description": "有限展开按定义识别重入，类型与常量环报告完整链路",
+      "state": "verified",
+      "scope": "核对递归展开、类型与常量依赖环。分支重入与多个独立同型实例分别处理。",
+      "evidence": "operators/records/front/semantics/results.txt",
+      "recordSet": "operators",
+      "tasks": [
+        "R108"
+      ]
+    },
+    "F28": {
+      "group": "语言与求值",
+      "description": "区分体定义和实例句柄，公开契约与实现登记分别核验",
+      "state": "verified",
+      "scope": "Definition 传定义只构造持有者一格，Handle 和 FactoryBoard 各构造六格，定义与实例混传、登记实现改接触面均拒绝。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R102",
+        "R109",
+        "R309"
+      ]
+    },
+    "F29": {
+      "group": "语言与求值",
+      "description": "同一构造的别名共享身份，除根和被测目标外恰放一次",
+      "state": "verified",
+      "scope": "构造句柄按身份区分别名与同构对象，漏放、重复放置定位构造处，单次放置及未执行构造通过。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R109",
+        "R801"
+      ]
+    },
+    "F30": {
+      "group": "语言与求值",
+      "description": "数组逐项构造与重复引用有别，元素公开类型须一致",
+      "state": "verified",
+      "scope": "区分独立构造与同一句柄重复引用，覆盖实例数组、跨元素接口及重复放置。",
+      "evidence": "operators/records/front/instances/results.tsv",
+      "recordSet": "operators",
+      "tasks": [
+        "R102",
+        "R110"
+      ]
+    },
+    "S01": {
+      "group": "空间、装配与公开边界",
+      "description": "区分格位、位移、尺寸、方向与连续位置，按上下文解释三元组",
+      "state": "verified",
+      "scope": "位置相减后平移格点并检查类型，拒绝位置相加、零尺寸和无确定类型的坐标。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301"
+      ]
+    },
+    "S02": {
+      "group": "空间、装配与公开边界",
+      "description": "固定尺寸按偏移取界，唯一确定默认锚点并允许显式选择",
+      "state": "verified",
+      "scope": "单一非零锚点用于普通放置、试验和施工，按名显选优先，歧义、多个默认锚点及重名报错。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301"
+      ]
+    },
+    "S03": {
+      "group": "空间、装配与公开边界",
+      "description": "自动尺寸按候选定案，原点与下界一致并阻止提前读取",
+      "state": "verified",
+      "scope": "同一窄条两种转向分别核对负下界、原点与锚点，布局前读取待定尺寸报错。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R305",
+        "R801"
+      ]
+    },
+    "S04": {
+      "group": "空间、装配与公开边界",
+      "description": "格位和方向按局部镜像、旋转与锚点复合并可反查",
+      "state": "verified",
+      "scope": "双层非零锚点覆盖 24 个正交姿态与 4 种镜像，共反查 384 格，另核对竖直前向默认上轴。",
+      "evidence": "space/records/rsl/terminal/assembly/roundtrip.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301",
+        "R801"
+      ]
+    },
+    "S05": {
+      "group": "空间、装配与公开边界",
+      "description": "连续点绕格心变换，速度和朝向随完整安装姿态变换",
+      "state": "verified",
+      "scope": "同一候选双车在子件镜像再部署转向后，计划和实际落点、朝向及速度按车核对，横向速度分别为负 X 和正 X。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301"
+      ]
+    },
+    "S06": {
+      "group": "空间、装配与公开边界",
+      "description": "固定装配按子层解释索引，父层面向与转出端口分别变换",
+      "state": "verified",
+      "scope": "同一格父层新建接口朝 +X，子层转出接口朝 -Z，镜像总线的逻辑索引及切片另由 Mirrored 核对。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301"
+      ]
+    },
+    "S07": {
+      "group": "空间、装配与公开边界",
+      "description": "成组保留附着、朝向和附属数据，按完整安装姿态核验",
+      "state": "verified",
+      "scope": "侧置中继器支架拒绝，外层复位可行，床、轨道、活塞、双箱和方向数据有正负对照，未知适配保留待验。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R302"
+      ]
+    },
+    "S08": {
+      "group": "空间、装配与公开边界",
+      "description": "区域支持精确集合运算和有向区间，单格与范围可分别寻址",
+      "state": "verified",
+      "scope": "开闭区间、反向步长、单格和差集保留孔洞，固定和自动落在孔内均被拒绝，空半开区间无格。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R301"
+      ]
+    },
+    "S09": {
+      "group": "空间、装配与公开边界",
+      "description": "现场坐标查询限已绑定场合，移动投影不改变构建内容",
+      "state": "verified",
+      "scope": "负坐标现场读回由 -33 移到 -12，除候选号外蓝图内容一致，反向条件按环境责任报 SITE_FAIL，世界坐标生成材料拒绝，显式改材产生新设计。",
+      "evidence": "space/records/mcp/terminal-runs.json",
+      "recordSet": "space",
+      "tasks": [
+        "R402",
+        "R601"
+      ]
+    },
+    "S10": {
+      "group": "空间、装配与公开边界",
+      "description": "区分未定义、空气、预留和实物，按意图合并及列出清障",
+      "state": "verified",
+      "scope": "空气合并与实物冲突按声明区分，布线绕过预留，现场仅清除获准的一格，未定义金块保留且预留砖块单列阻塞。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R303"
+      ]
+    },
+    "S11": {
+      "group": "空间、装配与公开边界",
+      "description": "写入策略按操作、当前体、工程依次生效，批量冲突先查后写",
+      "state": "verified",
+      "scope": "核对工程、体与单次写入优先级，整批冲突定位两处来源且未出候选，补丁和匹配替换只写命中项。",
+      "evidence": "space/records/rsl/terminal/batch.json",
+      "recordSet": "space",
+      "tasks": [
+        "R102",
+        "R303"
+      ]
+    },
+    "S12": {
+      "group": "空间、装配与公开边界",
+      "description": "共享或替换必须点名双方格位，核对权限、内容和旧义务",
+      "state": "verified",
+      "scope": "同态格须显式共用，双所有者只计一格，含自动件时同样生效，库存格拒绝共用，替换保留旧硬约束。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R303"
+      ]
+    },
+    "S13": {
+      "group": "空间、装配与公开边界",
+      "description": "附属配置、预装与绑定跟随持有者，整格替换后重验身份",
+      "state": "verified",
+      "scope": "已装槽的容器允许定向补丁，与自动件混装保留配置和父层装载，直接重写和批量替换定位旧声明与新写入，合法改绑通过。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R207",
+        "R303",
+        "R304"
+      ]
+    },
+    "S14": {
+      "group": "空间、装配与公开边界",
+      "description": "按连续半开包围盒计算实体占用，未知形状不得凭空选位",
+      "state": "verified",
+      "scope": "纯实体负坐标半开盒和镜像占格均已核对，形状未知无法自动放置，显式保守盒保留待验。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R305",
+        "R801"
+      ]
+    },
+    "S15": {
+      "group": "空间、装配与公开边界",
+      "description": "分开核对五类空间，运行共享须有互斥依据和适用试验",
+      "state": "verified",
+      "scope": "活塞前留空可行，越界、行程内固定粉及实心块内矿车被拦截，共享条件算出假值时拒绝，成立时仍保留互斥待验。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R305"
+      ]
+    },
+    "S16": {
+      "group": "空间、装配与公开边界",
+      "description": "各体按职责独立使用，实例仅放置一次，整机经元件封装复用",
+      "state": "verified",
+      "scope": "独测行为元件与纯环境，整机直接嵌套、重复或遗漏放置均拒绝，显式转出的元件可重复构造。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R109",
+        "R306"
+      ]
+    },
+    "S17": {
+      "group": "空间、装配与公开边界",
+      "description": "实例坐标、旧别名和附属库存写入均须受实际所有权限制",
+      "state": "verified",
+      "scope": "放入私有子件后旧句柄、父坐标与只读路径不能改写槽位，拥有者在移交前预装可保留。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R109",
+        "R303",
+        "R307"
+      ]
+    },
+    "S18": {
+      "group": "空间、装配与公开边界",
+      "description": "具名结构可组合，通用方块和中继器按档案适配并核对初态",
+      "state": "verified",
+      "scope": "两底座上的中继器均朝西、延迟二档且默认未锁，原生报告保留粉线初值 11 和 9 归零、显式 powered 失效及源码。",
+      "evidence": "space/records/mcp/terminal-reopen/report.json",
+      "recordSet": "space",
+      "tasks": [
+        "R302"
+      ]
+    },
+    "S19": {
+      "group": "空间、装配与公开边界",
+      "description": "手工线路依次铺设，绑定不增实物，自动连接和多层装配防短接",
+      "state": "verified",
+      "scope": "Corner 折线探针保留七格，Touch 与 TouchAssembly 拒绝相邻手工线。NearWire 自动线在交会点跨至 y=3，避开 y=1 的手工粉线。斜跳、缺支撑和强度耗尽均定位到段。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R307",
+        "R502"
+      ]
+    },
+    "S20": {
+      "group": "空间、装配与公开边界",
+      "description": "分区身份和挂载名分开，未定本地维度按父区或实际环境绑定",
+      "state": "verified",
+      "scope": "子件离线生成待绑定，下界分区限定后原生运行仅挂载下界，主世界要求混入下界报冲突。",
+      "evidence": "space/records/mcp/terminal-reopen/summary.json",
+      "recordSet": "space",
+      "tasks": [
+        "R306"
+      ]
+    },
+    "S21": {
+      "group": "空间、装配与公开边界",
+      "description": "普通连接严格同区，跨区须解析实际机制、配对和到达条件",
+      "state": "verified",
+      "scope": "LocalWire、Phantom 在同维不同区拒绝直连和虚构连接器，PortalLink 按两端实际维度、位置和同一实体核对到达。",
+      "evidence": "native/summary.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308"
+      ]
+    },
+    "S22": {
+      "group": "空间、装配与公开边界",
+      "description": "显式分区隔离实物，默认本地分区仅在需要普通放置时建立",
+      "state": "verified",
+      "scope": "具名分区禁止外层实物，多端禁止单个落点，纯映射不增 main，额外普通放置创建并校验 main。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R306"
+      ]
+    },
+    "S23": {
+      "group": "空间、装配与公开边界",
+      "description": "普通试验能安装多维端点并验证配对、净空、返回和到达",
+      "state": "verified",
+      "scope": "改名的双端同坐标异维挂载，重载后反向传送。decoy01 的目标在 −13,101,−13，寻门与同身份实际落点均为 −2,101,−2，定位到错误配对。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R402",
+        "R409",
+        "R806"
+      ]
+    },
+    "S24": {
+      "group": "空间、装配与公开边界",
+      "description": "多层 parts as 改名保留独立端点、局部锚点及追溯关系",
+      "state": "verified",
+      "scope": "同一双端件经两层封装再复用，保留四区来源、锚点、条件与独立 PortalLink 配对，漏映、重映和重名报错。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R102",
+        "R306"
+      ]
+    },
+    "S25": {
+      "group": "空间、装配与公开边界",
+      "description": "同维多端能按公开名独立挂载，内部与部署变换各用一次",
+      "state": "verified",
+      "scope": "同维两端试验及施工独立挂载，非零锚点与偏移各扣一次，故意撞到同一世界格时仅同维冲突。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R306"
+      ]
+    },
+    "S26": {
+      "group": "空间、装配与公开边界",
+      "description": "parts into 按锚点并入同维父区，保留行程、约束和端口归属",
+      "state": "verified",
+      "scope": "两设备本地端错位并入 hub，两个远端独立，核对三区坐标和实际布线，异维及重叠被拒绝。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R306"
+      ]
+    },
+    "S27": {
+      "group": "空间、装配与公开边界",
+      "description": "区分方块种类、状态、附属数据和物品类型，按档案解析流体、群系与维度",
+      "state": "verified",
+      "scope": "有类型参数传入状态、物品堆、流体、群系和维度，核对状态与附属数据，拒绝混用和未知标识。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R302",
+        "R304"
+      ]
+    },
+    "S28": {
+      "group": "空间、装配与公开边界",
+      "description": "实体按实例独立重绑身份，实体库存与掉落物堆按实际归属计数",
+      "state": "verified",
+      "scope": "双份携货矿车与掉落物实测四个独立 UUID、轨道落点及数量，别名不增库存，裸掉落物报错。",
+      "evidence": "space/records/mcp/terminal-freight/summary.json",
+      "recordSet": "space",
+      "tasks": [
+        "R304"
+      ]
+    },
+    "S29": {
+      "group": "空间、装配与公开边界",
+      "description": "完整库存目标区分新建默认、显式清空和保留现场原货",
+      "state": "verified",
+      "scope": "原桶 12 号槽有 64 颗钻石，省略和清空均须迁移且不丢物，保留时施工前后逐槽相符，原版比较器输出 1。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R304"
+      ]
+    },
+    "S30": {
+      "group": "空间、装配与公开边界",
+      "description": "各槽位检查容量、种类、重复写入与组件生效后的堆叠上限",
+      "state": "verified",
+      "scope": "上限为 80 的物品叠放 65 件，编译、安装和施工一致，重复、越界、槽型与超限均拒绝。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R304"
+      ]
+    },
+    "S31": {
+      "group": "空间、装配与公开边界",
+      "description": "建造初态与测试注入分离，后续建造不得继承试验终态",
+      "state": "verified",
+      "scope": "实测两轮初装均为 8 枚金锭，首轮临时矿车和 6 颗钻石只在注入后出现，同候选下界施工计划无额外实体或物品。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R304"
+      ]
+    },
+    "L01": {
+      "group": "信号、综合与契约",
+      "description": "手搭封装及纯行为元件都应保留源码中的固定内容",
+      "state": "verified",
+      "scope": "MixedWire 保留手搭折线及探针，MixedTemplate 保留固定石块并切换候选，TinyBoard 越界在写入处拒绝。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R307",
+        "R311"
+      ]
+    },
+    "L02": {
+      "group": "信号、综合与契约",
+      "description": "各类介质接口应能记录传输、几何、时序和环境要求",
+      "state": "verified",
+      "scope": "PortPairs 独立导出物品容量 5、27 槽、净空 2、4 格和脉宽 3、5gt，错把容量用于脉冲口被拒。Limits 原生逐对核实六项传输。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R307"
+      ]
+    },
+    "L03": {
+      "group": "信号、综合与契约",
+      "description": "物理与逻辑端口应保留方向、位序和每位驱动关系",
+      "state": "verified",
+      "scope": "Mirrored 镜像四位触点后仅连中间两位，TwoAliases 经转出重复驱动同一输入被拒，Cable 原生反序映射读回一致。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R107",
+        "R307"
+      ]
+    },
+    "L04": {
+      "group": "信号、综合与契约",
+      "description": "可观测与可写权限应随端口转出，绑定按真实持有者复核",
+      "state": "verified",
+      "scope": "Shell、Unwrap 用父层坐标绕到私有端口和探针均被拒，Window 保持只读，ReadonlyAlias 拒绝通过别名写入。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R307"
+      ]
+    },
+    "L05": {
+      "group": "信号、综合与契约",
+      "description": "按载荷综合布尔、选择、切片、移位、比较和算术",
+      "state": "verified",
+      "scope": "Arithmetic 物化 26818 格，对冻结网表穷举 32 组选择、乘法、进位、反序、移位和比较，Compute 另有原生加法与选择实测，越界及普通代码读取信号均被拒。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R311"
+      ]
+    },
+    "L06": {
+      "group": "信号、综合与契约",
+      "description": "逐位运算与比较必须同宽，寄存器端口须保留载荷",
+      "state": "verified",
+      "scope": "两位与三位比较、异或均报 BIT_WIDTH，ChainedBits 两个物理寄存器保留单比特载荷和接线名。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R107",
+        "R311"
+      ]
+    },
+    "L07": {
+      "group": "信号、综合与契约",
+      "description": "同沿用旧值并行更新，状态归属唯一，未写保持",
+      "state": "verified",
+      "scope": "TwinSteps 非递增双寄存器首读为 2，三沿交换、保持和恢复读回 1、1、2，Held 重复赋值被拒。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R312",
+        "R803"
+      ],
+      "additional": "logic/final/review.json"
+    },
+    "L08": {
+      "group": "信号、综合与契约",
+      "description": "初值应在首次可用点成立，公开启动步骤须能实际执行",
+      "state": "verified",
+      "scope": "Cold 的非零铜灯初装与无外援首读均为 1，两沿输出 0、1。CounterTiming 准备阶段有外力，单列冷启动 NOT_RUN。Reload 另用非零铜灯翻转至 0，真实卸载、重载后保持为 0，再次触发为 1。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R312"
+      ]
+    },
+    "L09": {
+      "group": "信号、综合与契约",
+      "description": "按每个真实时钟沿检查输入、整组输出、周期和末沿保持",
+      "state": "verified",
+      "scope": "原生计数器逐位核对 0111→1000，换名 beat 和周期的双寄存器已实测。离线对照建立、脉宽、内部迟到及末沿不足。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R407"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "L10": {
+      "group": "信号、综合与契约",
+      "description": "跨实例级联须合并布线、位间偏斜、时钟差及同步条件",
+      "state": "verified",
+      "scope": "两级寄存器改线后实测 14gt。逻辑套件 TightSetup 的建立时间仅 319gt，低于要求 320gt，归入 take.x。独立时钟同刻触发仍指明 send.y 到 take.x 的同步缺口。整组最慢位和最早失效位另有边界对照。",
+      "evidence": "timing/receiver.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R407",
+        "R803"
+      ],
+      "inputOrMethod": "timing/README.md",
+      "additional": "timing/summary.json"
+    },
+    "L11": {
+      "group": "信号、综合与契约",
+      "description": "时序契约按实例和时钟边沿归属，字段完整且取值合法",
+      "state": "verified",
+      "scope": "同一钟源接两个实际寄存器，分别核对 200/180gt 建立和 250/260gt 周期。编译拒绝重复字段、零脉宽和 1.5gt。",
+      "evidence": "timing/declarations.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R312",
+        "R407"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "L12": {
+      "group": "信号、综合与契约",
+      "description": "时钟沿、周期、脉宽和窗口端点应保留实际边界相位",
+      "state": "verified",
+      "scope": "复算 post(0) 到 pre(12) 周期不足。保持终点为 pre(12) 时，pre(12) 改变报错，post(12) 改变通过。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R407"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "L13": {
+      "group": "信号、综合与契约",
+      "description": "事件级采样须按事件前后取值并区分缺证与实际违例",
+      "state": "verified",
+      "scope": "在计数器记录的内存副本重排复位与采样事件，核对短暂拉低、晚一个事件和缺少邻接读取。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R407"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "L14": {
+      "group": "信号、综合与契约",
+      "description": "区分级联保证不足、实际违例及外部与内部责任",
+      "state": "verified",
+      "scope": "按半开保证窗复算 [8,12) 和 [8,13)，将覆盖不足和实际接收窗口内的变化分别判读。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R407"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "L15": {
+      "group": "信号、综合与契约",
+      "description": "实现可独立构造，替换时沿用规格实参、缺省值和公开面",
+      "state": "verified",
+      "scope": "OwnDefaults 直接构造采用 3rt，经规格调用为 2rt，NoLeak 拒绝访问实现新增输出。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R309"
+      ]
+    },
+    "L16": {
+      "group": "信号、综合与契约",
+      "description": "体参数与指定实现须一致核对公开面和相对锚点接触位置",
+      "state": "verified",
+      "scope": "FactoryFace、AutomaticFace、SpecifiedFace 三种入口均拒绝反向接口，MovedLane 拒绝互换位序，SamePlug 用指定锚点正常对齐。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R309"
+      ]
+    },
+    "L17": {
+      "group": "信号、综合与契约",
+      "description": "替换不得收紧输入、启动与环境前提或削弱行为保证",
+      "state": "verified",
+      "scope": "Weaken 拒绝异或替换任一高，Narrower 拒绝上调最短脉宽，额外启动、环境、缩小公开参数域和减弱时序承诺均被拒。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R309"
+      ]
+    },
+    "L18": {
+      "group": "信号、综合与契约",
+      "description": "结论按接线和依据分类，元件可独立关联零至多个测试体",
+      "state": "verified",
+      "scope": "单独编译元件，再附两个独立测试，保持原施工内容和不同验收身份。Direct 原生通过后改发端并加缓冲，规格仍可绑定，48 格改为 68 格的新候选无法套用旧观察。",
+      "evidence": "logic/replacement.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R309"
+      ]
+    },
+    "L19": {
+      "group": "信号、综合与契约",
+      "description": "接收端按布尔高低或精确模拟强度分别核对传输关系",
+      "state": "verified",
+      "scope": "Distortion 对两路 3 分别读回 2、15，报告两项 TRANSFER_VALUE。DigitalContrast 通过同位置只读布尔别名复测相同电平，两路均判高并通过。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308",
+        "R405",
+        "R503"
+      ]
+    },
+    "L20": {
+      "group": "信号、综合与契约",
+      "description": "脉冲、时钟与总线要保证边沿、间隔、编码、整组稳定和偏斜",
+      "state": "verified",
+      "scope": "Skew 两位均到达正确逻辑值，接收端第 0 位在 post(0) 有效，第 1 位至 pre(4) 才有效，超出 2gt 偏斜上限并定位 receive[1]。Unmapped 未声明位序映射会拒绝。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308",
+        "R405",
+        "R407",
+        "R503"
+      ]
+    },
+    "L21": {
+      "group": "信号、综合与契约",
+      "description": "物品、流体、实体、机械与空间按动态传输和净空验收",
+      "state": "verified",
+      "scope": "Delivery 同次实测绿宝石逐批到达、水流、矿车 UUID、铜块行程与净空。Blocked 锁住中间漏斗后，输入 pre(1) 已扣减，pre(37) 到期且截至 post(48) 目的地仍空，报 TRANSFER_TIMEOUT。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308",
+        "R410",
+        "R502"
+      ]
+    },
+    "L22": {
+      "group": "信号、综合与契约",
+      "description": "自定义或异载荷连接须显式声明关系，仲裁须有实物",
+      "state": "verified",
+      "scope": "Cutoff 用已登记比较器实测阈值八的两侧，NoConverter 拒绝隐式转换，PretendArbiter 未提供物理仲裁仍被拒。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308",
+        "R502"
+      ]
+    },
+    "L23": {
+      "group": "信号、综合与契约",
+      "description": "导出按端口对生效的组合、采样与启动契约，并锁定连接器",
+      "state": "verified",
+      "scope": "TwoPaths 对同一端口对同时执行组合、采样两项判读，External 登记版本 1.3.2 并实测，BootCycle 执行启动脉冲和就绪检查。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R308"
+      ]
+    },
+    "L24": {
+      "group": "信号、综合与契约",
+      "description": "规格自身的组合环须在任何实现选择前拒绝",
+      "state": "verified",
+      "scope": "LoopBare、LoopAuto、LoopFixed 均在原逻辑第 6 行第 18 列报告 COMBINATIONAL_LOOP。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R310"
+      ]
+    },
+    "L25": {
+      "group": "信号、综合与契约",
+      "description": "跨封装按端口路径查混合环，区分采样状态与整段手搭反馈",
+      "state": "verified",
+      "scope": "WrappedFeedback、BesideState、HiddenByChoice 均拒绝组合环，ThroughState 保留采样截断，未知路径提示缺契约。Feedback 手工环路撤去启动后，两路实测到 post(43) 保持为高，两项传输义务均通过。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R310"
+      ]
+    },
+    "L26": {
+      "group": "信号、综合与契约",
+      "description": "单时钟状态逻辑生成真实存储与反馈并报告时序不足",
+      "state": "verified",
+      "scope": "TwinSteps、Store2 和 Store3 均由铜灯和真实逻辑网络运行，Insufficient 的 1gt 建立时间报告实际需要 74gt。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R312",
+        "R803"
+      ],
+      "additional": "operators/records/release/logic-static.json"
+    },
+    "L27": {
+      "group": "信号、综合与契约",
+      "description": "区分整体模板与门级分解，匹配应依据行为、接口和时序",
+      "state": "verified",
+      "scope": "Spare 换名、换方向并调整输入顺序，原生逐行复核 10、11、01、00 均正确。PlusTwo、FiveBits 转到门级铜灯，后者有效需 18gt，8gt 约束不能通过。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R311"
+      ]
+    },
+    "L28": {
+      "group": "信号、综合与契约",
+      "description": "按可替换条件保留不同外形与接触面，父级冲突后回补备选",
+      "state": "verified",
+      "scope": "父件冲突时从 Sparse 回退 Compact，强制 Sparse 拒绝，Riser 选择可旋转放入的 Slender。",
+      "evidence": "routing/results/physical.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R309",
+        "R501"
+      ],
+      "inputOrMethod": "routing/verify.py"
+    },
+    "L29": {
+      "group": "信号、综合与契约",
+      "description": "原语须有实物和有效窗，特殊技巧显式选择并在变换后重核",
+      "state": "verified",
+      "scope": "手选方向敏感实现，翻转、镜像和版本不符均拒绝，双层半转抵消后通过。Insufficient 拒绝过短建立时间。TightSetup 与 ../timing/README.md 的 offset 同接线，pre(353) 采样前只稳定 319gt，少于 320gt，输出正确仍报 SETUP。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R311",
+        "R502"
+      ]
+    },
+    "P01": {
+      "group": "布局、约束与优化",
+      "description": "按锚点和相对变换放置，区分整件区域与可移锚点",
+      "state": "verified",
+      "scope": "旋转并平移码头后，从件偏移转为沿负 Z 轴四格，端口仍朝负 X。混写 at 和 auto 定位到原行。",
+      "evidence": "routing/results/policies.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R501"
+      ]
+    },
+    "P02": {
+      "group": "布局、约束与优化",
+      "description": "自动选位枚举合法正交旋转，手列旋转使用上轴与前向轴",
+      "state": "verified",
+      "scope": "非对称结构只在换轴后装入。默认枚举正交旋转，指定轴对仅尝试授权姿态，固定错误姿态被拒。",
+      "evidence": "routing/results/physical.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R501"
+      ]
+    },
+    "P03": {
+      "group": "布局、约束与优化",
+      "description": "对接只约束几何，显式传输共用接触面和连接器",
+      "state": "verified",
+      "scope": "模拟信号端口对接只定位，不增加传输边。显式连接增加一条边，重复连接的诊断含两处行列。",
+      "evidence": "routing/results/policies.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R307",
+        "R501",
+        "R502"
+      ]
+    },
+    "P04": {
+      "group": "布局、约束与优化",
+      "description": "数组逐项保留下标路径，整机可封装并选择公开端口",
+      "state": "verified",
+      "scope": "Array3、Array5 将阵列整机再包一层，仅第 1 或第 2 路连接接收者，对外保留输入、结果及原持有者，蓝图无激励装置。",
+      "evidence": "logic/static.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R110",
+        "R307"
+      ]
+    },
+    "P05": {
+      "group": "布局、约束与优化",
+      "description": "登记时捕获值、下标与权限，逐层执行所有硬约束",
+      "state": "verified",
+      "scope": "循环中登记体积上限 3 和 2，随后变量改为 99。固定和单点可移布局均报告 i=1 的实测体积 3 超过冻结上限 2。",
+      "evidence": "routing/results/policies.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R205",
+        "R505"
+      ]
+    },
+    "P06": {
+      "group": "布局、约束与优化",
+      "description": "换实现只撤去旧实现私有要求，保留公开、调用方及原验收义务",
+      "state": "verified",
+      "scope": "North 换 South 后撤销原私有净空和 4gt，采用新净空和 6gt，保留公开 8gt 与调用方 9gt，候选改成 14gt 仍保留旧 9gt，隐藏 result 报 MISSING_PORT。",
+      "evidence": "logic/replacement.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R205",
+        "R309"
+      ]
+    },
+    "P07": {
+      "group": "布局、约束与优化",
+      "description": "硬约束先筛，按外层、书写次序和重复实例逐项比较偏好",
+      "state": "verified",
+      "scope": "硬约束先排除超量方案，整机和重复件再比较。调换声明次序仍并列，sum 和 max 分别选总值和最坏值最小者。内外层偏好相反时整机优先，从逻辑 IR 恢复到物理 IR 结果一致，见 results/nested.json。",
+      "evidence": "routing/results/ranking.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R505"
+      ]
+    },
+    "P08": {
+      "group": "布局、约束与优化",
+      "description": "权重与尺度按量纲校验，非支配候选均可独立取回",
+      "state": "verified",
+      "scope": "拒绝负权、全零权和体积用时长作尺度，见 results/policies.json。核对加权分数 2.5 与 3.2，另从同一参数下回读五份独立非支配实物及物理 IR。",
+      "evidence": "routing/results/comparisons.zip",
+      "recordSet": "routing",
+      "tasks": [
+        "R505"
+      ]
+    },
+    "P09": {
+      "group": "布局、约束与优化",
+      "description": "延时按实际输入与输出的指定边沿或稳定窗配对",
+      "state": "verified",
+      "scope": "编译拒绝漏写及错写边沿。原生波形按实际触点配对，离线将保持高电平的触发推迟三刻并核对持续请求的独占配对。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R205",
+        "R405",
+        "R505"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "P10": {
+      "group": "布局、约束与优化",
+      "description": "分别标识设计、档案、候选、规格及运行，投影直读所选蓝图",
+      "state": "verified",
+      "scope": "沿用早期版本的专项实测。同一物理文件换测试场景并重新投影，逐格对齐且文件原样保留。改变源码偏好更换设计号，仅改搜索顺序保留设计号。",
+      "evidence": "construction/records/stage8/choices/choices.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R201",
+        "R601"
+      ]
+    },
+    "P11": {
+      "group": "布局、约束与优化",
+      "description": "从活动服务端导出注册名、版本、配置、状态域及规则能力",
+      "state": "verified",
+      "scope": "导出带附加方块与标签的运行档案，比较两份注册信息，并分别加载候选做现场复核。",
+      "evidence": "operators/records/profiles/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R101"
+      ]
+    },
+    "P12": {
+      "group": "布局、约束与优化",
+      "description": "离线按名称解析，错误追到依赖与实例，未知行为显式待验",
+      "state": "verified",
+      "scope": "嵌套依赖中非法方块状态追到文件与实例。未知规则保留未证状态。档案变化后旧候选在预检和执行时均要求重编。",
+      "evidence": "operators/records/profiles/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R101",
+        "R208"
+      ]
+    },
+    "P13": {
+      "group": "布局、约束与优化",
+      "description": "仿真与施工按所用内容比对目标档案，受影响时另存并复验",
+      "state": "verified",
+      "scope": "沿用早期版本的专项实测。堆叠上限由 24 改为 32，原槽 12 件仍合法。工具预检、原生试验及施工均拒用旧条件，新候选另存，旧报告可回查。两次原生断言通过，模组行为规则仍未知，整机报告均为 INCONCLUSIVE。",
+      "evidence": "construction/records/stage8/modded/modded.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R208",
+        "R601"
+      ],
+      "additional": "operators/records/profiles/verification.json"
+    },
+    "P14": {
+      "group": "布局、约束与优化",
+      "description": "按阶段绑定和检查，四级中间表示可独立暂停、导出与反查",
+      "state": "verified",
+      "scope": "同一布局冲突保留此前的结构级和逻辑级结果，修正后生成 52 格实物，追溯覆盖、生成线和连接。",
+      "evidence": "operators/records/pause/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R204"
+      ]
+    },
+    "P15": {
+      "group": "布局、约束与优化",
+      "description": "尺寸从已知下界收敛到分区初始与运行范围，再校验父盒",
+      "state": "verified",
+      "scope": "Cascade 末格与活塞行程越界拒绝，绕线有旁路时换位、压成单行后搜索受阻，空组和未选实体不能冒充已放置件。",
+      "evidence": "routing/results/policies.json",
+      "recordSet": "space",
+      "tasks": [
+        "R305",
+        "R501",
+        "R801"
+      ]
+    },
+    "P16": {
+      "group": "布局、约束与优化",
+      "description": "按声明格、实体和动态净空精查冲突，不把包围盒内空洞占满",
+      "state": "verified",
+      "scope": "在同一可选域联合放置带孔结构、插入件、矿车和活塞，空洞可用，撞石块或手工线进入行程时拒绝。",
+      "evidence": "space/records/rsl/terminal/assembly/results.json",
+      "recordSet": "space",
+      "tasks": [
+        "R305",
+        "R501"
+      ]
+    },
+    "P17": {
+      "group": "布局、约束与优化",
+      "description": "同输入保持展开次序、格位意图、所有权、别名及端口绑定",
+      "state": "verified",
+      "scope": "Shell、Unwrap 和 Escalation 拒绝容器越权，DoubleBit 和 MultiDriver 拒绝同一脚位多驱动。四类格位意图另见 ../space/records/mcp/terminal/assembly/results.json。",
+      "evidence": "logic/static.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R204",
+        "R507"
+      ]
+    },
+    "P18": {
+      "group": "布局、约束与优化",
+      "description": "替换与共享保持真实接收端、观察窗口、时钟和副作用",
+      "state": "verified",
+      "scope": "多数逻辑替换的 Glitch 原生反例在另两位高电平时切换输入，额外边沿改变铜灯记忆，稳态等价仍被拒。",
+      "evidence": "logic/records.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R204",
+        "R503",
+        "R506"
+      ]
+    },
+    "P19": {
+      "group": "布局、约束与优化",
+      "description": "逐格物化后保留材料、分区、初装与合法部署变换",
+      "state": "verified",
+      "scope": "终包原生试验和转向施工共用候选 a982a6ce，在 freight.testedCandidate 和 plannedCandidate 核对编号，逐一对照四件实体的位置、速度、朝向、槽位、物料和来源。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R204",
+        "R207",
+        "R314",
+        "R503"
+      ]
+    },
+    "P20": {
+      "group": "布局、约束与优化",
+      "description": "按受限程度布置并逐圈扩域，冲突时可回退到其他实现",
+      "state": "verified",
+      "scope": "固定冲突使首个实现退出并改选紧凑实现。无界场地绕过三格禁区，四轮扩大后把货箱放在距原点四格外，固定玻璃未动。",
+      "evidence": "routing/results/nested.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R501",
+        "R804"
+      ],
+      "inputOrMethod": "routing/verify.py"
+    },
+    "P21": {
+      "group": "布局、约束与优化",
+      "description": "按载荷和通道校验直连与统一注册的连接器及其运行条件",
+      "state": "verified",
+      "scope": "同一对端口的 Direct 和工程登记 Buffer 的 External 均有原生传输记录。WrongMedium 以空间通道传数字信号在逻辑阶段被拒，见 ../logic/static.json。",
+      "evidence": "logic/records.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R308",
+        "R502"
+      ]
+    },
+    "P22": {
+      "group": "布局、约束与优化",
+      "description": "按余量做三维寻路，保留后续可达性不同的路径并限域重布",
+      "state": "verified",
+      "scope": "两路汇合后的状态相同，西侧前缀会堵出口，恢复路径历史后经东侧通过。实物强度、零偏斜、瓶颈拆线与固定段不变均有对照。",
+      "evidence": "routing/results/policies.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R502"
+      ],
+      "inputOrMethod": "routing/verify.py"
+    },
+    "P23": {
+      "group": "布局、约束与优化",
+      "description": "由最终方块重建连接，核对短断路、强度、脉宽和支撑",
+      "state": "verified",
+      "scope": "同件及双实例的相邻手工粉线均定位短路，分开后实测旁线无信号，两项支撑待验转为通过。子件自动线 (3,1,0) 贴父件手工线 (3,1,1) 同样拒绝，间距改为 2 后通过静态复核。",
+      "evidence": "routing/results/physical.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R503",
+        "R804"
+      ],
+      "inputOrMethod": "routing/verify.py",
+      "additional": "routing/final/result.json"
+    },
+    "P24": {
+      "group": "布局、约束与优化",
+      "description": "仅按授权和失败实测修正，保留父候选与触发运行并按原条件整体验收",
+      "state": "verified",
+      "scope": "授权后将近端 4gt 晚到改为 2gt，另修复 10 路、16 路与分支串扰。蓝图实物差异见 results/geometry.json。给旧报告时重跑原组并比对故障，修好首项却破坏另一项仍失败。未授权、输入夹具被挡或场地、档案、角色、场景不符时不改。",
+      "evidence": "routing/results/native.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R506",
+        "R804"
+      ]
+    },
+    "P25": {
+      "group": "布局、约束与优化",
+      "description": "根任务统一冻结上限和计量版本，跨入口续用并可查余额",
+      "state": "verified",
+      "scope": "同一根任务跨编译入口、重试及改策略不重置。暂停等待计入总时间并扣减可用时长，已用、在途和余额守恒。新委托独立。跨进程控制见 ../operators/records/cross/verification.json，原生在途与结算见 results/native.json。",
+      "evidence": "routing/results/cost/jobs.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R209",
+        "R504"
+      ]
+    },
+    "P26": {
+      "group": "布局、约束与优化",
+      "description": "首次展开、搜索、验证和原生推进统一计量",
+      "state": "verified",
+      "scope": "4000 格填充在首候选前耗尽。候选上限一份只扣一次，单次与验收组按实际推进结算。较早的分支记录 ../history/records/branch/report.json 预约 85gt，实际推进 53gt。",
+      "evidence": "routing/results/cost/jobs.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R209",
+        "R504",
+        "R811"
+      ],
+      "additional": "routing/results/cost/calibration.json"
+    },
+    "P27": {
+      "group": "布局、约束与优化",
+      "description": "正确区分静态合格、取消、耗尽、停滞与有证明的无解",
+      "state": "verified",
+      "scope": "在已有实物及 site.dry 未知项后耗尽和主动取消，均保留蓝图、未知项、未完成范围和计量。启发式停滞、下界矛盾与有限域耗尽另有依据。",
+      "evidence": "routing/results/cost/jobs.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R504",
+        "R804"
+      ]
+    },
+    "P28": {
+      "group": "布局、约束与优化",
+      "description": "区分静态检查复用、物理去重与验收记录引用",
+      "state": "verified",
+      "scope": "相同请求去重，仅改槽位、速度或实体净空均另计。重复样本见 ../history/release-mcp/review/audit.json 的 sameRun，重新实测见 results/native.json 的 prior。施工单独验权见 ../construction/records/stage8-mcp/connections/events.json。",
+      "evidence": "routing/results/ranking.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R208",
+        "R507"
+      ]
+    },
+    "P29": {
+      "group": "布局、约束与优化",
+      "description": "从异常边沿追到网络、变换、生成上下文和最后修改点",
+      "state": "verified",
+      "scope": "Lag 实测输入和两级中继分别在 0、2、6gt 生效，8gt 到达输出。按事件反查 row=1、stage=1 的第十行 delay 修改，第 27 行连接的自动中继载明补强原因。",
+      "evidence": "routing/results/native.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R206",
+        "R506"
+      ]
+    },
+    "P30": {
+      "group": "布局、约束与优化",
+      "description": "按依赖逐步扩大增量重算范围，整机边界复核后才替换",
+      "state": "verified",
+      "scope": "依赖预览只列两张受影响网，原候选目录和蓝图不变。改变共享端、实现或连接器后重算分支和下游，复用远端独立网。档案和现场变化扩算，六组增量均经整机及全量对照，原件见 results/comparisons.zip。",
+      "evidence": "routing/results/incremental.json",
+      "recordSet": "routing",
+      "tasks": [
+        "R507",
+        "R804"
+      ],
+      "additional": "routing/results/comparisons.zip"
+    },
+    "D01": {
+      "group": "产物、查询与交换",
+      "description": "设计、目标档案、规格与物理候选分别标识",
+      "state": "verified",
+      "scope": "两台机器与两份规格做四组原生交叉复测，只有要求与实物相符的两组通过。",
+      "evidence": "operators/records/shared/matrix.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R201",
+        "R204"
+      ]
+    },
+    "D02": {
+      "group": "产物、查询与交换",
+      "description": "蓝图归档携带生成该候选所需的版本、种子和参数",
+      "state": "verified",
+      "scope": "从压缩包导入修复件，按原运行号复判，再从锁定源码编译并核对物理差异。新运行与离线复判分开记录。",
+      "evidence": "operators/records/release/import.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R201",
+        "R207"
+      ],
+      "additional": "exchange/linux/verification.json"
+    },
+    "D03": {
+      "group": "产物、查询与交换",
+      "description": "运行资料、快照和事件能追溯同一候选及场景",
+      "state": "verified",
+      "scope": "迁移运行目录后，替换同名副本，保持种子不变且只把木桶槽位从 7 件改为 9 件。历史 post(10) 一致，恢复保留 L1，列出改变的区块和原场地修订。",
+      "evidence": "history/checks/migration.json",
+      "recordSet": "history",
+      "tasks": [
+        "R201",
+        "R413"
+      ]
+    },
+    "D04": {
+      "group": "产物、查询与交换",
+      "description": "工程包的入口、实物、冻结规格及内外依赖相符",
+      "state": "verified",
+      "scope": "分别移去工程源文件和传递依赖。导入时准确列出缺项，历史是否可读、能否编译和能否复测分别判定。",
+      "evidence": "exchange/terminal/missing.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R707",
+        "R810"
+      ]
+    },
+    "D05": {
+      "group": "产物、查询与交换",
+      "description": "负分节可回查，多端挂载名与使用的实际维度可追溯",
+      "state": "verified",
+      "scope": "四端试验读回正负坐标，双维传送门复用同一局部格，施工预览区分同维碰撞与跨维同格。",
+      "evidence": "space/records/mcp/linked-final.json",
+      "recordSet": "space",
+      "tasks": [
+        "R207",
+        "R306"
+      ]
+    },
+    "D06": {
+      "group": "产物、查询与交换",
+      "description": "调色板、位压缩、稀疏意图、模板、来源和差量",
+      "state": "verified",
+      "scope": "独立读取器、命令行和 MCP 复核分节蓝图，核对 16 项差异、5 节结构以及 33 处未改压缩引用。",
+      "evidence": "operators/records/archive/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R207"
+      ]
+    },
+    "D07": {
+      "group": "产物、查询与交换",
+      "description": "原版结构 NBT 与多区域格式分别验收",
+      "state": "verified",
+      "scope": "原版 NBT 和多区域 Litematic 均读回 28 格、两份库存和两辆矿车。两处预留信息分别列出损失，另读外部构造样件。",
+      "evidence": "exchange/terminal/exchange.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R706",
+        "R810"
+      ]
+    },
+    "W01": {
+      "group": "世界、观测与统计",
+      "description": "按实参绑定受测体与环境，支持独测和三阶段执行",
+      "state": "verified",
+      "scope": "NorthFirstTrial 给默认宽度 2 的 Locker 传入 5，实装 5 格。day01 环境独测无机器，清理不覆盖末样。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R104",
+        "R313"
+      ]
+    },
+    "W02": {
+      "group": "世界、观测与统计",
+      "description": "同一底本上先引入再局部覆盖，保留原值与来源",
+      "state": "verified",
+      "scope": "shift01 先局部关生成再引入开启层，guide 改位置后保留 creative，observer 单改模式。多底本冲突和缺少模式均定位拒绝。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R313",
+        "R402"
+      ]
+    },
+    "W03": {
+      "group": "世界、观测与统计",
+      "description": "按实例变换后的精确区域核对每个实际覆盖区块",
+      "state": "verified",
+      "scope": "两个合格区块之间的第 10 区块未套条件。挂点平移一格后该区块第一次受约束且现场失败。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R402"
+      ]
+    },
+    "W04": {
+      "group": "世界、观测与统计",
+      "description": "按公开点、槽位或冻结的区域选点规则投料并重绑",
+      "state": "verified",
+      "scope": "rack01、rack02 冻结同一规格，区域第二点随设计移动 4 格，槽 4 收 4+2，矿车槽 3 收 1。未选点时 INJECTION_POINT。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R313",
+        "R410"
+      ]
+    },
+    "W05": {
+      "group": "世界、观测与统计",
+      "description": "分别限期核对定量投料和同一实体及后代死亡结算后的实际掉落",
+      "state": "verified",
+      "scope": "交付包新跑 Split 第 44 刻分裂，两个子体第 45 刻独立结算 1、2 件。通过 MCP 重判第一版 Live、LiveWrong 各三轮及 NoLoot，实际掉落全收通过，漏收失败，无掉落不算覆盖。改时缺结算判证据不足。",
+      "evidence": "history/release-mcp/README.md",
+      "recordSet": "history",
+      "tasks": [
+        "R410",
+        "R805"
+      ],
+      "additional": "history/final/controlled.json"
+    },
+    "W06": {
+      "group": "世界、观测与统计",
+      "description": "预热后按自然谱系区分生成量、同边界净增量与新货首次到箱",
+      "state": "verified",
+      "scope": "发行压缩包新跑满程矿车旧 16 加新 8，入箱 24、净增 8、新货 8。第 66 刻截短入箱 8，新货只确定在 0 至 8。此前复算旧自然两组新增 19 和 3，全转出分别入箱 35、19，首次送达 19、3，订阅前掉落不计。",
+      "evidence": "history/final/controlled.json",
+      "recordSet": "history",
+      "tasks": [
+        "R410",
+        "R412",
+        "R805"
+      ]
+    },
+    "W07": {
+      "group": "世界、观测与统计",
+      "description": "进入事件比较紧邻前后态，区分参考点、相交和包含",
+      "state": "verified",
+      "scope": "盔甲架初始在内，下降不重复计入，离开再回弹于 19gt 重新命中。实际 x=0.8、包围区间 [0.55,1.05) 对相邻格仅相交成立，箭跨格无端点不触发。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404",
+        "R410"
+      ]
+    },
+    "W08": {
+      "group": "世界、观测与统计",
+      "description": "按订阅位置及事件全序切窗，速率只计完整推进",
+      "state": "verified",
+      "scope": "rates02 在 4gt 投料后订阅两流，5gt 移入一件，7gt 新动作未算入。三刻每小时率分别 24000 和 0，零窗为证据不足。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404",
+        "R410"
+      ]
+    },
+    "W09": {
+      "group": "世界、观测与统计",
+      "description": "支持组合、空间与限期断言，纯测量按冻结规格判断",
+      "state": "verified",
+      "scope": "同一空桶只报告数量时无验收状态，加收集必验路径后保留验收身份并报未覆盖，标签 paper-collected。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R313",
+        "R408"
+      ]
+    },
+    "W10": {
+      "group": "世界、观测与统计",
+      "description": "独立服务端按已选蓝图和规格运行，保存运行身份及条件",
+      "state": "verified",
+      "scope": "day01 常规发行包入口独测环境，预热 1200、正文 72000、共 73200gt。逐一核查 146402 个边界、5 个身份和真实推进。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R314",
+        "R401"
+      ]
+    },
+    "W11": {
+      "group": "世界、观测与统计",
+      "description": "公开分区名解析为实际挂点，并核对维度和锚点",
+      "state": "verified",
+      "scope": "bothways01 改名两端同坐标异维挂载，实际两维均核验。errors.json 保留拼错、遗漏分区和维度冲突诊断。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R402"
+      ]
+    },
+    "W12": {
+      "group": "世界、观测与统计",
+      "description": "夹具仅接外部声明，缺内部支撑报错，撤去调试装置复测",
+      "state": "verified",
+      "scope": "临时边界补石与已有支撑实测信号相同，撤去后仅临时点恢复为空气且接点失去支撑。内部缺面和未声明支撑分别拒绝。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R111",
+        "R401"
+      ]
+    },
+    "W13": {
+      "group": "世界、观测与统计",
+      "description": "按基线修订创建只读来源的独立副本并核对导入事实",
+      "state": "verified",
+      "scope": "历史模块同名种子 0 存档海晶碎片 7→9，区块仅该数量变化。迁移读回一致，恢复明确列出变更文件与缺失原修订。",
+      "evidence": "history/checks/migration.json",
+      "recordSet": "native",
+      "tasks": [
+        "R401"
+      ]
+    },
+    "W14": {
+      "group": "世界、观测与统计",
+      "description": "同一测试体的独立用例与批次均从基线重新开始",
+      "state": "verified",
+      "scope": "push01、push02、push03 按行独立启动世界。不动作行在三种顺序中均从空气、零物品开始，8gt 后与初态一致。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R401"
+      ]
+    },
+    "W15": {
+      "group": "世界、观测与统计",
+      "description": "按实际时空交集核对硬条件，列全冲突来源并按有效期复查",
+      "state": "verified",
+      "scope": "三方交集为空列齐来源，移开最后区间后无冲突，但实际难度不符仍失败。期内和期末撤票分别违约和通过。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R205",
+        "R402"
+      ]
+    },
+    "W16": {
+      "group": "世界、观测与统计",
+      "description": "三态场地结论和显式假设参与落点、布局与收益比较",
+      "state": "verified",
+      "scope": "unknown01 原场地保留未知，异地假设失效。west01 和 east01 用同一候选实际送达 0、2 件，选址联合开挖 0、2 格与运输 3、7 格比较，阻挡剔除、缺项另列。",
+      "evidence": "routing/results/stations.json",
+      "recordSet": "native",
+      "tasks": [
+        "R402",
+        "R505"
+      ]
+    },
+    "W17": {
+      "group": "世界、观测与统计",
+      "description": "从工程编排多名玩家及三类区块策略，记录实际生效",
+      "state": "verified",
+      "scope": "hands02 两名玩家改模式、移动后分别用蜜脾与铁斧操作铜块。依源码撤票，1gt 撤去首票，2gt 停实体活动，6gt 才卸载，7gt 重载、8gt 恢复推进。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R409"
+      ]
+    },
+    "W18": {
+      "group": "世界、观测与统计",
+      "description": "跨维运输按两端分区跟踪同一实体进入、离开和到达",
+      "state": "verified",
+      "scope": "两维同坐标撤票后重载，433gt、440gt 恢复实体活动，441gt 双向投料 5、7 件，443gt 同身份跨维抵达。逐一核对实际分区、来源移除和 UUID。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R409",
+        "R806"
+      ]
+    },
+    "W19": {
+      "group": "世界、观测与统计",
+      "description": "按全窗核实挂机参与及失效责任，保留低产时段",
+      "state": "verified",
+      "scope": "发行压缩包复算上轮两份自然试验，脚本玩家各实际参与 1800 刻，两轮均为有效零产。更早同计划 0、4 件单列。先前手算 72000 刻仅参与前 100 刻，分母仍为完整行程，场地和机器分别归责失败，脚本违约报错。删首段参与后自然断言证据不足。",
+      "evidence": "history/final/review/bundle.json",
+      "recordSet": "history",
+      "tasks": [
+        "R409",
+        "R412",
+        "R811"
+      ],
+      "additional": "history/checks/arms9.json"
+    },
+    "W20": {
+      "group": "世界、观测与统计",
+      "description": "按场景、档案和已记录范围提供 L1 历史查看",
+      "state": "verified",
+      "scope": "按原生坐标核对高度 92 的中继器波形、推进顺序、高度 105 的熔炼事件和同坐标双维度落点。可选单独试次，缺边界返回 MISSING_SAMPLE，缺底本保留 L1。",
+      "evidence": "history/release-mcp/review/readback.json",
+      "recordSet": "history",
+      "tasks": [
+        "R413"
+      ]
+    },
+    "W21": {
+      "group": "世界、观测与统计",
+      "description": "L2 复用原基线、随机条件和输入策略，报告首处分歧",
+      "state": "verified",
+      "scope": "CrossOne 从同一底本重新按实读等待，第 9 刻恢复后续脚本，原生子运行 L2 全程一致。Crown 分支第 2 刻服端动作先于灯波形变化出现首差。",
+      "evidence": "history/release-mcp/review/readback.json",
+      "recordSet": "history",
+      "tasks": [
+        "R413",
+        "R806"
+      ]
+    },
+    "W22": {
+      "group": "世界、观测与统计",
+      "description": "按 pre 边界验证 L3 状态覆盖和续跑一致性，失败逐级降级",
+      "state": "verified",
+      "scope": "发行压缩包通过 MCP 原生恢复含两条计划刻、移动掉落物和容器的 Crown，快照安装后完整历史相同为 L3。外部副本删计划刻拒装后按底本重跑 L2。较早版本另保留天气不符和同刻顺序颠倒，后者首次 L1 与重跑分开留号。",
+      "evidence": "history/final/README.md",
+      "recordSet": "history",
+      "tasks": [
+        "R413",
+        "R806",
+        "R811"
+      ],
+      "additional": "history/final/recovery.json"
+    },
+    "W23": {
+      "group": "世界、观测与统计",
+      "description": "分支核对到 pre 的完整前缀，替换后续输入并独立判定",
+      "state": "verified",
+      "scope": "发行压缩包在 pre(2) 同一边界分支，原输入与分叉输入前缀相同，随后第 9 号动作只对第二路施加一次新值，父运行通过、子运行失败且分别留号。此前的旧记录复查还确认 pre(6) 能检出同刻推进事件顺序交换。",
+      "evidence": "history/final/recovery.json",
+      "recordSet": "history",
+      "tasks": [
+        "R413",
+        "R806"
+      ]
+    },
+    "W24": {
+      "group": "世界、观测与统计",
+      "description": "在观测侧按批次和目标集合守恒追踪拆并、回流与转换",
+      "state": "verified",
+      "scope": "手算甲乙回流时单箱和并集各记一次。无映射转换判证据不足。原生熔炉记录实际耗煤、两次转化与两次送达，物品使用原始组件。",
+      "evidence": "history/release-mcp/review/audit.json",
+      "recordSet": "history",
+      "tasks": [
+        "R410",
+        "R411",
+        "R805"
+      ]
+    },
+    "W25": {
+      "group": "世界、观测与统计",
+      "description": "在可行轨迹上联合求值，区分全真、全假、混合、空集与缺证",
+      "state": "verified",
+      "scope": "一新一旧分两箱，单箱不确定、合计一件通过、两箱各有新品的联合要求失败。完整记录超量转出导致无相容历史时报 ERROR。",
+      "evidence": "history/release-mcp/review/audit.json",
+      "recordSet": "history",
+      "tasks": [
+        "R411",
+        "R805"
+      ]
+    },
+    "W26": {
+      "group": "世界、观测与统计",
+      "description": "逐轨迹判断限期与持续条件，按观察点和已知身份继续",
+      "state": "verified",
+      "scope": "两新一旧逐次可见时曾为一件通过，同采样前全入失败。交付包重判旧 AmbiguousDrive 的 MISSING_READ 和未执行项，第 9 刻曾成立，第 10 刻实读仍有歧义，未驱动 release。",
+      "evidence": "history/release-mcp/review/rejudge.json",
+      "recordSet": "history",
+      "tasks": [
+        "R411"
+      ]
+    },
+    "W27": {
+      "group": "世界、观测与统计",
+      "description": "批量扫描落点、朝向与参数，独立试次保留零值和随机条件",
+      "state": "verified",
+      "scope": "同一世界副本上实测东、西两朝向和 2、4 件两组投料。每轮核对安装、随机状态、48 刻窗口、产率和耗时。另检查零产、重复报告去重及按世界种子分组。",
+      "evidence": "history/checks/campaigns.json",
+      "recordSet": "history",
+      "tasks": [
+        "R412"
+      ]
+    },
+    "W28": {
+      "group": "世界、观测与统计",
+      "description": "冻结配对键和有效对数，等权纳入全部计划对并用最近秩",
+      "state": "verified",
+      "scope": "预定配对重复键报错。最低两对时三对全部纳入，5、8、−7 等权平均为 2。0、20 的最近秩中位为 0，空分布不返回分位数。",
+      "evidence": "history/release-mcp/review/audit.json",
+      "recordSet": "history",
+      "tasks": [
+        "R412",
+        "R505",
+        "R805"
+      ]
+    },
+    "W29": {
+      "group": "世界、观测与统计",
+      "description": "保留相关区间、缺失位置与失败优先级，按冻结阈值判定",
+      "state": "verified",
+      "scope": "12 对 8 和 0 至 20 对 12 的平均差区间为 −4 至 6，判不确定。调换送入顺序不变，缺必验不补零，已有失败和错误优先。",
+      "evidence": "history/release-mcp/review/audit.json",
+      "recordSet": "history",
+      "tasks": [
+        "R412"
+      ]
+    },
+    "T01": {
+      "group": "测试时序、证据与复测",
+      "description": "每行从同一独立基线开始，清除前行副作用",
+      "state": "verified",
+      "scope": "活塞把铜块推出一格并留下掉落物，非驱动行在顺序、逆序和单跑中 pre0 与 post8 均为空气且无掉落物。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R401"
+      ]
+    },
+    "T02": {
+      "group": "测试时序、证据与复测",
+      "description": "按实测输入组合和保持窗口计真值表通过覆盖",
+      "state": "verified",
+      "scope": "Truth 独立输入覆盖 4/4。Miswired 的 01 误施为 10，和与进位通过，输入判 TEST_INPUT。Repeated 的实测输入为 00、01、10、00，第 43gt 失稳的第三行和重复行都不计，仅 00 与 01 计通过，缺项 10、11。",
+      "evidence": "logic/records.json",
+      "recordSet": "logic",
+      "tasks": [
+        "R404",
+        "R408",
+        "R803"
+      ]
+    },
+    "T03": {
+      "group": "测试时序、证据与复测",
+      "description": "按契约区分夹具错误、机器违约和归因不明",
+      "state": "verified",
+      "scope": "真实内部红石块反灌判 FAIL。对该记录的内存副本改错地址、删除反灌来源，分别判 ERROR 和 INCONCLUSIVE，三项均不计下游输出或覆盖。",
+      "evidence": "timing/input-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R404",
+        "R408"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T04": {
+      "group": "测试时序、证据与复测",
+      "description": "预热末态成为 T0，保留独立准备历史和复位相位",
+      "state": "verified",
+      "scope": "phases01 预热 2gt，末批拉高，第一批拉低。准备末帧与 pre0 同高、post0 为低，atEvent 只匹配时间线。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R401",
+        "R403"
+      ]
+    },
+    "T05": {
+      "group": "测试时序、证据与复测",
+      "description": "先封存时间线末样、断言和轨迹，再单列清理故障",
+      "state": "verified",
+      "scope": "fault01 满槽清理在报告 teardown 中单列 TEARDOWN_FAILED。与未清理对照组每一份空间样本和信号样本相同，正文两组均通过。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R401"
+      ]
+    },
+    "T06": {
+      "group": "测试时序、证据与复测",
+      "description": "静态动作按刻采样，单步和变速共用顺序，断点分记触发与停机",
+      "state": "verified",
+      "scope": "同一设计、规格、计划和档案下，原速、四倍速、断点单步的 50 项 samples、准备样本与 8 个事件相对次序一致。第 8 号事件在 tick(6) 触发，post(6) 暂停，单步到 post(7)。",
+      "evidence": "timing/summary.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R111",
+        "R403",
+        "R414"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T07": {
+      "group": "测试时序、证据与复测",
+      "description": "同刻先执行环境玩家脚本，再执行测试体，保留实际生效顺序",
+      "state": "verified",
+      "scope": "同一刻依次由两名玩家和试验夹具请求最后一张纸，交换声明顺序后 north、south 分别实际取到纸，三方均有请求和库存读回。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R403"
+      ]
+    },
+    "T08": {
+      "group": "测试时序、证据与复测",
+      "description": "动作阶段按已生效状态求值，只读封存历史并区分阶段错误",
+      "state": "verified",
+      "scope": "clocks01 动作批读取新输入高和未生效的压板低，读回影响后续驱动。open01 在 post 封存前读取当前历史报 TEST_PHASE。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R108",
+        "R403"
+      ]
+    },
+    "T09": {
+      "group": "测试时序、证据与复测",
+      "description": "取样关闭动作阶段，零等待不重开，正等待回到目标 pre",
+      "state": "verified",
+      "scope": "clocks01 在 21gt、23gt 分别连续报告两次低，零等待及三刻等待后实际拉高时刻分别为 22gt、26gt。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R403"
+      ]
+    },
+    "T10": {
+      "group": "测试时序、证据与复测",
+      "description": "always 只查随后 d 个样本，保留最早反例且收满窗口",
+      "state": "verified",
+      "scope": "clocks01 起点 17gt 低，后续 4gt 持续高通过。terminal-controls.json 将第 2、4 刻改低，首违例在 2gt。errors.json 拒绝空区间。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R403"
+      ]
+    },
+    "T11": {
+      "group": "测试时序、证据与复测",
+      "description": "状态限期含首尾，首次确定命中即恢复，固定观察窗收满",
+      "state": "verified",
+      "scope": "clocks01 两个 8gt 期限实测首命中分别为相对 3/8gt，后继动作 4/9gt，再报告 5/10gt。零期限命中当前，未命中对照见 terminal-controls.json。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R403"
+      ]
+    },
+    "T12": {
+      "group": "测试时序、证据与复测",
+      "description": "expect all 共用起点、独立取证，按最晚返回位置恢复",
+      "state": "verified",
+      "scope": "passage02 实测两子句共享进入事件，组结束后禁止重用死亡。控制副本按进入 1、死亡 3、状态 5 交换顺序，两次结果相同。",
+      "evidence": "native/terminal-controls.json",
+      "recordSet": "native",
+      "tasks": [
+        "R102",
+        "R403"
+      ]
+    },
+    "T13": {
+      "group": "测试时序、证据与复测",
+      "description": "完整记录按相邻样本找首沿再验相位，保持查询逐个回看 post",
+      "state": "verified",
+      "scope": "核对初高、post(2) 后再有 pre(8)、仅 post(8) 的首次沿与相位要求。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R111",
+        "R406"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T14": {
+      "group": "测试时序、证据与复测",
+      "description": "以服务端全序和订阅范围核验毛刺、同刻干扰及多维事件",
+      "state": "verified",
+      "scope": "flanks01 真实双路在全部 46 个边界相同。8gt 一路单升通过，另一路同刻升降升失败。无事件订阅的离线对照为证据不足。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404"
+      ]
+    },
+    "T15": {
+      "group": "测试时序、证据与复测",
+      "description": "异步激励按声明的请求或生效位置起算，区分激励和机器超时",
+      "state": "verified",
+      "scope": "drop01 实测 0gt 请求、9gt 生效、14gt 截止。rejected01 未生效归激励错误且后续跳过。budget.json 预留 20gt 时限额 8gt，启动前报预算不足。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404"
+      ]
+    },
+    "T16": {
+      "group": "测试时序、证据与复测",
+      "description": "连续事件从上次命中之后续读，同刻余项可用，动作与等待更新起点",
+      "state": "verified",
+      "scope": "11gt 同刻先进入再死亡，之间的 blockAt 只读绑定不消耗后续死亡。跨过组内终点及反序等待均超时，分别在 49 和 82gt。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404"
+      ]
+    },
+    "T17": {
+      "group": "测试时序、证据与复测",
+      "description": "区分瞬时事件与采样谓词，atEvent 只读事件紧邻后的已订阅值",
+      "state": "verified",
+      "scope": "phases01 实测 seq10 紧邻高、末样低，atEvent 命中。terminal-controls.json 移除相邻值后缺证，errors.json 拒绝无相位合取。",
+      "evidence": "native/terminal-audit.json",
+      "recordSet": "native",
+      "tasks": [
+        "R404"
+      ]
+    },
+    "T18": {
+      "group": "测试时序、证据与复测",
+      "description": "死亡与结算各有命中位置，后继送达从同一实体结算处计时",
+      "state": "verified",
+      "scope": "以真实掉落流水的改时副本走解释器和离线判定，第 1、3、5 刻进入、死亡和结算，第 9 刻送达。缺结算或 UUID 不符判证据不足，死亡未命中判失败并列两项未执行。",
+      "evidence": "history/release-mcp/review/windows.json",
+      "recordSet": "history",
+      "tasks": [
+        "R404",
+        "R410"
+      ]
+    },
+    "T19": {
+      "group": "测试时序、证据与复测",
+      "description": "每个协议实例按有效触发先后一次配对，截止可用且默认不复用响应",
+      "state": "verified",
+      "scope": "0、4gt 实测请求仅在 6gt 响应，第二次于 11gt 缺响应。副本补到 11gt 恰好通过。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R405"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T20": {
+      "group": "测试时序、证据与复测",
+      "description": "首沿查询区分有沿、完整无沿和缺证，必要沿及相位不能被取反绕过",
+      "state": "verified",
+      "scope": "三份真实无沿记录区分取反、交换和 Ok(None)，移除必要样本后复算为证据不足。",
+      "evidence": "timing/summary.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R406"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T21": {
+      "group": "测试时序、证据与复测",
+      "description": "运行时按短路访问查询，缺证依赖透过函数和分支传递到动作",
+      "state": "verified",
+      "scope": "左真短路跳过未测空间查询。用 Err 分支返回真常量时仍缺证，相应驱动不发出并在报告列未执行。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R108",
+        "R406"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T22": {
+      "group": "测试时序、证据与复测",
+      "description": "区分精确查询与可独立证明的命题，保留普通未知事实的关联",
+      "state": "verified",
+      "scope": "删 post(1)，保留 pre(2) 低及 post(2) 高。首沿值为缺口，恰在 8gt 的断言单独证伪。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R406",
+        "R411"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T23": {
+      "group": "测试时序、证据与复测",
+      "description": "分别记录首次违例、实际沿和求值时刻，缺少定位依据时给区间",
+      "state": "verified",
+      "scope": "在第 12 刻求值，分别用 6/8 与 10/8 两路合取，并交换两臂，核对出错端口与三种时间。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R406",
+        "R414",
+        "R802"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T24": {
+      "group": "测试时序、证据与复测",
+      "description": "冻结必验标签和适用范围，只补同范围的正常未触发项",
+      "state": "verified",
+      "scope": "三次原生试验依次未触发、触发、触发，同一范围满足最低两次。异朝向隔离，重试保留已触发的缺证和失败。",
+      "evidence": "timing/timing-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R313",
+        "R408"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T25": {
+      "group": "测试时序、证据与复测",
+      "description": "逐项汇总错误、失败、缺证和通过，未执行与缺证分列",
+      "state": "verified",
+      "scope": "同一行独立缺测和失败交换顺序均为 FAIL，驱动错误为 ERROR。漏跑和跨组判定另由 GroupControls.java 核对。",
+      "evidence": "timing/group-controls.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R408"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T26": {
+      "group": "测试时序、证据与复测",
+      "description": "按冻结断言和必验路径区分纯测量，保留完整度与适用边界",
+      "state": "verified",
+      "scope": "原生混合报告保留三份测量与两条条件断言。复算仅未触发的一轮仍属验收，纯测量成功无验收状态。",
+      "evidence": "timing/summary.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R408"
+      ],
+      "inputOrMethod": "timing/checks/triggers.rsl",
+      "additional": "timing/timing-controls.json"
+    },
+    "T27": {
+      "group": "测试时序、证据与复测",
+      "description": "波形、事件、统计和三维定位共用游标，反查实例、源码与布线原因",
+      "state": "verified",
+      "scope": "公开追踪命令在波形、场景、统计和实例间使用同一试验相位及事件，核对中继器源行、机器与世界坐标及恢复强度的依据。",
+      "evidence": "timing/history-check.json",
+      "recordSet": "timing",
+      "tasks": [
+        "R414"
+      ],
+      "inputOrMethod": "timing/README.md"
+    },
+    "T28": {
+      "group": "测试时序、证据与复测",
+      "description": "以摘要定位上游，原规格复测与补充诊断分开保存",
+      "state": "verified",
+      "scope": "从迟到摘要查到上游时窗，单独保存附加探针和延后送货两份规格。原组的新运行与追加诊断分别核对。",
+      "evidence": "independent/supplement/mcp/summary.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R414",
+        "R708"
+      ],
+      "additional": "operators/records/tutorial/verification.json"
+    },
+    "C01": {
+      "group": "投影、施工与多人协作",
+      "description": "按已选候选展示蓝图概览并隔离测试夹具",
+      "state": "verified",
+      "scope": "早期版本比较了同一设计两条实际布线的范围、依赖、物料和测试。本轮另以同号重开候选复核初装，见 records/stage8-mcp/yard/worksite.json 的 reopen。",
+      "evidence": "construction/records/stage8/yard/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R601"
+      ]
+    },
+    "C02": {
+      "group": "投影、施工与多人协作",
+      "description": "缺依赖仍可查看轮廓和缺失项，未知格不得当作空气",
+      "state": "verified",
+      "scope": "早期客户端实测，本轮未启动图形客户端。同一 Bench 候选在已装模组的服务端施工后，交给未装该模组的客户端。两格轮廓与缺项、物品缺项及已知木桶均可见，原位绿宝石块保留，建单被拒。",
+      "evidence": "construction/records/stage8/projection/placement-review.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R601"
+      ]
+    },
+    "C03": {
+      "group": "投影、施工与多人协作",
+      "description": "按准星选具名锚点，锁定每个分区的独立落点",
+      "state": "verified",
+      "scope": "早期客户端实测，本轮未启动图形客户端。客户端准星分别对齐两个同维分区的具名锚点，旋转、镜像、微调和锁定，全部 135 格与同一部署的变换一致。另往返下界与主世界，保留同一部署及对应分区。",
+      "evidence": "construction/records/stage8/projection/placement-review.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R601"
+      ]
+    },
+    "C04": {
+      "group": "投影、施工与多人协作",
+      "description": "仿真、投影、施工共用世界与档案绑定的部署映射",
+      "state": "verified",
+      "scope": "沿用早期版本的专项实测。移位、转向后新建部署，原货运实物及旧计划保留。停服副本用派生视图重跑，逐项核对来源、现场档案和挂载。",
+      "evidence": "construction/records/stage8/freight-view/retest.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R601"
+      ]
+    },
+    "C05": {
+      "group": "投影、施工与多人协作",
+      "description": "跨维部署变更后复核两端配对和实际转移",
+      "state": "verified",
+      "scope": "沿用早期版本的专项实测。故意错配后迁移并旋转接收端，重新观察传送门配对和到达。用副本核对两端、物体身份、数量及游戏刻。",
+      "evidence": "construction/records/stage8/portal-view/retest.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R601"
+      ]
+    },
+    "C06": {
+      "group": "投影、施工与多人协作",
+      "description": "按可见分块投影、切片、只看差异并轮巡冲突",
+      "state": "verified",
+      "scope": "早期客户端复查了三页切片、五类差异、预留受阻和五处冲突轮询，改对延迟后隐藏。本轮仅复核服务端边界禁读与区块卸载，见 records/stage8-mcp/yard/site-audit.json。",
+      "evidence": "construction/records/stage8/projection/placement-review.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C07": {
+      "group": "投影、施工与多人协作",
+      "description": "隔离实例子树，点格核对局部坐标、状态和来源",
+      "state": "verified",
+      "scope": "早期客户端实测，本轮未启动图形客户端。平移旋转后隔离父实例保留子件。准星选中的子件局部、分区和世界位置、朝向、预期与实测档位及源码均有记录。",
+      "evidence": "construction/records/stage8/projection/placement-review.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C08": {
+      "group": "投影、施工与多人协作",
+      "description": "区分未定义、待清空、预留和动态行程干涉",
+      "state": "verified",
+      "scope": "获准清空土块，未定义处原金块与预留处原砖保留，撤支撑和阻塞活塞行程均定位并暂停。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C09": {
+      "group": "投影、施工与多人协作",
+      "description": "分辨方块配置、手动开关初态和瞬时通电",
+      "state": "verified",
+      "scope": "比较器件档位和容器名称差异，拉杆关闭后不能匹配，现场开关和相邻信号单独测量。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C10": {
+      "group": "投影、施工与多人协作",
+      "description": "实体按种类、容差与必要属性匹配且一对一绑定",
+      "state": "verified",
+      "scope": "两个容差重叠的盔甲架需求只计一份，已自动生成的实体重复绑定和另一实体朝向错误均拒绝。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C11": {
+      "group": "投影、施工与多人协作",
+      "description": "逐槽核对初装、区分错槽与异物并列迁移去向",
+      "state": "verified",
+      "scope": "旧桶少装、错槽、异物、过量与同名组件不符分别核对，建议迁移至空槽或先清背包，原物保留。",
+      "evidence": "construction/records/stage8-mcp/freight/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C12": {
+      "group": "投影、施工与多人协作",
+      "description": "结构、实体、初装和临时用料分列，抵扣与取料一致",
+      "state": "verified",
+      "scope": "生存混合单按材料页核销双格床一份、盔甲架一份和临时黏液块一份。桶内已有 2 件，背包两槽 4+3 加授权箱 7 件补至 16，余料归零。",
+      "evidence": "construction/records/stage8-mcp/freight/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602",
+        "R605"
+      ]
+    },
+    "C13": {
+      "group": "投影、施工与多人协作",
+      "description": "按所选配方展开缺口并列出批量产出、余料和返还",
+      "state": "verified",
+      "scope": "正式和临时步骤共用木板，先抵背包成品，按批量展开木箱和蛋糕，核对原木、剩余木板和三个返还桶。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R602"
+      ]
+    },
+    "C14": {
+      "group": "投影、施工与多人协作",
+      "description": "按机器依赖排清障、支撑、装配、填装与启动顺序",
+      "state": "verified",
+      "scope": "分批暂停并读回临时支撑和隔离、锁定后预装 41 锭再撤临设，与整批结果相同。未锁拒装，依赖环列出两处位置。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R603"
+      ]
+    },
+    "C15": {
+      "group": "投影、施工与多人协作",
+      "description": "机构或流体可能提前触发时按同序在副本演练",
+      "state": "verified",
+      "scope": "沿用早期版本的专项实测。停服副本跨维分批演练，泄漏与提前伸出各自定位。两端读回通过后在独立副本按原顺序执行，改顺序或批量拒绝。",
+      "evidence": "construction/records/stage8/spill-live/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R603"
+      ]
+    },
+    "C16": {
+      "group": "投影、施工与多人协作",
+      "description": "创造模式按授权范围预览增删，分批施工并核对结果",
+      "state": "verified",
+      "scope": "两名玩家分区授权交付两组床、临设、实体及桶内初装。受限页只见授权区，分批提交先报局部完成，整单复读后才报全部完成。",
+      "evidence": "construction/records/stage8-mcp/freight/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R607"
+      ]
+    },
+    "C17": {
+      "group": "投影、施工与多人协作",
+      "description": "创造施工按部署变换还原实体初速、属性和库存",
+      "state": "verified",
+      "scope": "旋转与镜像后分批生成两辆漏斗矿车和掉落物，核对位置、朝向、初速、组件和装载。复测按原实体 ID 绑定。",
+      "evidence": "construction/records/stage8-mcp/freight/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R607"
+      ]
+    },
+    "C18": {
+      "group": "投影、施工与多人协作",
+      "description": "生存辅助显示完整操作并按玩家实际结果更新分区进度",
+      "state": "verified",
+      "scope": "两名自动测试玩家通过 Netty 内存通道编码原版交互包，分别调档和引入实体。少点一次仍显示待办，按实体 UUID 绑定才完成。",
+      "evidence": "construction/records/stage8-mcp/connections/tuning.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R608",
+        "R807"
+      ]
+    },
+    "C19": {
+      "group": "投影、施工与多人协作",
+      "description": "生存自动按可达条件合法交互，提示补料、移动和引入实体",
+      "state": "verified",
+      "scope": "生存交互实耗背包与授权箱材料，装槽、加水、返空桶及拆除回收分别验证。缺料或越距停工，拒绝直接写入不可取得的配置。",
+      "evidence": "construction/records/stage8-mcp/yard/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R608",
+        "R807"
+      ]
+    },
+    "C20": {
+      "group": "投影、施工与多人协作",
+      "description": "按玩家、候选、部署、模式与修订分别授权，外部调用沿用玩家权限",
+      "state": "verified",
+      "scope": "新包实测撤权、改修订及断线重连后旧操作分别失效。同一设计的两个候选各建计划见早期 records/stage8/yard/worksite.json 的 choices，四个外部入口另列工具验收。",
+      "evidence": "construction/records/stage8-mcp/connections/events.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R604"
+      ]
+    },
+    "C21": {
+      "group": "投影、施工与多人协作",
+      "description": "每步和续建前复查权限、保护、可达、现场及依赖区块",
+      "state": "verified",
+      "scope": "开工后撤权、收缩世界边界、卸载前置区块、第三方改动和超出触及范围逐项停工，恢复后只扣所需一件。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R604",
+        "R605",
+        "R608"
+      ]
+    },
+    "C22": {
+      "group": "投影、施工与多人协作",
+      "description": "多人按作业组独占联动目标与库存份额",
+      "state": "verified",
+      "scope": "从床两端领取，同部署和另一部署均不能越过整组占用。两条独立连接争用最后一份物资只放一次。",
+      "evidence": "construction/records/stage8-mcp/yard/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R605",
+        "R807"
+      ]
+    },
+    "C23": {
+      "group": "投影、施工与多人协作",
+      "description": "持久记录操作前后态，确认已执行则跳过，未执行则复查",
+      "state": "verified",
+      "scope": "写前和写后保留未决意图，跨三次独立进程重开。撤权拒绝，重授后只执行缺项，换修订后再次重授无重复扣放。",
+      "evidence": "construction/records/stage8-mcp/restore/recovery.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R605",
+        "R606",
+        "R807"
+      ]
+    },
+    "C24": {
+      "group": "投影、施工与多人协作",
+      "description": "单边保存或证据冲突时跨部署保留占用，查清后只补欠项",
+      "state": "verified",
+      "scope": "库存和目标分处两个区块，分别保存仅扣、仅放和第三方冲突。竞争部署被占用阻止，多次重连仍暂停，人工核实后只补单边。",
+      "evidence": "construction/records/stage8-mcp/restore/recovery.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R605",
+        "R606",
+        "R807"
+      ]
+    },
+    "C25": {
+      "group": "投影、施工与多人协作",
+      "description": "按逆依赖安全撤销，保留后续改动，按实际回收结算",
+      "state": "verified",
+      "scope": "第二玩家拨动拉杆后撤销保留开关及支撑。核对工具损耗、原版掉落实收、既有库存、回收水源和外泄后不返还。",
+      "evidence": "construction/records/stage8-mcp/yard/site-audit.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R606"
+      ]
+    },
+    "C26": {
+      "group": "投影、施工与多人协作",
+      "description": "分列交付差异、初装、启动与功能，故障可按部署回查",
+      "state": "verified",
+      "scope": "新包实测同一部署静态匹配、启动测量失败和功能测量通过分列，失败读数带来源、游戏刻和条件。保留设备模组后复测的 12→0→12 输出见早期 records/stage8/modded/modded.json。",
+      "evidence": "construction/records/stage8-mcp/yard/worksite.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R607",
+        "R608",
+        "R609"
+      ]
+    },
+    "C27": {
+      "group": "投影、施工与多人协作",
+      "description": "沿用实际施工存档，在去除辅助与 RSL 的副本复核原版机器",
+      "state": "verified",
+      "scope": "施工副本移除 RSL 与 Fabric 后原版服务端按保存状态操作半加器和计数器，核对 56 次点击、162 项检查和 427 格重载状态。",
+      "evidence": "construction/records/stage8-mcp/vanilla/summary.json",
+      "recordSet": "construction",
+      "tasks": [
+        "R609",
+        "R808"
+      ]
+    },
+    "U01": {
+      "group": "工具、授权与 MCP",
+      "description": "按明确的目标和报告选择候选、证据与修改预览",
+      "state": "verified",
+      "scope": "显式选择工程和报告。两个目录中的独立进程使用同一根任务。复测后仍能读取原机故障，故意混配报告与新候选会被拒绝。",
+      "evidence": "operators/records/stdio/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R708",
+        "R710",
+        "R809"
+      ],
+      "additional": "independent/mcp/results.json"
+    },
+    "U02": {
+      "group": "工具、授权与 MCP",
+      "description": "独立冻结原必验组、判据依赖、约束与条件，排除预算",
+      "state": "verified",
+      "scope": "两项必验和辅助函数随原定义冻结。编辑源码后分别取回旧组与新建组，检查成员、判据与来源。",
+      "evidence": "operators/records/original/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R709"
+      ],
+      "additional": "independent/final/verification.json"
+    },
+    "U03": {
+      "group": "工具、授权与 MCP",
+      "description": "按冻结要求检查新候选的接口、固定位序、触点和私有约束",
+      "state": "verified",
+      "scope": "绑定前核对接口与位序。删除公开端口、反向接线和违反私有限制分别拒绝，兼容的新位置以真实输入复验。",
+      "evidence": "operators/records/bindings/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R104",
+        "R203",
+        "R205",
+        "R415",
+        "R709"
+      ]
+    },
+    "U04": {
+      "group": "工具、授权与 MCP",
+      "description": "冻结世界位置、局部锚点和槽位身份，按条件重绑逻辑角色",
+      "state": "verified",
+      "scope": "分别核对冻结位置、锚点、区间与容器身份。故意改变其一后，旧请求不能悄悄改绑到新位置。",
+      "evidence": "operators/records/inputs/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R709"
+      ]
+    },
+    "U05": {
+      "group": "工具、授权与 MCP",
+      "description": "固定输入与反馈策略分别冻结，核对请求和实际生效轨迹",
+      "state": "verified",
+      "scope": "两台机器的反馈动作分别在第 4 和第 6 刻请求。固定日程均在第 4 刻请求，并核对同刻动作及实效。",
+      "evidence": "operators/records/inputs/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R709"
+      ]
+    },
+    "U06": {
+      "group": "工具、授权与 MCP",
+      "description": "分别标识设计、规格和候选，旧判据始终使用冻结定义",
+      "state": "verified",
+      "scope": "共享默认值发生变化时分别冻结实物和规格，按两份编号交叉执行。四次推进独立，非对角两次都失败。",
+      "evidence": "operators/records/shared/matrix.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R709",
+        "R802"
+      ]
+    },
+    "U07": {
+      "group": "工具、授权与 MCP",
+      "description": "先声明场地和实现的全部或任一关系，按角色绑定候选",
+      "state": "verified",
+      "scope": "同一角色在两处同时达标的要求失败。预先拆分角色后通过，择一和嵌套组合另保留各项结果。",
+      "evidence": "operators/records/roles/roles.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R408",
+        "R709"
+      ]
+    },
+    "U08": {
+      "group": "工具、授权与 MCP",
+      "description": "独立 MCP 客户端发现工具，断开后按编号取回任务与记录",
+      "state": "verified",
+      "scope": "以标准输入输出连接两个进程，跨进程沿用任务、授权和预览，重查原报告。连接和预览都不依赖外部推理服务。",
+      "evidence": "operators/records/stdio/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R710",
+        "R809"
+      ],
+      "additional": "operators/records/cross/verification.json"
+    },
+    "U09": {
+      "group": "工具、授权与 MCP",
+      "description": "CLI 支持人读及 JSON，和 Java、Python、MCP 共用操作",
+      "state": "verified",
+      "scope": "两份归档从 CLI、Java、Python、MCP 查到同一候选与判定，来源与 26 条逐刻采样和分页一致。",
+      "evidence": "operators/records/release/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R701",
+        "R702",
+        "R703",
+        "R809"
+      ]
+    },
+    "U10": {
+      "group": "工具、授权与 MCP",
+      "description": "长任务先给任务号，可追进度、暂停搜索、取消及取回成果",
+      "state": "verified",
+      "scope": "暂停、分批取事件、从另一入口恢复与取消，之后仍可读候选。断开一个进程后另一个入口取回已完成项。",
+      "evidence": "operators/records/cross/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R209",
+        "R504",
+        "R701",
+        "R703"
+      ]
+    },
+    "U11": {
+      "group": "工具、授权与 MCP",
+      "description": "检查工程依赖图，按接口、版本和性能筛选比较元件及覆盖",
+      "state": "verified",
+      "scope": "查找同一元件时切换目标档案、方向、环境、规格或实参。精确相符的证据与尚待实测的组合分开显示。",
+      "evidence": "exchange/terminal/queries.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R701",
+        "R704",
+        "R705"
+      ]
+    },
+    "U12": {
+      "group": "工具、授权与 MCP",
+      "description": "检查和编译指定源码修订与档案，优化返回候选和评分依据",
+      "state": "verified",
+      "scope": "工程声明、指定源码、修订和档案分别核对。错误指向选中的源文件，另见路由专项的候选与评分对照。",
+      "evidence": "operators/records/pins/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R701",
+        "R702"
+      ]
+    },
+    "U13": {
+      "group": "工具、授权与 MCP",
+      "description": "单次、批次和分支返回实际规格、运行、断言、假设及余额",
+      "state": "verified",
+      "scope": "同一任务发起单次、批次与改输入分支。核对各次运行号、有效规格、断言和已花额度，分支另存。",
+      "evidence": "operators/records/jobs/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R413",
+        "R701",
+        "R702"
+      ]
+    },
+    "U14": {
+      "group": "工具、授权与 MCP",
+      "description": "查询机器、实例、线路、区域与单格，分页回读来源和轨迹",
+      "state": "verified",
+      "scope": "查跨实例线路、端点、区域重叠和单格上游。逐页拼回轨迹窗口，用 SDK 与 MCP 比较完整结果。",
+      "evidence": "operators/records/reads/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R206",
+        "R414",
+        "R701",
+        "R702"
+      ]
+    },
+    "U15": {
+      "group": "工具、授权与 MCP",
+      "description": "补丁核对整份修订并列出变化、重算范围和独立复测记录",
+      "state": "verified",
+      "scope": "预览后换修订、值或任务均拒绝旧提案。合法操作只改 12 行阵列中第 8 行的一格，保留原件。",
+      "evidence": "operators/records/scope/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R507",
+        "R701",
+        "R703",
+        "R705",
+        "R708"
+      ]
+    },
+    "U16": {
+      "group": "工具、授权与 MCP",
+      "description": "预览和规划返回差异，执行与续建核对部署、修订和会话",
+      "state": "verified",
+      "scope": "四入口针对同一计划号和部署号读取进度并核对实际提交。只读、撤权、错候选和陈旧修订均未获准放置。",
+      "evidence": "operators/records/deployment/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R604",
+        "R701",
+        "R702",
+        "R703",
+        "R710"
+      ]
+    },
+    "U17": {
+      "group": "工具、授权与 MCP",
+      "description": "只读操作保持工程和账本不变，施工权限与提升元件分开",
+      "state": "verified",
+      "scope": "只读诊断前后工程目录与源文件保持原样，不生成新任务。工具清单和独立施工会话另核验。",
+      "evidence": "operators/records/stdio/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R604",
+        "R701",
+        "R703",
+        "R705",
+        "R710"
+      ],
+      "additional": "operators/records/scope/verification.json"
+    },
+    "U18": {
+      "group": "工具、授权与 MCP",
+      "description": "明确修订按限定名新建，按规格号或旧运行号互斥复测整组",
+      "state": "verified",
+      "scope": "四入口分别按旧规格和旧运行号重测。十个验收组共二十个独立成员运行，混用选择器被拒绝。",
+      "evidence": "operators/records/original/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R203",
+        "R415",
+        "R709",
+        "R802",
+        "R809"
+      ]
+    },
+    "U19": {
+      "group": "工具、授权与 MCP",
+      "description": "冻结依赖或外部场地基线缺失时列出缺项，禁止同名替代",
+      "state": "verified",
+      "scope": "只改变一处外部现场。旧记录继续可读，缺失原基线时不能原样重测。还原后恢复原冻结编号。",
+      "evidence": "exchange/terminal/world.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R202",
+        "R203",
+        "R709"
+      ]
+    },
+    "U20": {
+      "group": "工具、授权与 MCP",
+      "description": "故障报告关联各身份、环境、违例和实测时刻及可追来源",
+      "state": "verified",
+      "scope": "原验收在 8gt 首次违例，10gt 实到，12gt 求值。MCP 从相应运行返回来源链和相关窗口。",
+      "evidence": "operators/records/tutorial/diagnosis.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R206",
+        "R414",
+        "R701",
+        "R708"
+      ]
+    },
+    "U21": {
+      "group": "工具、授权与 MCP",
+      "description": "区分激励、环境、证据、执行器及机器故障再决定是否修改",
+      "state": "verified",
+      "scope": "把激励失效、环境不符、缺记录、中断及混合缺证与真实迟到分开。仅证据充分的机器故障产生修订预览。",
+      "evidence": "operators/records/classify/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R408",
+        "R708",
+        "R710"
+      ]
+    },
+    "U22": {
+      "group": "工具、授权与 MCP",
+      "description": "沿故障时间窗回溯，按实例、局部连线、替换与布局择修",
+      "state": "verified",
+      "scope": "按指定实例核准可替换实现，拒绝未授权实例。改线、单点参数与整体再验另见路由、组修复记录。",
+      "evidence": "operators/records/replace/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R506",
+        "R708",
+        "R710"
+      ]
+    },
+    "U23": {
+      "group": "工具、授权与 MCP",
+      "description": "按发起者、根任务、基准和原候选核对实例、字段与共享写权",
+      "state": "verified",
+      "scope": "核对发起者、根任务、修订、候选和实例。授权缩小后不能再扩写，共享定义影响未授权对象时只给提案。",
+      "evidence": "operators/records/scope/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R708",
+        "R710"
+      ]
+    },
+    "U24": {
+      "group": "工具、授权与 MCP",
+      "description": "先复现，再由同一新候选按原规格全组新跑，独立样本不复用",
+      "state": "verified",
+      "scope": "原组含同条件独立样本及另一必验项。原机重现和修订件各运行整组，删样本或缺一项均保留未完成状态。",
+      "evidence": "independent/supplement/mcp/summary.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R415",
+        "R709",
+        "R710",
+        "R809"
+      ],
+      "additional": "independent/supplement/README.md"
+    },
+    "U25": {
+      "group": "工具、授权与 MCP",
+      "description": "根任务跨入口计量全部执行和重试，退出保留成果、开销与缺项",
+      "state": "verified",
+      "scope": "准备和正式执行各 12gt，复现与新机复验一共 48gt。换入口再试停止于用尽的额度，原成果和未完成步骤可查。",
+      "evidence": "operators/records/budget/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R209",
+        "R504",
+        "R701",
+        "R709"
+      ]
+    },
+    "U26": {
+      "group": "工具、授权与 MCP",
+      "description": "按实例路径分化数组构造，只求值所选分支，不能隔离则只提案",
+      "state": "verified",
+      "scope": "数组只改索引 7 的尾级。两次使用同一构造或外部入口共享时，未授权影响止于预览。",
+      "evidence": "operators/records/scope/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R708"
+      ]
+    },
+    "U27": {
+      "group": "工具、授权与 MCP",
+      "description": "摘要区分原必验缺项、额外诊断反例及直接违反原判据的证据",
+      "state": "verified",
+      "scope": "原机、新机、额外诊断和直接反例按各自身份归档。拒绝拼接不同候选，重复报告不能替代缺少的成员。",
+      "evidence": "operators/records/original/verification.json",
+      "recordSet": "operators",
+      "tasks": [
+        "R408",
+        "R709"
+      ]
+    },
+    "K01": {
+      "group": "版本、标准库与交付",
+      "description": "指定入口、本地依赖锁、传递解析和更新",
+      "state": "verified",
+      "scope": "锁定入口、版本和传递依赖。加载器不兼容时列明 studio/panels 至 metal/tile 的完整依赖路径。",
+      "evidence": "operators/records/front/packages/loader.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R103",
+        "R705"
+      ]
+    },
+    "K02": {
+      "group": "版本、标准库与交付",
+      "description": "不同版本的具名类型和依赖私有声明不可串用",
+      "state": "verified",
+      "scope": "同名声明来自两个发行者或两个版本时保持类型隔离，重复别名导入同一声明不另造类型。",
+      "evidence": "operators/records/front/packages/different-publisher.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R103",
+        "R705"
+      ]
+    },
+    "K03": {
+      "group": "版本、标准库与交付",
+      "description": "固定精确语义修订并按原分区表迁移挂载",
+      "state": "verified",
+      "scope": "名义语言版本相同但语义修订不同时按原分区表重建映射。移除该表仍可读取，不能按名字推断挂载。",
+      "evidence": "exchange/terminal/mounts/verification.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R101",
+        "R208",
+        "R707"
+      ]
+    },
+    "K04": {
+      "group": "版本、标准库与交付",
+      "description": "外部场地修订和读取、编译、复测、部署分别判兼容",
+      "state": "verified",
+      "scope": "同一现场改变一处内容，分开判断历史读取、编译、复测和部署。恢复原基线后再核验。",
+      "evidence": "exchange/terminal/world.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R202",
+        "R208",
+        "R707"
+      ]
+    },
+    "K05": {
+      "group": "版本、标准库与交付",
+      "description": "首批工具、时序电路、物流、分区及施工元件能独立复用",
+      "state": "verified",
+      "scope": "在外部工程组装 652、622、88 格三件实物，按信号、库存及跨分区事件分别复测。目录中 39 个可构建入口逐一检查。",
+      "evidence": "exchange/terminal/assembly/verification.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R704",
+        "R810"
+      ]
+    },
+    "K06": {
+      "group": "版本、标准库与交付",
+      "description": "硬条件优先检索，展示参数、接口和证据的适用范围",
+      "state": "verified",
+      "scope": "先核对硬条件，再比较证据可用性。五种变更均标未验证，精确匹配时返回通过记录。",
+      "evidence": "exchange/terminal/queries.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R704",
+        "R705"
+      ]
+    },
+    "K07": {
+      "group": "版本、标准库与交付",
+      "description": "个人候选须由用户主动提升并保全私有依赖",
+      "state": "verified",
+      "scope": "未提升的个人候选不能作为默认依赖。显式提升后换库、换跨度。遇到同名同版异内容时报告冲突。",
+      "evidence": "exchange/terminal/isolation.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R705",
+        "R707",
+        "R810"
+      ]
+    },
+    "K08": {
+      "group": "版本、标准库与交付",
+      "description": "工程导出不携带个人世界或凭据",
+      "state": "verified",
+      "scope": "检查导出容器的文件列表、路径和运行内容。无关现场、合成凭据、绝对工程路径均未带入归档。",
+      "evidence": "exchange/terminal/verification.json",
+      "recordSet": "exchange",
+      "tasks": [
+        "R707",
+        "R810"
+      ],
+      "additional": "exchange/linux/verification.json"
+    }
+  },
+  "tasks": {
+    "R101": {
+      "stage": 1,
+      "title": "锁定可比较的目标与语义修订",
+      "clauses": [
+        "B03",
+        "B05",
+        "P11",
+        "P12",
+        "K03"
+      ],
+      "state": "verified"
+    },
+    "R102": {
+      "stage": 1,
+      "title": "把完整文法接入同一解析入口",
+      "clauses": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F28",
+        "F30",
+        "S11",
+        "S24",
+        "T12"
+      ],
+      "state": "verified"
+    },
+    "R103": {
+      "stage": 1,
+      "title": "明确工程、包、模块和块作用域",
+      "clauses": [
+        "F21",
+        "F22",
+        "K01",
+        "K02"
+      ],
+      "state": "verified"
+    },
+    "R104": {
+      "stage": 1,
+      "title": "统一名称、实参和被测目标绑定",
+      "clauses": [
+        "F23",
+        "W01",
+        "U03"
+      ],
+      "state": "verified"
+    },
+    "R105": {
+      "stage": 1,
+      "title": "建立具名类型、变体和泛型规则",
+      "clauses": [
+        "F14",
+        "F19",
+        "F24",
+        "F25",
+        "F26"
+      ],
+      "state": "verified"
+    },
+    "R106": {
+      "stage": 1,
+      "title": "统一数字、范围和量纲求值",
+      "clauses": [
+        "F12",
+        "F13",
+        "F14",
+        "F20"
+      ],
+      "state": "verified"
+    },
+    "R107": {
+      "stage": 1,
+      "title": "在综合前确定信号与每一位的类型",
+      "clauses": [
+        "F01",
+        "F15",
+        "F16",
+        "F17",
+        "L03",
+        "L06"
+      ],
+      "state": "verified"
+    },
+    "R108": {
+      "stage": 1,
+      "title": "按阶段求值并保持短路",
+      "clauses": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F27",
+        "T08",
+        "T21"
+      ],
+      "state": "verified"
+    },
+    "R109": {
+      "stage": 1,
+      "title": "落实值复制、句柄和写权限",
+      "clauses": [
+        "F06",
+        "F07",
+        "F28",
+        "F29",
+        "S16",
+        "S17"
+      ],
+      "state": "verified"
+    },
+    "R110": {
+      "stage": 1,
+      "title": "实现集合次序和逐项生成",
+      "clauses": [
+        "F18",
+        "F30",
+        "P04"
+      ],
+      "state": "verified"
+    },
+    "R111": {
+      "stage": 1,
+      "title": "在手工参照线上校准时间与探针",
+      "clauses": [
+        "B05",
+        "T06",
+        "T13",
+        "W12"
+      ],
+      "state": "verified"
+    },
+    "R201": {
+      "stage": 2,
+      "title": "分开设计、候选、规格、运行和部署",
+      "clauses": [
+        "B01",
+        "B02",
+        "B04",
+        "P10",
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "state": "verified"
+    },
+    "R202": {
+      "stage": 2,
+      "title": "冻结完整验收组和场地依赖",
+      "clauses": [
+        "U02",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U19",
+        "K04"
+      ],
+      "state": "verified"
+    },
+    "R203": {
+      "stage": 2,
+      "title": "分别按规格号、旧运行号或新测试选择目标",
+      "clauses": [
+        "B07",
+        "U03",
+        "U18",
+        "U19"
+      ],
+      "state": "verified"
+    },
+    "R204": {
+      "stage": 2,
+      "title": "建立能独立检查的四级表示",
+      "clauses": [
+        "P14",
+        "P17",
+        "P18",
+        "P19",
+        "D01"
+      ],
+      "state": "verified"
+    },
+    "R205": {
+      "stage": 2,
+      "title": "让每条硬条件跟随实例",
+      "clauses": [
+        "P05",
+        "P06",
+        "P09",
+        "U03",
+        "W15"
+      ],
+      "state": "verified"
+    },
+    "R206": {
+      "stage": 2,
+      "title": "贯通来源、诊断和位置查询",
+      "clauses": [
+        "B07",
+        "P29",
+        "U14",
+        "U20"
+      ],
+      "state": "verified"
+    },
+    "R207": {
+      "stage": 2,
+      "title": "支持完整蓝图往返、按需读取和差异",
+      "clauses": [
+        "D02",
+        "D05",
+        "D06",
+        "S13",
+        "P19"
+      ],
+      "state": "verified"
+    },
+    "R208": {
+      "stage": 2,
+      "title": "区分目标兼容和不同层次的复用",
+      "clauses": [
+        "P12",
+        "P13",
+        "P28",
+        "K03",
+        "K04"
+      ],
+      "state": "verified"
+    },
+    "R209": {
+      "stage": 2,
+      "title": "让根任务跨入口掌握同一份预算",
+      "clauses": [
+        "B04",
+        "P25",
+        "P26",
+        "U10",
+        "U25"
+      ],
+      "state": "verified"
+    },
+    "R301": {
+      "stage": 3,
+      "title": "统一格位、区域与锚点变换",
+      "clauses": [
+        "S01",
+        "S02",
+        "S04",
+        "S05",
+        "S06",
+        "S08"
+      ],
+      "state": "verified"
+    },
+    "R302": {
+      "stage": 3,
+      "title": "按最终安装姿态检查方块与附属数据",
+      "clauses": [
+        "S07",
+        "S18",
+        "S27"
+      ],
+      "state": "verified"
+    },
+    "R303": {
+      "stage": 3,
+      "title": "按所有者实施批量写入和替换",
+      "clauses": [
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S17"
+      ],
+      "state": "verified"
+    },
+    "R304": {
+      "stage": 3,
+      "title": "完成初装、槽位和实体身份",
+      "clauses": [
+        "S13",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31"
+      ],
+      "state": "verified"
+    },
+    "R305": {
+      "stage": 3,
+      "title": "从真实占用确定自动尺寸",
+      "clauses": [
+        "S03",
+        "S14",
+        "S15",
+        "P15",
+        "P16"
+      ],
+      "state": "verified"
+    },
+    "R306": {
+      "stage": 3,
+      "title": "让多分区装配可嵌套复用",
+      "clauses": [
+        "S16",
+        "S20",
+        "S22",
+        "S24",
+        "S25",
+        "S26",
+        "D05"
+      ],
+      "state": "verified"
+    },
+    "R307": {
+      "stage": 3,
+      "title": "落实端口所有权和手工红石",
+      "clauses": [
+        "S17",
+        "S19",
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "P03",
+        "P04"
+      ],
+      "state": "verified"
+    },
+    "R308": {
+      "stage": 3,
+      "title": "为各介质定义可执行的端口契约",
+      "clauses": [
+        "L19",
+        "L20",
+        "L21",
+        "L22",
+        "L23",
+        "S21",
+        "P21"
+      ],
+      "state": "verified"
+    },
+    "R309": {
+      "stage": 3,
+      "title": "按契约选取和替换实现",
+      "clauses": [
+        "F28",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L28",
+        "P06"
+      ],
+      "state": "verified"
+    },
+    "R310": {
+      "stage": 3,
+      "title": "在选择模板前判定反馈合法性",
+      "clauses": [
+        "L24",
+        "L25"
+      ],
+      "state": "verified"
+    },
+    "R311": {
+      "stage": 3,
+      "title": "生成通用组合网络并核对实现",
+      "clauses": [
+        "L01",
+        "L05",
+        "L06",
+        "L27",
+        "L29"
+      ],
+      "state": "verified"
+    },
+    "R312": {
+      "stage": 3,
+      "title": "生成同步状态、存储和启动过程",
+      "clauses": [
+        "L07",
+        "L08",
+        "L11",
+        "L26"
+      ],
+      "state": "verified"
+    },
+    "R313": {
+      "stage": 3,
+      "title": "统一展开环境体与测试体",
+      "clauses": [
+        "B06",
+        "F09",
+        "W01",
+        "W02",
+        "W04",
+        "W09",
+        "T24"
+      ],
+      "state": "verified"
+    },
+    "R314": {
+      "stage": 3,
+      "title": "把六体生成物送往实际运行入口",
+      "clauses": [
+        "B01",
+        "B02",
+        "B06",
+        "P19",
+        "W10"
+      ],
+      "state": "verified"
+    },
+    "R401": {
+      "stage": 4,
+      "title": "按试次隔离世界与夹具",
+      "clauses": [
+        "W10",
+        "W12",
+        "W13",
+        "W14",
+        "T01",
+        "T04",
+        "T05"
+      ],
+      "state": "verified"
+    },
+    "R402": {
+      "stage": 4,
+      "title": "核实安装位置、环境和区块",
+      "clauses": [
+        "F09",
+        "S09",
+        "S23",
+        "W02",
+        "W03",
+        "W11",
+        "W15",
+        "W16"
+      ],
+      "state": "verified"
+    },
+    "R403": {
+      "stage": 4,
+      "title": "按真实边界推进脚本",
+      "clauses": [
+        "T04",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "state": "verified"
+    },
+    "R404": {
+      "stage": 4,
+      "title": "记录可排序事件和真实激励",
+      "clauses": [
+        "W07",
+        "W08",
+        "T02",
+        "T03",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "state": "verified"
+    },
+    "R405": {
+      "stage": 4,
+      "title": "按协议一次配对并检查端到端延时",
+      "clauses": [
+        "P09",
+        "T19",
+        "L19",
+        "L20"
+      ],
+      "state": "verified"
+    },
+    "R406": {
+      "stage": 4,
+      "title": "分开查询值、断言和第一次违例",
+      "clauses": [
+        "F01",
+        "F19",
+        "T13",
+        "T20",
+        "T21",
+        "T22",
+        "T23"
+      ],
+      "state": "verified"
+    },
+    "R407": {
+      "stage": 4,
+      "title": "检查时钟、数据和跨级窗口",
+      "clauses": [
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L20"
+      ],
+      "state": "verified"
+    },
+    "R408": {
+      "stage": 4,
+      "title": "按原要求汇集证据与责任",
+      "clauses": [
+        "W09",
+        "T02",
+        "T03",
+        "T24",
+        "T25",
+        "T26",
+        "U07",
+        "U21",
+        "U27"
+      ],
+      "state": "verified"
+    },
+    "R409": {
+      "stage": 4,
+      "title": "让玩家和区块真实参与试验",
+      "clauses": [
+        "W17",
+        "W18",
+        "W19",
+        "S23"
+      ],
+      "state": "verified"
+    },
+    "R410": {
+      "stage": 4,
+      "title": "追踪投料、死亡结算和首次送达",
+      "clauses": [
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W24",
+        "L21",
+        "T18"
+      ],
+      "state": "verified"
+    },
+    "R411": {
+      "stage": 4,
+      "title": "在相容的物品历史上联合判定",
+      "clauses": [
+        "W24",
+        "W25",
+        "W26",
+        "T22"
+      ],
+      "state": "verified"
+    },
+    "R412": {
+      "stage": 4,
+      "title": "按冻结样本做农场与场地统计",
+      "clauses": [
+        "W06",
+        "W19",
+        "W27",
+        "W28",
+        "W29"
+      ],
+      "state": "verified"
+    },
+    "R413": {
+      "stage": 4,
+      "title": "把历史、重跑、恢复与分支分开",
+      "clauses": [
+        "D03",
+        "W20",
+        "W21",
+        "W22",
+        "W23",
+        "U13"
+      ],
+      "state": "verified"
+    },
+    "R414": {
+      "stage": 4,
+      "title": "把波形、统计、三维视图连到来源",
+      "clauses": [
+        "B07",
+        "T06",
+        "T23",
+        "T27",
+        "T28",
+        "U14",
+        "U20"
+      ],
+      "state": "verified"
+    },
+    "R415": {
+      "stage": 4,
+      "title": "用原规格贯通一次修复与复验",
+      "clauses": [
+        "B01",
+        "B06",
+        "B07",
+        "U03",
+        "U18",
+        "U24"
+      ],
+      "state": "verified"
+    },
+    "R501": {
+      "stage": 5,
+      "title": "建立可回退的三维放置",
+      "clauses": [
+        "L28",
+        "P01",
+        "P02",
+        "P03",
+        "P15",
+        "P16",
+        "P20"
+      ],
+      "state": "verified"
+    },
+    "R502": {
+      "stage": 5,
+      "title": "按介质规划连接与走线",
+      "clauses": [
+        "L21",
+        "L22",
+        "L29",
+        "P03",
+        "P21",
+        "P22",
+        "S19"
+      ],
+      "state": "verified"
+    },
+    "R503": {
+      "stage": 5,
+      "title": "从最终方块独立重建网络",
+      "clauses": [
+        "L19",
+        "L20",
+        "P18",
+        "P19",
+        "P23"
+      ],
+      "state": "verified"
+    },
+    "R504": {
+      "stage": 5,
+      "title": "区分搜索结局并校准实际成本",
+      "clauses": [
+        "P25",
+        "P26",
+        "P27",
+        "U10",
+        "U25"
+      ],
+      "state": "verified"
+    },
+    "R505": {
+      "stage": 5,
+      "title": "先验硬条件再比较多目标",
+      "clauses": [
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "W16",
+        "W28"
+      ],
+      "state": "verified"
+    },
+    "R506": {
+      "stage": 5,
+      "title": "让实测故障触发局部重布",
+      "clauses": [
+        "P18",
+        "P24",
+        "P29",
+        "U22"
+      ],
+      "state": "verified"
+    },
+    "R507": {
+      "stage": 5,
+      "title": "按依赖做增量重算并与全量对照",
+      "clauses": [
+        "P17",
+        "P28",
+        "P30",
+        "U15"
+      ],
+      "state": "verified"
+    },
+    "R601": {
+      "stage": 6,
+      "title": "绑定投影、挂载和部署修订",
+      "clauses": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "P10",
+        "P13",
+        "S09"
+      ],
+      "state": "verified"
+    },
+    "R602": {
+      "stage": 6,
+      "title": "在游戏里查逐格差异和材料",
+      "clauses": [
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "state": "verified"
+    },
+    "R603": {
+      "stage": 6,
+      "title": "生成可演练的施工依赖",
+      "clauses": [
+        "C14",
+        "C15"
+      ],
+      "state": "verified"
+    },
+    "R604": {
+      "stage": 6,
+      "title": "逐步执行玩家授权和现场复核",
+      "clauses": [
+        "C20",
+        "C21",
+        "U16",
+        "U17"
+      ],
+      "state": "verified"
+    },
+    "R605": {
+      "stage": 6,
+      "title": "让并发施工共享目标与库存占用",
+      "clauses": [
+        "C12",
+        "C21",
+        "C22",
+        "C23",
+        "C24"
+      ],
+      "state": "verified"
+    },
+    "R606": {
+      "stage": 6,
+      "title": "补齐单边保存恢复与撤销",
+      "clauses": [
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "state": "verified"
+    },
+    "R607": {
+      "stage": 6,
+      "title": "按计划验收创造施工",
+      "clauses": [
+        "C16",
+        "C17",
+        "C26"
+      ],
+      "state": "verified"
+    },
+    "R608": {
+      "stage": 6,
+      "title": "落实生存辅助与自动建造",
+      "clauses": [
+        "C18",
+        "C19",
+        "C21",
+        "C26"
+      ],
+      "state": "verified"
+    },
+    "R609": {
+      "stage": 6,
+      "title": "验证建成物独立运行",
+      "clauses": [
+        "C26",
+        "C27"
+      ],
+      "state": "verified"
+    },
+    "R701": {
+      "stage": 7,
+      "title": "统一 MCP 操作与结果",
+      "clauses": [
+        "B04",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U20",
+        "U25"
+      ],
+      "state": "verified"
+    },
+    "R702": {
+      "stage": 7,
+      "title": "核对工具层的调试适配",
+      "clauses": [
+        "U09",
+        "U12",
+        "U13",
+        "U14",
+        "U16"
+      ],
+      "state": "verified"
+    },
+    "R703": {
+      "stage": 7,
+      "title": "提供独立 MCP 工具进程",
+      "clauses": [
+        "U09",
+        "U10",
+        "U15",
+        "U16",
+        "U17"
+      ],
+      "state": "verified"
+    },
+    "R704": {
+      "stage": 7,
+      "title": "交付能离开示例工程使用的标准库",
+      "clauses": [
+        "K05",
+        "K06",
+        "U11"
+      ],
+      "state": "verified"
+    },
+    "R705": {
+      "stage": 7,
+      "title": "隔离候选库和正式依赖",
+      "clauses": [
+        "K01",
+        "K02",
+        "K06",
+        "K07",
+        "U11",
+        "U15",
+        "U17"
+      ],
+      "state": "verified"
+    },
+    "R706": {
+      "stage": 7,
+      "title": "补齐两种外部格式的实际往返",
+      "clauses": [
+        "D07"
+      ],
+      "state": "verified"
+    },
+    "R707": {
+      "stage": 7,
+      "title": "异机离线交付原始工程",
+      "clauses": [
+        "D04",
+        "K03",
+        "K04",
+        "K07",
+        "K08"
+      ],
+      "state": "verified"
+    },
+    "R708": {
+      "stage": 7,
+      "title": "按真实目标诊断并限制补丁范围",
+      "clauses": [
+        "T28",
+        "U01",
+        "U15",
+        "U20",
+        "U21",
+        "U22",
+        "U23",
+        "U26"
+      ],
+      "state": "verified"
+    },
+    "R709": {
+      "stage": 7,
+      "title": "让修复沿用原来的全部验收",
+      "clauses": [
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U18",
+        "U19",
+        "U24",
+        "U25",
+        "U27"
+      ],
+      "state": "verified"
+    },
+    "R710": {
+      "stage": 7,
+      "title": "让外部调用方按明确输入完成修复和复测",
+      "clauses": [
+        "U01",
+        "U08",
+        "U16",
+        "U17",
+        "U21",
+        "U22",
+        "U23",
+        "U24"
+      ],
+      "state": "verified"
+    },
+    "R801": {
+      "stage": 8,
+      "title": "A01 语言与空间",
+      "clauses": [
+        "B06",
+        "F29",
+        "S03",
+        "S04",
+        "S14",
+        "P15"
+      ],
+      "state": "verified"
+    },
+    "R802": {
+      "stage": 8,
+      "title": "A02 延时与验收隔离",
+      "clauses": [
+        "B07",
+        "T23",
+        "U06",
+        "U18"
+      ],
+      "state": "verified"
+    },
+    "R803": {
+      "stage": 8,
+      "title": "A03 逻辑与状态",
+      "clauses": [
+        "L07",
+        "L10",
+        "L26",
+        "T02"
+      ],
+      "state": "verified"
+    },
+    "R804": {
+      "stage": 8,
+      "title": "A04 三维重布",
+      "clauses": [
+        "P20",
+        "P23",
+        "P24",
+        "P27",
+        "P30"
+      ],
+      "state": "verified"
+    },
+    "R805": {
+      "stage": 8,
+      "title": "A05 物流与农场",
+      "clauses": [
+        "W05",
+        "W06",
+        "W24",
+        "W25",
+        "W28"
+      ],
+      "state": "verified"
+    },
+    "R806": {
+      "stage": 8,
+      "title": "A06 恢复与跨维度",
+      "clauses": [
+        "S23",
+        "W18",
+        "W21",
+        "W22",
+        "W23"
+      ],
+      "state": "verified"
+    },
+    "R807": {
+      "stage": 8,
+      "title": "A07 多人施工",
+      "clauses": [
+        "C18",
+        "C19",
+        "C22",
+        "C23",
+        "C24"
+      ],
+      "state": "verified"
+    },
+    "R808": {
+      "stage": 8,
+      "title": "A08 原版独立使用",
+      "clauses": [
+        "C27"
+      ],
+      "state": "verified"
+    },
+    "R809": {
+      "stage": 8,
+      "title": "A09 MCP 与 RSL 操作",
+      "clauses": [
+        "U01",
+        "U08",
+        "U09",
+        "U18",
+        "U24"
+      ],
+      "state": "verified"
+    },
+    "R810": {
+      "stage": 8,
+      "title": "A10 本地复用",
+      "clauses": [
+        "D04",
+        "D07",
+        "K05",
+        "K07",
+        "K08"
+      ],
+      "state": "verified"
+    },
+    "R811": {
+      "stage": 8,
+      "title": "复核完整首版及四项校准",
+      "clauses": [
+        "B03",
+        "B05",
+        "P26",
+        "W19",
+        "W22"
+      ],
+      "state": "verified"
+    }
+  },
+  "portal": {
+    "runId": "run-238d496c-d58d-4931-8bf8-f40abaefb2e5",
+    "items": [
+      {
+        "uuid": "9407c0ac-ae71-4957-a899-79b4e5ddb1f8",
+        "item": "minecraft:emerald",
+        "count": 3,
+        "selected": {
+          "x": -12,
+          "y": 101,
+          "z": -13
+        },
+        "injected": 4,
+        "arrived": 6,
+        "before": {
+          "uuid": "9407c0ac-ae71-4957-a899-79b4e5ddb1f8",
+          "dimension": "minecraft:overworld",
+          "point": [
+            -12.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -13,
+            "y": 101,
+            "z": -13
+          }
+        },
+        "after": {
+          "uuid": "9407c0ac-ae71-4957-a899-79b4e5ddb1f8",
+          "dimension": "minecraft:the_nether",
+          "point": [
+            -12.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -13,
+            "y": 101,
+            "z": -13
+          }
+        }
+      },
+      {
+        "uuid": "88a3fa7d-ff91-4fcf-8297-2e4431ee6b43",
+        "item": "minecraft:redstone",
+        "count": 5,
+        "selected": {
+          "x": -13,
+          "y": 101,
+          "z": -13
+        },
+        "injected": 382,
+        "arrived": 384,
+        "before": {
+          "uuid": "88a3fa7d-ff91-4fcf-8297-2e4431ee6b43",
+          "dimension": "minecraft:the_nether",
+          "point": [
+            -11.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -12,
+            "y": 101,
+            "z": -13
+          }
+        },
+        "after": {
+          "uuid": "88a3fa7d-ff91-4fcf-8297-2e4431ee6b43",
+          "dimension": "minecraft:overworld",
+          "point": [
+            -11.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -12,
+            "y": 101,
+            "z": -13
+          }
+        }
+      },
+      {
+        "uuid": "812c9def-5530-49ad-9423-08b8c622282d",
+        "item": "minecraft:quartz",
+        "count": 7,
+        "selected": {
+          "x": -12,
+          "y": 101,
+          "z": -13
+        },
+        "injected": 382,
+        "arrived": 384,
+        "before": {
+          "uuid": "812c9def-5530-49ad-9423-08b8c622282d",
+          "dimension": "minecraft:overworld",
+          "point": [
+            -11.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -12,
+            "y": 101,
+            "z": -13
+          }
+        },
+        "after": {
+          "uuid": "812c9def-5530-49ad-9423-08b8c622282d",
+          "dimension": "minecraft:the_nether",
+          "point": [
+            -11.5,
+            101.0,
+            -12.5
+          ],
+          "world": {
+            "x": -12,
+            "y": 101,
+            "z": -13
+          }
+        }
+      }
+    ]
+  },
+  "groups": {
+    "accounting": {
+      "rootJobId": "job-78fb816a-0385-4fb1-8fba-94b861c6e8f6",
+      "advancedGt": 312,
+      "nativeRuns": 14,
+      "groupMembers": 9,
+      "separateDiagnostics": 4,
+      "restores": 1,
+      "acceptedMemberSlots": 3,
+      "freshRunsFromReview": 0
+    },
+    "sampleRuns": [
+      "run-2094f6a4-a8b8-4440-9142-8cc42d127834",
+      "run-6fe3d67c-4fcd-453c-8a5a-c51e83287b8b",
+      "run-691e8ad6-992a-4996-97c2-2dedff8a72e7",
+      "run-b14f2568-15e8-462e-a8b6-59442d838744",
+      "run-b7d4ed95-2186-433e-97e8-d5210d4b11e7",
+      "run-6b5dd405-7094-4782-8db0-b93ba1d25e45",
+      "run-455ca20d-497c-4846-afa8-dcf9011b6813",
+      "run-f9fd41e6-4115-4ca4-8fe0-389d1c136478",
+      "run-9c06a27c-a07f-43c2-9dbc-2224c2d83343"
+    ],
+    "specId": "spec-9b1cd2aa-8a9f-3e20-a42a-31beece893a9",
+    "groupRuns": [
+      "run-2046b873-9a89-4ed8-b389-c66def99ffcf",
+      "run-9836bf16-9514-476f-898c-707b2b6250a7",
+      "run-60fa31a9-0f7e-4d02-8443-39db032f7c2a"
+    ],
+    "statuses": [
+      "FAIL",
+      "FAIL",
+      "PASS"
+    ]
+  },
+  "exchange": {
+    "guest": "Linux rsl-offline 7.3.9-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-15 07:12:22 x86_64 Linux",
+    "candidateId": "candidate-351f0bfb-b37c-4bed-a6c0-76ee2944168a",
+    "specId": "spec-30c665a4-bc49-338e-964c-f3c633190cf0",
+    "referenceRun": "run-7edd52b0-d342-4379-a6f0-8a24f7064f59",
+    "recompiledCells": 56,
+    "runs": [
+      {
+        "selector": "by-spec",
+        "runId": "run-32262cde-4e36-4986-a0b6-5b0bd2cc12d3",
+        "status": "PASS",
+        "assertions": 3,
+        "edges": {
+          "default/response/firstRise": 10
+        },
+        "advancedGt": 45,
+        "trials": [
+          {
+            "id": "default",
+            "samples": 92,
+            "events": 15,
+            "nativeT0": 5714,
+            "referenceT0": 4080
+          }
+        ],
+        "gameTest": "by-spec/run-32262cde-4e36-4986-a0b6-5b0bd2cc12d3/gametest.xml",
+        "sameSamples": true,
+        "sameRelativeEvents": true
+      },
+      {
+        "selector": "by-run",
+        "runId": "run-ab445340-5074-4a2d-99b6-e6933e078de6",
+        "status": "PASS",
+        "assertions": 3,
+        "edges": {
+          "default/response/firstRise": 10
+        },
+        "advancedGt": 45,
+        "trials": [
+          {
+            "id": "default",
+            "samples": 92,
+            "events": 15,
+            "nativeT0": 8262,
+            "referenceT0": 4080
+          }
+        ],
+        "gameTest": "by-run/run-ab445340-5074-4a2d-99b6-e6933e078de6/gametest.xml",
+        "sameSamples": true,
+        "sameRelativeEvents": true
+      }
+    ]
+  },
+  "projection": {
+    "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+    "runId": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "world": {
+      "x": 3,
+      "y": 81,
+      "z": 2
+    },
+    "upstreamWorld": {
+      "x": 2,
+      "y": 81,
+      "z": 2
+    },
+    "upstreamSource": {
+      "file": "src/twin.rsl",
+      "line": 27,
+      "column": 23,
+      "start": 733,
+      "end": 736,
+      "path": "b.tail",
+      "reason": "delay",
+      "chain": [
+        "b.tail",
+        "b.tail @ src/twin.rsl:27:11",
+        "b.tail @ src/twin.rsl:27:23",
+        "b.tail @ src/twin.rsl:20:17",
+        "b.path.tail @ src/twin.rsl:20:11",
+        "b.tail @ src/twin.rsl:27:23",
+        "b.path @ src/twin.rsl:15:50"
+      ]
+    }
+  },
+  "deliveries": [
+    {
+      "runId": "run-90bf9f0b-7fd8-4fa0-9ee1-b727779a1884",
+      "status": "PASS",
+      "initial": 16,
+      "net": 8,
+      "generated": 8,
+      "intake": 24,
+      "firstDelivery": {
+        "minimum": 8,
+        "maximum": 8
+      }
+    },
+    {
+      "runId": "run-dc14a47f-b578-4954-af69-1e82492707fd",
+      "status": "INCONCLUSIVE",
+      "initial": 16,
+      "net": 8,
+      "generated": 8,
+      "intake": 8,
+      "firstDelivery": {
+        "minimum": 0,
+        "maximum": 8
+      }
+    }
+  ],
+  "compilation": {
+    "nativeInputs": 62,
+    "projectCount": 33,
+    "invalid": 13,
+    "logic": {
+      "ERROR": 55,
+      "STATIC_OK": 27,
+      "IR_OK": 3
+    },
+    "logicDifferences": [
+      [
+        "Insufficient",
+        "detail"
+      ]
+    ],
+    "poses": 96,
+    "cells": 384,
+    "spaceInputs": 175
+  },
+  "routeFinal": {
+    "job": "job-f4db4daa-6028-4086-8ce3-0434cd0db733",
+    "spec": "spec-4432d631-5948-3791-866d-944b69145c4c",
+    "before": {
+      "runId": "run-644a3c07-b98d-48b7-8085-2f1ffffb1414",
+      "specId": "spec-4432d631-5948-3791-866d-944b69145c4c",
+      "portSamples": 10368,
+      "wireSamples": 18920,
+      "assertions": 576,
+      "failedAssertions": 18,
+      "result": "FAIL"
+    },
+    "after": {
+      "runId": "run-802eb167-e89e-46d9-af8e-d2fefdd4a29b",
+      "specId": "spec-4432d631-5948-3791-866d-944b69145c4c",
+      "portSamples": 10368,
+      "wireSamples": 12840,
+      "assertions": 576,
+      "failedAssertions": 0,
+      "result": "PASS"
+    },
+    "changedCells": 22,
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 72314,
+      "counts": {
+        "ITERATION": 1,
+        "PREPARATION": 35,
+        "PHYSICAL": 1367,
+        "VERIFY": 1152,
+        "WIDEN": 8,
+        "SIMULATION": 1152,
+        "PLACEMENT": 128,
+        "REPAIR": 1,
+        "EXPANSION": 65737,
+        "CANDIDATE": 2,
+        "REGION": 2734
+      },
+      "action": "independent physical alternative",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4927686,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    }
+  },
+  "historyFinal": {
+    "parent": "run-729f0f49-21d4-4488-a870-c68766d89d24",
+    "at": 2,
+    "phase": "pre",
+    "children": [
+      {
+        "case": "restore",
+        "runId": "run-331d5959-ce82-4c84-9dc6-9790727fe91e",
+        "level": "L3",
+        "status": "PASS",
+        "samePrefix": true,
+        "sameTrace": true,
+        "applied": true,
+        "reason": null,
+        "firstDifference": null
+      },
+      {
+        "case": "branch",
+        "runId": "run-3dd72f17-ed2b-47ad-ac06-fc5b71850be2",
+        "level": "L3",
+        "status": "FAIL",
+        "samePrefix": true,
+        "sameTrace": false,
+        "applied": true,
+        "reason": null,
+        "firstDifference": {
+          "trial": "default",
+          "path": "trials/default/events/8",
+          "gt": 2,
+          "phase": "action",
+          "expected": {
+            "seq": 9,
+            "gt": 2,
+            "phase": "action",
+            "stage": "timeline",
+            "kind": "drive",
+            "dimension": "minecraft:overworld",
+            "actionSeq": 4,
+            "world": {
+              "x": -44,
+              "y": 92,
+              "z": 38
+            },
+            "part": "main",
+            "block": "minecraft:air",
+            "port": "two",
+            "before": 15,
+            "after": 0,
+            "beforeValues": {
+              "north.send": 15,
+              "north.lamp": 0,
+              "south.send": 15,
+              "south.lamp": 0,
+              "one": 15,
+              "two": 15,
+              "northLamp": 0,
+              "southLamp": 0
+            },
+            "afterValues": {
+              "north.send": 15,
+              "north.lamp": 0,
+              "south.send": 15,
+              "south.lamp": 0,
+              "one": 15,
+              "two": 15,
+              "northLamp": 0,
+              "southLamp": 0
+            },
+            "samplePhase": "post"
+          },
+          "observed": {
+            "seq": 9,
+            "gt": 2,
+            "phase": "action",
+            "stage": "timeline",
+            "kind": "drive",
+            "dimension": "minecraft:overworld",
+            "actionSeq": 4,
+            "world": {
+              "x": -44,
+              "y": 92,
+              "z": 38
+            },
+            "part": "main",
+            "block": "minecraft:redstone_block",
+            "port": "two",
+            "before": 15,
+            "after": 15,
+            "beforeValues": {
+              "north.send": 15,
+              "north.lamp": 0,
+              "south.send": 15,
+              "south.lamp": 0,
+              "one": 15,
+              "two": 15,
+              "northLamp": 0,
+              "southLamp": 0
+            },
+            "afterValues": {
+              "north.send": 15,
+              "north.lamp": 0,
+              "south.send": 15,
+              "south.lamp": 0,
+              "one": 15,
+              "two": 15,
+              "northLamp": 0,
+              "southLamp": 0
+            },
+            "samplePhase": "post"
+          }
+        }
+      },
+      {
+        "case": "missing",
+        "runId": "run-35cfa556-6df2-46ef-9740-a53020503aa6",
+        "level": "L2",
+        "status": "PASS",
+        "samePrefix": true,
+        "sameTrace": true,
+        "applied": false,
+        "reason": "SNAPSHOT_GAP java.io.IOException: blockTicks",
+        "firstDifference": null
+      }
+    ]
+  },
+  "construction": {
+    "actors": {
+      "client": null,
+      "connections": "Netty EmbeddedChannel PLAY",
+      "server": "GameTest ServerPlayer",
+      "vanilla": "GameTest Survival UseItemOn",
+      "humanPlayers": 0
+    },
+    "connected": 2,
+    "sessions": 3,
+    "commands": 47,
+    "vanilla": {
+      "worldId": "world-5ac8c84c-2881-4b7c-bd9c-ec6c6261664d",
+      "deployments": {
+        "adder": "223f05f1-0d72-4462-bf73-ae033d14c9ff",
+        "counter": "81857657-de0a-4ce3-a975-166a0e6f3e0a"
+      },
+      "clicks": 56,
+      "checks": 162,
+      "machineCells": 416,
+      "restoredStates": 427
+    }
+  },
+  "independent": {
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runs": [
+      "run-7644e383-cc9f-4991-a698-bf174177025c",
+      "run-797a749f-3558-4c59-8c86-ff33c780ecad",
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "run-05b4f109-db29-4820-adb3-54117a020433",
+      "run-8e0d4f18-e42f-4d21-bca3-39a81fa92a3b"
+    ]
+  },
+  "tools": {
+    "replacementSpec": "spec-ef23fbf4-8ef4-3993-97f2-faf055044e66",
+    "sharedRoot": "job-ff1b9242-ff79-4e2e-a4db-6dbe35541038",
+    "retestMembers": 20,
+    "retestGroups": 10,
+    "callers": [
+      "cli",
+      "java",
+      "sdk",
+      "mcp"
+    ],
+    "frozen": "spec-7a4a0625-97f1-3972-bebe-0f470f6bc238",
+    "new": "spec-55651eb3-6b70-3030-9571-bd1e9de1a0ef",
+    "deployment": "ac7079ea-234c-49b1-abdd-ec606ca97844",
+    "committed": 1
+  },
+  "deliveriesFinal": [
+    {
+      "runId": "run-bc059659-a7c3-413e-a796-901f99e57d14",
+      "status": "PASS",
+      "initial": 16,
+      "net": 8,
+      "generated": 8,
+      "intake": 24,
+      "firstDelivery": {
+        "minimum": 8,
+        "maximum": 8
+      }
+    },
+    {
+      "runId": "run-dba849d4-b14c-43d7-99c3-1245cc25ba4f",
+      "status": "INCONCLUSIVE",
+      "initial": 16,
+      "net": 8,
+      "generated": 8,
+      "intake": 8,
+      "firstDelivery": {
+        "minimum": 0,
+        "maximum": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+## copy
+let a = [[1,2],[3,4]]
+var b = a
+b[0][0] = 9
+self[a[0][0],0,b[0][0]] = mc.glass
+## copyMulti
+let a = [[1,2],[3,4]]
+var b = a
+b[0,0] = 9
+self[a[0,0],0,b[0,0]] = mc.glass
+## letWrite
+let a = [1,2]
+a[0] = 2
+self[0,0,0] = mc.stone
+## handleCopy
+let a = [Plate()]
+var b = a
+place a[0] as x at (3,0,0)
+override b[0][0,0,0] = mc.glass
+## handleRecord
+let a = Box(Plate(),1)
+var b = a
+b.n = 9
+place b.h as x at (a.n,0,b.n)
+override a.h[0,0,0] = mc.glass
+## same
+let a = Plate()
+let b = a
+let c = Plate()
+if a == b && a != c { self[4,0,0] = mc.glass }
+place b at (0,0,0)
+place c at (2,0,0)
+## twice
+let h = Plate()
+let list = array(2,h)
+for i in 0..<2 { place list[i] at (i,0,0) }
+## skipConstruction
+let h = true ? Plate(2) : Plate(1 div 0)
+place h at (0,0,0)
+## shadow
+var n = 1
+if true { let n = n + 1
+    place Plate(n) as p at (0,0,0) }
+self[0,0,n] = mc.glass
+## prior
+let box = Chest()
+inventory box[0,0,0] { slot[0] = stack(mc.stone, 1) }
+place Store(box) as s at (10,0,0)
+## staleAlias
+let box = Chest()
+place Store(box) as s at (10,0,0)
+inventory box[0,0,0] { slot[0] = stack(mc.stone, 1) }
+## staleSelf
+let box = Chest()
+place Store(box) as s at (10,0,0)
+inventory self[12,0,0] { slot[0] = stack(mc.stone, 1) }
+## staleRegion
+let box = Chest()
+let address = box[0,0,0]
+place Store(box) as s at (10,0,0)
+override address = mc.glass
+## readOnly
+let a = Plate()
+let b: readonly Instance<Plate> = a
+place a as x at (3,0,0)
+override b[0,0,0] = mc.glass
+## readOnlyPlace
+let a = Plate()
+let b: readonly Instance<Plate> = a
+place b as x at (3,0,0)
+override a[0,0,0] = mc.glass
+## readOnlyRegion
+let a = Plate()
+let b: readonly Instance<Plate> = a
+place a as x at (3,0,0)
+let r = b[0,1,0]
+let whole = r.union(r)
+fill whole with mc.glass
+## readOnlyParameter
+place View(Chest()) as v at (0,0,0)
+## definition
+let def = Plate
+place Factory(def) as factory at (4,0,0)
+## wrongDefinition
+place Factory(Plate()) as factory at (4,0,0)
+## wrongInstance
+place Store(Chest) as factory at (4,0,0)
+## differentWidths
+let a = [Counter(2), Counter(4)]
+for i in 0..<2 { place a[i] at (0,0,i) }
+## correctWidth
+let a: Instance<Counter<2>> = Counter(2)
+place a at (0,0,0)
+expose a.out as top
+## exposedSlice
+let a = Counter(4)
+place a at (0,0,0)
+expose a.out[3..=2 step -1] as slice
+expose a.out[1] as single
+## readonlyRegionTyped
+place Plate() as pad at (2,0,0)
+let r: readonly Region = pad[0,1,0]
+fill r with mc.glass
+## shadowMutable
+var x = 1
+if true { x = x + 4
+    let x = x + 2
+    self[x,0,0] = mc.glass }
+self[x,1,0] = mc.glass
+## shadowHandle
+place Plate() as pad at (0,0,0)
+if true { place Plate() as pad at (1,0,0)
+    override pad[0,0,0] = mc.glass }
+override pad[0,0,0] = mc.gold_block
+## localLeak
+if true { place Plate() as pad at (1,0,0) }
+override pad[0,0,0] = mc.glass
+## oldArea
+let h = Plate()
+let address = h[0,0,0]
+place h as pad at (5,0,0)
+override address = mc.glass
+## aliasNewArea
+let a = Plate()
+let b = a
+place a as p at (5,0,0)
+let r = b[0,0,0]
+override r = mc.glass
+## capturedInitializer
+var x = 3
+let pad = Plate()
+pad[x,0,0] = mc.glass
+x = 6
+place pad at (10,0,0)
+## needSupport
+self[0,0,0] = mc.glass
+## badSupport
+self[0,0,0] = block(mc.glass, impossible = true)
+## sameCross
+place Plate() as p at (0,0,0)
+self[0,0,0] = mc.stone policy sameOnly
+## missingArgument
+place Counter() as c at (0,0,0)
+## reversed
+let rows = array(3,i => Plate(i+1))
+for i in 2..=0 step -1 { place rows[i] at (0,0,i) }
+## captured
+var n = 2
+let a = Plate(n)
+n = 4
+place a at (0,0,0)
+## publicHandle
+let chest = Chest()
+place Shared(chest) as s at (10,0,0)
+inventory s.visible[0,0,0] { slot[0] = stack(mc.stone,1) }
+## publicOld
+let chest = Chest()
+place Shared(chest) as s at (10,0,0)
+inventory chest[0,0,0] { slot[0] = stack(mc.stone,1) }
+## publicReadonly
+let chest = Chest()
+place Restricted(chest) as s at (10,0,0)
+inventory s.visible[0,0,0] { slot[0] = stack(mc.stone,1) }
+## publicReadonlyOld
+let chest = Chest()
+place Restricted(chest) as s at (10,0,0)
+inventory chest[0,0,0] { slot[0] = stack(mc.stone,1) }
+## nestedStructure
+place VisiblePad() as host at (10,0,0)
+override host.pad[0,0,0] = mc.glass
+## wrapperWidth
+let rows = [Wrapper(2), Wrapper(3)]
+for i in 0..<2 { place rows[i] at (0,0,i) }
+## wrapperDelays
+let rows = [Wrapper(2), Wrapper(2,4rt)]
+for i in 0..<2 { place rows[i] at (0,0,i) }
+expose rows[1].q as top
+## readPublicRegion
+place Platform() as plat at (10,0,0)
+override plat.deck = mc.glass
+## escapePublicRegion
+place Platform() as plat at (10,0,0)
+let zone=plat.deck.inflate(1)
+override zone = mc.glass
+## illegalPublicRegion
+place BadPublic() as frame at (10,0,0)
+## stalePublicName
+let chest = Chest()
+place Shared(chest) as s at (10,0,0)
+inventory s.hidden[0,0,0] { slot[0] = stack(mc.stone,1) }
+## mapOrder
+var m = Map((3,30),(1,10),(2,20))
+m[1] = 100
+m = remove(m,3)
+m = put(m,3,30)
+var i = 0
+for k in m {
+    self[i,0,k] = mc.glass
+    m = remove(m,k)
+    i = i+1
+}
+## setOrder
+var s = Set(3,1,2,3)
+s = insert(remove(s,3),3)
+var i = 0
+for k in s {
+    self[i,0,k] = mc.glass
+    s = remove(s,k)
+    i = i+1
+}
+## mapHandles
+let pieces = Map((3,Plate(3)),(1,Plate(1)),(2,Plate(2)))
+for k in pieces { place pieces[k] at (0,0,k) }
+## requireCapture
+var n = 1
+require n == 1
+n = 2
+self[n,0,0] = mc.glass
+## requireFalse
+require false
+self[1,0,0] = mc.glass

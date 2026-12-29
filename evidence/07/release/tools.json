@@ -1,0 +1,1434 @@
+[
+  {
+    "name": "project_inspect",
+    "description": "Read project entry points, modules and dependency versions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "library_search",
+    "description": "Find compatible components. Apply hard constraints before ranking labels and interfaces.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "semantic": {
+          "type": "boolean",
+          "description": "Opt in to local embedding ranking after hard filters, with lexical fallback"
+        },
+        "query": {
+          "type": "string",
+          "description": "Search text"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Desired labels",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string",
+          "description": "Target game version"
+        },
+        "interfaces": {
+          "type": "array",
+          "description": "Required interfaces",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxVolume": {
+          "type": "integer",
+          "description": "Maximum component volume in cells"
+        },
+        "kind": {
+          "type": "string",
+          "description": "Required component kind"
+        },
+        "tier": {
+          "type": "string",
+          "description": "Required library tier"
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Required operating conditions",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shape": {
+          "type": "string",
+          "description": "Required component shape"
+        },
+        "maxWidth": {
+          "type": "integer",
+          "description": "Maximum width in cells"
+        },
+        "maxHeight": {
+          "type": "integer",
+          "description": "Maximum height in cells"
+        },
+        "maxDepth": {
+          "type": "integer",
+          "description": "Maximum depth in cells"
+        },
+        "maxDelayGt": {
+          "type": "integer",
+          "description": "Maximum delay in game ticks"
+        },
+        "interfaceVersion": {
+          "type": "string",
+          "description": "Required interface version"
+        },
+        "packageVersion": {
+          "type": "string",
+          "description": "Required package version"
+        },
+        "includeCandidates": {
+          "type": "boolean",
+          "description": "Include unpromoted candidates, excluded by default"
+        },
+        "candidates": {
+          "type": "boolean",
+          "description": "Legacy alias for includeCandidates"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "library_compare",
+    "description": "Compare interfaces, timing, materials and verification of selected library components.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "names": {
+          "type": "array",
+          "description": "Component names to compare",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "names"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "design_check",
+    "description": "Check RSL source and return diagnostics with source locations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "source": {
+          "type": "string",
+          "description": "Local .rsl source path"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "design_compile",
+    "description": "Compile a selected declaration into a physical candidate and write the blueprint.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "out": {
+          "type": "string",
+          "description": "New output folder or .rsbp file"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "design_optimize",
+    "description": "Start an optimization job with shared search limits and objectives. Use job_events to follow it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        },
+        "variants": {
+          "type": "array",
+          "description": "One set of entry arguments per candidate",
+          "items": {
+            "type": "object"
+          }
+        },
+        "objectives": {
+          "type": "array",
+          "description": "Priority ordered objectives",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sim_run",
+    "description": "Run a test against the given candidate. With report, verify the existing observations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "offline": {
+          "type": "boolean",
+          "description": "Run the local simulator offline"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "results": {
+          "type": "string",
+          "description": "Directory for new simulation runs"
+        },
+        "debug": {
+          "type": "object",
+          "description": "Enable live simulation controls. Match breakpoints against native event fields.",
+          "properties": {
+            "speed": {
+              "type": "number"
+            },
+            "paused": {
+              "type": "boolean"
+            },
+            "breakpoints": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sim_batch",
+    "description": "Run independent simulation cases on a selected blueprint and retain completed cases.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "offline": {
+          "type": "boolean",
+          "description": "Run the local simulator offline"
+        },
+        "results": {
+          "type": "string",
+          "description": "Directory for new simulation runs"
+        },
+        "cases": {
+          "type": "array",
+          "description": "Trial selection, inputs and environment per case",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sim_branch",
+    "description": "Branch a saved simulation at a tick boundary with replacement inputs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "description": "Parent run directory, report path or run identifier"
+        },
+        "at": {
+          "type": "integer",
+          "description": "Pre-action boundary in game ticks"
+        },
+        "inputs": {
+          "type": "array",
+          "description": "Branch input events",
+          "items": {
+            "type": "object"
+          }
+        },
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "offline": {
+          "type": "boolean",
+          "description": "Run the local simulator offline"
+        },
+        "trial": {
+          "type": "string",
+          "description": "Selected parent trial"
+        },
+        "environment": {
+          "type": "object",
+          "description": "Environment overrides for this diagnostic run"
+        }
+      },
+      "required": [
+        "runId",
+        "at",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "design_query",
+    "description": "Read a candidate, its ports and, when supplied, the matching report and diagnostics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "instance": {
+          "type": "string",
+          "description": "Nested instance path, for example b.path.bed"
+        },
+        "port": {
+          "type": "string",
+          "description": "Exposed port name, for example outB"
+        }
+      },
+      "required": [
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "trace_read",
+    "description": "Read a time window of recorded port activity from a simulation report.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "report": {
+          "type": "string",
+          "description": "Simulation report path"
+        },
+        "port": {
+          "type": "string",
+          "description": "Exposed port name, for example outB"
+        },
+        "from": {
+          "type": "integer",
+          "description": "First game tick"
+        },
+        "to": {
+          "type": "integer",
+          "description": "Last game tick"
+        },
+        "trial": {
+          "type": "string",
+          "description": "Trial identifier"
+        },
+        "offset": {
+          "type": "integer",
+          "description": "Sample offset from the previous next field"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of boundary samples"
+        }
+      },
+      "required": [
+        "report"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "source_locate",
+    "description": "Trace a blueprint cell or port back to instance and source locations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "instance": {
+          "type": "string",
+          "description": "Nested instance path, for example b.path.bed"
+        },
+        "pos": {
+          "description": "Instance-local x,y,z cell, or machine-local without instance",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "port": {
+          "type": "string",
+          "description": "Exposed port name, for example outB"
+        },
+        "partId": {
+          "type": "string",
+          "description": "Physical partition when querying machine coordinates"
+        }
+      },
+      "required": [
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "design_patch",
+    "description": "Apply authorized edits to the exact source revision. Return the new revision and affected objects.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "baseRevision": {
+          "type": "string",
+          "description": "Expected source revision"
+        },
+        "changes": {
+          "type": "array",
+          "description": "Approved argument edits",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Instance argument, e.g. b.tail"
+              },
+              "before": {
+                "type": "string",
+                "description": "Expected current literal, e.g. 3rt"
+              },
+              "value": {
+                "type": "string",
+                "description": "Replacement RSL literal, e.g. 2rt"
+              }
+            },
+            "required": [
+              "path",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "out": {
+          "type": "string",
+          "description": "New output folder or .rsbp file"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        }
+      },
+      "required": [
+        "baseRevision",
+        "changes",
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "candidate_save",
+    "description": "Save a selected candidate and its associated verification report.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "name": {
+          "type": "string",
+          "description": "Candidate label"
+        },
+        "version": {
+          "type": "string",
+          "description": "Candidate package version"
+        }
+      },
+      "required": [
+        "blueprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_snapshot",
+    "description": "Read the project assistant state, candidates, diagnostics and edit permissions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "target": {
+          "type": "string",
+          "description": "Assistant goal or qualified target name"
+        },
+        "backend": {
+          "type": "string",
+          "description": "Configured model backend, off by default"
+        },
+        "query": {
+          "type": "string",
+          "description": "Component search text"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Selected .rsbp file"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_search",
+    "description": "Find project components and update the assistant's selection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "target": {
+          "type": "string",
+          "description": "Assistant goal or qualified target name"
+        },
+        "backend": {
+          "type": "string",
+          "description": "Configured model backend, off by default"
+        },
+        "query": {
+          "type": "string",
+          "description": "Component search text"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Selected .rsbp file"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_generate",
+    "description": "Compile a candidate and run the selected test if supplied.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "target": {
+          "type": "string",
+          "description": "Assistant goal or qualified target name"
+        },
+        "backend": {
+          "type": "string",
+          "description": "Configured model backend, off by default"
+        },
+        "query": {
+          "type": "string",
+          "description": "Component search text"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Selected .rsbp file"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_locate",
+    "description": "Recheck the selected report and save the failing port, location and trace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "target": {
+          "type": "string",
+          "description": "Assistant goal or qualified target name"
+        },
+        "backend": {
+          "type": "string",
+          "description": "Configured model backend, off by default"
+        },
+        "query": {
+          "type": "string",
+          "description": "Component search text"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Selected .rsbp file"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_repair",
+    "description": "Reproduce a failure, try an authorized edit and verify a new candidate. An explicitly selected model backend may receive diagnostic data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "entry": {
+          "type": "string",
+          "description": "Qualified RSL declaration name"
+        },
+        "test": {
+          "type": "string",
+          "description": "Qualified testbench name"
+        },
+        "target": {
+          "type": "string",
+          "description": "Assistant goal or qualified target name"
+        },
+        "backend": {
+          "type": "string",
+          "description": "Configured model backend, off by default"
+        },
+        "query": {
+          "type": "string",
+          "description": "Component search text"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Selected .rsbp file"
+        },
+        "report": {
+          "type": "string",
+          "description": "Local simulation report path"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Entry arguments keyed by RSL parameter name"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "assistant_route_repair",
+    "description": "Reproduce an array fault, reroute an authorized network and verify from a fresh baseline. Returns a job.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "scene": {
+          "type": "string",
+          "description": "array16 or alternate16"
+        },
+        "authorizedNetworks": {
+          "type": "array",
+          "description": "Permitted subset of project routing grants",
+          "items": {
+            "type": "string"
+          }
+        },
+        "baseRevision": {
+          "type": "string",
+          "description": "Expected project revision"
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        }
+      },
+      "required": [
+        "project",
+        "blueprint",
+        "scene",
+        "authorizedNetworks"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "assistant_impl_repair",
+    "description": "Reproduce an observed failure and recheck authorized implementations of one instance. Returns a job.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Local RSL project directory"
+        },
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "report": {
+          "type": "string",
+          "description": "Original failure report path"
+        },
+        "instance": {
+          "type": "string",
+          "description": "Instance with explicit using"
+        },
+        "baseRevision": {
+          "type": "string",
+          "description": "Expected project revision"
+        },
+        "implementations": {
+          "type": "array",
+          "description": "Restrict the implementations allowed by the project",
+          "items": {
+            "type": "string"
+          }
+        },
+        "spec": {
+          "type": "string",
+          "description": "Path to the frozen acceptance specification"
+        },
+        "budget": {
+          "type": "object",
+          "description": "Shared work and simulation limits"
+        }
+      },
+      "required": [
+        "project",
+        "blueprint",
+        "report",
+        "instance",
+        "baseRevision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "projection_preview",
+    "description": "Preview a candidate at a placement without placing blocks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "placementId": {
+          "type": "string",
+          "description": "Deployment mapping identifier"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Local grantFile path for an authorized Minecraft session"
+        },
+        "name": {
+          "type": "string",
+          "description": "Deployment label"
+        },
+        "target": {
+          "description": "Instance-local x,y,z cell, or machine-local without instance",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Construction mode"
+        },
+        "up": {
+          "type": "string",
+          "description": "Up axis"
+        },
+        "forward": {
+          "type": "string",
+          "description": "Forward axis"
+        },
+        "mirror": {
+          "type": "string",
+          "description": "Local mirror axis"
+        }
+      },
+      "required": [
+        "blueprint",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "build_plan",
+    "description": "Prepare a construction plan and difference list for a placement.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "description": "Path to the selected .rsbp blueprint"
+        },
+        "placementId": {
+          "type": "string",
+          "description": "Deployment mapping identifier"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Local grantFile path for an authorized Minecraft session"
+        },
+        "name": {
+          "type": "string",
+          "description": "Deployment label"
+        },
+        "target": {
+          "description": "Instance-local x,y,z cell, or machine-local without instance",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Construction mode"
+        },
+        "up": {
+          "type": "string",
+          "description": "Up axis"
+        },
+        "forward": {
+          "type": "string",
+          "description": "Forward axis"
+        },
+        "mirror": {
+          "type": "string",
+          "description": "Local mirror axis"
+        }
+      },
+      "required": [
+        "blueprint",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "build_apply",
+    "description": "Execute an authorized build plan. Can consume items and change the current world.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "placementId": {
+          "type": "string",
+          "description": "Target deployment mapping"
+        },
+        "planRevision": {
+          "type": "string",
+          "description": "Approved build plan revision"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Local path to the authorized session grantFile"
+        },
+        "count": {
+          "type": "integer",
+          "description": "Number of approved steps to apply"
+        }
+      },
+      "required": [
+        "placementId",
+        "planRevision",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "build_resume",
+    "description": "Reconcile and resume a paused build. Can consume items and change the current world.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "placementId": {
+          "type": "string",
+          "description": "Target deployment mapping"
+        },
+        "planRevision": {
+          "type": "string",
+          "description": "Approved build plan revision"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Local path to the authorized session grantFile"
+        },
+        "count": {
+          "type": "integer",
+          "description": "Number of approved steps to apply"
+        }
+      },
+      "required": [
+        "placementId",
+        "planRevision",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "build_status",
+    "description": "Read the current state of an authorized placement and plan.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "placementId": {
+          "type": "string",
+          "description": "Target deployment mapping"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Local path to the session grantFile"
+        }
+      },
+      "required": [
+        "placementId",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_status",
+    "description": "Read a job's current state and counts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_events",
+    "description": "Read new progress events and a cursor for the next request.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        },
+        "after": {
+          "type": "integer",
+          "description": "Last acknowledged event sequence, initially 0"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_pause",
+    "description": "Request a cooperative pause at the next safe search boundary.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_resume",
+    "description": "Continue a paused job with its existing budget.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_cancel",
+    "description": "Request cancellation while preserving completed results.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "job_result",
+    "description": "Read completed items, final output or the job failure.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier returned by this running tools process"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  }
+]

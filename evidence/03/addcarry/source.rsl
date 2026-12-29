@@ -1,0 +1,18 @@
+module demo.addcarry
+component AddCarry {
+    input a: Signal<Bits<2>>
+    input b: Signal<Bits<2>>
+    output sum: Signal<Bits<2>>
+    output carry: Signal<Bits<1>>
+    output sat: Signal<Bits<2>>
+    output wrap: Signal<Bits<2>>
+    output wide: Signal<Bits<3>>
+    logic {
+        let pair = addCarry(a, b)
+        sum = pair[0]
+        carry = pair[1]
+        sat = addSaturate(a, b)
+        wrap = addWrap(a, b)
+        wide = a + b
+    }
+}

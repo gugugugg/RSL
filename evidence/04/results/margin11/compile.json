@@ -1,0 +1,465 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.crossbar.Array16",
+  "designId": "design-06e960b2-7214-333d-8c6c-aece51c89851",
+  "candidateId": "candidate-e9406495-71f2-4598-8449-d0396f09a7b0",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 43,
+        "y": 7,
+        "z": 43
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 43,
+        "y": 7,
+        "z": 43
+      }
+    }
+  ],
+  "cells": 1431,
+  "counts": {
+    "minecraft:redstone_wire": 674,
+    "minecraft:repeater": 32,
+    "minecraft:stone": 709
+  },
+  "ports": [
+    {
+      "name": "X0in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 11
+      },
+      "face": "-X",
+      "owner": "X0"
+    },
+    {
+      "name": "X0out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 11
+      },
+      "face": "+X",
+      "owner": "X0"
+    },
+    {
+      "name": "X1in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 14
+      },
+      "face": "-X",
+      "owner": "X1"
+    },
+    {
+      "name": "X1out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 14
+      },
+      "face": "+X",
+      "owner": "X1"
+    },
+    {
+      "name": "X2in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 17
+      },
+      "face": "-X",
+      "owner": "X2"
+    },
+    {
+      "name": "X2out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 17
+      },
+      "face": "+X",
+      "owner": "X2"
+    },
+    {
+      "name": "X3in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 20
+      },
+      "face": "-X",
+      "owner": "X3"
+    },
+    {
+      "name": "X3out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 20
+      },
+      "face": "+X",
+      "owner": "X3"
+    },
+    {
+      "name": "X4in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 23
+      },
+      "face": "-X",
+      "owner": "X4"
+    },
+    {
+      "name": "X4out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 23
+      },
+      "face": "+X",
+      "owner": "X4"
+    },
+    {
+      "name": "X5in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 26
+      },
+      "face": "-X",
+      "owner": "X5"
+    },
+    {
+      "name": "X5out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 26
+      },
+      "face": "+X",
+      "owner": "X5"
+    },
+    {
+      "name": "X6in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 29
+      },
+      "face": "-X",
+      "owner": "X6"
+    },
+    {
+      "name": "X6out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 29
+      },
+      "face": "+X",
+      "owner": "X6"
+    },
+    {
+      "name": "X7in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 32
+      },
+      "face": "-X",
+      "owner": "X7"
+    },
+    {
+      "name": "X7out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 43,
+        "y": 1,
+        "z": 32
+      },
+      "face": "+X",
+      "owner": "X7"
+    },
+    {
+      "name": "Z0in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 11,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z0"
+    },
+    {
+      "name": "Z0out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 11,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z0"
+    },
+    {
+      "name": "Z1in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z1"
+    },
+    {
+      "name": "Z1out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z1"
+    },
+    {
+      "name": "Z2in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z2"
+    },
+    {
+      "name": "Z2out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 17,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z2"
+    },
+    {
+      "name": "Z3in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z3"
+    },
+    {
+      "name": "Z3out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 20,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z3"
+    },
+    {
+      "name": "Z4in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 23,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z4"
+    },
+    {
+      "name": "Z4out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 23,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z4"
+    },
+    {
+      "name": "Z5in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 26,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z5"
+    },
+    {
+      "name": "Z5out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 26,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z5"
+    },
+    {
+      "name": "Z6in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 29,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z6"
+    },
+    {
+      "name": "Z6out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 29,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z6"
+    },
+    {
+      "name": "Z7in",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 32,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Z7"
+    },
+    {
+      "name": "Z7out",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 32,
+        "y": 1,
+        "z": 43
+      },
+      "face": "+Z",
+      "owner": "Z7"
+    }
+  ],
+  "tests": [],
+  "unchecked": []
+}

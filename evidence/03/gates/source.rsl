@@ -1,0 +1,15 @@
+module demo.gates
+
+component Gates {
+    input a: Signal<Bits<1>>
+    input b: Signal<Bits<1>>
+    input sel: Signal<Bool>
+    output result: Signal<Bits<2>>
+    output chosen: Signal<Bool>
+    output less: Signal<Bool>
+    logic {
+        result = a + b
+        chosen = sel ? a[0] : b[0]
+        less = a < b
+    }
+}

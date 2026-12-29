@@ -1,0 +1,806 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-ce4e076b-a7cc-3d26-89b7-6bc95fbcd901",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "candidateId": "candidate-6a509038-dddd-43b2-866a-6b87004c1b4e",
+  "designId": "design-a322f093-6ea5-3cdc-a220-9cd3d0d79452",
+  "runId": "run-7422c7ce-1b5a-48a1-a87e-4ca0665eda37",
+  "test": "estuary.crane.AfterBell",
+  "runs": 1,
+  "environment": {
+    "name": "estuary.crane.Quay",
+    "mounts": {
+      "main": {
+        "x": -74,
+        "y": 91,
+        "z": 139
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded"
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": -6,
+          "z": 9,
+          "volume": {
+            "min": {
+              "x": -83,
+              "y": 91,
+              "z": 146
+            },
+            "max": {
+              "x": -83,
+              "y": 92,
+              "z": 150
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 1,
+  "ports": {
+    "release": "PASS"
+  },
+  "observedEdges": {
+    "default.release.firstRise": 12
+  },
+  "inputs": {
+    "default": {
+      "request": 15
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 16,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 37,
+        "column": 9,
+        "start": 1015,
+        "end": 1070,
+        "path": "AfterBell",
+        "reason": "timeline",
+        "chain": [
+          "AfterBell"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "release"
+      ],
+      "edge": {
+        "port": "release",
+        "phase": "pre",
+        "requestedPhase": "pre",
+        "kind": "firstRise",
+        "gt": 12,
+        "expected": 12
+      }
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "path": "pier",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 13,
+        "column": 5,
+        "start": 439,
+        "end": 488,
+        "path": "pier",
+        "reason": "port",
+        "chain": [
+          "pier"
+        ]
+      },
+      "indices": [],
+      "text": "input bell: Signal<Bool> at self[0, 1, 0] face -Z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "pier",
+      "definition": "estuary.crane.SignalPost",
+      "id": "acceptance/requirement-d3cd7dd5-830b-3ed4-b591-ed51891eaa20",
+      "name": "pier.bell",
+      "port": "bell",
+      "contactFixed": true,
+      "owner": "pier",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-d3cd7dd5-830b-3ed4-b591-ed51891eaa20",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-d3cd7dd5-830b-3ed4-b591-ed51891eaa20",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "pier",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 494,
+        "end": 545,
+        "path": "pier",
+        "reason": "port",
+        "chain": [
+          "pier"
+        ]
+      },
+      "indices": [],
+      "text": "output clear: Signal<Bool> at self[0, 1, 4] face +Z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "pier",
+      "definition": "estuary.crane.SignalPost",
+      "id": "acceptance/requirement-9c85e695-a942-3fd7-87d4-c9bde79e509f",
+      "name": "pier.clear",
+      "port": "clear",
+      "contactFixed": true,
+      "owner": "pier",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 4
+      },
+      "face": "+Z",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-9c85e695-a942-3fd7-87d4-c9bde79e509f",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-9c85e695-a942-3fd7-87d4-c9bde79e509f",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 11
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 577,
+        "end": 631,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place SignalPost(hold = dwell()) as pier at (-9, 0, 7)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "acceptance/requirement-69c092c6-f76c-3372-ad25-5ef49af39b9d",
+      "target": "pier",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 0,
+          "z": 7
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -9,
+          "y": 0,
+          "z": 7
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-69c092c6-f76c-3372-ad25-5ef49af39b9d",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-69c092c6-f76c-3372-ad25-5ef49af39b9d"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 19,
+        "column": 5,
+        "start": 637,
+        "end": 664,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose pier.bell as request",
+      "policy": "strict",
+      "captures": {
+        "pier": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "pier"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "acceptance/requirement-cef7a2ff-48bc-38c7-8a0f-92ff40c321c9",
+      "name": "request",
+      "port": "request",
+      "contactFixed": false,
+      "target": "pier.bell",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-cef7a2ff-48bc-38c7-8a0f-92ff40c321c9",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-cef7a2ff-48bc-38c7-8a0f-92ff40c321c9",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 20,
+        "column": 5,
+        "start": 670,
+        "end": 698,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose pier.clear as release",
+      "policy": "strict",
+      "captures": {
+        "pier": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "pier"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "acceptance/requirement-34b96c8b-5279-353e-aaa9-df27b0f23ae6",
+      "name": "release",
+      "port": "release",
+      "contactFixed": false,
+      "target": "pier.clear",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-34b96c8b-5279-353e-aaa9-df27b0f23ae6",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-34b96c8b-5279-353e-aaa9-df27b0f23ae6",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 11
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "pier",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 13,
+        "column": 5,
+        "start": 439,
+        "end": 488,
+        "path": "pier",
+        "reason": "port",
+        "chain": [
+          "pier"
+        ]
+      },
+      "indices": [],
+      "text": "input bell: Signal<Bool> at self[0, 1, 0] face -Z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "pier",
+      "definition": "estuary.crane.SignalPost",
+      "id": "requirement-d3cd7dd5-830b-3ed4-b591-ed51891eaa20",
+      "name": "pier.bell",
+      "port": "bell",
+      "contactFixed": true,
+      "owner": "pier",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "pier",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 494,
+        "end": 545,
+        "path": "pier",
+        "reason": "port",
+        "chain": [
+          "pier"
+        ]
+      },
+      "indices": [],
+      "text": "output clear: Signal<Bool> at self[0, 1, 4] face +Z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "pier",
+      "definition": "estuary.crane.SignalPost",
+      "id": "requirement-9c85e695-a942-3fd7-87d4-c9bde79e509f",
+      "name": "pier.clear",
+      "port": "clear",
+      "contactFixed": true,
+      "owner": "pier",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 4
+      },
+      "face": "+Z",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 11
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 577,
+        "end": 631,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place SignalPost(hold = dwell()) as pier at (-9, 0, 7)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "requirement-69c092c6-f76c-3372-ad25-5ef49af39b9d",
+      "target": "pier",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 0,
+          "z": 7
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -9,
+          "y": 0,
+          "z": 7
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 19,
+        "column": 5,
+        "start": 637,
+        "end": 664,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose pier.bell as request",
+      "policy": "strict",
+      "captures": {
+        "pier": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "pier"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "requirement-cef7a2ff-48bc-38c7-8a0f-92ff40c321c9",
+      "name": "request",
+      "port": "request",
+      "contactFixed": false,
+      "target": "pier.bell",
+      "owner": "pier",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "face": "-Z",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 20,
+        "column": 5,
+        "start": 670,
+        "end": 698,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose pier.clear as release",
+      "policy": "strict",
+      "captures": {
+        "pier": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "pier"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "estuary.crane.Turnstile",
+      "definition": "estuary.crane.Turnstile",
+      "id": "requirement-34b96c8b-5279-353e-aaa9-df27b0f23ae6",
+      "name": "release",
+      "port": "release",
+      "contactFixed": false,
+      "target": "pier.clear",
+      "owner": "pier",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 1,
+        "z": 11
+      },
+      "face": "+Z",
+      "worldPos": {
+        "x": -9,
+        "y": 1,
+        "z": 11
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 1,
+        "z": 7
+      },
+      "instance": "pier",
+      "owner": "pier",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 210,
+        "end": 226,
+        "path": "pier",
+        "reason": "assign",
+        "chain": [
+          "pier"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-b0f765ab-ea39-3b82-8cee-f41a97d692a9",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 1,
+        "z": 8
+      },
+      "instance": "pier",
+      "owner": "pier",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 248,
+        "end": 282,
+        "path": "pier",
+        "reason": "assign",
+        "chain": [
+          "pier"
+        ]
+      },
+      "count": 3,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-d881febb-09f8-3257-b500-a4b3ee077cef",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-f0e62736-0577-3b68-bc2c-6cc3507848fc",
+  "rootJobId": "job-3bbe901b-258a-4c88-814e-6fb9fc05554b",
+  "specRevision": "rev-d8a8e5ee-1659-3c7c-9e4c-a9450de82c4f",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 32,
+  "reservedGt": 32,
+  "mapping": {
+    "request": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": -9,
+          "y": 1,
+          "z": 7
+        },
+        "face": "-Z"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": -9,
+          "y": 1,
+          "z": 7
+        },
+        "face": "-Z"
+      },
+      "moved": false
+    },
+    "release": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": -9,
+          "y": 1,
+          "z": 11
+        },
+        "face": "+Z"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": -9,
+          "y": 1,
+          "z": 11
+        },
+        "face": "+Z"
+      },
+      "moved": false
+    }
+  },
+  "candidateRevision": "rev-d8a8e5ee-1659-3c7c-9e4c-a9450de82c4f"
+}

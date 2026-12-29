@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "measurementOnly": true,
+  "specId": "spec-6194e022-ea35-355b-b610-c76ba372f31a",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "candidateId": "candidate-e75d07f2-2cf8-4846-9ced-18eb786e7d33",
+  "designId": "design-2199d6d1-f4e9-3830-ae8a-a2c4d04d10d2",
+  "runId": "run-518c389d-4775-488b-a6ba-49e37a6da828",
+  "test": "dock.kiln.Quiet",
+  "runs": 1,
+  "environment": {
+    "name": "dock.kiln.Turning",
+    "mounts": {
+      "main": {
+        "x": 38,
+        "y": 80,
+        "z": 27
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "difficulty": "normal",
+      "naturalSpawning": false,
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "NORMAL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 2,
+          "z": 1,
+          "volume": {
+            "min": {
+              "x": 37,
+              "y": 80,
+              "z": 26
+            },
+            "max": {
+              "x": 41,
+              "y": 88,
+              "z": 28
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 0,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/brazier.rsl",
+        "line": 4,
+        "column": 21,
+        "start": 60,
+        "end": 69,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:campfire",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/brazier.rsl",
+        "line": 6,
+        "column": 21,
+        "start": 144,
+        "end": 155,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-001edb2e-9c90-32e9-9ded-725444fc5da5",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 174,
+      "expectedBoundaries": 174,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "metrics": [
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@0,0,0"
+          ],
+          "intake": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          }
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "value": 0.0
+        }
+      ],
+      "initial": 0,
+      "created": 0,
+      "removed": 0,
+      "net": 0,
+      "ending": 0,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": [],
+      "value": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "trial": "default",
+      "group": 0,
+      "gt": 86,
+      "source": {
+        "file": "src/brazier.rsl",
+        "line": 67,
+        "column": 9,
+        "start": 2173,
+        "end": 2195,
+        "path": "Quiet",
+        "reason": "timeline",
+        "chain": [
+          "Quiet"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 0,
+          "mode": "report",
+          "expression": {
+            "op": "logistics",
+            "name": "rate",
+            "source": {
+              "op": "logistics",
+              "name": "newDeliveries",
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                ]
+              },
+              "item": "minecraft:slime_ball",
+              "source": {
+                "op": "logistics",
+                "name": "naturalSpawns",
+                "entity": "minecraft:slime",
+                "region": {
+                  "part": "main",
+                  "positions": [
+                    {
+                      "x": 0,
+                      "y": 7,
+                      "z": 0
+                    }
+                  ]
+                },
+                "by": "point",
+                "subscription": "flock"
+              },
+              "subscription": "catchment"
+            },
+            "checkIndex": 0,
+            "groupIndex": 0
+          },
+          "fromGt": 86,
+          "deadlineGt": 86,
+          "cursorSeq": -1,
+          "source": {
+            "file": "src/brazier.rsl",
+            "line": 67,
+            "column": 9,
+            "start": 2173,
+            "end": 2195,
+            "path": "Quiet",
+            "reason": "timeline",
+            "chain": [
+              "Quiet"
+            ]
+          }
+        }
+      ],
+      "mode": "report"
+    }
+  ],
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-5bb122c6-c46a-3c6d-9039-f86a98b2f039",
+    "identical": false,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:barrel",
+      "minecraft:campfire",
+      "minecraft:glass",
+      "minecraft:hopper",
+      "minecraft:overworld",
+      "minecraft:slime",
+      "minecraft:slime_ball"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:barrel",
+        "minecraft:campfire",
+        "minecraft:glass",
+        "minecraft:hopper"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:entity_type": [
+        "minecraft:slime"
+      ],
+      "minecraft:item": [
+        "minecraft:slime_ball"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {
+      "difficulty": {
+        "compiled": "PEACEFUL",
+        "running": "NORMAL"
+      }
+    },
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [
+      {
+        "kind": "item",
+        "id": "minecraft:apple",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:beef",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:beetroot",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:beetroot_soup",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:carrot",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:chicken",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:chorus_fruit",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cod",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cod_bucket",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cooked_beef",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cooked_chicken",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cooked_mutton",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cooked_porkchop",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cooked_salmon",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:cookie",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:copper_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:copper_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:diamond_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:diamond_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:dried_kelp",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:enchanted_golden_apple",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:glow_berries",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:golden_apple",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:golden_carrot",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:golden_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:golden_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:honey_bottle",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:iron_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:iron_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:melon_slice",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:mushroom_stew",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:mutton",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:netherite_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:netherite_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:poisonous_potato",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:porkchop",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:potato",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:pufferfish",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:pufferfish_bucket",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:pumpkin_pie",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:rabbit",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:rotten_flesh",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:salmon",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:salmon_bucket",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:spider_eye",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:stone_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:stone_sword",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:suspicious_stew",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:sweet_berries",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:tropical_fish",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:tropical_fish_bucket",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:wooden_spear",
+        "change": "modified"
+      },
+      {
+        "kind": "item",
+        "id": "minecraft:wooden_sword",
+        "change": "modified"
+      }
+    ],
+    "semanticGaps": []
+  },
+  "planId": "plan-8dc3b145-f17e-31e0-8b43-c9b9037b4492",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-518c389d-4775-488b-a6ba-49e37a6da828",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 174,
+        "events": 0,
+        "duration": 86,
+        "snapshots": []
+      }
+    ]
+  },
+  "rootJobId": "job-45b804f6-befb-461f-9448-917a5900703f",
+  "specRevision": "rev-cb75b45a-c6dd-3d87-9dd6-c1d3bfebc263",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 86,
+  "reservedGt": 86,
+  "mapping": {},
+  "candidateRevision": "rev-cb75b45a-c6dd-3d87-9dd6-c1d3bfebc263"
+}

@@ -1,0 +1,1468 @@
+{
+  "g18v1": {
+    "parentCandidateId": "candidate-328beb67-964d-4ceb-8e4c-77ca1338e29f",
+    "childCandidateId": "candidate-e4c0d0d0-262c-4ea5-bc4d-f75c423860a9",
+    "parentFormat": 1,
+    "childFormat": 1,
+    "changes": [
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 0,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "after": {
+          "slot": 1,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "id": "minecraft:chest",
+        "fromSlot": 0,
+        "toSlot": 1
+      },
+      {
+        "kind": "blueprint",
+        "change": "modified",
+        "before": "design-763cb2cb-211c-335c-90f4-e1185d49b1eb",
+        "after": "design-a2bd869d-99ea-34d0-accb-ecc0037c920b",
+        "field": "designId"
+      },
+      {
+        "kind": "metadata",
+        "change": "modified",
+        "before": "rev-fd7d1d11-bbd2-304b-8be8-34fbee3b2dbc",
+        "after": "rev-cd4aff2a-8173-366e-84fd-dad3b6a1ad72",
+        "field": "revision",
+        "pointer": "/metadata/revision"
+      }
+    ],
+    "physicalChanges": [
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 0,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "after": {
+          "slot": 1,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "id": "minecraft:chest",
+        "fromSlot": 0,
+        "toSlot": 1
+      }
+    ]
+  },
+  "g18v2": {
+    "parentCandidateId": "candidate-97c2fb35-a19e-4625-a60d-67036bac38b8",
+    "childCandidateId": "candidate-bff0957d-f819-42a7-a22f-d8ddca15ddeb",
+    "parentFormat": 2,
+    "childFormat": 2,
+    "changes": [
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 0,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "after": {
+          "slot": 1,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "owner": "",
+        "id": "minecraft:chest",
+        "fromSlot": 0,
+        "toSlot": 1
+      },
+      {
+        "kind": "blueprint",
+        "change": "modified",
+        "before": "design-d35f5735-9fed-3736-b965-6161bf88e07f",
+        "after": "design-f7405b6c-32dd-376e-8af8-70254178623b",
+        "field": "designId"
+      },
+      {
+        "kind": "metadata",
+        "change": "modified",
+        "before": "inventory self[0,0,0] { slot[0] = stack(mc.stone, 5) }",
+        "after": "inventory self[0,0,0] { slot[1] = stack(mc.stone, 5) }",
+        "field": "operations",
+        "pointer": "/metadata/operations/1/text"
+      },
+      {
+        "kind": "metadata",
+        "change": "modified",
+        "before": "rev-08c7c443-92d2-3c24-83b9-3e67cb7a2f79",
+        "after": "rev-152aa508-2c54-3080-bfaf-acf5759f344d",
+        "field": "revision",
+        "pointer": "/metadata/revision"
+      },
+      {
+        "kind": "source",
+        "change": "removed",
+        "before": {
+          "slot": 0,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 29,
+            "start": 101,
+            "end": 129,
+            "path": "",
+            "reason": "slot",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "sources": {
+            "slot": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 34,
+              "start": 106,
+              "end": 107,
+              "path": "",
+              "reason": "slot",
+              "chain": [
+                ""
+              ]
+            },
+            "id": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 45,
+              "start": 117,
+              "end": 125,
+              "path": "",
+              "reason": "item",
+              "chain": [
+                ""
+              ]
+            },
+            "count": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 55,
+              "start": 127,
+              "end": 128,
+              "path": "",
+              "reason": "count",
+              "chain": [
+                ""
+              ]
+            }
+          },
+          "owner": "",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "field": "traceData.slots",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "slot": 0
+      },
+      {
+        "kind": "source",
+        "change": "added",
+        "after": {
+          "slot": 1,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 6,
+            "column": 29,
+            "start": 101,
+            "end": 129,
+            "path": "",
+            "reason": "slot",
+            "chain": [
+              ""
+            ]
+          },
+          "indices": [],
+          "sources": {
+            "slot": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 34,
+              "start": 106,
+              "end": 107,
+              "path": "",
+              "reason": "slot",
+              "chain": [
+                ""
+              ]
+            },
+            "id": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 45,
+              "start": 117,
+              "end": 125,
+              "path": "",
+              "reason": "item",
+              "chain": [
+                ""
+              ]
+            },
+            "count": {
+              "file": "src/rack.rsl",
+              "line": 6,
+              "column": 55,
+              "start": 127,
+              "end": 128,
+              "path": "",
+              "reason": "count",
+              "chain": [
+                ""
+              ]
+            }
+          },
+          "owner": "",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "field": "traceData.slots",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "slot": 1
+      }
+    ],
+    "physicalChanges": [
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 0,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "after": {
+          "slot": 1,
+          "id": "minecraft:stone",
+          "count": 5,
+          "components": {}
+        },
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "owner": "",
+        "id": "minecraft:chest",
+        "fromSlot": 0,
+        "toSlot": 1
+      }
+    ]
+  },
+  "old": {
+    "format": 1,
+    "cells": 1,
+    "ports": 0,
+    "entities": 0,
+    "blockEntities": 1,
+    "sections": [
+      {
+        "part": "main",
+        "section": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "cells": 1,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 1,
+        "traceData": {},
+        "blocks": "blocks/3e9eba9.bin"
+      }
+    ]
+  },
+  "new": {
+    "format": 2,
+    "cells": 1,
+    "ports": 0,
+    "entities": 0,
+    "blockEntities": 1,
+    "sections": [
+      {
+        "part": "main",
+        "section": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "cells": 1,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 1,
+        "traceData": {
+          "slots": 1,
+          "entities": 0,
+          "ports": 0
+        },
+        "compression": {
+          "paletteSize": 1,
+          "bitsPerIndex": 0,
+          "templates": 1,
+          "instances": 1,
+          "patches": 0
+        },
+        "blocks": "blocks/3e9eba9.bin"
+      }
+    ]
+  },
+  "project": {
+    "format": 2,
+    "cells": 54,
+    "ports": 6,
+    "entities": 7,
+    "blockEntities": 6,
+    "sections": [
+      {
+        "part": "west",
+        "section": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "cells": 18,
+        "ports": 2,
+        "entities": 2,
+        "blockEntities": 2,
+        "traceData": {
+          "slots": 4,
+          "entities": 2,
+          "ports": 4
+        },
+        "compression": {
+          "paletteSize": 7,
+          "bitsPerIndex": 3,
+          "templates": 1,
+          "instances": 2,
+          "patches": 1
+        },
+        "blocks": "blocks/2bbddebe.bin"
+      },
+      {
+        "part": "west",
+        "section": {
+          "x": 0,
+          "y": -1,
+          "z": -2
+        },
+        "cells": 9,
+        "ports": 1,
+        "entities": 1,
+        "blockEntities": 1,
+        "traceData": {
+          "slots": 2,
+          "entities": 1,
+          "ports": 2
+        },
+        "compression": {
+          "paletteSize": 6,
+          "bitsPerIndex": 3,
+          "templates": 1,
+          "instances": 1,
+          "patches": 0
+        },
+        "blocks": "blocks/fae819ab.bin"
+      },
+      {
+        "part": "vault",
+        "section": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "cells": 18,
+        "ports": 2,
+        "entities": 2,
+        "blockEntities": 2,
+        "traceData": {
+          "slots": 4,
+          "entities": 2,
+          "ports": 4
+        },
+        "compression": {
+          "paletteSize": 7,
+          "bitsPerIndex": 3,
+          "templates": 1,
+          "instances": 2,
+          "patches": 1
+        },
+        "blocks": "blocks/2bbddebe.bin"
+      },
+      {
+        "part": "vault",
+        "section": {
+          "x": 0,
+          "y": -1,
+          "z": -2
+        },
+        "cells": 9,
+        "ports": 1,
+        "entities": 1,
+        "blockEntities": 1,
+        "traceData": {
+          "slots": 2,
+          "entities": 1,
+          "ports": 2
+        },
+        "compression": {
+          "paletteSize": 6,
+          "bitsPerIndex": 3,
+          "templates": 1,
+          "instances": 1,
+          "patches": 0
+        },
+        "blocks": "blocks/fae819ab.bin"
+      },
+      {
+        "part": "west",
+        "section": {
+          "x": -3,
+          "y": -1,
+          "z": 1
+        },
+        "cells": 0,
+        "ports": 0,
+        "entities": 1,
+        "blockEntities": 0,
+        "traceData": {
+          "slots": 0,
+          "entities": 1,
+          "ports": 0
+        }
+      }
+    ]
+  },
+  "oldSpace": {
+    "format": 1,
+    "cells": 273,
+    "ports": 0,
+    "entities": 1,
+    "blockEntities": 1,
+    "sections": [
+      {
+        "part": "main",
+        "section": {
+          "x": -1,
+          "y": 0,
+          "z": -1
+        },
+        "cells": 64,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 0,
+        "traceData": {},
+        "blocks": "blocks/2e99f551.bin"
+      },
+      {
+        "part": "main",
+        "section": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "cells": 64,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 0,
+        "traceData": {},
+        "blocks": "blocks/c5bed354.bin"
+      },
+      {
+        "part": "main",
+        "section": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "cells": 67,
+        "ports": 0,
+        "entities": 1,
+        "blockEntities": 0,
+        "traceData": {},
+        "blocks": "blocks/b2d42d5a.bin"
+      },
+      {
+        "part": "main",
+        "section": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "cells": 71,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 0,
+        "traceData": {},
+        "blocks": "blocks/9f834816.bin"
+      },
+      {
+        "part": "main",
+        "section": {
+          "x": 1,
+          "y": -1,
+          "z": -2
+        },
+        "cells": 1,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 0,
+        "traceData": {},
+        "blocks": "blocks/ed8f52ef.bin"
+      },
+      {
+        "part": "main",
+        "section": {
+          "x": 1,
+          "y": 0,
+          "z": -2
+        },
+        "cells": 6,
+        "ports": 0,
+        "entities": 0,
+        "blockEntities": 1,
+        "traceData": {},
+        "blocks": "blocks/ca1e83.bin"
+      }
+    ]
+  },
+  "edits": {
+    "state": [
+      {
+        "kind": "state",
+        "change": "modified",
+        "before": "3",
+        "after": "4",
+        "part": "west",
+        "pos": {
+          "x": -24,
+          "y": -14,
+          "z": -31
+        },
+        "block": "minecraft:repeater",
+        "property": "delay",
+        "sourcePath": "west.far.tail"
+      }
+    ],
+    "owner": [
+      {
+        "kind": "owner",
+        "change": "modified",
+        "before": "west.far",
+        "after": "west.ext",
+        "part": "west",
+        "pos": {
+          "x": -24,
+          "y": -14,
+          "z": -31
+        }
+      }
+    ],
+    "source": [
+      {
+        "kind": "source",
+        "change": "modified",
+        "before": {
+          "file": "src/seam.rsl",
+          "line": 6,
+          "column": 21,
+          "start": 151,
+          "end": 186,
+          "path": "west.far",
+          "reason": "assign",
+          "chain": [
+            "west.far"
+          ]
+        },
+        "after": {
+          "file": "other.rsl",
+          "line": 7,
+          "column": 5,
+          "start": 10,
+          "end": 18,
+          "path": "west.far",
+          "reason": "actual",
+          "chain": [
+            "a",
+            "b"
+          ]
+        },
+        "part": "west",
+        "pos": {
+          "x": -24,
+          "y": -14,
+          "z": -31
+        },
+        "property": "block"
+      }
+    ],
+    "reserve": [
+      {
+        "kind": "cell",
+        "change": "modified",
+        "before": {
+          "part": "west",
+          "pos": {
+            "x": -28,
+            "y": -14,
+            "z": -31
+          },
+          "block": "minecraft:air",
+          "state": {},
+          "owner": "west.near",
+          "sources": {
+            "block": {
+              "file": "src/seam.rsl",
+              "line": 13,
+              "column": 5,
+              "start": 393,
+              "end": 412,
+              "path": "west.near",
+              "reason": "clear",
+              "chain": [
+                "west.near"
+              ]
+            }
+          }
+        },
+        "after": {
+          "part": "west",
+          "pos": {
+            "x": -28,
+            "y": -14,
+            "z": -31
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "west.near",
+          "sources": {
+            "block": {
+              "file": "src/seam.rsl",
+              "line": 13,
+              "column": 5,
+              "start": 393,
+              "end": 412,
+              "path": "west.near",
+              "reason": "clear",
+              "chain": [
+                "west.near"
+              ]
+            }
+          }
+        },
+        "cell": "west/-28,-14,-31",
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -14,
+          "z": -31
+        },
+        "beforeIntent": "clear",
+        "afterIntent": "reserve"
+      }
+    ],
+    "undefined": [
+      {
+        "kind": "cell",
+        "change": "removed",
+        "before": {
+          "part": "west",
+          "pos": {
+            "x": -28,
+            "y": -14,
+            "z": -31
+          },
+          "block": "minecraft:air",
+          "state": {},
+          "owner": "west.near",
+          "sources": {
+            "block": {
+              "file": "src/seam.rsl",
+              "line": 13,
+              "column": 5,
+              "start": 393,
+              "end": 412,
+              "path": "west.near",
+              "reason": "clear",
+              "chain": [
+                "west.near"
+              ]
+            }
+          }
+        },
+        "cell": "west/-28,-14,-31",
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -14,
+          "z": -31
+        },
+        "beforeIntent": "clear",
+        "afterIntent": "undefined"
+      }
+    ],
+    "port": [
+      {
+        "kind": "port",
+        "change": "modified",
+        "before": {
+          "name": "left",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "west",
+          "pos": {
+            "x": -29,
+            "y": -14,
+            "z": -31
+          },
+          "face": "+X",
+          "owner": "west.near",
+          "readonly": false
+        },
+        "after": {
+          "name": "left",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "west",
+          "pos": {
+            "x": -29,
+            "y": -14,
+            "z": -31
+          },
+          "face": "-X",
+          "owner": "west.near",
+          "aggregate": "group",
+          "lane": 4,
+          "readonly": true
+        },
+        "part": "west",
+        "pos": {
+          "x": -29,
+          "y": -14,
+          "z": -31
+        },
+        "name": "left"
+      }
+    ],
+    "entity": [
+      {
+        "kind": "entity",
+        "change": "modified",
+        "before": {
+          "part": "west",
+          "name": "west.near.cart",
+          "id": "minecraft:hopper_minecart",
+          "pos": {
+            "x": -27.75,
+            "y": -10.0,
+            "z": -31.5
+          },
+          "nbt": {
+            "velocity": {
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          "width": 0.98,
+          "height": 0.7
+        },
+        "after": {
+          "part": "west",
+          "name": "west.near.cart",
+          "id": "minecraft:hopper_minecart",
+          "pos": {
+            "x": -27.75,
+            "y": -10.0,
+            "z": -31.5
+          },
+          "nbt": {
+            "velocity": {
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.75
+            }
+          },
+          "width": 0.98,
+          "height": 0.7
+        },
+        "part": "west",
+        "pos": {
+          "x": -27.75,
+          "y": -10.0,
+          "z": -31.5
+        },
+        "name": "west.near.cart",
+        "id": "minecraft:hopper_minecart"
+      }
+    ],
+    "blockEntity": [
+      {
+        "kind": "blockEntity",
+        "change": "modified",
+        "before": {
+          "id": "minecraft:barrel",
+          "pos": {
+            "x": -28,
+            "y": -15,
+            "z": -31
+          },
+          "part": "west",
+          "nbt": {},
+          "owner": "west.near",
+          "source": {
+            "file": "src/seam.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 283,
+            "end": 388,
+            "path": "west.near",
+            "reason": "inventory",
+            "chain": [
+              "west.near"
+            ]
+          }
+        },
+        "after": {
+          "id": "minecraft:barrel",
+          "pos": {
+            "x": -28,
+            "y": -15,
+            "z": -31
+          },
+          "part": "west",
+          "nbt": {
+            "customName": "负分节仓库"
+          },
+          "owner": "west.near",
+          "source": {
+            "file": "src/seam.rsl",
+            "line": 9,
+            "column": 5,
+            "start": 283,
+            "end": 388,
+            "path": "west.near",
+            "reason": "inventory",
+            "chain": [
+              "west.near"
+            ]
+          }
+        },
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "owner": "west.near",
+        "id": "minecraft:barrel"
+      }
+    ],
+    "swap": [
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 7,
+          "components": {}
+        },
+        "after": {
+          "slot": 16,
+          "id": "minecraft:coal",
+          "count": 7,
+          "components": {}
+        },
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "owner": "west.near",
+        "id": "minecraft:barrel",
+        "fromSlot": 4,
+        "toSlot": 16
+      },
+      {
+        "kind": "slot",
+        "change": "moved",
+        "before": {
+          "slot": 16,
+          "id": "minecraft:glass",
+          "count": 2,
+          "components": {}
+        },
+        "after": {
+          "slot": 4,
+          "id": "minecraft:glass",
+          "count": 2,
+          "components": {}
+        },
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "owner": "west.near",
+        "id": "minecraft:barrel",
+        "fromSlot": 16,
+        "toSlot": 4
+      }
+    ],
+    "quantity": [
+      {
+        "kind": "slot",
+        "change": "modified",
+        "before": {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 7,
+          "components": {}
+        },
+        "after": {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 3,
+          "components": {}
+        },
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "owner": "west.near",
+        "id": "minecraft:barrel",
+        "fromSlot": 4,
+        "toSlot": 4
+      }
+    ],
+    "component": [
+      {
+        "kind": "slot",
+        "change": "modified",
+        "before": {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 7,
+          "components": {}
+        },
+        "after": {
+          "slot": 4,
+          "id": "minecraft:coal",
+          "count": 7,
+          "components": {
+            "minecraft:max_stack_size": 32
+          }
+        },
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "owner": "west.near",
+        "id": "minecraft:barrel",
+        "fromSlot": 4,
+        "toSlot": 4
+      }
+    ],
+    "metadata": [
+      {
+        "kind": "metadata",
+        "change": "added",
+        "after": 2147483647,
+        "field": "seed",
+        "pointer": "/metadata/seed"
+      }
+    ],
+    "insert": [
+      {
+        "kind": "cell",
+        "change": "added",
+        "after": {
+          "part": "west",
+          "pos": {
+            "x": -30,
+            "y": -13,
+            "z": -32
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "west.extra",
+          "sources": {}
+        },
+        "cell": "west/-30,-13,-32",
+        "part": "west",
+        "pos": {
+          "x": -30,
+          "y": -13,
+          "z": -32
+        },
+        "beforeIntent": "undefined",
+        "afterIntent": "reserve"
+      }
+    ],
+    "slotOrigin": [
+      {
+        "kind": "source",
+        "change": "modified",
+        "before": {
+          "slot": 4,
+          "source": {
+            "file": "src/seam.rsl",
+            "line": 10,
+            "column": 9,
+            "start": 317,
+            "end": 344,
+            "path": "west.near",
+            "reason": "slot",
+            "chain": [
+              "west.near"
+            ]
+          },
+          "indices": [],
+          "sources": {
+            "slot": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 14,
+              "start": 322,
+              "end": 323,
+              "path": "west.near",
+              "reason": "slot",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "id": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 25,
+              "start": 333,
+              "end": 340,
+              "path": "west.near",
+              "reason": "item",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "count": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 34,
+              "start": 342,
+              "end": 343,
+              "path": "west.near",
+              "reason": "count",
+              "chain": [
+                "west.near"
+              ]
+            }
+          },
+          "owner": "west.near",
+          "part": "west",
+          "pos": {
+            "x": -28,
+            "y": -15,
+            "z": -31
+          }
+        },
+        "after": {
+          "slot": 4,
+          "source": {
+            "file": "other.rsl",
+            "line": 10,
+            "column": 9,
+            "start": 317,
+            "end": 344,
+            "path": "west.near",
+            "reason": "slot",
+            "chain": [
+              "west.near"
+            ]
+          },
+          "indices": [],
+          "sources": {
+            "slot": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 14,
+              "start": 322,
+              "end": 323,
+              "path": "west.near",
+              "reason": "slot",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "id": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 25,
+              "start": 333,
+              "end": 340,
+              "path": "west.near",
+              "reason": "item",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "count": {
+              "file": "src/seam.rsl",
+              "line": 10,
+              "column": 34,
+              "start": 342,
+              "end": 343,
+              "path": "west.near",
+              "reason": "count",
+              "chain": [
+                "west.near"
+              ]
+            }
+          },
+          "owner": "west.near",
+          "part": "west",
+          "pos": {
+            "x": -28,
+            "y": -15,
+            "z": -31
+          }
+        },
+        "field": "traceData.slots",
+        "part": "west",
+        "pos": {
+          "x": -28,
+          "y": -15,
+          "z": -31
+        },
+        "slot": 4
+      }
+    ],
+    "entityOrigin": [
+      {
+        "kind": "source",
+        "change": "modified",
+        "before": {
+          "index": 0,
+          "part": "west",
+          "pos": {
+            "x": -27.75,
+            "y": -10.0,
+            "z": -31.5
+          },
+          "name": "west.near.cart",
+          "source": {
+            "file": "src/seam.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 443,
+            "end": 537,
+            "path": "west.near.cart",
+            "reason": "entity",
+            "chain": [
+              "west.near.cart"
+            ]
+          },
+          "sources": {
+            "id": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 25,
+              "start": 463,
+              "end": 481,
+              "path": "west.near",
+              "reason": "entity.id",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "at": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 50,
+              "start": 488,
+              "end": 510,
+              "path": "west.near",
+              "reason": "entity.at",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "velocity": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 85,
+              "start": 523,
+              "end": 536,
+              "path": "west.near",
+              "reason": "entity.velocity",
+              "chain": [
+                "west.near"
+              ]
+            }
+          },
+          "indices": [],
+          "owner": "west.near"
+        },
+        "after": {
+          "index": 0,
+          "part": "west",
+          "pos": {
+            "x": -27.75,
+            "y": -10.0,
+            "z": -31.5
+          },
+          "name": "west.near.cart",
+          "source": {
+            "file": "other.rsl",
+            "line": 15,
+            "column": 5,
+            "start": 443,
+            "end": 537,
+            "path": "west.near.cart",
+            "reason": "entity",
+            "chain": [
+              "west.near.cart"
+            ]
+          },
+          "sources": {
+            "id": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 25,
+              "start": 463,
+              "end": 481,
+              "path": "west.near",
+              "reason": "entity.id",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "at": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 50,
+              "start": 488,
+              "end": 510,
+              "path": "west.near",
+              "reason": "entity.at",
+              "chain": [
+                "west.near"
+              ]
+            },
+            "velocity": {
+              "file": "src/seam.rsl",
+              "line": 15,
+              "column": 85,
+              "start": 523,
+              "end": 536,
+              "path": "west.near",
+              "reason": "entity.velocity",
+              "chain": [
+                "west.near"
+              ]
+            }
+          },
+          "indices": [],
+          "owner": "west.near"
+        },
+        "field": "traceData.entities",
+        "part": "west",
+        "pos": {
+          "x": -27.75,
+          "y": -10.0,
+          "z": -31.5
+        },
+        "name": "west.near.cart"
+      }
+    ],
+    "portOrigin": [
+      {
+        "kind": "source",
+        "change": "modified",
+        "before": {
+          "path": "west.near",
+          "part": "west",
+          "source": {
+            "file": "src/seam.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 542,
+            "end": 591,
+            "path": "west.near",
+            "reason": "port",
+            "chain": [
+              "west.near"
+            ]
+          },
+          "indices": [],
+          "text": "output tap: Signal<Bool> at self[2, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "west.near",
+          "definition": "archive.check.Mark",
+          "id": "requirement-93442d45-91c7-3f1a-8515-49ad1f4ea7f0",
+          "name": "west.near.tap",
+          "port": "tap",
+          "contactFixed": true,
+          "owner": "west.near",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": -29,
+            "y": -14,
+            "z": -31
+          },
+          "face": "+X"
+        },
+        "after": {
+          "path": "west.near",
+          "part": "west",
+          "source": {
+            "file": "other.rsl",
+            "line": 16,
+            "column": 5,
+            "start": 542,
+            "end": 591,
+            "path": "west.near",
+            "reason": "port",
+            "chain": [
+              "west.near"
+            ]
+          },
+          "indices": [],
+          "text": "output tap: Signal<Bool> at self[2, 1, 0] face +X",
+          "policy": "strict",
+          "captures": {},
+          "scope": "PUBLIC",
+          "operation": "port",
+          "rule": "STATIC",
+          "status": "PASS",
+          "instance": "west.near",
+          "definition": "archive.check.Mark",
+          "id": "requirement-93442d45-91c7-3f1a-8515-49ad1f4ea7f0",
+          "name": "west.near.tap",
+          "port": "tap",
+          "contactFixed": true,
+          "owner": "west.near",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "readonly": false,
+          "pos": {
+            "x": -29,
+            "y": -14,
+            "z": -31
+          },
+          "face": "+X"
+        },
+        "field": "traceData.ports",
+        "part": "west",
+        "pos": {
+          "x": -29,
+          "y": -14,
+          "z": -31
+        },
+        "name": "west.near.tap"
+      }
+    ]
+  },
+  "compiledTail": {
+    "parentCandidateId": "candidate-33cf3951-6a16-4034-8d3e-aabf04a9365b",
+    "childCandidateId": "candidate-7286d7d9-392c-4548-b8e9-95e4cef0f20f",
+    "parentFormat": 2,
+    "childFormat": 2,
+    "part": "west",
+    "section": {
+      "x": -2,
+      "y": -1,
+      "z": -2
+    },
+    "changes": [
+      {
+        "kind": "state",
+        "change": "modified",
+        "before": "3",
+        "after": "4",
+        "part": "west",
+        "pos": {
+          "x": -24,
+          "y": -14,
+          "z": -31
+        },
+        "block": "minecraft:repeater",
+        "property": "delay",
+        "sourcePath": "west.far.tail"
+      }
+    ]
+  },
+  "lazy": {
+    "omitted": "block_entities/1_-2,-1,-2.json",
+    "localRead": "ok",
+    "localDiff": "unchanged",
+    "fullRead": "Missing blueprint entry block_entities/1_-2,-1,-2.json"
+  }
+}

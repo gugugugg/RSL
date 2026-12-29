@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "inputProjectUnchanged": true,
+  "originalRunId": "run-238041cb-56f6-4527-9c1d-c815b91deeaf",
+  "initialEdges": {
+    "default.outA.firstRise": 8,
+    "default.outB.firstRise": 10
+  },
+  "repairedEdges": {
+    "default.outA.firstRise": 8,
+    "default.outB.firstRise": 8
+  },
+  "sourceChange": {
+    "instance": "b",
+    "file": "src/pair.rsl",
+    "line": 29,
+    "column": 47,
+    "start": 893,
+    "end": 897,
+    "before": "Slow",
+    "after": "Fast"
+  },
+  "guards": {
+    "wrongInstance": "NOT_AUTHORIZED",
+    "wrongImplementation": "NOT_AUTHORIZED",
+    "noChange": "NO_AUTHORIZED_ALTERNATIVE",
+    "stale": "STALE_REVISION",
+    "changedSpec": "CHANGED_SPEC",
+    "changedReport": "REPORT_MISMATCH",
+    "costLimit": "BUDGET_EXHAUSTED",
+    "simulationLimit": "BUDGET_EXHAUSTED"
+  },
+  "candidateId": "candidate-17c98e8a-e8eb-4286-8bba-e84fc26f009a",
+  "parentId": "candidate-55e4df89-11a2-4575-9f9f-16c0bd1fd921",
+  "runs": [
+    {
+      "stage": "reproduce",
+      "test": "demo.implementation.Timing",
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 25,
+        "counts": {
+          "SIMULATION": 24,
+          "EXPANSION": 1
+        },
+        "action": "advance world",
+        "cancelled": false
+      },
+      "runId": "run-072cc535-563a-4cd4-9f5e-b2a084e96a35",
+      "report": "runs/run-072cc535-563a-4cd4-9f5e-b2a084e96a35/report.json",
+      "candidateId": "candidate-55e4df89-11a2-4575-9f9f-16c0bd1fd921",
+      "specId": "spec-e179e745-4eb0-3778-9b5c-e2a8acc9414c",
+      "status": "FAIL",
+      "assertions": 7,
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "TIMING_LATE",
+          "source": {
+            "file": "src/pair.rsl",
+            "line": 21,
+            "column": 51,
+            "start": 629,
+            "end": 632,
+            "path": "b",
+            "reason": "delay",
+            "chain": [
+              "b"
+            ]
+          },
+          "firstViolationGt": 8,
+          "evaluatedGt": 12,
+          "ports": [
+            "outB"
+          ],
+          "port": "outB",
+          "expectedGt": 8,
+          "observedGt": 10,
+          "probeWorld": {
+            "x": 3,
+            "y": 129,
+            "z": 3
+          },
+          "upstreamWorld": {
+            "x": 2,
+            "y": 129,
+            "z": 3
+          },
+          "upstream": "b",
+          "event": 14
+        }
+      ]
+    },
+    {
+      "stage": "full_fresh_baseline",
+      "test": "demo.implementation.Timing",
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 51,
+        "counts": {
+          "CANDIDATE": 1,
+          "EXPANSION": 3,
+          "SIMULATION": 48,
+          "ITERATION": 1
+        },
+        "action": "advance world",
+        "cancelled": false
+      },
+      "runId": "run-7cdcf017-d37e-4be0-8cda-59c36af1b2bb",
+      "report": "runs/run-7cdcf017-d37e-4be0-8cda-59c36af1b2bb/report.json",
+      "candidateId": "candidate-17c98e8a-e8eb-4286-8bba-e84fc26f009a",
+      "specId": "spec-e179e745-4eb0-3778-9b5c-e2a8acc9414c",
+      "status": "PASS",
+      "assertions": 7,
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "diagnostics": []
+    },
+    {
+      "stage": "full_fresh_baseline",
+      "test": "demo.implementation.Isolation",
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 88,
+        "counts": {
+          "CANDIDATE": 1,
+          "EXPANSION": 3,
+          "SIMULATION": 85,
+          "ITERATION": 1
+        },
+        "action": "advance world",
+        "cancelled": false
+      },
+      "runId": "run-b62ad86b-0f5e-434f-b5c0-16db561c8f55",
+      "report": "runs/run-b62ad86b-0f5e-434f-b5c0-16db561c8f55/report.json",
+      "candidateId": "candidate-17c98e8a-e8eb-4286-8bba-e84fc26f009a",
+      "specId": "spec-9f814713-65c2-34d2-8b94-a6bf6baa20c9",
+      "status": "PASS",
+      "assertions": 5,
+      "observedEdges": {},
+      "diagnostics": []
+    }
+  ],
+  "work": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 88,
+    "counts": {
+      "CANDIDATE": 1,
+      "EXPANSION": 3,
+      "SIMULATION": 85,
+      "ITERATION": 1
+    },
+    "action": "advance world",
+    "cancelled": false
+  },
+  "repairReport": "repair.json"
+}

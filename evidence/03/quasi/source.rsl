@@ -1,0 +1,23 @@
+module demo.quasi
+component Plunger {
+    input d: Signal<Bool> face -X
+    output ram: Mechanical face +X
+}
+impl Quasi for Plunger {
+    self[-3..<0, 1, 0] = mc.glass
+    self[-3..<0, 2, 0] = mc.redstone_wire
+    self[0, 1, 0] = block("minecraft:piston", facing = "east")
+    input d: Signal<Bool> at self[-3, 2, 0] face -X
+    output ram: Mechanical at self[0, 1, 0] face +X
+    requires environment {
+        quasiConnectivity()
+    }
+}
+machine Pair {
+    place Plunger() as left at (0, 0, 0) using Quasi
+    place Plunger() as right at (12, 0, 0) using Quasi mirror X
+    expose left.d as a
+    expose left.ram as p
+    expose right.d as b
+    expose right.ram as q
+}

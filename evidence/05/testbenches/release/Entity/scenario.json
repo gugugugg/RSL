@@ -1,0 +1,117 @@
+{
+  "specId": "spec-d67d6ca5-76af-3f44-b5f1-761463d3ea6f",
+  "name": "demo.validation.Entity",
+  "target": "demo.validation.Rig",
+  "environment": "demo.validation.MobLab",
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded",
+    "difficulty": "normal",
+    "naturalSpawning": false,
+    "probes": [
+      {
+        "part": "main",
+        "pos": {
+          "x": 7,
+          "y": 1,
+          "z": 3
+        }
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 0,
+      "duration": 0,
+      "actions": [
+        {
+          "gt": 0,
+          "kind": "inject",
+          "port": "mob",
+          "data": {
+            "kind": "entity",
+            "part": "main",
+            "pos": {
+              "x": 7,
+              "y": 1,
+              "z": 3
+            },
+            "id": "minecraft:slime",
+            "size": 1,
+            "count": 1
+          },
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 115,
+            "column": 9,
+            "start": 2936,
+            "end": 3005,
+            "path": "Entity",
+            "reason": "timeline",
+            "chain": [
+              "Entity"
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "entityCount",
+              "part": "main",
+              "pos": {
+                "x": 7,
+                "y": 1,
+                "z": 3
+              },
+              "entity": "minecraft:slime"
+            },
+            "right": {
+              "op": "const",
+              "value": 1
+            }
+          },
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 116,
+            "column": 9,
+            "start": 3014,
+            "end": 3061,
+            "path": "Entity",
+            "reason": "timeline",
+            "chain": [
+              "Entity"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "dependencies": "{\n  \"format\": 1,\n  \"language\": \"1.0\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"requires\": []\n    }\n  }\n}\n",
+    "demo.validation.MobLab": "environment MobLab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0, 80, 0)\n    difficulty = \"normal\"\n    naturalSpawning = false\n}",
+    "demo.validation.Entity": "testbench Entity for Rig() in MobLab() {\n    timeline {\n        inject entity(mc.slime, size = 1) into dut.rack.shelf[2, 1, 0] as mob\n        expect entityCount(dut[7, 1, 3], mc.slime) == 1\n    }\n}",
+    "interface": [
+      "inA/Signal<Bool>/input",
+      "inB/Signal<Bool>/input"
+    ]
+  }
+}

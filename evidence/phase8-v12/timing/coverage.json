@@ -1,0 +1,107 @@
+{
+  "F01": {
+    "state": "verified",
+    "scope": "编译同一驱动 7，Bool 拒绝、Power 接受。离线核对历史缺失的 Err 原因和实测低电平。",
+    "evidence": "declarations.py"
+  },
+  "F19": {
+    "state": "verified",
+    "scope": "编译独立及有目标的 Ok(1)、完整和错误枚举匹配，另用 TimingControls.java 区分首刻 post、全窗无沿和缺读。",
+    "evidence": "declarations.py"
+  },
+  "L09": {
+    "state": "verified",
+    "scope": "原生计数器逐位核对 0111→1000，换名 beat 和周期的双寄存器已实测。离线对照建立、脉宽、内部迟到及末沿不足。",
+    "evidence": "TimingControls.java"
+  },
+  "L10": {
+    "state": "verified",
+    "scope": "两级寄存器改线后实测 14gt。逻辑套件 TightSetup 的建立时间仅 319gt，低于要求 320gt，归入 take.x。独立时钟同刻触发仍指明 send.y 到 take.x 的同步缺口。整组最慢位和最早失效位另有边界对照。",
+    "evidence": "supplement.py"
+  },
+  "L11": {
+    "state": "verified",
+    "scope": "同一钟源接两个实际寄存器，分别核对 200/180gt 建立和 250/260gt 周期。编译拒绝重复字段、零脉宽和 1.5gt。",
+    "evidence": "declarations.py"
+  },
+  "L12": {
+    "state": "verified",
+    "scope": "复算 post(0) 到 pre(12) 周期不足。保持终点为 pre(12) 时，pre(12) 改变报错，post(12) 改变通过。",
+    "evidence": "TimingControls.java"
+  },
+  "L13": {
+    "state": "verified",
+    "scope": "在计数器记录的内存副本重排复位与采样事件，核对短暂拉低、晚一个事件和缺少邻接读取。",
+    "evidence": "TimingControls.java"
+  },
+  "L14": {
+    "state": "verified",
+    "scope": "按半开保证窗复算 [8,12) 和 [8,13)，将覆盖不足和实际接收窗口内的变化分别判读。",
+    "evidence": "TimingControls.java"
+  },
+  "P09": {
+    "state": "verified",
+    "scope": "编译拒绝漏写及错写边沿。原生波形按实际触点配对，离线将保持高电平的触发推迟三刻并核对持续请求的独占配对。",
+    "evidence": "TimingControls.java"
+  },
+  "T03": {
+    "state": "verified",
+    "scope": "真实内部红石块反灌判 FAIL。对该记录的内存副本改错地址、删除反灌来源，分别判 ERROR 和 INCONCLUSIVE，三项均不计下游输出或覆盖。",
+    "evidence": "TimingControls.java"
+  },
+  "T06": {
+    "state": "verified",
+    "scope": "同一设计、规格、计划和档案下，原速、四倍速、断点单步的 50 项 samples、准备样本与 8 个事件相对次序一致。第 8 号事件在 tick(6) 触发，post(6) 暂停，单步到 post(7)。",
+    "evidence": "supplement.py"
+  },
+  "T13": {
+    "state": "verified",
+    "scope": "核对初高、post(2) 后再有 pre(8)、仅 post(8) 的首次沿与相位要求。",
+    "evidence": "TimingControls.java"
+  },
+  "T19": {
+    "state": "verified",
+    "scope": "0、4gt 实测请求仅在 6gt 响应，第二次于 11gt 缺响应。副本补到 11gt 恰好通过。",
+    "evidence": "TimingControls.java"
+  },
+  "T20": {
+    "state": "verified",
+    "scope": "三份真实无沿记录区分取反、交换和 Ok(None)，移除必要样本后复算为证据不足。",
+    "evidence": "verify_timing.py"
+  },
+  "T21": {
+    "state": "verified",
+    "scope": "左真短路跳过未测空间查询。用 Err 分支返回真常量时仍缺证，相应驱动不发出并在报告列未执行。",
+    "evidence": "TimingControls.java"
+  },
+  "T22": {
+    "state": "verified",
+    "scope": "删 post(1)，保留 pre(2) 低及 post(2) 高。首沿值为缺口，恰在 8gt 的断言单独证伪。",
+    "evidence": "TimingControls.java"
+  },
+  "T23": {
+    "state": "verified",
+    "scope": "在第 12 刻求值，分别用 6/8 与 10/8 两路合取，并交换两臂，核对出错端口与三种时间。",
+    "evidence": "TimingControls.java"
+  },
+  "T24": {
+    "state": "verified",
+    "scope": "三次原生试验依次未触发、触发、触发，同一范围满足最低两次。异朝向隔离，重试保留已触发的缺证和失败。",
+    "evidence": "TimingControls.java"
+  },
+  "T25": {
+    "state": "verified",
+    "scope": "同一行独立缺测和失败交换顺序均为 FAIL，驱动错误为 ERROR。漏跑和跨组判定另由 GroupControls.java 核对。",
+    "evidence": "TimingControls.java"
+  },
+  "T26": {
+    "state": "verified",
+    "scope": "原生混合报告保留三份测量与两条条件断言。复算仅未触发的一轮仍属验收，纯测量成功无验收状态。",
+    "evidence": "checks/triggers.rsl"
+  },
+  "T27": {
+    "state": "verified",
+    "scope": "公开追踪命令在波形、场景、统计和实例间使用同一试验相位及事件，核对中继器源行、机器与世界坐标及恢复强度的依据。",
+    "evidence": "trace_controls.py"
+  }
+}

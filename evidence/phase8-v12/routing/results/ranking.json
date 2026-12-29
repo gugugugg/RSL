@@ -1,0 +1,5464 @@
+[
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 56,
+      "counts": {
+        "ITERATION": 2,
+        "CANDIDATE": 2,
+        "PREPARATION": 17,
+        "PHYSICAL": 13,
+        "REGION": 26
+      },
+      "action": "physical lab.scopes.Scales",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999944,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-Scales",
+    "all": [
+      {
+        "candidateId": "candidate-47e4fe75-aa86-4e41-9708-6c06e844fe67",
+        "metrics": {
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-8b64358e-9e03-47dd-b3b1-557e4efb4a5f",
+        "metrics": {
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-47e4fe75-aa86-4e41-9708-6c06e844fe67",
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "metrics": {
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "volume": 1,
+            "materials": 1,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 1,
+            "footprint": 1,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 1
+          },
+          "second": {
+            "volume": 5,
+            "materials": 5,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 5,
+            "footprint": 5,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 5
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-8b64358e-9e03-47dd-b3b1-557e4efb4a5f",
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "metrics": {
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "volume": 3,
+            "materials": 3,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3
+          },
+          "second": {
+            "volume": 4,
+            "materials": 4,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 4,
+            "footprint": 4,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 4
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 56,
+      "counts": {
+        "PHYSICAL": 13,
+        "PREPARATION": 17,
+        "CANDIDATE": 2,
+        "ITERATION": 2,
+        "REGION": 26
+      },
+      "action": "physical lab.scopes.Scales",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999944,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-Scales-reversed",
+    "all": [
+      {
+        "candidateId": "candidate-b48a9706-3e0f-4e77-af57-5e74b9e0da25",
+        "metrics": {
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 6,
+          "volume": 25,
+          "blocks": 6,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 25,
+          "area": 25
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1e0b47ed-9eb7-474d-8e7d-9ae4bf3040b3",
+        "metrics": {
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 7,
+          "volume": 20,
+          "blocks": 7,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 20,
+          "area": 20
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-b48a9706-3e0f-4e77-af57-5e74b9e0da25",
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "metrics": {
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 6,
+          "volume": 25,
+          "blocks": 6,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 25,
+          "area": 25
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 1,
+            "volume": 1,
+            "blocks": 1,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 1,
+            "area": 1
+          },
+          "second": {
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 5,
+            "volume": 5,
+            "blocks": 5,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 5,
+            "area": 5
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1e0b47ed-9eb7-474d-8e7d-9ae4bf3040b3",
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "metrics": {
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 7,
+          "volume": 20,
+          "blocks": 7,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 20,
+          "area": 20
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 3,
+            "volume": 3,
+            "blocks": 3,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 3,
+            "area": 3
+          },
+          "second": {
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 4,
+            "volume": 4,
+            "blocks": 4,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 4,
+            "area": 4
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-45390b25-6bd1-4899-a109-edd2c9ca2f2e",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 58,
+      "counts": {
+        "REGION": 26,
+        "ITERATION": 2,
+        "CANDIDATE": 2,
+        "PREPARATION": 19,
+        "PHYSICAL": 13
+      },
+      "action": "physical lab.scopes.SumCost",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999942,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-SumCost",
+    "all": [
+      {
+        "candidateId": "candidate-45390b25-6bd1-4899-a109-edd2c9ca2f2e",
+        "metrics": {
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-ec9871e5-aef5-4a6c-9159-fe6a77320463",
+        "metrics": {
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7,
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-45390b25-6bd1-4899-a109-edd2c9ca2f2e",
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "metrics": {
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "wire": 0,
+            "area": 1,
+            "footprint": 1,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 1,
+            "volume": 1,
+            "materials": 1,
+            "repeaters": 0
+          },
+          "second": {
+            "wire": 0,
+            "area": 5,
+            "footprint": 5,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 5,
+            "volume": 5,
+            "materials": 5,
+            "repeaters": 0
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-9bd26889-07d8-4845-bd42-0eaf49522ead",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 58,
+      "counts": {
+        "REGION": 26,
+        "PHYSICAL": 13,
+        "PREPARATION": 19,
+        "CANDIDATE": 2,
+        "ITERATION": 2
+      },
+      "action": "physical lab.scopes.SumCost",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999942,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-SumCost-reversed",
+    "all": [
+      {
+        "candidateId": "candidate-9bd26889-07d8-4845-bd42-0eaf49522ead",
+        "metrics": {
+          "volume": 25,
+          "blocks": 6,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 25,
+          "area": 25,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 6
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-914fab57-8b80-4e47-a1e8-c4b3b3d2e8d3",
+        "metrics": {
+          "volume": 20,
+          "blocks": 7,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 20,
+          "area": 20,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 7
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-9bd26889-07d8-4845-bd42-0eaf49522ead",
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "metrics": {
+          "volume": 25,
+          "blocks": 6,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 25,
+          "area": 25,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 6
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "volume": 1,
+            "blocks": 1,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 1,
+            "area": 1,
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 1
+          },
+          "second": {
+            "volume": 5,
+            "blocks": 5,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 5,
+            "area": 5,
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 5
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0,
+                "aggregate": "sum"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-1c1ed640-2d31-4d0f-a405-3d18ab12cada",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 58,
+      "counts": {
+        "REGION": 26,
+        "ITERATION": 2,
+        "CANDIDATE": 2,
+        "PREPARATION": 19,
+        "PHYSICAL": 13
+      },
+      "action": "physical lab.scopes.MaxCost",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999942,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-MaxCost",
+    "all": [
+      {
+        "candidateId": "candidate-1c1ed640-2d31-4d0f-a405-3d18ab12cada",
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7,
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-078c591c-3c67-481f-8260-b1d899f645c3",
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-1c1ed640-2d31-4d0f-a405-3d18ab12cada",
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7,
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3,
+            "volume": 3,
+            "materials": 3,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1
+          },
+          "second": {
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 4,
+            "volume": 4,
+            "materials": 4,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 4,
+            "footprint": 4,
+            "height": 1
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-751831f4-b844-4673-a35a-5fa382ffab1a",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 58,
+      "counts": {
+        "ITERATION": 2,
+        "CANDIDATE": 2,
+        "PREPARATION": 19,
+        "PHYSICAL": 13,
+        "REGION": 26
+      },
+      "action": "physical lab.scopes.MaxCost",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999942,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-MaxCost-reversed",
+    "all": [
+      {
+        "candidateId": "candidate-751831f4-b844-4673-a35a-5fa382ffab1a",
+        "metrics": {
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-a009932c-44fb-4620-b223-3bae500486a6",
+        "metrics": {
+          "volume": 25,
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-751831f4-b844-4673-a35a-5fa382ffab1a",
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "metrics": {
+          "volume": 20,
+          "materials": 7,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "volume": 3,
+            "materials": 3,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3
+          },
+          "second": {
+            "volume": 4,
+            "materials": 4,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 4,
+            "footprint": 4,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 4
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0,
+                "aggregate": "max"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-aa9466ce-a191-4091-807c-59323c3409c5",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 81,
+      "counts": {
+        "CANDIDATE": 2,
+        "PREPARATION": 31,
+        "PHYSICAL": 10,
+        "REGION": 40,
+        "ITERATION": 3
+      },
+      "action": "expand  prefer src/main.rsl:25:5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999919,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 3,
+    "name": "scope-parent",
+    "all": [
+      {
+        "candidateId": "candidate-aa9466ce-a191-4091-807c-59323c3409c5",
+        "metrics": {
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 15,
+          "footprint": 15,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 15
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 3
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "maximize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-f20c49d5-df5e-4935-9ef3-f826cd53e6c7",
+        "metrics": {
+          "materials": 4,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 10,
+          "footprint": 10,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 4,
+          "volume": 10
+        },
+        "requestedParameters": {
+          "a": 2,
+          "b": 2
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "maximize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "code": "NO_SOLUTION",
+        "reason": "src/main.rsl:24:5: NO_SOLUTION lab.scopes.Parent require materials() <= 7 {} [{\"kind\":\"materials\",\"path\":\"\",\"part\":\"main\",\"arguments\":[],\"measuredValue\":10}]",
+        "choice": {
+          "parameters": {
+            "a": 5,
+            "b": 5
+          }
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-aa9466ce-a191-4091-807c-59323c3409c5",
+        "requestedParameters": {
+          "a": 3,
+          "b": 3
+        },
+        "metrics": {
+          "materials": 6,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 15,
+          "footprint": 15,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 15
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "materials": 3,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3,
+            "volume": 3
+          },
+          "second": {
+            "materials": 3,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3,
+            "volume": 3
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "maximize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 56,
+      "counts": {
+        "PREPARATION": 17,
+        "PHYSICAL": 13,
+        "REGION": 26,
+        "ITERATION": 2,
+        "CANDIDATE": 2
+      },
+      "action": "physical lab.scopes.Scales",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999944,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "scope-swapped",
+    "all": [
+      {
+        "candidateId": "candidate-b9d085cf-a910-46aa-ba6a-05d3ce57bdc2",
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 25,
+          "materials": 6
+        },
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "preferenceGroups": [
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-e4efde42-8cd1-4673-92dd-066d178961e8",
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7,
+          "volume": 20,
+          "materials": 7
+        },
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-b9d085cf-a910-46aa-ba6a-05d3ce57bdc2",
+        "requestedParameters": {
+          "a": 1,
+          "b": 5
+        },
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 25,
+          "footprint": 25,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 6,
+          "volume": 25,
+          "materials": 6
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 1,
+            "footprint": 1,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 1,
+            "volume": 1,
+            "materials": 1
+          },
+          "second": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 5,
+            "footprint": 5,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 5,
+            "volume": 5,
+            "materials": 5
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-e4efde42-8cd1-4673-92dd-066d178961e8",
+        "requestedParameters": {
+          "a": 3,
+          "b": 4
+        },
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 20,
+          "footprint": 20,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 7,
+          "volume": 20,
+          "materials": 7
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "first": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3,
+            "volume": 3,
+            "materials": 3
+          },
+          "second": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 4,
+            "footprint": 4,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 4,
+            "volume": 4,
+            "materials": 4
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "second",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "first",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "name": "scope-first",
+    "rejected": [],
+    "frontier": [],
+    "placements": {
+      "first": {
+        "at": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "yaw": 0,
+        "implementation": 0
+      },
+      "second": {
+        "at": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yaw": 0,
+        "implementation": 0
+      }
+    }
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-cb30e98e-4d21-4d22-88cb-6dc8ee8a910d",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 44,
+      "counts": {
+        "REGION": 13,
+        "ITERATION": 3,
+        "CANDIDATE": 2,
+        "PREPARATION": 25,
+        "PHYSICAL": 6
+      },
+      "action": "expand  prefer src/main.rsl:10:5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999956,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 3,
+    "name": "order-priority",
+    "all": [
+      {
+        "candidateId": "candidate-cb30e98e-4d21-4d22-88cb-6dc8ee8a910d",
+        "metrics": {
+          "wire": 0,
+          "area": 9,
+          "footprint": 9,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 2,
+          "volume": 9,
+          "materials": 2,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "n": 1,
+          "reach": 8
+        },
+        "preferenceGroups": [
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-54f75115-4c7e-416d-b372-f0265b29a0d5",
+        "metrics": {
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 4,
+          "volume": 5,
+          "materials": 4,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "n": 3,
+          "reach": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "code": "NO_SOLUTION",
+        "reason": "src/main.rsl:9:5: NO_SOLUTION valley.forms.Bank require volume() <= cap {\"cap\":{\"type\":\"Int\",\"value\":\"9\"}} [{\"kind\":\"volume\",\"path\":\"\",\"part\":\"main\",\"arguments\":[],\"measuredValue\":11}]",
+        "choice": {
+          "parameters": {
+            "n": 1,
+            "reach": 10,
+            "cap": 9
+          }
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-cb30e98e-4d21-4d22-88cb-6dc8ee8a910d",
+        "requestedParameters": {
+          "n": 1,
+          "reach": 8
+        },
+        "metrics": {
+          "wire": 0,
+          "area": 9,
+          "footprint": 9,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 2,
+          "volume": 9,
+          "materials": 2,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "wire": 0,
+            "area": 1,
+            "footprint": 1,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 1,
+            "volume": 1,
+            "materials": 1,
+            "repeaters": 0
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-1a5141f6-bf04-41fe-b5f0-568e845fcfbd",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [
+      "volume",
+      "materials"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 44,
+      "counts": {
+        "PHYSICAL": 6,
+        "PREPARATION": 25,
+        "CANDIDATE": 2,
+        "ITERATION": 3,
+        "REGION": 13
+      },
+      "action": "expand  prefer src/main.rsl:10:5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999956,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 3,
+    "name": "order-weighted",
+    "all": [
+      {
+        "candidateId": "candidate-1a5141f6-bf04-41fe-b5f0-568e845fcfbd",
+        "metrics": {
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 4,
+          "volume": 5,
+          "blocks": 4
+        },
+        "requestedParameters": {
+          "n": 3,
+          "reach": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize",
+                "weight": 3,
+                "scale": 10
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 4
+              }
+            ],
+            "score": {
+              "low": 2.5,
+              "high": 2.5
+            }
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-c1b424b2-583f-4e99-bcd8-d963f25cc847",
+        "metrics": {
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 9,
+          "area": 9,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 2,
+          "volume": 9,
+          "blocks": 2
+        },
+        "requestedParameters": {
+          "n": 1,
+          "reach": 8
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize",
+                "weight": 3,
+                "scale": 10
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 4
+              }
+            ],
+            "score": {
+              "low": 3.1999999999999997,
+              "high": 3.1999999999999997
+            }
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "code": "NO_SOLUTION",
+        "reason": "src/main.rsl:9:5: NO_SOLUTION valley.forms.Bank require volume() <= cap {\"cap\":{\"type\":\"Int\",\"value\":\"9\"}} [{\"kind\":\"volume\",\"path\":\"\",\"part\":\"main\",\"arguments\":[],\"measuredValue\":11}]",
+        "choice": {
+          "parameters": {
+            "n": 1,
+            "reach": 10,
+            "cap": 9
+          }
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-1a5141f6-bf04-41fe-b5f0-568e845fcfbd",
+        "requestedParameters": {
+          "n": 3,
+          "reach": 4
+        },
+        "metrics": {
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "materials": 4,
+          "volume": 5,
+          "blocks": 4
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 3,
+            "area": 3,
+            "wire": 0,
+            "repeaters": 0,
+            "materials": 3,
+            "volume": 3,
+            "blocks": 3
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize",
+                "weight": 3,
+                "scale": 10
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 4
+              }
+            ],
+            "score": {
+              "low": 2.5,
+              "high": 2.5
+            }
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [
+      "volume",
+      "materials"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 44,
+      "counts": {
+        "PHYSICAL": 6,
+        "REGION": 13,
+        "ITERATION": 3,
+        "CANDIDATE": 2,
+        "PREPARATION": 25
+      },
+      "action": "expand  prefer src/main.rsl:10:5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999956,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 3,
+    "name": "order-pareto",
+    "all": [
+      {
+        "candidateId": "candidate-35647faf-e5e2-475b-8038-929a0ad71ac1",
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 9,
+          "footprint": 9,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 2,
+          "volume": 9,
+          "materials": 2
+        },
+        "requestedParameters": {
+          "n": 1,
+          "reach": 8
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-128f8e7d-3d44-4404-8e95-5122ace48eb8",
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 4,
+          "volume": 5,
+          "materials": 4
+        },
+        "requestedParameters": {
+          "n": 3,
+          "reach": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "code": "NO_SOLUTION",
+        "reason": "src/main.rsl:9:5: NO_SOLUTION valley.forms.Bank require volume() <= cap {\"cap\":{\"type\":\"Int\",\"value\":\"9\"}} [{\"kind\":\"volume\",\"path\":\"\",\"part\":\"main\",\"arguments\":[],\"measuredValue\":11}]",
+        "choice": {
+          "parameters": {
+            "n": 1,
+            "reach": 10,
+            "cap": 9
+          }
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-35647faf-e5e2-475b-8038-929a0ad71ac1",
+        "requestedParameters": {
+          "n": 1,
+          "reach": 8
+        },
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 9,
+          "footprint": 9,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 2,
+          "volume": 9,
+          "materials": 2
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 1,
+            "footprint": 1,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 1,
+            "volume": 1,
+            "materials": 1
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-128f8e7d-3d44-4404-8e95-5122ace48eb8",
+        "requestedParameters": {
+          "n": 3,
+          "reach": 4
+        },
+        "metrics": {
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 4,
+          "volume": 5,
+          "materials": 4
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "repeaters": 0,
+            "wire": 0,
+            "area": 3,
+            "footprint": 3,
+            "height": 1,
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 3,
+            "volume": 3,
+            "materials": 3
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              },
+              {
+                "objective": "materials",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "NO_SOLUTION",
+    "stopReason": "EXHAUSTED_DECLARED_VARIANTS_AND_SITES",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 12,
+      "counts": {
+        "PREPARATION": 9,
+        "ITERATION": 1,
+        "REGION": 3
+      },
+      "action": "expand  prefer src/main.rsl:10:5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999988,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 1,
+    "name": "infeasible",
+    "rejected": [
+      {
+        "code": "NO_SOLUTION",
+        "reason": "src/main.rsl:9:5: NO_SOLUTION valley.forms.Bank require volume() <= cap {\"cap\":{\"type\":\"Int\",\"value\":\"9\"}} [{\"kind\":\"volume\",\"path\":\"\",\"part\":\"main\",\"arguments\":[],\"measuredValue\":11}]",
+        "choice": {
+          "parameters": {
+            "n": 1,
+            "reach": 10,
+            "cap": 9
+          }
+        }
+      }
+    ],
+    "frontier": [],
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [
+      "excavation",
+      "site.dry",
+      "transport"
+    ],
+    "objectives": [
+      "excavation",
+      "transport"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 74,
+      "counts": {
+        "REGION": 20,
+        "PHYSICAL": 12,
+        "CANDIDATE": 4,
+        "ITERATION": 4,
+        "VERIFY": 9,
+        "PREPARATION": 33
+      },
+      "action": "check transport segment",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999926,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 4,
+    "name": "sites",
+    "all": [
+      {
+        "candidateId": "candidate-d4259314-6d72-4ea5-aa93-18c094dd700d",
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "transportDistance": 2,
+          "excavation": 2,
+          "transport": 2
+        },
+        "site": {
+          "id": "east",
+          "diggable": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "transportPath": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1838fa16-f205-4fad-93c8-a353d1d737b0",
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "transportDistance": 5,
+          "excavation": 1,
+          "transport": 5
+        },
+        "site": {
+          "id": "west",
+          "diggable": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "transportPath": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "conflicts": [
+          "SITE_FACT dry at lowland"
+        ]
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-d4259314-6d72-4ea5-aa93-18c094dd700d",
+        "requestedParameters": {},
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "transportDistance": 2,
+          "excavation": 2,
+          "transport": 2
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "materials": 2,
+            "volume": 2,
+            "blocks": 2,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 2,
+            "area": 2,
+            "wire": 0,
+            "repeaters": 0
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1838fa16-f205-4fad-93c8-a353d1d737b0",
+        "requestedParameters": {},
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "transportDistance": 5,
+          "excavation": 1,
+          "transport": 5
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "materials": 2,
+            "volume": 2,
+            "blocks": 2,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 2,
+            "area": 2,
+            "wire": 0,
+            "repeaters": 0
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": [
+      {
+        "site": {
+          "id": "highland",
+          "facts": {}
+        },
+        "candidateId": "candidate-9e61ad63-9a56-46c5-8c68-63f5fc5eb87f",
+        "missingMetrics": [
+          "excavation",
+          "site.dry",
+          "transport"
+        ]
+      }
+    ]
+  },
+  {
+    "status": "STATIC_OK",
+    "name": "sites-parent",
+    "rejected": [],
+    "frontier": [],
+    "placements": {}
+  },
+  {
+    "status": "STATIC_OK",
+    "selected": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+    "selectedSite": "bank@82,88,20",
+    "selectedAnchor": {
+      "x": 82,
+      "y": 88,
+      "z": 20
+    },
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [
+      "excavation"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 14,
+      "counts": {
+        "PREPARATION": 2,
+        "ITERATION": 3,
+        "VERIFY": 12
+      },
+      "action": "check occupied cells at bank@82,88,20",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999986,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 3,
+    "name": "sites-zone",
+    "all": [
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "excavation": 0
+        },
+        "site": {
+          "id": "bank@82,88,20",
+          "occupied": [
+            [
+              80,
+              88,
+              20
+            ]
+          ],
+          "diggable": [
+            [
+              81,
+              88,
+              20
+            ]
+          ],
+          "anchor": {
+            "x": 82,
+            "y": 88,
+            "z": 20
+          }
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "excavation": 1
+        },
+        "site": {
+          "id": "bank@81,88,20",
+          "occupied": [
+            [
+              80,
+              88,
+              20
+            ]
+          ],
+          "diggable": [
+            [
+              81,
+              88,
+              20
+            ]
+          ],
+          "anchor": {
+            "x": 81,
+            "y": 88,
+            "z": 20
+          }
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "conflicts": [
+          "SITE_OCCUPIED 80,88,20"
+        ]
+      }
+    ],
+    "frontier": [
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "requestedParameters": {},
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "excavation": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "parts": 1,
+            "wireLength": 0,
+            "blocks": 2,
+            "volume": 2,
+            "materials": 2,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 2,
+            "footprint": 2,
+            "height": 1
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "ERROR",
+    "code": "STALE_REVISION",
+    "message": "STALE_REVISION rev-233c10f1-245c-3d97-aee1-abc7eea29491-old / rev-233c10f1-245c-3d97-aee1-abc7eea29491",
+    "stopReason": "STALE_REVISION rev-233c10f1-245c-3d97-aee1-abc7eea29491-old / rev-233c10f1-245c-3d97-aee1-abc7eea29491",
+    "name": "sites-revision",
+    "rejected": [],
+    "frontier": []
+  },
+  {
+    "status": "ERROR",
+    "code": "PROFILE_MISMATCH",
+    "message": "PROFILE_MISMATCH rsl-71a06255-2532-3066-8d08-f4e0813805ac-old / rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "stopReason": "PROFILE_MISMATCH rsl-71a06255-2532-3066-8d08-f4e0813805ac-old / rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "name": "sites-profileId",
+    "rejected": [],
+    "frontier": []
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [
+      "yield"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 46,
+      "counts": {
+        "VERIFY": 13,
+        "ITERATION": 2,
+        "CANDIDATE": 2,
+        "PHYSICAL": 6,
+        "REGION": 10,
+        "PREPARATION": 17
+      },
+      "action": "check transport segment",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999954,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "yield-interval",
+    "all": [
+      {
+        "candidateId": "candidate-adde849e-ee5c-4d56-984c-5d131c098ef9",
+        "metrics": {
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "transportDistance": 2,
+          "excavation": 2,
+          "transport": 2,
+          "yield": {
+            "minimum": 10.0,
+            "maximum": 10.0
+          }
+        },
+        "site": {
+          "id": "east",
+          "diggable": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "transportPath": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      },
+      {
+        "candidateId": "candidate-605e1ce9-5294-4425-bfce-86bfceb8f889",
+        "metrics": {
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "transportDistance": 5,
+          "excavation": 1,
+          "transport": 5,
+          "yield": {
+            "minimum": 6.0,
+            "maximum": 16.0
+          }
+        },
+        "site": {
+          "id": "west",
+          "diggable": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "transportPath": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-adde849e-ee5c-4d56-984c-5d131c098ef9",
+        "requestedParameters": {},
+        "metrics": {
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "transportDistance": 2,
+          "excavation": 2,
+          "transport": 2,
+          "yield": {
+            "minimum": 10.0,
+            "maximum": 10.0
+          }
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "wireLength": 0,
+            "blocks": 2,
+            "volume": 2,
+            "materials": 2,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 2,
+            "footprint": 2,
+            "height": 1,
+            "parts": 1
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      },
+      {
+        "candidateId": "candidate-605e1ce9-5294-4425-bfce-86bfceb8f889",
+        "requestedParameters": {},
+        "metrics": {
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 5,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 5,
+          "footprint": 5,
+          "height": 1,
+          "parts": 1,
+          "transportDistance": 5,
+          "excavation": 1,
+          "transport": 5,
+          "yield": {
+            "minimum": 6.0,
+            "maximum": 16.0
+          }
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "wireLength": 0,
+            "blocks": 2,
+            "volume": 2,
+            "materials": 2,
+            "repeaters": 0,
+            "wire": 0,
+            "area": 2,
+            "footprint": 2,
+            "height": 1,
+            "parts": 1
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      }
+    ],
+    "paired": {
+      "valid": 2,
+      "minimum": 2,
+      "scheduled": 2,
+      "direction": "left - right",
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": -4.0,
+          "maximum": 6.0
+        },
+        "minimum": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "pairs": [
+        {
+          "id": "ab",
+          "left": "a",
+          "right": "b",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "cd",
+          "left": "c",
+          "right": "d",
+          "difference": {
+            "minimum": -12.0,
+            "maximum": 8.0
+          }
+        }
+      ],
+      "samples": [
+        {
+          "id": "a",
+          "raw": {
+            "id": "a",
+            "runId": "example-a",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "b",
+          "raw": {
+            "id": "b",
+            "runId": "example-b",
+            "value": 8,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "c",
+          "raw": {
+            "id": "c",
+            "runId": "example-c",
+            "value": [
+              0,
+              20
+            ],
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "id": "d",
+          "raw": {
+            "id": "d",
+            "runId": "example-d",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        }
+      ]
+    },
+    "unassessed": []
+  },
+  {
+    "status": "STATIC_OK",
+    "nextTrial": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+    "nextTrialSite": "west",
+    "nextTrialAnchor": [
+      81,
+      88,
+      20
+    ],
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [
+      "yield"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 8,
+      "counts": {
+        "ITERATION": 2,
+        "PREPARATION": 2,
+        "VERIFY": 6
+      },
+      "action": "assess fixed candidate at east",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999992,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "yield-proposed",
+    "all": [
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "yield": {
+            "minimum": 14.5,
+            "maximum": 14.5
+          }
+        },
+        "site": {
+          "id": "west",
+          "anchor": [
+            81,
+            88,
+            20
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      },
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "yield": {
+            "minimum": 10.0,
+            "maximum": 10.0
+          }
+        },
+        "site": {
+          "id": "east",
+          "anchor": [
+            82,
+            88,
+            20
+          ]
+        },
+        "requestedParameters": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "requestedParameters": {},
+        "metrics": {
+          "materials": 3,
+          "volume": 5,
+          "blocks": 3,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 5,
+          "area": 5,
+          "wire": 0,
+          "repeaters": 0,
+          "yield": {
+            "minimum": 14.5,
+            "maximum": 14.5
+          }
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {
+          "deck": {
+            "materials": 2,
+            "volume": 2,
+            "blocks": 2,
+            "wireLength": 0,
+            "parts": 1,
+            "height": 1,
+            "footprint": 2,
+            "area": 2,
+            "wire": 0,
+            "repeaters": 0
+          }
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          },
+          {
+            "scope": "deck",
+            "depth": 1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "volume",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": 0,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "direction": "minimize",
+                "objective": "materials",
+                "weight": 1.0
+              }
+            ]
+          }
+        ],
+        "basis": "trial scheduling",
+        "yieldBasis": "declared values"
+      }
+    ],
+    "paired": {
+      "valid": 2,
+      "minimum": 2,
+      "scheduled": 2,
+      "direction": "left - right",
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 4.5,
+          "maximum": 4.5
+        },
+        "minimum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 5.0,
+          "maximum": 5.0
+        },
+        "median": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 5.0,
+          "maximum": 5.0
+        },
+        "percentile": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "pairs": [
+        {
+          "id": "ab",
+          "left": "a",
+          "right": "b",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "cd",
+          "left": "c",
+          "right": "d",
+          "difference": {
+            "minimum": 5.0,
+            "maximum": 5.0
+          }
+        }
+      ],
+      "samples": [
+        {
+          "id": "a",
+          "raw": {
+            "id": "a",
+            "runId": "example-a",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "b",
+          "raw": {
+            "id": "b",
+            "runId": "example-b",
+            "value": 8,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "c",
+          "raw": {
+            "id": "c",
+            "runId": "example-c",
+            "value": 17,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 17.0,
+            "maximum": 17.0
+          }
+        },
+        {
+          "id": "d",
+          "raw": {
+            "id": "d",
+            "runId": "example-d",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        }
+      ]
+    },
+    "unassessed": []
+  },
+  {
+    "status": "INCONCLUSIVE",
+    "stopReason": "MISSING_COMPARABLE_MEASUREMENTS",
+    "unknown": [
+      "require.yield"
+    ],
+    "objectives": [
+      "yield"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 8,
+      "counts": {
+        "PREPARATION": 2,
+        "ITERATION": 2,
+        "VERIFY": 6
+      },
+      "action": "assess fixed candidate at east",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999992,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "yield-required",
+    "rejected": [],
+    "frontier": [],
+    "paired": {
+      "valid": 2,
+      "minimum": 2,
+      "scheduled": 2,
+      "direction": "left - right",
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 4.5,
+          "maximum": 4.5
+        },
+        "minimum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 5.0,
+          "maximum": 5.0
+        },
+        "median": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 5.0,
+          "maximum": 5.0
+        },
+        "percentile": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "pairs": [
+        {
+          "id": "ab",
+          "left": "a",
+          "right": "b",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "cd",
+          "left": "c",
+          "right": "d",
+          "difference": {
+            "minimum": 5.0,
+            "maximum": 5.0
+          }
+        }
+      ],
+      "samples": [
+        {
+          "id": "a",
+          "raw": {
+            "id": "a",
+            "runId": "example-a",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "b",
+          "raw": {
+            "id": "b",
+            "runId": "example-b",
+            "value": 8,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "c",
+          "raw": {
+            "id": "c",
+            "runId": "example-c",
+            "value": 17,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 17.0,
+            "maximum": 17.0
+          }
+        },
+        {
+          "id": "d",
+          "raw": {
+            "id": "d",
+            "runId": "example-d",
+            "value": 12,
+            "windowGt": 1200
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        }
+      ]
+    },
+    "unassessed": [
+      {
+        "site": {
+          "id": "west",
+          "anchor": [
+            81,
+            88,
+            20
+          ]
+        },
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "missingMetrics": [
+          "require.yield"
+        ]
+      },
+      {
+        "site": {
+          "id": "east",
+          "anchor": [
+            82,
+            88,
+            20
+          ]
+        },
+        "candidateId": "candidate-d7b93468-f058-40f1-96bd-9835e2eb8ee7",
+        "missingMetrics": [
+          "require.yield"
+        ]
+      }
+    ]
+  },
+  {
+    "status": "STATIC_OK",
+    "stopReason": "STATIC_FEASIBILITY",
+    "unknown": [],
+    "objectives": [],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 29,
+      "counts": {
+        "ITERATION": 4,
+        "REGION": 4,
+        "PHYSICAL": 4,
+        "PREPARATION": 21,
+        "CANDIDATE": 4
+      },
+      "action": "physical trips.harbour.Depot",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999971,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 5,
+    "name": "cargo-identity",
+    "duplicates": [
+      {
+        "reason": "SAME_PARAMETERS",
+        "variant": 1,
+        "originalVariant": 0,
+        "parameters": {
+          "parameters": {
+            "binIndex": 0,
+            "speed": 1,
+            "apron": 4
+          }
+        }
+      }
+    ],
+    "all": [
+      {
+        "candidateId": "candidate-34c551a3-2c6b-4d93-9e8a-c0c7719fbb68",
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": -1,
+          "apron": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1e7e722c-4835-4575-be0c-343bb4d6ac4b",
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": 1,
+          "apron": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-ae2d2beb-c9ba-45b0-9371-e7e6bd949617",
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "binIndex": 2,
+          "speed": 1,
+          "apron": 4
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-ad2a0c04-eb5e-44a7-885f-5f0eafba2ebd",
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": 1,
+          "apron": 6
+        },
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "frontier": [
+      {
+        "candidateId": "candidate-34c551a3-2c6b-4d93-9e8a-c0c7719fbb68",
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": -1,
+          "apron": 4
+        },
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-1e7e722c-4835-4575-be0c-343bb4d6ac4b",
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": 1,
+          "apron": 4
+        },
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-ae2d2beb-c9ba-45b0-9371-e7e6bd949617",
+        "requestedParameters": {
+          "binIndex": 2,
+          "speed": 1,
+          "apron": 4
+        },
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidateId": "candidate-ad2a0c04-eb5e-44a7-885f-5f0eafba2ebd",
+        "requestedParameters": {
+          "binIndex": 0,
+          "speed": 1,
+          "apron": 6
+        },
+        "metrics": {
+          "materials": 1,
+          "volume": 4,
+          "blocks": 1,
+          "wireLength": 0,
+          "parts": 1,
+          "height": 1,
+          "footprint": 4,
+          "area": 4,
+          "wire": 0,
+          "repeaters": 0
+        },
+        "dominatedBy": 0,
+        "scopeMetrics": {},
+        "preferenceGroups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "blocks",
+                "direction": "minimize"
+              }
+            ]
+          },
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 1,
+            "mode": "priority",
+            "terms": [
+              {
+                "objective": "volume",
+                "direction": "minimize"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "unassessed": []
+  },
+  {
+    "status": "INCONCLUSIVE",
+    "stopReason": "MISSING_COMPARABLE_MEASUREMENTS",
+    "unknown": [
+      "yield",
+      "yield.candidateId"
+    ],
+    "objectives": [
+      "yield"
+    ],
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 6,
+      "counts": {
+        "ITERATION": 2,
+        "VERIFY": 4,
+        "PREPARATION": 2
+      },
+      "action": "assess fixed candidate at loaded",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999994,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "totalChoices": 2,
+    "name": "yield-reports",
+    "rejected": [],
+    "frontier": [],
+    "paired": {
+      "valid": 1,
+      "minimum": 1,
+      "scheduled": 1,
+      "direction": "left - right",
+      "distribution": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "minimum": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "maximum": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "median": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "p90": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "percentile": {
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "pairs": [
+        {
+          "id": "marsh",
+          "left": "watch",
+          "right": "loaded",
+          "difference": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          }
+        }
+      ],
+      "samples": [
+        {
+          "id": "watch",
+          "raw": {
+            "id": "watch",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-history\\foreign\\watch\\report.json",
+            "runId": "run-70397958-b19f-401c-90ae-3937e73b472f",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-db44fa93-01ed-3d30-a9c3-2478834e99ab",
+            "candidateId": "candidate-0b1aff84-6119-4c8c-99b2-62e2cc666b55",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 260,
+            "wallMillis": 620.1488,
+            "trialSeed": 851,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 260,
+              "phase": "pre",
+              "cursorSeq": 0,
+              "throughSeq": 2,
+              "windowGt": 260
+            },
+            "trialDurationGt": 260,
+            "windowGt": 260,
+            "participants": {
+              "witness": "virtual"
+            },
+            "eligibleTicks": {
+              "witness": 260
+            },
+            "atStationTicks": {
+              "witness": 260
+            },
+            "participantTicks": {
+              "witness": 260
+            },
+            "participationPeriods": [
+              {
+                "name": "witness",
+                "fromGt": 1,
+                "toGt": 6,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 1
+              },
+              {
+                "name": "witness",
+                "fromGt": 7,
+                "toGt": 7,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 2
+              },
+              {
+                "name": "witness",
+                "fromGt": 8,
+                "toGt": 35,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 5
+              },
+              {
+                "name": "witness",
+                "fromGt": 36,
+                "toGt": 124,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 9
+              },
+              {
+                "name": "witness",
+                "fromGt": 125,
+                "toGt": 137,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 13
+              },
+              {
+                "name": "witness",
+                "fromGt": 138,
+                "toGt": 158,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 14
+              },
+              {
+                "name": "witness",
+                "fromGt": 159,
+                "toGt": 178,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 18
+              },
+              {
+                "name": "witness",
+                "fromGt": 179,
+                "toGt": 260,
+                "status": "PARTICIPATED",
+                "atStation": true,
+                "eligible": true,
+                "selectedChunks": 25
+              }
+            ],
+            "participationEvidenceGt": 260,
+            "afkGt": 260,
+            "participatedGt": 260,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-d7517139-8898-3e93-b198-0363e24189ce",
+            "generated": 0,
+            "naturalSpawns": 1,
+            "initial": 0,
+            "ending": 0,
+            "net": 0,
+            "value": 1
+          },
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "id": "loaded",
+          "raw": {
+            "id": "loaded",
+            "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-history\\foreign\\loaded\\report.json",
+            "runId": "run-9a8e1a28-8d4a-43d3-a94d-e01f9ffaa622",
+            "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+            "specId": "spec-d6eede68-b95a-3a9a-87d1-475c38e8d3b9",
+            "candidateId": "candidate-b0743335-2dc6-4cc0-bcaf-d1ca4beae119",
+            "dimension": "minecraft:overworld",
+            "levelSeed": 0,
+            "trial": "default",
+            "completedGt": 260,
+            "wallMillis": 65.3696,
+            "trialSeed": 851,
+            "randomSource": "level.getRandom()",
+            "worldSeed": 0,
+            "observationWindow": {
+              "fromGt": 0,
+              "toGt": 260,
+              "phase": "pre",
+              "cursorSeq": 0,
+              "throughSeq": 0,
+              "windowGt": 260
+            },
+            "trialDurationGt": 260,
+            "windowGt": 260,
+            "participants": {},
+            "eligibleTicks": {},
+            "atStationTicks": {},
+            "participantTicks": {},
+            "participationPeriods": [],
+            "participationEvidenceGt": 0,
+            "afkGt": 0,
+            "participatedGt": 0,
+            "arm": "natural",
+            "mounts": {
+              "main": {
+                "x": 224,
+                "y": 8,
+                "z": 288
+              }
+            },
+            "siteRevision": "site-2091e10f-b028-35b7-8e5e-9d86b720c3a5",
+            "inputId": "input-d7517139-8898-3e93-b198-0363e24189ce",
+            "generated": 0,
+            "naturalSpawns": 0,
+            "initial": 0,
+            "ending": 0,
+            "net": 0,
+            "value": 0
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    "unassessed": [
+      {
+        "site": {
+          "id": "watch"
+        },
+        "candidateId": "candidate-cd31e294-ab9d-490e-a8f4-a80f9b13783f",
+        "missingMetrics": [
+          "yield",
+          "yield.candidateId"
+        ]
+      },
+      {
+        "site": {
+          "id": "loaded"
+        },
+        "candidateId": "candidate-cd31e294-ab9d-490e-a8f4-a80f9b13783f",
+        "missingMetrics": [
+          "yield",
+          "yield.candidateId"
+        ]
+      }
+    ]
+  }
+]

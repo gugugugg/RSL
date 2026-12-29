@@ -1,0 +1,55 @@
+{
+  "status": "ERROR",
+  "code": "UNKNOWN_OR_PRIVATE",
+  "message": "src/warehouse.rsl:3:11: UNKNOWN_OR_PRIVATE: 未定义或不可见的调用 Missing",
+  "diagnostics": [
+    {
+      "code": "UNKNOWN_OR_PRIVATE",
+      "message": "src/warehouse.rsl:3:11: UNKNOWN_OR_PRIVATE: 未定义或不可见的调用 Missing",
+      "source": {
+        "file": "src/warehouse.rsl",
+        "start": 47,
+        "end": 54,
+        "line": 3,
+        "column": 11,
+        "endLine": 3,
+        "endColumn": 18
+      },
+      "stage": "frontend",
+      "responsibility": "source",
+      "basis": "src/warehouse.rsl:3:11: UNKNOWN_OR_PRIVATE: 未定义或不可见的调用 Missing"
+    }
+  ],
+  "stopReason": "src/warehouse.rsl:3:11: UNKNOWN_OR_PRIVATE: 未定义或不可见的调用 Missing",
+  "unfinished": [
+    {
+      "operation": "design_check",
+      "action": "prepare design_check"
+    }
+  ],
+  "jobId": "job-b72dd493-1ec8-4d0a-8c5d-87167611deee",
+  "rootJobId": "job-b72dd493-1ec8-4d0a-8c5d-87167611deee",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 1,
+    "counts": {
+      "PREPARATION": 1
+    },
+    "action": "prepare design_check",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999999,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$WORK/pins-final-state/jobs"
+}

@@ -1,0 +1,43 @@
+{
+  "runId": "run-f678b03b-c495-4ead-a5a8-46a73498c2e3",
+  "trial": "default",
+  "gt": 12,
+  "phase": "post",
+  "sample": {
+    "gt": 12,
+    "phase": "post",
+    "values": {
+      "inA": 15,
+      "outA": 15,
+      "inB": 15,
+      "outB": 15
+    },
+    "drivers": {
+      "inA": 15,
+      "inB": 15
+    }
+  },
+  "safeStop": {
+    "trial": "default",
+    "gt": 10,
+    "phase": "post",
+    "trigger": {
+      "seq": 16,
+      "gt": 10,
+      "phase": "tick",
+      "kind": "power",
+      "world": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "port": "outB",
+      "before": 0,
+      "after": 15
+    }
+  },
+  "eventCount": 16,
+  "speed": 4.0,
+  "status": "COMPLETE"
+}

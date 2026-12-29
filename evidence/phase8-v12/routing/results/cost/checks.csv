@@ -1,0 +1,18 @@
+case,nets,expected,observed,work_limit,used,routed,attempts,ripups,detail
+weave,2,BUDGET_EXHAUSTED,BUDGET_EXHAUSTED,10,10,0,1,0,expand X0
+cut,1,SEARCH_STALLED,SEARCH_STALLED,50000,22,0,2,0,no route for X0
+timing,1,NO_SOLUTION,NO_SOLUTION,50000,0,0,0,0,X0 delay window 0..0gt conflicts with minimum 2gt
+pinch,2,STATIC_OK,STATIC_OK,50000,126,2,5,1,routed
+movable,1,STATIC_OK,STATIC_OK,50000,947,1,3,0,routed
+weave,2,STATIC_OK,STATIC_OK,50000,60,2,2,0,routed
+missing_fixed,2,FIXED,FIXED,,,,,,FIXED X0 Pos[x=0  y=1  z=10]
+missing_floor,2,SUPPORT,SUPPORT,,,,,,SUPPORT X0 Pos[x=4  y=1  z=10]
+ceiling,2,HEADROOM,HEADROOM,,,,,,HEADROOM X0 Pos[x=4  y=1  z=10]
+break,2,OPEN,OPEN,,,,,,OPEN X0
+neighbor,2,SHORT,SHORT,,,,,,SHORT other Pos[x=4  y=1  z=11]
+unpowered_tail,2,POWER,POWER,,,,,,POWER X0 Pos[x=15  y=1  z=10]
+backwards,2,FACING,FACING,,,,,,FACING X0 Pos[x=15  y=1  z=10]
+late,2,LATENCY_4,LATENCY_4,,,,,,LATENCY_4 X0 Pos[x=20  y=1  z=10]
+short_pulse,2,PULSE,PULSE,,,,,,PULSE X0 Pos[x=15  y=1  z=10]
+weave,16,STATIC_OK,STATIC_OK,50000,844,16,16,0,routed
+machine_sweep,16,SWEEP,SWEEP,,,,,,SWEEP wall Pos[x=6  y=0  z=13]

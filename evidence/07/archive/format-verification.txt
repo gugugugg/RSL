@@ -1,0 +1,20 @@
+fixture1.rsbp cells=546 parts=2 compressedTemplates=3 independentSourceSections=8 updated={delay=2, facing=west}
+fixture2.rsbp cells=546 parts=2 compressedTemplates=4 independentSourceSections=8 updated={delay=3, facing=west}
+.nbt sampled 73 cells 1 parts, entities & inventory OK
+integrated manual-twin-candidate.rsbp.nbt matched 16
+integrated roundtrip-array16-repaired.rsbp.nbt matched 1351
+integrated adder-candidate.rsbp.nbt matched 98
+integrated counter-candidate.rsbp.nbt matched 318
+.litematic sampled 73 cells 2 parts, entities & inventory OK
+integrated manual-twin-candidate.rsbp.litematic matched 16
+integrated roundtrip-array16-repaired.rsbp.litematic matched 1351
+integrated adder-candidate.rsbp.litematic matched 98
+integrated counter-candidate.rsbp.litematic matched 318
+vanilla.nbt native 350 cells 0 entities 2 tiles, roundtrip OK
+camp.nbt native 123 cells 2 entities 24 tiles, roundtrip OK
+foreign.litematic native 74 cells 0 entities 0 tiles, roundtrip OK
+nbtlib: current versions/names & properties, 3-bit cross-long packing, inventory, entity and dimensions OK
+vanilla.nbt nbtlib vanilla positional block states & typed block entities OK
+camp.nbt nbtlib vanilla positional block states & typed block entities OK
+foreign.litematic [('Backward', 17, -35), ('Other', 29, 2)]
+round-foreign.litematic [('Backward', -17, 35), ('Other', 29, 2)]

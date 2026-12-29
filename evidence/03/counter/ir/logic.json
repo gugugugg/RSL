@@ -1,0 +1,264 @@
+{
+  "designId": "design-c5833596-074e-34ee-bdaf-8dc7cb8d497b",
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "type": "Clock",
+      "part": "main",
+      "pos": {
+        "x": 9,
+        "y": 2,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 2,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[0]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[1]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 9,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[2]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 15,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[3]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 21,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    }
+  ],
+  "networks": [
+    {
+      "kind": "counter",
+      "instance": "Counter",
+      "width": 4,
+      "clock": "clk",
+      "edge": "rising",
+      "reset": "reset",
+      "state": "q",
+      "initial": 0,
+      "next": {
+        "op": "mux",
+        "select": "reset",
+        "true": 0,
+        "false": {
+          "op": "addWrap",
+          "lhs": "q",
+          "rhs": 1,
+          "width": 4
+        }
+      },
+      "implementation": "parallelCopperToggle",
+      "toggleInputs": [
+        {
+          "bit": 0,
+          "normalAllSet": [],
+          "resetIfSet": 0,
+          "storage": [
+            0,
+            5,
+            6
+          ],
+          "output": "count[0]"
+        },
+        {
+          "bit": 1,
+          "normalAllSet": [
+            0
+          ],
+          "resetIfSet": 1,
+          "storage": [
+            6,
+            5,
+            6
+          ],
+          "output": "count[1]"
+        },
+        {
+          "bit": 2,
+          "normalAllSet": [
+            0,
+            1
+          ],
+          "resetIfSet": 2,
+          "storage": [
+            12,
+            5,
+            6
+          ],
+          "output": "count[2]"
+        },
+        {
+          "bit": 3,
+          "normalAllSet": [
+            0,
+            1,
+            2
+          ],
+          "resetIfSet": 3,
+          "storage": [
+            18,
+            5,
+            6
+          ],
+          "output": "count[3]"
+        }
+      ],
+      "timingGt": {
+        "setup": 2,
+        "hold": 2,
+        "validAfter": 8,
+        "minPeriod": 12
+      },
+      "estimatedStorageGt": 6,
+      "estimatedOutputGt": 8,
+      "pulseGt": 4,
+      "minHighGt": 5,
+      "minLowGt": 5,
+      "warmupGt": 24
+    },
+    {
+      "port": {
+        "name": "clk",
+        "direction": "input",
+        "type": "Clock",
+        "part": "main",
+        "pos": {
+          "x": 9,
+          "y": 2,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    },
+    {
+      "port": {
+        "name": "reset",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 14,
+          "y": 2,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    },
+    {
+      "port": {
+        "name": "count[0]",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 3,
+          "y": 5,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    },
+    {
+      "port": {
+        "name": "count[1]",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 9,
+          "y": 5,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    },
+    {
+      "port": {
+        "name": "count[2]",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 15,
+          "y": 5,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    },
+    {
+      "port": {
+        "name": "count[3]",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 21,
+          "y": 5,
+          "z": 6
+        },
+        "face": "+X",
+        "owner": "Counter"
+      }
+    }
+  ]
+}

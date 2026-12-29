@@ -1,0 +1,510 @@
+{
+  "status": "PASS",
+  "registries": [
+    {
+      "phase": "original",
+      "rawRegistrationNumbers": {
+        "rsl_yard:emitter": 1311,
+        "rsl_yard:spacer": 1312,
+        "rsl_yard:gauge": 1688
+      },
+      "stackLimit": 24,
+      "profileId": "rsl-789a2bea-8ecf-37aa-99f7-bef30b5104ca"
+    },
+    {
+      "phase": "copy",
+      "rawRegistrationNumbers": {
+        "rsl_yard:emitter": 1312,
+        "rsl_yard:spacer": 1311,
+        "rsl_yard:gauge": 1686
+      },
+      "stackLimit": 24,
+      "profileId": "rsl-789a2bea-8ecf-37aa-99f7-bef30b5104ca"
+    },
+    {
+      "phase": "changed",
+      "rawRegistrationNumbers": {
+        "rsl_yard:emitter": 1312,
+        "rsl_yard:spacer": 1311,
+        "rsl_yard:gauge": 1686
+      },
+      "stackLimit": 32,
+      "profileId": "rsl-88ef3ce4-e101-30ed-9702-a231cae9a08d"
+    }
+  ],
+  "invalid": [
+    {
+      "code": "BLOCK_STATE",
+      "message": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl:5:19: BLOCK_STATE: 定义 canal/tile@2.3.0/devices.Frame，实例 boat.panel，Unknown property of rsl_yard:emitter: armed",
+      "source": {
+        "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+        "start": 113,
+        "end": 152,
+        "line": 5,
+        "column": 19,
+        "endLine": 5,
+        "endColumn": 58
+      },
+      "stage": "structure",
+      "responsibility": "source",
+      "basis": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl:5:19: BLOCK_STATE: 定义 canal/tile@2.3.0/devices.Frame，实例 boat.panel，Unknown property of rsl_yard:emitter: armed"
+    }
+  ],
+  "changed": [
+    "item rsl_yard:gauge"
+  ],
+  "revalidate": [
+    {
+      "candidateId": "candidate-a3b27381-d1d5-489f-b2fd-04cbc141dbb0",
+      "action": "COMPILE_NEW_CANDIDATE"
+    },
+    {
+      "specId": "spec-42c6862b-e840-347c-99fb-0e476d4c7dcb",
+      "test": "canal.office.Level",
+      "action": "RETEST"
+    },
+    {
+      "candidateId": "candidate-a3b27381-d1d5-489f-b2fd-04cbc141dbb0",
+      "action": "RECHECK_DEPLOYMENT"
+    }
+  ],
+  "pending": [
+    {
+      "block": "rsl_yard:emitter",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": -2,
+        "y": 1,
+        "z": 1
+      },
+      "instance": "boat.panel",
+      "owner": "boat.panel",
+      "source": {
+        "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+        "line": 5,
+        "column": 25,
+        "start": 119,
+        "end": 137,
+        "path": "boat.panel",
+        "reason": "block",
+        "chain": [
+          "boat.panel"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-2192cfba-5da2-3329-8d76-ac1753f2c18f"
+    },
+    {
+      "block": "rsl_yard:emitter",
+      "operation": "behavior",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": -2,
+        "y": 1,
+        "z": 1
+      },
+      "instance": "boat.panel",
+      "owner": "boat.panel",
+      "source": {
+        "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+        "line": 5,
+        "column": 25,
+        "start": 119,
+        "end": 137,
+        "path": "boat.panel",
+        "reason": "block",
+        "chain": [
+          "boat.panel"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-4167788b-0d48-3f9a-91d6-c6e40e9760cf"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -1,
+        "y": 1,
+        "z": 1
+      },
+      "instance": "boat.panel",
+      "owner": "boat.panel",
+      "source": {
+        "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+        "line": 6,
+        "column": 19,
+        "start": 174,
+        "end": 190,
+        "path": "boat.panel",
+        "reason": "assign",
+        "chain": [
+          "boat.panel"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-8fcc16f4-349a-39b4-9d6e-20430b803305"
+    },
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "instance": "boat.panel",
+      "owner": "boat.panel",
+      "source": {
+        "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+        "line": 7,
+        "column": 19,
+        "start": 210,
+        "end": 219,
+        "path": "boat.panel",
+        "reason": "assign",
+        "chain": [
+          "boat.panel"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-562be066-3796-353d-a8e1-e9c95db50fb4"
+    }
+  ],
+  "autoControl": [
+    {
+      "code": "UNSUPPORTED_RULE",
+      "message": "src/cascade.rsl:25:1: UNSUPPORTED_RULE: 自动生成 connect[left.dst] 不能假定 minecraft:redstone_wire.support 成立",
+      "source": {
+        "file": "src/cascade.rsl",
+        "start": 683,
+        "end": 1021,
+        "line": 25,
+        "column": 1,
+        "endLine": 34,
+        "endColumn": 2
+      },
+      "stage": "layout",
+      "responsibility": "source",
+      "basis": "src/cascade.rsl:25:1: UNSUPPORTED_RULE: 自动生成 connect[left.dst] 不能假定 minecraft:redstone_wire.support 成立"
+    }
+  ],
+  "retained": "run-3312cffd-a353-4d03-b36a-d074ec8f24f0",
+  "fresh": [
+    {
+      "power": 12,
+      "inventory": [
+        {
+          "id": "minecraft:apple",
+          "count": 2,
+          "slot": 5
+        },
+        {
+          "id": "rsl_yard:gauge",
+          "count": 12,
+          "slot": 8
+        }
+      ],
+      "status": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "runId": "run-3312cffd-a353-4d03-b36a-d074ec8f24f0",
+      "candidateId": "candidate-a3b27381-d1d5-489f-b2fd-04cbc141dbb0",
+      "profileId": "rsl-789a2bea-8ecf-37aa-99f7-bef30b5104ca",
+      "specId": "spec-42c6862b-e840-347c-99fb-0e476d4c7dcb",
+      "diagnostics": [
+        {
+          "code": "UNSUPPORTED_RULE",
+          "stage": "evaluation",
+          "status": "INCONCLUSIVE",
+          "responsibility": "evidence",
+          "operation": "behavior",
+          "rule": "UNSUPPORTED",
+          "block": "rsl_yard:emitter",
+          "instance": "boat.panel",
+          "part": "main",
+          "position": {
+            "x": -2,
+            "y": 1,
+            "z": 1
+          },
+          "message": "未适配方块行为 rsl_yard:emitter，实例 boat.panel，分区 main，位置 {\"x\":-2,\"y\":1,\"z\":1}",
+          "basis": "targetProfile#blocks/rsl_yard:emitter/rules/behavior",
+          "obligation": "requirement-4167788b-0d48-3f9a-91d6-c6e40e9760cf",
+          "source": {
+            "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+            "line": 5,
+            "column": 25,
+            "start": 119,
+            "end": 137,
+            "path": "boat.panel",
+            "reason": "block",
+            "chain": [
+              "boat.panel"
+            ]
+          }
+        }
+      ],
+      "profileCheck": {
+        "compiled": "rsl-789a2bea-8ecf-37aa-99f7-bef30b5104ca",
+        "running": "rsl-24775929-b59d-393f-bbe8-5885ac76dd05",
+        "identical": false,
+        "status": "COMPATIBLE",
+        "references": [
+          "minecraft:apple",
+          "minecraft:attack_animation",
+          "minecraft:attribute_modifiers",
+          "minecraft:barrel",
+          "minecraft:break_sound",
+          "minecraft:compostable",
+          "minecraft:consumable",
+          "minecraft:default",
+          "minecraft:dispense_behavior",
+          "minecraft:enchantments",
+          "minecraft:entity.item.break",
+          "minecraft:food",
+          "minecraft:interact_animation",
+          "minecraft:item_model",
+          "minecraft:item_name",
+          "minecraft:lore",
+          "minecraft:max_stack_size",
+          "minecraft:overworld",
+          "minecraft:rarity",
+          "minecraft:redstone_wire",
+          "minecraft:repair_cost",
+          "minecraft:stone",
+          "minecraft:tooltip_display",
+          "minecraft:use_effects",
+          "rsl_yard:emitter",
+          "rsl_yard:gauge"
+        ],
+        "referencesByRegistry": {
+          "minecraft:block": [
+            "minecraft:barrel",
+            "minecraft:redstone_wire",
+            "minecraft:stone",
+            "rsl_yard:emitter"
+          ],
+          "minecraft:block_entity_type": [
+            "minecraft:barrel"
+          ],
+          "minecraft:data_component_type": [
+            "minecraft:attack_animation",
+            "minecraft:attribute_modifiers",
+            "minecraft:break_sound",
+            "minecraft:compostable",
+            "minecraft:consumable",
+            "minecraft:dispense_behavior",
+            "minecraft:enchantments",
+            "minecraft:food",
+            "minecraft:interact_animation",
+            "minecraft:item_model",
+            "minecraft:item_name",
+            "minecraft:lore",
+            "minecraft:max_stack_size",
+            "minecraft:rarity",
+            "minecraft:repair_cost",
+            "minecraft:tooltip_display",
+            "minecraft:use_effects"
+          ],
+          "minecraft:dimension": [
+            "minecraft:overworld"
+          ],
+          "minecraft:dispense_behavior": [
+            "minecraft:default"
+          ],
+          "minecraft:item": [
+            "minecraft:apple",
+            "rsl_yard:gauge"
+          ],
+          "minecraft:sound_event": [
+            "minecraft:entity.item.break"
+          ]
+        },
+        "changedMods": {},
+        "changedSettings": {},
+        "packsChanged": false,
+        "conflicts": [],
+        "usedChanges": [],
+        "unusedChanges": [
+          {
+            "kind": "registry minecraft:test_function",
+            "id": "rsl_yard:yard_review_observed_machine",
+            "change": "removed"
+          },
+          {
+            "kind": "registry minecraft:test_instance",
+            "id": "rsl_yard:yard_review_observed_machine",
+            "change": "removed"
+          }
+        ],
+        "semanticGaps": []
+      }
+    },
+    {
+      "power": 12,
+      "inventory": [
+        {
+          "id": "minecraft:apple",
+          "count": 2,
+          "slot": 5
+        },
+        {
+          "id": "rsl_yard:gauge",
+          "count": 12,
+          "slot": 8
+        }
+      ],
+      "status": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "runId": "run-d35751e2-4724-4c4b-9634-2a4d6ad1eebb",
+      "candidateId": "candidate-c983ead9-6a1e-4ff0-ad55-dd942dfe7fbe",
+      "profileId": "rsl-88ef3ce4-e101-30ed-9702-a231cae9a08d",
+      "specId": "spec-f3097e55-9445-38e5-a675-8224736bd3d3",
+      "diagnostics": [
+        {
+          "code": "UNSUPPORTED_RULE",
+          "stage": "evaluation",
+          "status": "INCONCLUSIVE",
+          "responsibility": "evidence",
+          "operation": "behavior",
+          "rule": "UNSUPPORTED",
+          "block": "rsl_yard:emitter",
+          "instance": "boat.panel",
+          "part": "main",
+          "position": {
+            "x": -2,
+            "y": 1,
+            "z": 1
+          },
+          "message": "未适配方块行为 rsl_yard:emitter，实例 boat.panel，分区 main，位置 {\"x\":-2,\"y\":1,\"z\":1}",
+          "basis": "targetProfile#blocks/rsl_yard:emitter/rules/behavior",
+          "obligation": "requirement-4167788b-0d48-3f9a-91d6-c6e40e9760cf",
+          "source": {
+            "file": ".rsl/packages/project/canal/tile/2.3.0/src/circuit.rsl",
+            "line": 5,
+            "column": 25,
+            "start": 119,
+            "end": 137,
+            "path": "boat.panel",
+            "reason": "block",
+            "chain": [
+              "boat.panel"
+            ]
+          }
+        }
+      ],
+      "profileCheck": {
+        "compiled": "rsl-88ef3ce4-e101-30ed-9702-a231cae9a08d",
+        "running": "rsl-369114b5-aa5f-3253-8bf6-2ee1b171a5cc",
+        "identical": false,
+        "status": "COMPATIBLE",
+        "references": [
+          "minecraft:apple",
+          "minecraft:attack_animation",
+          "minecraft:attribute_modifiers",
+          "minecraft:barrel",
+          "minecraft:break_sound",
+          "minecraft:compostable",
+          "minecraft:consumable",
+          "minecraft:default",
+          "minecraft:dispense_behavior",
+          "minecraft:enchantments",
+          "minecraft:entity.item.break",
+          "minecraft:food",
+          "minecraft:interact_animation",
+          "minecraft:item_model",
+          "minecraft:item_name",
+          "minecraft:lore",
+          "minecraft:max_stack_size",
+          "minecraft:overworld",
+          "minecraft:rarity",
+          "minecraft:redstone_wire",
+          "minecraft:repair_cost",
+          "minecraft:stone",
+          "minecraft:tooltip_display",
+          "minecraft:use_effects",
+          "rsl_yard:emitter",
+          "rsl_yard:gauge"
+        ],
+        "referencesByRegistry": {
+          "minecraft:block": [
+            "minecraft:barrel",
+            "minecraft:redstone_wire",
+            "minecraft:stone",
+            "rsl_yard:emitter"
+          ],
+          "minecraft:block_entity_type": [
+            "minecraft:barrel"
+          ],
+          "minecraft:data_component_type": [
+            "minecraft:attack_animation",
+            "minecraft:attribute_modifiers",
+            "minecraft:break_sound",
+            "minecraft:compostable",
+            "minecraft:consumable",
+            "minecraft:dispense_behavior",
+            "minecraft:enchantments",
+            "minecraft:food",
+            "minecraft:interact_animation",
+            "minecraft:item_model",
+            "minecraft:item_name",
+            "minecraft:lore",
+            "minecraft:max_stack_size",
+            "minecraft:rarity",
+            "minecraft:repair_cost",
+            "minecraft:tooltip_display",
+            "minecraft:use_effects"
+          ],
+          "minecraft:dimension": [
+            "minecraft:overworld"
+          ],
+          "minecraft:dispense_behavior": [
+            "minecraft:default"
+          ],
+          "minecraft:item": [
+            "minecraft:apple",
+            "rsl_yard:gauge"
+          ],
+          "minecraft:sound_event": [
+            "minecraft:entity.item.break"
+          ]
+        },
+        "changedMods": {},
+        "changedSettings": {},
+        "packsChanged": false,
+        "conflicts": [],
+        "usedChanges": [],
+        "unusedChanges": [
+          {
+            "kind": "registry minecraft:test_function",
+            "id": "rsl_yard:yard_review_observed_machine",
+            "change": "removed"
+          },
+          {
+            "kind": "registry minecraft:test_instance",
+            "id": "rsl_yard:yard_review_observed_machine",
+            "change": "removed"
+          }
+        ],
+        "semanticGaps": []
+      }
+    }
+  ],
+  "preflight": "RECOMPILE_REQUIRED",
+  "runtime": "RECOMPILE_REQUIRED"
+}

@@ -1,0 +1,65 @@
+{
+  "placementId": "c3dec18d-5eca-41ef-b26d-3dd399fb3d9f",
+  "block": "Block{minecraft:piston}[extended=false,facing=north]",
+  "ticks": 20,
+  "role": "COPY_REHEARSAL",
+  "completed": {
+    "1": {
+      "sequence": 1,
+      "intent": {
+        "placementId": "c3dec18d-5eca-41ef-b26d-3dd399fb3d9f",
+        "planRevision": 1,
+        "step": 1,
+        "actor": "672c8ee4-6c47-44ca-b91d-1c3e49c84c5f",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@105,120,98",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:piston",
+          "state": {
+            "facing": "north"
+          }
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": false,
+          "hand": 0,
+          "stack": {
+            "id": "minecraft:piston",
+            "count": 1
+          },
+          "held": {
+            "id": "minecraft:piston",
+            "count": 1
+          }
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": false,
+          "hand": 0,
+          "stack": {},
+          "held": {}
+        }
+      },
+      "actual": {
+        "id": "minecraft:piston",
+        "state": {
+          "facing": "north"
+        }
+      },
+      "inventory": {
+        "slot": 0,
+        "supply": false,
+        "hand": 0,
+        "stack": {},
+        "held": {}
+      },
+      "decision": "SKIP",
+      "note": "OBSERVED"
+    }
+  }
+}

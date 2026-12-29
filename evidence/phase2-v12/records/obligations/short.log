@@ -1,0 +1,16 @@
+cuts == 0 || latency(start, finish, from = rising, to = rising) <= 12gt / cuts => "PASS" "require" limit=null guards=[{"expression":"cuts == 0","value":true}]
+cuts != 0 && latency(start, finish, from = rising, to = rising) <= 12gt / cuts => src/rack.rsl:27:13: NO_SOLUTION:  [] 硬约束不满足
+cuts == 0 || latency(start, finish, from = rising, to = rising) <= 12gt => "PASS" "require" limit=null guards=[{"expression":"cuts == 0","value":true}]
+cuts != 0 && latency(start, finish, from = rising, to = rising) <= 12gt => src/rack.rsl:27:13: NO_SOLUTION:  [] 硬约束不满足
+cuts == 0 ? true : latency(start, finish, from = rising, to = rising) <= 12gt / cuts => "PASS" "require" limit=null guards=[{"expression":"cuts == 0","value":true}]
+cuts != 0 ? latency(start, finish, from = rising, to = rising) <= 12gt / cuts : false => src/rack.rsl:27:13: NO_SOLUTION:  [] 硬约束不满足
+cuts != 0 ? latency(start, finish, from = rising, to = rising) <= 12gt / cuts : latency(start, finish, from = rising, to = rising) <= 12gt => "UNKNOWN" "latency" limit=12 guards=[{"expression":"cuts != 0","value":false}]
+cuts == 0 && latency(start, finish, from = rising, to = rising) <= 12gt => "UNKNOWN" "latency" limit=12 guards=[{"expression":"cuts == 0","value":true}]
+cuts != 0 || latency(start, finish, from = rising, to = rising) <= 12gt => "UNKNOWN" "latency" limit=12 guards=[{"expression":"cuts != 0","value":false}]
+(cuts != 0 && latency(start, finish, from = rising, to = rising) <= 12gt / cuts) || latency(start, finish, from = rising, to = rising) <= 12gt => "UNKNOWN" "latency" limit=12 guards=[{"expression":"cuts != 0","value":false},{"expression":"cuts != 0 && latency(start, finish, from = rising, to = rising) <= 12gt / cuts","value":false}]
+latency(start, finish, from = rising, to = rising) < (cuts == 0 ? 11gt : 3gt / cuts) => "UNKNOWN" "latency" limit=11 guards=null
+(latency(start, finish, from = rising, to = rising) <= 12gt) || latency(start, finish, from = rising, to = rising) <= 12gt / cuts => "UNKNOWN" "require" limit=null guards=null
+(latency(start, finish, from = rising, to = rising) <= 12gt) && (12gt / cuts > 1gt) => "UNKNOWN" "require" limit=null guards=null
+(latency(start, finish, from = rising, to = rising) <= 12gt) ? latency(start, finish, from = rising, to = rising) <= 12gt / cuts : false => "UNKNOWN" "require" limit=null guards=null
+(latency(start, finish, from = rising, to = rising) <= 12gt) || (12 div cuts > 0 && latency(start, finish, from = rising, to = rising) <= 12gt) => "UNKNOWN" "require" limit=null guards=null
+true || latency(start, finish) <= 12gt => src/rack.rsl:27:21: MISSING_ARGUMENT: latency 需要起点、终点和 from、to 两个边沿

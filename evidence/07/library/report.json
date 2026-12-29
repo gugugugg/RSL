@@ -1,0 +1,468 @@
+{
+  "package": "rsl/std",
+  "version": "0.1.0",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "profile": "examples/twin/profiles/lab-fabric.json",
+  "compiled": 24,
+  "referenceMatches": 8,
+  "staticOnly": 16,
+  "checks": [
+    {
+      "id": "std.build.Actuator",
+      "designId": "design-3bbd5917-5f81-3d28-b6b2-8b19e0ff5b74",
+      "shape": "2x1x1",
+      "volume": 2,
+      "defined": 2,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.build.ServiceWalk",
+      "designId": "design-85c8e386-f928-3396-aee0-b2876b8b079f",
+      "shape": "4x3x1",
+      "volume": 12,
+      "defined": 12,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.farm.Assays",
+      "designId": "design-59db1523-439f-3496-b537-5a6dd4e22e75",
+      "shape": "1x2x6",
+      "volume": 12,
+      "defined": 3,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.farm.Catchment",
+      "designId": "design-2c39ee27-28fd-3510-9caf-211ef074d6d1",
+      "shape": "16x1x16",
+      "volume": 256,
+      "defined": 196,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.farm.Pit",
+      "designId": "design-d664c2d0-a683-3aa1-a965-038097b6ceb9",
+      "shape": "16x1x16",
+      "volume": 256,
+      "defined": 196,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.farm.Platform",
+      "designId": "design-bc9d7078-2d78-3513-acfb-dc4165d774a5",
+      "shape": "16x10x16",
+      "volume": 2560,
+      "defined": 604,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.farm.SlimeFarm",
+      "designId": "design-a0548bf4-abe8-3b4d-a29d-7b9807a9b812",
+      "shape": "17x10x16",
+      "volume": 2720,
+      "defined": 999,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "a05-inject",
+        "a05-leak-r2",
+        "a05-natural-x12-1",
+        "a05-natural-x12-2",
+        "a05-natural-x8-1",
+        "a05-natural-x8-2",
+        "a05-zero"
+      ]
+    },
+    {
+      "id": "std.logic.Counter",
+      "designId": "design-bd6060f6-efa9-3c6b-a8b6-ca11cda31c9d",
+      "shape": "22x7x13",
+      "volume": 2002,
+      "defined": 318,
+      "portCount": 6,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "counter"
+      ]
+    },
+    {
+      "id": "std.logic.HalfAdder",
+      "designId": "design-9cf4f943-71ec-31cb-9888-847955fece2d",
+      "shape": "9x2x16",
+      "volume": 288,
+      "defined": 98,
+      "portCount": 4,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "adder"
+      ]
+    },
+    {
+      "id": "std.logistics.Collector",
+      "designId": "design-16b28902-481b-34d3-8d08-54fa3f54bfbb",
+      "shape": "1x2x1",
+      "volume": 2,
+      "defined": 2,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 1,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.logistics.FilterHopper",
+      "designId": "design-ac1ad035-7961-3a69-b108-dd0419bf148b",
+      "shape": "1x1x1",
+      "volume": 1,
+      "defined": 1,
+      "portCount": 0,
+      "initialContainers": 1,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.logistics.HopperChain",
+      "designId": "design-9547cace-d2d6-336e-9020-8f0b8dfa7635",
+      "shape": "5x1x1",
+      "volume": 5,
+      "defined": 5,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.logistics.SeededBuffer",
+      "designId": "design-f065498a-897c-3264-9490-2b9cf6d344d5",
+      "shape": "1x1x1",
+      "volume": 1,
+      "defined": 1,
+      "portCount": 0,
+      "initialContainers": 1,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.portal.Gate",
+      "designId": "design-4f983a02-fb10-3a7f-9f35-f2a2ae9de3e2",
+      "shape": "4x5x3",
+      "volume": 60,
+      "defined": 44,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.portal.PortalReceiver",
+      "designId": "design-c4810fdc-ddc4-3086-9cac-deedf7fbedaa",
+      "shape": "4x5x3",
+      "volume": 60,
+      "defined": 44,
+      "portCount": 1,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.portal.PortalSender",
+      "designId": "design-b738b26b-8a91-3ba9-8c38-df6af36f10f8",
+      "shape": "4x5x3",
+      "volume": 60,
+      "defined": 44,
+      "portCount": 1,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.portal.Relay",
+      "designId": "design-61522bd5-3f45-3ad5-9b27-23ead1a92f48",
+      "shape": "4x5x3+4x5x3",
+      "volume": 120,
+      "defined": 88,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "relay"
+      ]
+    },
+    {
+      "id": "std.routing.Array16",
+      "designId": "design-cb2dc524-c106-3b10-9d3c-5b41fc2dce08",
+      "shape": "42x8x42",
+      "volume": 14112,
+      "defined": 1367,
+      "portCount": 32,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "array16",
+        "alternate16"
+      ]
+    },
+    {
+      "id": "std.sorting.SlimeSorter",
+      "designId": "design-bb7117ae-5652-3f30-8f3e-566494c260b7",
+      "shape": "4x5x7",
+      "volume": 140,
+      "defined": 36,
+      "portCount": 3,
+      "initialContainers": 1,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "sort-040009835"
+      ]
+    },
+    {
+      "id": "std.timing.Bed",
+      "designId": "design-217ad09d-e866-338b-a4f3-689261538ba6",
+      "shape": "4x2x1",
+      "volume": 8,
+      "defined": 4,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.timing.Cascade",
+      "designId": "design-ddc5e54d-5d80-3249-8b09-aaac99b23dfc",
+      "shape": "8x2x1",
+      "volume": 16,
+      "defined": 16,
+      "portCount": 2,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "cascade-native"
+      ]
+    },
+    {
+      "id": "std.timing.Lane",
+      "designId": "design-2e3db849-f3ef-35a7-b062-aa47819df6c3",
+      "shape": "4x2x1",
+      "volume": 8,
+      "defined": 8,
+      "portCount": 2,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.timing.Track",
+      "designId": "design-715c2e69-3c36-3863-b3b3-4da9d10b1310",
+      "shape": "4x2x1",
+      "volume": 8,
+      "defined": 8,
+      "portCount": 0,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK"
+    },
+    {
+      "id": "std.timing.TwinDelay",
+      "designId": "design-27334bd6-f4ce-3dbd-940b-645d5fa4f826",
+      "shape": "4x2x3",
+      "volume": 24,
+      "defined": 16,
+      "portCount": 4,
+      "initialContainers": 0,
+      "entityCount": 0,
+      "static": "STATIC_OK",
+      "equivalentReferenceRuns": [
+        "repair"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "request": {
+        "tier": "official",
+        "project": "examples/twin",
+        "query": "半加器"
+      },
+      "model": "off",
+      "results": [
+        "std.logic.HalfAdder"
+      ]
+    },
+    {
+      "request": {
+        "tier": "official",
+        "project": "examples/twin",
+        "query": "HALFADDER"
+      },
+      "model": "off",
+      "results": [
+        "std.logic.HalfAdder"
+      ]
+    },
+    {
+      "request": {
+        "interfaces": "Signal<Bool>",
+        "shape": "4x2x1",
+        "maxDelayGt": 8,
+        "tier": "official",
+        "packageVersion": "0.1.0",
+        "project": "examples/twin",
+        "query": "std.timing.Lane"
+      },
+      "model": "off",
+      "results": [
+        "std.timing.Lane"
+      ]
+    },
+    {
+      "request": {
+        "conditions": [
+          "slime chunk",
+          "natural spawning"
+        ],
+        "tier": "official",
+        "project": "examples/twin",
+        "query": "史莱姆农场"
+      },
+      "model": "off",
+      "results": [
+        "std.farm.SlimeFarm"
+      ]
+    },
+    {
+      "request": {
+        "conditions": "unavailable",
+        "tier": "official",
+        "project": "examples/twin",
+        "query": "史莱姆农场"
+      },
+      "model": "off",
+      "results": []
+    },
+    {
+      "request": {
+        "interfaces": [
+          "Signal<Bool>",
+          "Clock"
+        ],
+        "interfaceVersion": "1.0",
+        "tier": "official",
+        "version": "26.4.1",
+        "project": "examples/twin",
+        "query": "计数器"
+      },
+      "model": "off",
+      "results": [
+        "std.logic.Counter"
+      ]
+    },
+    {
+      "request": {
+        "interfaceVersion": "2.0",
+        "tier": "official",
+        "project": "examples/twin",
+        "query": ""
+      },
+      "model": "off",
+      "results": []
+    },
+    {
+      "request": {
+        "tier": "official",
+        "packageVersion": "0.2.0",
+        "project": "examples/twin",
+        "query": ""
+      },
+      "model": "off",
+      "results": []
+    },
+    {
+      "request": {
+        "shape": "4x5x7",
+        "maxWidth": 4,
+        "maxDepth": 7,
+        "maxHeight": 5,
+        "maxVolume": 140,
+        "tier": "official",
+        "project": "examples/twin",
+        "query": ""
+      },
+      "model": "off",
+      "results": [
+        "std.sorting.SlimeSorter"
+      ]
+    },
+    {
+      "request": {
+        "shape": "4x5x7",
+        "maxVolume": 139,
+        "tier": "official",
+        "project": "examples/twin",
+        "query": ""
+      },
+      "model": "off",
+      "results": []
+    },
+    {
+      "request": {
+        "interfaces": "Clock",
+        "maxWidth": 21,
+        "tier": "official",
+        "project": "examples/twin",
+        "query": ""
+      },
+      "model": "off",
+      "results": []
+    },
+    {
+      "request": {
+        "shape": "4x5x3+4x5x3",
+        "tier": "official",
+        "project": "examples/twin",
+        "query": "跨维度运输"
+      },
+      "model": "off",
+      "results": [
+        "std.portal.Relay"
+      ]
+    },
+    {
+      "query": "timing",
+      "model": "controlled callback",
+      "scored": [
+        "std.timing.Bed",
+        "std.timing.Lane",
+        "std.timing.Track"
+      ],
+      "first": "std.timing.Bed"
+    }
+  ],
+  "status": "PASS"
+}

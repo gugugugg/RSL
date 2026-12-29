@@ -1,0 +1,42 @@
+module checks.signals
+
+
+component Board {
+    self[0,0,0..=8 step 2] = mc.stone
+    self[0,1,0..=8 step 2] = mc.redstone_wire
+    input word: Signal<Bits<3>> at self[0,1,0..=4 step 2] face -X
+    input level: Signal<Power> at self[0,1,6] face -X
+    input gate: Signal<Bool> at self[0,1,8] face -X
+}
+
+environment Garden {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(32, 74, 96)
+}
+
+testbench Limit for Board() in Garden() {
+    timeline {
+        drive dut.level = 7
+        wait 1gt
+        let raw = dut.level.value + 9
+        drive dut.level = raw
+        wait 1gt
+        report dut.level.value
+    }
+}
+
+testbench Convert for Board() in Garden() {
+    timeline {
+        drive dut.level = 7
+        wait 1gt
+        let raw = dut.level.value + 9
+        let maybe = tryAs<Power>(raw)
+        let value = match maybe { Ok(level) => level, Err(problem) => 4 }
+        drive dut.level = value
+        wait 1gt
+        expect dut.level.value == 4
+        report maybe
+    }
+}
+

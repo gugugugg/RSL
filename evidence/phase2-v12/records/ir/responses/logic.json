@@ -1,0 +1,83 @@
+{
+  "status": "IR_OK",
+  "stage": "logic",
+  "entry": "review.field.Survey",
+  "irId": "ir-30f53868-aca4-4536-9e88-8c9fc8725bbf",
+  "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "instances": 3,
+  "operations": 7,
+  "networks": 4,
+  "obligations": 11,
+  "previous": {
+    "stage": "structure",
+    "irId": "ir-22bf0056-8e5b-48a9-b51c-6188d5705c89",
+    "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-22bf0056-8e5b-48a9-b51c-6188d5705c89",
+      "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+    }
+  ],
+  "revision": "rev-ad4190f3-db2e-3666-896b-ed0f1b749493",
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 1
+      },
+      "face": "-Z",
+      "owner": "south",
+      "readonly": false
+    },
+    {
+      "name": "finish",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "south",
+      "readonly": false
+    }
+  ],
+  "rootJobId": "job-4bcfd99e-7204-459c-ae60-6800b9de1957",
+  "ir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\logic.json",
+  "message": "logic · 3 个实例，7 条操作 · F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\logic.json",
+  "jobId": "job-4bcfd99e-7204-459c-ae60-6800b9de1957",
+  "attempt": 2,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 11,
+    "counts": {
+      "PREPARATION": 11
+    },
+    "action": "prepare design_ir",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999989,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\state\\jobs"
+}

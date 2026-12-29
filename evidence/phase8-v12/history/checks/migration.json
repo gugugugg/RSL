@@ -1,0 +1,85 @@
+{
+  "inventory": {
+    "position": [
+      -39,
+      91,
+      36
+    ],
+    "slot": 0,
+    "holder": "minecraft:barrel",
+    "item": "minecraft:prismarine_shard",
+    "before": 7,
+    "after": 9,
+    "nbtByteOffset": 267,
+    "region": "r.-1.0.mca"
+  },
+  "worldSeed": 0,
+  "runId": "run-71d9e82d-d62d-4f96-b061-dc6a52df6750",
+  "originalRevision": "world-b578b6bf-b6ad-3088-b94e-4c002767364e",
+  "unchangedBoundary": [
+    {
+      "id": "default",
+      "duration": 48,
+      "warmup": 0,
+      "samples": [
+        {
+          "gt": 10,
+          "phase": "post",
+          "values": {},
+          "drivers": {},
+          "contacts": {}
+        }
+      ],
+      "events": [],
+      "driveReadbacks": [],
+      "evaluations": [],
+      "feedback": [],
+      "skipped": [],
+      "uncovered": [],
+      "sampleRange": {
+        "fromGt": 0,
+        "toGt": 48
+      },
+      "inRange": true,
+      "history": {
+        "events": [],
+        "facts": [],
+        "motion": [],
+        "gaps": [],
+        "snapshots": [],
+        "boundaries": [
+          {
+            "gt": 10,
+            "seq": 3,
+            "phase": "post",
+            "inventory": [
+              {
+                "holder": "main@0,0,0#0",
+                "item": "minecraft:copper_ingot",
+                "count": 1
+              },
+              {
+                "holder": "main@1,0,0#0",
+                "item": "minecraft:copper_ingot",
+                "count": 1
+              }
+            ],
+            "lastObservedPositions": []
+          }
+        ],
+        "observed": true,
+        "completedGt": 48,
+        "worldSeed": 0,
+        "trialSeed": 340,
+        "randomSource": "level.getRandom()"
+      }
+    }
+  ],
+  "moved": "run-71d9e82d-d62d-4f96-b061-dc6a52df6750",
+  "level": "L1",
+  "reason": "WORLD_BASELINE_CHANGED",
+  "missing": [
+    "CHANGED dimensions/minecraft/overworld/region/r.-1.0.mca",
+    "REQUIRED world-b578b6bf-b6ad-3088-b94e-4c002767364e"
+  ]
+}

@@ -1,0 +1,83 @@
+module std.logic
+
+pub component Inverter {
+    input value: Signal<Bool>
+    output inverted: Signal<Bool>
+    logic { inverted = !value }
+}
+
+pub component And {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output result: Signal<Bool>
+    logic { result = a & b }
+}
+
+pub component Or {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output result: Signal<Bool>
+    logic { result = a | b }
+}
+
+pub component Selector {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    input chooseB: Signal<Bool>
+    output result: Signal<Bool>
+    logic { result = chooseB ? b : a }
+}
+
+pub component Register(width: PositiveInt = 4, lead: Duration = 254gt, stable: Duration = 18gt, settle: Duration = 16gt, period: Duration = 254gt) {
+    input clk: Clock
+    input reset: Signal<Bool>
+    input data: Signal<Bits<width>>
+    output stored: Signal<Bits<width>>
+    logic {
+        state q: Bits<width> = 0
+        timing on rising(clk) {
+            setup = lead
+            hold = stable
+            validAfter = settle
+            minPeriod = period
+        }
+        on rising(clk) {
+            q = reset ? 0 : data
+        }
+        stored = q
+    }
+}
+
+pub fn truthRow(a: Bool, b: Bool) -> Int {
+    return (a ? 2 : 0) + (b ? 1 : 0)
+}
+
+pub component HalfAdder {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output sum: Signal<Bool>
+    output carry: Signal<Bool>
+    logic {
+        sum = a ^ b
+        carry = a & b
+    }
+}
+
+pub component Counter(width: PositiveInt = 4) {
+    input clk: Clock
+    input reset: Signal<Bool>
+    output count: Signal<Bits<width>>
+    logic {
+        state q: Bits<width> = 0
+        timing on rising(clk) {
+            setup = 2gt
+            hold = 2gt
+            validAfter = 8gt
+            minPeriod = 12gt
+        }
+        on rising(clk) {
+            q = reset ? 0 : addWrap(q, 1)
+        }
+        count = q
+    }
+}

@@ -1,0 +1,174 @@
+{
+  "format": "rsl.pre/2",
+  "gt": 2,
+  "phase": "pre",
+  "trial": "default",
+  "parent": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+  "candidateId": "candidate-3bc80d78-a234-4939-ab1a-a8fa569ab563",
+  "specId": "spec-8299f04f-9ad5-3d1c-a05c-f2486a11a8dc",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "game": "26.4.1",
+  "cursors": {
+    "pc": 4,
+    "stage": "timeline",
+    "until": 2,
+    "start": -1,
+    "eventSeq": 8,
+    "cursor": {
+      "gt": 2,
+      "seq": 7
+    },
+    "returns": {},
+    "driveOrder": 2,
+    "drivers": {
+      "one": 15,
+      "two": 15
+    },
+    "evaluations": []
+  },
+  "worlds": {
+    "main": {
+      "dimension": "minecraft:overworld",
+      "seed": 0,
+      "bounds": [
+        -43,
+        91,
+        34,
+        -37,
+        97,
+        38
+      ],
+      "clock": 1896,
+      "gameTime": 1896,
+      "weather": [
+        false,
+        false
+      ],
+      "players": [],
+      "chunks": [
+        {
+          "x": -3,
+          "z": 2,
+          "forced": true,
+          "ticking": true
+        }
+      ],
+      "blockTicks": [
+        {
+          "id": "minecraft:repeater",
+          "pos": -11544871952292,
+          "remaining": 4,
+          "priority": -1,
+          "order": 0
+        },
+        {
+          "id": "minecraft:repeater",
+          "pos": -11544871935908,
+          "remaining": 4,
+          "priority": -1,
+          "order": 1
+        }
+      ],
+      "fluidTicks": [],
+      "blockEvents": [],
+      "blocks": [
+        {
+          "pos": -11819749859237,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11544871952293,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11269994045349,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11819749859236,
+          "state": "{id:\"minecraft:redstone_wire\",properties:{east:\"side\",north:\"none\",power:\"15\",south:\"none\",west:\"side\"}}"
+        },
+        {
+          "pos": -11544871952292,
+          "state": "{id:\"minecraft:repeater\",properties:{delay:\"3\",facing:\"west\",locked:\"false\",powered:\"false\"}}"
+        },
+        {
+          "pos": -11269994045348,
+          "state": "{id:\"minecraft:redstone_wire\",properties:{east:\"side\",north:\"none\",power:\"0\",south:\"none\",west:\"side\"}}"
+        },
+        {
+          "pos": -10720238223269,
+          "state": "{id:\"minecraft:barrel\",properties:{facing:\"north\",open:\"false\"}}",
+          "be": "{Items:[{Slot:0b,count:1,id:\"minecraft:prismarine_shard\"}],components:{},id:\"minecraft:barrel\",x:-39,y:91,z:36}"
+        },
+        {
+          "pos": -10170482409381,
+          "state": "{id:\"minecraft:barrel\",properties:{facing:\"north\",open:\"false\"}}",
+          "be": "{Items:[],components:{},id:\"minecraft:barrel\",x:-37,y:91,z:36}"
+        },
+        {
+          "pos": -10720238223268,
+          "state": "{id:\"minecraft:hopper\",properties:{enabled:\"true\",facing:\"down\"}}",
+          "be": "{Items:[{Slot:0b,count:15,id:\"minecraft:prismarine_shard\"}],TransferCooldown:7,components:{},id:\"minecraft:hopper\",x:-39,y:92,z:36}"
+        },
+        {
+          "pos": -10170482409380,
+          "state": "{id:\"minecraft:hopper\",properties:{enabled:\"true\",facing:\"down\"}}",
+          "be": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",x:-37,y:92,z:36}"
+        },
+        {
+          "pos": -11819749842853,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11544871935909,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11269994028965,
+          "state": "{id:\"minecraft:stone\"}"
+        },
+        {
+          "pos": -11819749842852,
+          "state": "{id:\"minecraft:redstone_wire\",properties:{east:\"side\",north:\"none\",power:\"15\",south:\"none\",west:\"side\"}}"
+        },
+        {
+          "pos": -11544871935908,
+          "state": "{id:\"minecraft:repeater\",properties:{delay:\"3\",facing:\"west\",locked:\"false\",powered:\"false\"}}"
+        },
+        {
+          "pos": -11269994028964,
+          "state": "{id:\"minecraft:redstone_wire\",properties:{east:\"side\",north:\"none\",power:\"0\",south:\"none\",west:\"side\"}}"
+        }
+      ],
+      "inventories": 4,
+      "entities": [
+        {
+          "uuid": "0f25e0a7-c041-478c-8eb4-137a484d26bf",
+          "type": "minecraft:item",
+          "tickCount": 2,
+          "previous": [
+            -36.5,
+            96.96,
+            36.5
+          ],
+          "nbt": "{Age:2s,Air:300s,Fire:0s,Health:5s,Invulnerable:0b,Item:{count:5,id:\"minecraft:amethyst_shard\"},Motion:[0.0d,-0.0776160022583008d,0.0d],OnGround:0b,PickupDelay:0s,PortalCooldown:0,Pos:[-36.5d,96.88079999923706d,36.5d],Rotation:[202.56744f,0.0f],UUID:[I;254140583,-1069463668,-1900801158,1213015743],fall_distance:0.11920000076294457d,id:\"minecraft:item\"}",
+          "random": {
+            "type": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+            "seed": 158382412178063,
+            "next": 0.0,
+            "cached": false
+          },
+          "supported": true
+        }
+      ],
+      "random": {
+        "type": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+        "seed": 82218583447254,
+        "next": 0.0,
+        "cached": false,
+        "randValue": -252550194
+      }
+    }
+  }
+}

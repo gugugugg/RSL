@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-89c3867b-91b6-34ed-8acf-b18ad85186e7",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "candidateId": "candidate-eb6a8bbf-a9ac-4525-9228-2896e959c525",
+  "designId": "design-c864961c-09cb-38ea-aace-ee61e47e7cbf",
+  "runId": "run-5ed9dedc-a8e3-4fb1-b6ae-8d94314ec896",
+  "test": "dock.foundry.Copper",
+  "runs": 1,
+  "environment": {
+    "name": "dock.foundry.FurnaceFloor",
+    "mounts": {
+      "main": {
+        "x": 75,
+        "y": 103,
+        "z": -14
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "dimensions": {
+        "main": "minecraft:overworld"
+      },
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 4,
+          "z": -1,
+          "volume": {
+            "min": {
+              "x": 75,
+              "y": 103,
+              "z": -14
+            },
+            "max": {
+              "x": 75,
+              "y": 105,
+              "z": -14
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 2,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 209,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/foundry.rsl",
+        "line": 24,
+        "column": 9,
+        "start": 658,
+        "end": 704,
+        "path": "Copper",
+        "reason": "timeline",
+        "chain": [
+          "Copper"
+        ]
+      },
+      "evaluatedGt": 209,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@0,0,0#0"
+          ],
+          "intake": 2,
+          "minimum": 2,
+          "maximum": 2,
+          "firstDelivery": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ],
+          "matchedGt": 209
+        }
+      ],
+      "initial": 2,
+      "created": 4,
+      "removed": 3,
+      "net": 1,
+      "ending": 3,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": [],
+      "matchedGt": 209,
+      "trial": "default",
+      "group": 0,
+      "gt": 0,
+      "source": {
+        "file": "src/foundry.rsl",
+        "line": 23,
+        "column": 9,
+        "start": 578,
+        "end": 649,
+        "path": "Copper",
+        "reason": "timeline",
+        "chain": [
+          "Copper"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 0,
+          "mode": "eventually",
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "batch",
+                "name": "ore"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                ],
+                "slot": 0
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "2"
+              }
+            },
+            "checkIndex": 0,
+            "groupIndex": 0
+          },
+          "fromGt": 0,
+          "deadlineGt": 235,
+          "cursorSeq": 2,
+          "source": {
+            "file": "src/foundry.rsl",
+            "line": 23,
+            "column": 9,
+            "start": 578,
+            "end": 649,
+            "path": "Copper",
+            "reason": "timeline",
+            "chain": [
+              "Copper"
+            ]
+          }
+        }
+      ],
+      "mode": "eventually"
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/foundry.rsl",
+        "line": 4,
+        "column": 21,
+        "start": 59,
+        "end": 68,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:blast_furnace",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/foundry.rsl",
+        "line": 6,
+        "column": 27,
+        "start": 149,
+        "end": 165,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-01cd56a8-7ac1-324d-8cd3-09abcca23026",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 420,
+      "expectedBoundaries": 420,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "profileCheck": {
+    "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:barrel",
+      "minecraft:blast_furnace",
+      "minecraft:break_sound",
+      "minecraft:coal",
+      "minecraft:cooking_fuel",
+      "minecraft:copper_ingot",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:hopper",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:rarity",
+      "minecraft:raw_copper",
+      "minecraft:repair_cost",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:blast_furnace",
+        "minecraft:hopper"
+      ],
+      "minecraft:block_entity_type": [
+        "minecraft:blast_furnace"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:cooking_fuel",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "minecraft:coal",
+        "minecraft:copper_ingot",
+        "minecraft:raw_copper"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-40deca6e-857f-3d80-b854-b1fb7accd0ca",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-5ed9dedc-a8e3-4fb1-b6ae-8d94314ec896",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 420,
+        "events": 11,
+        "duration": 209,
+        "snapshots": []
+      }
+    ]
+  },
+  "rootJobId": "job-96267f56-5ee0-4d86-b697-00a891c2f062",
+  "specRevision": "rev-860fbca4-d85b-3b36-9948-e1a6612d4b99",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 209,
+  "reservedGt": 235,
+  "mapping": {},
+  "candidateRevision": "rev-860fbca4-d85b-3b36-9948-e1a6612d4b99"
+}

@@ -1,0 +1,11 @@
+module verification.rig
+
+structure Store {
+    self[0,0,0] = blockEntity(block(mc.barrel,facing="west"),facing="east",CustomName="Seed")
+}
+structure Insert { self[0,0,0] = mc.stone }
+machine PulseRack {
+    place Store() as rack at (2,0,-1) forward +X
+    inventory rack[0,0,0] { slot[17] = stack(mc.emerald,8) }
+    place Insert() as post in box((0,0,0),(1,0,0)) up +Y forward +Z
+}

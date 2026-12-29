@@ -1,0 +1,256 @@
+{
+  "designId": "design-36da0d13-817b-3268-b4f0-5b6963e3ccc4",
+  "instances": [
+    {
+      "path": "",
+      "definition": "demo.twin.TwinDelay",
+      "kind": "machine",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 656,
+        "end": 855,
+        "line": 25,
+        "column": 1,
+        "endLine": 32,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "a",
+      "definition": "demo.twin.Lane",
+      "kind": "component",
+      "part": "main",
+      "parameters": {
+        "tail": {
+          "numerator": 4,
+          "denominator": 1,
+          "dimension": {
+            "game": 1,
+            "wall": 0,
+            "length": 0,
+            "angle": 0,
+            "items": 0
+          }
+        }
+      },
+      "origins": {
+        "tail": {
+          "file": "src/twin.rsl",
+          "line": 19,
+          "column": 33,
+          "start": 496,
+          "end": 499,
+          "path": "a.tail",
+          "reason": "default",
+          "chain": [
+            "a.tail"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 464,
+        "end": 654,
+        "line": 19,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "a.path",
+      "definition": "demo.twin.Track",
+      "kind": "redstone",
+      "part": "main",
+      "parameters": {
+        "tail": {
+          "numerator": 4,
+          "denominator": 1,
+          "dimension": {
+            "game": 1,
+            "wall": 0,
+            "length": 0,
+            "angle": 0,
+            "items": 0
+          }
+        }
+      },
+      "origins": {
+        "tail": {
+          "file": "src/twin.rsl",
+          "line": 19,
+          "column": 33,
+          "start": 496,
+          "end": 499,
+          "path": "a.tail",
+          "reason": "argument",
+          "chain": [
+            "a.tail",
+            "a.tail @ src/twin.rsl:20:17"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 204,
+        "end": 462,
+        "line": 11,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "a.path.bed",
+      "definition": "demo.twin.Bed",
+      "kind": "structure",
+      "part": "main",
+      "parameters": {
+        "length": 4
+      },
+      "origins": {
+        "length": {
+          "file": "src/twin.rsl",
+          "line": 12,
+          "column": 15,
+          "start": 257,
+          "end": 258,
+          "path": "a.path.bed.length",
+          "reason": "argument",
+          "chain": [
+            "a.path.bed.length"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 18,
+        "end": 202,
+        "line": 3,
+        "column": 1,
+        "endLine": 9,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "b",
+      "definition": "demo.twin.Lane",
+      "kind": "component",
+      "part": "main",
+      "parameters": {
+        "tail": {
+          "numerator": 4,
+          "denominator": 1,
+          "dimension": {
+            "game": 1,
+            "wall": 0,
+            "length": 0,
+            "angle": 0,
+            "items": 0
+          }
+        }
+      },
+      "origins": {
+        "tail": {
+          "file": "src/twin.rsl",
+          "line": 27,
+          "column": 23,
+          "start": 733,
+          "end": 736,
+          "path": "b.tail",
+          "reason": "argument",
+          "chain": [
+            "b.tail"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 464,
+        "end": 654,
+        "line": 19,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "b.path",
+      "definition": "demo.twin.Track",
+      "kind": "redstone",
+      "part": "main",
+      "parameters": {
+        "tail": {
+          "numerator": 4,
+          "denominator": 1,
+          "dimension": {
+            "game": 1,
+            "wall": 0,
+            "length": 0,
+            "angle": 0,
+            "items": 0
+          }
+        }
+      },
+      "origins": {
+        "tail": {
+          "file": "src/twin.rsl",
+          "line": 27,
+          "column": 23,
+          "start": 733,
+          "end": 736,
+          "path": "b.tail",
+          "reason": "argument",
+          "chain": [
+            "b.tail",
+            "b.tail @ src/twin.rsl:20:17"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 204,
+        "end": 462,
+        "line": 11,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "b.path.bed",
+      "definition": "demo.twin.Bed",
+      "kind": "structure",
+      "part": "main",
+      "parameters": {
+        "length": 4
+      },
+      "origins": {
+        "length": {
+          "file": "src/twin.rsl",
+          "line": 12,
+          "column": 15,
+          "start": 257,
+          "end": 258,
+          "path": "b.path.bed.length",
+          "reason": "argument",
+          "chain": [
+            "b.path.bed.length"
+          ]
+        }
+      },
+      "definitionSpan": {
+        "file": "src/twin.rsl",
+        "start": 18,
+        "end": 202,
+        "line": 3,
+        "column": 1,
+        "endLine": 9,
+        "endColumn": 2
+      }
+    }
+  ]
+}

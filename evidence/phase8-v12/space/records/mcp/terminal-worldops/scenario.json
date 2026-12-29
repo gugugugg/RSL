@@ -1,0 +1,811 @@
+{
+  "specId": "spec-5f6e5415-4b3d-39b8-b49e-b0ca726b415b",
+  "name": "verification.rig.Coordinates",
+  "target": "verification.rig.PulseRack",
+  "environment": "verification.rig.Lab",
+  "mounts": {
+    "main": {
+      "x": -30,
+      "y": 75,
+      "z": 20
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded",
+    "dimensions": {
+      "main": "minecraft:overworld"
+    }
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 0,
+      "duration": 1,
+      "actions": [],
+      "checks": [
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "field",
+              "target": {
+                "op": "builtin",
+                "name": "Pos",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "-33"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "74"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "19"
+                    }
+                  }
+                ]
+              },
+              "name": "x"
+            },
+            "right": {
+              "op": "unary",
+              "operator": "-",
+              "arg": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "33"
+                }
+              }
+            }
+          },
+          "source": {
+            "file": "src/worldops.rsl",
+            "line": 26,
+            "column": 9,
+            "start": 738,
+            "end": 759,
+            "path": "Coordinates",
+            "reason": "setup",
+            "chain": [
+              "Coordinates"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "builtin",
+              "name": "Pos",
+              "args": [
+                {
+                  "op": "const",
+                  "value": {
+                    "type": "Int",
+                    "value": "-33"
+                  }
+                },
+                {
+                  "op": "const",
+                  "value": {
+                    "type": "Int",
+                    "value": "74"
+                  }
+                },
+                {
+                  "op": "const",
+                  "value": {
+                    "type": "Int",
+                    "value": "19"
+                  }
+                }
+              ]
+            },
+            "right": {
+              "op": "builtin",
+              "name": "Pos",
+              "args": [
+                {
+                  "op": "unary",
+                  "operator": "-",
+                  "arg": {
+                    "op": "const",
+                    "value": {
+                      "type": "IntLiteral",
+                      "value": "33"
+                    }
+                  }
+                },
+                {
+                  "op": "const",
+                  "value": {
+                    "type": "IntLiteral",
+                    "value": "74"
+                  }
+                },
+                {
+                  "op": "const",
+                  "value": {
+                    "type": "IntLiteral",
+                    "value": "19"
+                  }
+                }
+              ]
+            }
+          },
+          "source": {
+            "file": "src/worldops.rsl",
+            "line": 29,
+            "column": 9,
+            "start": 792,
+            "end": 835,
+            "path": "Coordinates",
+            "reason": "timeline",
+            "chain": [
+              "Coordinates"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "field",
+              "target": {
+                "op": "builtin",
+                "name": "Pos",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "-33"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "74"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "19"
+                    }
+                  }
+                ]
+              },
+              "name": "z"
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "19"
+              }
+            }
+          },
+          "source": {
+            "file": "src/worldops.rsl",
+            "line": 30,
+            "column": 9,
+            "start": 845,
+            "end": 878,
+            "path": "Coordinates",
+            "reason": "timeline",
+            "chain": [
+              "Coordinates"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "field",
+              "target": {
+                "op": "builtin",
+                "name": "Pos",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "-33"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "74"
+                    }
+                  },
+                  {
+                    "op": "const",
+                    "value": {
+                      "type": "Int",
+                      "value": "19"
+                    }
+                  }
+                ]
+              },
+              "name": "y"
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "74"
+              }
+            }
+          },
+          "source": {
+            "file": "src/worldops.rsl",
+            "line": 31,
+            "column": 9,
+            "start": 888,
+            "end": 926,
+            "path": "Coordinates",
+            "reason": "timeline",
+            "chain": [
+              "Coordinates"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.2-stage8",
+    "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {},\n  \"packages\": {}\n}\n",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "testParameters": {},
+    "testOrigins": {},
+    "testParameterDeclarations": {},
+    "verification.rig.Lab": "environment Lab(offset: Int) {\r\n    world = empty(mc.overworld)\r\n    chunks = loaded\r\n    mount = Pos(offset,75,20)\r\n}",
+    "environmentParameters": {
+      "offset": {
+        "type": "Int",
+        "value": "-30"
+      }
+    },
+    "environmentOrigins": {
+      "offset": {
+        "file": "src/worldops.rsl",
+        "line": 23,
+        "column": 46,
+        "start": 664,
+        "end": 667,
+        "path": "offset",
+        "reason": "argument",
+        "chain": [
+          "verification.rig.Lab",
+          "offset"
+        ]
+      }
+    },
+    "environmentLayers": [
+      {
+        "order": 1,
+        "owner": "verification.rig.Lab",
+        "key": "world",
+        "value": {
+          "kind": "empty",
+          "args": [
+            "minecraft:overworld"
+          ]
+        },
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 19,
+          "column": 5,
+          "start": 535,
+          "end": 562,
+          "path": "verification.rig.Lab",
+          "reason": "environment",
+          "chain": [
+            "verification.rig.Lab"
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "owner": "verification.rig.Lab",
+        "key": "chunks",
+        "value": "loaded",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 20,
+          "column": 5,
+          "start": 568,
+          "end": 583,
+          "path": "verification.rig.Lab",
+          "reason": "environment",
+          "chain": [
+            "verification.rig.Lab"
+          ]
+        }
+      },
+      {
+        "order": 3,
+        "owner": "verification.rig.Lab",
+        "key": "mount[main]",
+        "value": {
+          "x": -30,
+          "y": 75,
+          "z": 20
+        },
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 21,
+          "column": 5,
+          "start": 589,
+          "end": 614,
+          "path": "verification.rig.Lab",
+          "reason": "environment",
+          "chain": [
+            "verification.rig.Lab"
+          ]
+        }
+      }
+    ],
+    "environmentParameterDeclarations": {
+      "offset": {
+        "file": "src/worldops.rsl",
+        "start": 515,
+        "end": 526,
+        "line": 18,
+        "column": 17,
+        "endLine": 18,
+        "endColumn": 28
+      }
+    },
+    "environmentTypeArguments": [],
+    "verification.rig.Coordinates": "testbench Coordinates for PulseRack() in Lab(-30) {\r\n    setup {\r\n        let where = world(dut.foot[-2,0,0])\r\n        expect where.x == -33\r\n    }\r\n    timeline {\r\n        expect world(Pos(-1,0,2)) == Pos(-33,74,19)\r\n        expect world(dut[-1,0,2]).z == 19\r\n        expect world(dut.foot[-2,0,0]).y == 74\r\n        wait 1gt\r\n    }\r\n}",
+    "requiredDefinitions": [
+      "verification.rig.Coordinates",
+      "verification.rig.Lab"
+    ],
+    "fixedParameters": {},
+    "fixedTypeArguments": [],
+    "portTypes": [],
+    "interface": [],
+    "fixedPlacements": [
+      {
+        "instance": "foot",
+        "parent": "",
+        "part": "main",
+        "anchor": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": -3,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "mode": "fixed",
+        "source": {
+          "file": "src/worldops.rsl",
+          "start": 453,
+          "end": 494,
+          "line": 16,
+          "column": 5,
+          "endLine": 16,
+          "endColumn": 46
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-10dcd498-5649-312c-9bc7-da91a005a477",
+        "parentPart": "main",
+        "sourcePart": "main",
+        "worldTransform": {
+          "xAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": -3,
+            "y": 0,
+            "z": 2
+          }
+        }
+      }
+    ],
+    "fixedTargets": [
+      {
+        "part": "main",
+        "pos": {
+          "x": -1,
+          "y": 0,
+          "z": 2
+        },
+        "instance": "foot",
+        "local": {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "part": "main",
+        "pos": {
+          "x": -1,
+          "y": 0,
+          "z": 2
+        },
+        "local": {
+          "x": -1,
+          "y": 0,
+          "z": 2
+        }
+      }
+    ],
+    "worldQueries": [
+      {
+        "part": "main",
+        "position": {
+          "x": -1,
+          "y": 0,
+          "z": 2
+        },
+        "world": {
+          "x": -33,
+          "y": 74,
+          "z": 19
+        }
+      }
+    ],
+    "inputPolicy": {
+      "version": 1,
+      "timebase": "T0",
+      "unit": "gt",
+      "sampling": "pre,actions,post,tick",
+      "waitPhase": "post",
+      "resume": "nextOpenAction",
+      "trials": {
+        "default": {
+          "mode": "fixed",
+          "stateWaitChecks": [],
+          "script": {
+            "setup": [
+              {
+                "checks": [
+                  0
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "checks": [
+                  1
+                ]
+              },
+              {
+                "checks": [
+                  2
+                ]
+              },
+              {
+                "checks": [
+                  3
+                ]
+              },
+              {
+                "wait": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "contractFormat": 2,
+    "timingSemantics": 1,
+    "fixedMounts": {
+      "main": {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 2,
+          "y": 1,
+          "z": 3
+        }
+      }
+    },
+    "originalContacts": {},
+    "obligations": [
+      {
+        "path": "foot",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 7,
+          "column": 9,
+          "start": 152,
+          "end": 177,
+          "path": "foot",
+          "reason": "environment",
+          "chain": [
+            "foot"
+          ]
+        },
+        "indices": [],
+        "text": "world(self[-2,0,0]).x < 0",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "environment",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "foot",
+        "definition": "verification.rig.Deck",
+        "id": "acceptance/requirement-b0632043-1452-3996-91cb-3bd647528005",
+        "originalScope": "CALLER",
+        "originId": "requirement-b0632043-1452-3996-91cb-3bd647528005",
+        "originalStatus": "UNKNOWN"
+      },
+      {
+        "path": "foot",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 8,
+          "column": 9,
+          "start": 187,
+          "end": 213,
+          "path": "foot",
+          "reason": "environment",
+          "chain": [
+            "foot"
+          ]
+        },
+        "indices": [],
+        "text": "world(Pos(-2,0,0)).y == 74",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "environment",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "foot",
+        "definition": "verification.rig.Deck",
+        "id": "acceptance/requirement-951b1a66-26a4-31ac-b8b2-d0caff8194a5",
+        "originalScope": "CALLER",
+        "originId": "requirement-951b1a66-26a4-31ac-b8b2-d0caff8194a5",
+        "originalStatus": "UNKNOWN"
+      },
+      {
+        "path": "foot",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 9,
+          "column": 9,
+          "start": 223,
+          "end": 249,
+          "path": "foot",
+          "reason": "environment",
+          "chain": [
+            "foot"
+          ]
+        },
+        "indices": [],
+        "text": "19 == world(Pos(-2,0,0)).z",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "environment",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "foot",
+        "definition": "verification.rig.Deck",
+        "id": "acceptance/requirement-8499fefe-0283-3e11-8876-66e32a1b357f",
+        "originalScope": "CALLER",
+        "originId": "requirement-8499fefe-0283-3e11-8876-66e32a1b357f",
+        "originalStatus": "UNKNOWN"
+      },
+      {
+        "path": "foot",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 10,
+          "column": 9,
+          "start": 259,
+          "end": 308,
+          "path": "foot",
+          "reason": "environment",
+          "chain": [
+            "foot"
+          ]
+        },
+        "indices": [],
+        "text": "world(self[-2,0,0]).x - world(self[1,0,0]).x == 3",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "environment",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "foot",
+        "definition": "verification.rig.Deck",
+        "id": "acceptance/requirement-f77e2a16-9377-325a-a731-7ceb3f6f988e",
+        "originalScope": "CALLER",
+        "originId": "requirement-f77e2a16-9377-325a-a731-7ceb3f6f988e",
+        "originalStatus": "UNKNOWN"
+      },
+      {
+        "path": "foot",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 11,
+          "column": 9,
+          "start": 318,
+          "end": 379,
+          "path": "foot",
+          "reason": "environment",
+          "chain": [
+            "foot"
+          ]
+        },
+        "indices": [],
+        "text": "world(Pos(-2,0,0)).x + 33 == 0 || world(Pos(-2,0,0)).x == -12",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "environment",
+        "rule": "WORLD",
+        "status": "UNKNOWN",
+        "instance": "foot",
+        "definition": "verification.rig.Deck",
+        "id": "acceptance/requirement-1d74a8de-7c55-39cc-a5ad-6af8570c5f51",
+        "originalScope": "CALLER",
+        "originId": "requirement-1d74a8de-7c55-39cc-a5ad-6af8570c5f51",
+        "originalStatus": "UNKNOWN"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/worldops.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 453,
+          "end": 494,
+          "path": "",
+          "reason": "placement",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "place Deck() as foot at (-4,0,2) mirror X",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "placement",
+        "rule": "LAYOUT",
+        "status": "UNKNOWN",
+        "instance": "verification.rig.PulseRack",
+        "definition": "verification.rig.PulseRack",
+        "id": "acceptance/requirement-10dcd498-5649-312c-9bc7-da91a005a477",
+        "target": "foot",
+        "mode": "fixed",
+        "readonly": false,
+        "orientation": {
+          "mirror": "X",
+          "rotate": 0,
+          "readonly": false
+        },
+        "arrangement": {
+          "pin": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "deferred": false
+        },
+        "transform": {
+          "xAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": -3,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "originalScope": "CALLER",
+        "originId": "requirement-10dcd498-5649-312c-9bc7-da91a005a477",
+        "originalStatus": "PASS"
+      }
+    ],
+    "fixedHolders": []
+  }
+}

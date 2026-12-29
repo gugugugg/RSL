@@ -1,0 +1,516 @@
+{
+  "designId": "design-7d639da0-6802-3989-9f7b-8843d49dc284",
+  "ports": [
+    {
+      "name": "entry",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "first",
+      "readonly": false
+    },
+    {
+      "name": "exit",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": -19
+      },
+      "face": "+Z",
+      "owner": "second",
+      "readonly": false
+    }
+  ],
+  "networks": [
+    {
+      "kind": "stateMachine",
+      "instance": "first",
+      "implementation": "clockedCopperNand",
+      "nodes": [
+        {
+          "id": 3,
+          "op": "input",
+          "name": "data",
+          "in": [],
+          "busX": 0,
+          "firstZ": 0,
+          "lastTapZ": 14,
+          "estimatedReadyGt": 0,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 65,
+            "end": 88,
+            "line": 4,
+            "column": 5,
+            "endLine": 4,
+            "endColumn": 28
+          }
+        },
+        {
+          "id": 4,
+          "op": "register",
+          "name": "stored[0]",
+          "in": [],
+          "busX": 14,
+          "firstZ": 0,
+          "lastTapZ": 8,
+          "estimatedReadyGt": 10,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 140,
+            "end": 161,
+            "line": 7,
+            "column": 9,
+            "endLine": 7,
+            "endColumn": 30
+          }
+        },
+        {
+          "id": 5,
+          "op": "nand",
+          "name": "g5",
+          "in": [
+            3,
+            4
+          ],
+          "busX": 28,
+          "firstZ": 2,
+          "lastTapZ": 17,
+          "estimatedReadyGt": 18,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            4,
+            5
+          ],
+          "busX": 42,
+          "firstZ": 8,
+          "lastTapZ": 20,
+          "estimatedReadyGt": 26,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            3,
+            5
+          ],
+          "busX": 56,
+          "firstZ": 14,
+          "lastTapZ": 23,
+          "estimatedReadyGt": 30,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            6,
+            7
+          ],
+          "busX": 70,
+          "firstZ": 20,
+          "lastTapZ": 29,
+          "estimatedReadyGt": 38,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "inhibit.stored[0]",
+          "in": [
+            8,
+            8
+          ],
+          "busX": 84,
+          "firstZ": 26,
+          "lastTapZ": 38,
+          "estimatedReadyGt": 48,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "node": 4,
+          "estimatedValidAfterGt": 10
+        }
+      ],
+      "estimatedSettleGt": 10,
+      "warmupGt": 76,
+      "registers": [
+        {
+          "old": 4,
+          "next": 3,
+          "inhibit": 9,
+          "initial": false,
+          "storage": [
+            14,
+            1,
+            -2
+          ],
+          "readGt": 10,
+          "estimatedFeedbackGt": 72,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        }
+      ],
+      "clock": "clk",
+      "timingGt": {
+        "setup": 500,
+        "hold": 500,
+        "validAfter": 500,
+        "minPeriod": 1000
+      },
+      "estimatedRequiredGt": {
+        "hold": 12,
+        "minHigh": 5,
+        "setup": 74,
+        "minPeriod": 74,
+        "validAfter": 10,
+        "minLow": 5
+      }
+    },
+    {
+      "instance": "",
+      "publicName": "entry",
+      "sourceName": "first.data",
+      "source": {
+        "file": "src/store.rsl",
+        "start": 470,
+        "end": 496,
+        "line": 22,
+        "column": 5,
+        "endLine": 22,
+        "endColumn": 31
+      }
+    },
+    {
+      "kind": "stateMachine",
+      "instance": "second",
+      "implementation": "clockedCopperNand",
+      "nodes": [
+        {
+          "id": 3,
+          "op": "input",
+          "name": "data",
+          "in": [],
+          "busX": 0,
+          "firstZ": 0,
+          "lastTapZ": 14,
+          "estimatedReadyGt": 0,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 65,
+            "end": 88,
+            "line": 4,
+            "column": 5,
+            "endLine": 4,
+            "endColumn": 28
+          }
+        },
+        {
+          "id": 4,
+          "op": "register",
+          "name": "stored[0]",
+          "in": [],
+          "busX": 14,
+          "firstZ": 0,
+          "lastTapZ": 8,
+          "estimatedReadyGt": 10,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 140,
+            "end": 161,
+            "line": 7,
+            "column": 9,
+            "endLine": 7,
+            "endColumn": 30
+          }
+        },
+        {
+          "id": 5,
+          "op": "nand",
+          "name": "g5",
+          "in": [
+            3,
+            4
+          ],
+          "busX": 28,
+          "firstZ": 2,
+          "lastTapZ": 17,
+          "estimatedReadyGt": 18,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            4,
+            5
+          ],
+          "busX": 42,
+          "firstZ": 8,
+          "lastTapZ": 20,
+          "estimatedReadyGt": 26,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            3,
+            5
+          ],
+          "busX": 56,
+          "firstZ": 14,
+          "lastTapZ": 23,
+          "estimatedReadyGt": 30,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            6,
+            7
+          ],
+          "busX": 70,
+          "firstZ": 20,
+          "lastTapZ": 29,
+          "estimatedReadyGt": 38,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "inhibit.stored[0]",
+          "in": [
+            8,
+            8
+          ],
+          "busX": 84,
+          "firstZ": 26,
+          "lastTapZ": 38,
+          "estimatedReadyGt": 48,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "node": 4,
+          "estimatedValidAfterGt": 10
+        }
+      ],
+      "estimatedSettleGt": 10,
+      "warmupGt": 76,
+      "registers": [
+        {
+          "old": 4,
+          "next": 3,
+          "inhibit": 9,
+          "initial": false,
+          "storage": [
+            14,
+            1,
+            -2
+          ],
+          "readGt": 10,
+          "estimatedFeedbackGt": 72,
+          "source": {
+            "file": "src/store.rsl",
+            "start": 354,
+            "end": 367,
+            "line": 15,
+            "column": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        }
+      ],
+      "clock": "clk",
+      "timingGt": {
+        "setup": 500,
+        "hold": 500,
+        "validAfter": 500,
+        "minPeriod": 1000
+      },
+      "estimatedRequiredGt": {
+        "hold": 12,
+        "minHigh": 5,
+        "setup": 74,
+        "minPeriod": 74,
+        "validAfter": 10,
+        "minLow": 5
+      }
+    },
+    {
+      "instance": "",
+      "from": "first.result",
+      "to": "second.data",
+      "explicitMapping": false,
+      "source": {
+        "file": "src/store.rsl",
+        "start": 564,
+        "end": 604,
+        "line": 24,
+        "column": 5,
+        "endLine": 24,
+        "endColumn": 45
+      }
+    },
+    {
+      "instance": "",
+      "publicName": "exit",
+      "sourceName": "second.result",
+      "source": {
+        "file": "src/store.rsl",
+        "start": 609,
+        "end": 637,
+        "line": 25,
+        "column": 5,
+        "endLine": 25,
+        "endColumn": 33
+      }
+    },
+    {
+      "port": {
+        "name": "entry",
+        "direction": "input",
+        "type": "Signal<Bit>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-Z",
+        "owner": "first",
+        "readonly": false
+      }
+    },
+    {
+      "port": {
+        "name": "exit",
+        "direction": "output",
+        "type": "Signal<Bit>",
+        "part": "main",
+        "pos": {
+          "x": 8,
+          "y": 1,
+          "z": -19
+        },
+        "face": "+Z",
+        "owner": "second",
+        "readonly": false
+      }
+    }
+  ]
+}

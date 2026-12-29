@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "case": "twin",
+      "runId": "run-029135f8-b5bd-4e3c-b414-7a3f66fdc50a",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+      "candidateId": "candidate-451c01ef-a89e-497d-9aee-25d113c7abda",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "status": "FAIL",
+      "assertions": 7,
+      "ports": {
+        "inA": "PASS",
+        "inB": "PASS",
+        "outA": "PASS",
+        "outB": "FAIL"
+      }
+    },
+    {
+      "case": "tamper",
+      "runId": "run-781f9503-2389-4955-b56f-b5c6d0615ee9",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+      "candidateId": "candidate-c3aa3a5b-260b-4c01-9064-7334e29c11d4",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "status": "FAIL",
+      "assertions": 7,
+      "ports": {
+        "inA": "PASS",
+        "inB": "PASS",
+        "outA": "PASS",
+        "outB": "FAIL"
+      }
+    },
+    {
+      "case": "alternative",
+      "runId": "run-cf274bba-829b-4725-9847-50315cd457bd",
+      "specId": "spec-e4f67c32-ab28-3d08-84ce-83926f4787bf",
+      "planId": "plan-6b9d7ef3-1620-3676-b762-0a18093aec94",
+      "candidateId": "candidate-c3aa3a5b-260b-4c01-9064-7334e29c11d4",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "status": "PASS",
+      "assertions": 7,
+      "ports": {
+        "inA": "PASS",
+        "inB": "PASS",
+        "outA": "PASS",
+        "outB": "PASS"
+      }
+    },
+    {
+      "case": "repair",
+      "runId": "run-35d2c674-931a-4311-8674-3950e0689edf",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+      "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+      "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "status": "PASS",
+      "assertions": 7,
+      "ports": {
+        "inA": "PASS",
+        "inB": "PASS",
+        "outA": "PASS",
+        "outB": "PASS"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "before": "3",
+      "after": "2",
+      "sourcePath": "b.tail"
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "kind": "combinational",
+  "instance": "AddCarry",
+  "implementation": "isolatedNand",
+  "nodes": [
+    {
+      "id": 2,
+      "op": "input",
+      "name": "a[0]",
+      "in": [],
+      "busX": 0,
+      "firstZ": 0,
+      "lastTapZ": 8,
+      "estimatedReadyGt": 0,
+      "source": {
+        "file": "source.rsl",
+        "start": 46,
+        "end": 70,
+        "line": 3,
+        "column": 5,
+        "endLine": 3,
+        "endColumn": 29
+      }
+    },
+    {
+      "id": 3,
+      "op": "input",
+      "name": "a[1]",
+      "in": [],
+      "busX": 14,
+      "firstZ": 0,
+      "lastTapZ": 38,
+      "estimatedReadyGt": 0,
+      "source": {
+        "file": "source.rsl",
+        "start": 46,
+        "end": 70,
+        "line": 3,
+        "column": 5,
+        "endLine": 3,
+        "endColumn": 29
+      }
+    },
+    {
+      "id": 4,
+      "op": "input",
+      "name": "b[0]",
+      "in": [],
+      "busX": 28,
+      "firstZ": 0,
+      "lastTapZ": 14,
+      "estimatedReadyGt": 0,
+      "source": {
+        "file": "source.rsl",
+        "start": 75,
+        "end": 99,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 29
+      }
+    },
+    {
+      "id": 5,
+      "op": "input",
+      "name": "b[1]",
+      "in": [],
+      "busX": 42,
+      "firstZ": 0,
+      "lastTapZ": 44,
+      "estimatedReadyGt": 0,
+      "source": {
+        "file": "source.rsl",
+        "start": 75,
+        "end": 99,
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 29
+      }
+    },
+    {
+      "id": 6,
+      "op": "nand",
+      "name": "g6",
+      "in": [
+        2,
+        4
+      ],
+      "busX": 56,
+      "firstZ": 2,
+      "lastTapZ": 29,
+      "estimatedReadyGt": 14,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 7,
+      "op": "nand",
+      "name": "g7",
+      "in": [
+        2,
+        6
+      ],
+      "busX": 70,
+      "firstZ": 8,
+      "lastTapZ": 20,
+      "estimatedReadyGt": 22,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 8,
+      "op": "nand",
+      "name": "g8",
+      "in": [
+        4,
+        6
+      ],
+      "busX": 84,
+      "firstZ": 14,
+      "lastTapZ": 23,
+      "estimatedReadyGt": 26,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 9,
+      "op": "nand",
+      "name": "g9",
+      "in": [
+        7,
+        8
+      ],
+      "busX": 98,
+      "firstZ": 20,
+      "lastTapZ": 89,
+      "estimatedReadyGt": 34,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 10,
+      "op": "nand",
+      "name": "g10",
+      "in": [
+        6,
+        6
+      ],
+      "busX": 112,
+      "firstZ": 26,
+      "lastTapZ": 68,
+      "estimatedReadyGt": 32,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 11,
+      "op": "nand",
+      "name": "g11",
+      "in": [
+        3,
+        5
+      ],
+      "busX": 126,
+      "firstZ": 32,
+      "lastTapZ": 80,
+      "estimatedReadyGt": 26,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 12,
+      "op": "nand",
+      "name": "g12",
+      "in": [
+        3,
+        11
+      ],
+      "busX": 140,
+      "firstZ": 38,
+      "lastTapZ": 50,
+      "estimatedReadyGt": 36,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 13,
+      "op": "nand",
+      "name": "g13",
+      "in": [
+        5,
+        11
+      ],
+      "busX": 154,
+      "firstZ": 44,
+      "lastTapZ": 53,
+      "estimatedReadyGt": 38,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 14,
+      "op": "nand",
+      "name": "g14",
+      "in": [
+        12,
+        13
+      ],
+      "busX": 168,
+      "firstZ": 50,
+      "lastTapZ": 62,
+      "estimatedReadyGt": 48,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 15,
+      "op": "nand",
+      "name": "g15",
+      "in": [
+        10,
+        14
+      ],
+      "busX": 182,
+      "firstZ": 56,
+      "lastTapZ": 83,
+      "estimatedReadyGt": 56,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 16,
+      "op": "nand",
+      "name": "g16",
+      "in": [
+        14,
+        15
+      ],
+      "busX": 196,
+      "firstZ": 62,
+      "lastTapZ": 74,
+      "estimatedReadyGt": 66,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 17,
+      "op": "nand",
+      "name": "g17",
+      "in": [
+        10,
+        15
+      ],
+      "busX": 210,
+      "firstZ": 68,
+      "lastTapZ": 77,
+      "estimatedReadyGt": 68,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 18,
+      "op": "nand",
+      "name": "g18",
+      "in": [
+        16,
+        17
+      ],
+      "busX": 224,
+      "firstZ": 74,
+      "lastTapZ": 107,
+      "estimatedReadyGt": 78,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 19,
+      "op": "nand",
+      "name": "g19",
+      "in": [
+        11,
+        15
+      ],
+      "busX": 238,
+      "firstZ": 80,
+      "lastTapZ": 95,
+      "estimatedReadyGt": 74,
+      "source": {
+        "file": "source.rsl",
+        "start": 295,
+        "end": 309,
+        "line": 11,
+        "column": 20,
+        "endLine": 11,
+        "endColumn": 34
+      }
+    },
+    {
+      "id": 20,
+      "op": "nand",
+      "name": "g20",
+      "in": [
+        9,
+        9
+      ],
+      "busX": 252,
+      "firstZ": 86,
+      "lastTapZ": 98,
+      "estimatedReadyGt": 74,
+      "source": {
+        "file": "source.rsl",
+        "start": 370,
+        "end": 387,
+        "line": 14,
+        "column": 15,
+        "endLine": 14,
+        "endColumn": 32
+      }
+    },
+    {
+      "id": 21,
+      "op": "nand",
+      "name": "g21",
+      "in": [
+        19,
+        19
+      ],
+      "busX": 266,
+      "firstZ": 92,
+      "lastTapZ": 110,
+      "estimatedReadyGt": 86,
+      "source": {
+        "file": "source.rsl",
+        "start": 370,
+        "end": 387,
+        "line": 14,
+        "column": 15,
+        "endLine": 14,
+        "endColumn": 32
+      }
+    },
+    {
+      "id": 22,
+      "op": "nand",
+      "name": "g22",
+      "in": [
+        20,
+        21
+      ],
+      "busX": 280,
+      "firstZ": 98,
+      "lastTapZ": 101,
+      "estimatedReadyGt": 96,
+      "source": {
+        "file": "source.rsl",
+        "start": 370,
+        "end": 387,
+        "line": 14,
+        "column": 15,
+        "endLine": 14,
+        "endColumn": 32
+      }
+    },
+    {
+      "id": 23,
+      "op": "nand",
+      "name": "g23",
+      "in": [
+        18,
+        18
+      ],
+      "busX": 294,
+      "firstZ": 104,
+      "lastTapZ": 113,
+      "estimatedReadyGt": 98,
+      "source": {
+        "file": "source.rsl",
+        "start": 370,
+        "end": 387,
+        "line": 14,
+        "column": 15,
+        "endLine": 14,
+        "endColumn": 32
+      }
+    },
+    {
+      "id": 24,
+      "op": "nand",
+      "name": "g24",
+      "in": [
+        21,
+        23
+      ],
+      "busX": 308,
+      "firstZ": 110,
+      "lastTapZ": 113,
+      "estimatedReadyGt": 108,
+      "source": {
+        "file": "source.rsl",
+        "start": 370,
+        "end": 387,
+        "line": 14,
+        "column": 15,
+        "endLine": 14,
+        "endColumn": 32
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sum[0]",
+      "node": 9,
+      "tap": 1,
+      "estimatedValidAfterGt": 46
+    },
+    {
+      "name": "sum[1]",
+      "node": 18,
+      "tap": 1,
+      "estimatedValidAfterGt": 84
+    },
+    {
+      "name": "carry[0]",
+      "node": 19,
+      "tap": 1,
+      "estimatedValidAfterGt": 78
+    },
+    {
+      "name": "sat[0]",
+      "node": 22,
+      "tap": 1,
+      "estimatedValidAfterGt": 96
+    },
+    {
+      "name": "sat[1]",
+      "node": 24,
+      "tap": 1,
+      "estimatedValidAfterGt": 108
+    },
+    {
+      "name": "wrap[0]",
+      "node": 9,
+      "tap": 2,
+      "estimatedValidAfterGt": 46
+    },
+    {
+      "name": "wrap[1]",
+      "node": 18,
+      "tap": 2,
+      "estimatedValidAfterGt": 84
+    },
+    {
+      "name": "wide[0]",
+      "node": 9,
+      "tap": 3,
+      "estimatedValidAfterGt": 48
+    },
+    {
+      "name": "wide[1]",
+      "node": 18,
+      "tap": 3,
+      "estimatedValidAfterGt": 84
+    },
+    {
+      "name": "wide[2]",
+      "node": 19,
+      "tap": 2,
+      "estimatedValidAfterGt": 78
+    }
+  ],
+  "estimatedSettleGt": 108,
+  "warmupGt": 112
+}

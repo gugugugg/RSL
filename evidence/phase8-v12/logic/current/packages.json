@@ -1,0 +1,52 @@
+{
+  "installations": {
+    "terminal-mcp": {
+      "manifest": {
+        "version": "0.1.0",
+        "build": "v1.2-stage8",
+        "semanticRevision": "rsl-1.0-draft.2",
+        "minecraft": "26.4.1"
+      },
+      "files": 135,
+      "bytes": 50287776,
+      "review": "release-01-by-terminal-mcp.json",
+      "nativeRejudged": 32,
+      "staticArtifactsRechecked": 85
+    },
+    "terminal-rsl": {
+      "manifest": {
+        "version": "0.1.0",
+        "build": "v1.2-stage8",
+        "semanticRevision": "rsl-1.0-draft.2",
+        "minecraft": "26.4.1"
+      },
+      "files": 135,
+      "bytes": 50288249,
+      "review": "release-01-by-terminal-rsl.json",
+      "nativeRejudged": 32,
+      "staticArtifactsRechecked": 85
+    }
+  },
+  "byteDifferences": {
+    "docs/sdk.md": {
+      "beforeBytes": 12661,
+      "afterBytes": 12795
+    },
+    "docs/tools.md": {
+      "beforeBytes": 20291,
+      "afterBytes": 20369
+    },
+    "manifest.json": {
+      "beforeBytes": 11510,
+      "afterBytes": 11510
+    },
+    "tools/lib/rsl-tools-0.1.0.jar": {
+      "beforeBytes": 376994,
+      "afterBytes": 377255,
+      "changedEntries": [
+        "dev/rsl/tools/PatchPlan.class",
+        "dev/rsl/tools/RslApi.class"
+      ]
+    }
+  }
+}

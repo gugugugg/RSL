@@ -1,0 +1,1114 @@
+{
+  "status": "PASS",
+  "grid": {
+    "trial": "run-758bcc4e-7b17-43d3-8209-3e16c6e75550",
+    "testedCandidate": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+    "plannedCandidate": "candidate-944952ea-3cb8-4969-baf9-d10f5928441d",
+    "mounts": {
+      "east": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "target": {
+          "x": 200,
+          "y": 80,
+          "z": -80
+        }
+      },
+      "north": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": -100,
+          "y": 65,
+          "z": 40
+        }
+      },
+      "west": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "target": {
+          "x": -200,
+          "y": 80,
+          "z": 80
+        }
+      },
+      "south": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 100,
+          "y": 65,
+          "z": -40
+        }
+      }
+    },
+    "cells": [
+      [
+        "east",
+        [
+          201,
+          80,
+          -80
+        ],
+        "minecraft:stone"
+      ],
+      [
+        "east",
+        [
+          201,
+          81,
+          -80
+        ],
+        "minecraft:redstone_wire"
+      ],
+      [
+        "north",
+        [
+          -101,
+          65,
+          41
+        ],
+        "minecraft:glass"
+      ],
+      [
+        "south",
+        [
+          99,
+          65,
+          -39
+        ],
+        "minecraft:glass"
+      ],
+      [
+        "west",
+        [
+          -199,
+          80,
+          80
+        ],
+        "minecraft:stone"
+      ],
+      [
+        "west",
+        [
+          -199,
+          81,
+          80
+        ],
+        "minecraft:redstone_wire"
+      ]
+    ],
+    "sameDimension": {
+      "status": "ERROR",
+      "error": "java.lang.IllegalArgumentException: Overlapping placements minecraft:overworld@201,80,-80"
+    },
+    "parallelDimensions": {
+      "east": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "target": {
+          "x": 200,
+          "y": 80,
+          "z": -80
+        }
+      },
+      "north": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": -100,
+          "y": 65,
+          "z": 40
+        }
+      },
+      "west": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "target": {
+          "x": -200,
+          "y": 80,
+          "z": 80
+        }
+      },
+      "south": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": -198,
+          "y": 80,
+          "z": 79
+        }
+      }
+    },
+    "sameCandidate": true
+  },
+  "reopen": {
+    "trial": "run-8eb6c4d2-748d-4e42-8341-b1a268d7c805",
+    "candidateId": "candidate-456158f8-9693-4ca1-a884-5977ef1673b7",
+    "deploymentId": "d42b4c17-ae68-4721-ad58-7cbc0d2c816a",
+    "dimension": "minecraft:the_nether",
+    "initialLoad": [
+      {
+        "part": "lower",
+        "step": 19,
+        "at": {
+          "x": 103,
+          "y": 166,
+          "z": 103
+        },
+        "expected": {
+          "id": "minecraft:gold_ingot",
+          "count": 8,
+          "components": {},
+          "slot": 7,
+          "dependsOn": [
+            11
+          ]
+        },
+        "actual": {
+          "waiting": true
+        },
+        "difference": "DEFERRED",
+        "missing": 8
+      }
+    ],
+    "materials": [
+      {
+        "line": {
+          "part": "lower",
+          "use": "BLOCK",
+          "id": "minecraft:stone"
+        },
+        "needed": 10,
+        "inStock": 0,
+        "shortage": 10
+      },
+      {
+        "line": {
+          "part": "lower",
+          "use": "BLOCK",
+          "id": "minecraft:barrel"
+        },
+        "needed": 1,
+        "inStock": 0,
+        "shortage": 1
+      },
+      {
+        "line": {
+          "part": "lower",
+          "use": "BLOCK",
+          "id": "minecraft:rail"
+        },
+        "needed": 1,
+        "inStock": 0,
+        "shortage": 1
+      },
+      {
+        "line": {
+          "part": "lower",
+          "use": "BLOCK",
+          "id": "minecraft:redstone"
+        },
+        "needed": 4,
+        "inStock": 0,
+        "shortage": 4
+      },
+      {
+        "line": {
+          "part": "lower",
+          "use": "BLOCK",
+          "id": "minecraft:repeater"
+        },
+        "needed": 2,
+        "inStock": 0,
+        "shortage": 2
+      },
+      {
+        "line": {
+          "part": "lower",
+          "use": "SLOT",
+          "id": "minecraft:gold_ingot"
+        },
+        "needed": 8,
+        "inStock": 0,
+        "shortage": 8
+      }
+    ],
+    "entities": []
+  },
+  "freight": {
+    "trial": "run-9a9b2193-d381-41e4-96c1-3a81250e50b5",
+    "designId": "design-595acdac-c225-3124-aca6-eeba05a5a2f1",
+    "testedCandidate": "candidate-fc57af8f-6b9f-4c7a-bd29-8d389f77492d",
+    "plannedCandidate": "candidate-fc57af8f-6b9f-4c7a-bd29-8d389f77492d",
+    "deploymentId": "526e9bbf-025c-41d7-bc0c-ad65f1b99810",
+    "mount": {
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "target": {
+        "x": 104,
+        "y": 120,
+        "z": 104
+      },
+      "up": "+Y",
+      "forward": "+X"
+    },
+    "entities": {
+      "east.parcel": {
+        "trial": {
+          "kind": "entity",
+          "id": "minecraft:item",
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "name": "east.parcel",
+          "uuid": "33af5429-3108-4ddf-965a-9a77a6a8c227",
+          "world": [
+            10.5,
+            81.125,
+            -1.5
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 92.59604,
+          "pitch": 0.0,
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 3
+          }
+        },
+        "planned": {
+          "part": "main",
+          "name": "east.parcel",
+          "id": "minecraft:item",
+          "pos": {
+            "x": 102.5,
+            "y": 121.125,
+            "z": 94.5
+          },
+          "nbt": {
+            "Item": {
+              "id": "minecraft:diamond",
+              "count": 3,
+              "components": {}
+            }
+          },
+          "width": 0.25,
+          "height": 0.25,
+          "local": {
+            "x": 10.5,
+            "y": 1.125,
+            "z": -1.5
+          },
+          "world": [
+            102.5,
+            121.125,
+            94.5
+          ]
+        },
+        "observed": {
+          "uuid": "9568c6f4-6396-4d95-9218-d0bed322204f",
+          "position": [
+            102.5,
+            121.125,
+            94.5
+          ],
+          "yaw": 37.430225,
+          "pitch": 0.0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "matches": true,
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 3
+          }
+        }
+      },
+      "east.cart": {
+        "trial": {
+          "kind": "entity",
+          "id": "minecraft:hopper_minecart",
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "name": "east.cart",
+          "uuid": "7ea4a2f6-3e40-4490-9b8d-dff26f5aaa01",
+          "world": [
+            8.5,
+            81.0625,
+            -1.5
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ]
+        },
+        "planned": {
+          "part": "main",
+          "name": "east.cart",
+          "id": "minecraft:hopper_minecart",
+          "pos": {
+            "x": 102.5,
+            "y": 121.0625,
+            "z": 96.5
+          },
+          "nbt": {
+            "velocity": {
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "yaw": -90.0,
+            "pitch": 0.0
+          },
+          "width": 0.9800000190734863,
+          "height": 0.699999988079071,
+          "initialization": {
+            "default": "new",
+            "capacity": 5,
+            "emptySlots": [],
+            "keepExisting": []
+          },
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "components": {},
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ],
+          "local": {
+            "x": 8.5,
+            "y": 1.0625,
+            "z": -1.5
+          },
+          "world": [
+            102.5,
+            121.0625,
+            96.5
+          ]
+        },
+        "observed": {
+          "uuid": "c357af5c-4d06-47ba-8f1f-555688b4bf2f",
+          "position": [
+            102.5,
+            121.0625,
+            96.5
+          ],
+          "yaw": -90.0,
+          "pitch": 0.0,
+          "velocity": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "matches": true,
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ]
+        }
+      },
+      "west.hold.parcel": {
+        "trial": {
+          "kind": "entity",
+          "id": "minecraft:item",
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "name": "west.hold.parcel",
+          "uuid": "bf3c38a9-334c-4df9-a262-17d53216f3cf",
+          "world": [
+            -5.5,
+            81.125,
+            2.5
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 71.27674,
+          "pitch": 0.0,
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 3
+          }
+        },
+        "planned": {
+          "part": "main",
+          "name": "west.hold.parcel",
+          "id": "minecraft:item",
+          "pos": {
+            "x": 106.5,
+            "y": 121.125,
+            "z": 110.5
+          },
+          "nbt": {
+            "Item": {
+              "id": "minecraft:diamond",
+              "count": 3,
+              "components": {}
+            }
+          },
+          "width": 0.25,
+          "height": 0.25,
+          "local": {
+            "x": -5.5,
+            "y": 1.125,
+            "z": 2.5
+          },
+          "world": [
+            106.5,
+            121.125,
+            110.5
+          ]
+        },
+        "observed": {
+          "uuid": "b905be7c-be03-4976-a5d3-a373dccde777",
+          "position": [
+            106.5,
+            121.125,
+            110.5
+          ],
+          "yaw": 85.621925,
+          "pitch": 0.0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "matches": true,
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 3
+          }
+        }
+      },
+      "west.hold.cart": {
+        "trial": {
+          "kind": "entity",
+          "id": "minecraft:hopper_minecart",
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "name": "west.hold.cart",
+          "uuid": "585f8c9a-4164-4a2b-8332-92efa76dd3c4",
+          "world": [
+            -7.5,
+            81.0625,
+            2.5
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw": -180.0,
+          "pitch": 0.0,
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ]
+        },
+        "planned": {
+          "part": "main",
+          "name": "west.hold.cart",
+          "id": "minecraft:hopper_minecart",
+          "pos": {
+            "x": 106.5,
+            "y": 121.0625,
+            "z": 112.5
+          },
+          "nbt": {
+            "velocity": {
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "yaw": 90.0,
+            "pitch": 0.0
+          },
+          "width": 0.9800000190734863,
+          "height": 0.699999988079071,
+          "initialization": {
+            "default": "new",
+            "capacity": 5,
+            "emptySlots": [],
+            "keepExisting": []
+          },
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "components": {},
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ],
+          "local": {
+            "x": -7.5,
+            "y": 1.0625,
+            "z": 2.5
+          },
+          "world": [
+            106.5,
+            121.0625,
+            112.5
+          ]
+        },
+        "observed": {
+          "uuid": "720e7d85-68ca-476d-94e2-bd1bdec284cb",
+          "position": [
+            106.5,
+            121.0625,
+            112.5
+          ],
+          "yaw": 90.0,
+          "pitch": 0.0,
+          "velocity": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "matches": true,
+          "inventory": [
+            {
+              "id": "minecraft:copper_ingot",
+              "count": 6,
+              "slot": 0
+            },
+            {
+              "id": "minecraft:stone",
+              "count": 9,
+              "components": {
+                "minecraft:max_stack_size": 11
+              },
+              "slot": 3
+            }
+          ]
+        }
+      }
+    },
+    "loads": {
+      "minecraft:copper_ingot": 12,
+      "minecraft:diamond": 6,
+      "minecraft:emerald": 16,
+      "minecraft:hopper_minecart": 2,
+      "minecraft:iron_ingot": 130,
+      "minecraft:stone": 18
+    },
+    "iron": [
+      {
+        "part": "main",
+        "step": 47,
+        "at": {
+          "x": 100,
+          "y": 121,
+          "z": 94
+        },
+        "expected": {
+          "id": "minecraft:iron_ingot",
+          "count": 65,
+          "components": {
+            "minecraft:max_stack_size": 80
+          },
+          "slot": 3,
+          "dependsOn": [
+            31
+          ]
+        },
+        "actual": {
+          "slot": 3,
+          "stack": {
+            "id": "minecraft:iron_ingot",
+            "count": 65,
+            "components": {
+              "minecraft:max_stack_size": 80
+            }
+          }
+        },
+        "difference": "MATCH",
+        "missing": 0
+      },
+      {
+        "part": "main",
+        "step": 49,
+        "at": {
+          "x": 108,
+          "y": 121,
+          "z": 110
+        },
+        "expected": {
+          "id": "minecraft:iron_ingot",
+          "count": 65,
+          "components": {
+            "minecraft:max_stack_size": 80
+          },
+          "slot": 3,
+          "dependsOn": [
+            32
+          ]
+        },
+        "actual": {
+          "slot": 3,
+          "stack": {
+            "id": "minecraft:iron_ingot",
+            "count": 65,
+            "components": {
+              "minecraft:max_stack_size": 80
+            }
+          }
+        },
+        "difference": "MATCH",
+        "missing": 0
+      }
+    ],
+    "sources": {
+      "east.parcel": {
+        "source": {
+          "file": "src/freight.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 588,
+          "end": 669,
+          "path": "east.parcel",
+          "reason": "entity",
+          "chain": [
+            "east.parcel"
+          ]
+        },
+        "local": {
+          "x": 10.5,
+          "y": 1.125,
+          "z": -1.5
+        }
+      },
+      "east.cart": {
+        "source": {
+          "file": "src/freight.rsl",
+          "line": 12,
+          "column": 5,
+          "start": 356,
+          "end": 459,
+          "path": "east.cart",
+          "reason": "entity",
+          "chain": [
+            "east.cart"
+          ]
+        },
+        "local": {
+          "x": 8.5,
+          "y": 1.0625,
+          "z": -1.5
+        },
+        "slotSources": {
+          "0": {
+            "file": "src/freight.rsl",
+            "line": 14,
+            "column": 9,
+            "start": 489,
+            "end": 523,
+            "path": "east.cart",
+            "reason": "slot",
+            "chain": [
+              "east.cart"
+            ]
+          },
+          "3": {
+            "file": "src/freight.rsl",
+            "line": 15,
+            "column": 9,
+            "start": 532,
+            "end": 577,
+            "path": "east.cart",
+            "reason": "slot",
+            "chain": [
+              "east.cart"
+            ]
+          }
+        },
+        "directions": {
+          "velocity": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 80,
+            "start": 431,
+            "end": 441,
+            "path": "east",
+            "reason": "entity.velocity",
+            "chain": [
+              "east"
+            ]
+          },
+          "yaw": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 96,
+            "start": 447,
+            "end": 449,
+            "path": "east",
+            "reason": "entity.yaw",
+            "chain": [
+              "east"
+            ]
+          },
+          "pitch": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 106,
+            "start": 457,
+            "end": 458,
+            "path": "east",
+            "reason": "entity.pitch",
+            "chain": [
+              "east"
+            ]
+          }
+        }
+      },
+      "west.hold.parcel": {
+        "source": {
+          "file": "src/freight.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 588,
+          "end": 669,
+          "path": "west.hold.parcel",
+          "reason": "entity",
+          "chain": [
+            "west.hold.parcel"
+          ]
+        },
+        "local": {
+          "x": -5.5,
+          "y": 1.125,
+          "z": 2.5
+        }
+      },
+      "west.hold.cart": {
+        "source": {
+          "file": "src/freight.rsl",
+          "line": 12,
+          "column": 5,
+          "start": 356,
+          "end": 459,
+          "path": "west.hold.cart",
+          "reason": "entity",
+          "chain": [
+            "west.hold.cart"
+          ]
+        },
+        "local": {
+          "x": -7.5,
+          "y": 1.0625,
+          "z": 2.5
+        },
+        "slotSources": {
+          "0": {
+            "file": "src/freight.rsl",
+            "line": 14,
+            "column": 9,
+            "start": 489,
+            "end": 523,
+            "path": "west.hold.cart",
+            "reason": "slot",
+            "chain": [
+              "west.hold.cart"
+            ]
+          },
+          "3": {
+            "file": "src/freight.rsl",
+            "line": 15,
+            "column": 9,
+            "start": 532,
+            "end": 577,
+            "path": "west.hold.cart",
+            "reason": "slot",
+            "chain": [
+              "west.hold.cart"
+            ]
+          }
+        },
+        "directions": {
+          "velocity": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 80,
+            "start": 431,
+            "end": 441,
+            "path": "west.hold",
+            "reason": "entity.velocity",
+            "chain": [
+              "west.hold"
+            ]
+          },
+          "yaw": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 96,
+            "start": 447,
+            "end": 449,
+            "path": "west.hold",
+            "reason": "entity.yaw",
+            "chain": [
+              "west.hold"
+            ]
+          },
+          "pitch": {
+            "file": "src/freight.rsl",
+            "line": 12,
+            "column": 106,
+            "start": 457,
+            "end": 458,
+            "path": "west.hold",
+            "reason": "entity.pitch",
+            "chain": [
+              "west.hold"
+            ]
+          }
+        }
+      }
+    },
+    "sameCandidate": true
+  },
+  "site": {
+    "clearance": {
+      "statuses": {
+        "blocked": "CLEAR_REQUIRED",
+        "stale": "STALE_REVISION",
+        "changed": "APPLIED",
+        "reserved": "RESERVED"
+      },
+      "placementId": "684c92bd-1ec2-43c2-ac90-1833773d4c13",
+      "cleared": 1,
+      "reserved": {
+        "step": 2,
+        "group": 2,
+        "part": "main",
+        "world": {
+          "x": 99,
+          "y": 124,
+          "z": 102
+        },
+        "operation": "KEEP_CLEAR",
+        "before": {
+          "id": "minecraft:bricks",
+          "state": {}
+        },
+        "after": {
+          "id": "rsl:reserve",
+          "state": {}
+        },
+        "approval": false
+      },
+      "undefined": "Block{minecraft:gold_block}"
+    },
+    "inventory": {
+      "implicit": {
+        "placementId": "0ea65828-c42c-4ba3-8139-48c96be30260",
+        "status": "MIGRATE",
+        "candidateId": "implicit",
+        "actualDiamonds": 64
+      },
+      "clear": {
+        "placementId": "47cddeb3-a469-4b20-aac5-6db6445f9b77",
+        "status": "MIGRATE",
+        "candidateId": "clear",
+        "actualDiamonds": 64
+      },
+      "keep": {
+        "placementId": "45e7e5fa-38fa-4fdb-84bf-1e64e483d3c1",
+        "status": "COMPLETE",
+        "candidateId": "keep",
+        "actualDiamonds": 64
+      },
+      "before": {
+        "part": "main",
+        "step": 2,
+        "at": {
+          "x": 103,
+          "y": 120,
+          "z": 105
+        },
+        "expected": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "blockEntity": {
+            "part": "main",
+            "pos": {
+              "x": 103,
+              "y": 120,
+              "z": 105
+            },
+            "id": "minecraft:barrel",
+            "inventory": [],
+            "initialization": {
+              "capacity": 27,
+              "default": "new",
+              "emptySlots": [],
+              "keepExisting": [
+                12
+              ]
+            }
+          }
+        },
+        "actual": {
+          "12": {
+            "id": "minecraft:diamond",
+            "count": 64
+          }
+        },
+        "difference": "MATCH",
+        "missing": 0
+      },
+      "apply": {
+        "part": "main",
+        "step": 2,
+        "at": {
+          "x": 103,
+          "y": 120,
+          "z": 105
+        },
+        "expected": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "blockEntity": {
+            "part": "main",
+            "pos": {
+              "x": 103,
+              "y": 120,
+              "z": 105
+            },
+            "id": "minecraft:barrel",
+            "inventory": [],
+            "initialization": {
+              "capacity": 27,
+              "default": "new",
+              "emptySlots": [],
+              "keepExisting": [
+                12
+              ]
+            }
+          }
+        },
+        "actual": {
+          "12": {
+            "id": "minecraft:diamond",
+            "count": 64
+          }
+        },
+        "difference": "MATCH",
+        "missing": 0
+      },
+      "comparison": {
+        "at": {
+          "x": 104,
+          "y": 120,
+          "z": 105
+        },
+        "power": 1,
+        "diamonds": 64
+      }
+    }
+  }
+}

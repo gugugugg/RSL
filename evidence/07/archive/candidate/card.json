@@ -1,0 +1,105 @@
+{
+  "id": "review/twin-fixed",
+  "name": "TwinDelay",
+  "entry": "demo.twin.TwinDelay",
+  "version": "0.1.0",
+  "candidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+  "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+  "kind": "machine",
+  "interfaces": [
+    "Signal<Bool>"
+  ],
+  "ports": [
+    {
+      "name": "inA",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "a.path"
+    },
+    {
+      "name": "outA",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "a.path"
+    },
+    {
+      "name": "inB",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "face": "-X",
+      "owner": "b.path"
+    },
+    {
+      "name": "outB",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "b.path"
+    }
+  ],
+  "tags": [
+    "candidate"
+  ],
+  "volume": 24,
+  "materials": {
+    "minecraft:redstone_wire": 4,
+    "minecraft:repeater": 4,
+    "minecraft:stone": 8
+  },
+  "coverage": [
+    {
+      "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+      "runId": "run-a78b3130-56c8-4252-a2d7-2231f1df65de",
+      "status": "PASS",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "test": "demo.twin.Timing"
+    }
+  ],
+  "originProject": "demo.twin",
+  "dependencies": {
+    "format": 1,
+    "language": "1.0",
+    "minecraft": "26.4.1",
+    "loader": "fabric",
+    "packages": {
+      "rsl/std": {
+        "id": "rsl/std",
+        "version": "0.1.0",
+        "source": "official",
+        "language": "1.0",
+        "minecraft": "26.4.1",
+        "requires": []
+      }
+    }
+  },
+  "tier": "candidates",
+  "package": "review/twin-fixed",
+  "minecraft": "26.4.1",
+  "score": 26.0
+}

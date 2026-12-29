@@ -1,0 +1,334 @@
+{
+  "runId": "run-a9d4d4e2-5c4f-41d4-ae8a-2b87d36d7e6e",
+  "candidateId": "candidate-d686f641-5346-401b-845b-28d2099473d7",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "designId": "design-595acdac-c225-3124-aca6-eeba05a5a2f1",
+  "specId": "spec-64113b20-50c9-3613-b3dc-8c188ccb597c",
+  "status": "PASS",
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 33,
+        "column": 9,
+        "start": 1022,
+        "end": 1070,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 34,
+        "column": 9,
+        "start": 1079,
+        "end": 1128,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 35,
+        "column": 9,
+        "start": 1137,
+        "end": 1189,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 36,
+        "column": 9,
+        "start": 1198,
+        "end": 1251,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 37,
+        "column": 9,
+        "start": 1260,
+        "end": 1325,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/freight.rsl",
+        "line": 38,
+        "column": 9,
+        "start": 1334,
+        "end": 1388,
+        "path": "Accounts",
+        "reason": "timeline",
+        "chain": [
+          "Accounts"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    }
+  ],
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "installed": [
+    {
+      "kind": "blockEntity",
+      "world": {
+        "x": 10,
+        "y": 81,
+        "z": -4
+      },
+      "id": "minecraft:barrel",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "inventory": [
+        {
+          "id": "minecraft:iron_ingot",
+          "count": 65,
+          "components": {
+            "minecraft:max_stack_size": 80
+          },
+          "slot": 3
+        },
+        {
+          "id": "minecraft:emerald",
+          "count": 8,
+          "slot": 12
+        }
+      ]
+    },
+    {
+      "kind": "blockEntity",
+      "world": {
+        "x": -6,
+        "y": 81,
+        "z": 4
+      },
+      "id": "minecraft:barrel",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "inventory": [
+        {
+          "id": "minecraft:iron_ingot",
+          "count": 65,
+          "components": {
+            "minecraft:max_stack_size": 80
+          },
+          "slot": 3
+        },
+        {
+          "id": "minecraft:emerald",
+          "count": 8,
+          "slot": 12
+        }
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "minecraft:hopper_minecart",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "name": "east.cart",
+      "uuid": "c50b59f3-355c-4449-97ca-ecab67392ad6",
+      "world": [
+        8.5,
+        81.0625,
+        -1.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "inventory": [
+        {
+          "id": "minecraft:copper_ingot",
+          "count": 6,
+          "slot": 0
+        },
+        {
+          "id": "minecraft:stone",
+          "count": 9,
+          "components": {
+            "minecraft:max_stack_size": 11
+          },
+          "slot": 3
+        }
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "minecraft:item",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "name": "east.parcel",
+      "uuid": "d5fe7455-6e7c-44ab-891c-e65eff22c911",
+      "world": [
+        10.5,
+        81.125,
+        -1.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 232.39375,
+      "pitch": 0.0,
+      "item": {
+        "id": "minecraft:diamond",
+        "count": 3
+      }
+    },
+    {
+      "kind": "entity",
+      "id": "minecraft:hopper_minecart",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "name": "west.hold.cart",
+      "uuid": "aa5c6f3a-5061-43c6-b38a-df5527c4b30f",
+      "world": [
+        -7.5,
+        81.0625,
+        2.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "yaw": -180.0,
+      "pitch": 0.0,
+      "inventory": [
+        {
+          "id": "minecraft:copper_ingot",
+          "count": 6,
+          "slot": 0
+        },
+        {
+          "id": "minecraft:stone",
+          "count": 9,
+          "components": {
+            "minecraft:max_stack_size": 11
+          },
+          "slot": 3
+        }
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "minecraft:item",
+      "dimension": "minecraft:overworld",
+      "part": "main",
+      "name": "west.hold.parcel",
+      "uuid": "713af8a2-0c1c-4aae-a1db-25e961fb5a8f",
+      "world": [
+        -5.5,
+        81.125,
+        2.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 122.88236,
+      "pitch": 0.0,
+      "item": {
+        "id": "minecraft:diamond",
+        "count": 3
+      }
+    }
+  ],
+  "delivered": {
+    "iron_ingot": 130,
+    "emerald": 16,
+    "copper_ingot": 12,
+    "stone": 18,
+    "diamond": 6
+  }
+}

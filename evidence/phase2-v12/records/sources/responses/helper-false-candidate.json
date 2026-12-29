@@ -1,0 +1,5390 @@
+{
+  "status": "STATIC_OK",
+  "entry": "review.field.Survey",
+  "revision": "rev-d15597d7-775c-334a-bb0d-84d9ffb11e42",
+  "designId": "design-d8f4eb4b-cec4-32c1-aa49-420bb194d7c8",
+  "candidateId": "candidate-d5e55722-2439-4805-8e80-a0c72e7620e8",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "specId": "spec-b6a004ca-4d6e-3509-a891-6523fb269933",
+  "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\sources\\built\\helper-false\\candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": -9,
+        "y": 2,
+        "z": 3
+      },
+      "max": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "runMin": {
+        "x": -9,
+        "y": 2,
+        "z": 3
+      },
+      "runMax": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      }
+    }
+  ],
+  "cells": 12,
+  "counts": {
+    "minecraft:redstone_wire": 4,
+    "minecraft:repeater": 2,
+    "minecraft:stone": 6
+  },
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "-Z",
+      "owner": "south.sensor",
+      "readonly": false
+    },
+    {
+      "name": "finish",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "face": "+Z",
+      "owner": "south.sensor",
+      "readonly": false
+    }
+  ],
+  "tests": [
+    "review.field.Run"
+  ],
+  "unchecked": [
+    "minecraft:redstone_wire",
+    "minecraft:repeater"
+  ],
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "compiler": "0.1.0",
+  "compilerBuild": "v1.2-stage2",
+  "minecraft": "26.4.1",
+  "loader": "0.20.1",
+  "parameters": {
+    "phase": {
+      "type": "Duration",
+      "value": "8",
+      "denominator": "1"
+    }
+  },
+  "parameterOrigins": {
+    "phase": {
+      "file": "src/survey.rsl",
+      "line": 34,
+      "column": 34,
+      "start": 1141,
+      "end": 1144,
+      "path": "phase",
+      "reason": "test-target",
+      "chain": [
+        "phase"
+      ]
+    }
+  },
+  "parameterDeclarations": {
+    "phase": {
+      "file": "src/survey.rsl",
+      "start": 663,
+      "end": 684,
+      "line": 20,
+      "column": 16,
+      "endLine": 20,
+      "endColumn": 37
+    }
+  },
+  "typeArguments": [],
+  "pendingChecks": [
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "south",
+        "reason": "latency",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "south",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "south.arm",
+          "destinationPort": "readout",
+          "destinationPath": "south.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "south.arm",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "south.readout",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "south",
+          "reason": "latency",
+          "chain": [
+            "south"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "south",
+        "reason": "limit",
+        "chain": [
+          "south"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "south.arm",
+      "destinationPath": "south.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "south.arm",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "south.readout",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      }
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "north",
+        "reason": "latency",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-3591be29-be0a-3aab-8d09-bca355b62c7c",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "north",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "north.arm",
+          "destinationPort": "readout",
+          "destinationPath": "north.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "north.arm",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 3,
+              "y": 3,
+              "z": 14
+            },
+            "face": "-X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "north.readout",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 5,
+              "y": 3,
+              "z": 14
+            },
+            "face": "+X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "north",
+          "reason": "latency",
+          "chain": [
+            "north"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "north",
+        "reason": "limit",
+        "chain": [
+          "north"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "north.arm",
+      "destinationPath": "north.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "north.arm",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 3,
+          "y": 3,
+          "z": 14
+        },
+        "face": "-X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "north.readout",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 5,
+          "y": 3,
+          "z": 14
+        },
+        "face": "+X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 26,
+        "column": 5,
+        "start": 913,
+        "end": 980,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "require latency(start, finish, from = rising, to = rising) <= bound",
+      "policy": "strict",
+      "captures": {
+        "bound": {
+          "type": "Duration",
+          "value": "3",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "bound": {
+          "file": "src/survey.rsl",
+          "line": 25,
+          "column": 17,
+          "start": 904,
+          "end": 907,
+          "path": "bound",
+          "reason": "binding",
+          "chain": [
+            "bound"
+          ]
+        }
+      },
+      "scope": "CALLER",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-e3395563-edd6-3830-8b8b-abf7770c537b",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "3",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "finish",
+          "destinationPath": "finish",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "start",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 23,
+              "column": 5,
+              "start": 825,
+              "end": 850,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "finish",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 24,
+              "column": 5,
+              "start": 856,
+              "end": 886,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 26,
+          "column": 13,
+          "start": 921,
+          "end": 971,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "3",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 25,
+        "column": 17,
+        "start": 904,
+        "end": 907,
+        "path": "bound",
+        "reason": "limit",
+        "chain": [
+          "bound",
+          "bound @ src/survey.rsl:25:17",
+          " @ src/survey.rsl:26:67"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "finish",
+      "sourcePath": "start",
+      "destinationPath": "finish",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 3,
+      "sourceContact": {
+        "name": "start",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 23,
+          "column": 5,
+          "start": 825,
+          "end": 850,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "finish",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 24,
+          "column": 5,
+          "start": 856,
+          "end": 886,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-3dbb34ca-a6e5-3cdc-ab2c-a8d662a17998"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 4
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-bc84c742-1a9e-35a8-b1e1-1db8973def23"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-b4f5410f-80c7-3d89-a830-4870df90ed65"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 4,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-ae2803af-2aec-3962-8464-f888b4127d22"
+    }
+  ],
+  "capabilities": {
+    "minecraft:redstone_wire": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "WORLD",
+      "transform": "STATIC",
+      "wiring": "WORLD"
+    },
+    "minecraft:repeater": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "WORLD",
+      "transform": "STATIC",
+      "wiring": "WORLD"
+    },
+    "minecraft:stone": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "STATIC",
+      "transform": "STATIC",
+      "wiring": "UNSUPPORTED"
+    }
+  },
+  "obligations": [
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-2f4f90a2-71fb-39ec-a963-484d58288e10",
+      "name": "south.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-92f733b9-943c-3e6e-9c6c-ac81feb84704",
+      "name": "south.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "south",
+        "reason": "placement",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-cdbb51b8-c538-3070-b937-0a9aafa27a21",
+      "target": "south.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "south",
+        "reason": "latency",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "south",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "south.arm",
+          "destinationPort": "readout",
+          "destinationPath": "south.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "south.arm",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "south.readout",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "south",
+          "reason": "latency",
+          "chain": [
+            "south"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "south",
+        "reason": "limit",
+        "chain": [
+          "south"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "south.arm",
+      "destinationPath": "south.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "south.arm",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "south.readout",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      }
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-7d74c8d8-380d-3b85-b1f4-9f2e083f07b1",
+      "name": "south.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "south.sensor.rx",
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-3875898d-b29b-3d45-9b0b-05ecdf6cb735",
+      "name": "south.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "south.sensor.tx",
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 21,
+        "column": 5,
+        "start": 693,
+        "end": 766,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(sample(phase, 3rt)) as south at (-9, 2, 1) forward -X fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-f6366a51-cbb7-3872-91b1-1bf5a5023a97",
+      "target": "south",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "forward": "-X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        }
+      }
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-cefa0508-f7ce-39cd-9795-342372ba85ce",
+      "name": "north.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-cd2291ab-a81f-353c-858f-af067cb55aa4",
+      "name": "north.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "north",
+        "reason": "placement",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-f232cd4a-671b-3c56-aeed-8ed05cf288ad",
+      "target": "north.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "north",
+        "reason": "latency",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-3591be29-be0a-3aab-8d09-bca355b62c7c",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "north",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "north.arm",
+          "destinationPort": "readout",
+          "destinationPath": "north.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "north.arm",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 3,
+              "y": 3,
+              "z": 14
+            },
+            "face": "-X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "north.readout",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 5,
+              "y": 3,
+              "z": 14
+            },
+            "face": "+X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "north",
+          "reason": "latency",
+          "chain": [
+            "north"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "north",
+        "reason": "limit",
+        "chain": [
+          "north"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "north.arm",
+      "destinationPath": "north.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "north.arm",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 3,
+          "y": 3,
+          "z": 14
+        },
+        "face": "-X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "north.readout",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 5,
+          "y": 3,
+          "z": 14
+        },
+        "face": "+X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      }
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-836a7014-d39d-3ab1-b4b2-d348174ac60f",
+      "name": "north.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "north.sensor.rx",
+      "owner": "north.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-1ca3e835-c251-3bd7-9af4-d4e5162a03ef",
+      "name": "north.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "north.sensor.tx",
+      "owner": "north.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 22,
+        "column": 5,
+        "start": 772,
+        "end": 819,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(3rt) as north at (1, 2, 14) fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-14528603-b2cc-33d2-87bf-01dfea6e0987",
+      "target": "north",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 26,
+        "column": 5,
+        "start": 913,
+        "end": 980,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "require latency(start, finish, from = rising, to = rising) <= bound",
+      "policy": "strict",
+      "captures": {
+        "bound": {
+          "type": "Duration",
+          "value": "3",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "bound": {
+          "file": "src/survey.rsl",
+          "line": 25,
+          "column": 17,
+          "start": 904,
+          "end": 907,
+          "path": "bound",
+          "reason": "binding",
+          "chain": [
+            "bound"
+          ]
+        }
+      },
+      "scope": "CALLER",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-e3395563-edd6-3830-8b8b-abf7770c537b",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "3",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "finish",
+          "destinationPath": "finish",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "start",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 23,
+              "column": 5,
+              "start": 825,
+              "end": 850,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "finish",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 24,
+              "column": 5,
+              "start": 856,
+              "end": 886,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 26,
+          "column": 13,
+          "start": 921,
+          "end": 971,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "3",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 25,
+        "column": 17,
+        "start": 904,
+        "end": 907,
+        "path": "bound",
+        "reason": "limit",
+        "chain": [
+          "bound",
+          "bound @ src/survey.rsl:25:17",
+          " @ src/survey.rsl:26:67"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "finish",
+      "sourcePath": "start",
+      "destinationPath": "finish",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 3,
+      "sourceContact": {
+        "name": "start",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 23,
+          "column": 5,
+          "start": 825,
+          "end": 850,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "finish",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 24,
+          "column": 5,
+          "start": 856,
+          "end": 886,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 23,
+        "column": 5,
+        "start": 825,
+        "end": 850,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.arm as start",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-55810396-605b-3cda-a132-5b63026a2fc4",
+      "name": "start",
+      "port": "start",
+      "contactFixed": false,
+      "target": "south.arm",
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "-Z",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 24,
+        "column": 5,
+        "start": 856,
+        "end": 886,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.readout as finish",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-551ec8ae-d960-3977-83ab-5528180b42cf",
+      "name": "finish",
+      "port": "finish",
+      "contactFixed": false,
+      "target": "south.readout",
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "face": "+Z",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-3dbb34ca-a6e5-3cdc-ab2c-a8d662a17998"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 4
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-bc84c742-1a9e-35a8-b1e1-1db8973def23"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-b4f5410f-80c7-3d89-a830-4870df90ed65"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 4,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-ae2803af-2aec-3962-8464-f888b4127d22"
+    }
+  ],
+  "generation": {
+    "entry": "review.field.Survey",
+    "parameters": {
+      "phase": {
+        "type": "Duration",
+        "value": "8",
+        "denominator": "1"
+      }
+    },
+    "typeArguments": [],
+    "writePolicy": "strict",
+    "deterministic": true,
+    "seeded": false,
+    "method": "fixed"
+  },
+  "effectiveObligations": [
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "acceptance/requirement-2f4f90a2-71fb-39ec-a963-484d58288e10",
+      "name": "south.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-2f4f90a2-71fb-39ec-a963-484d58288e10",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-2f4f90a2-71fb-39ec-a963-484d58288e10",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "acceptance/requirement-92f733b9-943c-3e6e-9c6c-ac81feb84704",
+      "name": "south.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-92f733b9-943c-3e6e-9c6c-ac81feb84704",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-92f733b9-943c-3e6e-9c6c-ac81feb84704",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "south",
+        "reason": "placement",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-cdbb51b8-c538-3070-b937-0a9aafa27a21",
+      "target": "south.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "originalScope": "PUBLIC",
+      "originId": "requirement-cdbb51b8-c538-3070-b937-0a9aafa27a21",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-cdbb51b8-c538-3070-b937-0a9aafa27a21"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "south",
+        "reason": "latency",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "south",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "south.arm",
+          "destinationPort": "readout",
+          "destinationPath": "south.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "south.arm",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            },
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z"
+          },
+          "destinationContact": {
+            "name": "south.readout",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            },
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z"
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "south",
+          "reason": "latency",
+          "chain": [
+            "south"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "south",
+        "reason": "limit",
+        "chain": [
+          "south"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "south.arm",
+      "destinationPath": "south.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3",
+      "originalStatus": "UNKNOWN",
+      "sourceContact": {
+        "name": "south.arm",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        },
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z"
+      },
+      "destinationContact": {
+        "name": "south.readout",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        },
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z"
+      },
+      "candidateCheckId": "requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-7d74c8d8-380d-3b85-b1f4-9f2e083f07b1",
+      "name": "south.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "south.sensor.rx",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-7d74c8d8-380d-3b85-b1f4-9f2e083f07b1",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-7d74c8d8-380d-3b85-b1f4-9f2e083f07b1",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-3875898d-b29b-3d45-9b0b-05ecdf6cb735",
+      "name": "south.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "south.sensor.tx",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-3875898d-b29b-3d45-9b0b-05ecdf6cb735",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-3875898d-b29b-3d45-9b0b-05ecdf6cb735",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 21,
+        "column": 5,
+        "start": 693,
+        "end": 766,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(sample(phase, 3rt)) as south at (-9, 2, 1) forward -X fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "acceptance/requirement-f6366a51-cbb7-3872-91b1-1bf5a5023a97",
+      "target": "south",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "forward": "-X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-f6366a51-cbb7-3872-91b1-1bf5a5023a97",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-f6366a51-cbb7-3872-91b1-1bf5a5023a97"
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "acceptance/requirement-cefa0508-f7ce-39cd-9795-342372ba85ce",
+      "name": "north.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-cefa0508-f7ce-39cd-9795-342372ba85ce",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-cefa0508-f7ce-39cd-9795-342372ba85ce",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "acceptance/requirement-cd2291ab-a81f-353c-858f-af067cb55aa4",
+      "name": "north.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-cd2291ab-a81f-353c-858f-af067cb55aa4",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-cd2291ab-a81f-353c-858f-af067cb55aa4",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "north",
+        "reason": "placement",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-f232cd4a-671b-3c56-aeed-8ed05cf288ad",
+      "target": "north.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "originalScope": "PUBLIC",
+      "originId": "requirement-f232cd4a-671b-3c56-aeed-8ed05cf288ad",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-f232cd4a-671b-3c56-aeed-8ed05cf288ad"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "north",
+        "reason": "latency",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-3591be29-be0a-3aab-8d09-bca355b62c7c",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "north",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "north.arm",
+          "destinationPort": "readout",
+          "destinationPath": "north.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "north.arm",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            },
+            "pos": {
+              "x": 3,
+              "y": 3,
+              "z": 14
+            },
+            "face": "-X"
+          },
+          "destinationContact": {
+            "name": "north.readout",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            },
+            "pos": {
+              "x": 5,
+              "y": 3,
+              "z": 14
+            },
+            "face": "+X"
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "north",
+          "reason": "latency",
+          "chain": [
+            "north"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "north",
+        "reason": "limit",
+        "chain": [
+          "north"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "north.arm",
+      "destinationPath": "north.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-3591be29-be0a-3aab-8d09-bca355b62c7c",
+      "originalStatus": "UNKNOWN",
+      "sourceContact": {
+        "name": "north.arm",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        },
+        "pos": {
+          "x": 3,
+          "y": 3,
+          "z": 14
+        },
+        "face": "-X"
+      },
+      "destinationContact": {
+        "name": "north.readout",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        },
+        "pos": {
+          "x": 5,
+          "y": 3,
+          "z": 14
+        },
+        "face": "+X"
+      },
+      "candidateCheckId": "requirement-3591be29-be0a-3aab-8d09-bca355b62c7c"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-836a7014-d39d-3ab1-b4b2-d348174ac60f",
+      "name": "north.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "north.sensor.rx",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-836a7014-d39d-3ab1-b4b2-d348174ac60f",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-836a7014-d39d-3ab1-b4b2-d348174ac60f",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "acceptance/requirement-1ca3e835-c251-3bd7-9af4-d4e5162a03ef",
+      "name": "north.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "north.sensor.tx",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-1ca3e835-c251-3bd7-9af4-d4e5162a03ef",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-1ca3e835-c251-3bd7-9af4-d4e5162a03ef",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 22,
+        "column": 5,
+        "start": 772,
+        "end": 819,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(3rt) as north at (1, 2, 14) fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "acceptance/requirement-14528603-b2cc-33d2-87bf-01dfea6e0987",
+      "target": "north",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-14528603-b2cc-33d2-87bf-01dfea6e0987",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-14528603-b2cc-33d2-87bf-01dfea6e0987"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 26,
+        "column": 5,
+        "start": 913,
+        "end": 980,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "require latency(start, finish, from = rising, to = rising) <= bound",
+      "policy": "strict",
+      "captures": {
+        "bound": {
+          "type": "Duration",
+          "value": "3",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "bound": {
+          "file": "src/survey.rsl",
+          "line": 25,
+          "column": 17,
+          "start": 904,
+          "end": 907,
+          "path": "bound",
+          "reason": "binding",
+          "chain": [
+            "bound"
+          ]
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "acceptance/requirement-e3395563-edd6-3830-8b8b-abf7770c537b",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "3",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "finish",
+          "destinationPath": "finish",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "start",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 23,
+              "column": 5,
+              "start": 825,
+              "end": 850,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            },
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z"
+          },
+          "destinationContact": {
+            "name": "finish",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 24,
+              "column": 5,
+              "start": 856,
+              "end": 886,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            },
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z"
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 26,
+          "column": 13,
+          "start": 921,
+          "end": 971,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "3",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 25,
+        "column": 17,
+        "start": 904,
+        "end": 907,
+        "path": "bound",
+        "reason": "limit",
+        "chain": [
+          "bound",
+          "bound @ src/survey.rsl:25:17",
+          " @ src/survey.rsl:26:67"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "finish",
+      "sourcePath": "start",
+      "destinationPath": "finish",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 3,
+      "originalScope": "CALLER",
+      "originId": "requirement-e3395563-edd6-3830-8b8b-abf7770c537b",
+      "originalStatus": "UNKNOWN",
+      "sourceContact": {
+        "name": "start",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 23,
+          "column": 5,
+          "start": 825,
+          "end": 850,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z"
+      },
+      "destinationContact": {
+        "name": "finish",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 24,
+          "column": 5,
+          "start": 856,
+          "end": 886,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z"
+      },
+      "candidateCheckId": "requirement-e3395563-edd6-3830-8b8b-abf7770c537b"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 23,
+        "column": 5,
+        "start": 825,
+        "end": 850,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.arm as start",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "acceptance/requirement-55810396-605b-3cda-a132-5b63026a2fc4",
+      "name": "start",
+      "port": "start",
+      "contactFixed": false,
+      "target": "south.arm",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-55810396-605b-3cda-a132-5b63026a2fc4",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-55810396-605b-3cda-a132-5b63026a2fc4",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 24,
+        "column": 5,
+        "start": 856,
+        "end": 886,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.readout as finish",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "acceptance/requirement-551ec8ae-d960-3977-83ab-5528180b42cf",
+      "name": "finish",
+      "port": "finish",
+      "contactFixed": false,
+      "target": "south.readout",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-551ec8ae-d960-3977-83ab-5528180b42cf",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-551ec8ae-d960-3977-83ab-5528180b42cf",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-2f4f90a2-71fb-39ec-a963-484d58288e10",
+      "name": "south.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "south.sensor",
+        "reason": "port",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-92f733b9-943c-3e6e-9c6c-ac81feb84704",
+      "name": "south.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "south",
+        "reason": "placement",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-cdbb51b8-c538-3070-b937-0a9aafa27a21",
+      "target": "south.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "south",
+        "reason": "latency",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-34e52f2b-d35b-3d18-a8dc-63782e6e6fc3",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "south",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "south.arm",
+          "destinationPort": "readout",
+          "destinationPath": "south.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "south.arm",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "south.readout",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "south",
+              "reason": "port",
+              "chain": [
+                "south"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "south",
+          "reason": "latency",
+          "chain": [
+            "south"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "south",
+        "reason": "limit",
+        "chain": [
+          "south"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "south.arm",
+      "destinationPath": "south.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "south.arm",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "south.readout",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "south",
+          "reason": "port",
+          "chain": [
+            "south"
+          ]
+        }
+      }
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-7d74c8d8-380d-3b85-b1f4-9f2e083f07b1",
+      "name": "south.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "south.sensor.rx",
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "review.field.Sampler",
+      "id": "requirement-3875898d-b29b-3d45-9b0b-05ecdf6cb735",
+      "name": "south.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "south.sensor.tx",
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 21,
+        "column": 5,
+        "start": 693,
+        "end": 766,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(sample(phase, 3rt)) as south at (-9, 2, 1) forward -X fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-f6366a51-cbb7-3872-91b1-1bf5a5023a97",
+      "target": "south",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "forward": "-X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -9,
+          "y": 2,
+          "z": 1
+        }
+      }
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 11,
+        "column": 5,
+        "start": 318,
+        "end": 365,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "input rx: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-cefa0508-f7ce-39cd-9795-342372ba85ce",
+      "name": "north.sensor.rx",
+      "port": "rx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north.sensor",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 12,
+        "column": 5,
+        "start": 371,
+        "end": 419,
+        "path": "north.sensor",
+        "reason": "port",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "indices": [],
+      "text": "output tx: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north.sensor",
+      "definition": "review.field.Crank",
+      "id": "requirement-cd2291ab-a81f-353c-858f-af067cb55aa4",
+      "name": "north.sensor.tx",
+      "port": "tx",
+      "contactFixed": true,
+      "owner": "north.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 471,
+        "end": 511,
+        "path": "north",
+        "reason": "placement",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "place Crank(tune) as sensor at (2, 0, 0)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-f232cd4a-671b-3c56-aeed-8ed05cf288ad",
+      "target": "north.sensor",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 579,
+        "end": 643,
+        "path": "north",
+        "reason": "latency",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "require latency(arm, readout, from = rising, to = rising) <= 9gt",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-3591be29-be0a-3aab-8d09-bca355b62c7c",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "9",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "north",
+          "part": "main",
+          "sourcePort": "arm",
+          "sourcePath": "north.arm",
+          "destinationPort": "readout",
+          "destinationPath": "north.readout",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "north.arm",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 3,
+              "y": 3,
+              "z": 14
+            },
+            "face": "-X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 16,
+              "column": 5,
+              "start": 517,
+              "end": 540,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "north.readout",
+            "part": "main",
+            "owner": "north.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": 5,
+              "y": 3,
+              "z": 14
+            },
+            "face": "+X",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 546,
+              "end": 573,
+              "path": "north",
+              "reason": "port",
+              "chain": [
+                "north"
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 18,
+          "column": 13,
+          "start": 587,
+          "end": 636,
+          "path": "north",
+          "reason": "latency",
+          "chain": [
+            "north"
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "9",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 18,
+        "column": 66,
+        "start": 640,
+        "end": 643,
+        "path": "north",
+        "reason": "limit",
+        "chain": [
+          "north"
+        ]
+      },
+      "sourcePort": "arm",
+      "destinationPort": "readout",
+      "sourcePath": "north.arm",
+      "destinationPath": "north.readout",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 9,
+      "sourceContact": {
+        "name": "north.arm",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 3,
+          "y": 3,
+          "z": 14
+        },
+        "face": "-X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 517,
+          "end": 540,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "north.readout",
+        "part": "main",
+        "owner": "north.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 5,
+          "y": 3,
+          "z": 14
+        },
+        "face": "+X",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 546,
+          "end": 573,
+          "path": "north",
+          "reason": "port",
+          "chain": [
+            "north"
+          ]
+        }
+      }
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 517,
+        "end": 540,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.rx as arm",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-836a7014-d39d-3ab1-b4b2-d348174ac60f",
+      "name": "north.arm",
+      "port": "arm",
+      "contactFixed": false,
+      "target": "north.sensor.rx",
+      "owner": "north.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 546,
+        "end": 573,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "expose sensor.tx as readout",
+      "policy": "strict",
+      "captures": {
+        "sensor": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north.sensor"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "review.field.Sampler",
+      "id": "requirement-1ca3e835-c251-3bd7-9af4-d4e5162a03ef",
+      "name": "north.readout",
+      "port": "readout",
+      "contactFixed": false,
+      "target": "north.sensor.tx",
+      "owner": "north.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 5,
+        "y": 3,
+        "z": 14
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 22,
+        "column": 5,
+        "start": 772,
+        "end": 819,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Sampler(3rt) as north at (1, 2, 14) fixed",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-14528603-b2cc-33d2-87bf-01dfea6e0987",
+      "target": "north",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 1,
+          "y": 2,
+          "z": 14
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 26,
+        "column": 5,
+        "start": 913,
+        "end": 980,
+        "path": "",
+        "reason": "latency",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "require latency(start, finish, from = rising, to = rising) <= bound",
+      "policy": "strict",
+      "captures": {
+        "bound": {
+          "type": "Duration",
+          "value": "3",
+          "denominator": "1"
+        }
+      },
+      "captureOrigins": {
+        "bound": {
+          "file": "src/survey.rsl",
+          "line": 25,
+          "column": 17,
+          "start": 904,
+          "end": 907,
+          "path": "bound",
+          "reason": "binding",
+          "chain": [
+            "bound"
+          ]
+        }
+      },
+      "scope": "CALLER",
+      "operation": "latency",
+      "rule": "WORLD",
+      "status": "UNKNOWN",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-e3395563-edd6-3830-8b8b-abf7770c537b",
+      "awaits": [
+        "latency"
+      ],
+      "predicate": {
+        "operator": "<=",
+        "left": {
+          "measurement": 0
+        },
+        "right": {
+          "value": {
+            "type": "Duration",
+            "value": "3",
+            "denominator": "1"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "kind": "latency",
+          "path": "",
+          "part": "main",
+          "sourcePort": "start",
+          "sourcePath": "start",
+          "destinationPort": "finish",
+          "destinationPath": "finish",
+          "from": "rising",
+          "to": "rising",
+          "sourceContact": {
+            "name": "start",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 3
+            },
+            "face": "-Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 23,
+              "column": 5,
+              "start": 825,
+              "end": 850,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          },
+          "destinationContact": {
+            "name": "finish",
+            "part": "main",
+            "owner": "south.sensor",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "readonly": false,
+            "pos": {
+              "x": -9,
+              "y": 3,
+              "z": 5
+            },
+            "face": "+Z",
+            "source": {
+              "file": "src/survey.rsl",
+              "line": 24,
+              "column": 5,
+              "start": 856,
+              "end": 886,
+              "path": "",
+              "reason": "port",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "measurementSources": [
+        {
+          "file": "src/survey.rsl",
+          "line": 26,
+          "column": 13,
+          "start": 921,
+          "end": 971,
+          "path": "",
+          "reason": "latency",
+          "chain": [
+            ""
+          ]
+        }
+      ],
+      "comparison": "<=",
+      "limit": {
+        "type": "Duration",
+        "value": "3",
+        "denominator": "1"
+      },
+      "limitSource": {
+        "file": "src/survey.rsl",
+        "line": 25,
+        "column": 17,
+        "start": 904,
+        "end": 907,
+        "path": "bound",
+        "reason": "limit",
+        "chain": [
+          "bound",
+          "bound @ src/survey.rsl:25:17",
+          " @ src/survey.rsl:26:67"
+        ]
+      },
+      "sourcePort": "start",
+      "destinationPort": "finish",
+      "sourcePath": "start",
+      "destinationPath": "finish",
+      "from": "rising",
+      "to": "rising",
+      "limitGt": 3,
+      "sourceContact": {
+        "name": "start",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 3
+        },
+        "face": "-Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 23,
+          "column": 5,
+          "start": 825,
+          "end": 850,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      "destinationContact": {
+        "name": "finish",
+        "part": "main",
+        "owner": "south.sensor",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": -9,
+          "y": 3,
+          "z": 5
+        },
+        "face": "+Z",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 24,
+          "column": 5,
+          "start": 856,
+          "end": 886,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 23,
+        "column": 5,
+        "start": 825,
+        "end": 850,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.arm as start",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-55810396-605b-3cda-a132-5b63026a2fc4",
+      "name": "start",
+      "port": "start",
+      "contactFixed": false,
+      "target": "south.arm",
+      "owner": "south.sensor",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "-Z",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "worldFace": "-Z"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 24,
+        "column": 5,
+        "start": 856,
+        "end": 886,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.readout as finish",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "review.field.Survey",
+      "definition": "review.field.Survey",
+      "id": "requirement-551ec8ae-d960-3977-83ab-5528180b42cf",
+      "name": "finish",
+      "port": "finish",
+      "contactFixed": false,
+      "target": "south.readout",
+      "owner": "south.sensor",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "face": "+Z",
+      "worldPos": {
+        "x": -9,
+        "y": 3,
+        "z": 5
+      },
+      "worldFace": "+Z"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-3dbb34ca-a6e5-3cdc-ab2c-a8d662a17998"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": -9,
+        "y": 3,
+        "z": 4
+      },
+      "instance": "south.sensor",
+      "owner": "south.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-bc84c742-1a9e-35a8-b1e1-1db8973def23"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 8,
+        "column": 21,
+        "start": 201,
+        "end": 217,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-b4f5410f-80c7-3d89-a830-4870df90ed65"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 4,
+        "y": 3,
+        "z": 14
+      },
+      "instance": "north.sensor",
+      "owner": "north.sensor",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 9,
+        "column": 21,
+        "start": 239,
+        "end": 274,
+        "path": "north.sensor",
+        "reason": "assign",
+        "chain": [
+          "north.sensor"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-ae2803af-2aec-3962-8464-f888b4127d22"
+    }
+  ],
+  "missing": [],
+  "warnings": [],
+  "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\sources\\built\\helper-false\\scenario.json",
+  "acceptance": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\sources\\built\\helper-false\\acceptance.json",
+  "jobId": "job-7fbe8093-6749-4a64-88b6-2844ba940d16",
+  "rootJobId": "job-7fbe8093-6749-4a64-88b6-2844ba940d16",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 78,
+    "counts": {
+      "CANDIDATE": 1,
+      "REGION": 36,
+      "PREPARATION": 30,
+      "PHYSICAL": 12
+    },
+    "action": "physical review.field.Survey",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999922,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\sources\\state\\jobs"
+}

@@ -1,0 +1,386 @@
+module depot.proofs
+
+component Reed {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+}
+component Shell {
+    place Reed() as sealed at (0,0,0)
+    output hijack: Signal<Bool> at self[0,1,0] face +X
+}
+component Unwrap {
+    place Reed() as sealed at (0,0,0)
+    bind signal meter: Signal<Power> to self[0,1,0]
+}
+component Lamp {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    readonly output view: Signal<Bool> at self[0,1,0] face +X
+}
+component Window {
+    place Lamp() as neon at (0,0,0)
+    expose neon.view as report
+}
+component Escalation {
+    place Lamp() as neon at (0,0,0)
+    output writable: Signal<Bool> at self[0,1,0] face +X
+}
+
+structure Floor {
+    self[0..<5,0,0..<4] = mc.stone
+}
+redstone Corner {
+    place Floor() as base at (10,0,0)
+    wire line on base via [(0,1,0),(3,1,0),(3,1,3)] fixed
+    bind signal tap: Signal<Power> to line[3]
+}
+redstone Touch {
+    place Floor() as base at (10,0,0)
+    wire primary on base via [(0,1,0),(4,1,0)] fixed
+    wire secondary on base via [(0,1,1),(4,1,1)] fixed
+}
+component Socket {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input pin: Signal<Bool> at self[0,1,0] face -X
+    output level: Signal<Bool> at self[0,1,0] face +X
+}
+component Peg {
+    self[0,0,0] = mc.stone
+    input pin: Signal<Bool> at self[0,0,0] face -X
+    output level: Signal<Bool> at self[0,0,0] face +X
+}
+machine DockOnly {
+    place Peg() as first at (0,0,0)
+    place Peg() as second dock pin to first.level
+}
+machine MultiDriver {
+    place Socket() as a at (0,0,0)
+    place Socket() as b at (0,0,4)
+    place Socket() as c at (10,0,2)
+    connect a.level -> c.pin auto
+    connect b.level -> c.pin auto
+}
+
+component Mirror {
+    input x: Signal<Bool>
+    output y: Signal<Bool>
+    logic {
+        y = !x
+    }
+}
+component Wrapper {
+    place Mirror() as inside at (0,0,0)
+    expose inside.x as data
+    expose inside.y as result
+}
+component Delay {
+    self[0..<3,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = 1rt)
+    self[2,1,0] = mc.redstone_wire
+    input send: Signal<Bool> at self[0,1,0] face -X
+    output receive: Signal<Bool> at self[2,1,0] face +X
+    contract = transfer(send, receive, relation = identity, path = combinational, delay = 2gt)
+}
+machine WrappedFeedback {
+    place Wrapper() as box at (0,0,0)
+    place Delay() as lane at (90,0,12)
+    connect box.result -> lane.send auto
+    connect lane.receive -> box.data auto
+}
+machine UnknownFeedback {
+    place Wrapper() as box at (0,0,0)
+    place Socket() as lane at (90,0,12)
+    connect box.result -> lane.pin auto
+    connect lane.level -> box.data auto
+}
+component Capture {
+    input tick: Clock
+    input x: Signal<Bool>
+    output y: Signal<Bool>
+    output bypass: Signal<Bool>
+    logic {
+        state old: Bool = false
+        timing on rising(tick) {
+            setup = 200gt
+            hold = 16gt
+            validAfter = 28gt
+            minPeriod = 250gt
+            minHigh = 8gt
+            minLow = 8gt
+        }
+        on rising(tick) {
+            old = x
+        }
+        y = old
+        bypass = !x
+    }
+}
+machine ThroughState {
+    place Capture() as bank at (0,0,0)
+    connect bank.y -> bank.x auto
+}
+machine BesideState {
+    place Capture() as bank at (0,0,0)
+    connect bank.bypass -> bank.x auto
+}
+machine Manual {
+    place Delay() as a at (0,0,0)
+    place Delay() as b at (8,0,4)
+    connect a.receive -> b.send auto
+    connect b.receive -> a.send auto
+}
+
+component Face { self[0,0,0] = mc.stone }
+component Copper { self[0,0,0] = mc.copper_block }
+impl Copper for Face
+machine Registered {
+    place Face() as unit using Copper at (0,0,0)
+}
+
+component Alarm {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output alarm: Signal<Bool>
+    logic {
+        alarm = a | b
+    }
+}
+component Either {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output alarm: Signal<Bool>
+    logic {
+        alarm = !(!b & !a)
+    }
+}
+component OnlyOne {
+    input a: Signal<Bool>
+    input b: Signal<Bool>
+    output alarm: Signal<Bool>
+    logic {
+        alarm = a ^ b
+    }
+}
+impl Either for Alarm
+impl OnlyOne for Alarm
+machine Substitute {
+    place Alarm() as siren using Either at (0,0,0)
+}
+machine Weaken {
+    place Alarm() as siren using OnlyOne at (0,0,0)
+}
+component Relay(required: Duration = 2rt) {
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+    contract = transfer(src,dst,relation=identity,path=combinational,delay=required,pulse=2gt)
+}
+component Receiver(required: Duration = 3rt) {
+    self[0..<4,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = required)
+    self[2..=3,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+    contract = transfer(src,dst,relation=identity,path=combinational,delay=required,pulse=2gt)
+}
+impl Receiver for Relay
+machine Parameters {
+    place Relay() as relay using Receiver at (0,0,0)
+}
+component PulseDemand {
+    self[0..<4,0,0] = mc.stone
+    self[0..<4,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+    contract = transfer(src,dst,relation=identity,path=combinational,delay=4gt,pulse=4gt)
+}
+impl PulseDemand for Relay
+machine Narrower {
+    place Relay() as rel using PulseDemand at (0,0,0)
+}
+component Shifted {
+    self[0..<5,0,0] = mc.stone
+    self[0..<5,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[4,1,0] face +X
+}
+impl Shifted for Relay
+machine ContactChange {
+    place Relay() as rel using Shifted at (0,0,0)
+}
+component AddedPulse {
+    self[0..<4,0,0] = mc.stone
+    self[0..<4,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+    startup = startSequence([pulse(src,4gt)],ready=dst,within=8gt)
+}
+impl AddedPulse for Relay
+machine ExtraStart {
+    place Relay() as rel using AddedPulse at (0,0,0)
+}
+component Late {
+    self[0..<4,0,0] = mc.stone
+    self[0..<4,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+    contract = transfer(src,dst,relation=identity,path=combinational,delay=8gt,pulse=2gt)
+}
+impl Late for Relay
+machine Slower {
+    place Relay() as rel using Late at (0,0,0)
+}
+component LocalOnly {
+    requires environment {
+        dimension == mc.overworld
+    }
+    self[0..<4,0,0] = mc.stone
+    self[0..<4,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+}
+impl LocalOnly for Relay
+machine ExtraCondition {
+    place Relay() as rel using LocalOnly at (0,0,0)
+}
+component Straight {
+    input tick: Clock
+    input x: Signal<Bool>
+    output y: Signal<Bool>
+    logic {
+        y = !x
+    }
+}
+impl Capture for Straight
+machine HiddenByChoice {
+    place Straight() as route using Capture at (0,0,0)
+    connect route.y -> route.x auto
+}
+component Held {
+    input tick: Clock
+    input a: Signal<Bool>
+    output out: Signal<Bool>
+    logic {
+        state bit: Bool = false
+        timing on rising(tick) {
+            setup = 64gt
+            hold = 14gt
+            validAfter = 18gt
+            minPeriod = 100gt
+        }
+        on rising(tick) {
+            bit = a
+            bit = !a
+        }
+        out = bit
+    }
+}
+component MixedTemplate {
+    self[4,1,15] = mc.stone
+    input upper: Signal<Bool>
+    input lower: Signal<Bool>
+    output both: Signal<Bool>
+    output one: Signal<Bool>
+    logic {
+        both = upper & lower
+        one = lower ^ upper
+    }
+}
+
+component MixedWire {
+    place Floor() as foundation at (-20,0,0)
+    wire tail on foundation via [(0,1,0),(3,1,0),(3,1,3)] fixed
+    bind signal tap: Signal<Power> to tail[3]
+    input trigger: Signal<Bool>
+    output answer: Signal<Bool>
+    logic {
+        answer = !trigger
+    }
+}
+
+component Strip {
+    self[0,0,0..=2] = mc.stone
+    self[0,1,0..=2] = mc.redstone_wire
+    output bar: Bus<3> at self[0,1,2..=0 step -1] face +X
+}
+component Triplet {
+    self[0,0,0..=2] = mc.stone
+    self[0,1,0..=2] = mc.redstone_wire
+    input word: Signal<Bits<3>> at self[0,1,0..=2] face -X
+}
+machine Unmapped {
+    place Strip() as send at (0,0,0)
+    place Triplet() as receive at (9,0,0)
+    connect send.bar -> receive.word auto
+}
+machine RoutedOrder {
+    place Strip() as send at (0,0,0)
+    place Triplet() as receive at (9,0,0)
+    connect send.bar[2..=0 step -1] -> receive.word[0..=2] auto
+}
+machine DoubleBit {
+    place Strip() as send at (0,0,0)
+    place Triplet() as receive at (9,0,0)
+    connect send.bar[0] -> receive.word[2] auto
+    connect send.bar[2] -> receive.word[2] auto
+}
+machine PretendArbiter {
+    place Socket() as first at (0,0,0)
+    place Socket() as second at (0,0,4)
+    place Socket() as monitor at (10,0,2)
+    connect first.level -> monitor.pin using Arbiter
+    connect second.level -> monitor.pin using Arbiter
+}
+
+component Jack {
+    default anchor plug = Pos(0,0,0)
+    anchor shoulder = Pos(1,0,0)
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[2,1,0] face +X
+}
+component OffsetJack {
+    default anchor plug = Pos(5,0,0)
+    anchor shoulder = Pos(6,0,0)
+    self[5..=7,0,0] = mc.stone
+    self[5..=7,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[5,1,0] face -X
+    output dst: Signal<Bool> at self[7,1,0] face +X
+}
+component ShiftedJack {
+    default anchor plug = Pos(0,0,0)
+    anchor shoulder = Pos(2,0,0)
+    self[0..=2,0,0] = mc.stone
+    self[0..=2,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[2,1,0] face +X
+}
+impl OffsetJack for Jack
+impl ShiftedJack for Jack
+machine SamePlug {
+    place Jack() as jack using OffsetJack anchor shoulder at (11,0,0)
+    expose jack.src as inlet
+    expose jack.dst as outlet
+}
+machine WrongPlug {
+    place Jack() as jack using ShiftedJack anchor shoulder at (11,0,0)
+}
+
+component Dial(setting: Int[0..=15] = 4) {
+    self[0,0,0] = mc.stone
+}
+component HalfDial(setting: Int[0..=8] = 4) {
+    self[0,0,0] = mc.stone
+}
+component FullDial(setting: Int[0..<16] = 12) {
+    self[0,0,0] = mc.stone
+}
+impl HalfDial for Dial
+impl FullDial for Dial
+machine ReducedRange {
+    place Dial() as knob using HalfDial at (0,0,0)
+}
+machine EqualRange {
+    place Dial() as knob using FullDial at (0,0,0)
+}

@@ -1,0 +1,47 @@
+module racks.trip
+
+redstone Coils {
+    for row in 0..<2 {
+        self[0..=3,0,row*3] = mc.stone
+        self[0,1,row*3] = mc.redstone_wire
+        for stage in 0..<2 {
+            self[stage+1,1,row*3] = repeater(output = +X, delay = 1rt)
+            if row == 1 && stage == 1 {
+                patch self[stage+1,1,row*3] { delay = 2rt }
+            }
+        }
+        self[3,1,row*3] = mc.redstone_wire
+    }
+    input trigger: Signal<Bool> at self[0,1,3] face -X
+    output send: Signal<Bool> at self[3,1,3] face +X
+}
+component Lens {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+    output view: Signal<Bool> at self[0,1,0] face +X
+}
+machine Scanner {
+    place Coils() as rack at (0,0,0) fixed
+    place Lens() as lens at (23,0,3) fixed
+    connect rack.send -> lens.read auto
+    expose rack.trigger as start
+    expose lens.view as finish
+}
+environment Studio {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(15,90,6)
+}
+testbench Lag for Scanner() in Studio() {
+    setup {
+        drive dut.start = false
+        wait 14gt
+        expect !dut.finish.value
+    }
+    timeline {
+        drive dut.start = true
+        wait 14gt
+        expect firstRise(dut.finish, phase = pre) == 6gt
+    }
+}

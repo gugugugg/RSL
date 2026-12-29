@@ -1,0 +1,307 @@
+{
+  "status": "STATIC_OK",
+  "entry": "lab.stock.CounterRoom",
+  "revision": "rev-07665a17-10e3-364c-a397-38e50f86f735",
+  "designId": "design-c416eb9c-d2e4-38c1-bbe0-e52154c7e58e",
+  "candidateId": "candidate-cee02415-54a0-41e5-96cf-6c66210aef75",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "specId": "spec-d70fbe21-7dec-3d51-87cb-fed34dafb378",
+  "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\inputs\\build\\count\\candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      }
+    }
+  ],
+  "cells": 5,
+  "counts": {
+    "minecraft:barrel": 2,
+    "minecraft:stone": 3
+  },
+  "ports": [],
+  "tests": [
+    "lab.stock.Count"
+  ],
+  "unchecked": [
+    "minecraft:barrel"
+  ],
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "compiler": "0.1.0",
+  "compilerBuild": "v1.2-stage2",
+  "minecraft": "26.4.1",
+  "loader": "0.20.1",
+  "parameters": {
+    "span": {
+      "type": "Int",
+      "value": "3"
+    },
+    "bin": {
+      "type": "Int",
+      "value": "0"
+    },
+    "marker": {
+      "type": "Int",
+      "value": "1"
+    }
+  },
+  "parameterOrigins": {
+    "span": {
+      "file": "src/room.rsl",
+      "line": 3,
+      "column": 33,
+      "start": 50,
+      "end": 51,
+      "path": "span",
+      "reason": "default",
+      "chain": [
+        "span"
+      ]
+    },
+    "bin": {
+      "file": "src/room.rsl",
+      "line": 3,
+      "column": 47,
+      "start": 64,
+      "end": 65,
+      "path": "bin",
+      "reason": "default",
+      "chain": [
+        "bin"
+      ]
+    },
+    "marker": {
+      "file": "src/room.rsl",
+      "line": 3,
+      "column": 64,
+      "start": 81,
+      "end": 82,
+      "path": "marker",
+      "reason": "default",
+      "chain": [
+        "marker"
+      ]
+    }
+  },
+  "parameterDeclarations": {
+    "span": {
+      "file": "src/room.rsl",
+      "start": 38,
+      "end": 51,
+      "line": 3,
+      "column": 21,
+      "endLine": 3,
+      "endColumn": 34
+    },
+    "bin": {
+      "file": "src/room.rsl",
+      "start": 53,
+      "end": 65,
+      "line": 3,
+      "column": 36,
+      "endLine": 3,
+      "endColumn": 48
+    },
+    "marker": {
+      "file": "src/room.rsl",
+      "start": 67,
+      "end": 82,
+      "line": 3,
+      "column": 50,
+      "endLine": 3,
+      "endColumn": 65
+    }
+  },
+  "typeArguments": [],
+  "pendingChecks": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/room.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 139,
+        "end": 148,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6"
+    }
+  ],
+  "capabilities": {
+    "minecraft:barrel": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "UNSUPPORTED",
+      "transform": "STATIC",
+      "wiring": "UNSUPPORTED"
+    },
+    "minecraft:stone": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "STATIC",
+      "transform": "STATIC",
+      "wiring": "UNSUPPORTED"
+    }
+  },
+  "obligations": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/room.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 139,
+        "end": 148,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6"
+    }
+  ],
+  "generation": {
+    "entry": "lab.stock.CounterRoom",
+    "parameters": {
+      "span": {
+        "type": "Int",
+        "value": "3"
+      },
+      "bin": {
+        "type": "Int",
+        "value": "0"
+      },
+      "marker": {
+        "type": "Int",
+        "value": "1"
+      }
+    },
+    "typeArguments": [],
+    "writePolicy": "strict",
+    "deterministic": true,
+    "seeded": false,
+    "method": "fixed"
+  },
+  "effectiveObligations": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/room.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 139,
+        "end": 148,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "UNKNOWN",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6"
+    }
+  ],
+  "missing": [],
+  "warnings": [],
+  "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\inputs\\build\\count\\scenario.json",
+  "acceptance": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\inputs\\build\\count\\acceptance.json",
+  "jobId": "job-a82c8999-16ff-4e17-94e3-fab24c6a0c37",
+  "rootJobId": "job-a82c8999-16ff-4e17-94e3-fab24c6a0c37",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 34,
+    "counts": {
+      "PREPARATION": 11,
+      "REGION": 18,
+      "CANDIDATE": 1,
+      "PHYSICAL": 5
+    },
+    "action": "observe entityCount src/room.rsl:31:28",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999966,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\inputs\\state\\jobs"
+}

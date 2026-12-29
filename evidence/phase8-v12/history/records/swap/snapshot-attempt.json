@@ -1,0 +1,251 @@
+{
+  "runId": "run-253dae13-1fde-4436-abad-f8bf60b06049",
+  "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\cases\\quay\\out\\runs\\run-253dae13-1fde-4436-abad-f8bf60b06049\\report.json",
+  "branch": {
+    "parentRunId": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+    "baseSpecId": "spec-8299f04f-9ad5-3d1c-a05c-f2486a11a8dc",
+    "at": 2,
+    "phase": "pre",
+    "trial": "default",
+    "exploratory": false,
+    "mode": "L1",
+    "comparison": "DIVERGED",
+    "identities": {
+      "parcel": "0f25e0a7-c041-478c-8eb4-137a484d26bf"
+    },
+    "snapshot": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\history\\runlog\\C-snapshot-swap.rssp",
+    "evidence": {
+      "reference": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+      "runId": "run-253dae13-1fde-4436-abad-f8bf60b06049",
+      "range": "complete",
+      "identical": false,
+      "firstDifference": {
+        "trial": "default",
+        "path": "trials/default/events/10",
+        "gt": 6,
+        "phase": "tick",
+        "expected": {
+          "seq": 11,
+          "gt": 6,
+          "phase": "tick",
+          "stage": "timeline",
+          "kind": "dispatch",
+          "dimension": "minecraft:overworld",
+          "actionSeq": 0,
+          "world": {
+            "x": -42,
+            "y": 92,
+            "z": 34
+          },
+          "part": "main",
+          "block": "minecraft:repeater",
+          "beforeValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 0,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 0,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "afterValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 0,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 0,
+            "northLamp": 0,
+            "southLamp": 0
+          }
+        },
+        "observed": {
+          "seq": 11,
+          "gt": 6,
+          "phase": "tick",
+          "stage": "timeline",
+          "kind": "dispatch",
+          "dimension": "minecraft:overworld",
+          "actionSeq": 0,
+          "world": {
+            "x": -42,
+            "y": 92,
+            "z": 38
+          },
+          "part": "main",
+          "block": "minecraft:repeater",
+          "beforeValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 0,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 0,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "afterValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 0,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 0,
+            "northLamp": 0,
+            "southLamp": 0
+          }
+        }
+      }
+    },
+    "checkpoint": {
+      "gt": 2,
+      "phase": "pre",
+      "trial": "default",
+      "applied": true,
+      "coverage": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "bounds": [
+            -43,
+            91,
+            34,
+            -37,
+            97,
+            38
+          ],
+          "gameTime": 1576,
+          "random": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+          "chunks": [
+            {
+              "x": -3,
+              "z": 2,
+              "forced": true,
+              "ticking": true
+            }
+          ],
+          "entities": 1,
+          "inventories": 4,
+          "players": 0,
+          "blockTicks": [
+            {
+              "id": "minecraft:repeater",
+              "pos": -11544871952292,
+              "remaining": 4,
+              "priority": -1,
+              "order": 0
+            },
+            {
+              "id": "minecraft:repeater",
+              "pos": -11544871935908,
+              "remaining": 4,
+              "priority": -1,
+              "order": 1
+            }
+          ],
+          "fluidTicks": [],
+          "blockEvents": []
+        }
+      ],
+      "cursors": {
+        "pc": 4,
+        "stage": "timeline",
+        "until": 2,
+        "start": -1,
+        "eventSeq": 8,
+        "cursor": {
+          "gt": 2,
+          "seq": 7
+        },
+        "returns": {},
+        "driveOrder": 2,
+        "drivers": {
+          "one": 15,
+          "two": 15
+        },
+        "evaluations": []
+      },
+      "parentRunId": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+      "cursorVerified": true
+    },
+    "firstDifference": {
+      "trial": "default",
+      "path": "trials/default/events/10",
+      "gt": 6,
+      "phase": "tick",
+      "expected": {
+        "seq": 11,
+        "gt": 6,
+        "phase": "tick",
+        "stage": "timeline",
+        "kind": "dispatch",
+        "dimension": "minecraft:overworld",
+        "actionSeq": 0,
+        "world": {
+          "x": -42,
+          "y": 92,
+          "z": 34
+        },
+        "part": "main",
+        "block": "minecraft:repeater",
+        "beforeValues": {
+          "north.send": 15,
+          "north.lamp": 0,
+          "south.send": 0,
+          "south.lamp": 0,
+          "one": 15,
+          "two": 0,
+          "northLamp": 0,
+          "southLamp": 0
+        },
+        "afterValues": {
+          "north.send": 15,
+          "north.lamp": 0,
+          "south.send": 0,
+          "south.lamp": 0,
+          "one": 15,
+          "two": 0,
+          "northLamp": 0,
+          "southLamp": 0
+        }
+      },
+      "observed": {
+        "seq": 11,
+        "gt": 6,
+        "phase": "tick",
+        "stage": "timeline",
+        "kind": "dispatch",
+        "dimension": "minecraft:overworld",
+        "actionSeq": 0,
+        "world": {
+          "x": -42,
+          "y": 92,
+          "z": 38
+        },
+        "part": "main",
+        "block": "minecraft:repeater",
+        "beforeValues": {
+          "north.send": 15,
+          "north.lamp": 0,
+          "south.send": 0,
+          "south.lamp": 0,
+          "one": 15,
+          "two": 0,
+          "northLamp": 0,
+          "southLamp": 0
+        },
+        "afterValues": {
+          "north.send": 15,
+          "north.lamp": 0,
+          "south.send": 0,
+          "south.lamp": 0,
+          "one": 15,
+          "two": 0,
+          "northLamp": 0,
+          "southLamp": 0
+        }
+      }
+    }
+  }
+}

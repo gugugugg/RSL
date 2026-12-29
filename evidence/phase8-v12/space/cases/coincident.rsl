@@ -1,0 +1,11 @@
+module verification.rig
+
+structure Plate {
+    self[0,0,0] = mc.stone
+    self[1,0,0] = mc.glass
+}
+machine PulseRack {
+    place Plate() as a at (0,0,0)
+    place Plate() as b at (0,0,0) mirror X
+
+}

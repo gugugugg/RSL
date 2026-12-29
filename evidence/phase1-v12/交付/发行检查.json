@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "kit": {
+    "files": 105,
+    "links": 50,
+    "mod": "rsl-fabric-0.1.0.jar",
+    "version": "0.1.0",
+    "nestedCore": true,
+    "dependencies": [
+      "mods/rsl-fabric-0.1.0.jar",
+      "tools/lib/error_prone_annotations-2.50.0.jar",
+      "tools/lib/gson-2.15.0.jar",
+      "tools/lib/rsl-compiler-0.1.0.jar",
+      "tools/lib/rsl-core-0.1.0.jar",
+      "tools/lib/rsl-sim-0.1.0.jar",
+      "tools/lib/rsl-tools-0.1.0.jar"
+    ]
+  },
+  "projects": [
+    {
+      "name": "lesson.bank",
+      "entry": "lesson.bank.Bank",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "lesson.bank.FirstLane"
+      ],
+      "cells": 32,
+      "candidateId": "candidate-c9dfb412-7276-44f4-8559-9108d88fbf5a",
+      "designId": "design-86f9acf5-0052-3250-849b-b75376aaf75a",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.cascade",
+      "entry": "demo.cascade.Cascade",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.cascade.CascadeTiming"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-d7651662-9f8f-40ea-a405-a9b5255b9f85",
+      "designId": "design-c149d6ad-bfde-3526-a1fe-c74590f12df2",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.crossbar",
+      "entry": "demo.crossbar.Array16",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [],
+      "cells": 1367,
+      "candidateId": "candidate-9f80d05e-916f-4192-bb2b-3fb5e420d89c",
+      "designId": "design-abf87828-440d-328c-80c0-ce0836547474",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.farm",
+      "entry": "demo.farm.SlimeFarm",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [],
+      "cells": 999,
+      "candidateId": "candidate-055e1788-f824-4ba2-a2f8-96e3c4326c34",
+      "designId": "design-b7f1e709-7c1e-37b4-97ae-a3d984750e75",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.implementation",
+      "entry": "demo.implementation.Pair",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.implementation.Isolation",
+        "demo.implementation.Timing"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-1073eebc-a922-4dbb-8e05-aeb440c11b9e",
+      "designId": "design-bcc4ba24-b177-38a4-a4ec-f42d66800a36",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.logic",
+      "entry": "demo.logic.HalfAdder",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.logic.CounterTiming",
+        "demo.logic.Truth"
+      ],
+      "cells": 98,
+      "candidateId": "candidate-afea44a7-c729-490f-a20c-bb26f723189f",
+      "designId": "design-ddc4e3ce-5da1-3287-b083-d9e5f3adf862",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.relay",
+      "entry": "demo.relay.Relay",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [],
+      "cells": 88,
+      "candidateId": "candidate-6468a3c1-b206-4b6e-8bc5-b41fa0c26ae8",
+      "designId": "design-2d3ebb00-8894-3081-b45e-5383751f3924",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.sorter",
+      "entry": "demo.sorter.Sorter",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [],
+      "cells": 36,
+      "candidateId": "candidate-027b3425-7e40-4d42-9960-ab65a2a6730e",
+      "designId": "design-fd8a64ea-ff8a-312b-8c5d-126f33643507",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.space",
+      "entry": "demo.space.SpaceRig",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.space.TrialLoad"
+      ],
+      "cells": 273,
+      "candidateId": "candidate-7aeb39cd-5ea8-43f6-b525-ab5587c3797c",
+      "designId": "design-c4ec5a58-5b9a-3c8e-84b5-fa5c93483e7a",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.twin",
+      "entry": "demo.twin.TwinDelay",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.twin.Timing"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-658dbe12-4d00-48b7-a0b2-2247efae3129",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.validation",
+      "entry": "demo.validation.Rig",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "tests": [
+        "demo.validation.ComponentOnly",
+        "demo.validation.Entity",
+        "demo.validation.EnvironmentOnly",
+        "demo.validation.Inventory",
+        "demo.validation.Measurement",
+        "demo.validation.Ordered",
+        "demo.validation.RedstoneOnly",
+        "demo.validation.ReverseOrder",
+        "demo.validation.StructureOnly",
+        "demo.validation.WrongQuantity"
+      ],
+      "cells": 8,
+      "candidateId": "candidate-3ba53e3e-308e-431d-8c50-a733e0534966",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "status": "STATIC_OK"
+    }
+  ],
+  "samples": [
+    {
+      "candidateId": "candidate-e3434aa6-9d94-4c05-9cca-170af49a3b04",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-efe227f8-085e-4f32-a8c9-dbfc6a5b7e89",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "status": "FAIL",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "source": "b.tail",
+      "samples": 26,
+      "matched": [
+        "cli",
+        "java",
+        "sdk",
+        "mcp"
+      ]
+    },
+    {
+      "candidateId": "candidate-926c971b-99dd-4113-8f13-938cc8320a99",
+      "designId": "design-c43b3a80-e018-3a21-87d3-a4f10e116aa4",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-c0330575-e544-4ca2-a712-2e2b40e1dd53",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "status": "PASS",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "source": "b.tail",
+      "samples": 26,
+      "matched": [
+        "cli",
+        "java",
+        "sdk",
+        "mcp"
+      ]
+    }
+  ],
+  "mcpTools": 33,
+  "unchanged": true
+}

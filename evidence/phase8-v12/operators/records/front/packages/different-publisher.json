@@ -1,0 +1,55 @@
+{
+  "status": "ERROR",
+  "code": "TYPE_MISMATCH",
+  "message": "src/peer.rsl:6:37: TYPE_MISMATCH: 需要 Paint (.rsl/packages/project/alice/paint/1/src/part.rsl:7:1)，得到 Paint (.rsl/packages/project/bob/paint/1/src/part.rsl:7:1)",
+  "diagnostics": [
+    {
+      "code": "TYPE_MISMATCH",
+      "message": "src/peer.rsl:6:37: TYPE_MISMATCH: 需要 Paint (.rsl/packages/project/alice/paint/1/src/part.rsl:7:1)，得到 Paint (.rsl/packages/project/bob/paint/1/src/part.rsl:7:1)",
+      "source": {
+        "file": "src/peer.rsl",
+        "start": 167,
+        "end": 182,
+        "line": 6,
+        "column": 37,
+        "endLine": 6,
+        "endColumn": 52
+      },
+      "stage": "frontend",
+      "responsibility": "source",
+      "basis": "src/peer.rsl:6:37: TYPE_MISMATCH: 需要 Paint (.rsl/packages/project/alice/paint/1/src/part.rsl:7:1)，得到 Paint (.rsl/packages/project/bob/paint/1/src/part.rsl:7:1)"
+    }
+  ],
+  "stopReason": "src/peer.rsl:6:37: TYPE_MISMATCH: 需要 Paint (.rsl/packages/project/alice/paint/1/src/part.rsl:7:1)，得到 Paint (.rsl/packages/project/bob/paint/1/src/part.rsl:7:1)",
+  "unfinished": [
+    {
+      "operation": "design_compile",
+      "action": "read project and profile"
+    }
+  ],
+  "jobId": "job-8d702c7e-9ccf-4562-ab77-698958e7ff0f",
+  "rootJobId": "job-8d702c7e-9ccf-4562-ab77-698958e7ff0f",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 2,
+    "counts": {
+      "PREPARATION": 2
+    },
+    "action": "read project and profile",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999998,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/front-final-state/jobs"
+}

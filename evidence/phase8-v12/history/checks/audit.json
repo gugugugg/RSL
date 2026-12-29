@@ -1,0 +1,1846 @@
+{
+  "histories": {
+    "complete": {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 24,
+          "minimum": 8,
+          "maximum": 8,
+          "firstDelivery": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "unknown": 0
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 24,
+          "minimum": 8,
+          "maximum": 8,
+          "firstDelivery": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 16,
+      "created": 8,
+      "removed": 0,
+      "net": 8,
+      "ending": 24,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": []
+    },
+    "partial": {
+      "status": "INCONCLUSIVE",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 8,
+          "minimum": 0,
+          "maximum": 8,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "unknown": 8
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 8,
+            "maximum": 8
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 8,
+          "minimum": 0,
+          "maximum": 8,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 8
+          },
+          "unknown": 8
+        }
+      ],
+      "checks": [
+        {
+          "status": "INCONCLUSIVE",
+          "clauses": [
+            0
+          ],
+          "reason": "MIXED_HISTORIES"
+        }
+      ],
+      "initial": 16,
+      "created": 8,
+      "removed": 0,
+      "net": 8,
+      "ending": 24,
+      "states": 9,
+      "peakStates": 9,
+      "gaps": []
+    },
+    "joint": {
+      "status": "FAIL",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "unknown": 1
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "unknown": 1
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 2,
+          "minimum": 1,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "INCONCLUSIVE",
+          "clauses": [
+            0
+          ],
+          "reason": "MIXED_HISTORIES"
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "clauses": [
+            1
+          ],
+          "reason": "MIXED_HISTORIES"
+        },
+        {
+          "status": "PASS",
+          "clauses": [
+            2
+          ]
+        },
+        {
+          "status": "FAIL",
+          "clauses": [
+            3,
+            4
+          ]
+        },
+        {
+          "status": "PASS",
+          "clauses": [
+            5
+          ]
+        }
+      ],
+      "initial": 1,
+      "created": 1,
+      "removed": 0,
+      "net": 1,
+      "ending": 2,
+      "states": 2,
+      "peakStates": 2,
+      "gaps": []
+    },
+    "serial": {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 3,
+          "minimum": 2,
+          "maximum": 2,
+          "firstDelivery": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "unknown": 0
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 3,
+          "minimum": 2,
+          "maximum": 2,
+          "firstDelivery": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 1,
+      "created": 2,
+      "removed": 0,
+      "net": 2,
+      "ending": 3,
+      "states": 2,
+      "peakStates": 3,
+      "gaps": []
+    },
+    "singleSample": {
+      "status": "FAIL",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 3,
+          "minimum": 2,
+          "maximum": 2,
+          "firstDelivery": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "unknown": 0
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 3,
+          "minimum": 2,
+          "maximum": 2,
+          "firstDelivery": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "FAIL",
+          "clauses": [
+            0
+          ]
+        },
+        {
+          "status": "PASS",
+          "clauses": [
+            1
+          ],
+          "matchedGt": 2
+        }
+      ],
+      "initial": 1,
+      "created": 2,
+      "removed": 0,
+      "net": 2,
+      "ending": 3,
+      "states": 1,
+      "peakStates": 3,
+      "gaps": []
+    },
+    "contradiction": {
+      "status": "ERROR",
+      "reason": "LOGISTICS_CONTRADICTION",
+      "seq": 3,
+      "gt": 2,
+      "message": "数量、来源或库存与前态矛盾 {\"kind\":\"move\",\"to\":\"A\",\"item\":\"minecraft:nautilus_shell\",\"count\":4,\"from\":\"mix\"}"
+    },
+    "returns": {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 2,
+          "minimum": 1,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "unknown": 0
+        },
+        {
+          "id": "B",
+          "targets": [
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        },
+        {
+          "id": "AB",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "batches": [
+            "tide"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        },
+        {
+          "status": "PASS",
+          "clauses": [
+            1
+          ]
+        },
+        {
+          "status": "PASS",
+          "clauses": [
+            2
+          ]
+        }
+      ],
+      "initial": 0,
+      "created": 1,
+      "removed": 0,
+      "net": 1,
+      "ending": 1,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": []
+    },
+    "cooking": {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A#0"
+          ],
+          "batches": [
+            "ore"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "firstDelivery": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 0,
+      "created": 2,
+      "removed": 1,
+      "net": 1,
+      "ending": 1,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": []
+    },
+    "missingConversion": {
+      "status": "INCONCLUSIVE",
+      "queries": [
+        {
+          "id": "A",
+          "targets": [
+            "A#0"
+          ],
+          "batches": [
+            "ore"
+          ],
+          "cursorSeq": -1,
+          "intake": 1,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "INCONCLUSIVE",
+          "clauses": [
+            0
+          ],
+          "reason": "LOGISTICS_GAP"
+        }
+      ],
+      "initial": 0,
+      "created": 2,
+      "removed": 1,
+      "net": 1,
+      "ending": 1,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": [
+        {
+          "seq": 2,
+          "reason": "CONVERSION_ORIGIN_UNRESOLVED",
+          "input": 1,
+          "output": 1
+        }
+      ]
+    }
+  },
+  "statistics": {
+    "paired": {
+      "status": "INCONCLUSIVE",
+      "planId": "sampling-b7952676-14f8-3bde-8db3-6b35faa7d528",
+      "plan": {
+        "pairs": [
+          {
+            "id": "1",
+            "left": "A1",
+            "right": "B1"
+          },
+          {
+            "id": "2",
+            "left": "A2",
+            "right": "B2"
+          }
+        ],
+        "minimum": 1,
+        "metric": "count",
+        "threshold": {
+          "op": ">",
+          "value": 0
+        }
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "A1",
+          "raw": {
+            "id": "A1",
+            "runId": "lab-A1",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "B1",
+          "raw": {
+            "id": "B1",
+            "runId": "lab-B1",
+            "value": 8
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "A2",
+          "raw": {
+            "id": "A2",
+            "runId": "lab-A2",
+            "value": [
+              0,
+              20
+            ]
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "id": "B2",
+          "raw": {
+            "id": "B2",
+            "runId": "lab-B2",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [
+        {
+          "id": "1",
+          "left": "A1",
+          "right": "B1",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "2",
+          "left": "A2",
+          "right": "B2",
+          "difference": {
+            "minimum": -12.0,
+            "maximum": 8.0
+          }
+        }
+      ],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": -4.0,
+          "maximum": 6.0
+        },
+        "minimum": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "direction": "left - right",
+      "left": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 6.0,
+          "maximum": 16.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 20.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 20.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "right": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 10.0,
+          "maximum": 10.0
+        },
+        "minimum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "median": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "percentile": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      }
+    },
+    "permuted": {
+      "status": "INCONCLUSIVE",
+      "planId": "sampling-b7952676-14f8-3bde-8db3-6b35faa7d528",
+      "plan": {
+        "pairs": [
+          {
+            "id": "1",
+            "left": "A1",
+            "right": "B1"
+          },
+          {
+            "id": "2",
+            "left": "A2",
+            "right": "B2"
+          }
+        ],
+        "minimum": 1,
+        "metric": "count",
+        "threshold": {
+          "op": ">",
+          "value": 0
+        }
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "A1",
+          "raw": {
+            "id": "A1",
+            "runId": "lab-A1",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "B1",
+          "raw": {
+            "id": "B1",
+            "runId": "lab-B1",
+            "value": 8
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "A2",
+          "raw": {
+            "id": "A2",
+            "runId": "lab-A2",
+            "value": [
+              0,
+              20
+            ]
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "id": "B2",
+          "raw": {
+            "id": "B2",
+            "runId": "lab-B2",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [
+        {
+          "id": "1",
+          "left": "A1",
+          "right": "B1",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "2",
+          "left": "A2",
+          "right": "B2",
+          "difference": {
+            "minimum": -12.0,
+            "maximum": 8.0
+          }
+        }
+      ],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": -4.0,
+          "maximum": 6.0
+        },
+        "minimum": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 4.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": -12.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "direction": "left - right",
+      "left": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 6.0,
+          "maximum": 16.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 20.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 20.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 12.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "right": {
+        "n": 2,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 10.0,
+          "maximum": 10.0
+        },
+        "minimum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "median": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "percentile": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      }
+    },
+    "missing": {
+      "status": "INCONCLUSIVE",
+      "planId": "sampling-b7952676-14f8-3bde-8db3-6b35faa7d528",
+      "plan": {
+        "pairs": [
+          {
+            "id": "1",
+            "left": "A1",
+            "right": "B1"
+          },
+          {
+            "id": "2",
+            "left": "A2",
+            "right": "B2"
+          }
+        ],
+        "minimum": 1,
+        "metric": "count",
+        "threshold": {
+          "op": ">",
+          "value": 0
+        }
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 1,
+      "scheduled": 2,
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "A1",
+          "raw": {
+            "id": "A1",
+            "runId": "lab-A1",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "B1",
+          "raw": {
+            "id": "B1",
+            "runId": "lab-B1",
+            "value": 8
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "A2",
+          "raw": {
+            "id": "A2",
+            "runId": "lab-A2",
+            "value": [
+              0,
+              20
+            ]
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "id": "B2",
+          "reason": "MISSING_SAMPLE"
+        }
+      ],
+      "excluded": [],
+      "pairs": [
+        {
+          "id": "1",
+          "left": "A1",
+          "right": "B1",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "2",
+          "left": "A2",
+          "right": "B2",
+          "missing": "MISSING_SAMPLE"
+        }
+      ],
+      "distribution": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "minimum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "median": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "percentile": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "direction": "left - right",
+      "left": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "minimum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "median": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "percentile": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "right": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "minimum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "maximum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p90": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      }
+    },
+    "median": {
+      "planId": "sampling-9fc6be49-9731-37da-85bc-3a0391be7581",
+      "plan": {
+        "frozen": [
+          {
+            "id": "east"
+          },
+          {
+            "id": "west"
+          }
+        ]
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "east",
+          "raw": {
+            "id": "east",
+            "runId": "lab-east",
+            "value": 0
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "id": "west",
+          "raw": {
+            "id": "west",
+            "runId": "lab-west",
+            "value": 20
+          },
+          "measurement": {
+            "minimum": 20.0,
+            "maximum": 20.0
+          }
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 1,
+        "mean": {
+          "minimum": 10.0,
+          "maximum": 10.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "maximum": {
+          "minimum": 20.0,
+          "maximum": 20.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p90": {
+          "minimum": 20.0,
+          "maximum": 20.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "sameRun": {
+      "planId": "sampling-9fc6be49-9731-37da-85bc-3a0391be7581",
+      "plan": {
+        "frozen": [
+          {
+            "id": "east"
+          },
+          {
+            "id": "west"
+          }
+        ]
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 2,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "east",
+          "raw": {
+            "id": "east",
+            "runId": "lab-east",
+            "value": 0
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "id": "west",
+          "raw": {
+            "id": "west",
+            "runId": "lab-west",
+            "value": 20
+          },
+          "measurement": {
+            "minimum": 20.0,
+            "maximum": 20.0
+          }
+        }
+      ],
+      "excluded": [
+        {
+          "sample": {
+            "id": "east",
+            "runId": "lab-east",
+            "value": 0
+          },
+          "reason": "DUPLICATE_RECORD"
+        },
+        {
+          "sample": {
+            "id": "west",
+            "runId": "lab-west",
+            "value": 20
+          },
+          "reason": "DUPLICATE_RECORD"
+        }
+      ],
+      "pairs": [],
+      "distribution": {
+        "n": 2,
+        "zeroSamples": 1,
+        "mean": {
+          "minimum": 10.0,
+          "maximum": 10.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "maximum": {
+          "minimum": 20.0,
+          "maximum": 20.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p90": {
+          "minimum": 20.0,
+          "maximum": 20.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "conflict": {
+      "status": "INCONCLUSIVE",
+      "planId": "sampling-9fc6be49-9731-37da-85bc-3a0391be7581",
+      "plan": {
+        "frozen": [
+          {
+            "id": "east"
+          },
+          {
+            "id": "west"
+          }
+        ]
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 1,
+      "scheduled": 2,
+      "minimum": 2,
+      "samples": [
+        {
+          "id": "east",
+          "raw": {
+            "id": "east",
+            "runId": "lab-east",
+            "value": 0
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "id": "west",
+          "raw": {
+            "id": "west",
+            "runId": "lab-west",
+            "value": 20
+          },
+          "reason": "AMBIGUOUS_SAMPLE"
+        }
+      ],
+      "excluded": [],
+      "pairs": [],
+      "distribution": {
+        "n": 1,
+        "zeroSamples": 1,
+        "mean": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "minimum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "maximum": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "median": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p90": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "percentile": {
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "measurementOnly": true,
+      "kind": "MEASURE"
+    },
+    "predefinedMinimum": {
+      "status": "PASS",
+      "planId": "sampling-c17a0d76-a99f-3019-90b2-17fb65870681",
+      "plan": {
+        "pairs": [
+          {
+            "id": "1",
+            "left": "A1",
+            "right": "B1"
+          },
+          {
+            "id": "2",
+            "left": "A2",
+            "right": "B2"
+          }
+        ],
+        "minimum": 1,
+        "metric": "count",
+        "threshold": {
+          "op": ">",
+          "value": 0
+        },
+        "requireAll": false
+      },
+      "metric": "count",
+      "unit": "count",
+      "valid": 1,
+      "scheduled": 2,
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "A1",
+          "raw": {
+            "id": "A1",
+            "runId": "lab-A1",
+            "value": 12
+          },
+          "measurement": {
+            "minimum": 12.0,
+            "maximum": 12.0
+          }
+        },
+        {
+          "id": "B1",
+          "raw": {
+            "id": "B1",
+            "runId": "lab-B1",
+            "value": 8
+          },
+          "measurement": {
+            "minimum": 8.0,
+            "maximum": 8.0
+          }
+        },
+        {
+          "id": "A2",
+          "raw": {
+            "id": "A2",
+            "runId": "lab-A2",
+            "value": [
+              0,
+              20
+            ]
+          },
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "id": "B2",
+          "reason": "MISSING_SAMPLE"
+        }
+      ],
+      "excluded": [],
+      "pairs": [
+        {
+          "id": "1",
+          "left": "A1",
+          "right": "B1",
+          "difference": {
+            "minimum": 4.0,
+            "maximum": 4.0
+          }
+        },
+        {
+          "id": "2",
+          "left": "A2",
+          "right": "B2",
+          "missing": "MISSING_SAMPLE"
+        }
+      ],
+      "distribution": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "minimum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "maximum": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "median": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p90": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "percentile": {
+          "minimum": 4.0,
+          "maximum": 4.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "direction": "left - right",
+      "left": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "minimum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "maximum": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "median": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "p90": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "percentile": {
+          "minimum": 12.0,
+          "maximum": 12.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      },
+      "right": {
+        "n": 1,
+        "zeroSamples": 0,
+        "mean": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "minimum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "maximum": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "median": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p90": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "percentile": {
+          "minimum": 8.0,
+          "maximum": 8.0
+        },
+        "p": 0.5,
+        "method": "nearest-rank"
+      }
+    }
+  }
+}

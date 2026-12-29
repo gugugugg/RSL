@@ -1,0 +1,8123 @@
+[
+  {
+    "case": "ManualGrid",
+    "candidateId": "candidate-7e383d53-ad5b-4e19-a0af-68cba1eb5558",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "pad": {
+          "at": {
+            "x": 1,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 12,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "bounds": {
+        "min": {
+          "x": 0,
+          "y": 0,
+          "z": -2
+        },
+        "max": {
+          "x": 12,
+          "y": 4,
+          "z": 2
+        }
+      },
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "placements.rsl",
+            "line": 47,
+            "column": 5,
+            "start": 1308,
+            "end": 1337,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 195.0,
+        "materials": 38.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 15.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "manual": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 40,
+              "column": 25,
+              "start": 1063,
+              "end": 1071,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 40,
+              "column": 25,
+              "start": 1063,
+              "end": 1071,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 2,
+            "z": 0
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 40,
+              "column": 25,
+              "start": 1063,
+              "end": 1071,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 3,
+            "z": 0
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 40,
+              "column": 25,
+              "start": 1063,
+              "end": 1071,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 4,
+            "z": 0
+          },
+          "block": "minecraft:stone",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 40,
+              "column": 25,
+              "start": 1063,
+              "end": 1071,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 0,
+            "z": 0
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 41,
+              "column": 5,
+              "start": 1076,
+              "end": 1101,
+              "path": "",
+              "reason": "reserve",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 0
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 41,
+              "column": 5,
+              "start": 1076,
+              "end": 1101,
+              "path": "",
+              "reason": "reserve",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 2,
+            "z": 0
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 41,
+              "column": 5,
+              "start": 1076,
+              "end": 1101,
+              "path": "",
+              "reason": "reserve",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 3,
+            "z": 0
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 41,
+              "column": 5,
+              "start": 1076,
+              "end": 1101,
+              "path": "",
+              "reason": "reserve",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 4,
+            "z": 0
+          },
+          "block": "rsl:reserve",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 41,
+              "column": 5,
+              "start": 1076,
+              "end": 1101,
+              "path": "",
+              "reason": "reserve",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          "block": "minecraft:air",
+          "state": {},
+          "owner": "",
+          "sources": {
+            "block": {
+              "file": "placements.rsl",
+              "line": 42,
+              "column": 5,
+              "start": 1106,
+              "end": 1125,
+              "path": "",
+              "reason": "clear",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 8,
+            "y": 1,
+            "z": 1
+          },
+          "block": "minecraft:piston",
+          "state": {
+            "facing": "north",
+            "extended": "false"
+          },
+          "owner": "",
+          "sources": {
+            "facing": {
+              "file": "placements.rsl",
+              "line": 43,
+              "column": 56,
+              "start": 1181,
+              "end": 1188,
+              "path": "",
+              "reason": "facing",
+              "chain": [
+                ""
+              ]
+            },
+            "block": {
+              "file": "placements.rsl",
+              "line": 43,
+              "column": 21,
+              "start": 1146,
+              "end": 1189,
+              "path": "",
+              "reason": "assign",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "pad": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 1,
+            "y": 0,
+            "z": 2
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 48,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 30,
+          "CANDIDATE": 1,
+          "PLACEMENT": 16
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 48,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 30,
+          "CANDIDATE": 1,
+          "PLACEMENT": 16
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Upright",
+    "candidateId": "candidate-74689dc6-5833-4b47-b56a-f836f6ad7269",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {},
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "sled": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {},
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [],
+      "timing": {},
+      "estimates": {
+        "volume": 2.0,
+        "materials": 0.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 0.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "sled": {
+          "xAxis": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 2,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 1,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 2,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 1,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Relative",
+    "candidateId": "candidate-34f5b333-4565-4fa2-b5c1-a5fe6c19360a",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 2,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 2,
+            "y": 0,
+            "z": 8
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-Z",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 5
+          },
+          "face": "+Z",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 8
+          },
+          "face": "-Z",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 11
+          },
+          "face": "+Z",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [
+        {
+          "from": "src",
+          "to": "dst",
+          "limitGt": 20
+        }
+      ],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "placements.rsl",
+            "line": 53,
+            "column": 5,
+            "start": 1479,
+            "end": 1513,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 20.0,
+        "materials": 20.0,
+        "repeaters": 4.0,
+        "delay": 16.0,
+        "latency": 16.0,
+        "wire": 6.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 8
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Mirrored",
+    "candidateId": "candidate-02e61ae6-da6e-423a-aeb0-b0fe6410ca07",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 11,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": -4,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": -7,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "placements.rsl",
+            "line": 62,
+            "column": 5,
+            "start": 1769,
+            "end": 1803,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 11,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 22.0,
+        "materials": 22.0,
+        "repeaters": 4.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 7.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": -4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 10,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 5,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 10,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 5,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Docked",
+    "candidateId": "candidate-267905be-e61b-4d18-810f-4426633387b4",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 2,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 2,
+            "y": 0,
+            "z": 6
+          },
+          "yaw": 90,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-Z",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 5
+          },
+          "face": "+Z",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 6
+          },
+          "face": "-Z",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 9
+          },
+          "face": "+Z",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [
+        {
+          "from": "src",
+          "to": "dst",
+          "limitGt": 20
+        }
+      ],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "placements.rsl",
+            "line": 69,
+            "column": 5,
+            "start": 1932,
+            "end": 2001,
+            "path": "",
+            "reason": "dock",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 16.0,
+        "materials": 16.0,
+        "repeaters": 4.0,
+        "delay": 16.0,
+        "latency": 16.0,
+        "wire": 4.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 6
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 3,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 2,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 3,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 2,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Where",
+    "candidateId": "candidate-90edd2b8-7b29-4aa9-a1dd-fc241a4a2ad5",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 13,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 5,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 8,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "dst": "right.dst"
+      },
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "placements.rsl",
+            "line": 78,
+            "column": 5,
+            "start": 2244,
+            "end": 2278,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 13,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 18.0,
+        "materials": 18.0,
+        "repeaters": 4.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 5.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "WEIGHTED",
+      "objectives": {
+        "materials": 3.0,
+        "volume": 1.0
+      },
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 5,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "scales": {
+        "materials": 12.0,
+        "volume": 24.0
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 8,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 3,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "ranking": [
+        {
+          "candidateId": "candidate-4c327309-09a3-4a56-8e1b-69431622f1c5",
+          "estimates": {
+            "volume": 18.0,
+            "materials": 18.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 5.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-1d3e25d8-b372-4b39-963e-e5b6144f2305",
+          "estimates": {
+            "volume": 20.0,
+            "materials": 20.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 6.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        }
+      ],
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 18,
+        "counts": {
+          "EXPANSION": 7,
+          "WIDEN": 3,
+          "ITERATION": 2,
+          "BACKTRACK": 3,
+          "PLACEMENT": 5,
+          "CANDIDATE": 2
+        },
+        "action": "backtrack left",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 2
+    }
+  },
+  {
+    "case": "Tradeoffs",
+    "candidateId": "candidate-c8f3cb6b-2c33-4a8d-82d6-b2083dfd415c",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 9,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "placements.rsl",
+            "line": 89,
+            "column": 5,
+            "start": 2572,
+            "end": 2606,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 20.0,
+        "materials": 20.0,
+        "repeaters": 4.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 6.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PARETO",
+      "objectives": {
+        "materials": 1.0,
+        "volume": 1.0
+      },
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "maximize": [
+        "volume"
+      ],
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "ranking": [
+        {
+          "candidateId": "candidate-ac059d5f-df43-475b-aed5-25c4641bdfbf",
+          "estimates": {
+            "volume": 20.0,
+            "materials": 20.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 6.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-62b8fb7a-eba7-420a-badd-725b43bafbb2",
+          "estimates": {
+            "volume": 16.0,
+            "materials": 16.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 4.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-9080b4da-81bc-4c38-8d83-af415d5a2d20",
+          "estimates": {
+            "volume": 18.0,
+            "materials": 18.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 5.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-48944903-96d1-4cdb-8448-c28c0a74183f",
+          "estimates": {
+            "volume": 22.0,
+            "materials": 22.0,
+            "repeaters": 4.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 7.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 7,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        }
+      ],
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 29,
+        "counts": {
+          "EXPANSION": 12,
+          "WIDEN": 4,
+          "ITERATION": 4,
+          "BACKTRACK": 5,
+          "PLACEMENT": 8,
+          "CANDIDATE": 4
+        },
+        "action": "backtrack left",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 4
+    }
+  },
+  {
+    "case": "Priority",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 89,
+      "counts": {
+        "EXPANSION": 52,
+        "WIDEN": 9,
+        "ITERATION": 9,
+        "BACKTRACK": 10,
+        "PLACEMENT": 18,
+        "CANDIDATE": 9
+      },
+      "action": "backtrack left",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "Priority",
+    "candidateId": "candidate-3dbfb7d3-9743-4c34-8c30-22d16316b8f4",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 7,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [
+        {
+          "from": "src",
+          "to": "dst",
+          "limitGt": 20
+        }
+      ],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "left.dst",
+              "right.src"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 16.0,
+        "materials": 16.0,
+        "repeaters": 4.0,
+        "delay": 16.0,
+        "latency": 16.0,
+        "wire": 4.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {
+        "volume": 1.0,
+        "materials": 1.0
+      },
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 11,
+        "counts": {
+          "EXPANSION": 4,
+          "WIDEN": 2,
+          "ITERATION": 2,
+          "BACKTRACK": 1,
+          "PLACEMENT": 4,
+          "CANDIDATE": 2
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "ranking": [
+        {
+          "candidateId": "candidate-3dbfb7d3-9743-4c34-8c30-22d16316b8f4",
+          "estimates": {
+            "volume": 16.0,
+            "materials": 16.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 4.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-7832e69d-4076-4a7c-9c9a-9191a967ca4f",
+          "estimates": {
+            "volume": 18.0,
+            "materials": 18.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 5.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-d9951759-c4b3-4fe5-b735-48fe8b8288c6",
+          "estimates": {
+            "volume": 20.0,
+            "materials": 20.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 6.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-e1b0e0d3-88b8-4452-8dcd-d18ca07fe4f0",
+          "estimates": {
+            "volume": 22.0,
+            "materials": 22.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 7.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 7,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-dd51b3b3-dbef-4115-ab98-c11141f27abc",
+          "estimates": {
+            "volume": 24.0,
+            "materials": 24.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 8.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 8,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-6ac2e470-d123-4410-86b9-851eb5e7ec77",
+          "estimates": {
+            "volume": 26.0,
+            "materials": 26.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 9.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 9,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-a45d0ea0-d2ba-470f-b42d-cc367dde6412",
+          "estimates": {
+            "volume": 28.0,
+            "materials": 28.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 10.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 10,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-fb85b0bd-ca73-49a3-9cef-ad0b5cf8eb58",
+          "estimates": {
+            "volume": 30.0,
+            "materials": 30.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 11.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 11,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-8f978309-1cc9-4a89-bc5a-f99cf1e038ce",
+          "estimates": {
+            "volume": 32.0,
+            "materials": 32.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 12.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 12,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        }
+      ],
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 89,
+        "counts": {
+          "EXPANSION": 52,
+          "WIDEN": 9,
+          "ITERATION": 9,
+          "BACKTRACK": 10,
+          "PLACEMENT": 18,
+          "CANDIDATE": 9
+        },
+        "action": "backtrack left",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 9
+    }
+  },
+  {
+    "case": "FixedSix",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 9,
+      "counts": {
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "EXPANSION": 4,
+        "CANDIDATE": 1,
+        "PLACEMENT": 3
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "FixedSix",
+    "candidateId": "candidate-a74820af-7f93-440c-83c3-96161dc0ff97",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 9,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "left.dst",
+              "right.src"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 20.0,
+        "materials": 20.0,
+        "repeaters": 4.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 6.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "AnchorTwelveUnderFourteen",
+    "status": "NO_SOLUTION",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 5,
+      "counts": {
+        "WIDEN": 1,
+        "PLACEMENT": 2,
+        "BACKTRACK": 2
+      },
+      "action": "backtrack left",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "right requires 0,0,0..15,1,0 outside 0,0,0..14,2,0"
+    ]
+  },
+  {
+    "case": "RetryImplementation",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 16,
+      "counts": {
+        "EXPANSION": 9,
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "BACKTRACK": 1,
+        "PLACEMENT": 4,
+        "CANDIDATE": 1
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "rx requires 0,0,0..11,1,0 outside 0,0,0..8,1,0"
+    ]
+  },
+  {
+    "case": "RetryImplementation",
+    "candidateId": "candidate-85c32b14-ad04-447a-b7aa-a1251209af66",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 7,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 8,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 1
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 8,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "bounds": {
+        "min": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "max": {
+          "x": 8,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 7,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 18.0,
+        "materials": 18.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 9.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 8,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 16,
+        "counts": {
+          "EXPANSION": 9,
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "BACKTRACK": 1,
+          "PLACEMENT": 4,
+          "CANDIDATE": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 16,
+        "counts": {
+          "EXPANSION": 9,
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "BACKTRACK": 1,
+          "PLACEMENT": 4,
+          "CANDIDATE": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "SiteFacts",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 39,
+      "counts": {
+        "EXPANSION": 22,
+        "WIDEN": 5,
+        "ITERATION": 2,
+        "BACKTRACK": 5,
+        "PLACEMENT": 7,
+        "CANDIDATE": 2
+      },
+      "action": "backtrack tx",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "Site unloaded violates loaded=true",
+      "Site occupied occupied at 0,0,0"
+    ]
+  },
+  {
+    "case": "SiteFacts",
+    "candidateId": "candidate-6e22a38b-8a58-4675-97ec-213db7c24f9f",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "clear",
+      "facts": {
+        "loaded": true
+      },
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 22.0,
+        "materials": 22.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 11.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {
+        "volume": 1.0
+      },
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 19,
+        "counts": {
+          "EXPANSION": 11,
+          "WIDEN": 3,
+          "ITERATION": 1,
+          "BACKTRACK": 1,
+          "PLACEMENT": 4,
+          "CANDIDATE": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "ranking": [
+        {
+          "candidateId": "candidate-6e22a38b-8a58-4675-97ec-213db7c24f9f",
+          "estimates": {
+            "volume": 22.0,
+            "materials": 22.0,
+            "repeaters": 0.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 11.0
+          },
+          "site": "clear",
+          "placements": {
+            "tx": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "rx": {
+              "at": {
+                "x": 10,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-3c337b6e-b3f3-4f9a-bf57-649ce424338b",
+          "estimates": {
+            "volume": 22.0,
+            "materials": 22.0,
+            "repeaters": 0.0,
+            "delay": 0.0,
+            "latency": 0.0,
+            "wire": 11.0
+          },
+          "site": "unknown",
+          "placements": {
+            "tx": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "rx": {
+              "at": {
+                "x": 10,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        }
+      ],
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 39,
+        "counts": {
+          "EXPANSION": 22,
+          "WIDEN": 5,
+          "ITERATION": 2,
+          "BACKTRACK": 5,
+          "PLACEMENT": 7,
+          "CANDIDATE": 2
+        },
+        "action": "backtrack tx",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 2
+    }
+  },
+  {
+    "case": "UnknownSite",
+    "candidateId": "candidate-3c337b6e-b3f3-4f9a-bf57-649ce424338b",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "site.loaded",
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "unknown",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 22.0,
+        "materials": 22.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 11.0
+      },
+      "measurements": {},
+      "unknown": [
+        "site.loaded",
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {
+        "volume": 1.0
+      },
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 37,
+        "counts": {
+          "EXPANSION": 22,
+          "WIDEN": 5,
+          "ITERATION": 2,
+          "BACKTRACK": 3,
+          "PLACEMENT": 7,
+          "CANDIDATE": 2
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 39,
+        "counts": {
+          "EXPANSION": 22,
+          "WIDEN": 5,
+          "ITERATION": 2,
+          "BACKTRACK": 5,
+          "PLACEMENT": 7,
+          "CANDIDATE": 2
+        },
+        "action": "backtrack tx",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 2
+    }
+  },
+  {
+    "case": "Media",
+    "candidateId": "candidate-c8117b29-b2c3-44b3-a4c2-e931ecba6bce",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.cargo": {
+          "driver": "tx.cargo",
+          "implementation": "hopper",
+          "pieces": 4,
+          "conditions": [
+            "pullable inventory and compatible item slots",
+            "hoppers unlocked and receiver has capacity",
+            "measure transfer rate and filtering"
+          ]
+        },
+        "rx.cart": {
+          "driver": "tx.cart",
+          "implementation": "rail",
+          "pieces": 9,
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "continuous endpoint rails and propulsion"
+          ]
+        },
+        "rx.passage": {
+          "driver": "tx.passage",
+          "implementation": "passage",
+          "pieces": 9,
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "entity movement and endpoint clearance"
+          ]
+        },
+        "rx.stream": {
+          "driver": "tx.stream",
+          "implementation": "water-channel",
+          "pieces": 12,
+          "conditions": [
+            "water persists in this dimension",
+            "measure fluid updates, inlet containment and outlet flow"
+          ]
+        },
+        "rx.push": {
+          "driver": "tx.push",
+          "implementation": "piston-push",
+          "pieces": 4,
+          "conditions": [
+            "one-block stroke",
+            "measure push limit, payload mobility and actuation"
+          ]
+        },
+        "rx.opening": {
+          "driver": "tx.opening",
+          "implementation": "aligned-space",
+          "estimatedGt": 0,
+          "pieces": 3,
+          "conditions": []
+        }
+      },
+      "unknown": [
+        "rx.cargo pullable inventory and compatible item slots",
+        "rx.cargo hoppers unlocked and receiver has capacity",
+        "rx.cargo measure transfer rate and filtering",
+        "rx.cart entity fits a one-wide two-high passage",
+        "rx.cart continuous endpoint rails and propulsion",
+        "rx.passage entity fits a one-wide two-high passage",
+        "rx.passage entity movement and endpoint clearance",
+        "rx.stream water persists in this dimension",
+        "rx.stream measure fluid updates, inlet containment and outlet flow",
+        "rx.push one-block stroke",
+        "rx.push measure push limit, payload mobility and actuation"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 5,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.cargo": {
+          "name": "tx.cargo",
+          "direction": "output",
+          "type": "Item",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          },
+          "face": "-Y",
+          "owner": "tx"
+        },
+        "tx.cart": {
+          "name": "tx.cart",
+          "direction": "output",
+          "type": "Entity",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "tx.passage": {
+          "name": "tx.passage",
+          "direction": "output",
+          "type": "Entity",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 4
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "tx.stream": {
+          "name": "tx.stream",
+          "direction": "output",
+          "type": "Fluid",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 7
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "tx.push": {
+          "name": "tx.push",
+          "direction": "output",
+          "type": "Mechanical",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 9
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "tx.opening": {
+          "name": "tx.opening",
+          "direction": "output",
+          "type": "Space",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 11
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.cargo": {
+          "name": "rx.cargo",
+          "direction": "input",
+          "type": "Item",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx.cart": {
+          "name": "rx.cart",
+          "direction": "input",
+          "type": "Entity",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx.passage": {
+          "name": "rx.passage",
+          "direction": "input",
+          "type": "Entity",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 4
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx.stream": {
+          "name": "rx.stream",
+          "direction": "input",
+          "type": "Fluid",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 7
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx.push": {
+          "name": "rx.push",
+          "direction": "input",
+          "type": "Mechanical",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 9
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx.opening": {
+          "name": "rx.opening",
+          "direction": "input",
+          "type": "Space",
+          "part": "main",
+          "pos": {
+            "x": 5,
+            "y": 1,
+            "z": 11
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.cargo",
+          "to": "rx.cargo",
+          "source": {
+            "file": "media.rsl",
+            "line": 50,
+            "column": 5,
+            "start": 1612,
+            "end": 1645,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.cart",
+          "to": "rx.cart",
+          "source": {
+            "file": "media.rsl",
+            "line": 51,
+            "column": 5,
+            "start": 1650,
+            "end": 1687,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.passage",
+          "to": "rx.passage",
+          "source": {
+            "file": "media.rsl",
+            "line": 52,
+            "column": 5,
+            "start": 1692,
+            "end": 1729,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.stream",
+          "to": "rx.stream",
+          "source": {
+            "file": "media.rsl",
+            "line": 53,
+            "column": 5,
+            "start": 1734,
+            "end": 1769,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.push",
+          "to": "rx.push",
+          "source": {
+            "file": "media.rsl",
+            "line": 54,
+            "column": 5,
+            "start": 1774,
+            "end": 1805,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.opening",
+          "to": "rx.opening",
+          "source": {
+            "file": "media.rsl",
+            "line": 55,
+            "column": 5,
+            "start": 1810,
+            "end": 1847,
+            "path": "",
+            "reason": "connect",
+            "chain": [
+              ""
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.cargo": {
+          "driver": "tx.cargo",
+          "implementation": "hopper",
+          "pieces": 4,
+          "conditions": [
+            "pullable inventory and compatible item slots",
+            "hoppers unlocked and receiver has capacity",
+            "measure transfer rate and filtering"
+          ]
+        },
+        "rx.cart": {
+          "driver": "tx.cart",
+          "implementation": "rail",
+          "pieces": 9,
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "continuous endpoint rails and propulsion"
+          ]
+        },
+        "rx.passage": {
+          "driver": "tx.passage",
+          "implementation": "passage",
+          "pieces": 9,
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "entity movement and endpoint clearance"
+          ]
+        },
+        "rx.stream": {
+          "driver": "tx.stream",
+          "implementation": "water-channel",
+          "pieces": 12,
+          "conditions": [
+            "water persists in this dimension",
+            "measure fluid updates, inlet containment and outlet flow"
+          ]
+        },
+        "rx.push": {
+          "driver": "tx.push",
+          "implementation": "piston-push",
+          "pieces": 4,
+          "conditions": [
+            "one-block stroke",
+            "measure push limit, payload mobility and actuation"
+          ]
+        },
+        "rx.opening": {
+          "driver": "tx.opening",
+          "implementation": "aligned-space",
+          "estimatedGt": 0,
+          "pieces": 3,
+          "conditions": []
+        }
+      },
+      "estimates": {
+        "volume": 252.0,
+        "materials": 47.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 0.0
+      },
+      "measurements": {},
+      "unknown": [
+        "rx.cargo pullable inventory and compatible item slots",
+        "rx.cargo hoppers unlocked and receiver has capacity",
+        "rx.cargo measure transfer rate and filtering",
+        "rx.cart entity fits a one-wide two-high passage",
+        "rx.cart continuous endpoint rails and propulsion",
+        "rx.passage entity fits a one-wide two-high passage",
+        "rx.passage entity movement and endpoint clearance",
+        "rx.stream water persists in this dimension",
+        "rx.stream measure fluid updates, inlet containment and outlet flow",
+        "rx.push one-block stroke",
+        "rx.push measure push limit, payload mobility and actuation"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "media": {
+        "rx.cargo": {
+          "implementation": "hopper",
+          "pieces": [
+            {
+              "pos": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "block": "minecraft:hopper",
+              "state": {
+                "facing": "east",
+                "enabled": "true"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              },
+              "block": "minecraft:hopper",
+              "state": {
+                "facing": "east",
+                "enabled": "true"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "block": "minecraft:hopper",
+              "state": {
+                "facing": "east",
+                "enabled": "true"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 0
+              },
+              "block": "minecraft:hopper",
+              "state": {
+                "facing": "east",
+                "enabled": "true"
+              },
+              "role": "MATERIAL"
+            }
+          ],
+          "conditions": [
+            "pullable inventory and compatible item slots",
+            "hoppers unlocked and receiver has capacity",
+            "measure transfer rate and filtering"
+          ],
+          "redstoneTree": false
+        },
+        "rx.cart": {
+          "implementation": "rail",
+          "pieces": [
+            {
+              "pos": {
+                "x": 2,
+                "y": 0,
+                "z": 2
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 2
+              },
+              "block": "minecraft:rail",
+              "state": {
+                "waterlogged": "false",
+                "shape": "east_west"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 2,
+                "z": 2
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 0,
+                "z": 2
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "block": "minecraft:rail",
+              "state": {
+                "waterlogged": "false",
+                "shape": "east_west"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 2,
+                "z": 2
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 0,
+                "z": 2
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "block": "minecraft:rail",
+              "state": {
+                "waterlogged": "false",
+                "shape": "east_west"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 2,
+                "z": 2
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            }
+          ],
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "continuous endpoint rails and propulsion"
+          ],
+          "redstoneTree": false
+        },
+        "rx.passage": {
+          "implementation": "passage",
+          "pieces": [
+            {
+              "pos": {
+                "x": 2,
+                "y": 0,
+                "z": 4
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 2,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 0,
+                "z": 4
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 2,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 0,
+                "z": 4
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 2,
+                "z": 4
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            }
+          ],
+          "conditions": [
+            "entity fits a one-wide two-high passage",
+            "entity movement and endpoint clearance"
+          ],
+          "redstoneTree": false
+        },
+        "rx.stream": {
+          "implementation": "water-channel",
+          "pieces": [
+            {
+              "pos": {
+                "x": 2,
+                "y": 0,
+                "z": 7
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 8
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 6
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 7
+              },
+              "block": "minecraft:water",
+              "state": {
+                "level": "1"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 0,
+                "z": 7
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 8
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 6
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 7
+              },
+              "block": "minecraft:water",
+              "state": {
+                "level": "2"
+              },
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 0,
+                "z": 7
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 8
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 6
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "SUPPORT"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 7
+              },
+              "block": "minecraft:water",
+              "state": {
+                "level": "3"
+              },
+              "role": "MATERIAL"
+            }
+          ],
+          "conditions": [
+            "water persists in this dimension",
+            "measure fluid updates, inlet containment and outlet flow"
+          ],
+          "redstoneTree": false
+        },
+        "rx.push": {
+          "implementation": "piston-push",
+          "pieces": [
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 9
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 9
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 9
+              },
+              "block": "minecraft:stone",
+              "state": {},
+              "role": "MATERIAL"
+            },
+            {
+              "pos": {
+                "x": 6,
+                "y": 1,
+                "z": 9
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            }
+          ],
+          "conditions": [
+            "one-block stroke",
+            "measure push limit, payload mobility and actuation"
+          ],
+          "redstoneTree": false
+        },
+        "rx.opening": {
+          "implementation": "aligned-space",
+          "pieces": [
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 11
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 11
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 4,
+                "y": 1,
+                "z": 11
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            }
+          ],
+          "conditions": [],
+          "estimatedGt": 0,
+          "redstoneTree": false
+        }
+      },
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 5,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 63,
+        "counts": {
+          "WIDEN": 1,
+          "ITERATION": 1,
+          "EXPANSION": 19,
+          "CANDIDATE": 1,
+          "PLACEMENT": 43
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 63,
+        "counts": {
+          "WIDEN": 1,
+          "ITERATION": 1,
+          "EXPANSION": 19,
+          "CANDIDATE": 1,
+          "PLACEMENT": 43
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Unregistered",
+    "status": "NO_SOLUTION",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 5,
+      "counts": {
+        "WIDEN": 1,
+        "BACKTRACK": 2,
+        "PLACEMENT": 2,
+        "ITERATION": 1
+      },
+      "action": "backtrack a",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "a.pin -> b.pin: No connector registered for InspectionLink on a.pin -> b.pin"
+    ]
+  },
+  {
+    "case": "Registered",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 5,
+      "counts": {
+        "WIDEN": 1,
+        "CANDIDATE": 1,
+        "PLACEMENT": 4,
+        "ITERATION": 1
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "Registered",
+    "candidateId": "candidate-03ef56a2-6fc3-4ecc-bd4d-d8899313d531",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "b.pin": {
+          "driver": "a.pin",
+          "implementation": "inspection-gap",
+          "estimatedGt": 0,
+          "pieces": 2,
+          "conditions": [
+            "check optical alignment after installation"
+          ]
+        }
+      },
+      "unknown": [
+        "b.pin check optical alignment after installation"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "a": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "b": {
+          "at": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "a.pin": {
+          "name": "a.pin",
+          "direction": "output",
+          "type": "Inspection",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "a"
+        },
+        "b.pin": {
+          "name": "b.pin",
+          "direction": "input",
+          "type": "Inspection",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "b"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "a.pin",
+          "to": "b.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "a.pin",
+              "b.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "b.pin": {
+          "driver": "a.pin",
+          "implementation": "inspection-gap",
+          "estimatedGt": 0,
+          "pieces": 2,
+          "conditions": [
+            "check optical alignment after installation"
+          ]
+        }
+      },
+      "estimates": {
+        "volume": 8.0,
+        "materials": 2.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 0.0
+      },
+      "measurements": {},
+      "unknown": [
+        "b.pin check optical alignment after installation"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "media": {
+        "b.pin": {
+          "implementation": "inspection-gap",
+          "pieces": [
+            {
+              "pos": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            },
+            {
+              "pos": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              },
+              "block": "rsl:reserve",
+              "state": {},
+              "role": "CLEARANCE"
+            }
+          ],
+          "conditions": [
+            "check optical alignment after installation"
+          ],
+          "estimatedGt": 0,
+          "redstoneTree": false
+        }
+      },
+      "transforms": {
+        "a": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "b": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 5,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 4,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 5,
+        "counts": {
+          "WIDEN": 1,
+          "CANDIDATE": 1,
+          "PLACEMENT": 4,
+          "ITERATION": 1
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "NoCandidate",
+    "status": "BUDGET_EXHAUSTED",
+    "work": {
+      "limits": {
+        "work": 5,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 5,
+      "counts": {
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "PLACEMENT": 3
+      },
+      "action": "expand tx.pin",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "CancelledWithCandidate",
+    "status": "CANCELLED",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 9,
+      "counts": {
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "EXPANSION": 4,
+        "CANDIDATE": 1,
+        "PLACEMENT": 3
+      },
+      "action": "backtrack right",
+      "cancelled": true
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "CancelledWithCandidate",
+    "candidateId": "candidate-36ad8a7b-42f5-4f15-b2dc-efce56bb84f1",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 9,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [
+        {
+          "from": "src",
+          "to": "dst",
+          "limitGt": 20
+        }
+      ],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "left.dst",
+              "right.src"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 12,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 20.0,
+        "materials": 20.0,
+        "repeaters": 4.0,
+        "delay": 16.0,
+        "latency": 16.0,
+        "wire": 6.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {
+        "volume": 1.0,
+        "materials": 1.0
+      },
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": true
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 9,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 4,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "backtrack right",
+        "cancelled": true
+      },
+      "outcome": "CANCELLED",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "CandidateLimit",
+    "status": "BUDGET_EXHAUSTED",
+    "work": {
+      "limits": {
+        "work": 10000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 2,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 18,
+      "counts": {
+        "EXPANSION": 7,
+        "WIDEN": 3,
+        "ITERATION": 3,
+        "BACKTRACK": 2,
+        "PLACEMENT": 6,
+        "CANDIDATE": 2
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "CandidateLimit",
+    "candidateId": "candidate-fd4e17d7-b11f-473f-9084-1f3380124a67",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "unknown": []
+    },
+    "layout": {
+      "placements": {
+        "left": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "right": {
+          "at": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "left.src": {
+          "name": "left.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "left"
+        },
+        "left.dst": {
+          "name": "left.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "left"
+        },
+        "right.src": {
+          "name": "right.src",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "right"
+        },
+        "right.dst": {
+          "name": "right.dst",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 7,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "right"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {
+        "src": "left.src",
+        "dst": "right.dst"
+      },
+      "latencies": [
+        {
+          "from": "src",
+          "to": "dst",
+          "limitGt": 20
+        }
+      ],
+      "reserved": [],
+      "links": [
+        {
+          "from": "left.dst",
+          "to": "right.src",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "left.dst",
+              "right.src"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "right.src": {
+          "driver": "left.dst",
+          "gt": 0,
+          "power": 14,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "src->dst": {
+          "gt": 16,
+          "latestGt": 20,
+          "power": 15
+        }
+      },
+      "estimates": {
+        "volume": 16.0,
+        "materials": 16.0,
+        "repeaters": 4.0,
+        "delay": 16.0,
+        "latency": 16.0,
+        "wire": 4.0
+      },
+      "measurements": {},
+      "unknown": [],
+      "priority": "PRIORITY",
+      "objectives": {
+        "volume": 1.0,
+        "materials": 1.0
+      },
+      "transforms": {
+        "left": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "right": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 10000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 2,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 11,
+        "counts": {
+          "EXPANSION": 4,
+          "WIDEN": 2,
+          "ITERATION": 2,
+          "BACKTRACK": 1,
+          "PLACEMENT": 4,
+          "CANDIDATE": 2
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "ranking": [
+        {
+          "candidateId": "candidate-fd4e17d7-b11f-473f-9084-1f3380124a67",
+          "estimates": {
+            "volume": 16.0,
+            "materials": 16.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 4.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        },
+        {
+          "candidateId": "candidate-0bf49f54-0fc0-4d49-b59b-a94822ea38eb",
+          "estimates": {
+            "volume": 20.0,
+            "materials": 20.0,
+            "repeaters": 4.0,
+            "delay": 16.0,
+            "latency": 16.0,
+            "wire": 6.0
+          },
+          "site": "local",
+          "placements": {
+            "left": {
+              "at": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            },
+            "right": {
+              "at": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+              },
+              "yaw": 0,
+              "implementation": 0
+            }
+          }
+        }
+      ],
+      "work": {
+        "limits": {
+          "work": 10000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 2,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 18,
+        "counts": {
+          "EXPANSION": 7,
+          "WIDEN": 3,
+          "ITERATION": 3,
+          "BACKTRACK": 2,
+          "PLACEMENT": 6,
+          "CANDIDATE": 2
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "BUDGET_EXHAUSTED",
+      "physicalCandidates": 2
+    }
+  },
+  {
+    "case": "BeforePause",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 500,
+        "deadlineEpochMs": 0,
+        "expansions": 100,
+        "candidates": 5,
+        "iterations": 10,
+        "simulationTicks": 64,
+        "modelUnits": 20
+      },
+      "used": 16,
+      "counts": {
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "EXPANSION": 11,
+        "CANDIDATE": 1,
+        "PLACEMENT": 3
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "BeforePause",
+    "candidateId": "candidate-2a3aba09-d8c0-472d-988c-faacd6775084",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 22.0,
+        "materials": 22.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 11.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 500,
+          "deadlineEpochMs": 0,
+          "expansions": 100,
+          "candidates": 5,
+          "iterations": 10,
+          "simulationTicks": 64,
+          "modelUnits": 20
+        },
+        "used": 16,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 11,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 500,
+          "deadlineEpochMs": 0,
+          "expansions": 100,
+          "candidates": 5,
+          "iterations": 10,
+          "simulationTicks": 64,
+          "modelUnits": 20
+        },
+        "used": 16,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 11,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "AfterResume",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 500,
+        "deadlineEpochMs": 0,
+        "expansions": 100,
+        "candidates": 5,
+        "iterations": 10,
+        "simulationTicks": 64,
+        "modelUnits": 20
+      },
+      "used": 93,
+      "counts": {
+        "EXPANSION": 31,
+        "MODEL": 12,
+        "SIMULATION": 40,
+        "CANDIDATE": 2,
+        "ITERATION": 2,
+        "PLACEMENT": 6,
+        "WIDEN": 4
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "AfterResume",
+    "candidateId": "candidate-9be9900a-c086-4fc0-a1e8-5cbc12fdf836",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 2,
+          "power": 11,
+          "minimumPulseGt": 2,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 20,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 2,
+          "power": 11,
+          "minimumPulseGt": 2,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 42.0,
+        "materials": 42.0,
+        "repeaters": 1.0,
+        "delay": 2.0,
+        "latency": 2.0,
+        "wire": 20.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 500,
+          "deadlineEpochMs": 0,
+          "expansions": 100,
+          "candidates": 5,
+          "iterations": 10,
+          "simulationTicks": 64,
+          "modelUnits": 20
+        },
+        "used": 93,
+        "counts": {
+          "EXPANSION": 31,
+          "MODEL": 12,
+          "SIMULATION": 40,
+          "CANDIDATE": 2,
+          "ITERATION": 2,
+          "PLACEMENT": 6,
+          "WIDEN": 4
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 500,
+          "deadlineEpochMs": 0,
+          "expansions": 100,
+          "candidates": 5,
+          "iterations": 10,
+          "simulationTicks": 64,
+          "modelUnits": 20
+        },
+        "used": 93,
+        "counts": {
+          "EXPANSION": 31,
+          "MODEL": 12,
+          "SIMULATION": 40,
+          "CANDIDATE": 2,
+          "ITERATION": 2,
+          "PLACEMENT": 6,
+          "WIDEN": 4
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "NoSolution",
+    "status": "NO_SOLUTION",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 5,
+      "counts": {
+        "WIDEN": 1,
+        "BACKTRACK": 2,
+        "PLACEMENT": 2,
+        "ITERATION": 1
+      },
+      "action": "backtrack tx",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "rx.pin needs at least 2gt, deadline 0gt"
+    ]
+  },
+  {
+    "case": "Stalled",
+    "status": "SEARCH_STALLED",
+    "work": {
+      "limits": {
+        "work": 10000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 108,
+      "counts": {
+        "BACKTRACK": 2,
+        "WIDEN": 3,
+        "EXPANSION": 96,
+        "ITERATION": 1,
+        "PLACEMENT": 7
+      },
+      "action": "backtrack tx",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "No clear timed route tx.pin -> rx.pin"
+    ]
+  },
+  {
+    "case": "Fanout",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 26,
+      "counts": {
+        "WIDEN": 3,
+        "ITERATION": 1,
+        "EXPANSION": 18,
+        "CANDIDATE": 1,
+        "PLACEMENT": 5
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "Fanout",
+    "candidateId": "candidate-6e04cef8-0c0e-490b-91ca-7a81c931f6c2",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 2,
+          "skewGt": 0
+        },
+        "rx2.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 2,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx2": {
+          "at": {
+            "x": 10,
+            "y": 0,
+            "z": 4
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        },
+        "rx2.pin": {
+          "name": "rx2.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 10,
+            "y": 1,
+            "z": 4
+          },
+          "face": "-X",
+          "owner": "rx2"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2147483647,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "tx.pin",
+          "to": "rx2.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx2.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 2,
+            "pulseGt": 4,
+            "minimumPower": 1,
+            "maxSkewGt": 0,
+            "maxFanout": 2
+          }
+        }
+      ],
+      "timing": {
+        "rx2.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 2,
+          "skewGt": 0
+        },
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 0,
+          "power": 5,
+          "minimumPulseGt": 0,
+          "fanout": 2,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 110.0,
+        "materials": 34.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 17.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx2": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 10,
+            "y": 0,
+            "z": 4
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 26,
+        "counts": {
+          "WIDEN": 3,
+          "ITERATION": 1,
+          "EXPANSION": 18,
+          "CANDIDATE": 1,
+          "PLACEMENT": 5
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 26,
+        "counts": {
+          "WIDEN": 3,
+          "ITERATION": 1,
+          "EXPANSION": 18,
+          "CANDIDATE": 1,
+          "PLACEMENT": 5
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "FanoutCap",
+    "status": "NO_SOLUTION",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 7,
+      "counts": {
+        "WIDEN": 1,
+        "BACKTRACK": 3,
+        "PLACEMENT": 3,
+        "ITERATION": 1
+      },
+      "action": "backtrack tx",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "Fanout exceeded tx.pin"
+    ]
+  },
+  {
+    "case": "SkewConflict",
+    "status": "SEARCH_STALLED",
+    "work": {
+      "limits": {
+        "work": 20000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 931,
+      "counts": {
+        "BACKTRACK": 4,
+        "WIDEN": 3,
+        "EXPANSION": 919,
+        "ITERATION": 1,
+        "PLACEMENT": 5
+      },
+      "action": "backtrack tx",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "No arrival margin on rx.pin"
+    ]
+  },
+  {
+    "case": "PulseAndStrength",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 20000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 25,
+      "counts": {
+        "WIDEN": 2,
+        "ITERATION": 1,
+        "EXPANSION": 20,
+        "CANDIDATE": 1,
+        "PLACEMENT": 3
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "PulseAndStrength",
+    "candidateId": "candidate-85a8dcf3-5c58-4e98-a4e6-a7cb9e586e85",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 2,
+          "power": 11,
+          "minimumPulseGt": 2,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of tx.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "tx": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "rx": {
+          "at": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "tx.pin": {
+          "name": "tx.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "tx"
+        },
+        "rx.pin": {
+          "name": "rx.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 20,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "rx"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "tx.pin",
+          "to": "rx.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "tx.pin",
+              "rx.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 2,
+            "latestGt": 2,
+            "pulseGt": 2,
+            "minimumPower": 5,
+            "maxSkewGt": 0,
+            "maxFanout": 1
+          }
+        }
+      ],
+      "timing": {
+        "rx.pin": {
+          "driver": "tx.pin",
+          "gt": 2,
+          "power": 11,
+          "minimumPulseGt": 2,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 42.0,
+        "materials": 42.0,
+        "repeaters": 1.0,
+        "delay": 2.0,
+        "latency": 2.0,
+        "wire": 20.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of tx.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "transforms": {
+        "tx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "rx": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 20000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 25,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 20,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 20000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 25,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 20,
+          "CANDIDATE": 1,
+          "PLACEMENT": 3
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "Corridor",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 100000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 35,
+      "counts": {
+        "WIDEN": 3,
+        "ITERATION": 1,
+        "EXPANSION": 26,
+        "CANDIDATE": 1,
+        "PLACEMENT": 6
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "Corridor",
+    "candidateId": "candidate-5097c0b0-d03f-4c6e-97e7-8b1ec1f3557d",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "b.pin": {
+          "driver": "a.pin",
+          "gt": 0,
+          "power": 3,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "d.pin": {
+          "driver": "c.pin",
+          "gt": 0,
+          "power": 3,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of a.pin",
+        "external driver strength of c.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "a": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "b": {
+          "at": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "c": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "d": {
+          "at": {
+            "x": 12,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "a.pin": {
+          "name": "a.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "a"
+        },
+        "b.pin": {
+          "name": "b.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 12,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "b"
+        },
+        "c.pin": {
+          "name": "c.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "owner": "c"
+        },
+        "d.pin": {
+          "name": "d.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 12,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "owner": "d"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "bounds": {
+        "min": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "max": {
+          "x": 12,
+          "y": 1,
+          "z": 3
+        }
+      },
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "a.pin",
+          "to": "b.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "a.pin",
+              "b.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 0,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "c.pin",
+          "to": "d.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "c.pin",
+              "d.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 0,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "b.pin": {
+          "driver": "a.pin",
+          "gt": 0,
+          "power": 3,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "d.pin": {
+          "driver": "c.pin",
+          "gt": 0,
+          "power": 3,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 78.0,
+        "materials": 52.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 26.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of a.pin",
+        "external driver strength of c.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "specId": "two-lanes",
+      "transforms": {
+        "a": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "b": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "c": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "d": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 12,
+            "y": 0,
+            "z": 2
+          }
+        }
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 100000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 35,
+        "counts": {
+          "WIDEN": 3,
+          "ITERATION": 1,
+          "EXPANSION": 26,
+          "CANDIDATE": 1,
+          "PLACEMENT": 6
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 100000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 35,
+        "counts": {
+          "WIDEN": 3,
+          "ITERATION": 1,
+          "EXPANSION": 26,
+          "CANDIDATE": 1,
+          "PLACEMENT": 6
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "FrozenNeighbor",
+    "status": "SEARCH_STALLED",
+    "work": {
+      "limits": {
+        "work": 100000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 61,
+      "counts": {
+        "EXPANSION": 38,
+        "REPAIR": 1,
+        "CANDIDATE": 1,
+        "BACKTRACK": 4,
+        "ITERATION": 2,
+        "PLACEMENT": 12,
+        "WIDEN": 6
+      },
+      "action": "backtrack a",
+      "cancelled": false
+    },
+    "diagnostics": [
+      "No clear timed route a.pin -> b.pin"
+    ]
+  },
+  {
+    "case": "ExpandAuthorized",
+    "status": "STATIC_OK",
+    "work": {
+      "limits": {
+        "work": 100000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 127,
+      "counts": {
+        "EXPANSION": 80,
+        "REPAIR": 3,
+        "CANDIDATE": 2,
+        "BACKTRACK": 8,
+        "ITERATION": 4,
+        "PLACEMENT": 24,
+        "WIDEN": 12
+      },
+      "action": "accept physical layout",
+      "cancelled": false
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "ExpandAuthorized",
+    "candidateId": "candidate-c427831c-a7b6-42a9-90ab-5ed53e45e22b",
+    "review": {
+      "valid": true,
+      "detail": "reconstructed from final cells",
+      "physical": {
+        "b.pin": {
+          "driver": "a.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "d.pin": {
+          "driver": "c.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "unknown": [
+        "external driver strength of a.pin",
+        "external driver strength of c.pin"
+      ]
+    },
+    "layout": {
+      "placements": {
+        "a": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "b": {
+          "at": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "c": {
+          "at": {
+            "x": 0,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        },
+        "d": {
+          "at": {
+            "x": 12,
+            "y": 0,
+            "z": 2
+          },
+          "yaw": 0,
+          "implementation": 0
+        }
+      },
+      "ports": {
+        "a.pin": {
+          "name": "a.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "face": "+X",
+          "owner": "a"
+        },
+        "b.pin": {
+          "name": "b.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 12,
+            "y": 1,
+            "z": 0
+          },
+          "face": "-X",
+          "owner": "b"
+        },
+        "c.pin": {
+          "name": "c.pin",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 2
+          },
+          "face": "+X",
+          "owner": "c"
+        },
+        "d.pin": {
+          "name": "d.pin",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 12,
+            "y": 1,
+            "z": 2
+          },
+          "face": "-X",
+          "owner": "d"
+        }
+      },
+      "site": "local",
+      "facts": {},
+      "bounds": {
+        "min": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "max": {
+          "x": 12,
+          "y": 1,
+          "z": 3
+        }
+      },
+      "exposed": {},
+      "latencies": [],
+      "reserved": [],
+      "links": [
+        {
+          "from": "a.pin",
+          "to": "b.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "a.pin",
+              "b.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 0,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        },
+        {
+          "from": "c.pin",
+          "to": "d.pin",
+          "source": {
+            "file": "<layout>",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 0,
+            "path": "Bench",
+            "reason": "connect",
+            "chain": [
+              "c.pin",
+              "d.pin"
+            ]
+          },
+          "timing": {
+            "earliestGt": 0,
+            "latestGt": 0,
+            "pulseGt": 2147483647,
+            "minimumPower": 1,
+            "maxSkewGt": 2147483647,
+            "maxFanout": 2147483647
+          }
+        }
+      ],
+      "timing": {
+        "b.pin": {
+          "driver": "a.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        },
+        "d.pin": {
+          "driver": "c.pin",
+          "gt": 0,
+          "power": 1,
+          "minimumPulseGt": 0,
+          "fanout": 1,
+          "skewGt": 0
+        }
+      },
+      "estimates": {
+        "volume": 104.0,
+        "materials": 60.0,
+        "repeaters": 0.0,
+        "delay": 0.0,
+        "latency": 0.0,
+        "wire": 30.0
+      },
+      "measurements": {},
+      "unknown": [
+        "external driver strength of a.pin",
+        "external driver strength of c.pin"
+      ],
+      "priority": "PRIORITY",
+      "objectives": {},
+      "specId": "two-lanes",
+      "transforms": {
+        "a": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "b": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 12,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "c": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 2
+          }
+        },
+        "d": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 12,
+            "y": 0,
+            "z": 2
+          }
+        }
+      },
+      "repair": {
+        "feedback": {
+          "candidateId": "candidate-5097c0b0-d03f-4c6e-97e7-8b1ec1f3557d",
+          "specId": "two-lanes",
+          "runId": "synthetic-corridor",
+          "network": "a.pin",
+          "gt": 0,
+          "failure": "CROSSTALK",
+          "observed": {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          "interference": {
+            "x": 6,
+            "y": 1,
+            "z": -1
+          },
+          "lateByGt": 0,
+          "driverVerified": true,
+          "environmentVerified": true
+        },
+        "changedCells": [
+          {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "x": 7,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "x": 9,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "x": 5,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 7,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 9,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 10,
+            "y": 0,
+            "z": 1
+          },
+          {
+            "x": 5,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 7,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 9,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 10,
+            "y": 0,
+            "z": 2
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 5,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 7,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 9,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 10,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 11,
+            "y": 0,
+            "z": 3
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 8,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 9,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 5,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 8,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 9,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 10,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 8,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 9,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 10,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 4,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 5,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 8,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 9,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 10,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 11,
+            "y": 1,
+            "z": 3
+          }
+        ],
+        "changedSections": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        ],
+        "rerouted": [
+          "a.pin",
+          "c.pin"
+        ],
+        "rechecked": [
+          "b.pin",
+          "d.pin"
+        ]
+      },
+      "atGeneration": {
+        "limits": {
+          "work": 100000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 127,
+        "counts": {
+          "EXPANSION": 80,
+          "REPAIR": 3,
+          "CANDIDATE": 2,
+          "BACKTRACK": 8,
+          "ITERATION": 4,
+          "PLACEMENT": 24,
+          "WIDEN": 12
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "work": {
+        "limits": {
+          "work": 100000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 127,
+        "counts": {
+          "EXPANSION": 80,
+          "REPAIR": 3,
+          "CANDIDATE": 2,
+          "BACKTRACK": 8,
+          "ITERATION": 4,
+          "PLACEMENT": 24,
+          "WIDEN": 12
+        },
+        "action": "accept physical layout",
+        "cancelled": false
+      },
+      "outcome": "STATIC_OK",
+      "physicalCandidates": 1
+    }
+  },
+  {
+    "case": "recompiled-crossbar",
+    "recorded": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+    "current": "candidate-942a96a7-148a-4dde-90db-d4d95b319d8d",
+    "equalPartBounds": true,
+    "equalPorts": true,
+    "equalPhysicalCells": 1367
+  },
+  {
+    "case": "recompiled-cascade",
+    "recorded": "candidate-dec73e14-fa6c-48fa-9eb1-35bdf0e06a91",
+    "current": "candidate-a10818e8-6a91-42a4-9fae-6edc3c378ef9",
+    "equalPartBounds": true,
+    "equalPorts": true,
+    "equalPhysicalCells": 16
+  }
+]

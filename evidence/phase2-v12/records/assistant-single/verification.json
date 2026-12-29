@@ -1,0 +1,106 @@
+{
+  "backend": "off",
+  "transport": "python",
+  "status": "PASS",
+  "stale": "STALE_REVISION",
+  "forbidden": "OUT_OF_SCOPE",
+  "sourceUnchanged": true,
+  "original": {
+    "candidateId": "candidate-b0d2a191-f340-444a-9009-10dbd6b655dd",
+    "status": "FAIL",
+    "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\candidates\\candidate-b0d2a191-f340-444a-9009-10dbd6b655dd\\candidate.rsbp",
+    "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+    "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+    "runId": "run-9797a585-3797-40d5-acc0-14f37613546a",
+    "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\runs\\run-9797a585-3797-40d5-acc0-14f37613546a\\report.json",
+    "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\candidates\\candidate-b0d2a191-f340-444a-9009-10dbd6b655dd\\scenario.json"
+  },
+  "repaired": {
+    "candidateId": "candidate-a295e7a5-cf73-46e8-8f89-86405e5e77d9",
+    "status": "PASS",
+    "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\candidates\\candidate-a295e7a5-cf73-46e8-8f89-86405e5e77d9\\candidate.rsbp",
+    "designId": "design-c43b3a80-e018-3a21-87d3-a4f10e116aa4",
+    "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+    "runId": "run-b7df6b7f-340b-4f22-8aeb-1c9a2c61dc39",
+    "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\runs\\run-b7df6b7f-340b-4f22-8aeb-1c9a2c61dc39\\report.json",
+    "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\candidates\\candidate-a295e7a5-cf73-46e8-8f89-86405e5e77d9\\scenario.json"
+  },
+  "work": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 392,
+    "counts": {
+      "REPAIR": 1,
+      "PREPARATION": 103,
+      "PHYSICAL": 48,
+      "ITERATION": 3,
+      "SIMULATION": 72,
+      "REGION": 168,
+      "CANDIDATE": 2
+    },
+    "action": "run run-b7df6b7f-340b-4f22-8aeb-1c9a2c61dc39",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999608,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "model": {
+    "backend": "off",
+    "facts": {
+      "currentSetting": 3,
+      "observedGameTicks": 10,
+      "expectedGameTicks": 8
+    },
+    "allowed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "setting": 2,
+    "provider": "deterministic"
+  },
+  "diff": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "3",
+      "after": "2",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "runs": [
+    {
+      "stage": "reproduce",
+      "runId": "run-814d0a69-2113-4618-bcd2-16f2082c7b8c",
+      "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+      "candidateId": "candidate-b0d2a191-f340-444a-9009-10dbd6b655dd",
+      "status": "FAIL",
+      "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\runs\\run-814d0a69-2113-4618-bcd2-16f2082c7b8c\\report.json"
+    },
+    {
+      "stage": "full_fresh_baseline",
+      "runId": "run-b7df6b7f-340b-4f22-8aeb-1c9a2c61dc39",
+      "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+      "candidateId": "candidate-a295e7a5-cf73-46e8-8f89-86405e5e77d9",
+      "status": "PASS",
+      "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\assist9b\\twin\\out\\runs\\run-b7df6b7f-340b-4f22-8aeb-1c9a2c61dc39\\report.json"
+    }
+  ]
+}

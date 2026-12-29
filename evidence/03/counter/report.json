@@ -1,0 +1,2074 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "measurementOnly": false,
+  "specId": "spec-b56eb80a-fc06-3d99-9efe-7f08e7b4a002",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "candidateId": "candidate-19d41fa7-df5a-4c90-87ae-b4547fef738e",
+  "designId": "design-c5833596-074e-34ee-bdaf-8dc7cb8d497b",
+  "runId": "counter",
+  "test": "demo.logic.CounterTiming",
+  "runs": 1,
+  "environment": {
+    "name": "demo.logic.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 128,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded"
+    },
+    "assumptions": []
+  },
+  "assertions": 85,
+  "ports": {
+    "clk": "PASS",
+    "count[0]": "PASS",
+    "count[1]": "PASS",
+    "count[2]": "PASS",
+    "count[3]": "PASS",
+    "reset": "PASS"
+  },
+  "observedEdges": {},
+  "inputs": {
+    "default": {
+      "clk": 15,
+      "reset": 15
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 66,
+        "column": 9,
+        "start": 1580,
+        "end": 1620,
+        "path": "CounterTiming",
+        "reason": "setup",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 70,
+        "column": 9,
+        "start": 1679,
+        "end": 1718,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 8,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 74,
+        "column": 9,
+        "start": 1791,
+        "end": 1886,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 12,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 18,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 20,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 20,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 24,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 30,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 32,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 32,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 36,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 42,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 44,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 44,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 48,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 54,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 56,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 56,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 60,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 66,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 68,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 68,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 72,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 78,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 80,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 80,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 84,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 90,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 92,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 92,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 96,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 102,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 104,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 104,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 108,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 114,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 116,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 116,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 120,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 126,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 128,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 128,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 132,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 138,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 140,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 140,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 144,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 150,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 152,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 152,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 156,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 162,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 164,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 164,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 168,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 174,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 176,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 176,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 180,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 186,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 188,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 188,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 192,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 198,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 200,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 200,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 204,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 210,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 212,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 212,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 216,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 80,
+        "column": 13,
+        "start": 2024,
+        "end": 2064,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 222,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 83,
+        "column": 13,
+        "start": 2132,
+        "end": 2153,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 224,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 85,
+        "column": 13,
+        "start": 2187,
+        "end": 2403,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 224,
+      "mode": "always",
+      "window": 3,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 89,
+        "column": 13,
+        "start": 2416,
+        "end": 2668,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 228,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 96,
+        "column": 9,
+        "start": 2737,
+        "end": 2777,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 236,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 100,
+        "column": 9,
+        "start": 2850,
+        "end": 2943,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 240,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 104,
+        "column": 9,
+        "start": 3017,
+        "end": 3110,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 240,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 106,
+        "column": 9,
+        "start": 3148,
+        "end": 3187,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 246,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 108,
+        "column": 9,
+        "start": 3213,
+        "end": 3258,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 248,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 111,
+        "column": 9,
+        "start": 3314,
+        "end": 3409,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 252,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 116,
+        "column": 9,
+        "start": 3513,
+        "end": 3553,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "clk",
+        "reset"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 260,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 118,
+        "column": 9,
+        "start": 3579,
+        "end": 3673,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 260,
+      "mode": "always",
+      "window": 22,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 119,
+        "column": 9,
+        "start": 3682,
+        "end": 3794,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    },
+    {
+      "trial": "default",
+      "gt": 282,
+      "mode": "always",
+      "window": 18,
+      "source": {
+        "file": "src/logic.rsl",
+        "line": 121,
+        "column": 9,
+        "start": 3833,
+        "end": 3945,
+        "path": "CounterTiming",
+        "reason": "timeline",
+        "chain": [
+          "CounterTiming"
+        ]
+      },
+      "status": "PASS",
+      "ports": [
+        "count[0]",
+        "count[1]",
+        "count[2]",
+        "count[3]"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json"
+}

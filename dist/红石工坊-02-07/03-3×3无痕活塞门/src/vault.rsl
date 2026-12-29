@@ -1,0 +1,293 @@
+module workshop.vault
+
+// Approach from -Z. The finished floor is at Y=4 and the moving wall spans X=5..7, Y=5..7, Z=5.
+// When open the top panel lines the soffit. The powder settles level with the threshold.
+
+// One bank of three lifters. The lower stage brings the upper stage to its contacts.
+component Lifter {
+    self[0..=2, 0, 0] = block(mc.sticky_piston, facing = "up")
+    output west: Mechanical at self[0, 0, 0] face +Y
+    output axis: Mechanical at self[1, 0, 0] face +Y
+    output east: Mechanical at self[2, 0, 0] face +Y
+}
+component Carriage {
+    self[0..=2, 0, 0] = block(mc.piston, facing = "up")
+    self[0..=2, 1, 0] = mc.air
+    input west: Mechanical at self[0, 0, 0] face -Y
+    input axis: Mechanical at self[1, 0, 0] face -Y
+    input east: Mechanical at self[2, 0, 0] face -Y
+}
+component Crown {
+    self[0..=2, 0, 0] = block(mc.sticky_piston, facing = "down")
+    output west: Mechanical at self[0, 0, 0] face -Y
+    output axis: Mechanical at self[1, 0, 0] face -Y
+    output east: Mechanical at self[2, 0, 0] face -Y
+}
+component Lintel {
+    self[0..=2, 0, 0] = mc.light_gray_concrete
+    input west: Mechanical at self[0, 0, 0] face +Y
+    input axis: Mechanical at self[1, 0, 0] face +Y
+    input east: Mechanical at self[2, 0, 0] face +Y
+}
+
+// Controls use the door plane as Z=4. The one-block inset leaves room for a buried skirt.
+structure Controls {
+    self[2, 6, 1] = block(mc.lever, face = "wall", facing = "north", powered = false)
+    self[2, 6, 3] = block(mc.redstone_wall_torch, facing = "south")
+
+    // The last repeater keeps a short input from making the crown release its load.
+    self[2, 7, 3] = mc.stone
+    self[2, 8, 3] = block(mc.redstone_torch, lit = false)
+    self[2..=7, 9, 3] = mc.stone
+    self[2, 10, 3] = mc.redstone_torch
+    self[3, 10, 3] = repeater(output = +X, delay = 2rt)
+    self[4..=7, 10, 3] = mc.redstone_wire
+
+    // The descending line forks inside the left pier.
+    self[2, 4, 3] = mc.stone
+    self[2, 5, 3] = mc.redstone_wire
+    self[2, 4, 4] = mc.stone
+    self[2, 5, 4] = mc.redstone_wire
+    self[1, 3, 4] = mc.stone
+    self[1, 4, 4] = mc.redstone_wire
+
+    // The carriage needs a complete return stroke even if the lever is reversed.
+    // The 1rt and 3rt branches feed the same solid block. Its torch drives all three contacts.
+    self[1..=7, 2, 6] = mc.stone
+    self[1..=3, 2, 5] = mc.stone
+    self[2..=3, 2, 3..=4] = mc.stone
+    self[1, 4, 5] = mc.stone
+    self[2, 3, 3] = repeater(output = +X, delay = 4rt)
+    self[3, 3, 3] = mc.stone
+    self[3, 3, 4] = block(mc.redstone_wall_torch, facing = "south", lit = true)
+    self[3, 3, 5] = repeater(output = +Z, delay = 1rt)
+    self[2, 3, 4..=5] = mc.redstone_wire
+    self[1, 3, 5..=6] = mc.redstone_wire
+    self[2, 3, 6] = repeater(output = +X, delay = 3rt)
+    self[3, 3, 6] = mc.stone
+    self[4, 3, 6] = block(mc.redstone_wall_torch, facing = "east", lit = false)
+    self[5..=7, 3, 6] = mc.redstone_wire
+    self[5..=7, 2, 5] = mc.stone
+    self[5..=7, 3, 5] = repeater(output = -Z, delay = 1rt)
+
+    // The lower bank extends 2rt before the carriage and retracts 2rt after it.
+    // The final three 4rt repeaters reject interruptions shorter than a usable stroke.
+    self[1, 2, 3] = mc.stone
+    self[1, 3, 3] = mc.redstone_wire
+    self[1, 1, 2] = mc.stone
+    self[1, 2, 2] = mc.redstone_wire
+    self[1, 1, 0..=1] = mc.redstone_wire
+    self[2, 1, 1] = repeater(output = +X, delay = 4rt)
+    self[2, 1, 0] = repeater(output = +X, delay = 4rt)
+    self[3..=4, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[5, 1, 0] = mc.redstone_wire
+    self[3..=7, 1, 1] = mc.redstone_wire
+    self[5..=7, 1, 2] = mc.redstone_wire
+    self[5..=7, 1, 3] = repeater(output = +Z, delay = 4rt)
+}
+
+structure Foundation {
+    self[0..=9, 0, 0..=8] = mc.deepslate_bricks
+    self[0..=9, 1..=3, 0] = mc.deepslate_bricks
+    self[0..=9, 1..=3, 8] = mc.deepslate_bricks
+    self[0, 1..=3, 1..=7] = mc.deepslate_bricks
+    self[9, 1..=3, 1..=7] = mc.deepslate_bricks
+}
+
+// A single decorated face is used twice. The inner jambs screen the torch shaft.
+structure Facade {
+    self[0..=3, 4, 0..=3] = mc.polished_deepslate
+    self[9..=12, 4, 0..=3] = mc.polished_deepslate
+    self[4..=8, 4, 0..=3] = mc.smooth_stone
+    self[3, 4, 4] = mc.polished_deepslate
+    self[4..=8, 4, 4] = mc.smooth_stone
+    self[9, 4, 4] = mc.polished_deepslate
+
+    self[2..=11, 9, 3] = mc.deepslate_tiles
+    self[3..=11, 10, 3] = mc.waxed_oxidized_cut_copper
+    self[10..=11, 10, 2] = mc.waxed_cut_copper
+    self[3..=9, 8, 3] = mc.polished_deepslate
+    self[3..=9, 8, 4] = mc.deepslate_tiles
+    self[5..=7, 9, 2] = mc.waxed_cut_copper
+    self[4, 9, 2] = mc.sea_lantern
+    self[8, 9, 2] = mc.sea_lantern
+
+    self[3, 5..=7, 3..=4] = mc.polished_deepslate
+    self[9, 5..=7, 3..=4] = mc.polished_deepslate
+    self[1, 5..=8, 3] = mc.deepslate_tiles
+    self[11, 5..=8, 3] = mc.deepslate_tiles
+    self[1, 5, 2] = mc.deepslate_bricks
+    self[11, 5, 2] = mc.deepslate_bricks
+    self[1, 6..=8, 2] = mc.waxed_oxidized_cut_copper
+    self[11, 6..=8, 2] = mc.waxed_oxidized_cut_copper
+    self[1, 9, 2] = mc.deepslate_bricks
+    self[11, 9, 2] = mc.deepslate_bricks
+    self[2, 5, 3] = mc.deepslate_tiles
+    self[10, 5, 3] = mc.deepslate_tiles
+    self[2, 6, 3] = mc.waxed_cut_copper
+    self[10, 6, 3] = mc.waxed_cut_copper
+    self[2, 7, 3] = mc.deepslate_tiles
+    self[10, 7, 3] = mc.deepslate_tiles
+    self[2, 8, 3] = mc.sea_lantern
+    self[10, 8, 3] = mc.sea_lantern
+}
+
+// The face lamp switches on only after both gravity rows have landed.
+// Two comparators feed a decaying signal around the loop. Reversing the lever
+// replenishes it. The repeater below keeps the lamp from recharging the loop.
+structure PassageLight {
+    self[1..=2, 9, 5..=6] = mc.stone
+    self[1..=2, 10, 5] = mc.redstone_wire
+    self[2, 10, 6] = block(mc.comparator, facing = "north")
+    self[1..=2, 10, 7] = mc.redstone_wire
+    self[1, 10, 6] = block(mc.comparator, facing = "south")
+    self[1, 9, 4] = block(mc.redstone_wall_torch, facing = "north", lit = false)
+    self[1, 9, 7] = mc.deepslate_tiles
+    self[1, 9, 3] = repeater(output = -Z, delay = 1rt)
+    self[1, 10, 3] = mc.waxed_oxidized_cut_copper
+    self[1, 10, 2] = mc.redstone_lamp
+    self[2, 10, 2..=3] = mc.waxed_cut_copper
+    self[1..=2, 10, 8] = mc.waxed_cut_copper
+}
+
+structure Gallery {
+    // Two gravity rows fall into the lift at initial installation.
+    self[5..=7, 4..=5, 5] = mc.light_gray_concrete_powder
+    self[4, 4, 5] = mc.light_gray_concrete
+    self[8, 4, 5] = mc.light_gray_concrete
+    self[4, 5..=6, 5] = mc.light_gray_concrete_powder
+    self[8, 5..=6, 5] = mc.light_gray_concrete_powder
+    self[4, 7..=8, 5] = mc.light_gray_concrete
+    self[8, 7..=8, 5] = mc.light_gray_concrete
+    self[3, 4..=8, 5] = mc.polished_deepslate
+    self[9, 4..=8, 5] = mc.polished_deepslate
+    self[10..=11, 4, 4..=6] = mc.deepslate_tiles
+    self[0, 4, 4..=6] = mc.deepslate_tiles
+    self[12, 4, 4..=6] = mc.deepslate_tiles
+    self[0, 5..=10, 3..=7] = mc.deepslate_tiles
+    self[12, 5..=10, 3..=7] = mc.deepslate_tiles
+    self[0..=12, 11, 3..=7] = mc.deepslate_bricks
+}
+
+machine Vault {
+    place Lifter() as baseRam at (5, 1, 5) fixed
+    place Carriage() as stageRam at (5, 2, 5) fixed
+    place Crown() as overhead at (5, 9, 5) fixed
+    place Lintel() as cap at (5, 8, 5) fixed
+    place Controls() as timing at (0, 0, 1) fixed
+    place Foundation() as cellar at (0, 0, 0) fixed
+    place Facade() as front at (0, 0, 0) fixed
+    place Facade() as rear at (0, 0, 10) mirror Z fixed
+    place PassageLight() as passage at (0, 0, 0) fixed
+    place Gallery() as hall at (0, 0, 0) fixed
+    connect baseRam.west -> stageRam.west auto
+    connect baseRam.axis -> stageRam.axis auto
+    connect baseRam.east -> stageRam.east auto
+    connect overhead.west -> cap.west auto
+    connect overhead.axis -> cap.axis auto
+    connect overhead.east -> cap.east auto
+}
+
+environment Yard {
+    world = empty(mc.overworld)
+    mount = Pos(0, 80, 0)
+    chunks = loaded
+    player guest at Point(2.5, 85.0, 0.5) mode survival {
+        wait 40gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 80gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 36gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 80gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+
+        // Change direction twice while the lower panel is still in motion.
+        wait 36gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 16gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 34gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 8gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+
+        // Reopen immediately after commanding a close, then complete a full close.
+        wait 34gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 48gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 2gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+        wait 50gt
+        useBlock(Pos(2, 86, 2), -Z, 0)
+    }
+}
+
+testbench Cycle for Vault() in Yard() {
+    timeline {
+        wait 32gt
+        expect stateAt(dut[1, 10, 2], "lit") == "false"
+        for x in 5..=7 {
+            expect blockAt(dut[x, 5, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 6, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 7, 5]) == mc.light_gray_concrete
+        }
+        wait 8gt
+        for turn in 0..<2 {
+            wait 30gt
+            expect stateAt(dut[1, 10, 2], "lit") == "false"
+            wait 10gt
+            expect stateAt(dut[1, 10, 2], "lit") == "true"
+            expect stateAt(dut[2, 6, 2], "powered") == "true"
+            for x in 5..=7 {
+                expect blockAt(dut[x, 4, 5]) == mc.light_gray_concrete_powder
+                expect blockAt(dut[x, 5, 5]) == mc.air
+                expect blockAt(dut[x, 6, 5]) == mc.air
+                expect blockAt(dut[x, 7, 5]) == mc.air
+                expect blockAt(dut[x, 8, 5]) == mc.light_gray_concrete
+            }
+            wait 39gt
+            expect stateAt(dut[1, 10, 2], "lit") == "true"
+            wait 33gt
+            expect stateAt(dut[1, 10, 2], "lit") == "false"
+            expect stateAt(dut[2, 6, 2], "powered") == "false"
+            for x in 5..=7 {
+                expect blockAt(dut[x, 5, 5]) == mc.light_gray_concrete_powder
+                expect blockAt(dut[x, 6, 5]) == mc.light_gray_concrete_powder
+                expect blockAt(dut[x, 7, 5]) == mc.light_gray_concrete
+            }
+            wait 4gt
+        }
+        wait 46gt
+        for x in 5..=7 {
+            expect blockAt(dut[x, 5, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 6, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 7, 5]) == mc.light_gray_concrete
+        }
+        wait 42gt
+        for x in 5..=7 {
+            expect blockAt(dut[x, 5, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 6, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 7, 5]) == mc.light_gray_concrete
+        }
+        wait 74gt
+        expect stateAt(dut[1, 10, 2], "lit") == "false"
+        wait 20gt
+        expect stateAt(dut[1, 10, 2], "lit") == "true"
+        for x in 5..=7 {
+            expect blockAt(dut[x, 4, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 5, 5]) == mc.air
+            expect blockAt(dut[x, 6, 5]) == mc.air
+            expect blockAt(dut[x, 7, 5]) == mc.air
+            expect blockAt(dut[x, 8, 5]) == mc.light_gray_concrete
+        }
+        wait 42gt
+        expect stateAt(dut[1, 10, 2], "lit") == "false"
+        for x in 5..=7 {
+            expect blockAt(dut[x, 5, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 6, 5]) == mc.light_gray_concrete_powder
+            expect blockAt(dut[x, 7, 5]) == mc.light_gray_concrete
+        }
+    }
+}

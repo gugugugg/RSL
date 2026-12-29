@@ -1,0 +1,340 @@
+{
+  "status": "PASS",
+  "source": "RSL-0.1.0-v1.2-stage8",
+  "mode": "offline",
+  "timing": [
+    "group-controls.json",
+    "input-controls.json",
+    "receiver.json",
+    "replayed.json",
+    "summary.json",
+    "timing-controls.json"
+  ],
+  "timingJudgments": 21,
+  "timingDifferences": 0,
+  "completed": 60,
+  "siteRejections": [
+    "conflict01",
+    "islands02"
+  ],
+  "nativeJudgments": 62,
+  "nativeOutcomes": {
+    "PASS": 32,
+    "FAIL": 9,
+    "measurement": 10,
+    "ERROR": 5,
+    "INCONCLUSIVE": 4
+  },
+  "native": {
+    "early01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "sample": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "together": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "chapter": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "prefix": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "timeout": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "edges": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "isolated": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "reverse": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "alone": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "delay": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "long": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "actors": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "presence01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "acquired01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "rejected01": {
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "matches": true
+    },
+    "immediate01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "remainder01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "drop01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "site01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "earlysite01": {
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "matches": true
+    },
+    "endsite01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "kept02": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "absent01": {
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "matches": true
+    },
+    "linked02": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "rack01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "rack02": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "shift01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "day01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "conflict01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "unknown01": {
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "matches": true
+    },
+    "assumed01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "moved01": {
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "matches": true
+    },
+    "push01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "push02": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "push03": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "bothways01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "decoy01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "passage02": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "rates01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "north01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "south01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "clean01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "fault01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "islands01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "islands02": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "offsets01": {
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "matches": true
+    },
+    "temporary01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "permanent01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "phases01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "backfeed01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "flanks01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "contact01": {
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matches": true
+    },
+    "clocks01": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    },
+    "open01": {
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "matches": true
+    },
+    "measure01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "cover01": {
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "matches": true
+    },
+    "rates02": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "west01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "east01": {
+      "expected": null,
+      "actual": null,
+      "matches": true
+    },
+    "hands01": {
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "matches": true
+    },
+    "hands02": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "matches": true
+    }
+  }
+}

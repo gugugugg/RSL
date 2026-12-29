@@ -1,0 +1,393 @@
+{
+  "candidates": [
+    {
+      "candidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+      "status": "PASS",
+      "blueprint": "candidates/candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06/candidate.rsbp",
+      "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "runId": "run-a78b3130-56c8-4252-a2d7-2231f1df65de",
+      "report": "runs/run-a78b3130-56c8-4252-a2d7-2231f1df65de/report.json",
+      "spec": "candidates/candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06/scenario.json"
+    },
+    {
+      "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+      "status": "FAIL",
+      "blueprint": "candidates/candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639/candidate.rsbp",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "runId": "run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb",
+      "report": "runs/run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb/report.json",
+      "spec": "candidates/candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639/scenario.json"
+    }
+  ],
+  "changes": [
+    {
+      "path": "b.tail",
+      "before": "3rt",
+      "after": "2rt",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "delay",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:20:17",
+          "b.path.tail @ src/twin.rsl:15:50"
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "components": [
+    "std.timing.Lane"
+  ],
+  "target": "demo.twin.TwinDelay",
+  "actions": [
+    "search",
+    "generate",
+    "locate",
+    "repair",
+    "preview"
+  ],
+  "editableParameters": [
+    "b.tail"
+  ],
+  "status": "PASS",
+  "work": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 50,
+    "counts": {
+      "CANDIDATE": 1,
+      "REPAIR": 1,
+      "ITERATION": 2,
+      "MODEL": 1,
+      "SIMULATION": 48
+    },
+    "action": "advance world",
+    "cancelled": false
+  },
+  "test": "Timing",
+  "previewCandidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+  "attempts": [
+    {
+      "stage": "reproduce",
+      "runId": "run-69f3e60d-e9b6-4279-8151-61243722bee7",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+      "status": "FAIL",
+      "report": "runs/run-69f3e60d-e9b6-4279-8151-61243722bee7/report.json"
+    },
+    {
+      "stage": "full_fresh_baseline",
+      "runId": "run-a78b3130-56c8-4252-a2d7-2231f1df65de",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "candidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+      "status": "PASS",
+      "report": "runs/run-a78b3130-56c8-4252-a2d7-2231f1df65de/report.json"
+    }
+  ],
+  "location": {
+    "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+    "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "port": {
+      "name": "outB",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "b.path"
+    },
+    "partId": "main",
+    "machinePos": {
+      "x": 3,
+      "y": 1,
+      "z": 2
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "south": "none",
+        "north": "none",
+        "power": "0",
+        "east": "none",
+        "west": "none"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 444,
+          "end": 460,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "block": {
+        "file": "src/twin.rsl",
+        "line": 16,
+        "column": 20,
+        "start": 444,
+        "end": 460,
+        "path": "b.path.bed",
+        "reason": "assign",
+        "chain": [
+          "b.path.bed"
+        ]
+      }
+    }
+  },
+  "trace": {
+    "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+    "runId": "run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb",
+    "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+    "samples": [
+      {
+        "trial": "default",
+        "gt": 6,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 6,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 7,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 7,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 11,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 11,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 12,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 12,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      }
+    ],
+    "events": [
+      {
+        "seq": 15,
+        "gt": 10,
+        "phase": "tick",
+        "kind": "repeater",
+        "world": {
+          "x": 2,
+          "y": 81,
+          "z": 2
+        },
+        "block": "minecraft:repeater",
+        "before": 0,
+        "after": 15,
+        "trial": "default"
+      },
+      {
+        "seq": 16,
+        "gt": 10,
+        "phase": "tick",
+        "kind": "power",
+        "world": {
+          "x": 3,
+          "y": 81,
+          "z": 2
+        },
+        "block": "minecraft:redstone_wire",
+        "port": "outB",
+        "before": 0,
+        "after": 15,
+        "trial": "default"
+      }
+    ],
+    "offset": 0,
+    "total": 14
+  },
+  "model": {
+    "backend": "local",
+    "facts": {
+      "currentSetting": 3,
+      "observedGameTicks": 10,
+      "expectedGameTicks": 8
+    },
+    "allowed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "usage": {
+      "prompt_tokens": 108,
+      "prompt_tokens_details": {
+        "cached_tokens": 107
+      },
+      "completion_tokens": 6,
+      "total_tokens": 114
+    },
+    "provider": "chat-completions",
+    "model": "qwen2.5:latest",
+    "setting": 2,
+    "request": "Choose the new tail repeater delay for a late or early edge. One repeater setting step adds exactly 2 game ticks. The rest of the circuit is locked. Return a JSON object with only the integer key setting in [1,4]. Do not use tools or read any files. {\"currentSetting\":3,\"observedGameTicks\":10,\"expectedGameTicks\":8}"
+  },
+  "physicalChanges": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "before": "3",
+      "after": "2",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "parentFailure": [
+    {
+      "trial": "default",
+      "code": "TIMING_LATE",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "delay",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:20:17",
+          "b.path.tail @ src/twin.rsl:15:50"
+        ]
+      },
+      "firstViolationGt": 8,
+      "evaluatedGt": 12,
+      "ports": [
+        "outB"
+      ],
+      "port": "outB",
+      "expectedGt": 8,
+      "observedGt": 10,
+      "probeWorld": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "upstreamWorld": {
+        "x": 2,
+        "y": 81,
+        "z": 2
+      },
+      "upstream": "b.path.bed",
+      "event": 15
+    }
+  ],
+  "stopReason": "SATISFIED"
+}

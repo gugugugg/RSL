@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "runId": "run-42e3f94f-c842-4f20-ab99-db3d6625388a",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-1745178a-442a-32ce-87ff-e7217ad93171",
+      "candidateId": "candidate-34631def-996d-465c-a564-2ed6fa30a863",
+      "status": "PASS",
+      "assertions": 3,
+      "designId": "design-ee5ef844-a17b-348c-a935-f28242fae617",
+      "cells": 652,
+      "signals": 50,
+      "events": 171,
+      "materialCounts": {
+        "minecraft:barrel": 1,
+        "minecraft:glass": 10,
+        "minecraft:oak_door": 4,
+        "minecraft:rail": 13,
+        "minecraft:redstone_wall_torch": 7,
+        "minecraft:redstone_wire": 244,
+        "minecraft:repeater": 45,
+        "minecraft:stone": 311
+      },
+      "initialInventory": [
+        {
+          "id": "minecraft:slime_ball",
+          "count": 37,
+          "slot": 22
+        }
+      ],
+      "firstRise": 6
+    },
+    {
+      "runId": "run-8c13aeea-d289-4f31-8c21-10b84ff8df56",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-264a26df-58e0-3b58-b616-3b1d44d9fde5",
+      "candidateId": "candidate-940ec5ea-7744-4d2f-b2a0-8432f323289c",
+      "status": "PASS",
+      "assertions": 8,
+      "designId": "design-0a9b3cae-f463-3c36-8613-59a2700da3d8",
+      "cells": 622,
+      "signals": 4,
+      "events": 1,
+      "materialCounts": {
+        "minecraft:barrel": 1,
+        "minecraft:glass": 4,
+        "minecraft:oak_door": 4,
+        "minecraft:rail": 13,
+        "minecraft:redstone_wall_torch": 7,
+        "minecraft:redstone_wire": 238,
+        "minecraft:repeater": 39,
+        "minecraft:stone": 299
+      },
+      "initialInventory": [
+        {
+          "id": "minecraft:slime_ball",
+          "count": 37,
+          "slot": 22
+        }
+      ]
+    },
+    {
+      "runId": "run-afb03f89-fef6-4f11-8542-025ad327d42c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-b82c1a9d-e2f6-3f40-a883-79fb048baa1e",
+      "candidateId": "candidate-c8bd1797-f74f-478f-bc3c-d8810db13292",
+      "status": "PASS",
+      "assertions": 2,
+      "designId": "design-f2e3ea22-2b71-3b47-83ba-5e553faaa708",
+      "cells": 88,
+      "signals": 50,
+      "events": 2,
+      "materialCounts": {
+        "minecraft:obsidian": 28
+      },
+      "transit": [
+        {
+          "seq": 1,
+          "gt": 4,
+          "phase": "action",
+          "stage": "timeline",
+          "kind": "inject",
+          "dimension": "minecraft:overworld",
+          "nativeTime": 108,
+          "actionSeq": 1,
+          "port": "parcel",
+          "data": {
+            "kind": "stack",
+            "part": "quay",
+            "pos": {
+              "x": -28,
+              "y": 1,
+              "z": -79
+            },
+            "id": "minecraft:quartz",
+            "count": 9
+          },
+          "beforeValues": {
+            "quay.tx.exit": 0,
+            "depot.rx.entry": 0
+          },
+          "afterValues": {
+            "quay.tx.exit": 0,
+            "depot.rx.entry": 0
+          }
+        },
+        {
+          "seq": 2,
+          "gt": 4,
+          "phase": "action",
+          "stage": "timeline",
+          "kind": "item.inject",
+          "dimension": "minecraft:overworld",
+          "nativeTime": 108,
+          "actionSeq": 1,
+          "world": {
+            "x": 32,
+            "y": 95,
+            "z": 32
+          },
+          "part": "quay",
+          "data": {
+            "kind": "inject",
+            "item": "minecraft:quartz",
+            "components": "{}",
+            "to": "entity:7705633f-6c3c-4e21-8f6e-51e750681e24",
+            "count": 9,
+            "batch": "parcel",
+            "gt": 4,
+            "phase": "action",
+            "dimension": "minecraft:overworld",
+            "seq": 2
+          },
+          "beforeValues": {
+            "quay.tx.exit": 0,
+            "depot.rx.entry": 0
+          },
+          "afterValues": {
+            "quay.tx.exit": 0,
+            "depot.rx.entry": 0
+          }
+        }
+      ]
+    }
+  ]
+}

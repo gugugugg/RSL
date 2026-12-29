@@ -1,0 +1,1085 @@
+{
+  "specId": "spec-7a4a0625-97f1-3972-bebe-0f470f6bc238",
+  "rule": {
+    "all": [
+      {
+        "member": 0
+      },
+      {
+        "member": 1
+      }
+    ]
+  },
+  "members": [
+    {
+      "member": 0,
+      "role": "dut",
+      "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+      "test": "demo.twin.Timing",
+      "executed": true,
+      "original": {
+        "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+        "specId": "spec-7a4a0625-97f1-3972-bebe-0f470f6bc238",
+        "member": 0,
+        "role": "dut",
+        "test": "demo.twin.Timing",
+        "runId": "run-ae606110-af30-4648-a40b-68f8a422d526",
+        "groupRunId": "run-46d1e7c7-e497-41bb-aa23-ef367d730f0e",
+        "rootJobId": "job-17ac5749-0610-41c7-a684-6cf3586e6c38",
+        "status": "PASS",
+        "diagnostics": [],
+        "unexecuted": [],
+        "complete": true,
+        "measurementOnly": false
+      },
+      "runId": "run-ae606110-af30-4648-a40b-68f8a422d526",
+      "unexecuted": [],
+      "measurementOnly": false,
+      "status": "PASS"
+    },
+    {
+      "member": 1,
+      "role": "dut",
+      "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+      "test": "demo.twin.Guard",
+      "executed": true,
+      "original": {
+        "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+        "specId": "spec-7a4a0625-97f1-3972-bebe-0f470f6bc238",
+        "member": 1,
+        "role": "dut",
+        "test": "demo.twin.Guard",
+        "runId": "run-2bf6027d-2e87-44a2-8e77-e468ead2014c",
+        "groupRunId": "run-46d1e7c7-e497-41bb-aa23-ef367d730f0e",
+        "rootJobId": "job-17ac5749-0610-41c7-a684-6cf3586e6c38",
+        "status": "PASS",
+        "diagnostics": [],
+        "unexecuted": [],
+        "complete": true,
+        "measurementOnly": false
+      },
+      "runId": "run-2bf6027d-2e87-44a2-8e77-e468ead2014c",
+      "unexecuted": [],
+      "measurementOnly": false,
+      "status": "PASS"
+    }
+  ],
+  "previousCandidates": [],
+  "regressions": [],
+  "supplemental": [
+    {
+      "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+      "specId": "spec-55651eb3-6b70-3030-9571-bd1e9de1a0ef",
+      "member": 0,
+      "role": "dut",
+      "test": "demo.twin.Timing",
+      "runId": "run-3fbfa8a0-0fd6-41eb-bd75-8c43a53bed9d",
+      "groupRunId": "run-dbf948cd-0825-4e10-8897-20856a8f0a1e",
+      "rootJobId": "job-a12a5c45-d729-494a-9e85-2d09813034ed",
+      "status": "FAIL",
+      "diagnostics": [
+        {
+          "trial": "default",
+          "status": "FAIL",
+          "code": "TIMING_EARLY",
+          "ports": [
+            "outB"
+          ],
+          "evaluatedGt": 12,
+          "firstViolationGt": 8,
+          "expectedGt": 10,
+          "observedGt": 8,
+          "port": "outB",
+          "assertionSource": {
+            "file": "src/twin.rsl",
+            "line": 60,
+            "column": 9,
+            "start": 1595,
+            "end": 1653,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          },
+          "observedPhase": "pre",
+          "requestedPhase": "pre",
+          "edgeKind": "firstRise",
+          "sourceStatus": "KNOWN",
+          "probeWorld": {
+            "x": 3,
+            "y": 81,
+            "z": 2
+          },
+          "upstreamStatus": "OBSERVED",
+          "partId": "main",
+          "probeMachinePos": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "upstreamPath": [
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "b.path.bed",
+              "block": "minecraft:redstone_wire",
+              "seq": 16,
+              "gt": 8,
+              "phase": "tick",
+              "world": {
+                "x": 3,
+                "y": 81,
+                "z": 2
+              },
+              "kind": "power",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 16,
+                "column": 20,
+                "start": 459,
+                "end": 475,
+                "path": "b.path.bed",
+                "reason": "assign",
+                "chain": [
+                  "b.path.bed"
+                ]
+              }
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 2,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "b.path.bed",
+              "block": "minecraft:repeater",
+              "seq": 15,
+              "gt": 8,
+              "phase": "tick",
+              "world": {
+                "x": 2,
+                "y": 81,
+                "z": 2
+              },
+              "kind": "repeater",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 27,
+                "column": 23,
+                "start": 759,
+                "end": 762,
+                "path": "b.tail",
+                "reason": "delay",
+                "chain": [
+                  "b.tail",
+                  "b.tail @ src/twin.rsl:27:11",
+                  "b.tail @ src/twin.rsl:27:23",
+                  "b.tail @ src/twin.rsl:20:17",
+                  "b.path.tail @ src/twin.rsl:20:11",
+                  "b.tail @ src/twin.rsl:27:23",
+                  "b.path @ src/twin.rsl:15:50"
+                ]
+              },
+              "effectiveValue": "2rt"
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 1,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "b.path.bed",
+              "block": "minecraft:repeater",
+              "seq": 10,
+              "gt": 4,
+              "phase": "tick",
+              "world": {
+                "x": 1,
+                "y": 81,
+                "z": 2
+              },
+              "kind": "repeater",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 14,
+                "column": 50,
+                "start": 378,
+                "end": 381,
+                "path": "b.path",
+                "reason": "delay",
+                "chain": [
+                  "b.path"
+                ]
+              },
+              "effectiveValue": "2rt"
+            },
+            {
+              "partId": "main",
+              "machinePos": {
+                "x": 0,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "b.path.bed",
+              "block": "minecraft:redstone_wire",
+              "seq": 6,
+              "gt": 0,
+              "phase": "action",
+              "world": {
+                "x": 0,
+                "y": 81,
+                "z": 2
+              },
+              "kind": "power",
+              "before": 0,
+              "after": 15,
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 13,
+                "column": 20,
+                "start": 311,
+                "end": 327,
+                "path": "b.path.bed",
+                "reason": "assign",
+                "chain": [
+                  "b.path.bed"
+                ]
+              }
+            },
+            {
+              "seq": 5,
+              "gt": 0,
+              "phase": "action",
+              "stage": "timeline",
+              "kind": "drive",
+              "dimension": "minecraft:overworld",
+              "nativeTime": 3702,
+              "actionSeq": 4,
+              "world": {
+                "x": -1,
+                "y": 81,
+                "z": 2
+              },
+              "part": "main",
+              "block": "minecraft:redstone_block",
+              "port": "inB",
+              "before": 0,
+              "after": 15,
+              "beforeValues": {
+                "a.src": 15,
+                "a.dst": 0,
+                "b.src": 0,
+                "b.dst": 0,
+                "inA": 15,
+                "outA": 0,
+                "inB": 0,
+                "outB": 0
+              },
+              "afterValues": {
+                "a.src": 15,
+                "a.dst": 0,
+                "b.src": 0,
+                "b.dst": 0,
+                "inA": 15,
+                "outA": 0,
+                "inB": 0,
+                "outB": 0
+              },
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 54,
+                "column": 9,
+                "start": 1351,
+                "end": 1371,
+                "path": "Timing",
+                "reason": "timeline",
+                "chain": [
+                  "Timing"
+                ]
+              }
+            }
+          ],
+          "upstream": "b.path.bed",
+          "upstreamMachinePos": {
+            "x": 2,
+            "y": 1,
+            "z": 2
+          },
+          "upstreamWorld": {
+            "x": 2,
+            "y": 81,
+            "z": 2
+          },
+          "probeEvent": 16,
+          "event": 15,
+          "provenance": {
+            "expansionStack": [
+              {
+                "path": "",
+                "definition": "demo.twin.TwinDelay",
+                "kind": "machine",
+                "part": "main",
+                "parameters": {},
+                "origins": {},
+                "definitionSpan": {
+                  "file": "src/twin.rsl",
+                  "start": 680,
+                  "end": 886,
+                  "line": 25,
+                  "column": 1,
+                  "endLine": 32,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {},
+                "indices": [],
+                "stack": [
+                  "demo.twin.TwinDelay"
+                ]
+              },
+              {
+                "path": "b",
+                "definition": "demo.twin.Lane",
+                "kind": "component",
+                "part": "main",
+                "parameters": {
+                  "tail": {
+                    "numerator": 4,
+                    "denominator": 1,
+                    "dimension": {
+                      "game": 1,
+                      "wall": 0,
+                      "length": 0,
+                      "angle": 0,
+                      "items": 0
+                    }
+                  }
+                },
+                "origins": {
+                  "tail": {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "b.tail",
+                    "reason": "argument",
+                    "chain": [
+                      "b.tail",
+                      "b.tail @ src/twin.rsl:27:11"
+                    ]
+                  }
+                },
+                "definitionSpan": {
+                  "file": "src/twin.rsl",
+                  "start": 482,
+                  "end": 676,
+                  "line": 19,
+                  "column": 1,
+                  "endLine": 23,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {
+                  "tail": {
+                    "file": "src/twin.rsl",
+                    "start": 497,
+                    "end": 517,
+                    "line": 19,
+                    "column": 16,
+                    "endLine": 19,
+                    "endColumn": 36
+                  }
+                },
+                "indices": [],
+                "stack": [
+                  "demo.twin.TwinDelay",
+                  "demo.twin.Lane"
+                ]
+              },
+              {
+                "path": "b.path",
+                "definition": "demo.twin.Track",
+                "kind": "redstone",
+                "part": "main",
+                "parameters": {
+                  "tail": {
+                    "numerator": 4,
+                    "denominator": 1,
+                    "dimension": {
+                      "game": 1,
+                      "wall": 0,
+                      "length": 0,
+                      "angle": 0,
+                      "items": 0
+                    }
+                  }
+                },
+                "origins": {
+                  "tail": {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "b.tail",
+                    "reason": "argument",
+                    "chain": [
+                      "b.tail",
+                      "b.tail @ src/twin.rsl:27:11",
+                      "b.tail @ src/twin.rsl:27:23",
+                      "b.tail @ src/twin.rsl:20:17",
+                      "b.path.tail @ src/twin.rsl:20:11"
+                    ]
+                  }
+                },
+                "definitionSpan": {
+                  "file": "src/twin.rsl",
+                  "start": 214,
+                  "end": 478,
+                  "line": 11,
+                  "column": 1,
+                  "endLine": 17,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {
+                  "tail": {
+                    "file": "src/twin.rsl",
+                    "start": 229,
+                    "end": 249,
+                    "line": 11,
+                    "column": 16,
+                    "endLine": 11,
+                    "endColumn": 36
+                  }
+                },
+                "indices": [],
+                "stack": [
+                  "demo.twin.TwinDelay",
+                  "demo.twin.Lane",
+                  "demo.twin.Track"
+                ],
+                "instanceAliases": {
+                  "bed": {
+                    "owner": "b.path.bed",
+                    "readonly": false,
+                    "definition": "demo.twin.Bed"
+                  }
+                },
+                "published": [
+                  "bed"
+                ]
+              },
+              {
+                "path": "b.path.bed",
+                "definition": "demo.twin.Bed",
+                "kind": "structure",
+                "part": "main",
+                "parameters": {
+                  "length": 4
+                },
+                "origins": {
+                  "length": {
+                    "file": "src/twin.rsl",
+                    "line": 12,
+                    "column": 15,
+                    "start": 268,
+                    "end": 269,
+                    "path": "b.path.bed.length",
+                    "reason": "argument",
+                    "chain": [
+                      "b.path.bed.length",
+                      "b.path.bed.length @ src/twin.rsl:12:11"
+                    ]
+                  }
+                },
+                "definitionSpan": {
+                  "file": "src/twin.rsl",
+                  "start": 20,
+                  "end": 210,
+                  "line": 3,
+                  "column": 1,
+                  "endLine": 9,
+                  "endColumn": 2
+                },
+                "parameterDeclarations": {
+                  "length": {
+                    "file": "src/twin.rsl",
+                    "start": 34,
+                    "end": 53,
+                    "line": 3,
+                    "column": 15,
+                    "endLine": 3,
+                    "endColumn": 34
+                  }
+                },
+                "indices": [],
+                "stack": [
+                  "demo.twin.TwinDelay",
+                  "demo.twin.Lane",
+                  "demo.twin.Track",
+                  "demo.twin.Bed"
+                ]
+              }
+            ],
+            "transforms": [
+              {
+                "instance": "b",
+                "parent": "",
+                "part": "main",
+                "anchor": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "transform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "mode": "fixed",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "start": 741,
+                  "end": 781,
+                  "line": 27,
+                  "column": 5,
+                  "endLine": 27,
+                  "endColumn": 45
+                },
+                "indices": [],
+                "access": "private",
+                "readonly": false,
+                "obligation": "requirement-c36a80f6-66a1-30ea-ba45-d3ccdbdf4f27",
+                "parentPart": "main",
+                "sourcePart": "main",
+                "worldTransform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "automatic": false
+              },
+              {
+                "instance": "b.path",
+                "parent": "b",
+                "part": "main",
+                "anchor": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "transform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                },
+                "mode": "fixed",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "start": 526,
+                  "end": 564,
+                  "line": 20,
+                  "column": 5,
+                  "endLine": 20,
+                  "endColumn": 43
+                },
+                "indices": [],
+                "access": "private",
+                "readonly": false,
+                "obligation": "requirement-fb6c2fad-81ac-368b-b925-0df14ed8aa40",
+                "parentPart": "main",
+                "sourcePart": "main",
+                "worldTransform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "automatic": false
+              },
+              {
+                "instance": "b.path.bed",
+                "parent": "b.path",
+                "part": "main",
+                "anchor": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "transform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  }
+                },
+                "mode": "fixed",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "start": 258,
+                  "end": 290,
+                  "line": 12,
+                  "column": 5,
+                  "endLine": 12,
+                  "endColumn": 37
+                },
+                "indices": [],
+                "access": "private",
+                "readonly": false,
+                "obligation": "requirement-12a6eef1-54e0-3244-b61d-2f4c1f13fa69",
+                "parentPart": "main",
+                "sourcePart": "main",
+                "worldTransform": {
+                  "xAxis": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "yAxis": {
+                    "x": 0,
+                    "y": 1,
+                    "z": 0
+                  },
+                  "zAxis": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1
+                  },
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                },
+                "automatic": false
+              }
+            ],
+            "argumentChain": [
+              {
+                "path": "b.path",
+                "part": "main",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "b.tail",
+                  "reason": "delay",
+                  "chain": [
+                    "b.tail",
+                    "b.tail @ src/twin.rsl:27:11",
+                    "b.tail @ src/twin.rsl:27:23",
+                    "b.tail @ src/twin.rsl:20:17",
+                    "b.path.tail @ src/twin.rsl:20:11",
+                    "b.tail @ src/twin.rsl:27:23",
+                    "b.path @ src/twin.rsl:15:50"
+                  ]
+                },
+                "use": {
+                  "file": "src/twin.rsl",
+                  "line": 15,
+                  "column": 50,
+                  "start": 433,
+                  "end": 437,
+                  "path": "b.path",
+                  "reason": "delay",
+                  "chain": [
+                    "b.path"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "b.tail",
+                    "reason": "argument",
+                    "chain": [
+                      "b.tail",
+                      "b.tail @ src/twin.rsl:27:11",
+                      "b.tail @ src/twin.rsl:27:23",
+                      "b.tail @ src/twin.rsl:20:17",
+                      "b.path.tail @ src/twin.rsl:20:11"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 24
+              },
+              {
+                "path": "b",
+                "part": "main",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "b.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.tail",
+                    "b.tail @ src/twin.rsl:27:11",
+                    "b.tail @ src/twin.rsl:27:23",
+                    "b.tail @ src/twin.rsl:20:17",
+                    "b.path.tail @ src/twin.rsl:20:11"
+                  ]
+                },
+                "use": {
+                  "file": "src/twin.rsl",
+                  "line": 20,
+                  "column": 11,
+                  "start": 532,
+                  "end": 543,
+                  "path": "b.path.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.path.tail"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "b.tail",
+                    "reason": "argument",
+                    "chain": [
+                      "b.tail",
+                      "b.tail @ src/twin.rsl:27:11",
+                      "b.tail @ src/twin.rsl:27:23",
+                      "b.tail @ src/twin.rsl:20:17"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 15
+              },
+              {
+                "path": "b",
+                "part": "main",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "b.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.tail",
+                    "b.tail @ src/twin.rsl:27:11",
+                    "b.tail @ src/twin.rsl:27:23",
+                    "b.tail @ src/twin.rsl:20:17"
+                  ]
+                },
+                "use": {
+                  "file": "src/twin.rsl",
+                  "line": 20,
+                  "column": 17,
+                  "start": 538,
+                  "end": 542,
+                  "path": "b.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.tail"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "b.tail",
+                    "reason": "argument",
+                    "chain": [
+                      "b.tail",
+                      "b.tail @ src/twin.rsl:27:11"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 15
+              },
+              {
+                "path": "",
+                "part": "main",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "b.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.tail",
+                    "b.tail @ src/twin.rsl:27:11"
+                  ]
+                },
+                "use": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 11,
+                  "start": 747,
+                  "end": 763,
+                  "path": "b.tail",
+                  "reason": "argument",
+                  "chain": [
+                    "b.tail"
+                  ]
+                },
+                "inputs": [
+                  {
+                    "file": "src/twin.rsl",
+                    "line": 27,
+                    "column": 23,
+                    "start": 759,
+                    "end": 762,
+                    "path": "tail",
+                    "reason": "argument",
+                    "chain": [
+                      "tail"
+                    ]
+                  }
+                ],
+                "indices": [],
+                "ordinal": 14
+              },
+              {
+                "path": "",
+                "part": "main",
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "tail",
+                  "reason": "argument",
+                  "chain": [
+                    "tail"
+                  ]
+                },
+                "use": {
+                  "file": "src/twin.rsl",
+                  "line": 27,
+                  "column": 23,
+                  "start": 759,
+                  "end": 762,
+                  "path": "tail",
+                  "reason": "argument",
+                  "chain": [
+                    "tail"
+                  ]
+                },
+                "inputs": [],
+                "indices": [],
+                "ordinal": 14
+              }
+            ],
+            "indices": [],
+            "lastUse": {
+              "file": "src/twin.rsl",
+              "line": 15,
+              "column": 50,
+              "start": 433,
+              "end": 437,
+              "path": "b.path",
+              "reason": "delay",
+              "chain": [
+                "b.path"
+              ]
+            },
+            "operation": 24,
+            "statement": {
+              "path": "b.path",
+              "kind": "assign",
+              "policy": "strict",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 15,
+                "column": 5,
+                "start": 388,
+                "end": 438,
+                "path": "b.path",
+                "reason": "assign",
+                "chain": [
+                  "b.path"
+                ]
+              },
+              "text": "bed[2, 1, 0] = repeater(output = +X, delay = tail)",
+              "indices": [],
+              "owner": "b.path.bed",
+              "intent": "write"
+            },
+            "networks": [],
+            "ports": []
+          },
+          "effectiveValue": "2rt",
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 27,
+            "column": 23,
+            "start": 759,
+            "end": 762,
+            "path": "b.tail",
+            "reason": "delay",
+            "chain": [
+              "b.tail",
+              "b.tail @ src/twin.rsl:27:11",
+              "b.tail @ src/twin.rsl:27:23",
+              "b.tail @ src/twin.rsl:20:17",
+              "b.path.tail @ src/twin.rsl:20:11",
+              "b.tail @ src/twin.rsl:27:23",
+              "b.path @ src/twin.rsl:15:50"
+            ]
+          },
+          "stage": "evaluation",
+          "responsibility": "candidate",
+          "basis": "observations.json#trials/samples, events"
+        }
+      ],
+      "unexecuted": [],
+      "complete": true,
+      "measurementOnly": false,
+      "compared": [
+        {
+          "member": 0,
+          "violations": []
+        },
+        {
+          "member": 1,
+          "violations": []
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "candidateId": "candidate-b9a6736c-fbb8-48f6-a3f8-94ba4ec9f0ac",
+      "specId": "spec-7a4a0625-97f1-3972-bebe-0f470f6bc238",
+      "member": 1,
+      "role": "dut",
+      "test": "demo.twin.Guard",
+      "runId": "run-2bf6027d-2e87-44a2-8e77-e468ead2014c",
+      "groupRunId": "run-46d1e7c7-e497-41bb-aa23-ef367d730f0e",
+      "rootJobId": "job-17ac5749-0610-41c7-a684-6cf3586e6c38",
+      "status": "PASS",
+      "diagnostics": [],
+      "unexecuted": [],
+      "complete": true,
+      "measurementOnly": false,
+      "reason": "DUPLICATE_RUN"
+    }
+  ],
+  "originalRuns": 2,
+  "freshRuns": 0,
+  "attempt": "run-46d1e7c7-e497-41bb-aa23-ef367d730f0e",
+  "complete": true,
+  "unexecuted": [],
+  "measurementOnly": false,
+  "status": "PASS",
+  "summary": "PASS"
+}

@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "backends": [
+    {
+      "transport": "python",
+      "backend": "local",
+      "provider": "chat-completions",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "model": {
+        "backend": "local",
+        "facts": {
+          "currentSetting": 3,
+          "observedGameTicks": 10,
+          "expectedGameTicks": 8
+        },
+        "allowed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "usage": {
+          "prompt_tokens": 108,
+          "prompt_tokens_details": {
+            "cached_tokens": 107
+          },
+          "completion_tokens": 6,
+          "total_tokens": 114
+        },
+        "provider": "chat-completions",
+        "model": "qwen2.5:latest",
+        "setting": 2,
+        "request": "Choose the new tail repeater delay for a late or early edge. One repeater setting step adds exactly 2 game ticks. The rest of the circuit is locked. Return a JSON object with only the integer key setting in [1,4]. Do not use tools or read any files. {\"currentSetting\":3,\"observedGameTicks\":10,\"expectedGameTicks\":8}"
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 50,
+        "counts": {
+          "CANDIDATE": 1,
+          "REPAIR": 1,
+          "ITERATION": 2,
+          "MODEL": 1,
+          "SIMULATION": 48
+        },
+        "action": "advance world",
+        "cancelled": false
+      },
+      "physicalChanges": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 2
+          },
+          "block": "minecraft:repeater",
+          "property": "delay",
+          "before": "3",
+          "after": "2",
+          "sourcePath": "b.tail"
+        }
+      ],
+      "runs": [
+        {
+          "phase": "generate",
+          "runId": "run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb",
+          "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+          "status": "FAIL",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "events": 16
+        },
+        {
+          "phase": "reproduce",
+          "runId": "run-69f3e60d-e9b6-4279-8151-61243722bee7",
+          "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+          "status": "FAIL",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "events": 16
+        },
+        {
+          "phase": "full_fresh_baseline",
+          "runId": "run-a78b3130-56c8-4252-a2d7-2231f1df65de",
+          "candidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+          "status": "PASS",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 8
+          },
+          "events": 16
+        }
+      ]
+    },
+    {
+      "transport": "in-game",
+      "backend": "cloud",
+      "provider": "codex",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "model": {
+        "backend": "cloud",
+        "facts": {
+          "currentSetting": 3,
+          "observedGameTicks": 10,
+          "expectedGameTicks": 8
+        },
+        "allowed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "provider": "codex",
+        "setting": 2,
+        "request": "Choose the new tail repeater delay for a late or early edge. One repeater setting step adds exactly 2 game ticks. The rest of the circuit is locked. Return a JSON object with only the integer key setting in [1,4]. Do not use tools or read any files. {\"currentSetting\":3,\"observedGameTicks\":10,\"expectedGameTicks\":8}"
+      },
+      "work": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 50,
+        "counts": {
+          "REPAIR": 1,
+          "MODEL": 1,
+          "SIMULATION": 48,
+          "ITERATION": 2,
+          "CANDIDATE": 1
+        },
+        "action": "advance world",
+        "cancelled": false
+      },
+      "physicalChanges": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 2,
+            "y": 1,
+            "z": 2
+          },
+          "block": "minecraft:repeater",
+          "property": "delay",
+          "before": "3",
+          "after": "2",
+          "sourcePath": "b.tail"
+        }
+      ],
+      "runs": [
+        {
+          "phase": "generate",
+          "runId": "run-e35cf1b6-21b2-45b9-80db-8e70a93daf1d",
+          "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+          "status": "FAIL",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "events": 16
+        },
+        {
+          "phase": "reproduce",
+          "runId": "run-e1e27c20-3be8-4f3a-9aa2-e3c4f1e8e6be",
+          "candidateId": "candidate-40c2b091-5945-449a-bb5a-a05397ec6ed6",
+          "status": "FAIL",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 10
+          },
+          "events": 16
+        },
+        {
+          "phase": "full_fresh_baseline",
+          "runId": "run-3d85c47f-f9ca-457d-95a5-4abdf9f643b5",
+          "candidateId": "candidate-88d5a29f-aa3c-4946-afa9-bd53defebdb7",
+          "status": "PASS",
+          "edges": {
+            "default.outA.firstRise": 8,
+            "default.outB.firstRise": 8
+          },
+          "events": 16
+        }
+      ]
+    }
+  ]
+}

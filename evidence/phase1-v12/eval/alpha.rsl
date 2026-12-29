@@ -1,0 +1,12 @@
+module alpha
+type Width = Int[1..]
+pub record Pair {
+  left: Width
+}
+pub enum Mode { Open, Closed }
+pub fn take(p: Pair) -> Int { return p.left }
+pub fn mode(x: Mode) -> Int {
+  return match x { Open => 1, Closed => 2 }
+}
+pub fn through<T>(x:T) -> T { return x }
+pub fn checkWidth(x:Width) -> Int { return x }

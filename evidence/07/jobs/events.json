@@ -1,0 +1,837 @@
+[
+  {
+    "jobId": "job-d03ad491-7838-4ad0-912a-e10d0819a047",
+    "operation": "design_optimize",
+    "pages": [
+      {
+        "after": 0,
+        "next": 2
+      },
+      {
+        "after": 2,
+        "next": 4
+      },
+      {
+        "after": 4,
+        "next": 6
+      },
+      {
+        "after": 6,
+        "next": 7
+      },
+      {
+        "after": 7,
+        "next": 9
+      },
+      {
+        "after": 9,
+        "next": 11
+      },
+      {
+        "after": 11,
+        "next": 13
+      },
+      {
+        "after": 13,
+        "next": 15
+      },
+      {
+        "after": 15,
+        "next": 17
+      },
+      {
+        "after": 17,
+        "next": 19
+      },
+      {
+        "after": 19,
+        "next": 21
+      },
+      {
+        "after": 21,
+        "next": 22
+      },
+      {
+        "after": 22,
+        "next": 23
+      }
+    ],
+    "controls": [
+      {
+        "jobId": "job-d03ad491-7838-4ad0-912a-e10d0819a047",
+        "operation": "design_optimize",
+        "status": "PAUSING",
+        "done": false,
+        "completedCount": 1,
+        "eventCount": 7
+      },
+      {
+        "jobId": "job-d03ad491-7838-4ad0-912a-e10d0819a047",
+        "operation": "design_optimize",
+        "status": "PAUSED",
+        "done": false,
+        "completedCount": 2,
+        "eventCount": 9
+      },
+      {
+        "jobId": "job-d03ad491-7838-4ad0-912a-e10d0819a047",
+        "operation": "design_optimize",
+        "status": "RUNNING",
+        "done": false,
+        "completedCount": 2,
+        "eventCount": 10
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "state",
+        "data": {
+          "status": "QUEUED"
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 3,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 0,
+            "counts": {
+              "ITERATION": 1
+            },
+            "action": "expand parameters",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 4,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 1,
+            "counts": {
+              "ITERATION": 1,
+              "EXPANSION": 1,
+              "CANDIDATE": 1
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 5,
+        "kind": "retained",
+        "data": {
+          "index": 0
+        }
+      },
+      {
+        "seq": 6,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 2,
+            "counts": {
+              "ITERATION": 2,
+              "EXPANSION": 2,
+              "CANDIDATE": 2
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 7,
+        "kind": "state",
+        "data": {
+          "status": "PAUSING"
+        }
+      },
+      {
+        "seq": 8,
+        "kind": "retained",
+        "data": {
+          "index": 1
+        }
+      },
+      {
+        "seq": 9,
+        "kind": "state",
+        "data": {
+          "status": "PAUSED"
+        }
+      },
+      {
+        "seq": 10,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 11,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 3,
+            "counts": {
+              "ITERATION": 3,
+              "EXPANSION": 3,
+              "CANDIDATE": 3
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "kind": "retained",
+        "data": {
+          "index": 2
+        }
+      },
+      {
+        "seq": 13,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 4,
+            "counts": {
+              "ITERATION": 4,
+              "EXPANSION": 4,
+              "CANDIDATE": 4
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 14,
+        "kind": "retained",
+        "data": {
+          "index": 3
+        }
+      },
+      {
+        "seq": 15,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 5,
+            "counts": {
+              "ITERATION": 5,
+              "EXPANSION": 5,
+              "CANDIDATE": 5
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 16,
+        "kind": "retained",
+        "data": {
+          "index": 4
+        }
+      },
+      {
+        "seq": 17,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 6,
+            "counts": {
+              "ITERATION": 6,
+              "EXPANSION": 6,
+              "CANDIDATE": 6
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 18,
+        "kind": "retained",
+        "data": {
+          "index": 5
+        }
+      },
+      {
+        "seq": 19,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 7,
+            "counts": {
+              "ITERATION": 7,
+              "EXPANSION": 7,
+              "CANDIDATE": 7
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 20,
+        "kind": "retained",
+        "data": {
+          "index": 6
+        }
+      },
+      {
+        "seq": 21,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 8,
+            "counts": {
+              "ITERATION": 8,
+              "EXPANSION": 8,
+              "CANDIDATE": 8
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 22,
+        "kind": "retained",
+        "data": {
+          "index": 7
+        }
+      },
+      {
+        "seq": 23,
+        "kind": "state",
+        "data": {
+          "status": "SUCCEEDED"
+        }
+      }
+    ]
+  },
+  {
+    "jobId": "job-6caec7cd-2911-42fd-b124-a9e0860d8a57",
+    "operation": "design_optimize",
+    "pages": [
+      {
+        "after": 0,
+        "next": 4
+      },
+      {
+        "after": 4,
+        "next": 6
+      },
+      {
+        "after": 6,
+        "next": 7
+      },
+      {
+        "after": 7,
+        "next": 9
+      },
+      {
+        "after": 9,
+        "next": 11
+      },
+      {
+        "after": 11,
+        "next": 13
+      },
+      {
+        "after": 13,
+        "next": 14
+      },
+      {
+        "after": 14,
+        "next": 16
+      }
+    ],
+    "controls": [
+      {
+        "jobId": "job-6caec7cd-2911-42fd-b124-a9e0860d8a57",
+        "operation": "design_optimize",
+        "status": "PAUSING",
+        "done": false,
+        "completedCount": 1,
+        "eventCount": 7
+      },
+      {
+        "jobId": "job-6caec7cd-2911-42fd-b124-a9e0860d8a57",
+        "operation": "design_optimize",
+        "status": "PAUSED",
+        "done": false,
+        "completedCount": 2,
+        "eventCount": 9
+      },
+      {
+        "jobId": "job-6caec7cd-2911-42fd-b124-a9e0860d8a57",
+        "operation": "design_optimize",
+        "status": "RUNNING",
+        "done": false,
+        "completedCount": 2,
+        "eventCount": 10
+      },
+      {
+        "jobId": "job-6caec7cd-2911-42fd-b124-a9e0860d8a57",
+        "operation": "design_optimize",
+        "status": "CANCELLING",
+        "done": false,
+        "completedCount": 3,
+        "eventCount": 14
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "state",
+        "data": {
+          "status": "QUEUED"
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 3,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 0,
+            "counts": {
+              "ITERATION": 1
+            },
+            "action": "expand parameters",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 4,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 1,
+            "counts": {
+              "ITERATION": 1,
+              "EXPANSION": 1,
+              "CANDIDATE": 1
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 5,
+        "kind": "retained",
+        "data": {
+          "index": 0
+        }
+      },
+      {
+        "seq": 6,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 2,
+            "counts": {
+              "ITERATION": 2,
+              "EXPANSION": 2,
+              "CANDIDATE": 2
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 7,
+        "kind": "state",
+        "data": {
+          "status": "PAUSING"
+        }
+      },
+      {
+        "seq": 8,
+        "kind": "retained",
+        "data": {
+          "index": 1
+        }
+      },
+      {
+        "seq": 9,
+        "kind": "state",
+        "data": {
+          "status": "PAUSED"
+        }
+      },
+      {
+        "seq": 10,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 11,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 3,
+            "counts": {
+              "ITERATION": 3,
+              "EXPANSION": 3,
+              "CANDIDATE": 3
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "kind": "retained",
+        "data": {
+          "index": 2
+        }
+      },
+      {
+        "seq": 13,
+        "kind": "progress",
+        "data": {
+          "event": "work",
+          "progress": {
+            "limits": {
+              "work": 5000000,
+              "deadlineEpochMs": 0,
+              "expansions": 0,
+              "candidates": 0,
+              "iterations": 0,
+              "simulationTicks": 0,
+              "modelUnits": 0
+            },
+            "used": 4,
+            "counts": {
+              "ITERATION": 4,
+              "EXPANSION": 4,
+              "CANDIDATE": 4
+            },
+            "action": "reserve candidate",
+            "cancelled": false
+          }
+        }
+      },
+      {
+        "seq": 14,
+        "kind": "state",
+        "data": {
+          "status": "CANCELLING"
+        }
+      },
+      {
+        "seq": 15,
+        "kind": "retained",
+        "data": {
+          "index": 3
+        }
+      },
+      {
+        "seq": 16,
+        "kind": "state",
+        "data": {
+          "status": "CANCELLED"
+        }
+      }
+    ]
+  },
+  {
+    "jobId": "job-aa3bcfbc-30f5-44a3-94b8-dc8de7a796d8",
+    "operation": "sim_batch",
+    "pages": [
+      {
+        "after": 0,
+        "next": 2
+      },
+      {
+        "after": 2,
+        "next": 3
+      },
+      {
+        "after": 3,
+        "next": 4
+      },
+      {
+        "after": 4,
+        "next": 5
+      },
+      {
+        "after": 5,
+        "next": 7
+      }
+    ],
+    "controls": [],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "state",
+        "data": {
+          "status": "QUEUED"
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 3,
+        "kind": "progress",
+        "data": {
+          "event": "world_start",
+          "runId": "run-8b0ecfff-928c-40c0-bee9-1ba2774e4811",
+          "test": "demo.twin.Timing"
+        }
+      },
+      {
+        "seq": 4,
+        "kind": "retained",
+        "data": {
+          "index": 0
+        }
+      },
+      {
+        "seq": 5,
+        "kind": "progress",
+        "data": {
+          "event": "world_start",
+          "runId": "run-09bc37eb-b2d8-478c-b10d-f5cf73b1f4c3",
+          "test": "demo.twin.Timing"
+        }
+      },
+      {
+        "seq": 6,
+        "kind": "retained",
+        "data": {
+          "index": 1
+        }
+      },
+      {
+        "seq": 7,
+        "kind": "state",
+        "data": {
+          "status": "SUCCEEDED"
+        }
+      }
+    ]
+  },
+  {
+    "jobId": "job-e80acd3b-39b6-48a1-9e58-c0f94f2aa018",
+    "operation": "sim_branch",
+    "pages": [
+      {
+        "after": 0,
+        "next": 2
+      },
+      {
+        "after": 2,
+        "next": 3
+      },
+      {
+        "after": 3,
+        "next": 5
+      }
+    ],
+    "controls": [],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "state",
+        "data": {
+          "status": "QUEUED"
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "state",
+        "data": {
+          "status": "RUNNING"
+        }
+      },
+      {
+        "seq": 3,
+        "kind": "progress",
+        "data": {
+          "event": "world_start",
+          "runId": "run-0aa6fb70-37c8-4195-bb32-83b32dfc904a",
+          "test": "demo.twin.Timing"
+        }
+      },
+      {
+        "seq": 4,
+        "kind": "retained",
+        "data": {
+          "index": 0
+        }
+      },
+      {
+        "seq": 5,
+        "kind": "state",
+        "data": {
+          "status": "SUCCEEDED"
+        }
+      }
+    ]
+  }
+]

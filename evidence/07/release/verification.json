@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "kit": {
+    "files": 96,
+    "links": 41,
+    "mod": "rsl-fabric-0.1.0.jar",
+    "version": "0.1.0",
+    "nestedCore": true,
+    "dependencies": [
+      "mods/rsl-fabric-0.1.0.jar",
+      "tools/lib/error_prone_annotations-2.50.0.jar",
+      "tools/lib/gson-2.15.0.jar",
+      "tools/lib/rsl-compiler-0.1.0.jar",
+      "tools/lib/rsl-core-0.1.0.jar",
+      "tools/lib/rsl-sim-0.1.0.jar",
+      "tools/lib/rsl-tools-0.1.0.jar"
+    ]
+  },
+  "projects": [
+    {
+      "name": "demo.cascade",
+      "entry": "demo.cascade.Cascade",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.cascade.CascadeTiming"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-cd1087ec-94c8-48f8-b6bf-602c44eb0529",
+      "designId": "design-1edbc06b-44c2-3e7a-bad2-1aeb2333e8d4",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.crossbar",
+      "entry": "demo.crossbar.Array16",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [],
+      "cells": 1367,
+      "candidateId": "candidate-7134bb8a-b9f1-4386-b115-96fefd0a0afe",
+      "designId": "design-ddcf7caf-55f5-30e0-afdd-060971b24fb2",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.farm",
+      "entry": "demo.farm.SlimeFarm",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [],
+      "cells": 999,
+      "candidateId": "candidate-b00d2d4a-16be-4b4f-a010-277b5dcaa399",
+      "designId": "design-2d4e6ee5-6550-386c-8e17-d417eea63768",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.implementation",
+      "entry": "demo.implementation.Pair",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.implementation.Timing",
+        "demo.implementation.Isolation"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-efe3d2a3-393a-496d-92b9-a5da867af5eb",
+      "designId": "design-798aee7c-ef4c-3655-ad22-452b45e34c80",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.logic",
+      "entry": "demo.logic.HalfAdder",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.logic.Truth",
+        "demo.logic.CounterTiming"
+      ],
+      "cells": 98,
+      "candidateId": "candidate-73ba661f-37c4-4c76-8b32-b31b24601b46",
+      "designId": "design-58380e97-68f3-32a8-8880-8e03eeacf4d6",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.relay",
+      "entry": "demo.relay.Relay",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [],
+      "cells": 88,
+      "candidateId": "candidate-4f1ec563-61de-4aae-91ff-aa9471eda433",
+      "designId": "design-1028babf-5012-3d09-a318-f9ff97171eb1",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.sorter",
+      "entry": "demo.sorter.Sorter",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [],
+      "cells": 36,
+      "candidateId": "candidate-63fa2364-3e0b-4d17-b346-94d6911af83f",
+      "designId": "design-8d3bc396-ba83-3f46-955e-c7d561f5fbc9",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.space",
+      "entry": "demo.space.SpaceRig",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.space.TrialLoad"
+      ],
+      "cells": 273,
+      "candidateId": "candidate-c9f5cc9d-84cf-4577-be67-b8f4de0d00dc",
+      "designId": "design-2eef07e0-888e-3a95-bbf6-af963791fb80",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.twin",
+      "entry": "demo.twin.TwinDelay",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.twin.Timing"
+      ],
+      "cells": 16,
+      "candidateId": "candidate-c3cd8616-c34b-4a53-bc18-ef21f7adeb41",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "status": "STATIC_OK"
+    },
+    {
+      "name": "demo.validation",
+      "entry": "demo.validation.Rig",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "tests": [
+        "demo.validation.Inventory",
+        "demo.validation.WrongQuantity",
+        "demo.validation.Ordered",
+        "demo.validation.ReverseOrder",
+        "demo.validation.Measurement",
+        "demo.validation.Entity",
+        "demo.validation.EnvironmentOnly",
+        "demo.validation.StructureOnly",
+        "demo.validation.RedstoneOnly",
+        "demo.validation.ComponentOnly"
+      ],
+      "cells": 8,
+      "candidateId": "candidate-030992bd-c38b-4c31-ab46-27fbadbe1645",
+      "designId": "design-91c197ef-a1cb-3738-8e80-b88ce4fbf793",
+      "status": "STATIC_OK"
+    }
+  ],
+  "samples": [
+    {
+      "candidateId": "candidate-451c01ef-a89e-497d-9aee-25d113c7abda",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "runId": "run-029135f8-b5bd-4e3c-b414-7a3f66fdc50a",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+      "status": "FAIL",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "source": "b.tail",
+      "samples": 26,
+      "matched": [
+        "cli",
+        "java",
+        "sdk",
+        "mcp"
+      ]
+    },
+    {
+      "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+      "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+      "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "runId": "run-35d2c674-931a-4311-8674-3950e0689edf",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "planId": "plan-0408b49e-2ce7-3113-a94f-dfdee5af20d8",
+      "status": "PASS",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "source": "b.tail",
+      "samples": 26,
+      "matched": [
+        "cli",
+        "java",
+        "sdk",
+        "mcp"
+      ]
+    }
+  ],
+  "mcpTools": 32,
+  "unchanged": true
+}

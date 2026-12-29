@@ -1,0 +1,66 @@
+{
+  "status": "OK",
+  "name": "atelier.quay",
+  "revision": "rev-874beee3-d82d-3ac8-a0c0-d3e9c24c6e7d",
+  "entry": "atelier.quay.QuaySignals",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "minecraft": "26.4.1",
+  "sources": [
+    ".rsl/packages/official/rsl/std/0.1.0/src/prelude.rsl",
+    "src/night.rsl"
+  ],
+  "dependencies": {
+    "format": 2,
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "minecraft": "26.4.1",
+    "loader": "fabric",
+    "roots": {
+      "std": "rsl/std"
+    },
+    "packages": {
+      "rsl/std": {
+        "id": "rsl/std",
+        "version": "0.1.0",
+        "source": "official",
+        "language": "1.0",
+        "minecraft": "26.4.1",
+        "loader": "fabric",
+        "requires": [],
+        "roots": {},
+        "sourceFiles": [
+          "src/build.rsl",
+          "src/farm.rsl",
+          "src/logic.rsl",
+          "src/logistics.rsl",
+          "src/portal.rsl",
+          "src/prelude.rsl",
+          "src/routing.rsl",
+          "src/sorting.rsl",
+          "src/timing.rsl"
+        ]
+      }
+    }
+  },
+  "machines": [
+    "atelier.quay.QuaySignals",
+    "atelier.quay.Warehouse"
+  ],
+  "components": [
+    "atelier.quay.Marker"
+  ],
+  "tests": [
+    "atelier.quay.QuayBoarding",
+    "atelier.quay.WarehouseDark"
+  ],
+  "editableParameters": [
+    "berth.armed"
+  ],
+  "editableNetworks": [],
+  "editableImplementations": [],
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "compiler": "0.1.0",
+  "compilerBuild": "v1.2-stage8",
+  "warnings": []
+}

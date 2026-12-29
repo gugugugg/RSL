@@ -1,0 +1,23 @@
+module verification.rig
+
+structure Stage {
+    default anchor atRail = Pos(2,0,1)
+    self[0..=9,0,0] = mc.stone
+    self[0,1,0] = block(mc.red_bed, facing="east", part="foot")
+    self[1,1,0] = block(mc.red_bed, facing="east", part="head")
+    self[2,1,0] = block(mc.rail, shape="ascending_east")
+    self[3,1,0] = mc.stone
+    self[3,2,0] = block(mc.rail, shape="east_west")
+    self[4,1,0] = block(mc.sticky_piston, facing="up", extended=true)
+    self[4,2,0] = block(mc.piston_head, facing="up", type="sticky")
+    self[5,1,0] = block(mc.chest, facing="north", type="left")
+    self[6,1,0] = block(mc.chest, facing="north", type="right")
+    inventory self[5,1,0] { slot[1]=stack(mc.diamond, 2) }
+    self[7,1,0] = block(mc.oak_door, facing="south", half="lower")
+    self[7,2,0] = block(mc.oak_door, facing="south", half="upper")
+    self[8,1,0] = block(mc.lever, face="floor", facing="west")
+    self[9,1,0] = block(mc.water, level=2)
+}
+machine PulseRack {
+    place Stage() as tower at (10,64,20) forward -X mirror X
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "blocks": 7,
+  "connections": 8,
+  "processes": [
+    39072,
+    55488,
+    17200,
+    27676,
+    53140,
+    35664,
+    6752,
+    5436
+  ],
+  "found": 2,
+  "rootJobId": "job-569644f5-7804-4f7a-b60f-340ed0c66e0e",
+  "reopenedRunId": "run-64b6a42b-1a6f-42f0-87d3-e00b26630c00",
+  "runs": [
+    {
+      "status": "FAIL",
+      "runId": "run-dfead78d-33d2-4ae8-a5a3-9a66f68a141a",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-b4fd811b-d667-458e-a5de-fe6868b9c9b6",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 10
+      },
+      "advancedGt": 24
+    },
+    {
+      "status": "FAIL",
+      "runId": "run-f873e7e5-519c-4323-b95b-b31400f5d667",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-b4fd811b-d667-458e-a5de-fe6868b9c9b6",
+      "stage": "reproduce"
+    },
+    {
+      "status": "PASS",
+      "runId": "run-21d310a9-df64-4901-9a5d-f510a0d3feb4",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-deb447be-5d01-40b7-82d7-fc902f8d7519",
+      "stage": "full_fresh_baseline"
+    },
+    {
+      "status": "PASS",
+      "runId": "run-8e548112-2759-4207-8df8-9ca9729c5937",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-deb447be-5d01-40b7-82d7-fc902f8d7519",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 8
+      },
+      "advancedGt": 24
+    },
+    {
+      "status": "PASS",
+      "runId": "run-64b6a42b-1a6f-42f0-87d3-e00b26630c00",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-83df21c5-6c36-452e-b90a-1983bd04b294",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 8
+      },
+      "advancedGt": 24
+    }
+  ],
+  "physicalChanges": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "3",
+      "after": "2",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "sourcePreserved": true,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 663,
+    "counts": {
+      "SIMULATION": 120,
+      "REGION": 280,
+      "PHYSICAL": 80,
+      "CANDIDATE": 3,
+      "REPAIR": 1,
+      "ITERATION": 2,
+      "RECOMPUTE": 4,
+      "PREPARATION": 178
+    },
+    "action": "run run-64b6a42b-1a6f-42f0-87d3-e00b26630c00",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999337,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  }
+}

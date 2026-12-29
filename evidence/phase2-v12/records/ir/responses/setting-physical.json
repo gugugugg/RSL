@@ -1,0 +1,330 @@
+{
+  "status": "IR_OK",
+  "stage": "physical",
+  "entry": "review.field.Survey",
+  "irId": "ir-781b448f-4589-465d-966b-609aa039442c",
+  "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "instances": 5,
+  "operations": 21,
+  "networks": 8,
+  "obligations": 21,
+  "previous": {
+    "stage": "layout",
+    "irId": "ir-c05ac28d-5b96-4080-b371-52e1f80cc135",
+    "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-3c1b6bff-7ce4-490f-be1a-00a0b4ef3357",
+      "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+    },
+    {
+      "stage": "logic",
+      "irId": "ir-a1f3032e-f87f-46f6-b6a9-9f563d3c7959",
+      "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+    },
+    {
+      "stage": "layout",
+      "irId": "ir-c05ac28d-5b96-4080-b371-52e1f80cc135",
+      "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+    }
+  ],
+  "revision": "rev-486884b1-8cd8-3a3a-b0c2-46aa320b4381",
+  "candidateId": "candidate-f2ca63d4-59d5-45f3-8da4-b13f08443252",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": -9,
+        "y": 2,
+        "z": 1
+      },
+      "max": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "runMin": {
+        "x": -9,
+        "y": 2,
+        "z": 1
+      },
+      "runMax": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 1
+      },
+      "face": "-Z",
+      "owner": "south",
+      "readonly": false
+    },
+    {
+      "name": "finish",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "south",
+      "readonly": false
+    }
+  ],
+  "rootJobId": "job-b0b00880-2308-4c78-b1d3-dc51ba009d28",
+  "comparison": {
+    "stage": "physical",
+    "beforeDesignId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843",
+    "afterDesignId": "design-e4556309-106c-3e9c-b31d-012a3fda53be",
+    "changed": [
+      {
+        "key": "physicalCell:south/main/-9,3,2",
+        "change": "modified",
+        "before": {
+          "block": "minecraft:repeater",
+          "state": {
+            "locked": "false",
+            "facing": "north",
+            "powered": "false",
+            "delay": "3"
+          },
+          "owner": "south",
+          "part": "main",
+          "pos": {
+            "x": -9,
+            "y": 3,
+            "z": 2
+          }
+        },
+        "after": {
+          "block": "minecraft:repeater",
+          "state": {
+            "locked": "false",
+            "facing": "north",
+            "powered": "false",
+            "delay": "4"
+          },
+          "owner": "south",
+          "part": "main",
+          "pos": {
+            "x": -9,
+            "y": 3,
+            "z": 2
+          }
+        }
+      },
+      {
+        "key": "operation:south/assign#3",
+        "change": "modified",
+        "before": {
+          "path": "south",
+          "part": "main",
+          "source": {
+            "file": "src/survey.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 221,
+            "end": 280,
+            "path": "south",
+            "reason": "assign",
+            "chain": [
+              "south"
+            ]
+          },
+          "indices": [],
+          "text": "self[1, 1, 0] = repeater(output = +X, delay = driveTicks())",
+          "policy": "strict",
+          "captures": {},
+          "kind": "assign",
+          "ordinal": 9,
+          "definition": "review.field.Sprint",
+          "owner": "south",
+          "intent": "write",
+          "region": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 0
+                },
+                "hi": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 0
+                }
+              }
+            ]
+          },
+          "block": "minecraft:repeater",
+          "state": {
+            "delay": "3",
+            "facing": "west",
+            "locked": "false",
+            "powered": "false"
+          }
+        },
+        "after": {
+          "path": "south",
+          "part": "main",
+          "source": {
+            "file": "src/survey.rsl",
+            "line": 10,
+            "column": 5,
+            "start": 221,
+            "end": 280,
+            "path": "south",
+            "reason": "assign",
+            "chain": [
+              "south"
+            ]
+          },
+          "indices": [],
+          "text": "self[1, 1, 0] = repeater(output = +X, delay = driveTicks())",
+          "policy": "strict",
+          "captures": {},
+          "kind": "assign",
+          "ordinal": 9,
+          "definition": "review.field.Sprint",
+          "owner": "south",
+          "intent": "write",
+          "region": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 0
+                },
+                "hi": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 0
+                }
+              }
+            ]
+          },
+          "block": "minecraft:repeater",
+          "state": {
+            "delay": "4",
+            "facing": "west",
+            "locked": "false",
+            "powered": "false"
+          }
+        }
+      }
+    ],
+    "invalidated": [
+      "physicalCell:south/main/-9,3,2",
+      "operation:south/assign#3",
+      "physical:south",
+      "check:south",
+      "instance:south",
+      "partition:main",
+      "logic:south",
+      "placement:south",
+      "layout:south",
+      "alias:start",
+      "alias:finish",
+      "check:south.rx",
+      "check:south.tx",
+      "layout:$root",
+      "logic:$root",
+      "physical:$root",
+      "check:start",
+      "check:finish"
+    ],
+    "causes": {
+      "physical:south": "physicalCell:south/main/-9,3,2",
+      "check:south": "physicalCell:south/main/-9,3,2",
+      "instance:south": "operation:south/assign#3",
+      "partition:main": "physical:south",
+      "logic:south": "instance:south",
+      "placement:south": "instance:south",
+      "layout:south": "logic:south",
+      "alias:start": "logic:south",
+      "alias:finish": "logic:south",
+      "check:south.rx": "logic:south",
+      "check:south.tx": "logic:south",
+      "layout:$root": "layout:south",
+      "logic:$root": "alias:start",
+      "physical:$root": "layout:$root",
+      "check:start": "logic:$root",
+      "check:finish": "logic:$root"
+    }
+  },
+  "invalidated": [
+    "physicalCell:south/main/-9,3,2",
+    "operation:south/assign#3",
+    "physical:south",
+    "check:south",
+    "instance:south",
+    "partition:main",
+    "logic:south",
+    "placement:south",
+    "layout:south",
+    "alias:start",
+    "alias:finish",
+    "check:south.rx",
+    "check:south.tx",
+    "layout:$root",
+    "logic:$root",
+    "physical:$root",
+    "check:start",
+    "check:finish"
+  ],
+  "cells": 12,
+  "ir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\setting-physical-after.json",
+  "message": "physical · 5 个实例，21 条操作 · F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\setting-physical-after.json · 受影响 [\"physicalCell:south/main/-9,3,2\",\"operation:south/assign#3\",\"physical:south\",\"check:south\",\"instance:south\",\"partition:main\",\"logic:south\",\"placement:south\",\"layout:south\",\"alias:start\",\"alias:finish\",\"check:south.rx\",\"check:south.tx\",\"layout:$root\",\"logic:$root\",\"physical:$root\",\"check:start\",\"check:finish\"]",
+  "jobId": "job-b0b00880-2308-4c78-b1d3-dc51ba009d28",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 60,
+    "counts": {
+      "REGION": 24,
+      "PHYSICAL": 12,
+      "CANDIDATE": 1,
+      "PREPARATION": 24
+    },
+    "action": "physical review.field.Survey",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999940,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\state\\jobs"
+}

@@ -1,0 +1,24 @@
+known cells=2 checks=12
+  structure reload true true metadataDiff=[]
+  logic reload true true metadataDiff=[]
+  layout reload true true metadataDiff=[]
+"IMPLEMENTATION" "app.Provider" "require" null "PASS" {"sizeX":{"type":"Int","value":"2"}}
+"IMPLEMENTATION" "app.Provider" "environment" null "UNKNOWN" {}
+"IMPLEMENTATION" "app.Pin" "port" "unit.item.child.bit" "PASS" {}
+"IMPLEMENTATION" "app.Provider" "placement" null "PASS" {}
+"IMPLEMENTATION" "app.Provider" "port" "unit.item.data" "PASS" {"child":{"type":"Instance","readonly":false,"path":"unit.item.child"}}
+"PUBLIC" "app.Header" "require" null "PASS" {"sizeX":{"type":"Int","value":"2"}}
+"PUBLIC" "app.Header" "environment" null "UNKNOWN" {}
+"PUBLIC" "app.Header" "port" "unit.item.data" "PASS" {}
+"PUBLIC" "app.Carrier" "placement" null "PASS" {}
+"PUBLIC" "app.Carrier" "port" "unit.tip" "PASS" {"item":{"type":"Instance","readonly":false,"path":"unit.item"}}
+"CALLER" "app.KnownFace" "placement" null "PASS" {}
+"IMPLEMENTATION" null "support" null "UNKNOWN" null
+forwarded cells=2 checks=11
+  structure reload true true metadataDiff=[]
+  logic reload true true metadataDiff=[]
+  layout reload true true metadataDiff=[]
+SwappedFace rejected=src/rack.rsl:32:11: INTERFACE: app.WrongFace 不满足 app.Header，IMPL_CONTACT data 接触面不符
+ShiftedFace rejected=src/rack.rsl:32:11: INTERFACE: app.WrongPosition 不满足 app.Header，src/rack.rsl:6:5: IMPL_CONTACT: data 接触格不符，要求 0,0,0，实际 1,0,0
+Reordered rejected=src/rack.rsl:71:11: INTERFACE: app.Flipped 不满足 app.Word，src/rack.rsl:64:5: IMPL_CONTACT: data[0] 接触格不符，要求 0,0,0，实际 1,0,0
+contract rejected=src/rack.rsl:4:13: NO_SOLUTION: unit.item [] 硬约束不满足

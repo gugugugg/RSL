@@ -1,0 +1,26 @@
+case	status	expected	observed	main_body
+callerScope	PASS	check cells	4 cells 0,0,0 .. 3,1,0	place lib.Bed(helper()) as bed at (0,0,0)
+definitionScope	PASS	check cells	2 cells 0,0,0 .. 1,1,0	place lib.Bed() as bed at (0,0,0)
+declarationArray	PASS	check cells	32 cells 0,0,0 .. 1,1,30	place lib.RepeaterArray(lib.Bed) as rows at (0,0,0)
+readOnlyView	PASS	check cells	3 cells 0,0,0 .. 2,1,0	place lib.Reader(lib.Bed) as r at (0,0,0)
+writableHandle	PASS	check cells	2 cells 0,0,0 .. 1,1,0	place lib.Writer(lib.Bed) as w at (0,0,0)
+publishedNested	PASS	check cells	2 cells 6,0,0 .. 7,1,0	place lib.PublicFrame() as f at (5,0,0)\noverride f.pad[0,0,0] = mc.glass
+capturedFactory	PASS	check cells	2 cells 0,0,0 .. 1,1,0	var n = 2\nlet bed = lib.Bed(n)\nn = 4\nplace bed at (0,0,0)
+localShadow	PASS	check cells	2 cells 0,0,0 .. 1,1,0	let n = 2\nif true { let n = 5 }\nplace lib.Bed(lib.shadow(n)) as bed at (0,0,0)
+loopMutation	PASS	check cells	4 cells 0,0,0 .. 3,1,0	var width: Int = 0\nfor i in 0..<4 { width = width + 1 }\nplace lib.Bed(width) as bed at (0,0,0)
+compatibleInterface	PASS	check cells	2 cells 0,0,0 .. 1,1,0	place lib.Use(lib.Implements) as f at (0,0,0)
+genericBody	PASS	check cells	3 cells 0,0,0 .. 2,0,0	place lib.Grain<Int>(3) as b at (0,0,0)
+incompatibleInterface	PASS	reject: Missing compatible port SourcePort.out	entry.rsl:5:15: Use.source expected Component<SourcePort>: Invalid operands for Missing compatible port SourcePort.out: [PrivateFrame]	place lib.Use(lib.PrivateFrame) as f at (0,0,0)
+wrongBodyKind	PASS	reject: expected readonly Structure	entry.rsl:5:18: Reader.cell expected readonly Structure: Invalid operands for Structure: [Bar]	place lib.Reader(lib.Bar) as r at (0,0,0)
+forwardReadOnly	PASS	reject: READONLY	bodies.rsl:35:14: READONLY: view	place lib.Relay(lib.Bed) as r at (0,0,0)
+readOnlyAlias	PASS	reject: READONLY	entry.rsl:8:10: READONLY: pad	readonly let first = lib.Bed()\nlet second = first\nplace second as pad at (0,0,0)\noverride pad[0,0,0] = mc.glass
+typedReadOnly	PASS	reject: READONLY	entry.rsl:7:7: READONLY: first	let first: readonly Structure = lib.Bed()\nplace first at (0,0,0)\nclear first[0,1,0]
+readOnlyRegionAlias	PASS	reject: READONLY	entry.rsl:7:6: READONLY: pad	readonly place lib.Bed() as pad at (0,0,0)\nlet area = pad[0,1,0]\nfill area with mc.glass
+typedReadOnlyArray	PASS	reject: READONLY	entry.rsl:7:10: READONLY: pad	let rows: Array<readonly Structure,2> = array(2, lib.Bed())\nplace rows[1] as pad at (0,0,0)\noverride pad[0,0,0] = mc.glass
+nestedReadOnly	PASS	reject: READONLY	entry.rsl:6:7: READONLY: pad	place lib.VisibleFrame() as f at (0,0,0)\npatch f.pad[0,0,0] { value = 2 }
+hiddenMember	PASS	reject: UNKNOWN_OR_PRIVATE	entry.rsl:6:10: UNKNOWN_OR_PRIVATE: pad	place lib.PrivateFrame() as f at (0,0,0)\noverride f.pad[0,0,0] = mc.glass
+localLeak	PASS	reject: Unknown name hidden	entry.rsl:6:15: Unknown name hidden	if true { let hidden = 4 }\nplace lib.Bed(hidden) as b at (0,0,0)
+typedMutation	PASS	reject: outside	entry.rsl:6:1: EXPAND:  Invalid operands for outside 1..: [0]	var n: PositiveInt = 2\nn = 0\nplace lib.Bed(n) as b at (0,0,0)
+hiddenDefinition	PASS	reject: UNKNOWN_OR_PRIVATE	entry.rsl:5:7: UNKNOWN_OR_PRIVATE: lib.SourcePort	place lib.SourcePort() as f at (0,0,0)
+bodyCycle	PASS	reject: bodies.LoopA -> bodies.LoopB -> bodies.LoopA	bodies.rsl:79:1: RECURSION: app.Main -> bodies.LoopA -> bodies.LoopB -> bodies.LoopA	place lib.LoopA() as a at (0,0,0)
+placeTwice	PASS	reject: ALREADY_PLACED	entry.rsl:8:1: ALREADY_PLACED: two	let one = lib.Bed()\nlet two = one\nplace one at (0,0,0)\nplace two at (3,0,0)

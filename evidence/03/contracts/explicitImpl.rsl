@@ -1,0 +1,45 @@
+module evidence.contract
+
+component Transport {
+    input src: Signal<Bool> face -X
+    output dst: Signal<Bool> face +X
+}
+
+impl Narrow for Transport {
+    self[0..<4, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (3, 1, 0)] fixed
+    input src: Signal<Bool> at self[0, 1, 0] face -X
+    output dst: Signal<Bool> at self[3, 1, 0] face +X
+    
+    
+}
+impl Square for Transport {
+    self[0..<3, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (2, 1, 0)] fixed
+    input src: Signal<Bool> at self[0, 1, 0] face -X
+    output dst: Signal<Bool> at self[2, 1, 0] face +X
+    self[0, 0, 2] = mc.stone
+    
+}
+impl BadFace for Transport {
+    self[0..<2, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (1, 1, 0)] fixed
+    input src: Signal<Bool> at self[0, 1, 0] face -X
+    output dst: Signal<Bool> at self[1, 1, 0] face -X
+    
+    
+}
+impl WrongWorld for Transport {
+    self[0..<2, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (1, 1, 0)] fixed
+    input src: Signal<Bool> at self[0, 1, 0] face -X
+    output dst: Signal<Bool> at self[1, 1, 0] face +X
+    requires environment { dimension == mc.nether }
+    
+}
+
+machine Top {
+    place Transport() as t at (0, 0, 0) using Narrow
+    expose t.src as source
+    expose t.dst as destination
+}

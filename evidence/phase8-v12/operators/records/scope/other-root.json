@@ -1,0 +1,44 @@
+{
+  "status": "ERROR",
+  "code": "PROPOSAL_MISMATCH",
+  "message": "PROPOSAL_MISMATCH proposal-564bd26a-b330-3ec7-8183-917490278af8",
+  "stage": "compiler",
+  "responsibility": "evidence",
+  "basis": "PROPOSAL_MISMATCH proposal-564bd26a-b330-3ec7-8183-917490278af8",
+  "stopReason": "PROPOSAL_MISMATCH proposal-564bd26a-b330-3ec7-8183-917490278af8",
+  "unfinished": [
+    {
+      "operation": "design_patch",
+      "action": "physical demo.twin.TwinDelay"
+    }
+  ],
+  "jobId": "job-b6cdeaa0-0abe-4f38-9f9a-4055e21a671c",
+  "rootJobId": "job-b6cdeaa0-0abe-4f38-9f9a-4055e21a671c",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 589,
+    "counts": {
+      "REGION": 336,
+      "RECOMPUTE": 2,
+      "PHYSICAL": 64,
+      "CANDIDATE": 1,
+      "PREPARATION": 187
+    },
+    "action": "physical demo.twin.TwinDelay",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999411,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/scope-final-state/jobs"
+}

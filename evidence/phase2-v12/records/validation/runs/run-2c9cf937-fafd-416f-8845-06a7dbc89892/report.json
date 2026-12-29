@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-77a2106a-5c35-3868-aa33-68ab701ee9c6",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "designId": "environment-273d44f2-3931-336f-9e1c-62ecfe68328d",
+  "runId": "run-2c9cf937-fafd-416f-8845-06a7dbc89892",
+  "test": "demo.validation.EnvironmentOnly",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "environmentOnly": true,
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            },
+            "max": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 2,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 122,
+        "column": 9,
+        "start": 3160,
+        "end": 3198,
+        "path": "EnvironmentOnly",
+        "reason": "timeline",
+        "chain": [
+          "EnvironmentOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "always",
+      "window": 2,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 123,
+        "column": 9,
+        "start": 3207,
+        "end": 3260,
+        "path": "EnvironmentOnly",
+        "reason": "timeline",
+        "chain": [
+          "EnvironmentOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [],
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-88b17456-18c6-3471-9a88-2d05127501f4",
+  "fixtureId": "fixture-4c09afe0-69be-4b6b-93cf-28b5535ee885",
+  "rootJobId": "job-8255470a-20de-47de-b2be-93c2e10068f7",
+  "specRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 2,
+  "reservedGt": 2,
+  "mapping": {},
+  "candidateRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4"
+}

@@ -1,0 +1,39 @@
+module transfer.wharf
+
+component Rails(shift: Int) {
+    input data: Signal<Bits<3>>
+    output leds: Bus<3>
+}
+component Moving(shift: Int) {
+    self[shift, 0, 0..=6 step 3] = mc.stone
+    self[shift, 1, 0..=6 step 3] = mc.redstone_wire
+    input data: Signal<Bits<3>> at self[shift, 1, 0..=6 step 3] face -X
+    output leds: Bus<3> at self[shift, 1, 0..=6 step 3] face +X
+}
+impl Moving for Rails
+machine Hoist(offset: Int = 3, grade: Int = 1) {
+    place Rails(offset) as board using Moving at (0, 0, 0) fixed
+    self[15, 0, 0] = mc.stone
+    self[15, 1, 0] = repeater(output = +Z, delay = grade * 1rt)
+    expose board.data as word
+    expose board.leds as panel
+}
+environment TestPad {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(25, 80, 16)
+}
+testbench SignalTest for Hoist(grade = 4) in TestPad() {
+    setup {
+        drive dut.word = 0
+        wait 3gt
+    }
+    timeline {
+        drive dut.word = 1
+        wait 3gt
+        expect dut.panel.value == 1
+        drive dut.word = 2
+        wait 3gt
+        expect dut.panel.value == 2
+    }
+}

@@ -1,0 +1,840 @@
+{
+  "distribution": {
+    "version": "0.1.0",
+    "build": "v1.2-stage8",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "minecraft": "26.4.1",
+    "release": "release-01",
+    "modules": [
+      {
+        "name": "mods/rsl-fabric-0.1.0.jar",
+        "bytes": 1175657
+      },
+      {
+        "name": "tools/lib/rsl-compiler-0.1.0.jar",
+        "bytes": 1174027
+      },
+      {
+        "name": "tools/lib/rsl-core-0.1.0.jar",
+        "bytes": 459957
+      },
+      {
+        "name": "tools/lib/rsl-sim-0.1.0.jar",
+        "bytes": 317792
+      },
+      {
+        "name": "tools/lib/rsl-tools-0.1.0.jar",
+        "bytes": 401917
+      }
+    ]
+  },
+  "compile": {
+    "count": 62,
+    "status": {
+      "STATIC_OK": 62
+    },
+    "siteOnly": 0
+  },
+  "rejectedSources": {
+    "unknown-setting": "UNKNOWN_FIELD",
+    "unknown-player-mode": "PLAYER_BINDING",
+    "conflicting-baselines": "WORLD_CONFLICT",
+    "write-in-timeline": "READONLY",
+    "ambiguous-injection": "INJECTION_POINT",
+    "bad-part": "MOUNT",
+    "missing-part": "MOUNT",
+    "wrong-dimension": "DIMENSION",
+    "empty-hold": "EMPTY_INTERVAL",
+    "mixed-phases": "OPERATOR",
+    "zero-full-tick": "TICK_WINDOW",
+    "no-support": "SUPPORT",
+    "inside-support": "SUPPORT_FACE"
+  },
+  "budget": {
+    "status": "BUDGET_EXHAUSTED",
+    "message": "SIMULATION limit at run run-d1f1a094-2f26-464d-be07-7c43263618b6 (requested 20, available 8)",
+    "budget": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 8,
+        "modelUnits": 0
+      },
+      "used": 1,
+      "counts": {
+        "PREPARATION": 1
+      },
+      "action": "run run-d1f1a094-2f26-464d-be07-7c43263618b6",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999999,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "nativeRuns": 0
+  },
+  "additionalSiteRejection": {
+    "archive": "occupied.zip",
+    "record": "occupied.json",
+    "runId": "run-8be83615-8dcb-4006-862a-27c7147565b3",
+    "siteCode": "SITE_OCCUPIED",
+    "nativeStarted": true,
+    "advancedGt": 0
+  },
+  "prior": {
+    "archive": "records.zip",
+    "replay": {
+      "count": 62,
+      "status": {
+        "PASS": 32,
+        "FAIL": 9,
+        "measurement": 10,
+        "ERROR": 5,
+        "INCONCLUSIVE": 4
+      },
+      "siteOnly": 2
+    },
+    "reportCount": 60,
+    "siteRecords": [
+      "conflict01",
+      "islands02"
+    ],
+    "controls": [
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T14",
+      "T17"
+    ]
+  },
+  "native": {
+    "archive": "terminal.zip",
+    "entry": "rsl test --offline",
+    "total": 62,
+    "completedWithObservations": 60,
+    "trialCount": 64,
+    "siteOutcomes": {
+      "PASS": 55,
+      "FAIL": 2,
+      "UNKNOWN": 3
+    },
+    "advancedGt": 88013,
+    "conclusions": {
+      "PASS": 32,
+      "FAIL": 9,
+      "measurement": 10,
+      "ERROR": 5,
+      "INCONCLUSIVE": 4
+    },
+    "siteRejections": [
+      "conflict01",
+      "islands02"
+    ],
+    "replay": {
+      "count": 62,
+      "status": {
+        "PASS": 32,
+        "FAIL": 9,
+        "measurement": 10,
+        "ERROR": 5,
+        "INCONCLUSIVE": 4
+      },
+      "siteOnly": 2
+    },
+    "reportCount": 60,
+    "audit": "terminal-audit.json",
+    "directGroups": [
+      "handsAndChunks",
+      "teardownIsolation",
+      "actualWindows",
+      "rateCut",
+      "coverageIdentity",
+      "pairedStations",
+      "initialAndAdjacent",
+      "singleRise",
+      "spatialEntry",
+      "timedSites",
+      "decoyLocation",
+      "fixedPlacement",
+      "isolatedWorlds",
+      "declaredOrder",
+      "effectiveWindow",
+      "eventCursor",
+      "layers",
+      "boundSlots",
+      "temporarySupport",
+      "siteCases",
+      "portalIdentity",
+      "longWindow"
+    ],
+    "controls": "terminal-controls.json",
+    "entries": {
+      "bothways01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-ee6b201b-2d48-4691-bbcb-3b3bcaec2571",
+        "candidateId": "candidate-142c8488-c37f-4aeb-93b3-5eb973d70182",
+        "specId": "spec-56a4d775-caa8-3c59-bb44-6f3f0d83371f",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "decoy01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-d707543a-0bc5-439d-bb61-290cf82965be",
+        "candidateId": "candidate-5d02a937-c3d4-42a6-8157-99cc29ecd0c4",
+        "specId": "spec-70ffac4d-8f4a-3fa7-8f8d-95cd84a20017",
+        "measurementOnly": false,
+        "diagnostics": [
+          "PORTAL_PAIRING",
+          "PORTAL_DESTINATION"
+        ]
+      },
+      "west01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-087835b1-0518-4e48-b21b-e285f65788cc",
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "specId": "spec-42a02dc7-041f-365e-9d38-02e524802c89",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "east01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-a5f0a341-9bea-4c42-adfb-913c5a4aef94",
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "specId": "spec-c904983d-87e4-353c-8b8b-b47f9ca9cc70",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "linked02": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-06605aaa-7359-4b00-8e72-c4d1164732da",
+        "candidateId": "candidate-148ed990-c13f-4d03-8489-13d4bbcd5b09",
+        "specId": "spec-3c093d0d-c8c4-33a9-80a6-25bbbc3fd0d1",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "islands01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-bca8b4fa-50fc-4b9e-b95d-9380705fab71",
+        "candidateId": "candidate-015aa527-c2c4-4a34-873c-4a6699d304cc",
+        "specId": "spec-efa1d9a0-79b1-3bed-8064-9f90ae37610a",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "islands02": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-29a2a9c1-bee3-4b97-8445-a61c812abf06",
+        "rejection": {
+          "status": "ERROR",
+          "code": "SITE_FAIL"
+        },
+        "simulatedGt": 0,
+        "diagnostics": []
+      },
+      "hands02": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-e0da49e9-c994-4722-9a25-64166e495137",
+        "candidateId": "candidate-50853d77-0b42-45cf-a78b-8583529fe4e8",
+        "specId": "spec-3886fbd8-23d6-3007-b294-9084cf4869fd",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "hands01": {
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "matches": true,
+        "runId": "run-2dfb3128-7fdd-46b1-9b6e-593bb1c5145c",
+        "candidateId": "candidate-83d12d6b-0b95-4c3d-bdba-9f13867874b1",
+        "specId": "spec-8cdb21f2-7812-34af-843e-44258dd0f748",
+        "measurementOnly": false,
+        "diagnostics": [
+          "INPUT_NOT_EFFECTIVE"
+        ]
+      },
+      "phases01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-08ca7c84-d966-4796-92cf-deaeb9d3e1f2",
+        "candidateId": "candidate-cb240151-d466-4276-a8bd-c14c202b1134",
+        "specId": "spec-d12117d8-f1e0-3a4d-a9ce-1598e3ecd4d6",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "north01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-77bcb0ed-6b9e-428b-b63d-6fb912cc9882",
+        "candidateId": "candidate-ca345398-a0ba-4197-931e-ae3a9e0b6b92",
+        "specId": "spec-d1cb7c56-600a-3fbf-b11e-0b51250b5f75",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "south01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-79893d66-b34f-4101-9e6a-adbfa164fd44",
+        "candidateId": "candidate-68eecd12-9a2e-43c1-95b4-f41250be6d7d",
+        "specId": "spec-a3368eb6-38c2-3583-938d-4f8635b51aa6",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "flanks01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-62ca9372-2454-449c-90a7-e5336310f3c6",
+        "candidateId": "candidate-6d1dbecc-67b5-46d4-a44f-aa91dfc5b58f",
+        "specId": "spec-6502d2fa-8679-3d79-b94a-7cef01eb76bd",
+        "measurementOnly": false,
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ]
+      },
+      "push01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-be99f618-e6f9-41da-86df-8cb8d6fce783",
+        "candidateId": "candidate-83691c2f-179a-4750-98cd-0913a19f327a",
+        "specId": "spec-ea279e28-0283-3dde-99c9-2c538bd2d0a5",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "push02": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-bc271d50-6321-4adc-a7e7-6bc2040cf9b4",
+        "candidateId": "candidate-b444bc38-6b3b-4c13-a474-1b039dbd8ded",
+        "specId": "spec-525edaaa-f1db-33b2-9f05-196a79e92eeb",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "push03": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-9f288a24-14be-4af3-bb2b-ca369b40d739",
+        "candidateId": "candidate-7ea4fa65-4dc9-4553-952d-80c514a4081a",
+        "specId": "spec-bdf73c8e-5692-3487-9965-5bc484868974",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "fault01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-6dd576c5-c1c0-470a-a01a-80fdd600cb1a",
+        "candidateId": "candidate-7424d726-c249-4d81-9262-4c62915ed2af",
+        "specId": "spec-e43ad096-8861-3ca5-b200-4fd43109c69a",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "clean01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-f5d4e89c-f38f-4866-be3c-595b21f0d85c",
+        "candidateId": "candidate-0bc118ef-820a-485d-8eba-94ade323a7e6",
+        "specId": "spec-4d0a244a-decf-3071-9988-4d1705db6480",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "earlysite01": {
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "matches": true,
+        "runId": "run-2ee6fb3a-6231-48cd-8ab1-c954b62be1b8",
+        "candidateId": "candidate-486184f2-e905-4a62-b289-cd439c74a8e6",
+        "specId": "spec-39970b00-0f40-3969-a1d1-beed7ef78e7e",
+        "measurementOnly": true,
+        "diagnostics": [
+          "SITE_FAIL"
+        ]
+      },
+      "endsite01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-ce387b40-ec7b-4bc7-b05c-0ed94034fb96",
+        "candidateId": "candidate-250be9c8-46c6-469d-9e52-7069d3318740",
+        "specId": "spec-1e93759b-5598-3f4c-8b6b-d3afc07fa342",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "offsets01": {
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "matches": true,
+        "runId": "run-78dbdd74-f831-4604-8236-ed8a241ba732",
+        "candidateId": "candidate-d0a177f9-b9e5-4a80-ad74-3fa301c76b32",
+        "specId": "spec-9a176d57-a32a-340c-9194-b9239fd40b0f",
+        "measurementOnly": true,
+        "diagnostics": [
+          "SITE_FAIL"
+        ]
+      },
+      "conflict01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-d0e952b0-fb96-413f-a25b-9d016eb7397a",
+        "rejection": {
+          "status": "ERROR",
+          "code": "SITE_FAIL"
+        },
+        "simulatedGt": 0,
+        "diagnostics": []
+      },
+      "site01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-31a13d88-b03a-47c6-88cb-f620b1858466",
+        "candidateId": "candidate-1210cffd-ae2c-4451-9341-6bf5c3e870cb",
+        "specId": "spec-ea38e022-862d-3c33-af4d-53c35355b8a5",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "unknown01": {
+        "expected": "INCONCLUSIVE",
+        "actual": "INCONCLUSIVE",
+        "matches": true,
+        "runId": "run-77e47231-1f96-4061-982f-49a3c8aa2b98",
+        "candidateId": "candidate-e0aa8972-30d9-4281-b8ac-a575daf948c4",
+        "specId": "spec-e589e276-d179-3b61-8514-2e24caf1ed85",
+        "measurementOnly": false,
+        "diagnostics": [
+          "SITE_UNKNOWN"
+        ]
+      },
+      "assumed01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-2b8deb38-c081-4dd3-959d-5c5ea45f512b",
+        "candidateId": "candidate-540664bf-a36d-43e9-abd5-e5eb909c3559",
+        "specId": "spec-96a062c5-c7be-361d-be9f-b6fd0565dae4",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "moved01": {
+        "expected": "INCONCLUSIVE",
+        "actual": "INCONCLUSIVE",
+        "matches": true,
+        "runId": "run-e00ed3e4-5383-4761-99b8-12cbec46baaa",
+        "candidateId": "candidate-96bd481f-f7ae-4eaf-b407-9521f44a2372",
+        "specId": "spec-453dc9cd-6ae1-3d11-98eb-6bf3a1114f78",
+        "measurementOnly": false,
+        "diagnostics": [
+          "SITE_UNKNOWN"
+        ]
+      },
+      "kept02": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-5978c339-0b55-4fd7-be01-c244e38ccf95",
+        "candidateId": "candidate-81552005-d1c7-4f68-888c-b182723029ab",
+        "specId": "spec-61a6b508-e4c2-39ca-84b8-86c4d391e276",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "absent01": {
+        "expected": "INCONCLUSIVE",
+        "actual": "INCONCLUSIVE",
+        "matches": true,
+        "runId": "run-3e45044b-05f0-4156-963f-12471675e1bd",
+        "candidateId": "candidate-7345c914-885c-43c5-9229-4e741e5565cb",
+        "specId": "spec-92d94eb6-a4fc-3514-8744-dc4741ad9daf",
+        "measurementOnly": false,
+        "diagnostics": [
+          "KEEP_EXISTING_INCONCLUSIVE"
+        ]
+      },
+      "drop01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-beb5a6af-fc58-4a9a-9e5c-b8173adf3f74",
+        "candidateId": "candidate-a3fcd20e-0242-4137-827e-d479adf0a5e4",
+        "specId": "spec-1b7d6e59-4188-38c5-9032-a6c6e8217149",
+        "measurementOnly": false,
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ]
+      },
+      "rejected01": {
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "matches": true,
+        "runId": "run-f618cc8a-80a6-4ef0-bc6d-eff94b068ca8",
+        "candidateId": "candidate-e5587b8a-b638-4d72-b875-0b3fac15d80c",
+        "specId": "spec-d7afe98f-20e1-3eaf-8076-722e067d6844",
+        "measurementOnly": false,
+        "diagnostics": [
+          "INPUT_NOT_EFFECTIVE"
+        ]
+      },
+      "rates02": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-3db79db8-6ff6-4927-a639-7aa169be2281",
+        "candidateId": "candidate-ae318d39-5ce8-41e0-a813-9a4d51a3f6d1",
+        "specId": "spec-ee0b0fdb-b409-3bfa-a28a-e01da12b2061",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "passage02": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-40e34366-f393-4218-9071-1a52a370b078",
+        "candidateId": "candidate-17c22433-ee1b-45ea-b921-387b3d7ba75a",
+        "specId": "spec-b10e7d69-3ea8-345a-b118-c8ae5e11907e",
+        "measurementOnly": false,
+        "diagnostics": [
+          "LOGISTICS_FAIL",
+          "LOGISTICS_FAIL"
+        ]
+      },
+      "backfeed01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-a4129f5a-97ac-4e30-9288-7862155c7c44",
+        "candidateId": "candidate-e622c7e4-acb4-43b2-9980-fa7963920dff",
+        "specId": "spec-a49dd752-1277-3d2a-8443-daa75c87f166",
+        "measurementOnly": false,
+        "diagnostics": [
+          "INPUT_BACKFEED"
+        ]
+      },
+      "contact01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-13f20110-0194-49e2-9aa3-f0ec6fc38bbc",
+        "candidateId": "candidate-0d28a4d6-a974-4563-9f40-8ff2c10cc1e1",
+        "specId": "spec-9579eb7e-f47b-354c-8dc7-1818d5186ff0",
+        "measurementOnly": false,
+        "diagnostics": [
+          "LOGISTICS_FAIL"
+        ]
+      },
+      "rack01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-a5ae2743-31fe-415a-a704-80a0442ba0b3",
+        "candidateId": "candidate-0009ace3-2793-418a-baf6-c0e1268999cd",
+        "specId": "spec-31cbf4f9-3510-3147-bc74-90ca1d3c55aa",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "rack02": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-4c45b8f8-c556-4cfd-9132-7c67222bd353",
+        "candidateId": "candidate-26f6d706-3d8d-4fa3-9a25-6bc7cbe7d644",
+        "specId": "spec-31cbf4f9-3510-3147-bc74-90ca1d3c55aa",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "clocks01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-5fe83aca-f90f-448f-bd2f-87dd47704c06",
+        "candidateId": "candidate-38d6e489-efe3-4b94-8e33-6bd9896ab1c0",
+        "specId": "spec-5bb3d72d-5da2-3d0d-bed7-063c5664bfc8",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "open01": {
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "matches": true,
+        "runId": "run-d64445dd-60da-4a31-93d5-bcd899f44893",
+        "candidateId": "candidate-cea402ac-1f8f-4f1c-a526-9191c8f66e5c",
+        "specId": "spec-19f21668-6f60-388c-bd7c-ecd46d53970d",
+        "measurementOnly": true,
+        "diagnostics": [
+          "TEST_EVALUATION",
+          "MISSING_READ"
+        ]
+      },
+      "temporary01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-7a806403-273a-49ee-af92-9835b713eeae",
+        "candidateId": "candidate-19038868-8cef-4ca1-90af-c8c3fad191b7",
+        "specId": "spec-c3779bc7-d5a5-36f4-9f4d-ec8845977fa8",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "permanent01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-492950a7-b796-4cc4-b764-3b6dd98ef0b7",
+        "candidateId": "candidate-909607f5-3da2-43f8-b496-d36e85e1b653",
+        "specId": "spec-97b833ba-05b8-3e8a-971b-6e8d3a567cac",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "actors": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-e2d70103-e767-4d66-8101-7ff8da1c1081",
+        "candidateId": "candidate-4c712df2-1cd3-479a-b2f3-078a89e95b3a",
+        "specId": "spec-d5383a92-2816-3425-8e55-c612c0fdef55",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "presence01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-fc622f5f-9b7b-4986-a67e-637cbe5f6174",
+        "candidateId": "candidate-dce65c23-5209-467a-a8a7-99532c067ed8",
+        "specId": "spec-bd6453c5-629d-3ea8-9ebc-6c7c43956412",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "shift01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-ef6c83e9-b3cf-4692-9e37-27f2dc48e705",
+        "candidateId": "candidate-e16c4f2f-1214-4410-8fe9-d60d31c4d898",
+        "specId": "spec-1dde1ac0-d5da-3871-b93f-c4079c06f2ce",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "early01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-5dbcbbd7-f4c4-438b-b682-ed0eb0a5dbd5",
+        "candidateId": "candidate-a2c42942-b87d-402e-819d-c181a200a230",
+        "specId": "spec-89e4749f-4929-339d-8db0-20702bebf319",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "sample": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-7ad9718f-7db0-4632-b082-48489fbd94ac",
+        "candidateId": "candidate-5f4f7e36-8320-49e0-a36b-f9ac13794f65",
+        "specId": "spec-27ed9780-084b-371e-82e2-4135e0338f23",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "together": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-7c888c9f-7cec-4da5-8870-9eb5da3f4300",
+        "candidateId": "candidate-1cb8561d-c35a-4c6e-a95b-b5f3944cb36e",
+        "specId": "spec-f5753fba-d2d3-3d92-bba3-f256d66d57a0",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "chapter": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-c75e70b9-43a2-46f5-a7f2-e3bb9178112a",
+        "candidateId": "candidate-1fea3343-0328-46c3-b5af-b24c3ff4886d",
+        "specId": "spec-073a9365-588a-3037-8d1f-6ee76424c9d9",
+        "measurementOnly": false,
+        "diagnostics": [
+          "TIMING_LATE"
+        ]
+      },
+      "prefix": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-7f4e6e25-613e-478e-872f-02c6cc814776",
+        "candidateId": "candidate-8eb02d6e-d8f5-4d71-87b1-e0882e812c98",
+        "specId": "spec-91b8f5f0-c663-3473-8167-275f40f99944",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "timeout": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-88ce7876-a761-45c0-aab4-b8190499da49",
+        "candidateId": "candidate-ba773cca-658a-4ff5-95b5-c356f50a0e92",
+        "specId": "spec-549de72c-840a-3d2f-9333-ac457e415711",
+        "measurementOnly": false,
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ]
+      },
+      "edges": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-65e6a15b-5e9e-45a0-951d-14c38abd8cfd",
+        "candidateId": "candidate-780235e7-84b5-438c-b146-6ab0aadd78c9",
+        "specId": "spec-3c3e282b-a4f1-38ce-9703-20fce6da93ef",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "delay": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-0003e611-e189-4156-9a47-6b38ee5a58c8",
+        "candidateId": "candidate-f01771ac-7db9-4d67-8a15-ba27715f0c59",
+        "specId": "spec-67ad8365-7cd7-32e8-a4b2-ffc438ffa826",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "long": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-3f2c3fe5-3d06-4e5a-9322-37e8027092d4",
+        "fixtureId": "fixture-346ef75e-ec80-4abe-81c2-c09ad1144df0",
+        "specId": "spec-34ed4d51-963f-330b-8013-164f76ec7818",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "isolated": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-074d90c8-a6a0-4ac0-8612-8a8b899073e6",
+        "candidateId": "candidate-2a697a2b-2a8f-44eb-853a-c4ae28517b0f",
+        "specId": "spec-5915e533-4dc9-3047-9af2-fd9ae01bf75e",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "reverse": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-a5bb37dd-9e72-424d-93a9-5379fec0f6a9",
+        "candidateId": "candidate-90dae540-3f68-403b-a225-91e4a6bda776",
+        "specId": "spec-83095361-1f89-3c14-b580-55737b30b7f5",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "alone": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-a92e20f8-d38c-434c-b1f0-f1477a35df22",
+        "candidateId": "candidate-6246980d-7be7-414e-978e-aacb9e6029a9",
+        "specId": "spec-d53ca646-6f9b-3f4f-b8df-51dde45c9131",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "acquired01": {
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "matches": true,
+        "runId": "run-d9e71f0c-bde1-426f-adea-76c3107ab9c2",
+        "candidateId": "candidate-65e5dc42-8475-4c1d-8ad4-d9295c9c5fd7",
+        "specId": "spec-e7ae7308-5263-3202-912b-03be7cdd5a89",
+        "measurementOnly": false,
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ]
+      },
+      "immediate01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-75a0b1a2-d722-4709-9333-4279c6bf5df3",
+        "candidateId": "candidate-a8f227ca-8705-4578-b22a-ef04b1e27df3",
+        "specId": "spec-d120e263-ba2d-3d37-921c-66ec43bc5b44",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "remainder01": {
+        "expected": "PASS",
+        "actual": "PASS",
+        "matches": true,
+        "runId": "run-293f0cf5-16f1-46f9-8e5b-11407a5b3a5b",
+        "candidateId": "candidate-95b27f53-f139-4d55-a4df-3c70a842d4e8",
+        "specId": "spec-f18428b4-2e29-332c-bfd6-5d8d3e359d65",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "rates01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-fe7b49d5-52be-4c76-bbe9-c9e3849144e9",
+        "candidateId": "candidate-94ca4aea-2072-40a2-b568-48b7fd1b005a",
+        "specId": "spec-b9de674b-d3cb-36d8-ac6c-069d1873203a",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "measure01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-a443e712-17ca-4456-ba5e-70e0a9220089",
+        "candidateId": "candidate-6b298f26-0ea7-4585-ad10-a5f0682e86d7",
+        "specId": "spec-4e596306-b67d-38df-86eb-4ce886f7ac09",
+        "measurementOnly": true,
+        "diagnostics": []
+      },
+      "cover01": {
+        "expected": "INCONCLUSIVE",
+        "actual": "INCONCLUSIVE",
+        "matches": true,
+        "runId": "run-868ac125-9163-43c6-b58f-1c0117771c3f",
+        "candidateId": "candidate-9b778332-222a-4e9d-8c21-36987b812dd5",
+        "specId": "spec-2a795024-0e25-3f41-9e35-c2789d59e6d7",
+        "measurementOnly": false,
+        "diagnostics": []
+      },
+      "day01": {
+        "expected": null,
+        "actual": null,
+        "matches": true,
+        "runId": "run-e7d6e755-acef-4357-bb0a-1721bfb50a3e",
+        "fixtureId": "fixture-4c273014-65d9-40c3-bdbe-f852b766ee93",
+        "specId": "spec-d58df26f-acae-3b18-b683-1626e7fce9a2",
+        "measurementOnly": true,
+        "diagnostics": []
+      }
+    }
+  }
+}

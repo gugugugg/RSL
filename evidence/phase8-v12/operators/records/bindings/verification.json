@@ -1,0 +1,1006 @@
+{
+  "status": "PASS",
+  "specId": "spec-e056b08c-e992-3f84-abb5-d32781ae621c",
+  "initial": "candidate-9e7f858e-3994-4c9e-a294-9a09f7341657",
+  "new": "candidate-4d9b8687-4f5b-4841-b2e9-810310d4cc99",
+  "oldPorts": [
+    {
+      "name": "word[0]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "word[1]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 3
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "word[2]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 6
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "panel[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "panel[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 3
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "panel[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 2,
+      "readonly": false
+    }
+  ],
+  "newPorts": [
+    {
+      "name": "word[0]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "word[1]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 3
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "word[2]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 6
+      },
+      "face": "-X",
+      "owner": "board",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "panel[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "panel[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 3
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "panel[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": -7,
+        "y": 1,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "board",
+      "aggregate": "Bus<3>",
+      "lane": 2,
+      "readonly": false
+    }
+  ],
+  "fixed": {
+    "offset": {
+      "type": "Int",
+      "value": "3"
+    },
+    "grade": {
+      "type": "Int",
+      "value": "4"
+    }
+  },
+  "moved": {
+    "offset": {
+      "type": "Int",
+      "value": "-7"
+    },
+    "grade": {
+      "type": "Int",
+      "value": "4"
+    }
+  },
+  "refused": {
+    "fixedArg": "FIXED_PARAMETER",
+    "noLed": "MISSING_PORT",
+    "swapped": "PORT_ORDER"
+  },
+  "runId": "run-390d0aa8-3632-4a28-a773-ed270e596391",
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 3,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/wharf.rsl",
+        "line": 34,
+        "column": 9,
+        "start": 992,
+        "end": 1019,
+        "path": "SignalTest",
+        "reason": "timeline",
+        "chain": [
+          "SignalTest"
+        ]
+      },
+      "evaluatedGt": 3,
+      "mode": "instant",
+      "ports": [
+        "panel[0]",
+        "panel[1]",
+        "panel[2]"
+      ],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 7,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/wharf.rsl",
+        "line": 37,
+        "column": 9,
+        "start": 1075,
+        "end": 1102,
+        "path": "SignalTest",
+        "reason": "timeline",
+        "chain": [
+          "SignalTest"
+        ]
+      },
+      "evaluatedGt": 7,
+      "mode": "instant",
+      "ports": [
+        "panel[0]",
+        "panel[1]",
+        "panel[2]"
+      ],
+      "status": "PASS",
+      "window": 0
+    }
+  ],
+  "samples": [
+    {
+      "gt": -3,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": -3,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": -2,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": -2,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": -1,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": -1,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 0,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 0,
+      "phase": "post",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 1,
+      "phase": "pre",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 1,
+      "phase": "post",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 2,
+      "phase": "pre",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 2,
+      "phase": "post",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 3,
+      "phase": "pre",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 3,
+      "phase": "post",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 4,
+      "phase": "pre",
+      "values": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 15,
+        "board.data[1]": 0,
+        "board.data[2]": 0,
+        "board.leds[0]": 15,
+        "board.leds[1]": 0,
+        "board.leds[2]": 0,
+        "word[0]": 15,
+        "word[1]": 0,
+        "word[2]": 0,
+        "panel[0]": 15,
+        "panel[1]": 0,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 4,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 5,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 5,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 6,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 6,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 7,
+      "phase": "pre",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    },
+    {
+      "gt": 7,
+      "phase": "post",
+      "values": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      },
+      "drivers": {
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0
+      },
+      "contacts": {
+        "board.data[0]": 0,
+        "board.data[1]": 15,
+        "board.data[2]": 0,
+        "board.leds[0]": 0,
+        "board.leds[1]": 15,
+        "board.leds[2]": 0,
+        "word[0]": 0,
+        "word[1]": 15,
+        "word[2]": 0,
+        "panel[0]": 0,
+        "panel[1]": 15,
+        "panel[2]": 0
+      }
+    }
+  ],
+  "contact": {
+    "part": "main",
+    "direction": "input",
+    "type": "Signal<Bit>",
+    "face": "-X",
+    "local": {
+      "x": -7,
+      "y": 1,
+      "z": 0
+    },
+    "world": {
+      "x": 18,
+      "y": 81,
+      "z": 16
+    },
+    "drive": {
+      "x": 17,
+      "y": 81,
+      "z": 16
+    }
+  },
+  "grade": {
+    "part": "main",
+    "local": {
+      "x": 15,
+      "y": 1,
+      "z": 0
+    },
+    "world": {
+      "x": 40,
+      "y": 81,
+      "z": 16
+    },
+    "block": "minecraft:repeater",
+    "owner": "",
+    "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+    "canSurvive": true
+  }
+}

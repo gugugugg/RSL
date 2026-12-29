@@ -1,0 +1,25 @@
+.gradle/
+.lab/
+**/.rsl/jobs/
+**/.rsl/acceptance/
+/build/
+/rsl-*/build/
+/examples/*/out/
+**/run/
+**/run-*/
+.idea/
+*.iml
+*.log
+hs_err_pid*
+**/__pycache__/
+
+# Selected evidence contains reproducible reports from isolated runs.
+!/evidence/05/debug/run-*/
+!/evidence/07/assistant/*/runs/run-*/
+!/evidence/07/release/implementation/runs/run-*/
+!/evidence/02/ui/final/client-evidence.log
+!/evidence/02/ui/production/client-evidence.log
+!/evidence/06/build/client/world-lifecycle.log
+!/evidence/06/build/connections/network.log
+!/evidence/06/build/connections/recheck/network.log
+!/evidence/07/archive/guest/jvm.log

@@ -1,0 +1,365 @@
+--- pos-short
+fn guard(x:Int) -> Bool { return x > 0 && 10 div x > 1 }
+machine Top { let keep = false && guard(0)
+    let q = false ? (1 div 0) : 1
+    self[q,0,0] = mc.stone }
+--- neg-name UNKNOWN_OR_PRIVATE
+machine Top { let a = true || missing > 1 }
+--- neg-type INCOMPATIBLE_TYPES
+machine Top { let a = true ? 0 : "bad" }
+--- neg-nestedfn UNKNOWN_OR_PRIVATE
+fn bad(a: Int) -> Int {
+    if false { return unknown(a) }
+    return a
+}
+machine Top { let a = true || bad(2) == 0 }
+--- neg-world-fn PHASE
+fn bad(a: Int) -> Int {
+    if false { wait 1gt }
+    return a
+}
+--- neg-return MISSING_RETURN
+fn bad(a: Bool) -> Int { if a { return 3 } }
+--- pos-return
+fn choose(a: Bool) -> Int { if a { return 3 } else { return 5 } }
+--- neg-loop UNKNOWN_OR_PRIVATE
+machine Top { for i in [] { let k = missing } }
+--- neg-branch-shadow UNKNOWN_OR_PRIVATE
+machine Top { if true { let a = 1 }
+    let k = a }
+--- pos-shadow
+machine Top { let outer = 1
+    if true { let outer = outer + 1
+        var a = outer
+        a = 3 }
+    self[outer,0,0] = mc.stone }
+--- neg-repeat DUPLICATE
+machine Top { let a = 1
+    let a = 1 }
+--- neg-default-later UNKNOWN_OR_PRIVATE
+fn f(a:Int=b,b:Int=3) -> Int { return a }
+--- neg-default-self UNKNOWN_OR_PRIVATE
+fn f(a:Int=a) -> Int { return a }
+--- neg-type-cycle TYPE_CYCLE: app.A -> app.B -> app.C -> app.A
+type A = B
+type B = C
+type C = A
+--- neg-record-cycle TYPE_CYCLE: app.A -> app.B -> app.C -> app.A
+record A { b: B }
+type B = Array<C,1>
+record C { a: A }
+--- neg-const-cycle CONSTANT_CYCLE: a -> b -> c -> a
+machine Top { const a = b
+    const b = c
+    const c = a }
+--- neg-const-fn-cycle CONSTANT_CYCLE: a -> b -> a
+fn id(x:Int) -> Int { return x }
+machine Top { const a = id(b)
+    const b = id(a) }
+--- neg-if-world PHASE
+machine Top { if false { drive self.a = false } }
+--- neg-immutable READONLY
+machine Top { let a = [0,1]
+    if false { a[0] = 7 } }
+--- neg-fn-mutable READONLY
+fn f(x:Array<Int,2>) -> Int {
+    if false { x[0] = 7 }
+    return x[0] }
+--- neg-earlysize EARLY_SIZE
+machine Top { for i in 0..<self.size.x { self[i,0,0] = mc.stone } }
+--- pos-size
+machine Top { size = (8,1,1)
+    for i in 0..<self.size.x { self[i,0,0] = mc.stone } }
+--- neg-clock PHASE
+component Top { input a: Clock
+    output b: Signal<Bool>
+    logic { if false { b = a } } }
+--- neg-const-line PHASE
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic { if false { const c = a }
+        b = a } }
+--- neg-line-fn PHASE
+fn id(a: Bool) -> Bool { return a }
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic { b = false ? id(a) : a } }
+--- pos-line-fn
+fn id(a: Bool) -> Bool { return a }
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic { b = id(false) ? a : false } }
+--- neg-line-generate PHASE
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic { if a { b = true } } }
+--- neg-state-line-write PHASE
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic {
+        state q: Bool = false
+        if false { q = a }
+        b = q } }
+--- neg-action READONLY
+component Top { input a: Signal<Bool> }
+environment Lab { world = empty(mc.overworld) }
+testbench T for Top() in Lab() { timeline { if false { dut[0,0,0] = mc.stone } } }
+--- neg-drive PORT_DIRECTION
+component Top { output a: Signal<Bool> }
+environment Lab { world = empty(mc.overworld) }
+testbench T for Top() in Lab() { timeline { if false { drive dut.a = true } } }
+--- neg-live PHASE
+component Top { output a: Signal<Bool> }
+environment Lab { world = empty(mc.overworld) }
+testbench T for Top() in Lab() { timeline { const k = dut.a.value } }
+--- neg-environment UNKNOWN_FIELD
+environment Lab { mounnt = (0,0,0) }
+--- neg-constructor PHASE
+structure Part {}
+fn f() -> Int { if false { let b = Part() }
+    return 1 }
+--- pos-trial
+fn id(x:Bool) -> Bool { return x }
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool> }
+environment Lab { world = empty(mc.overworld) }
+testbench T for Top() in Lab() { timeline {
+    drive dut.a = false
+    if id(dut.a.value) { drive dut.a = true }
+    expect !dut.a.value || 1 div 0 > 1
+    expect firstRise(dut.b) == Ok(None)
+    expect !(firstRise(dut.b, phase=pre) > 3gt) } }
+--- neg-trial UNKNOWN_OR_PRIVATE
+component Top { input a: Signal<Bool> }
+environment Lab { world = empty(mc.overworld) }
+testbench T for Top() in Lab() { timeline { expect true || missing } }
+--- neg-time-unit TYPE_MISMATCH
+environment Lab { world = empty(mc.overworld) }
+testbench T for Lab() { timeline { if false { wait 2 * wall.s } } }
+--- pos-units
+machine Top { let ok = 1 * unit.item / 3gt * 3gt == 1 * unit.item }
+--- neg-private PRIVATE
+component P { self[0,0,0] = mc.stone }
+machine Top { place P() as item at (0,0,0)
+    if false { item[0,0,0] = mc.stone } }
+--- neg-readonly READONLY
+structure P { self[0,0,0] = mc.stone }
+machine Top { let a: readonly Instance<P> = P()
+    let b = [a]
+    if false { b[0][0,0,0] = mc.stone } }
+--- neg-nobind INSTANCE
+structure P {}
+machine Top { if false { place P as q at (0,0,0) } }
+--- neg-type-default TYPE_MISMATCH
+fn add(a: Int, b: Int = false) -> Int { return a + b }
+--- pos-variant
+machine Top { let a: Result<Int,String> = Ok(1)
+    let b = true ? Ok(1) : Err("bad")
+    let c = match b { Ok(n) => n, Err(e) => 0 }
+    let d = [Some(1),None]
+    let item = match d[0] { Some(i) => i, None => c } }
+--- neg-variant INCOMPLETE_TYPE
+machine Top { let a = Ok(1) }
+--- neg-variant-payload TYPE_MISMATCH
+machine Top { let a: Result<Int,String> = true ? Ok(1) : Err(false) }
+--- neg-variant-arm NONEXHAUSTIVE
+machine Top { let t: Optional<Int> = Some(1)
+    let a = match t { Some(n) => n } }
+--- neg-variant-leak UNKNOWN_OR_PRIVATE
+machine Top { let t: Optional<Int> = Some(1)
+    let a = match t { Some(n) => n, None => n } }
+--- pos-enum
+enum Mode { A, B }
+machine Top { let a=Mode.A
+    let b=match a { Mode.A=>1, B=>0 } }
+--- neg-enum MATCH_TAG
+enum Mode { A, B }
+enum Other { A, B }
+machine Top { let a=Mode.A
+    let b=match a { Other.A=>1, B=>0 } }
+--- pos-collection
+fn hit<T>(xs: List<T>, v:T) -> Bool { return contains(xs,v) }
+machine Top { let a = [1,2,3]
+    let b = map(a,x=>x+1)
+    let c = filter(b,x=>x>5)
+    let d = fold(c,0,(acc,x)=>acc+x)
+    let m = Map((3,"C"),(1,"A"),(2,"B"))
+    let reverse = m[1..=0 step -1]
+    let f = hit([1,2],(3 as Int8)) }
+--- neg-collection-callback TYPE_MISMATCH
+machine Top { let a = filter([1,2], i=>i+1) }
+--- pos-generics
+record Pair<T> { left:T
+    right:T }
+fn capacity<T,N: PositiveInt>(xs:Array<T,N>) -> Int { return N }
+machine Top { let p = Pair<Int>(right=1,left=2)
+    let cap=capacity([1,2])
+    self[p.left,0,0]=mc.stone }
+--- neg-generic-width GENERIC_CONFLICT
+fn tie<N: PositiveInt>(x:Bits<N>,y:Bits<N>) -> Bool {return x==y}
+machine Top { let a = tie(Bits<4>(2),Bits<8>(2)) }
+--- neg-generic-composite GENERIC_REQUIRED
+fn f<N: PositiveInt>(x:Bits<(N + 1)>) -> Int {return N}
+machine Top { let a = f(Bits<4>(2)) }
+--- pos-generic-composite
+fn f<N: PositiveInt>(x:Bits<(N + 1)>) -> Int {return N}
+machine Top { let a = f<3>(Bits<4>(2)) }
+--- neg-generic-expression TYPE_ARGUMENT
+fn f<N: PositiveInt>(x:Bits<(N + unknown)>) -> Int {return N}
+--- neg-generic-return GENERIC_REQUIRED
+fn id<T>(x:T) -> T {return x}
+machine Top { let a: Int = id(1) }
+--- neg-wire-lambda PHASE
+component Top { input a: Signal<Bool>
+    output b: Signal<Bool>
+    logic { let F = [1,2].map(i=>a)
+        b = a } }
+--- neg-lost-array READONLY
+structure P { self[0,0,0] = mc.stone }
+machine Top { let a: readonly Instance<P> = P()
+    let list: Array<Instance<P>,1> = [a]
+    if false { list[0][0,0,0] = mc.stone } }
+--- neg-lost-record READONLY
+structure P { self[0,0,0] = mc.stone }
+record Box { h: Instance<P> }
+machine Top { let a: readonly Instance<P> = P()
+    let b: Box = Box(a)
+    if false { b.h[0,0,0] = mc.stone } }
+--- neg-lost-fn READONLY
+structure P { self[0,0,0] = mc.stone }
+fn pass(p:Instance<P>) -> Instance<P> { let q = p
+    return q }
+machine Top { let a: readonly Instance<P> = P()
+    let b = pass(a)
+    if false { b[0,0,0] = mc.stone } }
+--- pos-fn-untouched
+structure P { self[0,0,0] = mc.stone }
+fn choose(a:Instance<P>, b:Instance<P>) -> Instance<P> { return b }
+machine Top { let a: readonly Instance<P> = P()
+    let b = choose(a,P())
+    if false { b[0,0,0] = mc.stone } }
+--- neg-liveassign PHASE
+component C { input x:Signal<Bool> }
+environment E { world = empty(mc.overworld) }
+testbench T for C() in E() {
+    timeline {
+        var a = true
+        a = dut.x.value
+        const b = a
+    }
+}
+--- pos-size-fixed-child
+structure P { self[0,0,0] = mc.stone }
+machine Top { place P() as p at (0,0,0)
+    let width = p.size.x }
+--- neg-size-auto-child EARLY_SIZE
+structure P { self[0,0,0] = mc.stone }
+machine Top { place P() as p auto
+    let width = p.size.x }
+--- pos-set-range
+machine Top { let n = Set(1..=3).fold(0,(a,b)=>a*10+b) }
+--- pos-try-match
+machine Top { let n:UInt8 = match tryAs<UInt8>(256) { Ok(n) => n, Err(e) => 1 } }
+--- pos-map-typed
+machine Top { let n = Map((1,2),(2,3))[1..=0 step -1] }
+--- neg-import-typo UNKNOWN_OR_PRIVATE
+import std.math as m
+machine Top { let n = true ? 0 : m.florr(2) }
+--- pos-import
+import std.math as m
+machine Top { let n = m.ceilDiv(2,3) }
+--- neg-import-shadow UNKNOWN_MEMBER
+import std.math as m
+machine Top { let m = 1
+    let n = m.ceilDiv(2,3) }
+--- neg-explicit-width TYPE_MISMATCH
+fn cap<N: PositiveInt>(x:Bits<(N + 1)>) -> Int { return N }
+machine Top { if false { let width = cap<3>(Bits<5>(2)) } }
+--- neg-bit-width BIT_WIDTH
+component Top { input x: Signal<Bits<3>>
+    output y: Signal<Bits<3>>
+    logic { y = false ? x ^ Bits<2>(3) : x } }
+--- neg-shift LOGIC_SHIFT
+component Top { input x: Signal<Bits<3>>
+    output y: Signal<Bits<3>>
+    logic { y = false ? x << (1 + 2) : x } }
+--- neg-index LOGIC_INDEX
+component Top { input x: Signal<Bits<3>>
+    output y: Signal<Bit>
+    logic { y = false ? x[3] : x[0] } }
+--- neg-slice LOGIC_INDEX
+component Top { input x: Signal<Bits<3>>
+    output y: Signal<Bits<2>>
+    logic { y = false ? slice(x, 2, 4) : x[0..<2] } }
+--- neg-port PORT_TYPE
+component Top { input data: Bool }
+--- neg-uncoded PORT_ENCODING
+component Top { input data: Signal<String> }
+--- pos-char
+machine Top { let text = "中文"
+    let c: Char = text[0]
+    let reverse: String = text[1..=0 step -1] }
+--- neg-array-vs-list TYPE_MISMATCH
+machine Top { let xs: Array<Int,2> = Map((3,1),(5,2))[0..<2] }
+--- pos-list-slice
+machine Top { let xs: List<Int> = Map((3,1),(5,2))[0..<2] }
+--- neg-nested-assignment READONLY
+structure Panel { self[0,0,0] = mc.stone }
+record Holder { part: Instance<Panel> }
+machine Top { let protected: readonly Instance<Panel> = Panel()
+    var slots = [Holder(Panel()), Holder(Panel())]
+    slots[1].part = protected
+    if false { slots[1].part[0,0,0] = mc.glass } }
+--- pos-independent-index
+structure Panel { self[0,0,0] = mc.stone }
+record Holder { part: Instance<Panel> }
+machine Top { let protected: readonly Instance<Panel> = Panel()
+    var slots = [Holder(Panel()), Holder(Panel())]
+    slots[1].part = protected
+    if false { slots[0].part[0,0,0] = mc.glass } }
+--- neg-list-call READONLY
+structure Panel { self[0,0,0] = mc.stone }
+fn pass(x:Instance<Panel>) -> Instance<Panel> { return x }
+machine Top { let protected: readonly Instance<Panel> = Panel()
+    let xs = List<Instance<Panel>>(protected)
+    let ys = map(xs,pass)
+    if false { ys[0][0,0,0] = mc.glass } }
+--- neg-list-update READONLY
+structure Panel { self[0,0,0] = mc.stone }
+machine Top { let protected: readonly Instance<Panel> = Panel()
+    let xs = append(List<Instance<Panel>>(),protected)
+    if false { xs[0][0,0,0] = mc.glass } }
+--- neg-set-write READONLY
+machine Top { var ids = Set(1,2)
+    if false { ids[0] = 3 } }
+--- pos-branch-state
+structure Panel { self[0,0,0] = mc.stone }
+machine Top { let p: readonly Instance<Panel> = Panel()
+    var slots = [Panel()]
+    if false { slots[0] = p } else { slots[0][0,0,0] = mc.glass }
+    slots[0][0,0,0] = mc.glass }
+--- neg-branch-state READONLY
+structure Panel { self[0,0,0] = mc.stone }
+machine Top(switcher: Bool) { let p: readonly Instance<Panel> = Panel()
+    var slots = [Panel()]
+    if switcher { slots[0] = p } else { slots[0][0,0,0] = mc.glass }
+    slots[0][0,0,0] = mc.glass }
+--- neg-first-rise MISSING_ARGUMENT
+environment E { world = empty(mc.overworld) }
+testbench T for E() { timeline { expect true || firstRise(phase=pre) == Ok(None) } }
+--- neg-contract-width INTERFACE
+component PortSpec(width: Int) { output x: Signal<Bits<width>> }
+component Small { output x: Signal<Bits<2>> }
+fn accept(body: Component<PortSpec<4>>) -> Int { return 1 }
+machine Top { if false { let a = accept(Small) } }
+--- neg-contract-write INTERFACE
+component InputSpec { input x: Signal<Bool> }
+component Probe { readonly input x: Signal<Bool> }
+fn accept(body: Component<InputSpec>) -> Int { return 1 }
+machine Top { if false { let a = accept(Probe) } }
+--- neg-alias-zero-width WIDTH
+type Payload<N:PositiveInt> = Bits<(N - 1)>
+machine Top { if false { let a: Payload<1> = 0 } }
+--- neg-instance-zero-width WIDTH
+component Device(width:Int) { output status: Signal<Bits<width>> }
+machine Top { if false { let device = Device(0) } }

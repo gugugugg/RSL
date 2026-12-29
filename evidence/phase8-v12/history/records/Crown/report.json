@@ -1,0 +1,1735 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-8299f04f-9ad5-3d1c-a05c-f2486a11a8dc",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "candidateId": "candidate-3bc80d78-a234-4939-ab1a-a8fa569ab563",
+  "designId": "design-eb1b230c-b5ed-3300-8fd1-b9ac0192d78d",
+  "runId": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+  "test": "dock.lantern.Crown",
+  "runs": 1,
+  "environment": {
+    "name": "dock.lantern.Dock",
+    "mounts": {
+      "main": {
+        "x": -45,
+        "y": 91,
+        "z": 33
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": -3,
+          "z": 2,
+          "volume": {
+            "min": {
+              "x": -43,
+              "y": 91,
+              "z": 34
+            },
+            "max": {
+              "x": -37,
+              "y": 97,
+              "z": 38
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 2,
+  "ports": {
+    "southLamp": "PASS"
+  },
+  "observedEdges": {},
+  "inputs": {
+    "default": {
+      "one": 15,
+      "two": 15
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 20,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 72,
+        "column": 9,
+        "start": 2072,
+        "end": 2099,
+        "path": "Crown",
+        "reason": "timeline",
+        "chain": [
+          "Crown"
+        ]
+      },
+      "evaluatedGt": 20,
+      "mode": "instant",
+      "ports": [
+        "southLamp"
+      ],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@8,0,3"
+          ],
+          "intake": 5,
+          "minimum": 5,
+          "maximum": 5,
+          "firstDelivery": {
+            "minimum": 5,
+            "maximum": 5
+          }
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ],
+          "matchedGt": 53
+        }
+      ],
+      "initial": 16,
+      "created": 5,
+      "removed": 0,
+      "net": 5,
+      "ending": 21,
+      "states": 1,
+      "peakStates": 1,
+      "gaps": [],
+      "matchedGt": 53,
+      "trial": "default",
+      "group": 1,
+      "gt": 20,
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 73,
+        "column": 9,
+        "start": 2108,
+        "end": 2173,
+        "path": "Crown",
+        "reason": "timeline",
+        "chain": [
+          "Crown"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 1,
+          "mode": "eventually",
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "batch",
+                "name": "parcel"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 8,
+                    "y": 0,
+                    "z": 3
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "5"
+              }
+            }
+          },
+          "fromGt": 20,
+          "deadlineGt": 85,
+          "cursorSeq": 18,
+          "source": {
+            "file": "src/pier.rsl",
+            "line": 73,
+            "column": 9,
+            "start": 2108,
+            "end": 2173,
+            "path": "Crown",
+            "reason": "timeline",
+            "chain": [
+              "Crown"
+            ]
+          }
+        }
+      ],
+      "mode": "eventually"
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 8,
+        "column": 5,
+        "start": 207,
+        "end": 256,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "input send: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "dock.lantern.LampLine",
+      "id": "acceptance/requirement-ad05e393-d139-3f27-b40b-019f69d6c90b",
+      "name": "north.send",
+      "port": "send",
+      "contactFixed": true,
+      "owner": "north",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-ad05e393-d139-3f27-b40b-019f69d6c90b",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-ad05e393-d139-3f27-b40b-019f69d6c90b",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 9,
+        "column": 5,
+        "start": 261,
+        "end": 311,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "output lamp: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "dock.lantern.LampLine",
+      "id": "acceptance/requirement-894652d6-3cf9-3496-bd60-ea855614077f",
+      "name": "north.lamp",
+      "port": "lamp",
+      "contactFixed": true,
+      "owner": "north",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-894652d6-3cf9-3496-bd60-ea855614077f",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-894652d6-3cf9-3496-bd60-ea855614077f",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 13,
+        "column": 5,
+        "start": 339,
+        "end": 377,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place LampLine() as north at (2, 0, 1)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-9d9b3bc6-a2d9-34c3-8010-61ea1a111f56",
+      "target": "north",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-9d9b3bc6-a2d9-34c3-8010-61ea1a111f56",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-9d9b3bc6-a2d9-34c3-8010-61ea1a111f56"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 8,
+        "column": 5,
+        "start": 207,
+        "end": 256,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "input send: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "dock.lantern.LampLine",
+      "id": "acceptance/requirement-7b691ee9-eaa1-320b-80e4-5d41dec05879",
+      "name": "south.send",
+      "port": "send",
+      "contactFixed": true,
+      "owner": "south",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-7b691ee9-eaa1-320b-80e4-5d41dec05879",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-7b691ee9-eaa1-320b-80e4-5d41dec05879",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 9,
+        "column": 5,
+        "start": 261,
+        "end": 311,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "output lamp: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "dock.lantern.LampLine",
+      "id": "acceptance/requirement-5c81c2c5-8f48-37d2-8ba8-1a2931fd2a3b",
+      "name": "south.lamp",
+      "port": "lamp",
+      "contactFixed": true,
+      "owner": "south",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "originalScope": "PUBLIC",
+      "originId": "requirement-5c81c2c5-8f48-37d2-8ba8-1a2931fd2a3b",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-5c81c2c5-8f48-37d2-8ba8-1a2931fd2a3b",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 382,
+        "end": 420,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place LampLine() as south at (2, 0, 5)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-4c4ee735-e21f-3c1a-ad04-88f7c2e78180",
+      "target": "south",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-4c4ee735-e21f-3c1a-ad04-88f7c2e78180",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-4c4ee735-e21f-3c1a-ad04-88f7c2e78180"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 425,
+        "end": 449,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose north.send as one",
+      "policy": "strict",
+      "captures": {
+        "north": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-226e7450-1dff-3e3b-a4f1-1d2a1ffc1a49",
+      "name": "one",
+      "port": "one",
+      "contactFixed": false,
+      "target": "north.send",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-226e7450-1dff-3e3b-a4f1-1d2a1ffc1a49",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-226e7450-1dff-3e3b-a4f1-1d2a1ffc1a49",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 454,
+        "end": 478,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.send as two",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-5c306dc8-faf4-3be1-bbca-c9057953401b",
+      "name": "two",
+      "port": "two",
+      "contactFixed": false,
+      "target": "south.send",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-5c306dc8-faf4-3be1-bbca-c9057953401b",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-5c306dc8-faf4-3be1-bbca-c9057953401b",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 483,
+        "end": 513,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose north.lamp as northLamp",
+      "policy": "strict",
+      "captures": {
+        "north": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-02da8d9a-5bb8-3014-8a18-250154ced8b3",
+      "name": "northLamp",
+      "port": "northLamp",
+      "contactFixed": false,
+      "target": "north.lamp",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-02da8d9a-5bb8-3014-8a18-250154ced8b3",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-02da8d9a-5bb8-3014-8a18-250154ced8b3",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 518,
+        "end": 548,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.lamp as southLamp",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "ACCEPTANCE",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "acceptance/requirement-cf428fed-c076-3d62-9c23-6df1c63b45ad",
+      "name": "southLamp",
+      "port": "southLamp",
+      "contactFixed": false,
+      "target": "south.lamp",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "originalScope": "PUBLIC",
+      "originId": "requirement-cf428fed-c076-3d62-9c23-6df1c63b45ad",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-cf428fed-c076-3d62-9c23-6df1c63b45ad",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 8,
+        "column": 5,
+        "start": 207,
+        "end": 256,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "input send: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "dock.lantern.LampLine",
+      "id": "requirement-ad05e393-d139-3f27-b40b-019f69d6c90b",
+      "name": "north.send",
+      "port": "send",
+      "contactFixed": true,
+      "owner": "north",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "north",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 9,
+        "column": 5,
+        "start": 261,
+        "end": 311,
+        "path": "north",
+        "reason": "port",
+        "chain": [
+          "north"
+        ]
+      },
+      "indices": [],
+      "text": "output lamp: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "north",
+      "definition": "dock.lantern.LampLine",
+      "id": "requirement-894652d6-3cf9-3496-bd60-ea855614077f",
+      "name": "north.lamp",
+      "port": "lamp",
+      "contactFixed": true,
+      "owner": "north",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 13,
+        "column": 5,
+        "start": 339,
+        "end": 377,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place LampLine() as north at (2, 0, 1)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-9d9b3bc6-a2d9-34c3-8010-61ea1a111f56",
+      "target": "north",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        }
+      }
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 8,
+        "column": 5,
+        "start": 207,
+        "end": 256,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "input send: Signal<Bool> at self[0, 1, 0] face -X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "dock.lantern.LampLine",
+      "id": "requirement-7b691ee9-eaa1-320b-80e4-5d41dec05879",
+      "name": "south.send",
+      "port": "send",
+      "contactFixed": true,
+      "owner": "south",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "south",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 9,
+        "column": 5,
+        "start": 261,
+        "end": 311,
+        "path": "south",
+        "reason": "port",
+        "chain": [
+          "south"
+        ]
+      },
+      "indices": [],
+      "text": "output lamp: Signal<Bool> at self[2, 1, 0] face +X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "south",
+      "definition": "dock.lantern.LampLine",
+      "id": "requirement-5c81c2c5-8f48-37d2-8ba8-1a2931fd2a3b",
+      "name": "south.lamp",
+      "port": "lamp",
+      "contactFixed": true,
+      "owner": "south",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 382,
+        "end": 420,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place LampLine() as south at (2, 0, 5)",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-4c4ee735-e21f-3c1a-ad04-88f7c2e78180",
+      "target": "south",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        }
+      }
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 425,
+        "end": 449,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose north.send as one",
+      "policy": "strict",
+      "captures": {
+        "north": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-226e7450-1dff-3e3b-a4f1-1d2a1ffc1a49",
+      "name": "one",
+      "port": "one",
+      "contactFixed": false,
+      "target": "north.send",
+      "owner": "north",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 16,
+        "column": 5,
+        "start": 454,
+        "end": 478,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.send as two",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-5c306dc8-faf4-3be1-bbca-c9057953401b",
+      "name": "two",
+      "port": "two",
+      "contactFixed": false,
+      "target": "south.send",
+      "owner": "south",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "face": "-X",
+      "worldPos": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "-X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 17,
+        "column": 5,
+        "start": 483,
+        "end": 513,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose north.lamp as northLamp",
+      "policy": "strict",
+      "captures": {
+        "north": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "north"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-02da8d9a-5bb8-3014-8a18-250154ced8b3",
+      "name": "northLamp",
+      "port": "northLamp",
+      "contactFixed": false,
+      "target": "north.lamp",
+      "owner": "north",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 1
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 1
+      },
+      "worldFace": "+X"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 18,
+        "column": 5,
+        "start": 518,
+        "end": 548,
+        "path": "",
+        "reason": "port",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "expose south.lamp as southLamp",
+      "policy": "strict",
+      "captures": {
+        "south": {
+          "type": "Instance",
+          "readonly": false,
+          "path": "south"
+        }
+      },
+      "scope": "PUBLIC",
+      "operation": "port",
+      "rule": "STATIC",
+      "status": "PASS",
+      "instance": "dock.lantern.PearlPier",
+      "definition": "dock.lantern.PearlPier",
+      "id": "requirement-cf428fed-c076-3d62-9c23-6df1c63b45ad",
+      "name": "southLamp",
+      "port": "southLamp",
+      "contactFixed": false,
+      "target": "south.lamp",
+      "owner": "south",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "readonly": false,
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "face": "+X",
+      "worldPos": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "worldFace": "+X"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 1
+      },
+      "instance": "north",
+      "owner": "north",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 94,
+        "end": 110,
+        "path": "north",
+        "reason": "assign",
+        "chain": [
+          "north"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-f823cd56-d47a-3d25-9eaf-6621973452f2",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 1,
+        "z": 1
+      },
+      "instance": "north",
+      "owner": "north",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 6,
+        "column": 21,
+        "start": 131,
+        "end": 165,
+        "path": "north",
+        "reason": "assign",
+        "chain": [
+          "north"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-a5496bfc-5381-3ca4-8f09-bbf3310cc3dd",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "instance": "south",
+      "owner": "south",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 94,
+        "end": 110,
+        "path": "south",
+        "reason": "assign",
+        "chain": [
+          "south"
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-258453da-1d90-3130-ba1a-3a6af18141b8",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 1,
+        "z": 5
+      },
+      "instance": "south",
+      "owner": "south",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 6,
+        "column": 21,
+        "start": 131,
+        "end": 165,
+        "path": "south",
+        "reason": "assign",
+        "chain": [
+          "south"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-7983a07c-a163-3b79-ae88-074d97b43b39",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 3
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/pier.rsl",
+        "line": 19,
+        "column": 21,
+        "start": 569,
+        "end": 578,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 2,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 108,
+      "expectedBoundaries": 108,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:amethyst",
+      "minecraft:amethyst_shard",
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:barrel",
+      "minecraft:break_sound",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:hopper",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:prismarine_shard",
+      "minecraft:provides_trim_material",
+      "minecraft:rarity",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repeater",
+      "minecraft:stone",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:barrel",
+        "minecraft:hopper",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:block_entity_type": [
+        "minecraft:hopper"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:provides_trim_material",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "minecraft:amethyst_shard",
+        "minecraft:prismarine_shard"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ],
+      "minecraft:trim_material": [
+        "minecraft:amethyst"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-42173f55-9452-37bc-a514-fe6b5677f1c2",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-56f08be0-2679-4dff-b6f9-ef1b058667ee",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 108,
+        "events": 36,
+        "duration": 53,
+        "snapshots": [
+          {
+            "gt": 2,
+            "phase": "pre",
+            "trial": "default",
+            "applied": false,
+            "coverage": [
+              {
+                "part": "main",
+                "dimension": "minecraft:overworld",
+                "bounds": [
+                  -43,
+                  91,
+                  34,
+                  -37,
+                  97,
+                  38
+                ],
+                "gameTime": 1896,
+                "random": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+                "chunks": [
+                  {
+                    "x": -3,
+                    "z": 2,
+                    "forced": true,
+                    "ticking": true
+                  }
+                ],
+                "entities": 1,
+                "inventories": 4,
+                "players": 0,
+                "blockTicks": [
+                  {
+                    "id": "minecraft:repeater",
+                    "pos": -11544871952292,
+                    "remaining": 4,
+                    "priority": -1,
+                    "order": 0
+                  },
+                  {
+                    "id": "minecraft:repeater",
+                    "pos": -11544871935908,
+                    "remaining": 4,
+                    "priority": -1,
+                    "order": 1
+                  }
+                ],
+                "fluidTicks": [],
+                "blockEvents": []
+              }
+            ],
+            "cursors": {
+              "pc": 4,
+              "stage": "timeline",
+              "until": 2,
+              "start": -1,
+              "eventSeq": 8,
+              "cursor": {
+                "gt": 2,
+                "seq": 7
+              },
+              "returns": {},
+              "driveOrder": 2,
+              "drivers": {
+                "one": 15,
+                "two": 15
+              },
+              "evaluations": []
+            },
+            "path": "history/0/pre-2.rssp",
+            "saved": true
+          }
+        ]
+      }
+    ]
+  },
+  "rootJobId": "job-0a05c686-6fcc-4b3f-982b-01eebe7a5ee0",
+  "specRevision": "rev-7e1d2ee5-9447-3028-9b66-cb10d95592e4",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 53,
+  "reservedGt": 85,
+  "mapping": {
+    "one": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 1
+        },
+        "face": "-X"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 1
+        },
+        "face": "-X"
+      },
+      "moved": false
+    },
+    "two": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 5
+        },
+        "face": "-X"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 5
+        },
+        "face": "-X"
+      },
+      "moved": false
+    },
+    "northLamp": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 1
+        },
+        "face": "+X"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 1
+        },
+        "face": "+X"
+      },
+      "moved": false
+    },
+    "southLamp": {
+      "before": {
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 5
+        },
+        "face": "+X"
+      },
+      "now": {
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 5
+        },
+        "face": "+X"
+      },
+      "moved": false
+    }
+  },
+  "candidateRevision": "rev-7e1d2ee5-9447-3028-9b66-cb10d95592e4"
+}

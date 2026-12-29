@@ -1,0 +1,122 @@
+{
+  "specId": "spec-f0af66e2-95a4-3e20-b0ba-5a472599b91e",
+  "name": "demo.validation.EnvironmentOnly",
+  "target": "demo.validation.Lab",
+  "environment": "demo.validation.Lab",
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded",
+    "environmentOnly": true,
+    "probes": [
+      {
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 0,
+      "duration": 2,
+      "actions": [],
+      "checks": [
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "blockAt",
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": "minecraft:air"
+            }
+          },
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 122,
+            "column": 9,
+            "start": 3132,
+            "end": 3170,
+            "path": "EnvironmentOnly",
+            "reason": "timeline",
+            "chain": [
+              "EnvironmentOnly"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "always",
+          "window": 2,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "blockAt",
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": "minecraft:air"
+            }
+          },
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 123,
+            "column": 9,
+            "start": 3179,
+            "end": 3232,
+            "path": "EnvironmentOnly",
+            "reason": "timeline",
+            "chain": [
+              "EnvironmentOnly"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "dependencies": "{\n  \"format\": 1,\n  \"language\": \"1.0\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"requires\": []\n    }\n  }\n}\n",
+    "demo.validation.Lab": "environment Lab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0, 80, 0)\n}",
+    "demo.validation.EnvironmentOnly": "testbench EnvironmentOnly for Lab() {\n    timeline {\n        expect blockAt(dut[0, 0, 0]) == mc.air\n        expect always blockAt(dut[0, 1, 0]) == mc.air for 2gt\n    }\n}"
+  }
+}

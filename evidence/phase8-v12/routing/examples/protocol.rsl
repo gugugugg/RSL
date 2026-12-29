@@ -1,0 +1,36 @@
+module test.ports
+component AnalogOut {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    output send: Signal<Power> at self[0,1,0] face +X
+}
+component AnalogIn {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input read: Signal<Power> at self[0,1,0] face -X
+}
+component DigitalIn {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+}
+machine Conversion {
+    place AnalogOut() as emitter at (0,0,0) fixed
+    place DigitalIn() as recorder at (7,0,0) fixed
+    connect emitter.send -> recorder.read using Threshold(1)
+}
+machine NoConverter {
+    place AnalogOut() as emitter at (0,0,0) fixed
+    place DigitalIn() as recorder at (7,0,0) fixed
+    connect emitter.send -> recorder.read auto
+}
+machine Weak {
+    place AnalogOut() as emitter at (0,0,0) fixed
+    place AnalogIn() as recorder at (1,0,0) fixed
+    connect emitter.send -> recorder.read auto
+}
+machine Levels {
+    place AnalogOut() as emitter at (0,0,0) fixed
+    place AnalogIn() as recorder at (7,0,0) fixed
+    connect emitter.send -> recorder.read auto
+}

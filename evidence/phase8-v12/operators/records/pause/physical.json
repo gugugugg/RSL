@@ -1,0 +1,134 @@
+{
+  "status": "IR_OK",
+  "stage": "physical",
+  "entry": "overpass.pier.Overpass",
+  "irId": "ir-f90ff8d0-9f54-4907-999d-daf7259afe08",
+  "designId": "design-23c2accf-9fd0-3724-a05a-b7e5d276004d",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "instances": 5,
+  "operations": 20,
+  "networks": 5,
+  "obligations": 16,
+  "previous": {
+    "stage": "layout",
+    "irId": "ir-2a535eda-ffac-41cd-9aa2-bfa0932c283c",
+    "designId": "design-23c2accf-9fd0-3724-a05a-b7e5d276004d"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-f249a8a7-0382-44fe-bd5e-c404ccdcbd66",
+      "designId": "design-23c2accf-9fd0-3724-a05a-b7e5d276004d"
+    },
+    {
+      "stage": "logic",
+      "irId": "ir-ee0c98a1-7e5a-4f46-b5fe-cc8c227fb31d",
+      "designId": "design-23c2accf-9fd0-3724-a05a-b7e5d276004d"
+    },
+    {
+      "stage": "layout",
+      "irId": "ir-2a535eda-ffac-41cd-9aa2-bfa0932c283c",
+      "designId": "design-23c2accf-9fd0-3724-a05a-b7e5d276004d"
+    }
+  ],
+  "revision": "rev-b4969f4c-a879-3e9f-aa9c-0f3533c578d6",
+  "candidateId": "candidate-190dc2a6-19ae-4d50-a6bf-82496da15bc2",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": -5,
+        "y": 0,
+        "z": -6
+      },
+      "max": {
+        "x": 19,
+        "y": 1,
+        "z": 3
+      },
+      "runMin": {
+        "x": -5,
+        "y": 0,
+        "z": -6
+      },
+      "runMax": {
+        "x": 19,
+        "y": 1,
+        "z": 3
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "trigger",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -5,
+        "y": 1,
+        "z": 3
+      },
+      "face": "-X",
+      "owner": "approach",
+      "readonly": false
+    },
+    {
+      "name": "lamp",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 19,
+        "y": 1,
+        "z": 3
+      },
+      "face": "+X",
+      "owner": "exit",
+      "readonly": false
+    }
+  ],
+  "rootJobId": "job-6aacefae-ba55-4d1d-b7a7-fa38cc469741",
+  "cells": 52,
+  "blueprint": "$WORK/pause-final/pier.rsbp",
+  "ir": "$WORK/pause-final/clear-physical.json",
+  "message": "physical · 5 个实例，20 条操作 · $WORK\\pause-final\\clear-physical.json",
+  "jobId": "job-6aacefae-ba55-4d1d-b7a7-fa38cc469741",
+  "attempt": 4,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 254,
+    "counts": {
+      "PHYSICAL": 52,
+      "EXPANSION": 21,
+      "WIDEN": 2,
+      "CANDIDATE": 1,
+      "PREPARATION": 26,
+      "REGION": 76,
+      "ITERATION": 1,
+      "PLACEMENT": 5,
+      "VERIFY": 72
+    },
+    "action": "check assembled route connect[approach.relay]",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999746,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$WORK/pause-final/state/jobs"
+}

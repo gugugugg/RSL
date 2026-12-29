@@ -1,0 +1,115 @@
+module verification.rig
+
+structure Body {
+    default anchor pin = Pos(2,0,1)
+    anchor edge = Pos(5,0,-2)
+    self[2,0,1] = mc.stone
+    self[3,0,1] = mc.glass
+    self[3,1,2] = mc.gold_block
+    self[-1,2,-3] = block(mc.oak_log, axis="x")
+    entity cart = spawn(mc.hopper_minecart, at=Point(-2.25,1.5,-4.5), velocity=Vec(1,-2,3), yaw=0,pitch=0)
+}
+component Plate {
+    default anchor originPin = Pos(-3,5,9)
+    place Body() as leaf anchor pin at (4,-2,7) up +Y forward -X mirror X
+}
+machine PulseRack {
+    default anchor home = Pos(7,-4,0)
+    anchor offset = Pos(-3,1,2)
+    place Plate() as arm0 at (-8,6,-15) up +X forward +Y
+    place Plate() as arm1 at (-40,6,-15) up +X forward +Y mirror X
+    place Plate() as arm2 at (-72,6,-15) up +X forward +Y mirror Y
+    place Plate() as arm3 at (-104,6,-15) up +X forward +Y mirror Z
+    place Plate() as arm4 at (-136,6,-15) up +X forward -Y
+    place Plate() as arm5 at (-168,6,-15) up +X forward -Y mirror X
+    place Plate() as arm6 at (-200,6,-15) up +X forward -Y mirror Y
+    place Plate() as arm7 at (-232,6,-15) up +X forward -Y mirror Z
+    place Plate() as arm8 at (-264,6,-15) up +X forward +Z
+    place Plate() as arm9 at (-296,6,-15) up +X forward +Z mirror X
+    place Plate() as arm10 at (-328,6,-15) up +X forward +Z mirror Y
+    place Plate() as arm11 at (-360,6,-15) up +X forward +Z mirror Z
+    place Plate() as arm12 at (-392,6,-15) up +X forward -Z
+    place Plate() as arm13 at (-424,6,-15) up +X forward -Z mirror X
+    place Plate() as arm14 at (-456,6,-15) up +X forward -Z mirror Y
+    place Plate() as arm15 at (-488,6,-15) up +X forward -Z mirror Z
+    place Plate() as arm16 at (-520,6,-15) up -X forward +Y
+    place Plate() as arm17 at (-552,6,-15) up -X forward +Y mirror X
+    place Plate() as arm18 at (-584,6,-15) up -X forward +Y mirror Y
+    place Plate() as arm19 at (-616,6,-15) up -X forward +Y mirror Z
+    place Plate() as arm20 at (-648,6,-15) up -X forward -Y
+    place Plate() as arm21 at (-680,6,-15) up -X forward -Y mirror X
+    place Plate() as arm22 at (-712,6,-15) up -X forward -Y mirror Y
+    place Plate() as arm23 at (-744,6,-15) up -X forward -Y mirror Z
+    place Plate() as arm24 at (-776,6,-15) up -X forward +Z
+    place Plate() as arm25 at (-808,6,-15) up -X forward +Z mirror X
+    place Plate() as arm26 at (-840,6,-15) up -X forward +Z mirror Y
+    place Plate() as arm27 at (-872,6,-15) up -X forward +Z mirror Z
+    place Plate() as arm28 at (-904,6,-15) up -X forward -Z
+    place Plate() as arm29 at (-936,6,-15) up -X forward -Z mirror X
+    place Plate() as arm30 at (-968,6,-15) up -X forward -Z mirror Y
+    place Plate() as arm31 at (-1000,6,-15) up -X forward -Z mirror Z
+    place Plate() as arm32 at (-1032,6,-15) up +Y forward +X
+    place Plate() as arm33 at (-1064,6,-15) up +Y forward +X mirror X
+    place Plate() as arm34 at (-1096,6,-15) up +Y forward +X mirror Y
+    place Plate() as arm35 at (-1128,6,-15) up +Y forward +X mirror Z
+    place Plate() as arm36 at (-1160,6,-15) up +Y forward -X
+    place Plate() as arm37 at (-1192,6,-15) up +Y forward -X mirror X
+    place Plate() as arm38 at (-1224,6,-15) up +Y forward -X mirror Y
+    place Plate() as arm39 at (-1256,6,-15) up +Y forward -X mirror Z
+    place Plate() as arm40 at (-1288,6,-15) up +Y forward +Z
+    place Plate() as arm41 at (-1320,6,-15) up +Y forward +Z mirror X
+    place Plate() as arm42 at (-1352,6,-15) up +Y forward +Z mirror Y
+    place Plate() as arm43 at (-1384,6,-15) up +Y forward +Z mirror Z
+    place Plate() as arm44 at (-1416,6,-15) up +Y forward -Z
+    place Plate() as arm45 at (-1448,6,-15) up +Y forward -Z mirror X
+    place Plate() as arm46 at (-1480,6,-15) up +Y forward -Z mirror Y
+    place Plate() as arm47 at (-1512,6,-15) up +Y forward -Z mirror Z
+    place Plate() as arm48 at (-1544,6,-15) up -Y forward +X
+    place Plate() as arm49 at (-1576,6,-15) up -Y forward +X mirror X
+    place Plate() as arm50 at (-1608,6,-15) up -Y forward +X mirror Y
+    place Plate() as arm51 at (-1640,6,-15) up -Y forward +X mirror Z
+    place Plate() as arm52 at (-1672,6,-15) up -Y forward -X
+    place Plate() as arm53 at (-1704,6,-15) up -Y forward -X mirror X
+    place Plate() as arm54 at (-1736,6,-15) up -Y forward -X mirror Y
+    place Plate() as arm55 at (-1768,6,-15) up -Y forward -X mirror Z
+    place Plate() as arm56 at (-1800,6,-15) up -Y forward +Z
+    place Plate() as arm57 at (-1832,6,-15) up -Y forward +Z mirror X
+    place Plate() as arm58 at (-1864,6,-15) up -Y forward +Z mirror Y
+    place Plate() as arm59 at (-1896,6,-15) up -Y forward +Z mirror Z
+    place Plate() as arm60 at (-1928,6,-15) up -Y forward -Z
+    place Plate() as arm61 at (-1960,6,-15) up -Y forward -Z mirror X
+    place Plate() as arm62 at (-1992,6,-15) up -Y forward -Z mirror Y
+    place Plate() as arm63 at (-2024,6,-15) up -Y forward -Z mirror Z
+    place Plate() as arm64 at (-2056,6,-15) up +Z forward +X
+    place Plate() as arm65 at (-2088,6,-15) up +Z forward +X mirror X
+    place Plate() as arm66 at (-2120,6,-15) up +Z forward +X mirror Y
+    place Plate() as arm67 at (-2152,6,-15) up +Z forward +X mirror Z
+    place Plate() as arm68 at (-2184,6,-15) up +Z forward -X
+    place Plate() as arm69 at (-2216,6,-15) up +Z forward -X mirror X
+    place Plate() as arm70 at (-2248,6,-15) up +Z forward -X mirror Y
+    place Plate() as arm71 at (-2280,6,-15) up +Z forward -X mirror Z
+    place Plate() as arm72 at (-2312,6,-15) up +Z forward +Y
+    place Plate() as arm73 at (-2344,6,-15) up +Z forward +Y mirror X
+    place Plate() as arm74 at (-2376,6,-15) up +Z forward +Y mirror Y
+    place Plate() as arm75 at (-2408,6,-15) up +Z forward +Y mirror Z
+    place Plate() as arm76 at (-2440,6,-15) up +Z forward -Y
+    place Plate() as arm77 at (-2472,6,-15) up +Z forward -Y mirror X
+    place Plate() as arm78 at (-2504,6,-15) up +Z forward -Y mirror Y
+    place Plate() as arm79 at (-2536,6,-15) up +Z forward -Y mirror Z
+    place Plate() as arm80 at (-2568,6,-15) up -Z forward +X
+    place Plate() as arm81 at (-2600,6,-15) up -Z forward +X mirror X
+    place Plate() as arm82 at (-2632,6,-15) up -Z forward +X mirror Y
+    place Plate() as arm83 at (-2664,6,-15) up -Z forward +X mirror Z
+    place Plate() as arm84 at (-2696,6,-15) up -Z forward -X
+    place Plate() as arm85 at (-2728,6,-15) up -Z forward -X mirror X
+    place Plate() as arm86 at (-2760,6,-15) up -Z forward -X mirror Y
+    place Plate() as arm87 at (-2792,6,-15) up -Z forward -X mirror Z
+    place Plate() as arm88 at (-2824,6,-15) up -Z forward +Y
+    place Plate() as arm89 at (-2856,6,-15) up -Z forward +Y mirror X
+    place Plate() as arm90 at (-2888,6,-15) up -Z forward +Y mirror Y
+    place Plate() as arm91 at (-2920,6,-15) up -Z forward +Y mirror Z
+    place Plate() as arm92 at (-2952,6,-15) up -Z forward -Y
+    place Plate() as arm93 at (-2984,6,-15) up -Z forward -Y mirror X
+    place Plate() as arm94 at (-3016,6,-15) up -Z forward -Y mirror Y
+    place Plate() as arm95 at (-3048,6,-15) up -Z forward -Y mirror Z
+}

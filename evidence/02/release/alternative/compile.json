@@ -1,0 +1,105 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.twin.TwinDelay",
+  "revision": "rev-a893b791-e495-30bf-8903-bcdad5b43df3",
+  "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+  "candidateId": "candidate-c3aa3a5b-260b-4c01-9064-7334e29c11d4",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "specId": "spec-e4f67c32-ab28-3d08-84ce-83926f4787bf",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      }
+    }
+  ],
+  "cells": 16,
+  "counts": {
+    "minecraft:redstone_wire": 4,
+    "minecraft:repeater": 4,
+    "minecraft:stone": 8
+  },
+  "ports": [
+    {
+      "name": "inA",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "a.path"
+    },
+    {
+      "name": "outA",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "a.path"
+    },
+    {
+      "name": "inB",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "face": "-X",
+      "owner": "b.path"
+    },
+    {
+      "name": "outB",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "b.path"
+    }
+  ],
+  "tests": [
+    "demo.twin.Timing"
+  ],
+  "unchecked": []
+}

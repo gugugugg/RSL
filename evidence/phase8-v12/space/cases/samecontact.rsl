@@ -1,0 +1,15 @@
+module verification.rig
+
+structure Pin {
+    self[1,0,0] = mc.stone
+    self[1,1,0] = mc.redstone_wire
+}
+redstone Tap {
+    place Pin() as contact at (0,0,0)
+    output power: Signal<Bool> at contact[1,1,0] face +X
+}
+machine PulseRack {
+    place Tap() as c at (0,0,0) forward -X mirror X
+    output direct: Signal<Bool> at c[1,1,0] face +X
+    expose c.power as pass
+}

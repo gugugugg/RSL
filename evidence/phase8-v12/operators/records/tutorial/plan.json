@@ -1,0 +1,195 @@
+{
+  "affectedEntries": {
+    "demo.twin.TwinDelay": [
+      "TwinDelay @ src/twin.rsl:25:1"
+    ]
+  },
+  "authorization": {
+    "actor": "local",
+    "rootJobId": "job-569644f5-7804-4f7a-b60f-340ed0c66e0e",
+    "candidateId": "candidate-b4fd811b-d667-458e-a5de-fe6868b9c9b6",
+    "baseRevision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+    "role": "dut",
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "paths": [
+      "b.tail"
+    ]
+  },
+  "changes": [
+    {
+      "path": "b.tail",
+      "before": "3rt",
+      "after": "2rt",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "argument",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:27:11"
+        ]
+      },
+      "instance": "b",
+      "effectiveBefore": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      }
+    }
+  ],
+  "sourceChanges": [
+    {
+      "span": {
+        "file": "src/twin.rsl",
+        "start": 721,
+        "end": 737,
+        "line": 27,
+        "column": 11,
+        "endLine": 27,
+        "endColumn": 27
+      },
+      "before": "Lane(tail = 3rt)",
+      "after": "Lane(tail = 2rt)"
+    }
+  ],
+  "baseRevision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+  "parentCandidateId": "candidate-b4fd811b-d667-458e-a5de-fe6868b9c9b6",
+  "verification": "PENDING",
+  "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+  "role": "dut",
+  "requiredRuns": [
+    {
+      "member": 0,
+      "role": "dut",
+      "test": "demo.twin.Timing",
+      "planId": "plan-4c4b87ed-00c5-3728-ad4e-a42e3e3f4208",
+      "rebind": true
+    }
+  ],
+  "physicalChanges": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "3",
+      "after": "2",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "instanceChanges": [
+    {
+      "path": "b.tail",
+      "before": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "b.tail"
+    },
+    {
+      "path": "b.path.tail",
+      "before": {
+        "numerator": 6,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "after": {
+        "numerator": 4,
+        "denominator": 1,
+        "dimension": {
+          "game": 1,
+          "wall": 0,
+          "length": 0,
+          "angle": 0,
+          "items": 0
+        }
+      },
+      "origin": "b.tail"
+    }
+  ],
+  "recompute": {
+    "entry": "demo.twin.TwinDelay",
+    "scope": "whole_candidate",
+    "attributes": [
+      "b.tail"
+    ],
+    "acceptance": "ALL_MEMBERS"
+  },
+  "revision": "rev-2e353ce4-0cd9-347e-89c6-eae0c7cb0396",
+  "status": "PREVIEW",
+  "applied": false,
+  "applicable": true,
+  "proposalId": "proposal-77d164a2-7cc4-3f09-8896-51f176175afc",
+  "jobId": "job-569644f5-7804-4f7a-b60f-340ed0c66e0e",
+  "rootJobId": "job-569644f5-7804-4f7a-b60f-340ed0c66e0e",
+  "attempt": 6,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 530,
+    "counts": {
+      "PHYSICAL": 64,
+      "REGION": 224,
+      "SIMULATION": 96,
+      "PREPARATION": 142,
+      "RECOMPUTE": 3,
+      "ITERATION": 2,
+      "REPAIR": 1,
+      "CANDIDATE": 2
+    },
+    "action": "physical demo.twin.TwinDelay",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999470,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/tutorial-final/state/jobs"
+}

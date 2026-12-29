@@ -1,0 +1,46 @@
+module evidence.language
+import std.math as math
+import evidence.helpers as helpers
+
+type Width = Int[1..]
+record PortPair<T> {
+    left: T
+    right: T
+}
+enum Fit { Exact, Wider, TooSmall }
+
+pub fn rowCount(count: Width, columns: Width) -> Int {
+    return math.ceilDiv(count, columns)
+}
+
+fn capacity<T, N: PositiveInt>(xs: Array<T,N>) -> Int {
+    return N
+}
+
+fn defaults(a: Width = 2, b: Width = a * 2) -> Int {
+    return a + b
+}
+
+fn twice(x: Int) -> Int { return 2 * x }
+fn dividesByFour(x: Int) -> Bool { return x % 4 == 0 }
+fn add(x: Int, y: Int) -> Int { return x + y }
+
+fn positiveSum(xs: List<Int>) -> Int {
+    var total = 0
+    for x in xs {
+        if x > 0 { total = total + x }
+    }
+    return total
+}
+
+fn helper() -> Int { return 42 }
+fn pair() -> PortPair<Int> { return PortPair(left = 3, right = 4) }
+fn identity<T>(x: T) -> T { return x }
+
+fn a() -> Int { return b() }
+fn b() -> Int { return a() }
+fn updateLet() -> Int {
+    let x = 1
+    x = 2
+    return x
+}

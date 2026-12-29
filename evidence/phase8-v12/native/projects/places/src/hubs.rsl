@@ -1,0 +1,33 @@
+module demo.relay
+
+machine Scale {
+    self[0,0,0] = block(mc.hopper,facing="east")
+    self[1,0,0] = mc.barrel
+    self[0,-1,0] = mc.stone
+    expose self[0,0,0] as feed
+    expose self[1,0,0] as freight
+}
+environment Station(x: Int) {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(x,88,20)
+    trialSeed = 340
+    overlay(box(Pos(86,88,21),Pos(86,88,21)),mc.redstone_block)
+    overlay(box(Pos(94,88,19),Pos(95,88,19)),mc.stone)
+}
+testbench West for Scale() in Station(86) {
+    timeline {
+        inject stack(mc.copper_ingot,2) into dut.feed as ore
+        observe newDeliveries(dut.freight,mc.copper_ingot,source=ore) as outputStream
+        wait 48gt
+        report rate(outputStream)
+    }
+}
+testbench East for Scale() in Station(94) {
+    timeline {
+        inject stack(mc.copper_ingot,2) into dut.feed as ore
+        observe newDeliveries(dut.freight,mc.copper_ingot,source=ore) as outputStream
+        wait 48gt
+        report rate(outputStream)
+    }
+}

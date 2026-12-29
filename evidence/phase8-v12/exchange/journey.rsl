@@ -1,0 +1,17 @@
+
+environment Seaway {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount[quay] = Pos(60, 94, 111)
+    mount[depot] = Pos(-16, 91, 26)
+}
+
+testbench Journey for Shuttle() in Seaway() {
+    timeline {
+        wait 4gt
+        inject stack(mc.quartz, 9) into dut.quay[-28, 1, -79] as parcel
+        wait 20gt
+        expect entityCount(dut.depot[20, 4..=6, -23..=-22], mc.item) == 1
+        expect entityCount(dut.quay[-28, 1..=3, -79..=-78], mc.item) == 0
+    }
+}

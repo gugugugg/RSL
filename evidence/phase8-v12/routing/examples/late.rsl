@@ -1,0 +1,45 @@
+module buoys.early
+
+component Sender {
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = 1rt)
+    self[2,1,0] = mc.redstone_wire
+    input feed: Signal<Bool> at self[0,1,0] face -X
+    output send: Signal<Bool> at self[2,1,0] face +X
+}
+component Receiver {
+    self[0..=1,0,0] = mc.stone
+    self[0..=1,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+    output show: Signal<Bool> at self[1,1,0] face +X
+}
+machine ReceiverRack {
+    place Sender() as reed at (0,0,0) fixed
+    place Receiver() as receiver at (12,0,3) fixed
+    place Receiver() as far at (21,0,0) fixed
+    connect reed.send -> far.read auto
+    connect reed.send -> receiver.read auto
+    expose reed.feed as src
+    expose receiver.show as dst
+    expose far.show as beacon
+}
+environment Lake {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(15, 120, 30)
+}
+testbench Delivery for ReceiverRack() in Lake() {
+    setup {
+        drive dut.src = false
+        wait 6gt
+        expect !dut.src.value && !dut.dst.value
+    }
+    timeline {
+        drive dut.src = true
+        wait 16gt
+        expect dut.src.value
+        expect firstRise(dut.dst, phase = pre) == 2gt
+        expect dut.beacon.value
+    }
+}

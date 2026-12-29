@@ -1,0 +1,2450 @@
+[
+  {
+    "tick": 3,
+    "dimension": "minecraft:overworld",
+    "command": "plan supply-pair 161 78 163 creative",
+    "result": {
+      "status": "PLANNED",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "MISSING",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "up",
+        "support": {
+          "x": 162,
+          "y": 77,
+          "z": 163
+        },
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "surface",
+            "use": "BLOCK",
+            "id": "minecraft:chest"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "BLOCK",
+            "id": "minecraft:barrel"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "surface",
+            "use": "SLOT",
+            "id": "minecraft:slime_ball",
+            "components": {}
+          },
+          "needed": 16,
+          "inStock": 0,
+          "shortage": 16
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "SLOT",
+            "id": "minecraft:redstone",
+            "components": {}
+          },
+          "needed": 11,
+          "inStock": 0,
+          "shortage": 11
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "MISSING",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "DEFERRED",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 4,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "counts": {
+        "DEFERRED": 1,
+        "MISSING": 1,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 3,
+    "dimension": "minecraft:overworld",
+    "command": "diff 243a8d02-0c75-41fe-8a4d-7d9606535fee 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "difference": "MISSING",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "east",
+            "open": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 3,
+    "dimension": "minecraft:overworld",
+    "command": "apply 243a8d02-0c75-41fe-8a4d-7d9606535fee 1 4",
+    "result": {
+      "status": "APPLIED",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "part": "lower",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:barrel",
+        "item": "minecraft:barrel",
+        "dimension": "minecraft:the_nether",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "east",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "lower",
+            "use": "BLOCK",
+            "id": "minecraft:barrel"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "SLOT",
+            "id": "minecraft:redstone",
+            "components": {}
+          },
+          "needed": 11,
+          "inStock": 0,
+          "shortage": 11
+        }
+      ],
+      "diff": [
+        {
+          "step": 2,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        },
+        {
+          "step": 4,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture",
+      "changed": 2,
+      "preserved": []
+    }
+  },
+  {
+    "tick": 13,
+    "dimension": "minecraft:overworld",
+    "command": "diff 243a8d02-0c75-41fe-8a4d-7d9606535fee 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "id": "minecraft:chest",
+            "state": {
+              "facing": "south",
+              "type": "single",
+              "waterlogged": "false"
+            },
+            "blockEntity": "minecraft:chest"
+          },
+          "difference": "MATCH",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "east",
+            "open": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 13,
+    "dimension": "minecraft:overworld",
+    "command": "status 243a8d02-0c75-41fe-8a4d-7d9606535fee",
+    "result": {
+      "status": "READY",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "part": "lower",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:barrel",
+        "item": "minecraft:barrel",
+        "dimension": "minecraft:the_nether",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "east",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "lower",
+            "use": "BLOCK",
+            "id": "minecraft:barrel"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "SLOT",
+            "id": "minecraft:redstone",
+            "components": {}
+          },
+          "needed": 11,
+          "inStock": 0,
+          "shortage": 11
+        }
+      ],
+      "diff": [
+        {
+          "step": 2,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        },
+        {
+          "step": 4,
+          "part": "lower",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 13,
+    "dimension": "minecraft:overworld",
+    "command": "inspect 243a8d02-0c75-41fe-8a4d-7d9606535fee 3",
+    "result": {
+      "status": "DETAIL",
+      "step": {
+        "index": 3,
+        "kind": "SLOT",
+        "part": "surface",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "state": {},
+        "item": "minecraft:slime_ball",
+        "cost": 16,
+        "owner": "supply",
+        "data": {
+          "slot": 2,
+          "id": "minecraft:slime_ball",
+          "count": 16,
+          "components": {}
+        }
+      },
+      "actual": {
+        "slot": 2,
+        "stack": {
+          "id": "minecraft:slime_ball",
+          "count": 16
+        }
+      }
+    }
+  },
+  {
+    "tick": 15,
+    "dimension": "minecraft:the_nether",
+    "command": "diff 243a8d02-0c75-41fe-8a4d-7d9606535fee 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "east",
+            "open": "false"
+          },
+          "actual": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "difference": "MISSING",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 15,
+    "dimension": "minecraft:the_nether",
+    "command": "refresh 243a8d02-0c75-41fe-8a4d-7d9606535fee 1",
+    "result": {
+      "status": "REVISED",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative"
+    }
+  },
+  {
+    "tick": 15,
+    "dimension": "minecraft:the_nether",
+    "command": "apply 243a8d02-0c75-41fe-8a4d-7d9606535fee 1 4",
+    "result": {
+      "status": "STALE_REVISION",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "error": "Use revision 2"
+    }
+  },
+  {
+    "tick": 15,
+    "dimension": "minecraft:the_nether",
+    "command": "apply 243a8d02-0c75-41fe-8a4d-7d9606535fee 2 4",
+    "result": {
+      "status": "APPLIED",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture",
+      "changed": 2,
+      "preserved": []
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "diff 243a8d02-0c75-41fe-8a4d-7d9606535fee 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "east",
+            "open": "false"
+          },
+          "actual": {
+            "id": "minecraft:barrel",
+            "state": {
+              "facing": "east",
+              "open": "false"
+            },
+            "blockEntity": "minecraft:barrel"
+          },
+          "difference": "MATCH",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "status 243a8d02-0c75-41fe-8a4d-7d9606535fee",
+    "result": {
+      "status": "READY",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "inspect 243a8d02-0c75-41fe-8a4d-7d9606535fee 4",
+    "result": {
+      "status": "DETAIL",
+      "step": {
+        "index": 4,
+        "kind": "SLOT",
+        "part": "lower",
+        "dimension": "minecraft:the_nether",
+        "pos": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:barrel",
+        "state": {},
+        "item": "minecraft:redstone",
+        "cost": 11,
+        "owner": "supply",
+        "data": {
+          "slot": 8,
+          "id": "minecraft:redstone",
+          "count": 11,
+          "components": {}
+        }
+      },
+      "actual": {
+        "slot": 8,
+        "stack": {
+          "id": "minecraft:redstone",
+          "count": 11
+        }
+      }
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "move 243a8d02-0c75-41fe-8a4d-7d9606535fee 2 lower 167 78 163 +Y +Z X",
+    "result": {
+      "status": "PLANNED",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "surface",
+            "use": "BLOCK",
+            "id": "minecraft:chest"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "BLOCK",
+            "id": "minecraft:barrel"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "surface",
+            "use": "SLOT",
+            "id": "minecraft:slime_ball",
+            "components": {}
+          },
+          "needed": 16,
+          "inStock": 0,
+          "shortage": 16
+        },
+        {
+          "line": {
+            "part": "lower",
+            "use": "SLOT",
+            "id": "minecraft:redstone",
+            "components": {}
+          },
+          "needed": 11,
+          "inStock": 0,
+          "shortage": 11
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "pos": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "MISSING",
+          "target": "minecraft:barrel"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 4,
+          "part": "lower",
+          "pos": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "DEFERRED",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "counts": {
+        "DEFERRED": 1,
+        "MISSING": 1,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "resume 243a8d02-0c75-41fe-8a4d-7d9606535fee 2 4",
+    "result": {
+      "status": "STALE_PLACEMENT",
+      "placementId": "243a8d02-0c75-41fe-8a4d-7d9606535fee",
+      "planRevision": 2,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "error": "243a8d02-0c75-41fe-8a4d-7d9606535fee"
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "diff 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "west",
+            "open": "false"
+          },
+          "actual": {
+            "id": "minecraft:air",
+            "state": {}
+          },
+          "difference": "MISSING",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 25,
+    "dimension": "minecraft:the_nether",
+    "command": "apply 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 1 4",
+    "result": {
+      "status": "APPLIED",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "surface",
+            "use": "BLOCK",
+            "id": "minecraft:chest"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "surface",
+            "use": "SLOT",
+            "id": "minecraft:slime_ball",
+            "components": {}
+          },
+          "needed": 16,
+          "inStock": 0,
+          "shortage": 16
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture",
+      "changed": 2,
+      "preserved": []
+    }
+  },
+  {
+    "tick": 35,
+    "dimension": "minecraft:the_nether",
+    "command": "diff 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "west",
+            "open": "false"
+          },
+          "actual": {
+            "id": "minecraft:barrel",
+            "state": {
+              "facing": "west",
+              "open": "false"
+            },
+            "blockEntity": "minecraft:barrel"
+          },
+          "difference": "MATCH",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 35,
+    "dimension": "minecraft:the_nether",
+    "command": "status 1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+    "result": {
+      "status": "READY",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 1,
+        "part": "surface",
+        "world": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "item": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 162,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "south",
+        "interactions": 1
+      },
+      "materials": [
+        {
+          "line": {
+            "part": "surface",
+            "use": "BLOCK",
+            "id": "minecraft:chest"
+          },
+          "needed": 1,
+          "inStock": 0,
+          "shortage": 1
+        },
+        {
+          "line": {
+            "part": "surface",
+            "use": "SLOT",
+            "id": "minecraft:slime_ball",
+            "components": {}
+          },
+          "needed": 16,
+          "inStock": 0,
+          "shortage": 16
+        }
+      ],
+      "diff": [
+        {
+          "step": 1,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        },
+        {
+          "step": 3,
+          "part": "surface",
+          "pos": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:chest"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 35,
+    "dimension": "minecraft:the_nether",
+    "command": "inspect 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 4",
+    "result": {
+      "status": "DETAIL",
+      "step": {
+        "index": 4,
+        "kind": "SLOT",
+        "part": "lower",
+        "dimension": "minecraft:the_nether",
+        "pos": {
+          "x": 166,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:barrel",
+        "state": {},
+        "item": "minecraft:redstone",
+        "cost": 11,
+        "owner": "supply",
+        "data": {
+          "slot": 8,
+          "id": "minecraft:redstone",
+          "count": 11,
+          "components": {}
+        }
+      },
+      "actual": {
+        "slot": 8,
+        "stack": {
+          "id": "minecraft:redstone",
+          "count": 11
+        }
+      }
+    }
+  },
+  {
+    "tick": 38,
+    "dimension": "minecraft:overworld",
+    "command": "diff 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 1",
+    "result": {
+      "status": "DIFF",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "page": 1,
+      "pages": 1,
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "cells": [
+        {
+          "step": 1,
+          "part": "surface",
+          "world": {
+            "x": 162,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:chest",
+          "state": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          },
+          "actual": {
+            "id": "minecraft:chest",
+            "state": {
+              "facing": "south",
+              "type": "single",
+              "waterlogged": "false"
+            },
+            "blockEntity": "minecraft:chest"
+          },
+          "difference": "MATCH",
+          "owner": "supply"
+        },
+        {
+          "step": 2,
+          "part": "lower",
+          "world": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "block": "minecraft:barrel",
+          "state": {
+            "facing": "west",
+            "open": "false"
+          },
+          "actual": {
+            "unknown": "unavailable"
+          },
+          "difference": "UNKNOWN",
+          "owner": "supply"
+        }
+      ]
+    }
+  },
+  {
+    "tick": 38,
+    "dimension": "minecraft:overworld",
+    "command": "status 1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+    "result": {
+      "status": "READY",
+      "placementId": "1e1e11b6-b7e3-4142-8dc2-c481d48e2032",
+      "planRevision": 1,
+      "candidateId": "supply-pair",
+      "mode": "creative",
+      "next": {
+        "step": 2,
+        "part": "lower",
+        "world": {
+          "x": 166,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:barrel",
+        "item": "minecraft:barrel",
+        "dimension": "minecraft:the_nether",
+        "difference": "UNKNOWN",
+        "stand": {
+          "x": 166,
+          "y": 78,
+          "z": 165
+        },
+        "face": "find visible support",
+        "orientation": "west",
+        "interactions": 1
+      },
+      "materials": [],
+      "diff": [
+        {
+          "step": 2,
+          "part": "lower",
+          "pos": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        },
+        {
+          "step": 4,
+          "part": "lower",
+          "pos": {
+            "x": 166,
+            "y": 78,
+            "z": 163
+          },
+          "difference": "UNKNOWN",
+          "target": "minecraft:barrel"
+        }
+      ],
+      "counts": {
+        "MATCH": 2,
+        "UNKNOWN": 2
+      },
+      "overview": {
+        "parts": [
+          {
+            "id": "surface",
+            "dimension": "minecraft:overworld",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "lower",
+            "dimension": "minecraft:the_nether",
+            "anchor": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "min": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "max": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "runMin": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "runMax": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "anchors": {}
+      },
+      "mounts": {
+        "surface": {
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 161,
+            "y": 78,
+            "z": 163
+          }
+        },
+        "lower": {
+          "dimension": "minecraft:the_nether",
+          "anchor": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 167,
+            "y": 78,
+            "z": 163
+          },
+          "up": "+Y",
+          "forward": "+Z",
+          "mirror": "X"
+        }
+      },
+      "warnings": [],
+      "profileId": "rsl-3b4b84a9-0024-3f1f-afc8-815e306c90bb",
+      "compiledProfile": "fixture"
+    }
+  },
+  {
+    "tick": 38,
+    "dimension": "minecraft:overworld",
+    "command": "inspect 1e1e11b6-b7e3-4142-8dc2-c481d48e2032 3",
+    "result": {
+      "status": "DETAIL",
+      "step": {
+        "index": 3,
+        "kind": "SLOT",
+        "part": "surface",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 162,
+          "y": 78,
+          "z": 163
+        },
+        "block": "minecraft:chest",
+        "state": {},
+        "item": "minecraft:slime_ball",
+        "cost": 16,
+        "owner": "supply",
+        "data": {
+          "slot": 2,
+          "id": "minecraft:slime_ball",
+          "count": 16,
+          "components": {}
+        }
+      },
+      "actual": {
+        "slot": 2,
+        "stack": {
+          "id": "minecraft:slime_ball",
+          "count": 16
+        }
+      }
+    }
+  }
+]

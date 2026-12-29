@@ -1,0 +1,42 @@
+module demo.relay
+
+
+structure Stand {
+    size = Size(1,1,1)
+    self[0,0,0] = mc.stone
+}
+environment Template(x: Int) {
+    world = empty(mc.overworld)
+    chunks = loaded
+    naturalSpawning = true
+    mount = Pos(x,90,40)
+    player guide at Point(27.5,95.0,42.5) mode creative {
+        wait 1gt
+        setPlayerMode(spectator)
+    }
+}
+environment Selected {
+    naturalSpawning = false
+    let pos = 24
+    use Template(pos)
+    player guide at Point(26.5,92.0,41.5)
+    player observer at Point(25.5,91.0,41.5) mode spectator
+    player observer mode creative
+    overlay(box(Pos(20,90,40),Pos(21,90,40)),block(mc.barrel,facing="west"))
+    overlay(box(Pos(21,90,40),Pos(21,90,40)),block(mc.barrel,open=false))
+}
+testbench Layers for Stand() in Selected() {
+    timeline {
+        wait 3gt
+        expect !loaded(dut[0,0,0]) == false
+    }
+}
+environment Missing {
+    world = empty(mc.overworld)
+    player wanderer at Point(20.5,91.0,41.5)
+}
+testbench MissingMode for Stand() in Missing() {
+    timeline {
+        report 1
+    }
+}

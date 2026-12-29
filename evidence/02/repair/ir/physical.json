@@ -1,0 +1,551 @@
+{
+  "candidateId": "candidate-4d483ba6-2242-4dd6-9d79-956e1887ae04",
+  "cells": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 13,
+          "column": 20,
+          "start": 299,
+          "end": 315,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "2",
+        "locked": "false"
+      },
+      "owner": "a.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 50,
+          "start": 365,
+          "end": 368,
+          "path": "a.path",
+          "reason": "delay",
+          "chain": [
+            "a.path"
+          ]
+        },
+        "facing": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 38,
+          "start": 353,
+          "end": 355,
+          "path": "a.path",
+          "reason": "output",
+          "chain": [
+            "a.path"
+          ]
+        },
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 20,
+          "start": 335,
+          "end": 369,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "2",
+        "locked": "false"
+      },
+      "owner": "a.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/twin.rsl",
+          "line": 19,
+          "column": 33,
+          "start": 496,
+          "end": 499,
+          "path": "a.tail",
+          "reason": "delay",
+          "chain": [
+            "a.tail",
+            "a.tail @ src/twin.rsl:20:17",
+            "a.path.tail @ src/twin.rsl:15:50"
+          ]
+        },
+        "facing": {
+          "file": "src/twin.rsl",
+          "line": 15,
+          "column": 38,
+          "start": 407,
+          "end": 409,
+          "path": "a.path",
+          "reason": "output",
+          "chain": [
+            "a.path"
+          ]
+        },
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 15,
+          "column": 20,
+          "start": 389,
+          "end": 424,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "a.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 444,
+          "end": 460,
+          "path": "a.path.bed",
+          "reason": "assign",
+          "chain": [
+            "a.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 0,
+        "z": 2
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 192,
+          "end": 200,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 13,
+          "column": 20,
+          "start": 299,
+          "end": 315,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "2",
+        "locked": "false"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 50,
+          "start": 365,
+          "end": 368,
+          "path": "b.path",
+          "reason": "delay",
+          "chain": [
+            "b.path"
+          ]
+        },
+        "facing": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 38,
+          "start": 353,
+          "end": 355,
+          "path": "b.path",
+          "reason": "output",
+          "chain": [
+            "b.path"
+          ]
+        },
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 14,
+          "column": 20,
+          "start": 335,
+          "end": 369,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "facing": "west",
+        "delay": "2",
+        "locked": "false"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/twin.rsl",
+          "line": 27,
+          "column": 23,
+          "start": 733,
+          "end": 736,
+          "path": "b.tail",
+          "reason": "delay",
+          "chain": [
+            "b.tail",
+            "b.tail @ src/twin.rsl:20:17",
+            "b.path.tail @ src/twin.rsl:15:50"
+          ]
+        },
+        "facing": {
+          "file": "src/twin.rsl",
+          "line": 15,
+          "column": 38,
+          "start": 407,
+          "end": 409,
+          "path": "b.path",
+          "reason": "output",
+          "chain": [
+            "b.path"
+          ]
+        },
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 15,
+          "column": 20,
+          "start": 389,
+          "end": 424,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "power": "0",
+        "east": "none",
+        "west": "none",
+        "south": "none",
+        "north": "none"
+      },
+      "owner": "b.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/twin.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 444,
+          "end": 460,
+          "path": "b.path.bed",
+          "reason": "assign",
+          "chain": [
+            "b.path.bed"
+          ]
+        }
+      }
+    }
+  ],
+  "blockEntities": [],
+  "entities": []
+}

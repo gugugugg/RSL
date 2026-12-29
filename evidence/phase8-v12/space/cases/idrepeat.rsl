@@ -1,0 +1,11 @@
+module verification.rig
+
+structure Tile {
+    self[0,0,0] = mc.stone
+}
+machine PulseRack {
+    let piece=Tile()
+    let also=piece
+    place piece as one at (1,0,0)
+    place also as two at (2,0,0)
+}

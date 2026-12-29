@@ -1,0 +1,17 @@
+module verification.rig
+
+structure Rail {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = repeater(output = +X, delay = 2rt)
+}
+structure Ballast {
+    self[0,0,0] = mc.stone
+}
+component Holder {
+    place Rail() as plank at (0,0,0) forward +Y
+    place Ballast() as weight at (3,0,0) flexible within box((2,0,0),(3,0,0))
+}
+machine PulseRack {
+    place Holder() as stand at (-7,0,5) forward +Y
+}
+machine Unturned { place Holder() as stand at (-7,0,5) }

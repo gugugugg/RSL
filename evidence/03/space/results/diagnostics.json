@@ -1,0 +1,144 @@
+[
+  {
+    "name": "unspecifiedOwner",
+    "input": "module probe\nstructure Tile { self[0,0,0] = mc.stone }\nmachine Main {\n    place Tile() as first at (-4,0,0)\n    policy replace { self[-4,0,0] = mc.glass }\n}\n",
+    "message": "probe.rsl:5:22: CONFLICT: main/-4,0,0  与 probe.rsl:2:32 first 冲突",
+    "line": 5,
+    "column": 22
+  },
+  {
+    "name": "cartOverflow",
+    "input": "module probe\ncomponent Cart { entity wagon = spawn(mc.minecart, at = Point(0.5,0,0.5)) }\nmachine Main {\n    place Cart() as inverted at (0,0,0) up -Y forward +Z in box((0,0,0),(0,0,0))\n}\n",
+    "message": "probe.rsl:4:5: BOUNDS: inverted Pos[x=0, y=1, z=0]",
+    "line": 4,
+    "column": 5
+  },
+  {
+    "name": "strokeOverflow",
+    "input": "module probe\nstructure P { self[0,0,0] = block(mc.piston, facing = \"east\") }\nmachine Main {\nplace P() as arm at (0,0,0) in box((0,0,0),(0,0,0))\n}",
+    "message": "probe.rsl:4:1: MOTION_BOUNDS: arm 1,0,0",
+    "line": 4,
+    "column": 1
+  },
+  {
+    "name": "leverRoll",
+    "input": "module probe\nstructure Handle { self[0,0,0] = block(mc.lever, face = \"wall\", facing = \"east\") }\nmachine Main {\nplace Handle() as grip at (2,1,0) up +Z forward -Y\n}",
+    "message": "probe.rsl:4:1: ORIENTATION: grip at 2,1,0 Unsupported orientation for minecraft:lever with local up +Z",
+    "line": 4,
+    "column": 1
+  },
+  {
+    "name": "type",
+    "input": "module probe\nstructure Unit(n: PositiveInt) { self[0,0,0] = mc.stone }\nmachine Main { place Unit(false) as foo at (0,0,0) }",
+    "message": "probe.rsl:3:27: Unit.n expected PositiveInt: Expected integer, got false",
+    "line": 3,
+    "column": 27
+  },
+  {
+    "name": "bounds",
+    "input": "module probe\nmachine Main { size = Size(2,1,1)\n self[2,0,0] = mc.stone }",
+    "message": "probe.rsl:3:2: BOUNDS:  Pos[x=2, y=0, z=0]",
+    "line": 3,
+    "column": 2
+  },
+  {
+    "name": "cycle",
+    "input": "module probe\nmachine Main { place Main() as recursive at (1,1,1) }",
+    "message": "probe.rsl:2:1: RECURSION: probe.Main -> probe.Main",
+    "line": 2,
+    "column": 1
+  },
+  {
+    "name": "private",
+    "input": "module probe\ncomponent Unit { self[0,0,0] = mc.stone }\nmachine Main {\nplace Unit() as foo at (0,0,0)\noverride foo[0,0,0] = mc.glass\n}",
+    "message": "probe.rsl:5:10: PRIVATE: 不能读写封装元件内部 foo",
+    "line": 5,
+    "column": 10
+  },
+  {
+    "name": "sameOnly",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.stone\npolicy sameOnly { self[0,0,0] = mc.glass }\n}",
+    "message": "probe.rsl:4:19: CONFLICT: main/0,0,0  与 probe.rsl:3:15  冲突",
+    "line": 4,
+    "column": 19
+  },
+  {
+    "name": "reserved",
+    "input": "module probe\nmachine Main {\nreserve self[0,0,0]\npolicy replace { self[0,0,0] = mc.glass }\n}",
+    "message": "probe.rsl:4:18: CONFLICT: main/0,0,0  与 probe.rsl:3:1  冲突",
+    "line": 4,
+    "column": 18
+  },
+  {
+    "name": "support",
+    "input": "module probe\nmachine Main {\nself[0,1,0] = mc.redstone_wire\n}",
+    "message": "probe.rsl:3:15: SUPPORT main 0,1,0 minecraft:redstone_wire Missing support at 0,0,0",
+    "line": 3,
+    "column": 15
+  },
+  {
+    "name": "half",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.stone\nself[0,1,0] = mc.oak_door\n}",
+    "message": "probe.rsl:4:15: PARTNER main 0,1,0 minecraft:oak_door Missing matching half at 0,2,0",
+    "line": 4,
+    "column": 15
+  },
+  {
+    "name": "tilt",
+    "input": "module probe\nstructure Wire { self[0,0,0] = mc.redstone_wire }\nmachine Main {\nplace Wire() as line at (3,5,-1) up +Z forward +X\n}",
+    "message": "probe.rsl:4:1: ORIENTATION: line at 3,5,-1 Unsupported orientation for minecraft:redstone_wire with local up +Z",
+    "line": 4,
+    "column": 1
+  },
+  {
+    "name": "slot",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.barrel\ninventory self[0,0,0] {\nslot[27] = stack(mc.stone, 1) } }",
+    "message": "probe.rsl:5:1: INVENTORY_RANGE: 27 minecraft:stone ×1",
+    "line": 5,
+    "column": 1
+  },
+  {
+    "name": "duplicate",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.barrel\ninventory self[0,0,0] {\nslot[0] = stack(mc.stone, 1)\nslot[0] = stack(mc.glass, 1) } }",
+    "message": "probe.rsl:6:1: INVENTORY_RANGE: 0 minecraft:glass ×1",
+    "line": 6,
+    "column": 1
+  },
+  {
+    "name": "max",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.barrel\ninventory self[0,0,0] {\nslot[0] = stack(mc.snowball, 17) } }",
+    "message": "probe.rsl:5:1: INVENTORY_RANGE: 0,0,0 slot 0: minecraft:snowball count 17 exceeds applicable stack range 1..16",
+    "line": 5,
+    "column": 1
+  },
+  {
+    "name": "component",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.barrel\ninventory self[0,0,0] {\nslot[0] = stack(mc.stone, 1, not_real = 1) } }",
+    "message": "probe.rsl:5:1: INVENTORY_RANGE: 0,0,0 slot 0: Unknown item component minecraft:not_real",
+    "line": 5,
+    "column": 1
+  },
+  {
+    "name": "componentLimit",
+    "input": "module probe\nmachine Main {\nself[0,0,0] = mc.barrel\ninventory self[0,0,0] {\nslot[0] = stack(mc.stone, 9, max_stack_size = 8) } }",
+    "message": "probe.rsl:5:1: INVENTORY_RANGE: 0,0,0 slot 0: minecraft:stone count 9 exceeds applicable stack range 1..8",
+    "line": 5,
+    "column": 1
+  },
+  {
+    "name": "batch",
+    "input": "module demo.space\nmachine SpaceRig {\nself[1,0,0] = mc.stone\nself[0..=2,0,0] = mc.glass\n}",
+    "message": "src/space.rsl:4:1: CONFLICT: main/1,0,0  与 src/space.rsl:3:15  冲突",
+    "line": 4,
+    "column": 1
+  },
+  {
+    "name": "cascade",
+    "file": "examples/cascade/src/cascade.rsl",
+    "before": "place Lane() as right at (6, 0, 0) flexible within box((4, 0, 0), (12, 0, 0))",
+    "after": "place Lane() as right at (12, 0, 0) fixed in box((0, 0, 0), (14, 1, 0))",
+    "message": "src/cascade.rsl:27:5: BOUNDS: right Pos[x=15, y=1, z=0]",
+    "line": 27,
+    "column": 5
+  }
+]

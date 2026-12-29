@@ -1,0 +1,41 @@
+{
+  "status": "ERROR",
+  "code": "SELECTOR_CONFLICT",
+  "message": "SELECTOR_CONFLICT [spec, spec-from-run]",
+  "stage": "simulation",
+  "responsibility": "request",
+  "basis": "SELECTOR_CONFLICT [spec, spec-from-run]",
+  "stopReason": "SELECTOR_CONFLICT [spec, spec-from-run]",
+  "unfinished": [
+    {
+      "operation": "sim_run",
+      "action": "prepare sim_run"
+    }
+  ],
+  "jobId": "job-ed15bbc4-8e6d-4652-8b82-205200caa1d7",
+  "rootJobId": "job-ed15bbc4-8e6d-4652-8b82-205200caa1d7",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 1,
+    "counts": {
+      "PREPARATION": 1
+    },
+    "action": "prepare sim_run",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999999,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\cross\\state\\jobs"
+}

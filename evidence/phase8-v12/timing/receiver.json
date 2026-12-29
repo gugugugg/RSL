@@ -1,0 +1,299 @@
+{
+  "base": {
+    "runId": "run-b03f49fc-4196-4133-970f-e6618ef74902",
+    "status": "PASS",
+    "contractMinimum": 1,
+    "strength": 12,
+    "clockGt": 349,
+    "requiredOutput": true,
+    "observedOutput": true,
+    "validFrom": {
+      "gt": 377,
+      "phase": "pre"
+    },
+    "stages": [
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": 31
+        },
+        "rises": [
+          {
+            "gt": 26,
+            "phase": "tick",
+            "seq": 3982,
+            "kind": "power",
+            "power": 12,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          10
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": 21
+        },
+        "rises": [
+          {
+            "gt": 26,
+            "phase": "tick",
+            "seq": 3992,
+            "kind": "power",
+            "power": 2,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          11
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": 20
+        },
+        "rises": [
+          {
+            "gt": 26,
+            "phase": "tick",
+            "seq": 3993,
+            "kind": "power",
+            "power": 1,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          12
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": 19
+        },
+        "rises": [
+          {
+            "gt": 28,
+            "phase": "tick",
+            "seq": 4137,
+            "kind": "repeater",
+            "power": 15,
+            "block": "minecraft:repeater"
+          }
+        ]
+      }
+    ],
+    "findings": []
+  },
+  "longer": {
+    "runId": "run-e4dfe692-8b9d-482d-8570-8b3e161af20d",
+    "status": "FAIL",
+    "contractMinimum": 1,
+    "strength": 11,
+    "clockGt": 353,
+    "requiredOutput": true,
+    "observedOutput": false,
+    "validFrom": {
+      "gt": 381,
+      "phase": "pre"
+    },
+    "stages": [
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -2
+        },
+        "rises": [
+          {
+            "gt": 32,
+            "phase": "tick",
+            "seq": 4485,
+            "kind": "power",
+            "power": 11,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          10
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -12
+        },
+        "rises": [
+          {
+            "gt": 32,
+            "phase": "tick",
+            "seq": 4495,
+            "kind": "power",
+            "power": 1,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          11
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -13
+        },
+        "rises": []
+      },
+      {
+        "local": [
+          0,
+          1,
+          12
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -14
+        },
+        "rises": []
+      }
+    ],
+    "findings": [
+      "ASSERTION_FAILED",
+      "OUTPUT_VALID"
+    ]
+  },
+  "after": {
+    "runId": "run-51886f04-6f54-464f-9e28-19cb8ca663cf",
+    "status": "PASS",
+    "contractMinimum": 12,
+    "strength": 15,
+    "clockGt": 353,
+    "requiredOutput": true,
+    "observedOutput": true,
+    "validFrom": {
+      "gt": 381,
+      "phase": "pre"
+    },
+    "stages": [
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -2
+        },
+        "rises": [
+          {
+            "gt": 34,
+            "phase": "tick",
+            "seq": 4584,
+            "kind": "power",
+            "power": 15,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          10
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -12
+        },
+        "rises": [
+          {
+            "gt": 34,
+            "phase": "tick",
+            "seq": 4594,
+            "kind": "power",
+            "power": 5,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          11
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -13
+        },
+        "rises": [
+          {
+            "gt": 34,
+            "phase": "tick",
+            "seq": 4595,
+            "kind": "power",
+            "power": 4,
+            "block": "minecraft:redstone_wire"
+          }
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          12
+        ],
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -14
+        },
+        "rises": [
+          {
+            "gt": 36,
+            "phase": "tick",
+            "seq": 4699,
+            "kind": "repeater",
+            "power": 15,
+            "block": "minecraft:repeater"
+          }
+        ]
+      }
+    ],
+    "findings": []
+  }
+}

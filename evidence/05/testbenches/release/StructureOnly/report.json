@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "measurementOnly": false,
+  "specId": "spec-eb811bd0-2a1b-3b3d-bb79-01f296dfb5d3",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "candidateId": "candidate-144c64e2-b008-4ce0-9284-7e1d86cf6a82",
+  "designId": "design-9f5e46a7-4884-3483-9bdd-b7b432034c36",
+  "runId": "run-f3ab19e2-2e13-4b86-99f5-823f4326ad76",
+  "test": "demo.validation.StructureOnly",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": -1,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": -1,
+              "y": 79,
+              "z": 0
+            },
+            "max": {
+              "x": -1,
+              "y": 80,
+              "z": 0
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        },
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 79,
+              "z": 0
+            },
+            "max": {
+              "x": 1,
+              "y": 80,
+              "z": 0
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 1,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 129,
+        "column": 9,
+        "start": 3312,
+        "end": 3353,
+        "path": "StructureOnly",
+        "reason": "timeline",
+        "chain": [
+          "StructureOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "profileCheck": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:stone"
+    ],
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": []
+  },
+  "planId": "plan-60191adf-63cb-314b-a889-21dd20463922"
+}

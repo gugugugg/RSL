@@ -1,0 +1,30 @@
+module bench.logic
+
+component Adder {
+    input left: Signal<Bits<3>>
+    input right: Signal<Bits<2>>
+    input choose: Signal<Bool>
+    output wide: Signal<Bits<4>>
+    output modular: Signal<Bits<3>>
+    output limited: Signal<Bits<3>>
+    output carry: Signal<Bit>
+    output low: Signal<Bits<3>>
+    output product: Signal<Bits<5>>
+    output backward: Signal<Bits<3>>
+    output selected: Signal<Bits<3>>
+    logic {
+        let split: (Bits<3>, Bit) = addCarry(left, right)
+        let pair = split
+        wide = left + right
+        modular = addWrap(left, right)
+        limited = addSaturate(left, right)
+        carry = pair[1]
+        low = pair[0]
+        product = left * right
+        for index in 0..<3 {
+            backward[index] = left[2 - index]
+        }
+        selected = choose ? left : (right as Bits<3>)
+    }
+}
+

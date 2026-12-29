@@ -1,0 +1,33 @@
+module std.logistics
+
+pub structure SeededBuffer(count: PositiveInt = 16) {
+    size = Size(1, 1, 1)
+    self[0, 0, 0] = mc.barrel
+    inventory self[0, 0, 0] {
+        slot[0] = stack(mc.slime_ball, count)
+    }
+}
+
+pub structure FilterHopper {
+    size = Size(1, 1, 1)
+    self[0, 0, 0] = block("minecraft:hopper", facing = "east")
+    inventory self[0, 0, 0] {
+        slot[0] = stack(mc.slime_ball, 41)
+        slot[1] = stack(mc.stick, 1)
+        slot[2] = stack(mc.stick, 1)
+        slot[3] = stack(mc.stick, 1)
+        slot[4] = stack(mc.stick, 1)
+    }
+}
+
+pub structure Collector {
+    self[0, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.rail
+    entity cart = spawn(mc.hopper_minecart, at = Point(0.5, 1.0625, 0.5))
+}
+
+pub structure HopperChain(length: PositiveInt = 4) {
+    size = Size(length + 1, 1, 1)
+    self[0..<length, 0, 0] = block("minecraft:hopper", facing = "east")
+    self[length, 0, 0] = mc.barrel
+}

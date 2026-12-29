@@ -1,0 +1,108 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.logic.HalfAdder",
+  "revision": "rev-7553e053-ad77-3890-a931-346089de39ea",
+  "designId": "design-58380e97-68f3-32a8-8880-8e03eeacf4d6",
+  "candidateId": "candidate-a6980e83-7c22-4d54-b191-7684cdebd1b2",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "specId": "spec-b776d94d-18dd-3be4-8191-786df79efb65",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 8,
+        "y": 1,
+        "z": 15
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 8,
+        "y": 1,
+        "z": 15
+      }
+    }
+  ],
+  "cells": 98,
+  "counts": {
+    "minecraft:comparator": 2,
+    "minecraft:redstone_wall_torch": 3,
+    "minecraft:redstone_wire": 39,
+    "minecraft:repeater": 5,
+    "minecraft:stone": 49
+  },
+  "ports": [
+    {
+      "name": "a",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 6
+      },
+      "face": "-X",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "b",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "sum",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "carry",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 15
+      },
+      "face": "+Z",
+      "owner": "HalfAdder"
+    }
+  ],
+  "tests": [
+    "demo.logic.Truth",
+    "demo.logic.CounterTiming"
+  ],
+  "unchecked": []
+}

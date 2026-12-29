@@ -1,0 +1,16 @@
+allprojects { project ->
+    afterEvaluate {
+        if (project.name == 'rsl-fabric') {
+            tasks.register('exportRslClientCommand') {
+                dependsOn ':rsl-fabric:clientClasses', ':rsl-fabric:classes', ':rsl-core:jar', ':rsl-fabric:configureClientLaunch'
+                doLast {
+                    def run = tasks.named('runProbeClient').get()
+                    def target = new File(project.findProperty('rslClientExport').toString())
+                    target.parentFile.mkdirs()
+                    target.setText(groovy.json.JsonOutput.toJson([jvm: run.allJvmArgs, cp: run.classpath.asPath,
+                            main: run.mainClass.get(), args: run.args ?: []]), 'UTF-8')
+                }
+            }
+        }
+    }
+}

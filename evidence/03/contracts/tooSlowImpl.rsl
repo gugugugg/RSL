@@ -1,0 +1,30 @@
+module evidence.contract
+
+component Transport {
+    input clk: Clock
+    output dst: Signal<Bool>
+    timing on rising(clk) {
+        setup = 2gt
+        hold = 2gt
+        validAfter = 8gt
+        minPeriod = 12gt
+    }
+}
+impl Slow for Transport {
+    self[0..<2, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (1, 1, 0)] fixed
+    input clk: Clock at self[0, 1, 0] face -X
+    output dst: Signal<Bool> at self[1, 1, 0] face +X
+    timing on rising(clk) {
+        setup = 2gt
+        hold = 2gt
+        validAfter = 10gt
+        minPeriod = 14gt
+    }
+    
+}
+machine Top {
+    place Transport() as t at (0, 0, 0) using Slow
+    expose t.clk as source
+    expose t.dst as destination
+}

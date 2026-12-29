@@ -1,0 +1,38 @@
+{
+  "status": "BUDGET_EXHAUSTED",
+  "message": "work limit at write main/39,0,0 (requested 1, available 0)",
+  "stopReason": "work limit at write main/39,0,0 (requested 1, available 0)",
+  "unfinished": [
+    {
+      "operation": "design_compile",
+      "action": "write main/39,0,0"
+    }
+  ],
+  "jobId": "job-00dde7ac-5960-40dd-a025-7fb42c859cf0",
+  "rootJobId": "job-00dde7ac-5960-40dd-a025-7fb42c859cf0",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 47,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 1,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 47,
+    "counts": {
+      "REGION": 39,
+      "PREPARATION": 8
+    },
+    "action": "write main/39,0,0",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 0,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\budget\\state\\jobs"
+}

@@ -1,0 +1,21 @@
+module survey
+machine Model(width: Int, high: Int = width + 1) {
+  self[0..<width,0,0] = mc.stone
+}
+environment Meadow(y: Int = 82) {
+  world = empty(mc.overworld)
+  chunks = loaded
+  mount = Pos(20, y, 10)
+}
+testbench Measure(size: Int = 4, level: Int = 94) for Model() in Meadow(y = level) {
+  timeline {
+    wait 1gt
+    expect true
+  }
+}
+testbench Site(level: Int = 93) for Meadow(y = level) {
+  timeline {
+    wait 1gt
+    expect true
+  }
+}

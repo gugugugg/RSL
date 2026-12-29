@@ -1,0 +1,79 @@
+{
+  "machine": "workshop.slime.Peridot",
+  "release": "v1.2-stage8",
+  "minecraft": "26.4.1",
+  "profile": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "bounds": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 15,
+        "y": 19,
+        "z": 15
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 15,
+        "y": 19,
+        "z": 15
+      }
+    }
+  ],
+  "blocks": {
+    "minecraft:barrel": 2,
+    "minecraft:dark_prismarine": 208,
+    "minecraft:deepslate_tiles": 256,
+    "minecraft:glass": 648,
+    "minecraft:hopper": 56,
+    "minecraft:lime_stained_glass": 288,
+    "minecraft:polished_tuff": 198,
+    "minecraft:prismarine_bricks": 48,
+    "minecraft:smooth_stone": 560,
+    "minecraft:soul_campfire": 56,
+    "minecraft:tuff_bricks": 192,
+    "minecraft:verdant_froglight": 32
+  },
+  "blocksTotal": 2544,
+  "blueprintCells": 2544,
+  "candidateId": "candidate-761f7727-fb9d-4989-89e0-4fc7058a17d7",
+  "revision": "rev-9e362406-0594-32b2-8d72-402f9288fd50",
+  "physicalRoundtrip": {
+    "nbt": {
+      "matchedBlocksAndStates": 2544
+    },
+    "litematic": {
+      "matchedBlocksAndStates": 2544
+    }
+  },
+  "tests": [
+    {
+      "runId": "run-5cb56ffd-da4f-4459-855d-d723fae38927",
+      "candidateId": "candidate-761f7727-fb9d-4989-89e0-4fc7058a17d7",
+      "specId": "spec-270fdb23-b8fd-3427-b62f-d60aee19408c",
+      "test": "workshop.slime.Natural",
+      "status": "PASS",
+      "advancedGt": 1446,
+      "assertions": 4,
+      "complete": true,
+      "replayed": true,
+      "parameters": {}
+    }
+  ],
+  "testsTotal": 4,
+  "rebuiltCellsAndOriginsIdentical": true
+}

@@ -1,0 +1,29 @@
+module demo.relay
+
+machine Scale {
+    self[0,0,0] = mc.barrel
+    expose self[0,0,0] as chest
+}
+environment Empty {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(32,85,12)
+}
+testbench Count for Scale() in Empty() {
+    timeline {
+        wait 4gt
+        report quantity(dut.chest,mc.paper)
+    }
+}
+testbench Required for Scale() in Empty() {
+    timeline {
+        wait 4gt
+        report quantity(dut.chest,mc.paper)
+        let delivered = quantity(dut.chest,mc.paper) > 0
+        if delivered {
+            expect quantity(dut.chest,mc.paper) == 1
+        } else {
+            uncovered("paper-collected")
+        }
+    }
+}

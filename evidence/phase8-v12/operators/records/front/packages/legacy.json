@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "project": "demo.twin",
+  "entry": "demo.twin.TwinDelay",
+  "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+  "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+  "blueprint": "out/candidates/selected.rsbp",
+  "spec": "out/specs/selected.json",
+  "profile": "profiles/lab-fabric.json",
+  "included": [
+    "out/runs/repair/report.json",
+    "out/runs/repair/observations.json"
+  ],
+  "omitted": [],
+  "missingDependencies": [],
+  "missingDependencySources": [],
+  "missingFiles": [],
+  "missingAttachments": [],
+  "missingRevisions": [
+    "rsl.lock.semanticRevision",
+    "blueprint.metadata.semanticRevision",
+    "spec.dependencies.semanticRevision"
+  ],
+  "currentSemantics": false,
+  "canRead": true,
+  "canCompile": false,
+  "canRetest": false,
+  "canDeploy": false,
+  "compatibility": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:overworld",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": [
+      "蓝图缺少 semanticRevision，原分区与公开名的对应关系未经核对"
+    ],
+    "deployment": {
+      "status": "MISSING_DEPENDENCIES",
+      "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+      "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+      "compatible": false,
+      "conflicts": [],
+      "missing": [
+        "蓝图缺少 semanticRevision，原分区与公开名的对应关系未经核对"
+      ],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "missing": {
+      "read": [],
+      "compile": [
+        "蓝图缺少 semanticRevision，原分区与公开名的对应关系未经核对",
+        "SOURCE_REVISION_CHANGED rev-4bc69d51-3fd8-36e1-b5f9-a703c018d50f",
+        "BUNDLE_SEMANTIC_REVISION"
+      ],
+      "retest": [
+        "蓝图缺少 semanticRevision，原分区与公开名的对应关系未经核对",
+        "SEMANTIC_REVISION 规格缺少 semanticRevision，原分区与公开名的对应关系未经核对。可查阅历史记录，请从源码另存当前候选和规格",
+        "MISSING_SPEC",
+        "BUNDLE_SEMANTIC_REVISION"
+      ],
+      "deploy": [
+        "蓝图缺少 semanticRevision，原分区与公开名的对应关系未经核对"
+      ]
+    },
+    "profileDiagnostics": [],
+    "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+    "designId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+    "canRead": true,
+    "canCompile": false,
+    "canRetest": false,
+    "canDeploy": false,
+    "revalidate": [
+      {
+        "candidateId": "candidate-745a6e3c-cae8-4a47-af96-0d5182fee654",
+        "action": "RECHECK_DEPLOYMENT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+module lesson.bank
+import std.timing as timing
+
+type LaneCount = Int[1..=16]
+
+fn spacing(index: Int) -> Int {
+    return index * 2
+}
+
+machine Bank(lanes: LaneCount = 4, tail: Duration = 2rt) {
+    let row = array(lanes, timing.Lane(tail = tail))
+    generate {
+        for i in 0..<lanes {
+            place row[i] at (0, 0, spacing(i))
+        }
+    }
+    expose row[0].src as start
+    expose row[0].dst as finish
+}
+
+environment Lab {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+testbench FirstLane(sizeLimit: PositiveInt = 3) for Bank(lanes = sizeLimit) in Lab() {
+    setup {
+        drive dut.start = false
+        wait 12gt
+    }
+    timeline {
+        drive dut.start = true
+        expect dut.start.value
+        wait 12gt
+        expect firstRise(dut.finish, phase = pre) == 8gt
+    }
+}

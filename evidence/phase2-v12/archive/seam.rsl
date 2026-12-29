@@ -1,0 +1,37 @@
+module archive.check
+
+component Mark(tail: Duration = 2rt) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = tail)
+    self[2, 1, 0] = mc.redstone_wire
+    self[3, 0, 0] = block(mc.barrel, facing = "south")
+    inventory self[3, 0, 0] {
+        slot[4] = stack(mc.coal, 7)
+        slot[16] = stack(mc.glass, 2)
+    }
+    clear self[3, 1, 0]
+    reserve self[3, 2, 0]
+    entity cart = spawn(mc.hopper_minecart, at = Point(3.25, 5.0, -0.5), velocity = Vec(-1, 0, 0))
+    output tap: Signal<Bool> at self[2, 1, 0] face +X
+}
+
+machine Seam {
+    part west in mc.overworld {
+        place Mark() as near at (-31, -15, -31)
+        place Mark(tail = 3rt) as far at (-25, -15, -31)
+        place Mark() as last at (1, -15, -31)
+        expose near.tap as left
+        expose far.tap as right
+        expose last.tap as end
+        entity lone = spawn(mc.minecart, at = Point(-32.25, -0.5, 16.5), velocity = Vec(0, 0, 1))
+    }
+    part vault in mc.nether {
+        place Mark() as echo at (-31, -15, -31)
+        place Mark(tail = 3rt) as side at (-25, -15, -31)
+        place Mark() as last at (1, -15, -31)
+        expose echo.tap as first
+        expose side.tap as middle
+        expose last.tap as finalTap
+    }
+}

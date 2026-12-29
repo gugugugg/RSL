@@ -1,0 +1,574 @@
+{
+  "tasks": [
+    {
+      "name": "initial-limit",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "work limit at read project and profile (requested 1, available 0)",
+      "work": 1,
+      "elapsedMs": 1828,
+      "root": "job-624a455e-a8b3-45f8-b1af-6346bf73febd",
+      "remaining": 0,
+      "counts": {
+        "ITERATION": 1,
+        "PREPARATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 2,
+      "unknown": [],
+      "unassessed": [],
+      "frontier": []
+    },
+    {
+      "name": "resume-limit",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "work limit at prepare design_compile (requested 1, available 0)",
+      "work": 1,
+      "elapsedMs": 968,
+      "root": "job-624a455e-a8b3-45f8-b1af-6346bf73febd",
+      "remaining": 0,
+      "counts": {
+        "ITERATION": 1,
+        "PREPARATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "switch-strategy",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "work limit at prepare design_optimize (requested 1, available 0)",
+      "work": 1,
+      "elapsedMs": 1656,
+      "root": "job-624a455e-a8b3-45f8-b1af-6346bf73febd",
+      "remaining": 0,
+      "counts": {
+        "PREPARATION": 1,
+        "ITERATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "independent-budget",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "work limit at read project and profile (requested 1, available 0)",
+      "work": 1,
+      "elapsedMs": 1219,
+      "root": "job-1005d97b-c0b5-44c3-a29b-cec1b2657bca",
+      "remaining": 0,
+      "counts": {
+        "PREPARATION": 1,
+        "ITERATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 2,
+      "unknown": [],
+      "unassessed": [],
+      "frontier": []
+    },
+    {
+      "name": "fill-limit",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "work limit at write main/35,0,0 (requested 1, available 0)",
+      "work": 40,
+      "elapsedMs": 2906,
+      "root": "job-fd4f0568-209d-449f-aeaf-0457c71acb4b",
+      "remaining": 0,
+      "counts": {
+        "PREPARATION": 5,
+        "REGION": 35
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "partial",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "CANDIDATE limit at physical valley.forms.Bank (requested 1, available 0)",
+      "work": 33,
+      "elapsedMs": 7391,
+      "root": "job-cb87b389-f459-462a-a5e4-c2dc0424cd32",
+      "remaining": 4999967,
+      "counts": {
+        "CANDIDATE": 1,
+        "PREPARATION": 17,
+        "ITERATION": 2,
+        "REGION": 10,
+        "PHYSICAL": 6
+      },
+      "allocated": 0,
+      "lastFeasible": "candidate-13e393cc-23b6-49fd-8080-809353513cc8",
+      "unfinished": 1,
+      "unknown": [],
+      "unassessed": [],
+      "frontier": [
+        "candidate-13e393cc-23b6-49fd-8080-809353513cc8"
+      ]
+    },
+    {
+      "name": "stop-known-unknown",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "CANDIDATE limit at physical valley.forms.Bank (requested 1, available 0)",
+      "work": 49,
+      "elapsedMs": 7703,
+      "root": "job-ff0f11a1-6c9a-4f3b-a045-173411787d5a",
+      "remaining": 4999951,
+      "counts": {
+        "CANDIDATE": 2,
+        "PREPARATION": 25,
+        "ITERATION": 3,
+        "REGION": 15,
+        "PHYSICAL": 9
+      },
+      "allocated": 0,
+      "lastFeasible": "candidate-a6c05851-ab8f-4f7f-a270-fc3aa8f55ad5",
+      "unfinished": 1,
+      "unknown": [
+        "site.dry"
+      ],
+      "unassessed": [
+        "candidate-eb4f3a1d-8cd3-4ad3-8f77-b4ce55c3a834"
+      ],
+      "frontier": [
+        "candidate-a6c05851-ab8f-4f7f-a270-fc3aa8f55ad5"
+      ]
+    },
+    {
+      "name": "h11-candidate",
+      "status": "STATIC_OK",
+      "work": 4981,
+      "elapsedMs": 6563,
+      "root": "job-0e25e9e4-b04e-4d34-86a7-afb6d4583add",
+      "candidateId": "candidate-0966bbe5-6bb2-4406-8165-9e2ccea2bdf2",
+      "remaining": 4995019,
+      "counts": {
+        "PHYSICAL": 1367,
+        "PREPARATION": 36,
+        "CANDIDATE": 1,
+        "EXPANSION": 794,
+        "PLACEMENT": 50,
+        "REGION": 2734
+      },
+      "allocated": 0
+    },
+    {
+      "name": "h11-disabled",
+      "status": "ERROR",
+      "stop": "NOT_AUTHORIZED",
+      "work": 1,
+      "elapsedMs": 1422,
+      "root": "job-9e445311-acd7-46ee-acf4-b35658d90ba3",
+      "remaining": 4999999,
+      "counts": {
+        "PREPARATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "h11-historical",
+      "status": "ERROR",
+      "stop": "CHANGED_SPEC",
+      "work": 4980,
+      "elapsedMs": 6953,
+      "root": "job-918034b9-ac36-4f80-b124-d082c1b336c1",
+      "remaining": 4995020,
+      "counts": {
+        "EXPANSION": 794,
+        "REGION": 2734,
+        "PHYSICAL": 1367,
+        "PLACEMENT": 50,
+        "PREPARATION": 35
+      },
+      "allocated": 0,
+      "historicalSpecification": {
+        "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+        "scope": "history-only"
+      },
+      "unfinished": 1
+    },
+    {
+      "name": "h11-array16-X0",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "SIMULATION limit at route run-99ed3185-680c-489f-ae32-7771bfa907d4 (requested 576, available 1)",
+      "work": 4980,
+      "elapsedMs": 7797,
+      "root": "job-53f132a3-f0e2-4b84-9c38-7d83d3dfd96d",
+      "remaining": 4995020,
+      "counts": {
+        "PLACEMENT": 50,
+        "PHYSICAL": 1367,
+        "REGION": 2734,
+        "EXPANSION": 794,
+        "PREPARATION": 35
+      },
+      "allocated": 0,
+      "unfinished": 3
+    },
+    {
+      "name": "h11-array16-X1",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "SIMULATION limit at route run-f4e91407-80c9-4eb7-be21-58c0f7e429e5 (requested 576, available 1)",
+      "work": 4980,
+      "elapsedMs": 7812,
+      "root": "job-7d456e96-53d4-45ed-b539-d98d21a08fc5",
+      "remaining": 4995020,
+      "counts": {
+        "PLACEMENT": 50,
+        "PREPARATION": 35,
+        "EXPANSION": 794,
+        "REGION": 2734,
+        "PHYSICAL": 1367
+      },
+      "allocated": 0,
+      "unfinished": 3
+    },
+    {
+      "name": "h11-Tide-X0",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "SIMULATION limit at route run-a68862d0-1c7a-4889-b781-4415bb5e50f2 (requested 576, available 1)",
+      "work": 4980,
+      "elapsedMs": 6688,
+      "root": "job-c8d9830d-ce01-4e6f-b62f-6ca64319d0c1",
+      "remaining": 4995020,
+      "counts": {
+        "PHYSICAL": 1367,
+        "REGION": 2734,
+        "EXPANSION": 794,
+        "PREPARATION": 35,
+        "PLACEMENT": 50
+      },
+      "allocated": 0,
+      "unfinished": 3
+    },
+    {
+      "name": "h11-Tide-Z2",
+      "status": "BUDGET_EXHAUSTED",
+      "stop": "SIMULATION limit at route run-cda4664a-22b0-4d27-b3f6-5596dfbfea01 (requested 576, available 1)",
+      "work": 4980,
+      "elapsedMs": 5953,
+      "root": "job-771ef510-ead5-4fb6-a8e0-ef5447d235fa",
+      "remaining": 4995020,
+      "counts": {
+        "REGION": 2734,
+        "EXPANSION": 794,
+        "PREPARATION": 35,
+        "PLACEMENT": 50,
+        "PHYSICAL": 1367
+      },
+      "allocated": 0,
+      "unfinished": 3
+    },
+    {
+      "name": "h11-Tide-Z5",
+      "status": "ERROR",
+      "stop": "NOT_AUTHORIZED",
+      "work": 4980,
+      "elapsedMs": 6531,
+      "root": "job-e56080d0-cd2b-4d38-9100-ec184ac8d5b6",
+      "remaining": 4995020,
+      "counts": {
+        "EXPANSION": 794,
+        "REGION": 2734,
+        "PHYSICAL": 1367,
+        "PLACEMENT": 50,
+        "PREPARATION": 35
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "restricted",
+      "status": "STATIC_OK",
+      "work": 155,
+      "elapsedMs": 4562,
+      "root": "job-d8a45d9d-1f34-4451-bae4-07ce59abc2fc",
+      "candidateId": "candidate-de5a955c-6d76-40fb-8ed9-b56798dd1977",
+      "remaining": 4999845,
+      "counts": {
+        "PHYSICAL": 28,
+        "WIDEN": 2,
+        "EXPANSION": 10,
+        "VERIFY": 36,
+        "PREPARATION": 23,
+        "PLACEMENT": 4,
+        "REGION": 52,
+        "ITERATION": 1,
+        "CANDIDATE": 1
+      },
+      "allocated": 0
+    },
+    {
+      "name": "boundary-site",
+      "status": "ERROR",
+      "stop": "CHANGED_SITE",
+      "work": 1,
+      "elapsedMs": 1360,
+      "root": "job-b404eaca-2070-467e-8b51-e611435bbc08",
+      "remaining": 4999999,
+      "counts": {
+        "PREPARATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "boundary-profileId",
+      "status": "ERROR",
+      "stop": "PROFILE_MISMATCH",
+      "work": 1,
+      "elapsedMs": 1266,
+      "root": "job-9ab8028b-c4cd-4d2e-a988-d2a9119cc911",
+      "remaining": 4999999,
+      "counts": {
+        "PREPARATION": 1
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "boundary-role",
+      "status": "ERROR",
+      "stop": "ROLE_MISMATCH",
+      "work": 154,
+      "elapsedMs": 5047,
+      "root": "job-c75aafba-b54e-4455-8130-1254ebe974ee",
+      "remaining": 4999846,
+      "counts": {
+        "WIDEN": 2,
+        "PREPARATION": 22,
+        "REGION": 52,
+        "PHYSICAL": 28,
+        "VERIFY": 36,
+        "ITERATION": 1,
+        "PLACEMENT": 4,
+        "EXPANSION": 10
+      },
+      "allocated": 0,
+      "unfinished": 1
+    },
+    {
+      "name": "boundary-scene",
+      "status": "ERROR",
+      "stop": "CHANGED_ENVIRONMENT",
+      "work": 154,
+      "elapsedMs": 5719,
+      "root": "job-8594dd4f-3435-44b5-b232-625780a96366",
+      "remaining": 4999846,
+      "counts": {
+        "EXPANSION": 10,
+        "WIDEN": 2,
+        "PREPARATION": 22,
+        "REGION": 52,
+        "PHYSICAL": 28,
+        "VERIFY": 36,
+        "ITERATION": 1,
+        "PLACEMENT": 4
+      },
+      "allocated": 0,
+      "unfinished": 1
+    }
+  ],
+  "control": {
+    "submitted": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "QUEUED",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 0,
+        "counts": {},
+        "action": "ready",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 5000000,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 170,
+      "remainingMs": 599817,
+      "completedCount": 0
+    },
+    "active": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "RUNNING",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 27,
+        "counts": {
+          "PREPARATION": 17,
+          "REGION": 6,
+          "CANDIDATE": 2,
+          "ITERATION": 2,
+          "PHYSICAL": 4
+        },
+        "action": "physical valley.forms.Bank",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4999973,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 5502,
+      "remainingMs": 594485,
+      "completedCount": 2
+    },
+    "paused": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "PAUSED",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 43,
+        "counts": {
+          "PREPARATION": 25,
+          "REGION": 11,
+          "CANDIDATE": 2,
+          "ITERATION": 3,
+          "PHYSICAL": 7
+        },
+        "action": "physical valley.forms.Bank",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4999957,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 6267,
+      "remainingMs": 593720,
+      "completedCount": 2
+    },
+    "waited": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "PAUSED",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 43,
+        "counts": {
+          "PREPARATION": 25,
+          "REGION": 11,
+          "CANDIDATE": 2,
+          "ITERATION": 3,
+          "PHYSICAL": 7
+        },
+        "action": "physical valley.forms.Bank",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4999957,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 6422,
+      "remainingMs": 593565,
+      "completedCount": 2
+    },
+    "stop": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "CANCELLING",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 43,
+        "counts": {
+          "PREPARATION": 25,
+          "REGION": 11,
+          "CANDIDATE": 2,
+          "ITERATION": 3,
+          "PHYSICAL": 7
+        },
+        "action": "physical valley.forms.Bank",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4999957,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 6423,
+      "remainingMs": 593564,
+      "completedCount": 2
+    },
+    "done": {
+      "jobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "status": "CANCELLED",
+      "rootJobId": "job-d2b75981-23b2-4bda-bb8e-d3643047c482",
+      "startedEpochMs": 1798537425186,
+      "endedEpochMs": 1798537431694,
+      "stopReason": "cancelled at physical valley.forms.Bank",
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 1798538025173,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 43,
+        "counts": {
+          "PREPARATION": 25,
+          "REGION": 11,
+          "CANDIDATE": 2,
+          "ITERATION": 3,
+          "PHYSICAL": 7
+        },
+        "action": "physical valley.forms.Bank",
+        "cancelled": true,
+        "allocated": 0,
+        "remaining": 4999957,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "elapsedMs": 6508,
+      "remainingMs": 593479,
+      "retained": 1,
+      "unknown": [
+        "site.dry"
+      ],
+      "lastFeasible": "candidate-281f2bb1-b128-40e1-a4e5-8225e69069bc",
+      "unassessed": 1,
+      "completedCount": 2
+    }
+  }
+}

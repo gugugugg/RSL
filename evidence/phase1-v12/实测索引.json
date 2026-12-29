@@ -1,0 +1,5964 @@
+{
+  "kit": "dist/RSL-0.1.0-v1.2-stage1.zip",
+  "archive": "复核材料.zip",
+  "profile": "calibration/profile/profile.json",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "meaning": "每个 runId 对应一次原生服务端测量。MEASURE 是索引标签，原始报告只测量且没有 status 字段。缺样副本不另计。采样含预热。",
+  "cases": {
+    "head": {
+      "case": "G01",
+      "source": "cases/head/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "conflict",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/head/conflict.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:25:33: TARGET_PARAMETER_CONFLICT: conflict.parameters.json 中的 span 与测试头实参不同",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 701,
+              "end": 711,
+              "line": 25,
+              "column": 33,
+              "endLine": 25,
+              "endColumn": 43
+            }
+          }
+        },
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-cec29cb4-eb99-4652-84d0-72d1f815b86e",
+          "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+          "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "explicit",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/head/explicit.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "8",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "explicit.parameters.json",
+              "line": 2,
+              "column": 11,
+              "start": 13,
+              "end": 18,
+              "path": "span",
+              "reason": "parameter",
+              "chain": [
+                "span",
+                "test-target src/rack.rsl:25:33"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ],
+          "repeaters": [
+            {
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 5,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "delay": 4
+            }
+          ]
+        },
+        {
+          "status": "FAIL",
+          "measurementOnly": false,
+          "candidateId": "candidate-cec29cb4-eb99-4652-84d0-72d1f815b86e",
+          "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+          "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+          "planId": "plan-75f2b6b4-30a5-39fe-bbf0-0d76d0047c2f",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 10
+          },
+          "assertions": 1,
+          "tag": "game-explicit",
+          "command": "test",
+          "exit": 1,
+          "path": "cases/head/game-explicit.json",
+          "firstDiagnostic": {
+            "trial": "default",
+            "code": "TIMING_LATE",
+            "source": {
+              "file": "explicit.parameters.json",
+              "line": 2,
+              "column": 11,
+              "start": 13,
+              "end": 18,
+              "path": "span",
+              "reason": "delay",
+              "chain": [
+                "span",
+                "test-target src/rack.rsl:25:33",
+                "span @ explicit.parameters.json:2:11",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11",
+                "span @ explicit.parameters.json:2:11",
+                "gate @ src/rack.rsl:7:51"
+              ]
+            },
+            "firstViolationGt": 6,
+            "evaluatedGt": 12,
+            "ports": [
+              "arrival"
+            ],
+            "port": "arrival",
+            "expectedGt": 6,
+            "observedGt": 10,
+            "probeWorld": {
+              "x": 38,
+              "y": 75,
+              "z": 98
+            },
+            "upstreamWorld": {
+              "x": 37,
+              "y": 75,
+              "z": 98
+            },
+            "upstream": "gate",
+            "event": 7
+          },
+          "raw": "cases/head/runs/run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b"
+        },
+        {
+          "status": "FAIL",
+          "measurementOnly": false,
+          "candidateId": "candidate-cb5c8366-3ab9-44a6-b069-b92b4dfef149",
+          "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+          "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+          "planId": "plan-75f2b6b4-30a5-39fe-bbf0-0d76d0047c2f",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 10
+          },
+          "assertions": 1,
+          "tag": "game-implicit",
+          "command": "test",
+          "exit": 1,
+          "path": "cases/head/game-implicit.json",
+          "firstDiagnostic": {
+            "trial": "default",
+            "code": "TIMING_LATE",
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 25,
+              "column": 40,
+              "start": 708,
+              "end": 711,
+              "path": "span",
+              "reason": "delay",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:25:40",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11",
+                "span @ src/rack.rsl:25:40",
+                "gate @ src/rack.rsl:7:51"
+              ]
+            },
+            "firstViolationGt": 6,
+            "evaluatedGt": 12,
+            "ports": [
+              "arrival"
+            ],
+            "port": "arrival",
+            "expectedGt": 6,
+            "observedGt": 10,
+            "probeWorld": {
+              "x": 38,
+              "y": 75,
+              "z": 98
+            },
+            "upstreamWorld": {
+              "x": 37,
+              "y": 75,
+              "z": 98
+            },
+            "upstream": "gate",
+            "event": 7
+          },
+          "raw": "cases/head/runs/run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35"
+        },
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-cb5c8366-3ab9-44a6-b069-b92b4dfef149",
+          "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+          "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "implicit",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/head/implicit.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "8",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 25,
+              "column": 40,
+              "start": 708,
+              "end": 711,
+              "path": "span",
+              "reason": "test-target",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ],
+          "repeaters": [
+            {
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 5,
+                "y": 1,
+                "z": 2
+              },
+              "owner": "gate",
+              "delay": 4
+            }
+          ]
+        },
+        {
+          "status": "STATIC_OK",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "tree",
+          "command": "check",
+          "exit": 0,
+          "path": "cases/head/tree.json",
+          "entry": "field.delay.PulseRack"
+        }
+      ]
+    },
+    "missingarg": {
+      "case": "G01",
+      "source": "cases/missingarg/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/missingarg/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:25:33: UNKNOWN_PARAMETER: 未声明的形参 PulseRack.typo",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 701,
+              "end": 711,
+              "line": 25,
+              "column": 33,
+              "endLine": 25,
+              "endColumn": 43
+            }
+          }
+        }
+      ]
+    },
+    "limit": {
+      "case": "G02",
+      "source": "cases/limit/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-7f55ee70-9936-46e2-8678-2c28628669d6",
+          "designId": "design-97c474f3-2774-3618-b596-e39c5f7f5281",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/limit/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "operation": "latency",
+              "rule": "WORLD",
+              "instance": "field.delay.PulseRack",
+              "part": "main",
+              "sourcePort": "start",
+              "destinationPort": "arrival",
+              "limitGt": 3,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 17,
+                "column": 5,
+                "start": 559,
+                "end": 625,
+                "path": "field.delay.PulseRack",
+                "reason": "require",
+                "chain": [
+                  "field.delay.PulseRack"
+                ]
+              },
+              "from": "rising",
+              "to": "rising"
+            },
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "measurementOnly": false,
+          "candidateId": "candidate-7f55ee70-9936-46e2-8678-2c28628669d6",
+          "designId": "design-97c474f3-2774-3618-b596-e39c5f7f5281",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "planId": "plan-6a42c77b-8330-3c7e-9d3f-19863e7b442e",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-86649750-0d29-46d4-ad6e-241e89fd0f01",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "assertionStatus": "PASS",
+          "unverifiedRequirements": [
+            {
+              "operation": "latency",
+              "rule": "WORLD",
+              "instance": "field.delay.PulseRack",
+              "part": "main",
+              "sourcePort": "start",
+              "destinationPort": "arrival",
+              "limitGt": 3,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 17,
+                "column": 5,
+                "start": 559,
+                "end": 625,
+                "path": "field.delay.PulseRack",
+                "reason": "require",
+                "chain": [
+                  "field.delay.PulseRack"
+                ]
+              },
+              "from": "rising",
+              "to": "rising"
+            }
+          ],
+          "tag": "run",
+          "command": "test",
+          "exit": 3,
+          "path": "cases/limit/run.json",
+          "raw": "cases/limit/runs/run-86649750-0d29-46d4-ad6e-241e89fd0f01"
+        }
+      ]
+    },
+    "slack": {
+      "case": "G02",
+      "source": "cases/slack/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-9a700527-4b40-4686-a3e4-6485c703a7c4",
+          "designId": "design-161dc669-6c2f-334e-8ba0-dba07fa066c2",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/slack/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "operation": "latency",
+              "rule": "WORLD",
+              "instance": "field.delay.PulseRack",
+              "part": "main",
+              "sourcePort": "start",
+              "destinationPort": "arrival",
+              "limitGt": 9,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 17,
+                "column": 5,
+                "start": 559,
+                "end": 625,
+                "path": "field.delay.PulseRack",
+                "reason": "require",
+                "chain": [
+                  "field.delay.PulseRack"
+                ]
+              },
+              "from": "rising",
+              "to": "rising"
+            },
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "INCONCLUSIVE",
+          "measurementOnly": false,
+          "candidateId": "candidate-9a700527-4b40-4686-a3e4-6485c703a7c4",
+          "designId": "design-161dc669-6c2f-334e-8ba0-dba07fa066c2",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "planId": "plan-6a42c77b-8330-3c7e-9d3f-19863e7b442e",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-f587b02a-b2c7-45b7-b7fd-290890778c93",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "assertionStatus": "PASS",
+          "unverifiedRequirements": [
+            {
+              "operation": "latency",
+              "rule": "WORLD",
+              "instance": "field.delay.PulseRack",
+              "part": "main",
+              "sourcePort": "start",
+              "destinationPort": "arrival",
+              "limitGt": 9,
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 17,
+                "column": 5,
+                "start": 559,
+                "end": 625,
+                "path": "field.delay.PulseRack",
+                "reason": "require",
+                "chain": [
+                  "field.delay.PulseRack"
+                ]
+              },
+              "from": "rising",
+              "to": "rising"
+            }
+          ],
+          "tag": "run",
+          "command": "test",
+          "exit": 3,
+          "path": "cases/slack/run.json",
+          "raw": "cases/slack/runs/run-f587b02a-b2c7-45b7-b7fd-290890778c93"
+        }
+      ]
+    },
+    "retake": {
+      "case": "G03",
+      "source": "cases/retake/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-25c35ee4-4945-3f40-8af9-5d85335da61e",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "after",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/retake/after.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "FAIL",
+          "measurementOnly": false,
+          "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-25c35ee4-4945-3f40-8af9-5d85335da61e",
+          "planId": "plan-1eb417a4-60b9-3642-90f5-b4ce368ac890",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-f09d7a0d-f27f-4082-87cf-d5eb0a884265",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "tag": "current",
+          "command": "test",
+          "exit": 1,
+          "path": "cases/retake/current.json",
+          "firstDiagnostic": {
+            "trial": "default",
+            "code": "TIMING_EARLY",
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "delay",
+              "chain": [
+                "span",
+                "span @ src/rack.rsl:13:36",
+                "width @ src/rack.rsl:14:24",
+                "gate.width @ src/rack.rsl:14:11",
+                "span @ src/rack.rsl:13:36",
+                "gate @ src/rack.rsl:7:51"
+              ]
+            },
+            "firstViolationGt": 6,
+            "evaluatedGt": 12,
+            "ports": [
+              "arrival"
+            ],
+            "port": "arrival",
+            "expectedGt": 8,
+            "observedGt": 6,
+            "probeWorld": {
+              "x": 38,
+              "y": 75,
+              "z": 98
+            },
+            "upstreamWorld": {
+              "x": 37,
+              "y": 75,
+              "z": 98
+            },
+            "upstream": "gate",
+            "event": 7
+          },
+          "raw": "cases/retake/runs/run-f09d7a0d-f27f-4082-87cf-d5eb0a884265"
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-9f7da2e0-0588-4dc9-96d7-b21493b45760",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "tag": "historicalFile",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/retake/historicalFile.json",
+          "raw": "cases/retake/runs/run-9f7da2e0-0588-4dc9-96d7-b21493b45760"
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-75cc04b1-2503-4fd2-a474-f2c43fa2b143",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "tag": "historicalRef",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/retake/historicalRef.json",
+          "raw": "cases/retake/runs/run-75cc04b1-2503-4fd2-a474-f2c43fa2b143"
+        }
+      ]
+    },
+    "wait": {
+      "case": "G04",
+      "source": "cases/wait/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-a67e164e-9d16-4387-80b7-78aa281d2ded",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-88277908-9f40-316e-abe6-fefbd7152129",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/wait/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-a67e164e-9d16-4387-80b7-78aa281d2ded",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-88277908-9f40-316e-abe6-fefbd7152129",
+          "planId": "plan-60e85399-2100-3638-b9bb-516f8ca1ce60",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-71c248c3-400e-4bea-90d4-af914b2582cc",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {},
+          "assertions": 2,
+          "tag": "run",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/wait/run.json",
+          "raw": "cases/wait/runs/run-71c248c3-400e-4bea-90d4-af914b2582cc"
+        }
+      ],
+      "drives": [
+        [
+          0,
+          15
+        ],
+        [
+          11,
+          0
+        ]
+      ]
+    },
+    "together": {
+      "case": "G04",
+      "source": "cases/together/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/together/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:32:9: PARALLEL_WAIT: 并行断言已通过类型检查，当前运行器尚不支持同起点等待",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 845,
+              "end": 973,
+              "line": 32,
+              "column": 9,
+              "endLine": 35,
+              "endColumn": 10
+            }
+          }
+        }
+      ]
+    },
+    "sample": {
+      "case": "G05",
+      "source": "cases/sample/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-25584fb2-8296-48fc-ad1c-d51fe28f21c9",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-626ece8d-f053-3a61-9e5c-8008e26bdee5",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/sample/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "ERROR",
+          "measurementOnly": false,
+          "candidateId": "candidate-25584fb2-8296-48fc-ad1c-d51fe28f21c9",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-626ece8d-f053-3a61-9e5c-8008e26bdee5",
+          "planId": "plan-3b529579-69cf-3a28-a73b-b6b88c15c6e0",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-657fe06b-abf0-48db-aa6d-2d8c37725d29",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {},
+          "assertions": 2,
+          "tag": "run",
+          "command": "test",
+          "exit": 2,
+          "path": "cases/sample/run.json",
+          "firstDiagnostic": {
+            "trial": "default",
+            "code": "TEST_INPUT",
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 32,
+              "column": 9,
+              "start": 845,
+              "end": 867,
+              "path": "Arrival",
+              "reason": "timeline",
+              "chain": [
+                "Arrival"
+              ]
+            },
+            "firstViolationGt": 0,
+            "evaluatedGt": 0,
+            "ports": [
+              "start"
+            ]
+          },
+          "raw": "cases/sample/runs/run-657fe06b-abf0-48db-aa6d-2d8c37725d29"
+        }
+      ],
+      "drives": [
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "negative": {
+      "case": "G06",
+      "source": "cases/negative/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-2006c4bc-1f78-47fa-b35b-f72815dba04c",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0a19d489-b473-3707-b60e-fa02ee8365b4",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/negative/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "FAIL",
+          "measurementOnly": false,
+          "candidateId": "candidate-2006c4bc-1f78-47fa-b35b-f72815dba04c",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0a19d489-b473-3707-b60e-fa02ee8365b4",
+          "planId": "plan-f36618ca-e083-3e03-9840-d5c4adb8d693",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-9d27e663-7d85-4d2a-8e94-273947249a60",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {},
+          "assertions": 1,
+          "tag": "run",
+          "command": "test",
+          "exit": 1,
+          "path": "cases/negative/run.json",
+          "firstDiagnostic": {
+            "trial": "default",
+            "code": "NO_EDGE",
+            "source": {
+              "file": "src/rack.rsl",
+              "line": 33,
+              "column": 9,
+              "start": 865,
+              "end": 916,
+              "path": "Arrival",
+              "reason": "timeline",
+              "chain": [
+                "Arrival"
+              ]
+            },
+            "firstViolationGt": 6,
+            "evaluatedGt": 12,
+            "ports": [
+              "arrival"
+            ],
+            "port": "arrival",
+            "expectedGt": 6
+          },
+          "raw": "cases/negative/runs/run-9d27e663-7d85-4d2a-8e94-273947249a60"
+        }
+      ]
+    },
+    "oknone": {
+      "case": "G07",
+      "source": "cases/oknone/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-658ea7df-06ad-4a36-927d-540e66304aed",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0772b72a-51c8-3aa7-a335-5d51eac5cd9e",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/oknone/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-658ea7df-06ad-4a36-927d-540e66304aed",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0772b72a-51c8-3aa7-a335-5d51eac5cd9e",
+          "planId": "plan-081cda9d-4f9f-3af0-a1b3-b94b483d787b",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-3ec5aa43-1802-44d8-a9d5-9175d8f2d290",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {},
+          "assertions": 1,
+          "tag": "run",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/oknone/run.json",
+          "raw": "cases/oknone/runs/run-3ec5aa43-1802-44d8-a9d5-9175d8f2d290"
+        }
+      ]
+    },
+    "skip": {
+      "case": "G08",
+      "source": "cases/skip/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-0f2d7685-3cbc-4a40-83dd-744704719816",
+          "designId": "design-b9e0496c-9110-3a75-b3cb-e3a91944b7fd",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/skip/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:stone",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 117,
+                "end": 144,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "skipbench": {
+      "case": "G08",
+      "source": "cases/skipbench/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-d73678f8-3c09-4fda-9fce-88f2fbabafb4",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0d46d5f8-a67b-3efb-8a0f-7701bf0ccf45",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/skipbench/compile.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-d73678f8-3c09-4fda-9fce-88f2fbabafb4",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-0d46d5f8-a67b-3efb-8a0f-7701bf0ccf45",
+          "planId": "plan-7cce84db-c69c-3375-86bc-91e01af65d2f",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-14275ec4-c532-47ed-9123-0e96f828c0cd",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {},
+          "assertions": 1,
+          "tag": "run",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/skipbench/run.json",
+          "raw": "cases/skipbench/runs/run-14275ec4-c532-47ed-9123-0e96f828c0cd"
+        }
+      ]
+    },
+    "rank": {
+      "case": "G09",
+      "source": "cases/rank/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-1302fc87-eec4-4f15-baeb-a648f558bb44",
+          "designId": "design-4164d29e-e6f7-34fd-bb9e-fdf3d3ffc619",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/rank/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:glass",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 63,
+                "end": 107,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        },
+        {
+          "status": "STATIC_OK",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "tree",
+          "command": "check",
+          "exit": 0,
+          "path": "cases/rank/tree.json",
+          "entry": "field.delay.PulseRack"
+        }
+      ]
+    },
+    "bracket": {
+      "case": "G09",
+      "source": "cases/bracket/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-9bc98ad9-c7c4-4919-8228-6a7bd66c6586",
+          "designId": "design-c521f843-11a2-31ef-9b63-ca2a52f73f95",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/bracket/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:stone",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 63,
+                "end": 109,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        },
+        {
+          "status": "STATIC_OK",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "tree",
+          "command": "check",
+          "exit": 0,
+          "path": "cases/bracket/tree.json",
+          "entry": "field.delay.PulseRack"
+        }
+      ]
+    },
+    "int8": {
+      "case": "G10",
+      "source": "cases/int8/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/int8/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:3:35: Integer overflow: 200 outside Int8",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 56,
+              "end": 61,
+              "line": 3,
+              "column": 35,
+              "endLine": 3,
+              "endColumn": 40
+            }
+          }
+        }
+      ]
+    },
+    "widen": {
+      "case": "G10",
+      "source": "cases/widen/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-1fe5d7bd-baa0-4d13-b54a-27caec29cc31",
+          "designId": "design-220edecb-bffa-3831-bd03-cbba5560d13b",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/widen/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:glass",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 113,
+                "end": 152,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "widenBoth": {
+      "case": "G10",
+      "source": "cases/widenBoth/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-cea28188-71f5-448d-a347-cff9430a578e",
+          "designId": "design-412f0123-5e1f-3ccf-8853-11e7ead15f8b",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/widenBoth/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:glass",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 122,
+                "end": 161,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pair": {
+      "case": "G11",
+      "source": "cases/pair/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-7871a2a6-a31d-4350-993d-73a614d228fc",
+          "designId": "design-0eaecfb9-e258-3f63-9860-0f7dff9c6548",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/pair/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:stone",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 9,
+                "column": 25,
+                "start": 159,
+                "end": 167,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "uniform": {
+      "case": "G11",
+      "source": "cases/uniform/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-e40cab69-00fd-460a-af05-5691ac3706e7",
+          "designId": "design-2fb2e77a-8dae-3ba8-9256-46a05a66a6c8",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/uniform/compile.json",
+          "cells": 48,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "lanes[0]",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "lanes[0]",
+                "reason": "assign",
+                "chain": [
+                  "lanes[0]"
+                ]
+              },
+              "count": 12
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "lanes[0]",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "lanes[0]",
+                "reason": "assign",
+                "chain": [
+                  "lanes[0]"
+                ]
+              },
+              "count": 12
+            }
+          ],
+          "repeaters": [
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "owner": "lanes[0]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              },
+              "owner": "lanes[0]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 3
+              },
+              "owner": "lanes[1]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 3
+              },
+              "owner": "lanes[1]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 6
+              },
+              "owner": "lanes[2]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 6
+              },
+              "owner": "lanes[2]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 9
+              },
+              "owner": "lanes[3]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 9
+              },
+              "owner": "lanes[3]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 12
+              },
+              "owner": "lanes[4]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 12
+              },
+              "owner": "lanes[4]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 15
+              },
+              "owner": "lanes[5]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 15
+              },
+              "owner": "lanes[5]",
+              "delay": 1
+            }
+          ]
+        }
+      ]
+    },
+    "newrows": {
+      "case": "G11",
+      "source": "cases/newrows/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-75a222b5-b7c6-4531-bce2-98982affccb5",
+          "designId": "design-8160230c-52d9-36e2-8544-fb9baf907e83",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/newrows/compile.json",
+          "cells": 48,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "lanes[0]",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "lanes[0]",
+                "reason": "assign",
+                "chain": [
+                  "lanes[0]"
+                ]
+              },
+              "count": 12
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "lanes[0]",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "lanes[0]",
+                "reason": "assign",
+                "chain": [
+                  "lanes[0]"
+                ]
+              },
+              "count": 12
+            }
+          ],
+          "repeaters": [
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "owner": "lanes[0]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              },
+              "owner": "lanes[0]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 3
+              },
+              "owner": "lanes[1]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 3
+              },
+              "owner": "lanes[1]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 6
+              },
+              "owner": "lanes[2]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 6
+              },
+              "owner": "lanes[2]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 9
+              },
+              "owner": "lanes[3]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 9
+              },
+              "owner": "lanes[3]",
+              "delay": 3
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 12
+              },
+              "owner": "lanes[4]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 12
+              },
+              "owner": "lanes[4]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 1,
+                "y": 1,
+                "z": 15
+              },
+              "owner": "lanes[5]",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": 2,
+                "y": 1,
+                "z": 15
+              },
+              "owner": "lanes[5]",
+              "delay": 1
+            }
+          ]
+        }
+      ]
+    },
+    "dup": {
+      "case": "G12",
+      "source": "cases/dup/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/dup/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:17:5: ALREADY_PLACED: Instance<field.delay.Spur> @ src/rack.rsl:15:13 已在 src/rack.rsl:16:5 放置为 s，不能再次放置为 s",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 471,
+              "end": 489,
+              "line": 17,
+              "column": 5,
+              "endLine": 17,
+              "endColumn": 23
+            }
+          }
+        }
+      ]
+    },
+    "unbound": {
+      "case": "G12",
+      "source": "cases/unbound/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/unbound/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:15:16: UNPLACED: Instance<field.delay.Spur> 构造于 src/rack.rsl:15:16，展开结束时仍未放置",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 435,
+              "end": 444,
+              "line": 15,
+              "column": 16,
+              "endLine": 15,
+              "endColumn": 25
+            }
+          }
+        }
+      ]
+    },
+    "two": {
+      "case": "G13",
+      "source": "cases/two/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-7dbc20b6-7b3d-4561-a26a-3f3eebefea3b",
+          "designId": "design-5a8bd804-3d0e-3835-ab77-2b75a7d976d7",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/two/compile.json",
+          "cells": 1824,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "unit",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 46,
+                "end": 70,
+                "path": "unit.a[0]",
+                "reason": "logic.fanout",
+                "chain": [
+                  "unit.a[0]",
+                  "fanout",
+                  "unit at 0,0,0 yaw 0"
+                ]
+              },
+              "count": 798
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 14,
+                "y": 1,
+                "z": 12
+              },
+              "instance": "unit",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 46,
+                "end": 70,
+                "path": "unit.a[1]",
+                "reason": "logic.fanout",
+                "chain": [
+                  "unit.a[1]",
+                  "fanout",
+                  "unit at 0,0,0 yaw 0"
+                ]
+              },
+              "count": 98
+            },
+            {
+              "block": "minecraft:redstone_wall_torch",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 55,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "unit",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 8,
+                "column": 13,
+                "start": 158,
+                "end": 163,
+                "path": "unit.g6",
+                "reason": "logic.nand",
+                "chain": [
+                  "unit.g6",
+                  "nand",
+                  "unit at 0,0,0 yaw 0"
+                ]
+              },
+              "count": 16
+            }
+          ]
+        }
+      ]
+    },
+    "mismatch": {
+      "case": "G13",
+      "source": "cases/mismatch/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/mismatch/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:8:13: BIT_WIDTH: 运算 ^ 需要同宽位组，得到 Bits<2> 与 Bits<3>",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 158,
+              "end": 163,
+              "line": 8,
+              "column": 13,
+              "endLine": 8,
+              "endColumn": 18
+            }
+          }
+        }
+      ]
+    },
+    "private": {
+      "case": "G14",
+      "source": "cases/private/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/private/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:9:5: PRIVATE: 0,1,0 属于封装实例 box.mask，请通过公开端口连接或转出",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 167,
+              "end": 214,
+              "line": 9,
+              "column": 5,
+              "endLine": 9,
+              "endColumn": 52
+            }
+          }
+        }
+      ]
+    },
+    "exposed": {
+      "case": "G14",
+      "source": "cases/exposed/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-6aeae7f2-5c3e-46b8-b0bb-0e96542c47df",
+          "designId": "design-5d6fc8ee-a0cd-3c7a-9bfe-664709f35f10",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/exposed/compile.json",
+          "cells": 2,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "instance": "box.mask",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 86,
+                "end": 102,
+                "path": "box.mask",
+                "reason": "assign",
+                "chain": [
+                  "box.mask"
+                ]
+              },
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "upright": {
+      "case": "G15",
+      "source": "cases/upright/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/upright/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:6:5: EXPAND:  Up and forward must be perpendicular",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 118,
+              "end": 160,
+              "line": 6,
+              "column": 5,
+              "endLine": 6,
+              "endColumn": 47
+            }
+          }
+        }
+      ]
+    },
+    "face": {
+      "case": "G15",
+      "source": "cases/face/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/face/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:15:5: EXPAND:  Up and forward must be perpendicular",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 424,
+              "end": 469,
+              "line": 15,
+              "column": 5,
+              "endLine": 15,
+              "endColumn": 50
+            }
+          }
+        }
+      ]
+    },
+    "map": {
+      "case": "G16",
+      "source": "cases/map/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/map/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:8:5: PART_MAPPING: 已识别分区映射，当前尚不支持多分区实例展开",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 183,
+              "end": 266,
+              "line": 8,
+              "column": 5,
+              "endLine": 11,
+              "endColumn": 6
+            }
+          }
+        }
+      ]
+    },
+    "used": {
+      "case": "G16",
+      "source": "cases/used/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/used/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:8:5: MACHINE_REUSE: 复用整机 Exchange 须通过元件明确转出公开端口或分区",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 183,
+              "end": 218,
+              "line": 8,
+              "column": 5,
+              "endLine": 8,
+              "endColumn": 40
+            }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "case": "G17",
+      "source": "cases/policy/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-0f841c23-d724-422a-8399-c49ffa825820",
+          "designId": "design-870c3a3b-cd5a-31d9-9191-50307d646e52",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/policy/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:stone",
+            "state": {},
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 63,
+                "end": 71,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "impl": {
+      "case": "G17",
+      "source": "cases/impl/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-421f2787-3880-4107-9494-9c1a8e7ff925",
+          "designId": "design-8ed0984e-d86f-3496-a80d-afd88b29e26d",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/impl/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:stone",
+            "state": {},
+            "owner": "f",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 4,
+                "column": 34,
+                "start": 98,
+                "end": 106,
+                "path": "f",
+                "reason": "assign",
+                "chain": [
+                  "f"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hold": {
+      "case": "G18",
+      "source": "cases/hold/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-e942a31c-1f9c-4855-a49a-df2c3495deae",
+          "designId": "design-d35f5735-9fed-3736-b965-6161bf88e07f",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/hold/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:chest",
+            "state": {
+              "waterlogged": "false",
+              "facing": "north",
+              "type": "single"
+            },
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 63,
+                "end": 71,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "holder": {
+      "case": "G18",
+      "source": "cases/holder/src/rack.rsl",
+      "calls": [
+        {
+          "status": "ERROR",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 2,
+          "path": "cases/holder/compile.json",
+          "firstDiagnostic": {
+            "code": "SOURCE_ERROR",
+            "message": "src/rack.rsl:7:5: ATTACHED_INVENTORY: main/0,0,0 已在 src/rack.rsl:6:5 预装库存。整体替换须先撤去原装载，当前不支持自动改绑",
+            "source": {
+              "file": "src/rack.rsl",
+              "start": 137,
+              "end": 168,
+              "line": 7,
+              "column": 5,
+              "endLine": 7,
+              "endColumn": 36
+            }
+          }
+        }
+      ]
+    },
+    "relocate": {
+      "case": "G18",
+      "source": "cases/relocate/src/rack.rsl",
+      "calls": [
+        {
+          "tag": "compare-hold",
+          "command": "diff",
+          "exit": 0,
+          "path": "cases/relocate/compare-hold.json",
+          "changes": []
+        },
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-d7be3138-7c36-459f-9419-c1d163f7f975",
+          "designId": "design-f7405b6c-32dd-376e-8af8-70254178623b",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/relocate/compile.json",
+          "cells": 1,
+          "entry": "field.delay.PulseRack",
+          "parameters": {},
+          "parameterOrigins": {},
+          "pendingChecks": [],
+          "singleCell": {
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "block": "minecraft:chest",
+            "state": {
+              "facing": "north",
+              "waterlogged": "false",
+              "type": "single"
+            },
+            "owner": "",
+            "sources": {
+              "block": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 19,
+                "start": 63,
+                "end": 71,
+                "path": "",
+                "reason": "assign",
+                "chain": [
+                  ""
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "retake-6": {
+      "case": "G03",
+      "source": "cases/retake-6/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-f43a9b9c-e156-4fbc-a4b8-54fbc622cd30",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "before",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/retake-6/before.json",
+          "cells": 8,
+          "entry": "field.delay.PulseRack",
+          "parameters": {
+            "span": {
+              "type": "Duration",
+              "value": "4",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "span": {
+              "file": "src/rack.rsl",
+              "line": 13,
+              "column": 36,
+              "start": 432,
+              "end": 435,
+              "path": "span",
+              "reason": "default",
+              "chain": [
+                "span"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 111,
+                "end": 127,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": 4,
+                "y": 1,
+                "z": 2
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 149,
+                "end": 183,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ]
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-f43a9b9c-e156-4fbc-a4b8-54fbc622cd30",
+          "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+          "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+          "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-9ac2d922-28a3-41e9-ae91-085ec93a9155",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.Arrival",
+          "observedEdges": {
+            "default.arrival.firstRise": 6
+          },
+          "assertions": 1,
+          "tag": "oldGame",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/retake-6/oldGame.json",
+          "raw": "cases/retake/out/runs/run-9ac2d922-28a3-41e9-ae91-085ec93a9155"
+        }
+      ]
+    },
+    "offset": {
+      "case": "G01",
+      "source": "cases/offset/src/rack.rsl",
+      "calls": [
+        {
+          "status": "STATIC_OK",
+          "candidateId": "candidate-64c8e1dd-65cc-4d65-a4aa-048dfa89bea6",
+          "designId": "design-19874f24-428a-3d91-a46b-03497bb7cd27",
+          "specId": "spec-91a0ebb1-37dc-352e-80f2-b6b18104d84e",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "tag": "compile",
+          "command": "compile",
+          "exit": 0,
+          "path": "cases/offset/compile.json",
+          "cells": 10,
+          "entry": "field.delay.LampChain",
+          "parameters": {
+            "lastDelay": {
+              "type": "Duration",
+              "value": "6",
+              "denominator": "1"
+            }
+          },
+          "parameterOrigins": {
+            "lastDelay": {
+              "file": "src/rack.rsl",
+              "line": 26,
+              "column": 44,
+              "start": 738,
+              "end": 741,
+              "path": "lastDelay",
+              "reason": "test-target",
+              "chain": [
+                "lastDelay"
+              ]
+            }
+          },
+          "pendingChecks": [
+            {
+              "block": "minecraft:redstone_wire",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": -7,
+                "y": 1,
+                "z": 5
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 5,
+                "column": 21,
+                "start": 108,
+                "end": 124,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 3
+            },
+            {
+              "block": "minecraft:repeater",
+              "operation": "support",
+              "rule": "WORLD",
+              "part": "main",
+              "position": {
+                "x": -6,
+                "y": 1,
+                "z": 5
+              },
+              "instance": "gate",
+              "source": {
+                "file": "src/rack.rsl",
+                "line": 6,
+                "column": 21,
+                "start": 145,
+                "end": 179,
+                "path": "gate",
+                "reason": "assign",
+                "chain": [
+                  "gate"
+                ]
+              },
+              "count": 2
+            }
+          ],
+          "repeaters": [
+            {
+              "position": {
+                "x": -6,
+                "y": 1,
+                "z": 5
+              },
+              "owner": "gate",
+              "delay": 1
+            },
+            {
+              "position": {
+                "x": -4,
+                "y": 1,
+                "z": 5
+              },
+              "owner": "gate",
+              "delay": 3
+            }
+          ]
+        },
+        {
+          "status": "PASS",
+          "measurementOnly": false,
+          "candidateId": "candidate-64c8e1dd-65cc-4d65-a4aa-048dfa89bea6",
+          "designId": "design-19874f24-428a-3d91-a46b-03497bb7cd27",
+          "specId": "spec-91a0ebb1-37dc-352e-80f2-b6b18104d84e",
+          "planId": "plan-7a88eb0d-d42c-38c2-8ea1-73207fe829e2",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "runId": "run-ded01865-78fd-44e6-bacc-86abee447903",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "test": "field.delay.OnTime",
+          "observedEdges": {
+            "default.arrival.firstRise": 8
+          },
+          "assertions": 1,
+          "tag": "run",
+          "command": "test",
+          "exit": 0,
+          "path": "cases/offset/run.json",
+          "raw": "cases/offset/runs/run-ded01865-78fd-44e6-bacc-86abee447903"
+        }
+      ]
+    }
+  },
+  "callCount": 57,
+  "statusCounts": {
+    "FAIL": 10,
+    "INCONCLUSIVE": 3,
+    "PASS": 34,
+    "ERROR": 7,
+    "MEASURE": 2
+  },
+  "runCount": 56,
+  "bySection": {
+    "cases": 14,
+    "projects": 18,
+    "signals": 11,
+    "twin": 4,
+    "edge": 1,
+    "numeric": 2,
+    "array": 3,
+    "guide": 2,
+    "restore": 1
+  },
+  "runs": [
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-cb5c8366-3ab9-44a6-b069-b92b4dfef149",
+      "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+      "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+      "planId": "plan-75f2b6b4-30a5-39fe-bbf0-0d76d0047c2f",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 10
+      },
+      "assertions": 1,
+      "folder": "cases/head/runs/run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35",
+      "section": "cases",
+      "originalRunName": "run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        1011
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G01",
+      "variant": "head",
+      "call": "game-implicit"
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-cec29cb4-eb99-4652-84d0-72d1f815b86e",
+      "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+      "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+      "planId": "plan-75f2b6b4-30a5-39fe-bbf0-0d76d0047c2f",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 10
+      },
+      "assertions": 1,
+      "folder": "cases/head/runs/run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b",
+      "section": "cases",
+      "originalRunName": "run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        1090
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G01",
+      "variant": "head",
+      "call": "game-explicit"
+    },
+    {
+      "status": "INCONCLUSIVE",
+      "measurementOnly": false,
+      "candidateId": "candidate-7f55ee70-9936-46e2-8678-2c28628669d6",
+      "designId": "design-97c474f3-2774-3618-b596-e39c5f7f5281",
+      "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+      "planId": "plan-6a42c77b-8330-3c7e-9d3f-19863e7b442e",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-86649750-0d29-46d4-ad6e-241e89fd0f01",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "operation": "latency",
+          "rule": "WORLD",
+          "instance": "field.delay.PulseRack",
+          "part": "main",
+          "sourcePort": "start",
+          "destinationPort": "arrival",
+          "limitGt": 3,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 5,
+            "start": 559,
+            "end": 625,
+            "path": "field.delay.PulseRack",
+            "reason": "require",
+            "chain": [
+              "field.delay.PulseRack"
+            ]
+          },
+          "from": "rising",
+          "to": "rising"
+        }
+      ],
+      "folder": "cases/limit/runs/run-86649750-0d29-46d4-ad6e-241e89fd0f01",
+      "section": "cases",
+      "originalRunName": "run-86649750-0d29-46d4-ad6e-241e89fd0f01",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        792
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G02",
+      "variant": "limit",
+      "call": "run"
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-2006c4bc-1f78-47fa-b35b-f72815dba04c",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-0a19d489-b473-3707-b60e-fa02ee8365b4",
+      "planId": "plan-f36618ca-e083-3e03-9840-d5c4adb8d693",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-9d27e663-7d85-4d2a-8e94-273947249a60",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "cases/negative/runs/run-9d27e663-7d85-4d2a-8e94-273947249a60",
+      "section": "cases",
+      "originalRunName": "run-9d27e663-7d85-4d2a-8e94-273947249a60",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 2,
+      "cells": 8,
+      "diagnostics": [
+        "NO_EDGE"
+      ],
+      "nativeT0": [
+        1128
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G06",
+      "variant": "negative",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-64c8e1dd-65cc-4d65-a4aa-048dfa89bea6",
+      "designId": "design-19874f24-428a-3d91-a46b-03497bb7cd27",
+      "specId": "spec-91a0ebb1-37dc-352e-80f2-b6b18104d84e",
+      "planId": "plan-7a88eb0d-d42c-38c2-8ea1-73207fe829e2",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-ded01865-78fd-44e6-bacc-86abee447903",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.OnTime",
+      "observedEdges": {
+        "default.arrival.firstRise": 8
+      },
+      "assertions": 1,
+      "folder": "cases/offset/runs/run-ded01865-78fd-44e6-bacc-86abee447903",
+      "section": "cases",
+      "originalRunName": "run-ded01865-78fd-44e6-bacc-86abee447903",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 9,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        264
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G01",
+      "variant": "offset",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-658ea7df-06ad-4a36-927d-540e66304aed",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-0772b72a-51c8-3aa7-a335-5d51eac5cd9e",
+      "planId": "plan-081cda9d-4f9f-3af0-a1b3-b94b483d787b",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-3ec5aa43-1802-44d8-a9d5-9175d8f2d290",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "cases/oknone/runs/run-3ec5aa43-1802-44d8-a9d5-9175d8f2d290",
+      "section": "cases",
+      "originalRunName": "run-3ec5aa43-1802-44d8-a9d5-9175d8f2d290",
+      "trialCount": 1,
+      "samples": 46,
+      "events": 1,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1625
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G07",
+      "variant": "oknone",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-f43a9b9c-e156-4fbc-a4b8-54fbc622cd30",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+      "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-9ac2d922-28a3-41e9-ae91-085ec93a9155",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "folder": "cases/retake/out/runs/run-9ac2d922-28a3-41e9-ae91-085ec93a9155",
+      "section": "cases",
+      "originalRunName": "run-9ac2d922-28a3-41e9-ae91-085ec93a9155",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        976
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G03",
+      "variant": "retake-6",
+      "call": "oldGame"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+      "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-75cc04b1-2503-4fd2-a474-f2c43fa2b143",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "folder": "cases/retake/runs/run-75cc04b1-2503-4fd2-a474-f2c43fa2b143",
+      "section": "cases",
+      "originalRunName": "run-75cc04b1-2503-4fd2-a474-f2c43fa2b143",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        549
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G03",
+      "variant": "retake",
+      "call": "historicalRef"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+      "planId": "plan-1a02c3ff-1784-30bd-abb1-5cedeae14f66",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-9f7da2e0-0588-4dc9-96d7-b21493b45760",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "folder": "cases/retake/runs/run-9f7da2e0-0588-4dc9-96d7-b21493b45760",
+      "section": "cases",
+      "originalRunName": "run-9f7da2e0-0588-4dc9-96d7-b21493b45760",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        760
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G03",
+      "variant": "retake",
+      "call": "historicalFile"
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-642bdefa-2000-48e5-ae45-75a7580e8fee",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-25c35ee4-4945-3f40-8af9-5d85335da61e",
+      "planId": "plan-1eb417a4-60b9-3642-90f5-b4ce368ac890",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-f09d7a0d-f27f-4082-87cf-d5eb0a884265",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "folder": "cases/retake/runs/run-f09d7a0d-f27f-4082-87cf-d5eb0a884265",
+      "section": "cases",
+      "originalRunName": "run-f09d7a0d-f27f-4082-87cf-d5eb0a884265",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [
+        "TIMING_EARLY"
+      ],
+      "nativeT0": [
+        2102
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G03",
+      "variant": "retake",
+      "call": "current"
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-25584fb2-8296-48fc-ad1c-d51fe28f21c9",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-626ece8d-f053-3a61-9e5c-8008e26bdee5",
+      "planId": "plan-3b529579-69cf-3a28-a73b-b6b88c15c6e0",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-657fe06b-abf0-48db-aa6d-2d8c37725d29",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 2,
+      "folder": "cases/sample/runs/run-657fe06b-abf0-48db-aa6d-2d8c37725d29",
+      "section": "cases",
+      "originalRunName": "run-657fe06b-abf0-48db-aa6d-2d8c37725d29",
+      "trialCount": 1,
+      "samples": 28,
+      "events": 5,
+      "cells": 8,
+      "diagnostics": [
+        "TEST_INPUT"
+      ],
+      "nativeT0": [
+        4279
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G05",
+      "variant": "sample",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-d73678f8-3c09-4fda-9fce-88f2fbabafb4",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-0d46d5f8-a67b-3efb-8a0f-7701bf0ccf45",
+      "planId": "plan-7cce84db-c69c-3375-86bc-91e01af65d2f",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-14275ec4-c532-47ed-9123-0e96f828c0cd",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "cases/skipbench/runs/run-14275ec4-c532-47ed-9123-0e96f828c0cd",
+      "section": "cases",
+      "originalRunName": "run-14275ec4-c532-47ed-9123-0e96f828c0cd",
+      "trialCount": 1,
+      "samples": 30,
+      "events": 2,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1033
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G08",
+      "variant": "skipbench",
+      "call": "run"
+    },
+    {
+      "status": "INCONCLUSIVE",
+      "measurementOnly": false,
+      "candidateId": "candidate-9a700527-4b40-4686-a3e4-6485c703a7c4",
+      "designId": "design-161dc669-6c2f-334e-8ba0-dba07fa066c2",
+      "specId": "spec-17e466ed-2f4b-30b7-a5e8-f92a36e483f8",
+      "planId": "plan-6a42c77b-8330-3c7e-9d3f-19863e7b442e",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-f587b02a-b2c7-45b7-b7fd-290890778c93",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {
+        "default.arrival.firstRise": 6
+      },
+      "assertions": 1,
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "operation": "latency",
+          "rule": "WORLD",
+          "instance": "field.delay.PulseRack",
+          "part": "main",
+          "sourcePort": "start",
+          "destinationPort": "arrival",
+          "limitGt": 9,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 17,
+            "column": 5,
+            "start": 559,
+            "end": 625,
+            "path": "field.delay.PulseRack",
+            "reason": "require",
+            "chain": [
+              "field.delay.PulseRack"
+            ]
+          },
+          "from": "rising",
+          "to": "rising"
+        }
+      ],
+      "folder": "cases/slack/runs/run-f587b02a-b2c7-45b7-b7fd-290890778c93",
+      "section": "cases",
+      "originalRunName": "run-f587b02a-b2c7-45b7-b7fd-290890778c93",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        871
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G02",
+      "variant": "slack",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-a67e164e-9d16-4387-80b7-78aa281d2ded",
+      "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+      "specId": "spec-88277908-9f40-316e-abe6-fefbd7152129",
+      "planId": "plan-60e85399-2100-3638-b9bb-516f8ca1ce60",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-71c248c3-400e-4bea-90d4-af914b2582cc",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 2,
+      "folder": "cases/wait/runs/run-71c248c3-400e-4bea-90d4-af914b2582cc",
+      "section": "cases",
+      "originalRunName": "run-71c248c3-400e-4bea-90d4-af914b2582cc",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 10,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        229
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "G04",
+      "variant": "wait",
+      "call": "run"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-52614897-0347-4b83-9014-84acdd714c33",
+      "designId": "design-2b6a07f6-5f2e-3b53-8701-653704dfdd05",
+      "specId": "spec-16c30a49-517f-3ae5-8e25-997335d0a953",
+      "planId": "plan-6c0410ca-f9c4-3acf-82e2-dcaab3a4ac20",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-07022dc4-4fbf-4845-8ccf-62a1a3666280",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "lesson.bank.FirstLane",
+      "observedEdges": {
+        "default.finish.firstRise": 8
+      },
+      "assertions": 2,
+      "folder": "projects/bank/FirstLane/runs/run-07022dc4-4fbf-4845-8ccf-62a1a3666280",
+      "section": "projects",
+      "originalRunName": "run-07022dc4-4fbf-4845-8ccf-62a1a3666280",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 24,
+      "diagnostics": [],
+      "nativeT0": [
+        1138
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "bank/FirstLane",
+      "exit": 0
+    },
+    {
+      "status": "INCONCLUSIVE",
+      "measurementOnly": false,
+      "candidateId": "candidate-99644413-a0e3-4c3a-bb0f-81b78e9eabce",
+      "designId": "design-c149d6ad-bfde-3526-a1fe-c74590f12df2",
+      "specId": "spec-87e5b392-bf09-3062-ac64-3f083f17e62c",
+      "planId": "plan-fddae939-1492-37cf-aa60-a57f38148006",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-130f4f63-6ddf-4871-acbe-1536f95af9cf",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.cascade.CascadeTiming",
+      "observedEdges": {
+        "default.dst.firstRise": 16
+      },
+      "assertions": 4,
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "operation": "latency",
+          "rule": "WORLD",
+          "instance": "demo.cascade.Cascade",
+          "part": "main",
+          "sourcePort": "src",
+          "destinationPort": "dst",
+          "limitGt": 20,
+          "source": {
+            "file": "src/cascade.rsl",
+            "line": 31,
+            "column": 5,
+            "start": 901,
+            "end": 962,
+            "path": "demo.cascade.Cascade",
+            "reason": "require",
+            "chain": [
+              "demo.cascade.Cascade"
+            ]
+          },
+          "from": "rising",
+          "to": "rising"
+        }
+      ],
+      "folder": "projects/cascade/CascadeTiming/runs/run-130f4f63-6ddf-4871-acbe-1536f95af9cf",
+      "section": "projects",
+      "originalRunName": "run-130f4f63-6ddf-4871-acbe-1536f95af9cf",
+      "trialCount": 1,
+      "samples": 82,
+      "events": 14,
+      "cells": 16,
+      "diagnostics": [],
+      "nativeT0": [
+        1205
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "cascade/CascadeTiming",
+      "exit": 3
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-0c41d8ef-8e69-4a65-9151-52a29e72e257",
+      "designId": "design-bcc4ba24-b177-38a4-a4ec-f42d66800a36",
+      "specId": "spec-b621e62b-3776-351d-9848-9acf29b9fcfd",
+      "planId": "plan-2ee8cba5-8c1a-3469-a6c7-00e2c743fadd",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-c12a5650-2804-443b-8211-22f006883981",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.implementation.Isolation",
+      "observedEdges": {},
+      "assertions": 5,
+      "folder": "projects/implementation/Isolation/runs/run-c12a5650-2804-443b-8211-22f006883981",
+      "section": "projects",
+      "originalRunName": "run-c12a5650-2804-443b-8211-22f006883981",
+      "trialCount": 1,
+      "samples": 76,
+      "events": 34,
+      "cells": 16,
+      "diagnostics": [],
+      "nativeT0": [
+        1057
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "implementation/Isolation",
+      "exit": 0
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-6ccbdece-469b-4e63-bd86-cb3b4e9355fb",
+      "designId": "design-bcc4ba24-b177-38a4-a4ec-f42d66800a36",
+      "specId": "spec-7976e418-d66a-3707-9225-66cc5e300e19",
+      "planId": "plan-333232b3-c1a8-3697-85b2-c29ee60f7aa7",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-0f44e51e-7616-46f6-9346-6612ed72ab71",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.implementation.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "assertions": 7,
+      "folder": "projects/implementation/Timing/runs/run-0f44e51e-7616-46f6-9346-6612ed72ab71",
+      "section": "projects",
+      "originalRunName": "run-0f44e51e-7616-46f6-9346-6612ed72ab71",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 15,
+      "cells": 16,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        356
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "implementation/Timing",
+      "exit": 1
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-e34b08fe-2c5a-4cf2-a1c5-6305be74baf9",
+      "designId": "design-f04c5876-e745-3661-a2fb-58e8e94ecc34",
+      "specId": "spec-b6e2dd0a-793c-34d1-b180-df69cdeed0a4",
+      "planId": "plan-cefca30c-bc35-386b-854d-2ddd7b64b601",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-025cbce6-b90e-4282-be53-00f81c520ae7",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.logic.CounterTiming",
+      "observedEdges": {},
+      "assertions": 85,
+      "folder": "projects/logic/CounterTiming/runs/run-025cbce6-b90e-4282-be53-00f81c520ae7",
+      "section": "projects",
+      "originalRunName": "run-025cbce6-b90e-4282-be53-00f81c520ae7",
+      "trialCount": 1,
+      "samples": 650,
+      "events": 9250,
+      "cells": 318,
+      "diagnostics": [],
+      "nativeT0": [
+        7918
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "logic/CounterTiming",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-14df63b7-e5d0-4cf2-af50-b90e951ff1d0",
+      "designId": "design-ddc4e3ce-5da1-3287-b083-d9e5f3adf862",
+      "specId": "spec-36791b5b-f229-3420-b4f3-bd9ba26b4e4b",
+      "planId": "plan-3b425308-c13f-321a-8051-eaff88b68949",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-4563a8f8-df2e-4786-aa54-60d5212d2f44",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.logic.Truth",
+      "observedEdges": {},
+      "assertions": 20,
+      "folder": "projects/logic/Truth/runs/run-4563a8f8-df2e-4786-aa54-60d5212d2f44",
+      "section": "projects",
+      "originalRunName": "run-4563a8f8-df2e-4786-aa54-60d5212d2f44",
+      "trialCount": 4,
+      "samples": 360,
+      "events": 203,
+      "cells": 98,
+      "diagnostics": [],
+      "nativeT0": [
+        1654,
+        1699,
+        1744,
+        1789
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "logic/Truth",
+      "exit": 0
+    },
+    {
+      "measurementOnly": true,
+      "candidateId": "candidate-ebbad345-7726-4d0e-9745-e41aab9b071f",
+      "designId": "design-c4ec5a58-5b9a-3c8e-84b5-fa5c93483e7a",
+      "specId": "spec-1a430e56-ceaf-3e76-b5c0-09c0858d6621",
+      "planId": "plan-ea866e68-6301-3aaf-92d7-43290a6e23da",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-d1fc0e75-af2c-4756-add5-c6533747d636",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.space.TrialLoad",
+      "observedEdges": {},
+      "assertions": 0,
+      "status": "MEASURE",
+      "folder": "projects/space/TrialLoad/runs/run-d1fc0e75-af2c-4756-add5-c6533747d636",
+      "section": "projects",
+      "originalRunName": "run-d1fc0e75-af2c-4756-add5-c6533747d636",
+      "trialCount": 1,
+      "samples": 4,
+      "events": 0,
+      "cells": 273,
+      "diagnostics": [],
+      "nativeT0": [
+        823
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "space/TrialLoad",
+      "exit": 0
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-af73a3ed-9e0b-469e-bfda-af923e1d69cf",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-c4a9d9a7-9a23-4354-bcfc-8d74c2ce24c5",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "assertions": 7,
+      "folder": "projects/twin/Timing/runs/run-c4a9d9a7-9a23-4354-bcfc-8d74c2ce24c5",
+      "section": "projects",
+      "originalRunName": "run-c4a9d9a7-9a23-4354-bcfc-8d74c2ce24c5",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        1287
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "twin/Timing",
+      "exit": 1
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-ac285bb8-bf06-4ba9-8e34-bbc550a0169c",
+      "designId": "design-fa00f6c9-087e-3961-940b-e2b0330df03a",
+      "specId": "spec-df10cda6-b1b4-3c86-a93a-c0e87f4c5a39",
+      "planId": "plan-65a315ed-8b2b-3c4a-9bc5-286c55874591",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-6411543f-ff0f-4a76-86c3-aa75dd7b3045",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.ComponentOnly",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/ComponentOnly/runs/run-6411543f-ff0f-4a76-86c3-aa75dd7b3045",
+      "section": "projects",
+      "originalRunName": "run-6411543f-ff0f-4a76-86c3-aa75dd7b3045",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 4,
+      "diagnostics": [],
+      "nativeT0": [
+        4075
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/ComponentOnly",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-1ad78da0-0928-41ba-b3fb-b7d86ffdd999",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-b908befa-8a2c-3437-b8bb-d6e2cf26bcb3",
+      "planId": "plan-1a4d1546-991a-39c9-8fd4-454bc2052c7b",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-753b46c0-12c4-45e7-912d-27d67341865e",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.Entity",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/Entity/runs/run-753b46c0-12c4-45e7-912d-27d67341865e",
+      "section": "projects",
+      "originalRunName": "run-753b46c0-12c4-45e7-912d-27d67341865e",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1987
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/Entity",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "fixtureId": "fixture-978f6394-4c7d-4734-a010-c81501b32bfb",
+      "designId": "environment-273d44f2-3931-336f-9e1c-62ecfe68328d",
+      "specId": "spec-81a1ad2d-5b11-33e8-a284-e6fb2510eeac",
+      "planId": "plan-6154cd01-de1b-34a8-a1a3-15d08473de2c",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-16f765da-b7c7-4c95-91d4-c85a1d08b08e",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.EnvironmentOnly",
+      "observedEdges": {},
+      "assertions": 2,
+      "folder": "projects/validation/EnvironmentOnly/runs/run-16f765da-b7c7-4c95-91d4-c85a1d08b08e",
+      "section": "projects",
+      "originalRunName": "run-16f765da-b7c7-4c95-91d4-c85a1d08b08e",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 0,
+      "cells": 0,
+      "diagnostics": [],
+      "nativeT0": [
+        1609
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/EnvironmentOnly",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-681b424b-68d8-4e3d-9964-e0307148b8c1",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-7c6675e8-3669-3c87-9ede-c683c04ef80f",
+      "planId": "plan-9172f701-b1e6-34c3-8c7a-fcb1728625e8",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-840a1f9e-216e-4c67-952f-7307af3139a5",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.Inventory",
+      "observedEdges": {},
+      "assertions": 10,
+      "folder": "projects/validation/Inventory/runs/run-840a1f9e-216e-4c67-952f-7307af3139a5",
+      "section": "projects",
+      "originalRunName": "run-840a1f9e-216e-4c67-952f-7307af3139a5",
+      "trialCount": 2,
+      "samples": 28,
+      "events": 0,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1680,
+        1688
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/Inventory",
+      "exit": 0
+    },
+    {
+      "measurementOnly": true,
+      "candidateId": "candidate-f987f91c-c9b7-4402-9c5b-9485ead55fca",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-d5da1c0c-b543-34c9-8b60-634c3f532ed2",
+      "planId": "plan-e6bae902-2e4a-3b12-96d1-f9bfcaf8a2bb",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-58feaa63-d9ce-473d-989b-f5c40d37a8e7",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.Measurement",
+      "observedEdges": {},
+      "assertions": 0,
+      "status": "MEASURE",
+      "folder": "projects/validation/Measurement/runs/run-58feaa63-d9ce-473d-989b-f5c40d37a8e7",
+      "section": "projects",
+      "originalRunName": "run-58feaa63-d9ce-473d-989b-f5c40d37a8e7",
+      "trialCount": 1,
+      "samples": 4,
+      "events": 0,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1022
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/Measurement",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-1587df98-777d-4a0f-8aff-4362fe530893",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-970aa986-a3d1-303a-8fad-ab8b378e9f96",
+      "planId": "plan-dc5d0cc1-1d39-331c-b935-ae7e618880d4",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-0ca0ff4b-60fe-40fc-ad89-5afa4f6ab63d",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.Ordered",
+      "observedEdges": {},
+      "assertions": 2,
+      "folder": "projects/validation/Ordered/runs/run-0ca0ff4b-60fe-40fc-ad89-5afa4f6ab63d",
+      "section": "projects",
+      "originalRunName": "run-0ca0ff4b-60fe-40fc-ad89-5afa4f6ab63d",
+      "trialCount": 1,
+      "samples": 8,
+      "events": 8,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1403
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/Ordered",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-7ebce298-3b26-45fa-b744-c50adbe4cece",
+      "designId": "design-8992082b-8c70-35de-8465-fba1b8625229",
+      "specId": "spec-7c0cf79c-3bde-32a5-992c-cc90e24f1dfe",
+      "planId": "plan-9891075f-0425-39c0-a27a-37cb9f1d1592",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-e2267a45-e8ab-4582-9025-a087f9f47a55",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.RedstoneOnly",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/RedstoneOnly/runs/run-e2267a45-e8ab-4582-9025-a087f9f47a55",
+      "section": "projects",
+      "originalRunName": "run-e2267a45-e8ab-4582-9025-a087f9f47a55",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 2,
+      "cells": 2,
+      "diagnostics": [],
+      "nativeT0": [
+        1276
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/RedstoneOnly",
+      "exit": 0
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-dfa4161c-ca3c-4a07-9f48-d251d72d5937",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-04ddc0b1-a3ee-3adb-b8fc-90888a6216f2",
+      "planId": "plan-0fdf9a41-1aa4-3cd5-90cb-9819d96d22f6",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-a6bc925e-edce-4bc5-844b-467fc152b5e7",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.ReverseOrder",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/ReverseOrder/runs/run-a6bc925e-edce-4bc5-844b-467fc152b5e7",
+      "section": "projects",
+      "originalRunName": "run-a6bc925e-edce-4bc5-844b-467fc152b5e7",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 6,
+      "cells": 8,
+      "diagnostics": [
+        "ASSERTION_FAILED"
+      ],
+      "nativeT0": [
+        14597
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/ReverseOrder",
+      "exit": 1
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-88d16841-e9c8-458c-bedd-a33b27feb143",
+      "designId": "design-676288de-6b95-3180-b71d-2b45f1e32c1d",
+      "specId": "spec-8e69a173-4d01-37b7-92f5-85e449bb0929",
+      "planId": "plan-51b16e56-4515-3736-b873-2239c5410546",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-af3eda1a-ba89-4fd5-9379-f5a9ce3bac56",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.StructureOnly",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/StructureOnly/runs/run-af3eda1a-ba89-4fd5-9379-f5a9ce3bac56",
+      "section": "projects",
+      "originalRunName": "run-af3eda1a-ba89-4fd5-9379-f5a9ce3bac56",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 4,
+      "diagnostics": [],
+      "nativeT0": [
+        2800
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/StructureOnly",
+      "exit": 0
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-8315d774-27f1-44b1-9ce4-a20352e6082c",
+      "designId": "design-3c379d28-b8fa-386b-8da6-1ed50b3fec6d",
+      "specId": "spec-b4766715-a809-3372-8015-8d8a5237c96b",
+      "planId": "plan-1720ec15-0f45-39d6-bc30-5cb082c9304b",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-4ec55c56-5743-463b-9cd2-0456280ffda7",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.validation.WrongQuantity",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "projects/validation/WrongQuantity/runs/run-4ec55c56-5743-463b-9cd2-0456280ffda7",
+      "section": "projects",
+      "originalRunName": "run-4ec55c56-5743-463b-9cd2-0456280ffda7",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 0,
+      "cells": 8,
+      "diagnostics": [
+        "ASSERTION_FAILED"
+      ],
+      "nativeT0": [
+        1349
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "validation/WrongQuantity",
+      "exit": 1
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-be4c3f23-3b5c-4f3b-a796-71579b9faab1",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-f79647b5-a60d-3bda-b486-cfc265c15894",
+      "planId": "plan-e875fce5-fe12-33a5-909b-b704acbc3134",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-ec920c6f-bf04-4a3a-a222-8c988adbae90",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Combined",
+      "observedEdges": {},
+      "assertions": 6,
+      "folder": "signals/Combined/runs/run-ec920c6f-bf04-4a3a-a222-8c988adbae90",
+      "section": "signals",
+      "originalRunName": "run-ec920c6f-bf04-4a3a-a222-8c988adbae90",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 2,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        604
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Combined",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-da88cadb-d2a9-44ce-ab31-75ae3d8d4efe",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-26ffe4ef-82fa-3547-a7da-1f4973536417",
+      "planId": "plan-320d3179-57b5-3d67-bcbc-0c978a9fb851",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-de3d0f16-28ce-4679-81e2-ab0779cddba1",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.EdgeControl",
+      "observedEdges": {
+        "default.gate.firstRise": 0,
+        "default.gate.firstFall": 1
+      },
+      "assertions": 3,
+      "folder": "signals/EdgeControl/runs/run-de3d0f16-28ce-4679-81e2-ab0779cddba1",
+      "section": "signals",
+      "originalRunName": "run-de3d0f16-28ce-4679-81e2-ab0779cddba1",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 4,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        2867
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "EdgeControl",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-6aab1b10-e9b1-40df-8e78-451831022899",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-06bbecbf-faa2-337c-8ea4-a63793fe41b7",
+      "planId": "plan-31dcf8e8-0177-3301-98d8-9b49036f1188",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-092fc1d3-3c20-4763-94b0-0f6ee934da75",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Edit",
+      "observedEdges": {},
+      "assertions": 4,
+      "folder": "signals/Edit/runs/run-092fc1d3-3c20-4763-94b0-0f6ee934da75",
+      "section": "signals",
+      "originalRunName": "run-092fc1d3-3c20-4763-94b0-0f6ee934da75",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 11,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        839
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Edit",
+      "exit": 0
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-ed5c37c8-a174-46c5-8deb-89dcac203e13",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-2138724b-e337-39fd-9ae7-ef8df0bcf1fc",
+      "planId": "plan-29636705-d8af-3e9d-a424-50c47e2c47c1",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-bfd85144-4b4a-45df-9bd8-ab38c760a04d",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Now",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/Now/runs/run-bfd85144-4b4a-45df-9bd8-ab38c760a04d",
+      "section": "signals",
+      "originalRunName": "run-bfd85144-4b4a-45df-9bd8-ab38c760a04d",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION",
+        "MISSING_DATA"
+      ],
+      "nativeT0": [
+        3745
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Now",
+      "exit": 2
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-4ce679eb-3d71-4fcb-a37f-522dc6bf9693",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-9f8b5477-77f2-316e-9a7a-09532beb44fe",
+      "planId": "plan-2606d563-e818-3016-a8cc-bee80738508d",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-5d6440f3-eff7-4b6e-93dd-df2b813ad51e",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Old",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/Old/runs/run-5d6440f3-eff7-4b6e-93dd-df2b813ad51e",
+      "section": "signals",
+      "originalRunName": "run-5d6440f3-eff7-4b6e-93dd-df2b813ad51e",
+      "trialCount": 1,
+      "samples": 4,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        1971
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Old",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-3420a955-5996-4a54-895b-d817ac1fb4e0",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-94c0585a-99e0-35b7-9471-0412c04a2969",
+      "planId": "plan-67cc4da8-d73f-336d-847f-ce42af30ab15",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-cc36c12d-19b6-451e-bde3-fcd599bf90e1",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Reads",
+      "observedEdges": {},
+      "assertions": 8,
+      "folder": "signals/Reads/runs/run-cc36c12d-19b6-451e-bde3-fcd599bf90e1",
+      "section": "signals",
+      "originalRunName": "run-cc36c12d-19b6-451e-bde3-fcd599bf90e1",
+      "trialCount": 1,
+      "samples": 8,
+      "events": 10,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        4764
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Reads",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-f998922a-e510-4d85-9fbb-48113690b140",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-29376a15-2a5f-3629-8dab-39dc92d01466",
+      "planId": "plan-3fc93100-f4b1-3055-aa34-0d1f688646c7",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-72978ed5-3c45-4374-995a-24d95899a711",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Reverse",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/Reverse/runs/run-72978ed5-3c45-4374-995a-24d95899a711",
+      "section": "signals",
+      "originalRunName": "run-72978ed5-3c45-4374-995a-24d95899a711",
+      "trialCount": 1,
+      "samples": 8,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        990
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Reverse",
+      "exit": 0
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-366c55c4-bc59-4729-b373-ea24394f70c1",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-d38e95cf-d226-3274-a0fa-d22a53df083e",
+      "planId": "plan-20e96afa-b167-3baf-b83f-7be283fa3dd2",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-46d2e78e-1122-4dd7-8a21-bc09859dbbda",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Selected",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/Selected/runs/run-46d2e78e-1122-4dd7-8a21-bc09859dbbda",
+      "section": "signals",
+      "originalRunName": "run-46d2e78e-1122-4dd7-8a21-bc09859dbbda",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 1,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION"
+      ],
+      "nativeT0": [
+        933
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Selected",
+      "exit": 2
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-cd846a33-62d6-4d92-8532-9b501a13dbfe",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-34466aeb-48ef-3341-8b1c-2799981eba8e",
+      "planId": "plan-199a3df6-aaf4-3760-8ea4-c3ac7888bb8c",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-77edce52-e09a-464b-b3da-784a5c830924",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.SelectedIndex",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/SelectedIndex/runs/run-77edce52-e09a-464b-b3da-784a5c830924",
+      "section": "signals",
+      "originalRunName": "run-77edce52-e09a-464b-b3da-784a5c830924",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION"
+      ],
+      "nativeT0": [
+        6487
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "SelectedIndex",
+      "exit": 2
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-8d800f11-13be-404a-bd10-81bec9346cf6",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-13a916e8-e58b-3de7-b36a-a7a17fc0fb62",
+      "planId": "plan-7806891f-1438-3307-a3d7-cb012a09b89c",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-68580f99-4762-4fa2-b007-91e2854fe564",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.SelectedPos",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/SelectedPos/runs/run-68580f99-4762-4fa2-b007-91e2854fe564",
+      "section": "signals",
+      "originalRunName": "run-68580f99-4762-4fa2-b007-91e2854fe564",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION"
+      ],
+      "nativeT0": [
+        1726
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "SelectedPos",
+      "exit": 2
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": false,
+      "candidateId": "candidate-c1f64bcd-3c38-43fe-afab-e1e5f17e5633",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-10ea2d28-5ff1-395e-919e-723fd5ac8e56",
+      "planId": "plan-48b808c5-084c-38c3-820d-98814d3d0da4",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-1525941e-fae4-44ea-8b0a-920f6654f879",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.SelectedRange",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "signals/SelectedRange/runs/run-1525941e-fae4-44ea-8b0a-920f6654f879",
+      "section": "signals",
+      "originalRunName": "run-1525941e-fae4-44ea-8b0a-920f6654f879",
+      "trialCount": 1,
+      "samples": 2,
+      "events": 0,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION"
+      ],
+      "nativeT0": [
+        2872
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "SelectedRange",
+      "exit": 2
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-e3b110f4-e7bf-4329-9177-2a019ce4c84c",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "specId": "spec-d6ef0ed5-48cc-3035-aefe-d8706dfb0627",
+      "planId": "plan-d22ec2b7-07fd-3a57-8280-f722a1e24b45",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-0797cdf6-4811-4d3c-96a9-1b33a8eae3e5",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "assertions": 7,
+      "folder": "twin/alternative",
+      "section": "twin",
+      "originalRunName": "alternative",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [],
+      "nativeT0": [
+        898
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "双路/alternative"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-e961d9b5-e2d3-4a55-b8fc-0ddd9520bb1e",
+      "designId": "design-c43b3a80-e018-3a21-87d3-a4f10e116aa4",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-1f8949df-a522-47a6-a9ee-36671de75487",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "assertions": 7,
+      "folder": "twin/repair",
+      "section": "twin",
+      "originalRunName": "repair",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [],
+      "nativeT0": [
+        402
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "双路/repair"
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-e3b110f4-e7bf-4329-9177-2a019ce4c84c",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-8402a142-d704-4f84-b69e-b8ec42e38010",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "assertions": 7,
+      "folder": "twin/tamper",
+      "section": "twin",
+      "originalRunName": "tamper",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        1553
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "双路/tamper"
+    },
+    {
+      "status": "FAIL",
+      "measurementOnly": false,
+      "candidateId": "candidate-30688679-81f8-4ce6-9b16-67c4029e04d2",
+      "designId": "design-12d3703a-98e9-3144-a944-17f5750c562a",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-1392768e-97d2-41a9-b210-4f3172f8423a",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 10
+      },
+      "assertions": 7,
+      "folder": "twin/twin",
+      "section": "twin",
+      "originalRunName": "twin",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [
+        "TIMING_LATE"
+      ],
+      "nativeT0": [
+        1358
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "双路/twin"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-09c1182e-a8d4-4e01-ac1d-08d9ef8342f7",
+      "designId": "design-32efcf61-cddb-39f7-8a66-6895e7d93f59",
+      "specId": "spec-0007f4d3-2ab3-39f4-8c7d-47a257e0cdb6",
+      "planId": "plan-24f45952-196e-3963-a640-fdbc150070a6",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-63acd489-4b0a-43e8-a1ee-d4f641daace2",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "field.delay.Arrival",
+      "observedEdges": {},
+      "assertions": 5,
+      "folder": "edge/runs/run-63acd489-4b0a-43e8-a1ee-d4f641daace2",
+      "section": "edge",
+      "originalRunName": "run-63acd489-4b0a-43e8-a1ee-d4f641daace2",
+      "trialCount": 1,
+      "samples": 46,
+      "events": 2,
+      "cells": 8,
+      "diagnostics": [],
+      "nativeT0": [
+        1009
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "缺样前对照"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-a45321dd-23e7-44c3-be65-cf36fa963d42",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-44eca438-de5f-31b1-b30e-e9928134fd47",
+      "planId": "plan-53f19ccb-8ae8-352b-be3f-b3aeacb8c056",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-b033f342-0d26-454b-bdaa-c7773570bb09",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Convert",
+      "observedEdges": {},
+      "assertions": 1,
+      "folder": "numeric/Convert/runs/run-b033f342-0d26-454b-bdaa-c7773570bb09",
+      "section": "numeric",
+      "originalRunName": "run-b033f342-0d26-454b-bdaa-c7773570bb09",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 6,
+      "cells": 10,
+      "diagnostics": [],
+      "nativeT0": [
+        1312
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Convert",
+      "exit": 0
+    },
+    {
+      "status": "ERROR",
+      "measurementOnly": true,
+      "candidateId": "candidate-fe72663d-f942-401f-9a9e-20f8ee62dcc5",
+      "designId": "design-1af75483-2764-3313-8a63-1e16837c6f19",
+      "specId": "spec-fd09cd1e-b2be-3bc5-a63c-3650f4acd9b1",
+      "planId": "plan-21f9f12d-0f0e-3303-9e5e-d17cd74ca7eb",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-cc153e13-d518-4223-a388-d4f66e8dfe7a",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "checks.signals.Limit",
+      "observedEdges": {},
+      "assertions": 0,
+      "folder": "numeric/Limit/runs/run-cc153e13-d518-4223-a388-d4f66e8dfe7a",
+      "section": "numeric",
+      "originalRunName": "run-cc153e13-d518-4223-a388-d4f66e8dfe7a",
+      "trialCount": 1,
+      "samples": 6,
+      "events": 3,
+      "cells": 10,
+      "diagnostics": [
+        "TEST_EVALUATION"
+      ],
+      "nativeT0": [
+        4138
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "Limit",
+      "exit": 2
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-0a166d1b-3440-4573-b768-96f9d24ce562",
+      "designId": "design-2a720def-d53c-3284-b61d-cf6f7dec7d41",
+      "specId": "spec-e3f84b99-7cdf-3ce4-8e94-1ca330d90971",
+      "planId": "plan-4c6969cc-0e7b-3c21-ae77-96ae1fc7e2fe",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-5d2bb281-ea32-4867-a59d-b246a19e2825",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "workshop.delays.Measure",
+      "observedEdges": {
+        "default.lamp0.firstRise": 6,
+        "default.lamp1.firstRise": 6,
+        "default.lamp2.firstRise": 6,
+        "default.lamp3.firstRise": 6,
+        "default.lamp4.firstRise": 6,
+        "default.lamp5.firstRise": 6
+      },
+      "assertions": 12,
+      "folder": "array/equal/runs/run-5d2bb281-ea32-4867-a59d-b246a19e2825",
+      "section": "array",
+      "originalRunName": "run-5d2bb281-ea32-4867-a59d-b246a19e2825",
+      "trialCount": 1,
+      "samples": 58,
+      "events": 48,
+      "cells": 48,
+      "diagnostics": [],
+      "nativeT0": [
+        756
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "equal",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-5d0faecf-025f-4a5e-9f6e-ab38d88e0219",
+      "designId": "design-9b97a199-0fb5-3692-892d-4e593ac03481",
+      "specId": "spec-b44aa4ae-942a-315e-8da0-29ca43cb6177",
+      "planId": "plan-babd600a-5cba-3a28-b4ac-d8cb7c253284",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-ef348e6b-44a2-4345-b44c-e906208c906b",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "workshop.delays.Measure",
+      "observedEdges": {
+        "default.lamp0.firstRise": 6,
+        "default.lamp1.firstRise": 10,
+        "default.lamp2.firstRise": 6,
+        "default.lamp3.firstRise": 6,
+        "default.lamp4.firstRise": 6,
+        "default.lamp5.firstRise": 6
+      },
+      "assertions": 12,
+      "folder": "array/second/runs/run-ef348e6b-44a2-4345-b44c-e906208c906b",
+      "section": "array",
+      "originalRunName": "run-ef348e6b-44a2-4345-b44c-e906208c906b",
+      "trialCount": 1,
+      "samples": 58,
+      "events": 48,
+      "cells": 48,
+      "diagnostics": [],
+      "nativeT0": [
+        658
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "second",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-92740ed5-679b-4ea4-9444-f2500d78c811",
+      "designId": "design-90b83409-edf9-3c3b-b88c-ff5d221b120f",
+      "specId": "spec-9637a928-5e9e-34a7-9ec1-e4403c41d05b",
+      "planId": "plan-8125652a-4ce2-312a-abfe-40c2f1828d7d",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-d6e40857-acfb-448c-b179-b4419feaedb2",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "workshop.delays.Measure",
+      "observedEdges": {
+        "default.lamp0.firstRise": 6,
+        "default.lamp1.firstRise": 6,
+        "default.lamp2.firstRise": 6,
+        "default.lamp3.firstRise": 6,
+        "default.lamp4.firstRise": 6,
+        "default.lamp5.firstRise": 12
+      },
+      "assertions": 12,
+      "folder": "array/sixth/runs/run-d6e40857-acfb-448c-b179-b4419feaedb2",
+      "section": "array",
+      "originalRunName": "run-d6e40857-acfb-448c-b179-b4419feaedb2",
+      "trialCount": 1,
+      "samples": 58,
+      "events": 48,
+      "cells": 48,
+      "diagnostics": [],
+      "nativeT0": [
+        146
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "sixth",
+      "exit": 0
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-3c08a2ba-cf0d-4cc1-b44a-0f82083d4b17",
+      "designId": "design-278e0274-5051-3bcb-bcb3-27017101ad96",
+      "specId": "spec-9ac7488d-5c85-386a-b82e-7fce83c184bf",
+      "planId": "plan-0dbba7e5-3277-3124-af96-d4242d9a49f9",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-15561925-a70e-48a4-94cd-19e70a0eaba1",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "lesson.bank.FirstLane",
+      "observedEdges": {
+        "default.finish.firstRise": 8
+      },
+      "assertions": 2,
+      "folder": "guide/examples/bank/out/runs/run-15561925-a70e-48a4-94cd-19e70a0eaba1",
+      "section": "guide",
+      "originalRunName": "run-15561925-a70e-48a4-94cd-19e70a0eaba1",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 48,
+      "diagnostics": [],
+      "nativeT0": [
+        1155
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "教程/首次运行"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-3c08a2ba-cf0d-4cc1-b44a-0f82083d4b17",
+      "designId": "design-278e0274-5051-3bcb-bcb3-27017101ad96",
+      "specId": "spec-9ac7488d-5c85-386a-b82e-7fce83c184bf",
+      "planId": "plan-0dbba7e5-3277-3124-af96-d4242d9a49f9",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-3e92f8cf-fa65-481b-8f01-3e274b24f178",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "lesson.bank.FirstLane",
+      "observedEdges": {
+        "default.finish.firstRise": 8
+      },
+      "assertions": 2,
+      "folder": "guide/out/bank-befbc48b047b45d3ac92715168486cf1/retest/run-3e92f8cf-fa65-481b-8f01-3e274b24f178",
+      "section": "guide",
+      "originalRunName": "run-3e92f8cf-fa65-481b-8f01-3e274b24f178",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 8,
+      "cells": 48,
+      "diagnostics": [],
+      "nativeT0": [
+        1354
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "教程/旧规格再跑"
+    },
+    {
+      "status": "PASS",
+      "measurementOnly": false,
+      "candidateId": "candidate-926c971b-99dd-4113-8f13-938cc8320a99",
+      "designId": "design-c43b3a80-e018-3a21-87d3-a4f10e116aa4",
+      "specId": "spec-f4c9a833-d6e5-3e01-8a49-28b49db75cde",
+      "planId": "plan-2e9117ca-1ffd-302d-a541-c5ba235d1f43",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "runId": "run-1c465dad-a59d-4835-a5e0-89dca2de3854",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "test": "demo.twin.Timing",
+      "observedEdges": {
+        "default.outA.firstRise": 8,
+        "default.outB.firstRise": 8
+      },
+      "assertions": 7,
+      "folder": "restore/runs/run-1c465dad-a59d-4835-a5e0-89dca2de3854",
+      "section": "restore",
+      "originalRunName": "run-1c465dad-a59d-4835-a5e0-89dca2de3854",
+      "trialCount": 1,
+      "samples": 50,
+      "events": 16,
+      "cells": 16,
+      "diagnostics": [],
+      "nativeT0": [
+        1982
+      ],
+      "gameTest": "PASS",
+      "site": "PASS",
+      "case": "空外部库复测"
+    }
+  ],
+  "bindingEvidence": {
+    "implicit": {
+      "runId": "run-93865ac5-df6b-48a3-a3d8-ffea9f6cda35",
+      "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+      "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+      "first": [
+        10,
+        "pre"
+      ],
+      "repeaters": [
+        {
+          "local": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "world": {
+            "x": 36,
+            "y": 75,
+            "z": 98
+          },
+          "actual": "Block{minecraft:repeater}[delay=1,facing=west,locked=false,powered=false]"
+        },
+        {
+          "local": {
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          "world": {
+            "x": 37,
+            "y": 75,
+            "z": 98
+          },
+          "actual": "Block{minecraft:repeater}[delay=4,facing=west,locked=false,powered=false]"
+        }
+      ],
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "TIMING_LATE",
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 25,
+            "column": 40,
+            "start": 708,
+            "end": 711,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "span @ src/rack.rsl:25:40",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ src/rack.rsl:25:40",
+              "gate @ src/rack.rsl:7:51"
+            ]
+          },
+          "firstViolationGt": 6,
+          "evaluatedGt": 12,
+          "ports": [
+            "arrival"
+          ],
+          "port": "arrival",
+          "expectedGt": 6,
+          "observedGt": 10,
+          "probeWorld": {
+            "x": 38,
+            "y": 75,
+            "z": 98
+          },
+          "upstreamWorld": {
+            "x": 37,
+            "y": 75,
+            "z": 98
+          },
+          "upstream": "gate",
+          "event": 7
+        }
+      ]
+    },
+    "explicit": {
+      "runId": "run-e24f5f7b-ba42-4a6a-aeae-e0d366b33c3b",
+      "specId": "spec-df0d00d2-5838-3cc4-8a5d-9b57ab2298d3",
+      "designId": "design-eb9dfa75-3c91-3d1d-b08d-290dab3c570b",
+      "first": [
+        10,
+        "pre"
+      ],
+      "repeaters": [
+        {
+          "local": {
+            "x": 4,
+            "y": 1,
+            "z": 2
+          },
+          "world": {
+            "x": 36,
+            "y": 75,
+            "z": 98
+          },
+          "actual": "Block{minecraft:repeater}[delay=1,facing=west,locked=false,powered=false]"
+        },
+        {
+          "local": {
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          "world": {
+            "x": 37,
+            "y": 75,
+            "z": 98
+          },
+          "actual": "Block{minecraft:repeater}[delay=4,facing=west,locked=false,powered=false]"
+        }
+      ],
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "TIMING_LATE",
+          "source": {
+            "file": "explicit.parameters.json",
+            "line": 2,
+            "column": 11,
+            "start": 13,
+            "end": 18,
+            "path": "span",
+            "reason": "delay",
+            "chain": [
+              "span",
+              "test-target src/rack.rsl:25:33",
+              "span @ explicit.parameters.json:2:11",
+              "width @ src/rack.rsl:14:24",
+              "gate.width @ src/rack.rsl:14:11",
+              "span @ explicit.parameters.json:2:11",
+              "gate @ src/rack.rsl:7:51"
+            ]
+          },
+          "firstViolationGt": 6,
+          "evaluatedGt": 12,
+          "ports": [
+            "arrival"
+          ],
+          "port": "arrival",
+          "expectedGt": 6,
+          "observedGt": 10,
+          "probeWorld": {
+            "x": 38,
+            "y": 75,
+            "z": 98
+          },
+          "upstreamWorld": {
+            "x": 37,
+            "y": 75,
+            "z": 98
+          },
+          "upstream": "gate",
+          "event": 7
+        }
+      ]
+    },
+    "offset": {
+      "runId": "run-ded01865-78fd-44e6-bacc-86abee447903",
+      "specId": "spec-91a0ebb1-37dc-352e-80f2-b6b18104d84e",
+      "designId": "design-19874f24-428a-3d91-a46b-03497bb7cd27",
+      "first": [
+        8,
+        "pre"
+      ],
+      "repeaters": [
+        {
+          "local": {
+            "x": -6,
+            "y": 1,
+            "z": 5
+          },
+          "world": {
+            "x": 26,
+            "y": 75,
+            "z": 101
+          },
+          "actual": "Block{minecraft:repeater}[delay=1,facing=west,locked=false,powered=false]"
+        },
+        {
+          "local": {
+            "x": -4,
+            "y": 1,
+            "z": 5
+          },
+          "world": {
+            "x": 28,
+            "y": 75,
+            "z": 101
+          },
+          "actual": "Block{minecraft:repeater}[delay=3,facing=west,locked=false,powered=false]"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  "derivedTotals": {
+    "trials": 60,
+    "samples": 2664,
+    "events": 9928
+  },
+  "projects": [
+    {
+      "project": "bank",
+      "entry": "lesson.bank.Bank",
+      "status": "STATIC_OK",
+      "cells": 32,
+      "tests": [
+        "lesson.bank.FirstLane"
+      ]
+    },
+    {
+      "project": "cascade",
+      "entry": "demo.cascade.Cascade",
+      "status": "STATIC_OK",
+      "cells": 16,
+      "tests": [
+        "demo.cascade.CascadeTiming"
+      ]
+    },
+    {
+      "project": "crossbar",
+      "entry": "demo.crossbar.Array16",
+      "status": "STATIC_OK",
+      "cells": 1367,
+      "tests": []
+    },
+    {
+      "project": "farm",
+      "entry": "demo.farm.SlimeFarm",
+      "status": "STATIC_OK",
+      "cells": 999,
+      "tests": []
+    },
+    {
+      "project": "implementation",
+      "entry": "demo.implementation.Pair",
+      "status": "STATIC_OK",
+      "cells": 16,
+      "tests": [
+        "demo.implementation.Isolation",
+        "demo.implementation.Timing"
+      ]
+    },
+    {
+      "project": "logic",
+      "entry": "demo.logic.HalfAdder",
+      "status": "STATIC_OK",
+      "cells": 98,
+      "tests": [
+        "demo.logic.CounterTiming",
+        "demo.logic.Truth"
+      ]
+    },
+    {
+      "project": "relay",
+      "entry": "demo.relay.Relay",
+      "status": "STATIC_OK",
+      "cells": 88,
+      "tests": []
+    },
+    {
+      "project": "sorter",
+      "entry": "demo.sorter.Sorter",
+      "status": "STATIC_OK",
+      "cells": 36,
+      "tests": []
+    },
+    {
+      "project": "space",
+      "entry": "demo.space.SpaceRig",
+      "status": "STATIC_OK",
+      "cells": 273,
+      "tests": [
+        "demo.space.TrialLoad"
+      ]
+    },
+    {
+      "project": "twin",
+      "entry": "demo.twin.TwinDelay",
+      "status": "STATIC_OK",
+      "cells": 16,
+      "tests": [
+        "demo.twin.Timing"
+      ]
+    },
+    {
+      "project": "validation",
+      "entry": "demo.validation.Rig",
+      "status": "STATIC_OK",
+      "cells": 8,
+      "tests": [
+        "demo.validation.ComponentOnly",
+        "demo.validation.Entity",
+        "demo.validation.EnvironmentOnly",
+        "demo.validation.Inventory",
+        "demo.validation.Measurement",
+        "demo.validation.Ordered",
+        "demo.validation.RedstoneOnly",
+        "demo.validation.ReverseOrder",
+        "demo.validation.StructureOnly",
+        "demo.validation.WrongQuantity"
+      ]
+    }
+  ],
+  "reverseArray": {
+    "equal": {
+      "runId": "run-5d2bb281-ea32-4867-a59d-b246a19e2825",
+      "candidateId": "candidate-0a166d1b-3440-4573-b768-96f9d24ce562",
+      "specId": "spec-e3f84b99-7cdf-3ce4-8e94-1ca330d90971",
+      "parameters": {
+        "expected": "6gt",
+        "setting": "1rt",
+        "which": 1
+      },
+      "first": [
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ]
+      ]
+    },
+    "second": {
+      "runId": "run-ef348e6b-44a2-4345-b44c-e906208c906b",
+      "candidateId": "candidate-5d0faecf-025f-4a5e-9f6e-ab38d88e0219",
+      "specId": "spec-b44aa4ae-942a-315e-8da0-29ca43cb6177",
+      "parameters": {
+        "expected": "10gt",
+        "setting": "3rt",
+        "which": 1
+      },
+      "first": [
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          10
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ]
+      ]
+    },
+    "sixth": {
+      "runId": "run-d6e40857-acfb-448c-b179-b4419feaedb2",
+      "candidateId": "candidate-92740ed5-679b-4ea4-9444-f2500d78c811",
+      "specId": "spec-9637a928-5e9e-34a7-9ec1-e4403c41d05b",
+      "parameters": {
+        "expected": "12gt",
+        "setting": "4rt",
+        "which": 5
+      },
+      "first": [
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          6
+        ],
+        [
+          "pre",
+          12
+        ]
+      ]
+    }
+  },
+  "missingSampleControl": {
+    "base": "run-63acd489-4b0a-43e8-a1ee-d4f641daace2",
+    "baseStatus": "PASS",
+    "change": {
+      "port": "arrival",
+      "phase": "post",
+      "gt": 1
+    },
+    "status": "INCONCLUSIVE",
+    "metrics": [
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 36,
+          "column": 9,
+          "start": 1005,
+          "end": 1034,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "value": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 37,
+          "column": 9,
+          "start": 1044,
+          "end": 1055,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "value": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "历史样本缺失 arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 38,
+          "column": 9,
+          "start": 1065,
+          "end": 1094,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "value": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 39,
+          "column": 9,
+          "start": 1104,
+          "end": 1141,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "value": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 36,
+          "column": 9,
+          "start": 1005,
+          "end": 1034,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "report",
+        "ports": [
+          "arrival"
+        ],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 37,
+          "column": 9,
+          "start": 1044,
+          "end": 1055,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "report",
+        "ports": [],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "历史样本缺失 arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 38,
+          "column": 9,
+          "start": 1065,
+          "end": 1094,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "report",
+        "ports": [
+          "arrival"
+        ],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 39,
+          "column": 9,
+          "start": 1104,
+          "end": 1141,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "report",
+        "ports": [
+          "arrival"
+        ],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "mode": "instant",
+        "window": 0,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 40,
+          "column": 9,
+          "start": 1151,
+          "end": 1195,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "PASS",
+        "ports": []
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 41,
+          "column": 9,
+          "start": 1205,
+          "end": 1289,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "instant",
+        "ports": [
+          "arrival"
+        ],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 42,
+          "column": 9,
+          "start": 1299,
+          "end": 1313,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "instant",
+        "ports": [],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "历史样本缺失 arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 43,
+          "column": 9,
+          "start": 1323,
+          "end": 1349,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "instant",
+        "ports": [],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "历史样本缺失 arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 44,
+          "column": 9,
+          "start": 1359,
+          "end": 1400,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "status": "INCONCLUSIVE",
+        "mode": "instant",
+        "ports": [
+          "arrival"
+        ],
+        "gap": {
+          "tag": "Err",
+          "items": [
+            {
+              "type": "EvidenceGap",
+              "fields": {
+                "message": "arrival @ 1 post"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "unappliedActions": [
+      {
+        "trial": "default",
+        "gt": 3,
+        "kind": "drive",
+        "port": "start",
+        "slot": 2,
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 34,
+          "column": 9,
+          "start": 951,
+          "end": 977,
+          "path": "Arrival",
+          "reason": "timeline",
+          "chain": [
+            "Arrival"
+          ]
+        },
+        "reason": "历史样本缺失 arrival @ 1 post"
+      }
+    ],
+    "file": "edge/replay.json"
+  },
+  "dynamicPower": {
+    "Convert": {
+      "runId": "run-b033f342-0d26-454b-bdaa-c7773570bb09",
+      "status": "PASS",
+      "metrics": [
+        {
+          "trial": "default",
+          "gt": 2,
+          "phase": "post",
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 39,
+            "column": 9,
+            "start": 979,
+            "end": 991,
+            "path": "Convert",
+            "reason": "timeline",
+            "chain": [
+              "Convert"
+            ]
+          },
+          "value": {
+            "tag": "Err",
+            "items": [
+              "Invalid operands for outside 0..=15: [16]"
+            ]
+          }
+        }
+      ],
+      "readbacks": [
+        {
+          "requestSeq": 1,
+          "gt": 0,
+          "nativeTime": 1312,
+          "phase": "action",
+          "requestedPort": "level",
+          "port": "level",
+          "requested": 7,
+          "driverWorld": {
+            "x": 31,
+            "y": 75,
+            "z": 102
+          },
+          "driver": 7,
+          "contactWorld": {
+            "x": 32,
+            "y": 75,
+            "z": 102
+          },
+          "contact": 7
+        },
+        {
+          "requestSeq": 4,
+          "gt": 1,
+          "nativeTime": 1313,
+          "phase": "action",
+          "requestedPort": "level",
+          "port": "level",
+          "requested": 4,
+          "driverWorld": {
+            "x": 31,
+            "y": 75,
+            "z": 102
+          },
+          "driver": 4,
+          "contactWorld": {
+            "x": 32,
+            "y": 75,
+            "z": 102
+          },
+          "contact": 4
+        }
+      ],
+      "diagnostics": [],
+      "unapplied": []
+    },
+    "Limit": {
+      "runId": "run-cc153e13-d518-4223-a388-d4f66e8dfe7a",
+      "status": "ERROR",
+      "metrics": [
+        {
+          "trial": "default",
+          "gt": 2,
+          "phase": "post",
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 25,
+            "column": 9,
+            "start": 600,
+            "end": 622,
+            "path": "Limit",
+            "reason": "timeline",
+            "chain": [
+              "Limit"
+            ]
+          },
+          "value": 7
+        }
+      ],
+      "readbacks": [
+        {
+          "requestSeq": 1,
+          "gt": 0,
+          "nativeTime": 4138,
+          "phase": "action",
+          "requestedPort": "level",
+          "port": "level",
+          "requested": 7,
+          "driverWorld": {
+            "x": 31,
+            "y": 75,
+            "z": 102
+          },
+          "driver": 7,
+          "contactWorld": {
+            "x": 32,
+            "y": 75,
+            "z": 102
+          },
+          "contact": 7
+        }
+      ],
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "TEST_EVALUATION",
+          "message": "Invalid operands for outside 0..=15: [16]",
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 23,
+            "column": 9,
+            "start": 553,
+            "end": 574,
+            "path": "Limit",
+            "reason": "timeline",
+            "chain": [
+              "Limit"
+            ]
+          },
+          "gt": 1,
+          "slot": 1
+        }
+      ],
+      "unapplied": [
+        {
+          "trial": "default",
+          "gt": 1,
+          "kind": "drive",
+          "port": "level",
+          "slot": 1,
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 23,
+            "column": 9,
+            "start": 553,
+            "end": 574,
+            "path": "Limit",
+            "reason": "timeline",
+            "chain": [
+              "Limit"
+            ]
+          },
+          "reason": "TEST_EVALUATION"
+        }
+      ]
+    }
+  },
+  "archiveFiles": 1576,
+  "archiveBytes": 2051902
+}

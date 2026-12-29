@@ -1,0 +1,47 @@
+{
+  "count": 3,
+  "controls": [
+    {
+      "name": "isolated input responsibility INPUT_BACKFEED",
+      "status": "FAIL",
+      "code": "INPUT_BACKFEED",
+      "responsibility": "candidate",
+      "unexecuted": [
+        {
+          "trial": "default",
+          "reason": "PREREQUISITE_NOT_VERIFIED",
+          "requiredChecks": 1
+        }
+      ],
+      "runId": "run-a4129f5a-97ac-4e30-9288-7862155c7c44"
+    },
+    {
+      "name": "isolated input responsibility INPUT_CAUSE_UNKNOWN",
+      "status": "INCONCLUSIVE",
+      "code": "INPUT_CAUSE_UNKNOWN",
+      "responsibility": "evidence",
+      "unexecuted": [
+        {
+          "trial": "default",
+          "reason": "PREREQUISITE_NOT_VERIFIED",
+          "requiredChecks": 1
+        }
+      ],
+      "runId": "run-a4129f5a-97ac-4e30-9288-7862155c7c44"
+    },
+    {
+      "name": "isolated input responsibility DRIVE_REQUEST",
+      "status": "ERROR",
+      "code": "DRIVE_REQUEST",
+      "responsibility": "input",
+      "unexecuted": [
+        {
+          "trial": "default",
+          "reason": "PREREQUISITE_NOT_VERIFIED",
+          "requiredChecks": 1
+        }
+      ],
+      "runId": "run-a4129f5a-97ac-4e30-9288-7862155c7c44"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "candidateId": "candidate-456158f8-9693-4ca1-a884-5977ef1673b7",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "specId": "spec-c7fbf46f-6576-3a19-8b2e-4a9a0d086ba4",
+  "planId": "plan-85df204a-d1fa-300e-b6c2-84fe5efe6e2b",
+  "parts": {
+    "lower": {
+      "partId": "lower",
+      "dimension": "minecraft:the_nether",
+      "anchor": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "target": {
+        "x": -42,
+        "y": 72,
+        "z": 18
+      },
+      "offset": {
+        "x": -43,
+        "y": 72,
+        "z": 17
+      },
+      "min": {
+        "x": -49,
+        "y": 72,
+        "z": 17
+      },
+      "max": {
+        "x": -45,
+        "y": 73,
+        "z": 19
+      }
+    }
+  },
+  "ports": [],
+  "fixtures": [],
+  "environment": "verification.rig.Lab",
+  "inputPolicy": {
+    "version": 1,
+    "timebase": "T0",
+    "unit": "gt",
+    "sampling": "pre,actions,post,tick",
+    "waitPhase": "post",
+    "resume": "nextOpenAction",
+    "trials": {
+      "case-1": {
+        "mode": "fixed",
+        "stateWaitChecks": [],
+        "script": {
+          "setup": [
+            {
+              "checks": [
+                0
+              ]
+            },
+            {
+              "checks": [
+                1
+              ]
+            },
+            {
+              "checks": [
+                2
+              ]
+            },
+            {
+              "action": 0,
+              "needsOpen": true
+            },
+            {
+              "action": 1,
+              "needsOpen": true
+            },
+            {
+              "wait": 12
+            }
+          ],
+          "timeline": [
+            {
+              "checks": [
+                3
+              ]
+            },
+            {
+              "checks": [
+                4
+              ]
+            },
+            {
+              "checks": [
+                5
+              ]
+            },
+            {
+              "checks": [
+                6
+              ]
+            },
+            {
+              "checks": [
+                7
+              ]
+            },
+            {
+              "checks": [
+                8
+              ]
+            },
+            {
+              "checks": [
+                9
+              ]
+            },
+            {
+              "wait": 1
+            }
+          ]
+        }
+      },
+      "case-2": {
+        "mode": "fixed",
+        "stateWaitChecks": [],
+        "script": {
+          "setup": [
+            {
+              "checks": [
+                0
+              ]
+            },
+            {
+              "checks": [
+                1
+              ]
+            },
+            {
+              "checks": [
+                2
+              ]
+            },
+            {
+              "wait": 12
+            }
+          ],
+          "timeline": [
+            {
+              "checks": [
+                3
+              ]
+            },
+            {
+              "checks": [
+                4
+              ]
+            },
+            {
+              "checks": [
+                5
+              ]
+            },
+            {
+              "checks": [
+                6
+              ]
+            },
+            {
+              "checks": [
+                7
+              ]
+            },
+            {
+              "checks": [
+                8
+              ]
+            },
+            {
+              "checks": [
+                9
+              ]
+            },
+            {
+              "wait": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "case-1",
+      "warmup": 13,
+      "duration": 1,
+      "actions": [
+        {
+          "gt": -12,
+          "kind": "inject",
+          "port": "trialGoods",
+          "data": {
+            "kind": "stack",
+            "part": "lower",
+            "pos": {
+              "x": -2,
+              "y": 1,
+              "z": 0
+            },
+            "id": "minecraft:diamond",
+            "count": 6
+          },
+          "source": {
+            "file": "src/reopen.rsl",
+            "line": 38,
+            "column": 17,
+            "start": 1217,
+            "end": 1281,
+            "path": "Reopen",
+            "reason": "setup",
+            "chain": [
+              "Reopen"
+            ]
+          }
+        },
+        {
+          "gt": -12,
+          "kind": "inject",
+          "port": "trialCart",
+          "data": {
+            "kind": "entity",
+            "part": "lower",
+            "pos": {
+              "x": -2,
+              "y": 1,
+              "z": 2
+            },
+            "id": "minecraft:minecart",
+            "point": {
+              "x": -1.5,
+              "y": 1.0625,
+              "z": 2.5
+            },
+            "count": 1
+          },
+          "source": {
+            "file": "src/reopen.rsl",
+            "line": 39,
+            "column": 17,
+            "start": 1299,
+            "end": 1363,
+            "path": "Reopen",
+            "reason": "setup",
+            "chain": [
+              "Reopen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-2",
+      "warmup": 12,
+      "duration": 1,
+      "actions": []
+    }
+  ]
+}

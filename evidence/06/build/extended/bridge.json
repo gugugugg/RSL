@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "operation": "connect",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED"
+    },
+    {
+      "operation": "wrong preview candidate",
+      "expected": "CANDIDATE_MISMATCH",
+      "actual": "CANDIDATE_MISMATCH"
+    },
+    {
+      "operation": "wrong plan candidate",
+      "expected": "CANDIDATE_MISMATCH",
+      "actual": "CANDIDATE_MISMATCH"
+    },
+    {
+      "operation": "projection_preview",
+      "expected": "PREVIEW",
+      "actual": "PREVIEW"
+    },
+    {
+      "operation": "build_plan",
+      "expected": "PLANNED",
+      "actual": "PLANNED"
+    },
+    {
+      "operation": "view cannot build",
+      "expected": "FORBIDDEN",
+      "actual": "FORBIDDEN"
+    },
+    {
+      "operation": "connect",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED"
+    },
+    {
+      "operation": "wrong placement",
+      "expected": "FORBIDDEN",
+      "actual": "FORBIDDEN"
+    },
+    {
+      "operation": "wrong revision",
+      "expected": "STALE_REVISION",
+      "actual": "STALE_REVISION"
+    },
+    {
+      "operation": "build_apply",
+      "expected": "APPLIED",
+      "actual": "APPLIED"
+    },
+    {
+      "operation": "build_status",
+      "expected": "READY",
+      "actual": "READY"
+    },
+    {
+      "operation": "disconnect",
+      "expected": "REVOKED",
+      "actual": "REVOKED"
+    },
+    {
+      "operation": "revoked grant",
+      "expected": "SESSION_REVOKED",
+      "actual": "SESSION_REVOKED"
+    },
+    {
+      "operation": "connect",
+      "expected": "CONNECTED",
+      "actual": "CONNECTED"
+    },
+    {
+      "operation": "build_resume",
+      "expected": "COMPLETE",
+      "actual": "COMPLETE"
+    },
+    {
+      "operation": "disconnect",
+      "expected": "REVOKED",
+      "actual": "REVOKED"
+    },
+    {
+      "operation": "disconnect",
+      "expected": "REVOKED",
+      "actual": "REVOKED"
+    }
+  ],
+  "stockBefore": 2,
+  "stockAfterRevocation": 1,
+  "stockAfterResume": 0
+}

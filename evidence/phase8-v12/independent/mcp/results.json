@@ -1,0 +1,1674 @@
+{
+  "kit": {
+    "directory": "terminal-mcp",
+    "version": "0.1.0",
+    "build": "v1.2-stage8",
+    "minecraft": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "identicalFiles": 134,
+    "matchedFilesIncludingManifest": 135
+  },
+  "compiled": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+    "revision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "entry": "port.quay.TideBell",
+    "ports": [
+      {
+        "name": "tugCall",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": -4,
+          "y": 1,
+          "z": -3
+        },
+        "face": "-Z",
+        "owner": "tug.horn",
+        "readonly": false
+      },
+      {
+        "name": "tugBell",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": -4,
+          "y": 1,
+          "z": 2
+        },
+        "face": "+Z",
+        "owner": "tug.horn",
+        "readonly": false
+      },
+      {
+        "name": "ferryCall",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": -3
+        },
+        "face": "-Z",
+        "owner": "ferry.horn",
+        "readonly": false
+      },
+      {
+        "name": "ferryBell",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 2
+        },
+        "face": "+Z",
+        "owner": "ferry.horn",
+        "readonly": false
+      }
+    ],
+    "cells": 26,
+    "counts": {
+      "minecraft:chest": 1,
+      "minecraft:redstone_wire": 6,
+      "minecraft:repeater": 6,
+      "minecraft:stone": 13
+    },
+    "compilerBuild": "v1.2-stage8"
+  },
+  "installation": {
+    "worldPorts": {
+      "tugCall": [
+        -21,
+        85,
+        27
+      ],
+      "ferryCall": [
+        -15,
+        85,
+        27
+      ],
+      "tugBell": [
+        -21,
+        85,
+        32
+      ],
+      "ferryBell": [
+        -15,
+        85,
+        32
+      ]
+    },
+    "fixtures": [
+      {
+        "port": "tugCall",
+        "partId": "main",
+        "world": {
+          "x": -21,
+          "y": 85,
+          "z": 26
+        },
+        "dimension": "minecraft:overworld",
+        "type": "Signal<Bool>"
+      },
+      {
+        "port": "ferryCall",
+        "partId": "main",
+        "world": {
+          "x": -15,
+          "y": 85,
+          "z": 26
+        },
+        "dimension": "minecraft:overworld",
+        "type": "Signal<Bool>"
+      }
+    ],
+    "ticketStock": {
+      "id": "minecraft:paper",
+      "count": 9,
+      "components": {},
+      "slot": 4
+    },
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf"
+  },
+  "trimSource": {
+    "file": "src/quay.rsl",
+    "line": 6,
+    "column": 42,
+    "start": 175,
+    "end": 178,
+    "path": "ferry.trim",
+    "reason": "delay",
+    "chain": [
+      "ferry.trim",
+      "ferry.trim @ src/quay.rsl:6:11",
+      "ferry.trim @ src/quay.rsl:6:42",
+      "ferry.fine @ src/relay.rsl:19:27",
+      "ferry.horn.fine @ src/relay.rsl:19:11",
+      "ferry.trim @ src/quay.rsl:6:42",
+      "ferry.horn @ src/relay.rsl:14:51"
+    ]
+  },
+  "sourceIsolation": {
+    "oldInstallationUnchanged": true,
+    "oldReadUnchanged": true,
+    "newStock": [
+      {
+        "id": "minecraft:paper",
+        "count": 7,
+        "components": {},
+        "slot": 4
+      }
+    ],
+    "newCounts": {
+      "minecraft:chest": 1,
+      "minecraft:cobblestone": 13,
+      "minecraft:redstone_wire": 6,
+      "minecraft:repeater": 6
+    },
+    "newWorldPorts": {
+      "tugCall": [
+        112,
+        73,
+        122
+      ],
+      "tugBell": [
+        112,
+        73,
+        127
+      ],
+      "ferryCall": [
+        121,
+        73,
+        118
+      ],
+      "ferryBell": [
+        121,
+        73,
+        123
+      ]
+    }
+  },
+  "changedGoal": {
+    "candidateId": "candidate-e373a501-a8c6-4876-94b1-5697b3cd58f8",
+    "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+    "revision": "rev-43b95f6e-f926-332e-995e-93b823c79982",
+    "specId": "spec-434e086c-f144-34a5-8d5f-e79d0c7fb533",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "physicalChanges": []
+  },
+  "rejections": [
+    {
+      "code": "DELAY",
+      "message": "src/relay.rsl:14:21: DELAY: 中继器只支持 1rt 到 4rt 的整档延时，实例 ferry.horn.deck 收到 5rt，实参来源 src/quay.rsl:6:42"
+    },
+    {
+      "code": "PRIVATE_DECLARATION",
+      "message": "src/quay.rsl:7:11: PRIVATE_DECLARATION: gear.Pier 未公开，定义于 src/relay.rsl:3:1"
+    },
+    {
+      "code": "TYPE_MISMATCH",
+      "message": "src/quay.rsl:5:23: TYPE_MISMATCH: 需要 2，得到 1"
+    },
+    {
+      "code": "STALE_REVISION",
+      "message": "STALE_REVISION rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e / rev-43b95f6e-f926-332e-995e-93b823c79982"
+    },
+    {
+      "code": "OUT_OF_SCOPE",
+      "message": "OUT_OF_SCOPE tug.trim"
+    }
+  ],
+  "fixed": {
+    "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+    "designId": "design-9f798ea1-6dca-32e3-9fb0-67893f6ee69e",
+    "revision": "rev-e8d296f0-36d7-3ed7-a0a3-67977baa1e40",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "parentCandidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "physicalChanges": [
+      {
+        "kind": "state",
+        "change": "modified",
+        "before": "4",
+        "after": "3",
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 1
+        },
+        "block": "minecraft:repeater",
+        "property": "delay",
+        "sourcePath": "ferry.trim"
+      }
+    ]
+  },
+  "static": "PASS",
+  "saved": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "canRead": true,
+    "canCompile": true,
+    "canRetest": true,
+    "missingFiles": [],
+    "missingDependencies": [],
+    "indexedRuns": [],
+    "unchangedInstallation": true,
+    "unchangedBlueprint": true,
+    "rebuilt": {
+      "candidateId": "candidate-478c7120-c5d0-4888-b4f1-adcbc4d59c7b",
+      "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+      "revision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac"
+    },
+    "physicalChanges": []
+  },
+  "original": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf",
+    "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "specRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "status": "FAIL",
+    "ports": {
+      "ferryBell": "FAIL",
+      "ferryCall": "PASS",
+      "tugBell": "PASS",
+      "tugCall": "PASS"
+    },
+    "advancedGt": 39,
+    "sampleCoverage": [
+      {
+        "trial": "default",
+        "timelineBoundaries": 40,
+        "expectedBoundaries": 40,
+        "complete": true,
+        "eventStreamComplete": true
+      }
+    ],
+    "nativeObservation": {
+      "minecraft": "26.4.1",
+      "stock": {
+        "kind": "blockEntity",
+        "world": {
+          "x": -18,
+          "y": 85,
+          "z": 29
+        },
+        "id": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "inventory": [
+          {
+            "id": "minecraft:paper",
+            "count": 9,
+            "slot": 4
+          }
+        ]
+      },
+      "remaining": {
+        "holder": "main@-1,1,-1#4",
+        "item": "minecraft:paper",
+        "components": "{}",
+        "count": 9
+      },
+      "mounts": {
+        "main": {
+          "x": -17,
+          "y": 84,
+          "z": 30
+        }
+      },
+      "actualStates": [
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        }
+      ],
+      "drives": [
+        {
+          "port": "tugCall",
+          "effectiveGt": 0,
+          "contact": 15,
+          "contactWorld": {
+            "x": -21,
+            "y": 85,
+            "z": 27
+          }
+        },
+        {
+          "port": "ferryCall",
+          "effectiveGt": 4,
+          "contact": 15,
+          "contactWorld": {
+            "x": -15,
+            "y": 85,
+            "z": 27
+          }
+        }
+      ],
+      "starts": {
+        "tugBell": {
+          "port": "tugBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        },
+        "ferryBell": {
+          "port": "ferryBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 16,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS",
+          "requiredComparison": "=="
+        }
+      },
+      "allFourPortsMatchAtBoundaries": 40
+    },
+    "initialClock": {
+      "event": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "tick",
+        "samplePhase": "pre"
+      },
+      "nested": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "inventory": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "traceAtZero": [
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "tick",
+          "samplePhase": "pre"
+        }
+      ],
+      "sampleAtZero": {
+        "gt": 0,
+        "seq": 3,
+        "phase": "pre",
+        "inventory": [
+          {
+            "holder": "main@-1,1,-1#4",
+            "item": "minecraft:paper",
+            "count": 9
+          }
+        ],
+        "lastObservedPositions": []
+      },
+      "status": "PASS"
+    }
+  },
+  "retake": {
+    "candidateId": "candidate-e373a501-a8c6-4876-94b1-5697b3cd58f8",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-797a749f-3558-4c59-8c86-ff33c780ecad",
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf",
+    "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateRevision": "rev-43b95f6e-f926-332e-995e-93b823c79982",
+    "specRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "status": "FAIL",
+    "ports": {
+      "ferryBell": "FAIL",
+      "ferryCall": "PASS",
+      "tugBell": "PASS",
+      "tugCall": "PASS"
+    },
+    "advancedGt": 39,
+    "sampleCoverage": [
+      {
+        "trial": "default",
+        "timelineBoundaries": 40,
+        "expectedBoundaries": 40,
+        "complete": true,
+        "eventStreamComplete": true
+      }
+    ],
+    "nativeObservation": {
+      "minecraft": "26.4.1",
+      "stock": {
+        "kind": "blockEntity",
+        "world": {
+          "x": -18,
+          "y": 85,
+          "z": 29
+        },
+        "id": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "inventory": [
+          {
+            "id": "minecraft:paper",
+            "count": 9,
+            "slot": 4
+          }
+        ]
+      },
+      "remaining": {
+        "holder": "main@-1,1,-1#4",
+        "item": "minecraft:paper",
+        "components": "{}",
+        "count": 9
+      },
+      "mounts": {
+        "main": {
+          "x": -17,
+          "y": 84,
+          "z": 30
+        }
+      },
+      "actualStates": [
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        }
+      ],
+      "drives": [
+        {
+          "port": "tugCall",
+          "effectiveGt": 0,
+          "contact": 15,
+          "contactWorld": {
+            "x": -21,
+            "y": 85,
+            "z": 27
+          }
+        },
+        {
+          "port": "ferryCall",
+          "effectiveGt": 4,
+          "contact": 15,
+          "contactWorld": {
+            "x": -15,
+            "y": 85,
+            "z": 27
+          }
+        }
+      ],
+      "starts": {
+        "tugBell": {
+          "port": "tugBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        },
+        "ferryBell": {
+          "port": "ferryBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 16,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS",
+          "requiredComparison": "=="
+        }
+      },
+      "allFourPortsMatchAtBoundaries": 40
+    },
+    "initialClock": {
+      "event": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "tick",
+        "samplePhase": "pre"
+      },
+      "nested": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "inventory": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "traceAtZero": [
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "tick",
+          "samplePhase": "pre"
+        }
+      ],
+      "sampleAtZero": {
+        "gt": 0,
+        "seq": 3,
+        "phase": "pre",
+        "inventory": [
+          {
+            "holder": "main@-1,1,-1#4",
+            "item": "minecraft:paper",
+            "count": 9
+          }
+        ],
+        "lastObservedPositions": []
+      },
+      "status": "PASS"
+    }
+  },
+  "corrected": {
+    "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf",
+    "designId": "design-9f798ea1-6dca-32e3-9fb0-67893f6ee69e",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateRevision": "rev-e8d296f0-36d7-3ed7-a0a3-67977baa1e40",
+    "specRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "status": "PASS",
+    "ports": {
+      "ferryBell": "PASS",
+      "ferryCall": "PASS",
+      "tugBell": "PASS",
+      "tugCall": "PASS"
+    },
+    "advancedGt": 39,
+    "sampleCoverage": [
+      {
+        "trial": "default",
+        "timelineBoundaries": 40,
+        "expectedBoundaries": 40,
+        "complete": true,
+        "eventStreamComplete": true
+      }
+    ],
+    "nativeObservation": {
+      "minecraft": "26.4.1",
+      "stock": {
+        "kind": "blockEntity",
+        "world": {
+          "x": -18,
+          "y": 85,
+          "z": 29
+        },
+        "id": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "inventory": [
+          {
+            "id": "minecraft:paper",
+            "count": 9,
+            "slot": 4
+          }
+        ]
+      },
+      "remaining": {
+        "holder": "main@-1,1,-1#4",
+        "item": "minecraft:paper",
+        "components": "{}",
+        "count": 9
+      },
+      "mounts": {
+        "main": {
+          "x": -17,
+          "y": 84,
+          "z": 30
+        }
+      },
+      "actualStates": [
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=3,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        }
+      ],
+      "drives": [
+        {
+          "port": "tugCall",
+          "effectiveGt": 0,
+          "contact": 15,
+          "contactWorld": {
+            "x": -21,
+            "y": 85,
+            "z": 27
+          }
+        },
+        {
+          "port": "ferryCall",
+          "effectiveGt": 4,
+          "contact": 15,
+          "contactWorld": {
+            "x": -15,
+            "y": 85,
+            "z": 27
+          }
+        }
+      ],
+      "starts": {
+        "tugBell": {
+          "port": "tugBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        },
+        "ferryBell": {
+          "port": "ferryBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        }
+      },
+      "allFourPortsMatchAtBoundaries": 40
+    },
+    "initialClock": {
+      "event": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "tick",
+        "samplePhase": "pre"
+      },
+      "nested": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "inventory": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "traceAtZero": [
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "tick",
+          "samplePhase": "pre"
+        }
+      ],
+      "sampleAtZero": {
+        "gt": 0,
+        "seq": 3,
+        "phase": "pre",
+        "inventory": [
+          {
+            "holder": "main@-1,1,-1#4",
+            "item": "minecraft:paper",
+            "count": 9
+          }
+        ],
+        "lastObservedPositions": []
+      },
+      "status": "PASS"
+    }
+  },
+  "restore": {
+    "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-05b4f109-db29-4820-adb3-54117a020433",
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf",
+    "designId": "design-9f798ea1-6dca-32e3-9fb0-67893f6ee69e",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateRevision": "rev-e8d296f0-36d7-3ed7-a0a3-67977baa1e40",
+    "specRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "status": "PASS",
+    "ports": {
+      "ferryBell": "PASS",
+      "ferryCall": "PASS",
+      "tugBell": "PASS",
+      "tugCall": "PASS"
+    },
+    "advancedGt": 39,
+    "sampleCoverage": [
+      {
+        "trial": "default",
+        "timelineBoundaries": 40,
+        "expectedBoundaries": 40,
+        "complete": true,
+        "eventStreamComplete": true
+      }
+    ],
+    "nativeObservation": {
+      "minecraft": "26.4.1",
+      "stock": {
+        "kind": "blockEntity",
+        "world": {
+          "x": -18,
+          "y": 85,
+          "z": 29
+        },
+        "id": "minecraft:chest",
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "inventory": [
+          {
+            "id": "minecraft:paper",
+            "count": 9,
+            "slot": 4
+          }
+        ]
+      },
+      "remaining": {
+        "holder": "main@-1,1,-1#4",
+        "item": "minecraft:paper",
+        "components": "{}",
+        "count": 9
+      },
+      "mounts": {
+        "main": {
+          "x": -17,
+          "y": 84,
+          "z": 30
+        }
+      },
+      "actualStates": [
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=4,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -21,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 28
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 30
+          },
+          "actualState": "Block{minecraft:repeater}[delay=1,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        },
+        {
+          "world": {
+            "x": -15,
+            "y": 85,
+            "z": 31
+          },
+          "actualState": "Block{minecraft:repeater}[delay=3,facing=north,locked=false,powered=false]",
+          "canSurvive": true
+        }
+      ],
+      "drives": [
+        {
+          "port": "tugCall",
+          "effectiveGt": 0,
+          "contact": 15,
+          "contactWorld": {
+            "x": -21,
+            "y": 85,
+            "z": 27
+          }
+        },
+        {
+          "port": "ferryCall",
+          "effectiveGt": 4,
+          "contact": 15,
+          "contactWorld": {
+            "x": -15,
+            "y": 85,
+            "z": 27
+          }
+        }
+      ],
+      "starts": {
+        "tugBell": {
+          "port": "tugBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        },
+        "ferryBell": {
+          "port": "ferryBell",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 14,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 14,
+          "prerequisite": "PASS"
+        }
+      },
+      "allFourPortsMatchAtBoundaries": 40
+    },
+    "initialClock": {
+      "event": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "tick",
+        "samplePhase": "pre"
+      },
+      "nested": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "inventory": {
+        "seq": 3,
+        "gt": 0,
+        "phase": "pre"
+      },
+      "traceAtZero": [
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "tick",
+          "samplePhase": "pre"
+        }
+      ],
+      "sampleAtZero": {
+        "gt": 0,
+        "seq": 3,
+        "phase": "pre",
+        "inventory": [
+          {
+            "holder": "main@-1,1,-1#4",
+            "item": "minecraft:paper",
+            "count": 9
+          }
+        ],
+        "lastObservedPositions": []
+      },
+      "status": "PASS"
+    }
+  },
+  "python": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+    "status": "FAIL",
+    "sameChecks": true,
+    "sameTrace": true,
+    "sameSource": true,
+    "history": {
+      "level": "L1",
+      "gt": 4,
+      "phase": "post"
+    }
+  },
+  "mcp": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+    "status": "FAIL",
+    "sameChecks": true,
+    "sameTrace": true,
+    "sameSource": true,
+    "history": {
+      "level": "L1",
+      "gt": 4,
+      "phase": "post"
+    }
+  },
+  "cli": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+    "gt": 16,
+    "phase": "tick",
+    "world": {
+      "x": -15,
+      "y": 85,
+      "z": 32
+    },
+    "upstreamWorld": {
+      "x": -15,
+      "y": 85,
+      "z": 31
+    },
+    "upstreamValue": "4rt",
+    "upstreamSource": {
+      "file": "src/quay.rsl",
+      "line": 6,
+      "column": 42,
+      "start": 175,
+      "end": 178,
+      "path": "ferry.trim",
+      "reason": "delay",
+      "chain": [
+        "ferry.trim",
+        "ferry.trim @ src/quay.rsl:6:11",
+        "ferry.trim @ src/quay.rsl:6:42",
+        "ferry.fine @ src/relay.rsl:19:27",
+        "ferry.horn.fine @ src/relay.rsl:19:11",
+        "ferry.trim @ src/quay.rsl:6:42",
+        "ferry.horn @ src/relay.rsl:14:51"
+      ]
+    },
+    "samples": [
+      {
+        "trial": "default",
+        "gt": 13,
+        "phase": "pre",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 13,
+        "phase": "post",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 14,
+        "phase": "pre",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 14,
+        "phase": "post",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 15,
+        "phase": "pre",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 15,
+        "phase": "post",
+        "port": "ferryBell",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 16,
+        "phase": "pre",
+        "port": "ferryBell",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 16,
+        "phase": "post",
+        "port": "ferryBell",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 17,
+        "phase": "pre",
+        "port": "ferryBell",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 17,
+        "phase": "post",
+        "port": "ferryBell",
+        "value": 15
+      }
+    ]
+  },
+  "historyViews": {
+    "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+    "views": [
+      {
+        "gt": 0,
+        "phase": "pre",
+        "matchedTrace": true,
+        "events": [
+          {
+            "seq": 3,
+            "gt": 0,
+            "phase": "tick",
+            "samplePhase": "pre",
+            "kind": "item.initial",
+            "world": {
+              "x": -18,
+              "y": 85,
+              "z": 29
+            }
+          }
+        ],
+        "driveReadbacks": []
+      },
+      {
+        "gt": 0,
+        "phase": "post",
+        "matchedTrace": true,
+        "events": [
+          {
+            "seq": 4,
+            "gt": 0,
+            "phase": "action",
+            "kind": "drive",
+            "world": {
+              "x": -21,
+              "y": 85,
+              "z": 26
+            },
+            "port": "tugCall"
+          },
+          {
+            "seq": 5,
+            "gt": 0,
+            "phase": "action",
+            "kind": "power",
+            "world": {
+              "x": -21,
+              "y": 85,
+              "z": 27
+            },
+            "port": "tugCall"
+          }
+        ],
+        "driveReadbacks": [
+          {
+            "gt": 0,
+            "port": "tugCall",
+            "contact": 15,
+            "status": "APPLIED"
+          }
+        ]
+      },
+      {
+        "gt": 4,
+        "phase": "post",
+        "matchedTrace": true,
+        "events": [
+          {
+            "seq": 6,
+            "gt": 4,
+            "phase": "action",
+            "kind": "drive",
+            "world": {
+              "x": -15,
+              "y": 85,
+              "z": 26
+            },
+            "port": "ferryCall"
+          },
+          {
+            "seq": 7,
+            "gt": 4,
+            "phase": "action",
+            "kind": "power",
+            "world": {
+              "x": -15,
+              "y": 85,
+              "z": 27
+            },
+            "port": "ferryCall"
+          }
+        ],
+        "driveReadbacks": [
+          {
+            "gt": 4,
+            "port": "ferryCall",
+            "contact": 15,
+            "status": "APPLIED"
+          }
+        ]
+      },
+      {
+        "gt": 14,
+        "phase": "pre",
+        "matchedTrace": true,
+        "events": [
+          {
+            "seq": 18,
+            "gt": 14,
+            "phase": "tick",
+            "kind": "dispatch",
+            "world": {
+              "x": -21,
+              "y": 85,
+              "z": 31
+            }
+          },
+          {
+            "seq": 19,
+            "gt": 14,
+            "phase": "tick",
+            "kind": "repeater",
+            "world": {
+              "x": -21,
+              "y": 85,
+              "z": 31
+            }
+          },
+          {
+            "seq": 20,
+            "gt": 14,
+            "phase": "tick",
+            "kind": "power",
+            "world": {
+              "x": -21,
+              "y": 85,
+              "z": 32
+            },
+            "port": "tugBell"
+          }
+        ],
+        "driveReadbacks": []
+      },
+      {
+        "gt": 16,
+        "phase": "pre",
+        "matchedTrace": true,
+        "events": [
+          {
+            "seq": 21,
+            "gt": 16,
+            "phase": "tick",
+            "kind": "dispatch",
+            "world": {
+              "x": -15,
+              "y": 85,
+              "z": 31
+            }
+          },
+          {
+            "seq": 22,
+            "gt": 16,
+            "phase": "tick",
+            "kind": "repeater",
+            "world": {
+              "x": -15,
+              "y": 85,
+              "z": 31
+            }
+          },
+          {
+            "seq": 23,
+            "gt": 16,
+            "phase": "tick",
+            "kind": "power",
+            "world": {
+              "x": -15,
+              "y": 85,
+              "z": 32
+            },
+            "port": "ferryBell"
+          }
+        ],
+        "driveReadbacks": []
+      }
+    ]
+  },
+  "readback": {
+    "level": "L3",
+    "comparison": {
+      "reference": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "runId": "run-05b4f109-db29-4820-adb3-54117a020433",
+      "range": "complete",
+      "identical": true
+    },
+    "checkpoint": {
+      "gt": 8,
+      "phase": "pre",
+      "trial": "default",
+      "applied": true,
+      "coverage": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "bounds": [
+            -21,
+            84,
+            27,
+            -15,
+            85,
+            32
+          ],
+          "gameTime": 1907,
+          "random": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+          "chunks": [
+            {
+              "x": -2,
+              "z": 1,
+              "forced": true,
+              "ticking": true
+            },
+            {
+              "x": -2,
+              "z": 2,
+              "forced": true,
+              "ticking": true
+            },
+            {
+              "x": -1,
+              "z": 1,
+              "forced": true,
+              "ticking": true
+            },
+            {
+              "x": -1,
+              "z": 2,
+              "forced": true,
+              "ticking": true
+            }
+          ],
+          "entities": 0,
+          "inventories": 1,
+          "players": 0,
+          "blockTicks": [
+            {
+              "id": "minecraft:repeater",
+              "pos": -5772435922859,
+              "remaining": 2,
+              "priority": -3,
+              "order": 5
+            },
+            {
+              "id": "minecraft:repeater",
+              "pos": -4123168477099,
+              "remaining": 6,
+              "priority": -1,
+              "order": 4
+            }
+          ],
+          "fluidTicks": [],
+          "blockEvents": []
+        }
+      ],
+      "cursors": {
+        "pc": 4,
+        "stage": "timeline",
+        "until": 19,
+        "start": -1,
+        "eventSeq": 15,
+        "cursor": {
+          "gt": 19,
+          "seq": 7
+        },
+        "returns": {},
+        "pendingStart": {
+          "gt": 20,
+          "seq": 2
+        },
+        "driveOrder": 4,
+        "drivers": {
+          "tugCall": 15,
+          "ferryCall": 15
+        },
+        "evaluations": []
+      },
+      "parentRunId": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "cursorVerified": true
+    },
+    "tickUsage": [
+      {
+        "trial": "default",
+        "startNativeTime": 1879,
+        "nativeT0": 1899,
+        "endNativeTime": 1918,
+        "setupGt": 20,
+        "timelineGt": 19,
+        "teardownGt": 0,
+        "advancedGt": 39,
+        "complete": true
+      }
+    ],
+    "specRevision": {
+      "bySpec": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "byRestoredRun": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "reported": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "receipt": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "status": "PASS"
+    },
+    "equalRecordedBoundaries": 80,
+    "equalOrderedEvents": 23
+  },
+  "findings": [],
+  "with-history": {
+    "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "canRead": true,
+    "canCompile": true,
+    "canRetest": true,
+    "missingFiles": [],
+    "missingDependencies": [],
+    "indexedRuns": [
+      "run-7644e383-cc9f-4991-a698-bf174177025c"
+    ],
+    "unchangedInstallation": true,
+    "unchangedBlueprint": true,
+    "rebuilt": {
+      "candidateId": "candidate-8c7747ce-236b-4761-852c-b58d5fbc2220",
+      "designId": "design-5ba79802-e4b4-36ca-b565-f70603fee582",
+      "revision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+      "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac"
+    },
+    "physicalChanges": [],
+    "replay": {
+      "status": "FAIL",
+      "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+      "runId": "run-7644e383-cc9f-4991-a698-bf174177025c",
+      "candidateId": "candidate-ff8b4cb1-98a5-4b56-bb29-92aa238528bc"
+    }
+  },
+  "archivePair": {
+    "indexedRuns": [
+      "run-05b4f109-db29-4820-adb3-54117a020433",
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9"
+    ],
+    "comparison": {
+      "reference": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "runId": "run-05b4f109-db29-4820-adb3-54117a020433",
+      "range": "complete",
+      "identical": true
+    },
+    "branch": {
+      "parentRunId": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "baseSpecId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+      "at": 8,
+      "phase": "pre",
+      "mode": "L3",
+      "exploratory": false,
+      "comparison": "MATCH"
+    },
+    "replays": [
+      {
+        "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+        "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+        "runId": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+        "status": "PASS"
+      },
+      {
+        "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+        "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+        "runId": "run-05b4f109-db29-4820-adb3-54117a020433",
+        "status": "PASS"
+      }
+    ],
+    "physicalChanges": [],
+    "snapshot": "history/0/pre-8.rssp",
+    "snapshotStatus": {
+      "gt": 8,
+      "phase": "pre",
+      "saved": true,
+      "available": true
+    },
+    "snapshotBytes": 5989,
+    "sameSnapshotData": true,
+    "sameSnapshotBytes": true
+  },
+  "child-only": {
+    "requested": [
+      "run-05b4f109-db29-4820-adb3-54117a020433"
+    ],
+    "exported": [
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "run-05b4f109-db29-4820-adb3-54117a020433"
+    ],
+    "imported": [
+      "run-05b4f109-db29-4820-adb3-54117a020433",
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9"
+    ],
+    "snapshot": {
+      "gt": 8,
+      "phase": "pre",
+      "saved": true,
+      "available": false,
+      "availabilityReason": "SNAPSHOT_FILE_MISSING"
+    }
+  },
+  "parent-only": {
+    "requested": [
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9"
+    ],
+    "exported": [
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9"
+    ],
+    "imported": [
+      "run-fc6bc566-4644-47ca-8811-cca98def75d9"
+    ],
+    "snapshot": {
+      "gt": 8,
+      "phase": "pre",
+      "saved": true,
+      "available": false,
+      "availabilityReason": "SNAPSHOT_FILE_MISSING"
+    }
+  },
+  "portableRestore": {
+    "runId": "run-8e0d4f18-e42f-4d21-bca3-39a81fa92a3b",
+    "level": "L3",
+    "specId": "spec-21809072-a92a-38ce-bdbd-1401cde67571",
+    "candidateId": "candidate-2bb873db-b667-4b10-99b3-80a0612de9bc",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "planId": "plan-7a27a03e-44fe-35d2-bdf1-0ad936ef5ccf",
+    "specRevision": "rev-b92b02cd-4875-34d3-9d4a-8feb15fdb84e",
+    "status": "PASS",
+    "observedEdges": {
+      "default/tugBell/firstRise": 14,
+      "default/ferryBell/firstRise": 14
+    },
+    "snapshotInImportedProject": true,
+    "comparison": {
+      "reference": "run-fc6bc566-4644-47ca-8811-cca98def75d9",
+      "runId": "run-8e0d4f18-e42f-4d21-bca3-39a81fa92a3b",
+      "range": "complete",
+      "identical": true
+    }
+  },
+  "overall": "PASS"
+}

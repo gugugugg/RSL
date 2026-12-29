@@ -1,0 +1,152 @@
+{
+  "status": "CHECKED",
+  "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+  "parentCandidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+  "compatibility": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": [],
+    "deployment": {
+      "status": "COMPATIBLE",
+      "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+      "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "compatible": true,
+      "conflicts": [],
+      "missing": [],
+      "revalidate": [],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "missing": {
+      "read": [],
+      "compile": [
+        "SOURCE_REVISION_CHANGED rev-b6c70343-415c-3d34-8d83-8758778e40b1"
+      ],
+      "retest": [],
+      "deploy": []
+    },
+    "profileDiagnostics": [],
+    "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+    "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+    "specId": "spec-2dfa07d1-814f-3892-a40c-bf1a0495713b",
+    "canRead": true,
+    "canCompile": false,
+    "canRetest": true,
+    "canDeploy": true,
+    "revalidate": []
+  },
+  "mountMigration": {
+    "status": "MAPPED",
+    "originalRevision": "rsl-1.0-draft.2",
+    "currentRevision": "rsl-1.0-draft.2",
+    "mapping": {
+      "main": "main"
+    },
+    "missing": []
+  },
+  "staticReuse": {
+    "blockStates": true,
+    "supportGeometry": true,
+    "inventoryCounts": true,
+    "portTypes": true,
+    "designChecks": true,
+    "dependencies": {
+      "blockStates": [
+        "states",
+        "blockRules"
+      ],
+      "supportGeometry": [
+        "blockStates",
+        "cells",
+        "parts",
+        "dimensions"
+      ],
+      "inventoryCounts": [
+        "inventories",
+        "items",
+        "components"
+      ],
+      "portTypes": [
+        "ports",
+        "semanticRevision"
+      ],
+      "designChecks": [
+        "designId",
+        "physical",
+        "usedRules"
+      ]
+    }
+  },
+  "physicalReuse": {
+    "equivalent": true,
+    "differences": []
+  },
+  "evidenceReuse": {
+    "allowed": true,
+    "sameSpec": true,
+    "reasons": [],
+    "records": [
+      {
+        "runId": "run-8ba171d9-815b-4f99-82a6-b2239dee2793",
+        "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\rct2\\runs\\run-8ba171d9-815b-4f99-82a6-b2239dee2793\\report.json",
+        "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+        "specId": "spec-2dfa07d1-814f-3892-a40c-bf1a0495713b",
+        "originalStatus": "PASS",
+        "memberRunIds": [
+          "run-d50e5110-765b-48e3-aa92-30abca4948c6",
+          "run-ffa311f9-803b-4b06-a207-04af596796a3"
+        ],
+        "duplicate": false,
+        "referenceOnly": true
+      },
+      {
+        "runId": "run-8ba171d9-815b-4f99-82a6-b2239dee2793",
+        "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\rct2\\runs\\run-8ba171d9-815b-4f99-82a6-b2239dee2793\\report.json",
+        "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+        "specId": "spec-2dfa07d1-814f-3892-a40c-bf1a0495713b",
+        "originalStatus": "PASS",
+        "memberRunIds": [
+          "run-d50e5110-765b-48e3-aa92-30abca4948c6",
+          "run-ffa311f9-803b-4b06-a207-04af596796a3"
+        ],
+        "duplicate": true,
+        "referenceOnly": true
+      }
+    ],
+    "rejected": [],
+    "independentRuns": 2,
+    "independentSamples": 2,
+    "applicableSamples": 2,
+    "newIndependentSamples": 0,
+    "newRuns": 0,
+    "deploymentAuthorization": false
+  }
+}

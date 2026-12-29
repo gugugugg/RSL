@@ -1,0 +1,173 @@
+{
+  "status": "IR_OK",
+  "stage": "logic",
+  "entry": "review.field.Survey",
+  "irId": "ir-4470fd38-92d1-493e-b97b-ab1266611a41",
+  "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "instances": 3,
+  "operations": 7,
+  "networks": 4,
+  "obligations": 11,
+  "previous": {
+    "stage": "structure",
+    "irId": "ir-3340f862-17c4-46fa-a4f8-241b7c30a0c7",
+    "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-3340f862-17c4-46fa-a4f8-241b7c30a0c7",
+      "designId": "design-e4556309-106c-3e9c-b31d-012a3fda53be"
+    }
+  ],
+  "revision": "rev-486884b1-8cd8-3a3a-b0c2-46aa320b4381",
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 1
+      },
+      "face": "-Z",
+      "owner": "south",
+      "readonly": false
+    },
+    {
+      "name": "finish",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "south",
+      "readonly": false
+    }
+  ],
+  "rootJobId": "job-8d97b799-3daf-4602-926b-efaa093005a2",
+  "comparison": {
+    "stage": "logic",
+    "beforeDesignId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843",
+    "afterDesignId": "design-e4556309-106c-3e9c-b31d-012a3fda53be",
+    "changed": [
+      {
+        "key": "implementationDependency:south/review.field.Sprint/review.field.driveTicks",
+        "change": "modified",
+        "before": {
+          "kind": "fn",
+          "text": "fn driveTicks() -> Duration {\r\n    return 3rt\r\n}",
+          "source": {
+            "file": "src/survey.rsl",
+            "start": 53,
+            "end": 101,
+            "line": 4,
+            "column": 1,
+            "endLine": 6,
+            "endColumn": 2
+          }
+        },
+        "after": {
+          "kind": "fn",
+          "text": "fn driveTicks() -> Duration {\r\n    return 4rt\r\n}",
+          "source": {
+            "file": "src/survey.rsl",
+            "start": 53,
+            "end": 101,
+            "line": 4,
+            "column": 1,
+            "endLine": 6,
+            "endColumn": 2
+          }
+        }
+      }
+    ],
+    "invalidated": [
+      "implementationDependency:south/review.field.Sprint/review.field.driveTicks",
+      "implementation:south/review.field.Sprint",
+      "logic:south",
+      "check:south",
+      "layout:south",
+      "alias:start",
+      "alias:finish",
+      "check:south.rx",
+      "check:south.tx",
+      "physical:south",
+      "layout:$root",
+      "logic:$root",
+      "partition:main",
+      "physical:$root",
+      "check:start",
+      "check:finish"
+    ],
+    "causes": {
+      "implementation:south/review.field.Sprint": "implementationDependency:south/review.field.Sprint/review.field.driveTicks",
+      "logic:south": "implementation:south/review.field.Sprint",
+      "check:south": "implementation:south/review.field.Sprint",
+      "layout:south": "logic:south",
+      "alias:start": "logic:south",
+      "alias:finish": "logic:south",
+      "check:south.rx": "logic:south",
+      "check:south.tx": "logic:south",
+      "physical:south": "layout:south",
+      "layout:$root": "layout:south",
+      "logic:$root": "alias:start",
+      "partition:main": "physical:south",
+      "physical:$root": "layout:$root",
+      "check:start": "logic:$root",
+      "check:finish": "logic:$root"
+    }
+  },
+  "invalidated": [
+    "implementationDependency:south/review.field.Sprint/review.field.driveTicks",
+    "implementation:south/review.field.Sprint",
+    "logic:south",
+    "check:south",
+    "layout:south",
+    "alias:start",
+    "alias:finish",
+    "check:south.rx",
+    "check:south.tx",
+    "physical:south",
+    "layout:$root",
+    "logic:$root",
+    "partition:main",
+    "physical:$root",
+    "check:start",
+    "check:finish"
+  ],
+  "ir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\setting-logic-after.json",
+  "message": "logic · 3 个实例，7 条操作 · F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\setting-logic-after.json · 受影响 [\"implementationDependency:south/review.field.Sprint/review.field.driveTicks\",\"implementation:south/review.field.Sprint\",\"logic:south\",\"check:south\",\"layout:south\",\"alias:start\",\"alias:finish\",\"check:south.rx\",\"check:south.tx\",\"physical:south\",\"layout:$root\",\"logic:$root\",\"partition:main\",\"physical:$root\",\"check:start\",\"check:finish\"]",
+  "jobId": "job-8d97b799-3daf-4602-926b-efaa093005a2",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 10,
+    "counts": {
+      "PREPARATION": 10
+    },
+    "action": "expand  require src/survey.rsl:32:5",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999990,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\state\\jobs"
+}

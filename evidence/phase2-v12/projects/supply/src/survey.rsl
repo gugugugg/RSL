@@ -1,0 +1,15 @@
+module review.field
+
+fn stock() -> Int {
+    return 9
+}
+structure Cargo {
+    self[0, 0, 0] = block(mc.barrel, facing = "east")
+    inventory self[0, 0, 0] {
+        slot[12] = stack(mc.diamond, stock())
+    }
+}
+machine Survey {
+    place Cargo() as morning at (6, 17, -10) fixed
+    self[0, 0, 0] = mc.gold_block
+}

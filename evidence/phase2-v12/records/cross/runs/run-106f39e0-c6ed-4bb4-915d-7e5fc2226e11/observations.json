@@ -1,0 +1,954 @@
+{
+  "runId": "run-106f39e0-c6ed-4bb4-915d-7e5fc2226e11",
+  "designId": "design-abdc0af1-881f-3c34-af9f-776c7a08960e",
+  "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "specId": "spec-2dfa07d1-814f-3892-a40c-bf1a0495713b",
+  "planId": "plan-fee35365-ff4c-3cba-ade4-d5ef60973cb0",
+  "receipt": {
+    "allocation": "135566c0-48eb-4557-a399-739f854cdb29",
+    "reservedGt": 24,
+    "rootJobId": "job-42c367ea-2e31-424d-bb05-bfd56894aa30",
+    "runId": "run-106f39e0-c6ed-4bb4-915d-7e5fc2226e11",
+    "candidateId": "candidate-41166773-560d-403d-9694-757d9d6ec56b",
+    "specId": "spec-2dfa07d1-814f-3892-a40c-bf1a0495713b",
+    "groupRunId": "run-7486364f-a3f2-4058-9903-16e870b72812",
+    "member": 1,
+    "role": "dut",
+    "specRevision": "rev-b4f566e6-d633-359c-826d-42d2a136b859",
+    "planId": "plan-fee35365-ff4c-3cba-ade4-d5ef60973cb0"
+  },
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 32,
+      "y": 74,
+      "z": 96
+    }
+  },
+  "ports": {
+    "start": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 35,
+        "y": 75,
+        "z": 98
+      },
+      "drive": {
+        "x": 34,
+        "y": 75,
+        "z": 98
+      }
+    },
+    "arrival": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+X",
+      "local": {
+        "x": 6,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 38,
+        "y": 75,
+        "z": 98
+      }
+    }
+  },
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 3,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 35,
+        "y": 74,
+        "z": 98
+      },
+      "block": "minecraft:stone",
+      "owner": "gate",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 4,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 36,
+        "y": 74,
+        "z": 98
+      },
+      "block": "minecraft:stone",
+      "owner": "gate",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 5,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 37,
+        "y": 74,
+        "z": 98
+      },
+      "block": "minecraft:stone",
+      "owner": "gate",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 38,
+        "y": 74,
+        "z": 98
+      },
+      "block": "minecraft:stone",
+      "owner": "gate",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 4,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 36,
+        "y": 75,
+        "z": 98
+      },
+      "block": "minecraft:repeater",
+      "owner": "gate",
+      "actualState": "Block{minecraft:repeater}[delay=1,facing=west,locked=false,powered=false]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 5,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 37,
+        "y": 75,
+        "z": 98
+      },
+      "block": "minecraft:repeater",
+      "owner": "gate",
+      "actualState": "Block{minecraft:repeater}[delay=2,facing=west,locked=false,powered=false]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 35,
+        "y": 75,
+        "z": 98
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "gate",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=none,power=0,south=none,west=side]",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 38,
+        "y": 75,
+        "z": 98
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "gate",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=none,power=0,south=none,west=side]",
+      "canSurvive": true
+    }
+  ],
+  "initialContentsByTrial": [
+    []
+  ],
+  "spatialSamples": [],
+  "injections": [],
+  "teardown": [],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "default",
+      "gt": -12,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 2,
+          "z": 6,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 2,
+        "z": 6,
+        "volume": {
+          "min": {
+            "x": 35,
+            "y": 74,
+            "z": 98
+          },
+          "max": {
+            "x": 38,
+            "y": 75,
+            "z": 98
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 12,
+      "duration": 12,
+      "nativeT0": 366,
+      "chunks": [
+        {
+          "x": 2,
+          "z": 6,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -12,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -12,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -11,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -11,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -10,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -10,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -9,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -9,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -8,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -8,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -7,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -7,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -6,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -6,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -5,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -5,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -4,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -4,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -3,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -3,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 6,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 6,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 7,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 7,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 8,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 8,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 9,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 9,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 10,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 10,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 11,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 11,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 12,
+          "phase": "pre",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        },
+        {
+          "gt": 12,
+          "phase": "post",
+          "values": {
+            "start": 0,
+            "arrival": 0
+          },
+          "drivers": {
+            "start": 0
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "gt": -12,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 34,
+            "y": 75,
+            "z": 98
+          },
+          "block": "minecraft:air",
+          "port": "start",
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "driveReadbacks": [
+        {
+          "order": 1,
+          "requestSeq": 1,
+          "gt": -12,
+          "nativeTime": 354,
+          "phase": "action",
+          "stage": "setup",
+          "requestedPort": "start",
+          "port": "start",
+          "requested": 0,
+          "driverWorld": {
+            "x": 34,
+            "y": 75,
+            "z": 98
+          },
+          "driver": 0,
+          "contactWorld": {
+            "x": 35,
+            "y": 75,
+            "z": 98
+          },
+          "contact": 0,
+          "status": "APPLIED",
+          "effectiveGt": -12,
+          "effectiveNativeTime": 354,
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 42,
+            "column": 9,
+            "start": 1086,
+            "end": 1109,
+            "path": "Quiescent",
+            "reason": "setup",
+            "chain": [
+              "Quiescent"
+            ]
+          }
+        }
+      ],
+      "inputVersion": 1,
+      "feedback": []
+    }
+  ],
+  "advancedGt": 24,
+  "maxGt": 24,
+  "tickUsage": [
+    {
+      "trial": "default",
+      "startNativeTime": 354,
+      "nativeT0": 366,
+      "endNativeTime": 378,
+      "setupGt": 12,
+      "timelineGt": 12,
+      "teardownGt": 0,
+      "advancedGt": 24,
+      "complete": true
+    }
+  ],
+  "eventCounts": {
+    "default": 1
+  }
+}

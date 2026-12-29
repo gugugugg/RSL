@@ -1,0 +1,5 @@
+module verification.rig
+
+machine PulseRack {
+    entity sample = spawn(mc.pig, at=Point(-0.5,-1.0,-0.5), width=1.0, height=1.0)
+}

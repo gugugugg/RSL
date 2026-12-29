@@ -1,0 +1,801 @@
+{
+  "specId": "spec-a4aea49f-17cb-3e10-9c9d-95b8c4a62a1f",
+  "revision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+  "rule": {
+    "member": 0
+  },
+  "members": [
+    {
+      "role": "dut",
+      "scenario": {
+        "specId": "spec-a4aea49f-17cb-3e10-9c9d-95b8c4a62a1f",
+        "name": "demo.validation.Entity",
+        "target": "demo.validation.Rig",
+        "environment": "demo.validation.MobLab",
+        "mounts": {
+          "main": {
+            "x": 0,
+            "y": 80,
+            "z": 0
+          }
+        },
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded",
+          "difficulty": "normal",
+          "naturalSpawning": false,
+          "probes": [
+            {
+              "part": "main",
+              "pos": {
+                "x": 7,
+                "y": 1,
+                "z": 3
+              }
+            }
+          ]
+        },
+        "trials": [
+          {
+            "id": "default",
+            "warmup": 0,
+            "duration": 0,
+            "actions": [
+              {
+                "gt": 0,
+                "kind": "inject",
+                "port": "mob",
+                "data": {
+                  "kind": "entity",
+                  "part": "main",
+                  "pos": {
+                    "x": 7,
+                    "y": 1,
+                    "z": 3
+                  },
+                  "id": "minecraft:slime",
+                  "size": 1,
+                  "count": 1
+                },
+                "source": {
+                  "file": "src/validation.rsl",
+                  "line": 115,
+                  "column": 9,
+                  "start": 2964,
+                  "end": 3033,
+                  "path": "Entity",
+                  "reason": "timeline",
+                  "chain": [
+                    "Entity"
+                  ]
+                }
+              }
+            ],
+            "checks": [
+              {
+                "gt": 0,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "==",
+                  "left": {
+                    "op": "entityCount",
+                    "part": "main",
+                    "pos": {
+                      "x": 7,
+                      "y": 1,
+                      "z": 3
+                    },
+                    "entity": "minecraft:slime"
+                  },
+                  "right": {
+                    "op": "const",
+                    "value": {
+                      "type": "IntLiteral",
+                      "value": "1"
+                    }
+                  }
+                },
+                "source": {
+                  "file": "src/validation.rsl",
+                  "line": 116,
+                  "column": 9,
+                  "start": 3042,
+                  "end": 3089,
+                  "path": "Entity",
+                  "reason": "timeline",
+                  "chain": [
+                    "Entity"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "dependencies": {
+          "language": "1.0",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "compiler": "0.1.0",
+          "compilerBuild": "v1.2-stage2",
+          "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {\n    \"std\": \"rsl/std\"\n  },\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"loader\": \"fabric\",\n      \"requires\": [],\n      \"roots\": {},\n      \"sourceFiles\": [\n        \"src/build.rsl\",\n        \"src/farm.rsl\",\n        \"src/logic.rsl\",\n        \"src/logistics.rsl\",\n        \"src/portal.rsl\",\n        \"src/prelude.rsl\",\n        \"src/routing.rsl\",\n        \"src/sorting.rsl\",\n        \"src/timing.rsl\"\n      ]\n    }\n  }\n}\n",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "minecraft": "26.4.1",
+          "loader": "0.20.1",
+          "testParameters": {},
+          "testOrigins": {},
+          "testParameterDeclarations": {},
+          "demo.validation.MobLab": "environment MobLab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0, 80, 0)\n    difficulty = \"normal\"\n    naturalSpawning = false\n}",
+          "environmentParameters": {},
+          "environmentOrigins": {},
+          "environmentParameterDeclarations": {},
+          "environmentTypeArguments": [],
+          "demo.validation.Entity": "testbench Entity for Rig() in MobLab() {\n    timeline {\n        inject entity(mc.slime, size = 1) into dut.rack.shelf[2, 1, 0] as mob\n        expect entityCount(dut[7, 1, 3], mc.slime) == 1\n    }\n}",
+          "requiredDefinitions": [
+            "demo.validation.Entity",
+            "demo.validation.MobLab"
+          ],
+          "fixedParameters": {},
+          "fixedTypeArguments": [],
+          "portTypes": [
+            {
+              "name": "inA",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false
+            },
+            {
+              "name": "inB",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false
+            }
+          ],
+          "interface": [
+            "inA/Signal<Bool>/input",
+            "inB/Signal<Bool>/input"
+          ],
+          "fixedPlacements": [
+            {
+              "instance": "rack",
+              "parent": "",
+              "part": "main",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 1,
+                  "z": 0
+                }
+              },
+              "mode": "fixed",
+              "source": {
+                "file": "src/validation.rsl",
+                "start": 485,
+                "end": 532,
+                "line": 22,
+                "column": 5,
+                "endLine": 22,
+                "endColumn": 52
+              },
+              "indices": [],
+              "access": "private",
+              "readonly": false,
+              "obligation": "requirement-b36bbbb8-b8d7-3056-a0c3-728ee3934a82"
+            },
+            {
+              "instance": "rack.shelf",
+              "parent": "rack",
+              "part": "main",
+              "anchor": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": -1
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 3,
+                  "y": -1,
+                  "z": 1
+                }
+              },
+              "mode": "fixed",
+              "source": {
+                "file": "src/validation.rsl",
+                "start": 197,
+                "end": 252,
+                "line": 10,
+                "column": 5,
+                "endLine": 10,
+                "endColumn": 60
+              },
+              "indices": [],
+              "access": "private",
+              "readonly": false,
+              "obligation": "requirement-6b26ab93-127b-3354-8251-7b99249650fa"
+            }
+          ],
+          "fixedTargets": [
+            {
+              "part": "main",
+              "pos": {
+                "x": 7,
+                "y": 1,
+                "z": 3
+              },
+              "instance": "rack.shelf",
+              "local": {
+                "x": 2,
+                "y": 1,
+                "z": 0
+              }
+            },
+            {
+              "part": "main",
+              "pos": {
+                "x": 7,
+                "y": 1,
+                "z": 3
+              },
+              "local": {
+                "x": 7,
+                "y": 1,
+                "z": 3
+              }
+            }
+          ],
+          "inputPolicy": {
+            "version": 1,
+            "timebase": "T0",
+            "unit": "gt",
+            "sampling": "pre,actions,post,tick",
+            "waitPhase": "post",
+            "resume": "nextOpenAction",
+            "trials": {
+              "default": {
+                "mode": "fixed",
+                "stateWaitChecks": []
+              }
+            }
+          },
+          "contractFormat": 2,
+          "fixedMounts": {
+            "main": {
+              "part": "main",
+              "dimension": "minecraft:overworld",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          "originalContacts": {
+            "inA": {
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X"
+            },
+            "inB": {
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 3
+              },
+              "face": "-X"
+            }
+          },
+          "obligations": [
+            {
+              "path": "a",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 343,
+                "end": 391,
+                "path": "a",
+                "reason": "port",
+                "chain": [
+                  "a"
+                ]
+              },
+              "indices": [],
+              "text": "input src: Signal<Bool> at self[0, 1, 0] face -X",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "a",
+              "definition": "demo.validation.Input",
+              "id": "acceptance/requirement-14925cd2-6aa2-3372-8c2e-585e796afc4f",
+              "name": "a.src",
+              "port": "src",
+              "contactFixed": true,
+              "owner": "a",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-14925cd2-6aa2-3372-8c2e-585e796afc4f",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 20,
+                "column": 5,
+                "start": 413,
+                "end": 444,
+                "path": "",
+                "reason": "placement",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "place Input() as a at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Rig",
+              "definition": "demo.validation.Rig",
+              "id": "acceptance/requirement-29e2fbc7-0dc6-3503-9914-d3a474a6d68f",
+              "target": "a",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-29e2fbc7-0dc6-3503-9914-d3a474a6d68f",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 343,
+                "end": 391,
+                "path": "b",
+                "reason": "port",
+                "chain": [
+                  "b"
+                ]
+              },
+              "indices": [],
+              "text": "input src: Signal<Bool> at self[0, 1, 0] face -X",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "b",
+              "definition": "demo.validation.Input",
+              "id": "acceptance/requirement-2eed962e-e196-3fc1-b358-7a3de6226070",
+              "name": "b.src",
+              "port": "src",
+              "contactFixed": true,
+              "owner": "b",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-2eed962e-e196-3fc1-b358-7a3de6226070",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 21,
+                "column": 5,
+                "start": 449,
+                "end": 480,
+                "path": "",
+                "reason": "placement",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "place Input() as b at (0, 0, 3)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Rig",
+              "definition": "demo.validation.Rig",
+              "id": "acceptance/requirement-6c3b66e7-c189-37b6-a28a-6b9d5865bc2c",
+              "target": "b",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 3
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 3
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-6c3b66e7-c189-37b6-a28a-6b9d5865bc2c",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "rack",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 10,
+                "column": 5,
+                "start": 197,
+                "end": 252,
+                "path": "rack",
+                "reason": "placement",
+                "chain": [
+                  "rack"
+                ]
+              },
+              "indices": [],
+              "text": "place Shelf() as shelf at (3, 0, 0) forward -X mirror X",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "rack",
+              "definition": "demo.validation.Cabinet",
+              "id": "acceptance/requirement-6b26ab93-127b-3354-8251-7b99249650fa",
+              "target": "rack.shelf",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "forward": "-X",
+                "mirror": "X",
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 3,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": -1
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 3,
+                  "y": -1,
+                  "z": 1
+                }
+              },
+              "originalScope": "PUBLIC",
+              "originId": "requirement-6b26ab93-127b-3354-8251-7b99249650fa",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 22,
+                "column": 5,
+                "start": 485,
+                "end": 532,
+                "path": "",
+                "reason": "placement",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "place Cabinet() as rack at (6, 1, 0) forward -X",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Rig",
+              "definition": "demo.validation.Rig",
+              "id": "acceptance/requirement-b36bbbb8-b8d7-3056-a0c3-728ee3934a82",
+              "target": "rack",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "forward": "-X",
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 1,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 6,
+                  "y": 1,
+                  "z": 0
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-b36bbbb8-b8d7-3056-a0c3-728ee3934a82",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 23,
+                "column": 5,
+                "start": 537,
+                "end": 556,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose a.src as inA",
+              "policy": "strict",
+              "captures": {
+                "a": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "a"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Rig",
+              "definition": "demo.validation.Rig",
+              "id": "acceptance/requirement-50864beb-638d-3201-8278-8c085d7b5a54",
+              "name": "inA",
+              "port": "inA",
+              "contactFixed": false,
+              "target": "a.src",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-50864beb-638d-3201-8278-8c085d7b5a54",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 24,
+                "column": 5,
+                "start": 561,
+                "end": 580,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose b.src as inB",
+              "policy": "strict",
+              "captures": {
+                "b": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "b"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Rig",
+              "definition": "demo.validation.Rig",
+              "id": "acceptance/requirement-5f8488ca-2543-31a0-ad67-bc2c60797898",
+              "name": "inB",
+              "port": "inB",
+              "contactFixed": false,
+              "target": "b.src",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-5f8488ca-2543-31a0-ad67-bc2c60797898",
+              "originalStatus": "PASS"
+            }
+          ],
+          "fixedHolders": []
+        }
+      }
+    }
+  ]
+}

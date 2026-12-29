@@ -1,0 +1,695 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-33f65956-6fb8-3362-a1ed-06dd1f3bf8a5",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "candidateId": "candidate-0080c784-69c6-459e-9004-4757fcef5908",
+  "designId": "design-606c5ed9-22fc-3cd3-afa0-3f699db8b698",
+  "runId": "run-54e9741a-5967-4fb4-84a0-e85a104070b8",
+  "test": "dock.assay.Sort",
+  "runs": 1,
+  "environment": {
+    "name": "dock.assay.Wharf",
+    "mounts": {
+      "main": {
+        "x": -218,
+        "y": 94,
+        "z": 136
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "dimensions": {
+        "main": "minecraft:overworld"
+      },
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": -14,
+          "z": 8,
+          "volume": {
+            "min": {
+              "x": -218,
+              "y": 94,
+              "z": 136
+            },
+            "max": {
+              "x": -215,
+              "y": 98,
+              "z": 142
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 5,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 160,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 57,
+        "column": 9,
+        "start": 1799,
+        "end": 1850,
+        "path": "Sort",
+        "reason": "timeline",
+        "chain": [
+          "Sort"
+        ]
+      },
+      "evaluatedGt": 160,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 160,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 58,
+        "column": 9,
+        "start": 1859,
+        "end": 1911,
+        "path": "Sort",
+        "reason": "timeline",
+        "chain": [
+          "Sort"
+        ]
+      },
+      "evaluatedGt": 160,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "trial": "default",
+      "gt": 160,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 59,
+        "column": 9,
+        "start": 1920,
+        "end": 1965,
+        "path": "Sort",
+        "reason": "timeline",
+        "chain": [
+          "Sort"
+        ]
+      },
+      "evaluatedGt": 160,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    },
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@0,3,0"
+          ],
+          "intake": 3,
+          "minimum": 3,
+          "maximum": 3,
+          "firstDelivery": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "inTransit": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 45,
+      "created": 8,
+      "removed": 0,
+      "net": 8,
+      "ending": 53,
+      "states": 6,
+      "peakStates": 16,
+      "gaps": [],
+      "trial": "default",
+      "group": 3,
+      "gt": 160,
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 60,
+        "column": 9,
+        "start": 1974,
+        "end": 2020,
+        "path": "Sort",
+        "reason": "timeline",
+        "chain": [
+          "Sort"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 3,
+          "mode": "instant",
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "batch",
+                "name": "other"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "z": 0
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "3"
+              }
+            },
+            "checkIndex": 3,
+            "groupIndex": 3
+          },
+          "fromGt": 160,
+          "deadlineGt": 160,
+          "cursorSeq": -1,
+          "source": {
+            "file": "src/locker.rsl",
+            "line": 60,
+            "column": 9,
+            "start": 1974,
+            "end": 2020,
+            "path": "Sort",
+            "reason": "timeline",
+            "chain": [
+              "Sort"
+            ]
+          }
+        }
+      ],
+      "mode": "instant"
+    },
+    {
+      "status": "PASS",
+      "queries": [
+        {
+          "id": "q0",
+          "targets": [
+            "main@0,3,0"
+          ],
+          "intake": 3,
+          "minimum": 0,
+          "maximum": 0,
+          "firstDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTransit": {
+            "minimum": 5,
+            "maximum": 5
+          },
+          "lossBeforeDelivery": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "inTarget": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "unknown": 0
+        }
+      ],
+      "checks": [
+        {
+          "status": "PASS",
+          "clauses": [
+            0
+          ]
+        }
+      ],
+      "initial": 45,
+      "created": 8,
+      "removed": 0,
+      "net": 8,
+      "ending": 53,
+      "states": 6,
+      "peakStates": 16,
+      "gaps": [],
+      "trial": "default",
+      "group": 4,
+      "gt": 160,
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 61,
+        "column": 9,
+        "start": 2029,
+        "end": 2073,
+        "path": "Sort",
+        "reason": "timeline",
+        "chain": [
+          "Sort"
+        ]
+      },
+      "clauses": [
+        {
+          "check": 4,
+          "mode": "instant",
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "logistics",
+              "name": "deliveredOnce",
+              "source": {
+                "op": "batch",
+                "name": "ore"
+              },
+              "region": {
+                "part": "main",
+                "positions": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "z": 0
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "IntLiteral",
+                "value": "0"
+              }
+            },
+            "checkIndex": 4,
+            "groupIndex": 4
+          },
+          "fromGt": 160,
+          "deadlineGt": 160,
+          "cursorSeq": -1,
+          "source": {
+            "file": "src/locker.rsl",
+            "line": 61,
+            "column": 9,
+            "start": 2029,
+            "end": 2073,
+            "path": "Sort",
+            "reason": "timeline",
+            "chain": [
+              "Sort"
+            ]
+          }
+        }
+      ],
+      "mode": "instant"
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 4,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 4,
+        "column": 21,
+        "start": 80,
+        "end": 89,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 3,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8b95e9ab-fcbc-3a6e-94fe-45c6f69eb2d6",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:redstone_wall_torch",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 32,
+        "column": 27,
+        "start": 1033,
+        "end": 1055,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-8c642de3-0fa7-3fed-89a4-eaad82038dda",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:comparator",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 1
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 33,
+        "column": 27,
+        "start": 1100,
+        "end": 1113,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-bcab0e80-6521-3c0f-b80a-881263f27d58",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 2
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 34,
+        "column": 25,
+        "start": 1157,
+        "end": 1173,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 12,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-9148af86-ff54-3181-8048-b8d5277ca821",
+      "basis": "observations.json#cells"
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 5
+      },
+      "instance": "",
+      "owner": "",
+      "source": {
+        "file": "src/locker.rsl",
+        "line": 35,
+        "column": 21,
+        "start": 1194,
+        "end": 1228,
+        "path": "",
+        "reason": "assign",
+        "chain": [
+          ""
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-e9eed915-1765-3c5c-ba2e-218d0d217d55",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 322,
+      "expectedBoundaries": 322,
+      "complete": true,
+      "eventStreamComplete": false
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "profileCheck": {
+    "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:amethyst",
+      "minecraft:amethyst_shard",
+      "minecraft:attack_animation",
+      "minecraft:attribute_modifiers",
+      "minecraft:barrel",
+      "minecraft:break_sound",
+      "minecraft:comparator",
+      "minecraft:cooking_fuel",
+      "minecraft:default",
+      "minecraft:dispense_behavior",
+      "minecraft:enchantments",
+      "minecraft:entity.item.break",
+      "minecraft:hopper",
+      "minecraft:interact_animation",
+      "minecraft:item_model",
+      "minecraft:item_name",
+      "minecraft:lore",
+      "minecraft:max_stack_size",
+      "minecraft:overworld",
+      "minecraft:provides_trim_material",
+      "minecraft:quartz",
+      "minecraft:rarity",
+      "minecraft:redstone_wall_torch",
+      "minecraft:redstone_wire",
+      "minecraft:repair_cost",
+      "minecraft:repeater",
+      "minecraft:stick",
+      "minecraft:stone",
+      "minecraft:tooltip_display",
+      "minecraft:use_effects"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:comparator",
+        "minecraft:hopper",
+        "minecraft:redstone_wall_torch",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:block_entity_type": [
+        "minecraft:hopper"
+      ],
+      "minecraft:data_component_type": [
+        "minecraft:attack_animation",
+        "minecraft:attribute_modifiers",
+        "minecraft:break_sound",
+        "minecraft:cooking_fuel",
+        "minecraft:dispense_behavior",
+        "minecraft:enchantments",
+        "minecraft:interact_animation",
+        "minecraft:item_model",
+        "minecraft:item_name",
+        "minecraft:lore",
+        "minecraft:max_stack_size",
+        "minecraft:provides_trim_material",
+        "minecraft:rarity",
+        "minecraft:repair_cost",
+        "minecraft:tooltip_display",
+        "minecraft:use_effects"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ],
+      "minecraft:dispense_behavior": [
+        "minecraft:default"
+      ],
+      "minecraft:item": [
+        "minecraft:amethyst_shard",
+        "minecraft:quartz",
+        "minecraft:stick"
+      ],
+      "minecraft:sound_event": [
+        "minecraft:entity.item.break"
+      ],
+      "minecraft:trim_material": [
+        "minecraft:amethyst",
+        "minecraft:quartz"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-d634e9eb-a847-3d8d-88c7-55287fa351dc",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-54e9741a-5967-4fb4-84a0-e85a104070b8",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 366,
+        "events": 417,
+        "duration": 160,
+        "snapshots": []
+      }
+    ]
+  },
+  "rootJobId": "job-b1015a3c-3f08-4ec3-8281-440f2e98079d",
+  "specRevision": "rev-d347cbfe-b988-3bef-ba65-5537d775575c",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 182,
+  "reservedGt": 182,
+  "mapping": {},
+  "candidateRevision": "rev-d347cbfe-b988-3bef-ba65-5537d775575c"
+}

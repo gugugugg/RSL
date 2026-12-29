@@ -1,0 +1,590 @@
+[
+  {
+    "seq": 1,
+    "attempt": 1,
+    "kind": "state",
+    "timeEpochMs": 1798511733672,
+    "data": {
+      "status": "QUEUED"
+    }
+  },
+  {
+    "seq": 2,
+    "attempt": 1,
+    "kind": "request",
+    "timeEpochMs": 1798511733672,
+    "data": {
+      "operation": "assistant_route_repair",
+      "used": 0,
+      "allocated": 0,
+      "remaining": 5000000,
+      "meteringVersion": "rsl-work-1.2.1"
+    }
+  },
+  {
+    "seq": 3,
+    "attempt": 1,
+    "kind": "state",
+    "timeEpochMs": 1798511733688,
+    "data": {
+      "status": "RUNNING"
+    }
+  },
+  {
+    "seq": 4,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511734794,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 1024,
+        "counts": {
+          "EXPANSION": 794,
+          "PREPARATION": 35,
+          "REGION": 145,
+          "PLACEMENT": 50
+        },
+        "action": "write main/27,1,14",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4998976,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511734824,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 2048,
+        "counts": {
+          "EXPANSION": 794,
+          "PREPARATION": 35,
+          "REGION": 1169,
+          "PLACEMENT": 50
+        },
+        "action": "write main/25,4,34",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4997952,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511734875,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 3072,
+        "counts": {
+          "EXPANSION": 794,
+          "PREPARATION": 35,
+          "REGION": 2193,
+          "PLACEMENT": 50
+        },
+        "action": "write main/13,3,31",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4996928,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511734971,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 4980,
+        "counts": {
+          "EXPANSION": 794,
+          "PREPARATION": 35,
+          "REGION": 2734,
+          "PLACEMENT": 50,
+          "PHYSICAL": 1367
+        },
+        "action": "materialize demo.crossbar.Array16",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4995020,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511735303,
+    "data": {
+      "event": "allocated",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 4980,
+        "counts": {
+          "EXPANSION": 794,
+          "PREPARATION": 35,
+          "REGION": 2734,
+          "PLACEMENT": 50,
+          "PHYSICAL": 1367
+        },
+        "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003",
+        "cancelled": false,
+        "allocated": 576,
+        "remaining": 4994444,
+        "reservations": {
+          "3dad4fab-0f9e-437f-9d47-c91d17ea2d49": {
+            "id": "3dad4fab-0f9e-437f-9d47-c91d17ea2d49",
+            "kind": "SIMULATION",
+            "amount": 576,
+            "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003"
+          }
+        },
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "allocation": {
+        "id": "3dad4fab-0f9e-437f-9d47-c91d17ea2d49",
+        "kind": "SIMULATION",
+        "amount": 576,
+        "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003"
+      }
+    }
+  },
+  {
+    "seq": 9,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511735323,
+    "data": {
+      "stage": "reproduce",
+      "candidateId": "candidate-aa7b0198-3dca-490e-9ee3-8e43ab0a5119",
+      "runId": "run-46067b85-5d0e-4f90-80f2-4ffaaaada003",
+      "specId": "spec-3d03fcca-b004-31d3-bde8-551f57837a97",
+      "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\crossbar\\out\\assistant\\route-repair\\task-1b6bdf32-6fb0-42dd-92a9-6e25d0e37847\\run-46067b85-5d0e-4f90-80f2-4ffaaaada003\\summary.json",
+      "priorWork": 4980,
+      "allocationId": "3dad4fab-0f9e-437f-9d47-c91d17ea2d49"
+    }
+  },
+  {
+    "seq": 10,
+    "attempt": 1,
+    "kind": "progress",
+    "timeEpochMs": 1798511736523,
+    "data": {
+      "event": "settled",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 4980,
+        "counts": {
+          "SIMULATION": 0,
+          "PREPARATION": 35,
+          "EXPANSION": 794,
+          "REGION": 2734,
+          "PLACEMENT": 50,
+          "PHYSICAL": 1367
+        },
+        "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4995020,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "allocation": {
+        "id": "3dad4fab-0f9e-437f-9d47-c91d17ea2d49",
+        "kind": "SIMULATION",
+        "amount": 576,
+        "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003"
+      },
+      "actual": 0
+    }
+  },
+  {
+    "seq": 11,
+    "attempt": 1,
+    "kind": "balance",
+    "timeEpochMs": 1798511736535,
+    "data": {
+      "used": 4980,
+      "allocated": 0,
+      "remaining": 4995020,
+      "action": "route run-46067b85-5d0e-4f90-80f2-4ffaaaada003",
+      "reason": "ENGINE_FAILED run-46067b85-5d0e-4f90-80f2-4ffaaaada003"
+    }
+  },
+  {
+    "seq": 12,
+    "attempt": 1,
+    "kind": "state",
+    "timeEpochMs": 1798511736535,
+    "data": {
+      "status": "SUCCEEDED"
+    }
+  },
+  {
+    "seq": 13,
+    "attempt": 2,
+    "kind": "state",
+    "timeEpochMs": 1798511736763,
+    "data": {
+      "status": "QUEUED"
+    }
+  },
+  {
+    "seq": 14,
+    "attempt": 2,
+    "kind": "request",
+    "timeEpochMs": 1798511736763,
+    "data": {
+      "operation": "assistant_route_repair",
+      "used": 4980,
+      "allocated": 0,
+      "remaining": 4995020,
+      "meteringVersion": "rsl-work-1.2.1"
+    }
+  },
+  {
+    "seq": 15,
+    "attempt": 2,
+    "kind": "state",
+    "timeEpochMs": 1798511736773,
+    "data": {
+      "status": "RUNNING"
+    }
+  },
+  {
+    "seq": 16,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737107,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 6004,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 2879,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 1367,
+          "PLACEMENT": 100
+        },
+        "action": "write main/27,1,14",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4993996,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 17,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737135,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 7028,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 3903,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 1367,
+          "PLACEMENT": 100
+        },
+        "action": "write main/25,4,34",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4992972,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 18,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737159,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 8052,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 4927,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 1367,
+          "PLACEMENT": 100
+        },
+        "action": "write main/13,3,31",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4991948,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 19,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737198,
+    "data": {
+      "event": "work",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 9960,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 5468,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 2734,
+          "PLACEMENT": 100
+        },
+        "action": "materialize demo.crossbar.Array16",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4990040,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  {
+    "seq": 20,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737384,
+    "data": {
+      "event": "allocated",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 9960,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 5468,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 2734,
+          "PLACEMENT": 100
+        },
+        "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275",
+        "cancelled": false,
+        "allocated": 576,
+        "remaining": 4989464,
+        "reservations": {
+          "f2a14543-f124-41a7-b869-7f55fd3654a5": {
+            "id": "f2a14543-f124-41a7-b869-7f55fd3654a5",
+            "kind": "SIMULATION",
+            "amount": 576,
+            "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275"
+          }
+        },
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "allocation": {
+        "id": "f2a14543-f124-41a7-b869-7f55fd3654a5",
+        "kind": "SIMULATION",
+        "amount": 576,
+        "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275"
+      }
+    }
+  },
+  {
+    "seq": 21,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511737397,
+    "data": {
+      "stage": "reproduce",
+      "candidateId": "candidate-aa7b0198-3dca-490e-9ee3-8e43ab0a5119",
+      "runId": "run-0350b4af-9ca7-441a-bb09-e2e3517f9275",
+      "specId": "spec-3d03fcca-b004-31d3-bde8-551f57837a97",
+      "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\crossbar\\out\\assistant\\route-repair\\task-94a47906-5a47-4966-9e5b-a2200982b9c9\\run-0350b4af-9ca7-441a-bb09-e2e3517f9275\\summary.json",
+      "priorWork": 9960,
+      "allocationId": "f2a14543-f124-41a7-b869-7f55fd3654a5"
+    }
+  },
+  {
+    "seq": 22,
+    "attempt": 2,
+    "kind": "progress",
+    "timeEpochMs": 1798511738635,
+    "data": {
+      "event": "settled",
+      "progress": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 576,
+          "modelUnits": 0
+        },
+        "used": 9960,
+        "counts": {
+          "PREPARATION": 70,
+          "REGION": 5468,
+          "SIMULATION": 0,
+          "EXPANSION": 1588,
+          "PHYSICAL": 2734,
+          "PLACEMENT": 100
+        },
+        "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4990040,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "allocation": {
+        "id": "f2a14543-f124-41a7-b869-7f55fd3654a5",
+        "kind": "SIMULATION",
+        "amount": 576,
+        "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275"
+      },
+      "actual": 0
+    }
+  },
+  {
+    "seq": 23,
+    "attempt": 2,
+    "kind": "balance",
+    "timeEpochMs": 1798511738653,
+    "data": {
+      "used": 9960,
+      "allocated": 0,
+      "remaining": 4990040,
+      "action": "route run-0350b4af-9ca7-441a-bb09-e2e3517f9275",
+      "reason": "ENGINE_FAILED run-0350b4af-9ca7-441a-bb09-e2e3517f9275"
+    }
+  },
+  {
+    "seq": 24,
+    "attempt": 2,
+    "kind": "state",
+    "timeEpochMs": 1798511738653,
+    "data": {
+      "status": "SUCCEEDED"
+    }
+  }
+]

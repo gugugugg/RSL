@@ -1,0 +1,70 @@
+{
+  "placementId": "c3dec18d-5eca-41ef-b26d-3dd399fb3d9f",
+  "worldAir": true,
+  "pistonDrops": 1,
+  "pickaxeDamage": 1,
+  "miningTicks": 38,
+  "receipt": {
+    "sequence": 2,
+    "intent": {
+      "placementId": "c3dec18d-5eca-41ef-b26d-3dd399fb3d9f",
+      "planRevision": 1,
+      "step": 1,
+      "actor": "672c8ee4-6c47-44ca-b91d-1c3e49c84c5f",
+      "mode": "survival",
+      "action": "UNDO",
+      "location": "minecraft:overworld@105,120,98",
+      "before": {
+        "id": "minecraft:piston",
+        "state": {
+          "facing": "north"
+        }
+      },
+      "expected": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "inventory": {
+        "slot": 0,
+        "supply": false,
+        "hand": 0,
+        "stack": {
+          "id": "minecraft:iron_pickaxe",
+          "count": 1
+        },
+        "held": {
+          "id": "minecraft:iron_pickaxe",
+          "count": 1
+        }
+      },
+      "expectedInventory": {
+        "observeToolAfterMining": true
+      }
+    },
+    "actual": {
+      "id": "minecraft:air",
+      "state": {}
+    },
+    "inventory": {
+      "slot": 0,
+      "supply": false,
+      "hand": 0,
+      "stack": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1,
+        "components": {
+          "minecraft:damage": 1
+        }
+      },
+      "held": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1,
+        "components": {
+          "minecraft:damage": 1
+        }
+      }
+    },
+    "decision": "SKIP",
+    "note": "SURVIVAL_MINING"
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "runId": "run-72945287-8b65-44a2-b1ee-6dc42a9faee0",
+  "designId": "design-91c197ef-a1cb-3738-8e80-b88ce4fbf793",
+  "candidateId": "candidate-451304e1-8ee9-4119-b5ff-2ef63ee60f71",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "profileCheck": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:redstone_wire",
+      "minecraft:stone"
+    ],
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": []
+  },
+  "specId": "spec-e874b098-9830-3d53-ba7a-c90ce02bc4cd",
+  "planId": "plan-8fd41271-7fff-341b-920a-b19ed42fd6c1",
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "ports": {
+    "inA": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 0
+      },
+      "drive": {
+        "x": -1,
+        "y": 81,
+        "z": 0
+      }
+    },
+    "inB": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-X",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 3
+      },
+      "drive": {
+        "x": -1,
+        "y": 81,
+        "z": 3
+      }
+    }
+  },
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "owner": "a",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "b",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 5,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 5,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 7,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 7,
+        "y": 80,
+        "z": 3
+      },
+      "block": "minecraft:stone",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 6,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 3
+      },
+      "block": "minecraft:barrel",
+      "owner": "rack.shelf",
+      "actualState": "Block{minecraft:barrel}[facing=east,open=false]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "a",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=side,power=0,south=side,west=side]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 3
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "b",
+      "actualState": "Block{minecraft:redstone_wire}[east=side,north=side,power=0,south=side,west=side]"
+    }
+  ],
+  "initialContentsByTrial": [
+    []
+  ],
+  "spatialSamples": [],
+  "injections": [],
+  "teardown": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "nativeTime": 3634,
+      "action": {
+        "gt": 0,
+        "kind": "drive",
+        "port": "inB",
+        "data": {
+          "value": 0
+        },
+        "source": {
+          "file": "src/validation.rsl",
+          "line": 77,
+          "column": 9,
+          "start": 2132,
+          "end": 2153,
+          "path": "Ordered",
+          "reason": "teardown",
+          "chain": [
+            "Ordered"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "default",
+      "gt": 1,
+      "nativeTime": 3635,
+      "complete": true
+    }
+  ],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "default",
+      "gt": -2,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": 0,
+            "y": 80,
+            "z": 0
+          },
+          "max": {
+            "x": 7,
+            "y": 81,
+            "z": 3
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 2,
+      "duration": 1,
+      "nativeT0": 3633,
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -2,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "inB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "inB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "inB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "inB": 15
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 15
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "gt": -2,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": -1,
+            "y": 81,
+            "z": 0
+          },
+          "block": "minecraft:air",
+          "port": "inA",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 2,
+          "gt": -2,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": -1,
+            "y": 81,
+            "z": 3
+          },
+          "block": "minecraft:air",
+          "port": "inB",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": -1,
+            "y": 81,
+            "z": 0
+          },
+          "block": "minecraft:redstone_block",
+          "port": "inA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 4,
+          "gt": 0,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 0,
+            "y": 81,
+            "z": 0
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "inA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 5,
+          "gt": 0,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": -1,
+            "y": 81,
+            "z": 3
+          },
+          "block": "minecraft:redstone_block",
+          "port": "inB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 6,
+          "gt": 0,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 0,
+            "y": 81,
+            "z": 3
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "inB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 7,
+          "gt": 1,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": -1,
+            "y": 81,
+            "z": 0
+          },
+          "block": "minecraft:air",
+          "port": "inA",
+          "before": 15,
+          "after": 0
+        },
+        {
+          "seq": 8,
+          "gt": 1,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 0,
+            "y": 81,
+            "z": 0
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "inA",
+          "before": 15,
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "eventCounts": {
+    "default": 8
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "distribution": {
+    "build": "v1.2-stage8",
+    "version": "0.1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "minecraft": "26.4.1"
+  },
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "runs": {
+    "freight": {
+      "runId": "run-4780841d-7c0c-4592-bbd7-a8867f9972cd",
+      "candidateId": "candidate-a982a6ce-24ea-456e-ae1b-f50ff5e4c874",
+      "specId": "spec-64113b20-50c9-3613-b3dc-8c188ccb597c",
+      "status": "PASS",
+      "checks": 6
+    },
+    "grid": {
+      "runId": "run-400a18aa-e459-4969-8072-b178c06bd442",
+      "candidateId": "candidate-8296f1a1-1270-42a6-95bd-ea1a8fff8339",
+      "specId": "spec-e900abbc-0fcb-339d-8266-092528e33909",
+      "status": "PASS",
+      "checks": 6
+    },
+    "reopen": {
+      "runId": "run-c5f3c747-24a2-4f95-97cc-b422235d5ad6",
+      "candidateId": "candidate-059df9b7-cd5b-4311-a603-5a4c4f55ddd6",
+      "specId": "spec-c7fbf46f-6576-3a19-8b2e-4a9a0d086ba4",
+      "status": "PASS",
+      "checks": 16
+    },
+    "world": {
+      "runId": "run-bd3b5005-ca68-41bc-bc07-964b3fcc5054",
+      "candidateId": "candidate-604a1337-5de8-470a-801e-a83042c39b2e",
+      "specId": "spec-705a7e80-1277-3df8-b0a9-e6ed2c3751a6",
+      "status": "PASS",
+      "checks": 4
+    },
+    "moved": {
+      "runId": "run-3bf82788-6fd6-4cea-b253-a70a1a0d6b61",
+      "candidateId": "candidate-43077647-2ce9-4f5c-bc5e-260320ff92d7",
+      "specId": "spec-e2b3889b-bba5-356e-8045-1382d54d4913",
+      "status": "PASS",
+      "checks": 1
+    },
+    "worldops": {
+      "runId": "run-6821bc23-e07f-4d8a-9c83-2e0521a814e5",
+      "candidateId": "candidate-85c00061-f63f-4dac-8140-c718c0854bc8",
+      "specId": "spec-5f6e5415-4b3d-39b8-b49e-b0ca726b415b",
+      "status": "PASS",
+      "checks": 4
+    },
+    "reject": {
+      "runId": "run-41a75da0-0732-4d0c-9737-0f8f7993f75c",
+      "candidateId": "candidate-47988b90-006a-4898-b213-aec68d3538a4",
+      "specId": "spec-81e967f9-707b-3574-983a-054f75003c90",
+      "status": "ERROR",
+      "checks": 0,
+      "code": "SITE_FAIL",
+      "responsibility": "environment",
+      "site": "FAIL"
+    }
+  },
+  "unchangedDesign": "design-c15c01c2-3481-346e-aa66-1e894d18701e",
+  "mounts": {
+    "world": {
+      "part": "main",
+      "local": {
+        "x": -1,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": -33,
+        "y": 74,
+        "z": 19
+      },
+      "block": "minecraft:stone",
+      "owner": "foot",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    "moved": {
+      "part": "main",
+      "local": {
+        "x": -1,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": -12,
+        "y": 74,
+        "z": 19
+      },
+      "block": "minecraft:stone",
+      "owner": "foot",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    }
+  }
+}

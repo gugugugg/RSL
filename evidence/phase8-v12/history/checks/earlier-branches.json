@@ -1,0 +1,76 @@
+[
+  {
+    "runId": "run-24010291-1847-41a4-a5c1-3c03c33618b5",
+    "status": "HISTORICAL",
+    "recordedStatus": "ERROR",
+    "branch": {
+      "mode": "batch",
+      "baseSpecId": "spec-3eebd0ef-9428-3e48-accc-9481ee19d99a",
+      "case": {
+        "trial": "default",
+        "inputs": [
+          {
+            "gt": 0,
+            "port": "inB",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "runId": "run-4618e67b-19a0-46ea-89cd-3f82906202f9",
+    "status": "HISTORICAL",
+    "recordedStatus": "PASS",
+    "branch": {
+      "mode": "batch",
+      "baseSpecId": "spec-3eebd0ef-9428-3e48-accc-9481ee19d99a",
+      "case": {
+        "trial": "default"
+      }
+    }
+  },
+  {
+    "runId": "run-900a205f-36c8-4bff-a9ea-12b84a8f4b21",
+    "status": "HISTORICAL",
+    "recordedStatus": "PASS",
+    "branch": {
+      "mode": "batch",
+      "baseSpecId": "spec-c3b7b58a-37b4-377d-89d6-93a01a276aef",
+      "case": {
+        "trial": "default"
+      }
+    }
+  },
+  {
+    "runId": "run-9ec04407-8d86-45af-a0ca-0f7a927e7be8",
+    "status": "HISTORICAL",
+    "recordedStatus": "PASS",
+    "branch": {
+      "mode": "batch",
+      "baseSpecId": "spec-886b7290-a29c-3bcc-9837-57ba0126390f",
+      "case": {
+        "trial": "case-2"
+      }
+    }
+  },
+  {
+    "runId": "run-fa9f3b4d-4859-415a-8b8c-f5148c39f0cf",
+    "status": "HISTORICAL",
+    "recordedStatus": "ERROR",
+    "branch": {
+      "parentRunId": "run-4618e67b-19a0-46ea-89cd-3f82906202f9",
+      "baseSpecId": "diagnostic-3965e64d-9b96-4058-a068-a6eddefc625f",
+      "at": 4,
+      "phase": "pre",
+      "inputs": [
+        {
+          "port": "inA",
+          "value": false
+        }
+      ],
+      "mode": "L2",
+      "comparison": "MATCH"
+    }
+  }
+]

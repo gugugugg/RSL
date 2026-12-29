@@ -1,0 +1,63 @@
+{
+  "designId": "design-bd95b98d-4ff1-3184-a172-f0490e1b200f",
+  "ports": [
+    {
+      "name": "src",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "left"
+    },
+    {
+      "name": "dst",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "right"
+    }
+  ],
+  "networks": [
+    {
+      "port": {
+        "name": "src",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-X",
+        "owner": "left"
+      }
+    },
+    {
+      "port": {
+        "name": "dst",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 7,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "owner": "right"
+      }
+    }
+  ]
+}

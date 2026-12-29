@@ -1,0 +1,1696 @@
+{
+  "minecraft": "26.4.1",
+  "server": "net.minecraft.gametest.framework.GameTestServer",
+  "serverModCheck": "Probably not. Server jar signature and brand is untouched",
+  "published": false,
+  "packs": [
+    "vanilla",
+    "file/fixture",
+    "minecart_improvements",
+    "redstone_experiments",
+    "trade_rebalance"
+  ],
+  "enabledFeatures": [
+    "minecraft:trade_rebalance",
+    "minecraft:vanilla"
+  ],
+  "redstoneExperiments": false,
+  "classpath": [
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\logic-dev\\test",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\server.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\authlib-13.0.85.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\azure-json-1.4.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\brigadier-1.3.11.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-codec-1.23.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-io-2.22.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\commons-lang3-3.22.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\datafixerupper-11.0.22.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\failureaccess-1.0.3.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\fastutil-8.5.19.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\gson-2.15.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\guava-33.8.0-jre.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jna-5.19.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jna-platform-5.19.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\joml-1.10.9.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jopt-simple-5.0.4.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jspecify-1.0.1.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\jtracy-1.14.42.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-api-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-core-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\log4j-slf4j2-impl-2.26.0.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\logging-1.7.12.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\lz4-java-1.12.1-mojang.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\msal4j-1.24.1.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-buffer-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-base-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-compression-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-codec-http-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-common-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-handler-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-resolver-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-classes-epoll-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-classes-kqueue-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\netty-transport-native-unix-common-4.2.19.Final.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\oshi-common-7.7.2.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\oshi-core-ffm-7.7.2.jar",
+    "F:\\Projects\\ChatGPT\\红石语言\\.lab\\vanilla-dev\\run-20261228-040204-938\\lib\\slf4j-api-2.0.20.jar"
+  ],
+  "interaction": "offline ServerPlayer, EmbeddedChannel, ServerboundUseItemOnPacket",
+  "circuit": {
+    "name": "Pair",
+    "designId": "design-151ad5d2-5006-3e97-a0c3-748d92324cd1",
+    "candidateId": "candidate-b0cb7887-4f6c-472a-aa11-eaed61c871cd"
+  },
+  "portPositions": {
+    "a": {
+      "x": 1025,
+      "y": 130,
+      "z": 1028
+    },
+    "p": {
+      "x": 1028,
+      "y": 129,
+      "z": 1028
+    },
+    "b": {
+      "x": 1043,
+      "y": 130,
+      "z": 1028
+    },
+    "q": {
+      "x": 1040,
+      "y": 129,
+      "z": 1028
+    },
+    "p.direct": {
+      "x": 1028,
+      "y": 129,
+      "z": 1028
+    },
+    "p.above": {
+      "x": 1028,
+      "y": 129,
+      "z": 1028
+    },
+    "p.head": {
+      "x": 1028,
+      "y": 129,
+      "z": 1028
+    },
+    "q.direct": {
+      "x": 1040,
+      "y": 129,
+      "z": 1028
+    },
+    "q.above": {
+      "x": 1040,
+      "y": 129,
+      "z": 1028
+    },
+    "q.head": {
+      "x": 1040,
+      "y": 129,
+      "z": 1028
+    }
+  },
+  "leverPositions": {
+    "a": {
+      "x": 1024,
+      "y": 130,
+      "z": 1028
+    },
+    "b": {
+      "x": 1044,
+      "y": 130,
+      "z": 1028
+    }
+  },
+  "origin": {
+    "x": 1028,
+    "y": 128,
+    "z": 1028
+  },
+  "machineCells": 14,
+  "totalWithFixtures": 20,
+  "playerMode": "SURVIVAL",
+  "result": "PASS",
+  "checks": 54,
+  "clicks": 8,
+  "snapshots": [
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 5,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 6,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 7,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 8,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 9,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 10,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 17,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 18,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 19,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 20,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 21,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 22,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 29,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 30,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 31,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 32,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 33,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 34,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 41,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 42,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 43,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 44,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 45,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 46,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 53,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 54,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 55,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 56,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 57,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 58,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 65,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 66,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 67,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 68,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 69,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      },
+      "gt": 70,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 1,
+        "p": 0,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 1,
+        "p.head": 0,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 77,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 78,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 79,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 80,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 81,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      },
+      "gt": 82,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 1,
+        "p": 1,
+        "q": 1,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 1,
+        "p.head": 1,
+        "q.head": 1
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 89,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 90,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 91,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 92,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 93,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      },
+      "gt": 94,
+      "pass": true,
+      "expected": {
+        "a": 1,
+        "b": 0,
+        "p": 1,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 1,
+        "q.above": 0,
+        "p.head": 1,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 101,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 102,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 103,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 104,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 105,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    },
+    {
+      "actual": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      },
+      "gt": 106,
+      "pass": true,
+      "expected": {
+        "a": 0,
+        "b": 0,
+        "p": 0,
+        "q": 0,
+        "p.direct": 0,
+        "q.direct": 0,
+        "p.above": 0,
+        "q.above": 0,
+        "p.head": 0,
+        "q.head": 0
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "present": true,
+      "entities": true,
+      "sameObject": true,
+      "objectId": 1929162750,
+      "ticking": true,
+      "z": 64,
+      "gameTime": 5169,
+      "stage": "installed",
+      "forced": true,
+      "x": 64
+    },
+    {
+      "present": true,
+      "entities": true,
+      "sameObject": true,
+      "objectId": 1396472388,
+      "ticking": true,
+      "z": 64,
+      "gameTime": 5169,
+      "stage": "installed",
+      "forced": true,
+      "x": 65
+    },
+    {
+      "present": true,
+      "entities": true,
+      "sameObject": true,
+      "objectId": 557591201,
+      "ticking": true,
+      "z": 64,
+      "gameTime": 5169,
+      "stage": "installed",
+      "forced": true,
+      "x": 63
+    }
+  ]
+}

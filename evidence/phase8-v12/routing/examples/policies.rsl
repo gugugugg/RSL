@@ -1,0 +1,74 @@
+module test.berth
+
+component Pier {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    output a: Signal<Bool> at self[0,1,0] face +X
+}
+component Ferry {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input b: Signal<Bool> at self[0,1,0] face -X
+}
+machine Anchor {
+    place Pier() as dockside at (3,0,7) up +Y forward +Z
+    place Ferry() as boat relative to dockside at (4,0,0) up +Y forward +Z
+    expose dockside.a as send
+    expose boat.b as read
+}
+component Mixer {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = block(mc.comparator, facing="west")
+    output a: Signal<Power> at self[0,1,0] face +X
+}
+component Dial {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input b: Signal<Power> at self[0,1,0] face -X
+}
+machine Pair {
+    place Mixer() as dockside at (3,0,7) fixed
+    place Dial() as boat dock b to dockside.a
+    expose dockside.a as send
+    expose boat.b as read
+}
+machine Canal {
+    size = Size(8,3,3)
+    origin = Pos(0,0,1)
+    place Pier() as bank at (0,0,0) fixed
+    place Ferry() as buoy at (7,0,0) fixed
+    reserve self[3,0..=2,0]
+    connect bank.a -> buoy.b auto
+}
+structure Crate {
+    self[0..=2,0,0] = mc.stone
+}
+machine Limits {
+    place Crate() as crate at (0,0,0) fixed
+    var bound = 4
+    for i in 0..<2 {
+        bound = 3 - i
+        require volume() <= bound
+    }
+    bound = 99
+}
+machine Tally {
+    self[0..=2,0,0] = mc.stone
+    prefer weighted {
+        minimize volume() weight 2 scale 10
+        minimize materials() weight 1 scale 4
+    }
+}
+machine Ring {
+    self[0,0,0] = mc.glass
+    place Crate() as crate auto
+}
+machine Tradeoffs {
+    place Pier() as bank at (0,0,0) fixed
+    place Ferry() as buoy at (5,0,0) flexible within box((5,0,0),(9,0,0)) allow rotations [0]
+    connect bank.a -> buoy.b auto
+    prefer pareto {
+        minimize materials()
+        maximize volume()
+    }
+}

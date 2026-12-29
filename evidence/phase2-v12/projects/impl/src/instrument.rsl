@@ -1,0 +1,6 @@
+module review.probes
+pub component Osc(tune: Duration = 2rt) {
+    input rx: Signal<Bool> at self[0, 1, 0] face -X
+    output tx: Signal<Bool> at self[2, 1, 0] face +X
+    require latency(rx, tx, from = rising, to = rising) <= 13gt
+}

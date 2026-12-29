@@ -1,0 +1,339 @@
+{
+  "runId": "run-91ac7b87-c3b6-4151-a167-1d97d953cd74",
+  "designId": "design-676288de-6b95-3180-b71d-2b45f1e32c1d",
+  "candidateId": "candidate-4a1bda52-cbae-4d11-ab5f-d42d98b1f90b",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "specId": "spec-6235dc98-066b-3311-808c-c4da2ea30ef7",
+  "planId": "plan-2efedc88-6418-3167-a4a1-24276ff76895",
+  "receipt": {
+    "allocation": "74c3e882-772d-4fe3-9b73-7934b5d15dcd",
+    "reservedGt": 0,
+    "rootJobId": "job-d22fafca-9c41-4325-ab54-184bb7da8bf2",
+    "runId": "run-91ac7b87-c3b6-4151-a167-1d97d953cd74",
+    "candidateId": "candidate-4a1bda52-cbae-4d11-ab5f-d42d98b1f90b",
+    "specId": "spec-6235dc98-066b-3311-808c-c4da2ea30ef7",
+    "member": 0,
+    "role": "dut",
+    "specRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+    "planId": "plan-2efedc88-6418-3167-a4a1-24276ff76895"
+  },
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "ports": {},
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": -1,
+        "y": 79,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "owner": "",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 79,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "owner": "",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 1,
+        "y": 79,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "owner": "",
+      "actualState": "Block{minecraft:stone}",
+      "canSurvive": true
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "block": "minecraft:barrel",
+      "owner": "",
+      "actualState": "Block{minecraft:barrel}[facing=east,open=false]",
+      "canSurvive": true
+    }
+  ],
+  "initialContentsByTrial": [
+    []
+  ],
+  "spatialSamples": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "pre",
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "loaded": true,
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east",
+        "open": "false"
+      },
+      "quantity": 0,
+      "stacks": [],
+      "entityCounts": {}
+    }
+  ],
+  "injections": [],
+  "teardown": [],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": -1,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": -1,
+            "y": 79,
+            "z": 0
+          },
+          "max": {
+            "x": -1,
+            "y": 80,
+            "z": 0
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      },
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": 0,
+            "y": 79,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 80,
+            "z": 0
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 0,
+      "duration": 0,
+      "nativeT0": 3566,
+      "chunks": [
+        {
+          "x": -1,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {},
+          "drivers": {}
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {},
+          "drivers": {}
+        }
+      ],
+      "events": [],
+      "driveReadbacks": [],
+      "inputVersion": 1,
+      "feedback": []
+    }
+  ],
+  "advancedGt": 0,
+  "maxGt": 0,
+  "tickUsage": [
+    {
+      "trial": "default",
+      "startNativeTime": 3566,
+      "nativeT0": 3566,
+      "endNativeTime": 3566,
+      "setupGt": 0,
+      "timelineGt": 0,
+      "teardownGt": 0,
+      "advancedGt": 0,
+      "complete": true
+    }
+  ],
+  "eventCounts": {
+    "default": 0
+  }
+}

@@ -1,0 +1,110 @@
+module lab.transport
+
+component Buffer(lag: Duration = 1rt) {
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = lag)
+    self[2,1,0] = mc.redstone_wire
+    input inp: Signal<Bool> at self[0,1,0] face -X
+    output out: Signal<Bool> at self[2,1,0] face +X
+    contract = transfer(inp, out, path=combinational, relation=identity, delay=lag)
+}
+
+machine Chain {
+    place Buffer() as emitter at (-9,0,0)
+    place Buffer() as detector at (12,0,0)
+    connect emitter.out -> detector.inp using Amplify(lag=2rt)
+    expose emitter.inp as start
+    expose detector.out as finish
+}
+
+machine PlainChain {
+    place Buffer() as emitter at (-9,0,0)
+    place Buffer() as detector at (12,0,0)
+    connect emitter.out -> detector.inp auto
+    expose emitter.inp as start
+    expose detector.out as finish
+}
+
+testbench Direct for PlainChain() in Chamber() {
+    setup {
+        drive dut.start = false
+        wait 20gt
+    }
+    timeline {
+        drive dut.start = true
+        wait 30gt
+        expect dut.start.value && dut.finish.value
+        drive dut.start = false
+        wait 34gt
+        expect !dut.start.value && !dut.finish.value
+    }
+}
+
+environment Chamber {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0,90,0)
+}
+
+testbench External for Chain() in Chamber() {
+    setup {
+        drive dut.start = false
+        wait 20gt
+    }
+    timeline {
+        drive dut.start = true
+        wait 30gt
+        expect dut.start.value && dut.finish.value
+        drive dut.start = false
+        wait 34gt
+        expect !dut.start.value && !dut.finish.value
+    }
+}
+
+component Limit(level: PositiveInt = 8) {
+    let distance = 16-level
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = block(mc.comparator,facing="west")
+    self[2,1,0] = mc.redstone_wire
+    self[1,0,1..=distance] = mc.stone
+    self[1,1,1..=distance] = mc.redstone_wire
+    self[1,1,distance+1] = mc.redstone_block
+    input strength: Signal<Power> at self[0,1,0] face -X
+    output above: Signal<Bool> at self[2,1,0] face +X
+    contract = transfer(strength, above, path=combinational, relation=threshold, threshold=level, delay=5gt)
+}
+component Level {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input pos: Signal<Power> at self[0,1,0] face -X
+    output send: Signal<Power> at self[0,1,0] face +X
+}
+machine Warning {
+    place Level() as meter at (-6,0,0)
+    place Buffer() as indicator at (8,0,0)
+    connect meter.send -> indicator.inp using Decide(level=8)
+    expose meter.pos as sensor
+    expose indicator.out as flag
+}
+testbench Cutoff for Warning() in Chamber() {
+    setup {
+        drive dut.sensor = 0
+        wait 35gt
+    }
+    timeline {
+        drive dut.sensor = 7
+        wait 36gt
+        expect dut.sensor.value == 7 && !dut.flag.value
+        drive dut.sensor = 8
+        wait 36gt
+        expect dut.sensor.value == 8 && dut.flag.value
+        drive dut.sensor = 12
+        wait 36gt
+        expect dut.sensor.value == 12 && dut.flag.value
+        drive dut.sensor = 0
+        wait 36gt
+        expect dut.sensor.value == 0 && !dut.flag.value
+    }
+}

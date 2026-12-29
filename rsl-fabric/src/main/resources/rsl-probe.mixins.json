@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.rsl.probe.mixin",
+  "plugin": "dev.rsl.probe.mixin.ProbeSelection",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["BlockEvents", "WireEvents", "SpawnWindow", "MobCapEvents", "SpawnEvents"],
+  "client": ["HiddenWindow"],
+  "injectors": { "defaultRequire": 1 }
+}

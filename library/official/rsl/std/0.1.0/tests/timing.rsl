@@ -1,0 +1,31 @@
+module std.timing
+
+environment Lab {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+fn expectedDelay() -> Duration {
+    return 8gt
+}
+
+testbench Timing for TwinDelay() in Lab() {
+    setup {
+        drive dut.inA = false
+        drive dut.inB = false
+        wait 12gt
+        expect !dut.inA.value && !dut.inB.value
+        expect !dut.outA.value && !dut.outB.value
+    }
+    timeline {
+        drive dut.inA = true
+        drive dut.inB = true
+        expect dut.inA.value && dut.inB.value
+        wait 12gt
+        expect heldHigh(dut.inA, 0gt..=12gt)
+        expect heldHigh(dut.inB, 0gt..=12gt)
+        expect firstRise(dut.outA, phase = pre) == 8gt
+        expect firstRise(dut.outB, phase = pre) == expectedDelay()
+    }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.validation.Rig",
+  "revision": "rev-8005052f-200f-3c03-ab89-f410ff1638fe",
+  "designId": "design-91c197ef-a1cb-3738-8e80-b88ce4fbf793",
+  "candidateId": "candidate-3fb3ca71-877a-421c-83a0-9923bf0cef54",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "specId": "spec-8cbb22f0-bfd1-342c-a818-f56859a2a6db",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 7,
+        "y": 1,
+        "z": 3
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 7,
+        "y": 1,
+        "z": 3
+      }
+    }
+  ],
+  "cells": 8,
+  "counts": {
+    "minecraft:barrel": 1,
+    "minecraft:redstone_wire": 2,
+    "minecraft:stone": 5
+  },
+  "ports": [
+    {
+      "name": "inA",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "a"
+    },
+    {
+      "name": "inB",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "face": "-X",
+      "owner": "b"
+    }
+  ],
+  "tests": [
+    "demo.validation.Inventory",
+    "demo.validation.WrongQuantity",
+    "demo.validation.Ordered",
+    "demo.validation.ReverseOrder",
+    "demo.validation.Measurement",
+    "demo.validation.Entity",
+    "demo.validation.EnvironmentOnly",
+    "demo.validation.StructureOnly",
+    "demo.validation.RedstoneOnly",
+    "demo.validation.ComponentOnly"
+  ],
+  "unchecked": []
+}

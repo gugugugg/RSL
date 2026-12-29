@@ -1,0 +1,117 @@
+{
+  "design": "design-395f23e0-a878-37d1-8815-266eef41f160",
+  "candidate": "candidate-ec8cd610-a97f-4548-aaf7-2a4c2fc989c6",
+  "lanes": "4",
+  "native": {
+    "status": "PASS",
+    "test": "workshop.sorter.Mixed",
+    "run": "run-92eda5b2-eb66-4282-b058-db08805a29cb",
+    "gt": 319,
+    "checks": 36,
+    "inventoryEvents": {
+      "initial": 20,
+      "inject": 7,
+      "move": 156
+    },
+    "historyGaps": [],
+    "withdrawalRequests": [],
+    "byItem": {
+      "initial": {
+        "minecraft:iron_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 16,
+        "minecraft:gold_ingot": 41,
+        "minecraft:redstone": 41,
+        "minecraft:diamond": 41
+      },
+      "inject": {
+        "minecraft:stick": 3,
+        "minecraft:iron_ingot": 1,
+        "minecraft:gold_ingot": 2,
+        "minecraft:redstone": 3,
+        "minecraft:diamond": 4,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1
+      },
+      "withdraw": {},
+      "ending": {
+        "minecraft:stick": 3,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1,
+        "minecraft:iron_ingot": 42,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 16,
+        "minecraft:gold_ingot": 43,
+        "minecraft:redstone": 44,
+        "minecraft:diamond": 45
+      }
+    },
+    "difference": {},
+    "finalHolders": {
+      "main@6,1,0": {
+        "minecraft:stick": 3,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1
+      },
+      "main@2,1,0": {
+        "minecraft:iron_ingot": 1
+      },
+      "main@2,3,1": {
+        "minecraft:iron_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@3,1,0": {
+        "minecraft:gold_ingot": 2
+      },
+      "main@3,3,1": {
+        "minecraft:gold_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@4,1,0": {
+        "minecraft:redstone": 3
+      },
+      "main@4,3,1": {
+        "minecraft:redstone": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@5,1,0": {
+        "minecraft:diamond": 4
+      },
+      "main@5,3,1": {
+        "minecraft:diamond": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      }
+    },
+    "deliveryGt": {
+      "main@6,1,0": [
+        54,
+        174
+      ],
+      "main@2,1,0": [
+        58,
+        58
+      ],
+      "main@3,1,0": [
+        73,
+        81
+      ],
+      "main@4,1,0": [
+        96,
+        112
+      ],
+      "main@5,1,0": [
+        127,
+        151
+      ]
+    }
+  },
+  "exports": {
+    "size": [
+      8,
+      6,
+      7
+    ],
+    "blocks": 269,
+    "matchedContainers": 4,
+    "matchedSlots": 20,
+    "matchedUnits": 180
+  }
+}

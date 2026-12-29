@@ -1,0 +1,332 @@
+{
+  "B01": {
+    "state": "verified",
+    "scope": "故意把入口和另一台机器的测试搭配，返回 WRONG_TARGET。无测试的指定入口可单独编译，环境试验保留自己的夹具编号。",
+    "evidence": "records/groups/verification.json"
+  },
+  "B02": {
+    "state": "verified",
+    "scope": "同一份候选有 16 个投影格。冻结的安装记录另含 2 个驱动。更改工程文件后从旧编号读取，机器和夹具仍分别保持原值。",
+    "evidence": "records/scope/verification.json"
+  },
+  "B03": {
+    "state": "verified",
+    "scope": "在独立源码目录离线重建 5 个模块并重新打包。135 个文件逐字节相同。静态编译和复判可单独运行。",
+    "evidence": "records/release/rebuild.json"
+  },
+  "B04": {
+    "state": "verified",
+    "scope": "命令行建立任务，MCP 提交，Python 读取余额，再用原任务号重试。复现和复测各推进 24gt。",
+    "evidence": "records/budget/verification.json"
+  },
+  "B05": {
+    "state": "verified",
+    "scope": "同一 Java 25、Minecraft 26.4.1 档案下运行独立世界，五种放置各有四种记录。长时运行另见原生专项中的 Day。",
+    "evidence": "records/calibration/comparison.json"
+  },
+  "B06": {
+    "state": "verified",
+    "scope": "另写带独立接点、位序和私有约束的工程，改变实例位置并从测试入口传参，重新绑定后在游戏中核对。",
+    "evidence": "records/bindings/verification.json"
+  },
+  "B07": {
+    "state": "verified",
+    "scope": "在延长的导线上从迟到沿追到 path.lag。修改一个获授权的物理属性，原机复现和新机复验沿用同一规格。",
+    "evidence": "records/groups/extended-location.json"
+  },
+  "F02": {
+    "state": "verified",
+    "scope": "82 份源码共核对 32,338 个原始词法单元。非法转义、代理码点及非英文标识符均在源码位置报错。",
+    "evidence": "records/front/syntax/results.txt"
+  },
+  "F03": {
+    "state": "verified",
+    "scope": "组合声明、下标赋值、语句续行和阶段块。保留字、非法续行及不完整模块均有拒绝记录。",
+    "evidence": "records/front/syntax/results.txt"
+  },
+  "F04": {
+    "state": "verified",
+    "scope": "比较负号和幂的优先级、算术与位运算分组。方向、泛型和范围切分另见同目录的语法记录。",
+    "evidence": "records/front/numbers/NumericCases.txt"
+  },
+  "F05": {
+    "state": "verified",
+    "scope": "五种格位写法均产生相同的方块、归属与写入效果，保留各自的词元位置。",
+    "evidence": "records/writes/normalized.json"
+  },
+  "F06": {
+    "state": "verified",
+    "scope": "对比集合值复制、嵌套成员修改与共享放置句柄。不可写目标的错误仍指向实际使用处。",
+    "evidence": "records/front/instances/results.tsv"
+  },
+  "F07": {
+    "state": "verified",
+    "scope": "通过别名、形参和嵌套句柄再次访问已放置对象的公开面与内部成员，逐例核对权限诊断。",
+    "evidence": "records/front/instances/review.tsv"
+  },
+  "F08": {
+    "state": "verified",
+    "scope": "分别检查可用于生成的常量、逻辑线路和时序状态，静态阶段拒绝使用未完成的运行值。",
+    "evidence": "records/front/semantics/results.txt"
+  },
+  "F10": {
+    "state": "verified",
+    "scope": "核对纯函数在生成和试验中的调用、提前求值和缺少返回。世界动作不能从纯函数执行。",
+    "evidence": "records/front/semantics/results.txt"
+  },
+  "F11": {
+    "state": "verified",
+    "scope": "短路分支仍做类型和名称检查。另在求值记录核对未执行表达式和物理两路选择。",
+    "evidence": "records/front/semantics/results.txt"
+  },
+  "F12": {
+    "state": "verified",
+    "scope": "按结点核对幂、整除、取余、混合位宽和溢出，生成和静态表达式另有两份对照。",
+    "evidence": "records/front/numbers/NumericCases.txt"
+  },
+  "F13": {
+    "state": "verified",
+    "scope": "核对目标精度、舍入和显式转换。与已绑定的运行值对比相同表达式的求值。",
+    "evidence": "records/front/eval/results.tsv"
+  },
+  "F14": {
+    "state": "verified",
+    "scope": "核对类型范围、无损条件和不可隐式转换的反例，结合生成与运行求值区分失败阶段。",
+    "evidence": "records/front/numbers/StaticCases.txt"
+  },
+  "F15": {
+    "state": "verified",
+    "scope": "按精确整数结果检查位组扩位、回绕、饱和及进位拆分。四位计数实物另见逻辑专项。",
+    "evidence": "records/front/numbers/NumericCases.txt"
+  },
+  "F16": {
+    "state": "verified",
+    "scope": "比较同宽位运算、反向位片及显式真假值转换。位宽、位移和空切片错误另有边界记录。",
+    "evidence": "records/front/numbers/NumericCases.txt"
+  },
+  "F17": {
+    "state": "verified",
+    "scope": "按六个接口逐一核对端口绑定。刻意删除端口、反转位序或破坏私有约束均在运行前拒绝。",
+    "evidence": "records/bindings/verification.json"
+  },
+  "F18": {
+    "state": "verified",
+    "scope": "对照集合成员、范围、插入顺序、相等性和有限遍历，检查重插与重写键的区别。",
+    "evidence": "records/front/eval/results.tsv"
+  },
+  "F20": {
+    "state": "verified",
+    "scope": "区分精确单位换算、离散游戏刻与中继器可用档位。生成、静态和运行时结果分开保留。",
+    "evidence": "records/front/numbers/GenerationCases.txt"
+  },
+  "F21": {
+    "state": "verified",
+    "scope": "依赖加载器报错列出两级引用。对照锁定版本、不同发行者和同名私有声明，另见交换专项。",
+    "evidence": "records/front/packages/loader.json"
+  },
+  "F22": {
+    "state": "verified",
+    "scope": "核对局部遮蔽、循环别名和离块可见性，合法重复实例保持各自坐标和来源。",
+    "evidence": "records/front/instances/results.tsv"
+  },
+  "F23": {
+    "state": "verified",
+    "scope": "逆序具名传参仍按形参取值。默认项、重复项、未知名和作用域顺序另有静态诊断。",
+    "evidence": "records/front/eval/results.tsv"
+  },
+  "F24": {
+    "state": "verified",
+    "scope": "同名类型经不同版本的锁项导入，拒绝互换。另以不同发行者重做，均报告 TYPE_MISMATCH。",
+    "evidence": "records/front/packages/different-version.json"
+  },
+  "F25": {
+    "state": "verified",
+    "scope": "比较显式类型、直接结构位推断、重复推断冲突以及复合参数验算，保留反例位置。",
+    "evidence": "records/front/semantics/results.txt"
+  },
+  "F26": {
+    "state": "verified",
+    "scope": "交换分支和数组元素的排列，核对公共类型与非法位宽，保留失败的子表达式。",
+    "evidence": "records/front/numbers/StaticCases.txt"
+  },
+  "F27": {
+    "state": "verified",
+    "scope": "核对递归展开、类型与常量依赖环。分支重入与多个独立同型实例分别处理。",
+    "evidence": "records/front/semantics/results.txt"
+  },
+  "F30": {
+    "state": "verified",
+    "scope": "区分独立构造与同一句柄重复引用，覆盖实例数组、跨元素接口及重复放置。",
+    "evidence": "records/front/instances/results.tsv"
+  },
+  "P11": {
+    "state": "verified",
+    "scope": "导出带附加方块与标签的运行档案，比较两份注册信息，并分别加载候选做现场复核。",
+    "evidence": "records/profiles/verification.json"
+  },
+  "P12": {
+    "state": "verified",
+    "scope": "嵌套依赖中非法方块状态追到文件与实例。未知规则保留未证状态。档案变化后旧候选在预检和执行时均要求重编。",
+    "evidence": "records/profiles/verification.json"
+  },
+  "P14": {
+    "state": "verified",
+    "scope": "同一布局冲突保留此前的结构级和逻辑级结果，修正后生成 52 格实物，追溯覆盖、生成线和连接。",
+    "evidence": "records/pause/verification.json"
+  },
+  "D01": {
+    "state": "verified",
+    "scope": "两台机器与两份规格做四组原生交叉复测，只有要求与实物相符的两组通过。",
+    "evidence": "records/shared/matrix.json"
+  },
+  "D02": {
+    "state": "verified",
+    "scope": "从压缩包导入修复件，按原运行号复判，再从锁定源码编译并核对物理差异。新运行与离线复判分开记录。",
+    "evidence": "records/release/import.json"
+  },
+  "D06": {
+    "state": "verified",
+    "scope": "独立读取器、命令行和 MCP 复核分节蓝图，核对 16 项差异、5 节结构以及 33 处未改压缩引用。",
+    "evidence": "records/archive/verification.json"
+  },
+  "T28": {
+    "state": "verified",
+    "scope": "从迟到摘要查到上游时窗，单独保存附加探针和延后送货两份规格。原组的新运行与追加诊断分别核对。",
+    "evidence": "../independent/supplement/mcp/summary.json"
+  },
+  "U01": {
+    "state": "verified",
+    "scope": "显式选择工程和报告。两个目录中的独立进程使用同一根任务。复测后仍能读取原机故障，故意混配报告与新候选会被拒绝。",
+    "evidence": "records/stdio/verification.json"
+  },
+  "U02": {
+    "state": "verified",
+    "scope": "两项必验和辅助函数随原定义冻结。编辑源码后分别取回旧组与新建组，检查成员、判据与来源。",
+    "evidence": "records/original/verification.json"
+  },
+  "U03": {
+    "state": "verified",
+    "scope": "绑定前核对接口与位序。删除公开端口、反向接线和违反私有限制分别拒绝，兼容的新位置以真实输入复验。",
+    "evidence": "records/bindings/verification.json"
+  },
+  "U04": {
+    "state": "verified",
+    "scope": "分别核对冻结位置、锚点、区间与容器身份。故意改变其一后，旧请求不能悄悄改绑到新位置。",
+    "evidence": "records/inputs/verification.json"
+  },
+  "U05": {
+    "state": "verified",
+    "scope": "两台机器的反馈动作分别在第 4 和第 6 刻请求。固定日程均在第 4 刻请求，并核对同刻动作及实效。",
+    "evidence": "records/inputs/verification.json"
+  },
+  "U06": {
+    "state": "verified",
+    "scope": "共享默认值发生变化时分别冻结实物和规格，按两份编号交叉执行。四次推进独立，非对角两次都失败。",
+    "evidence": "records/shared/matrix.json"
+  },
+  "U07": {
+    "state": "verified",
+    "scope": "同一角色在两处同时达标的要求失败。预先拆分角色后通过，择一和嵌套组合另保留各项结果。",
+    "evidence": "records/roles/roles.json"
+  },
+  "U08": {
+    "state": "verified",
+    "scope": "以标准输入输出连接两个进程，跨进程沿用任务、授权和预览，重查原报告。连接和预览都不依赖外部推理服务。",
+    "evidence": "records/stdio/verification.json"
+  },
+  "U09": {
+    "state": "verified",
+    "scope": "两份归档从 CLI、Java、Python、MCP 查到同一候选与判定，来源与 26 条逐刻采样和分页一致。",
+    "evidence": "records/release/verification.json"
+  },
+  "U10": {
+    "state": "verified",
+    "scope": "暂停、分批取事件、从另一入口恢复与取消，之后仍可读候选。断开一个进程后另一个入口取回已完成项。",
+    "evidence": "records/cross/verification.json"
+  },
+  "U11": {
+    "state": "verified",
+    "scope": "查找同一元件时切换目标档案、方向、环境、规格或实参。精确相符的证据与尚待实测的组合分开显示。",
+    "evidence": "../exchange/terminal/queries.json"
+  },
+  "U12": {
+    "state": "verified",
+    "scope": "工程声明、指定源码、修订和档案分别核对。错误指向选中的源文件，另见路由专项的候选与评分对照。",
+    "evidence": "records/pins/verification.json"
+  },
+  "U13": {
+    "state": "verified",
+    "scope": "同一任务发起单次、批次与改输入分支。核对各次运行号、有效规格、断言和已花额度，分支另存。",
+    "evidence": "records/jobs/verification.json"
+  },
+  "U14": {
+    "state": "verified",
+    "scope": "查跨实例线路、端点、区域重叠和单格上游。逐页拼回轨迹窗口，用 SDK 与 MCP 比较完整结果。",
+    "evidence": "records/reads/verification.json"
+  },
+  "U15": {
+    "state": "verified",
+    "scope": "预览后换修订、值或任务均拒绝旧提案。合法操作只改 12 行阵列中第 8 行的一格，保留原件。",
+    "evidence": "records/scope/verification.json"
+  },
+  "U16": {
+    "state": "verified",
+    "scope": "四入口针对同一计划号和部署号读取进度并核对实际提交。只读、撤权、错候选和陈旧修订均未获准放置。",
+    "evidence": "records/deployment/verification.json"
+  },
+  "U17": {
+    "state": "verified",
+    "scope": "只读诊断前后工程目录与源文件保持原样，不生成新任务。工具清单和独立施工会话另核验。",
+    "evidence": "records/stdio/verification.json"
+  },
+  "U18": {
+    "state": "verified",
+    "scope": "四入口分别按旧规格和旧运行号重测。十个验收组共二十个独立成员运行，混用选择器被拒绝。",
+    "evidence": "records/original/verification.json"
+  },
+  "U19": {
+    "state": "verified",
+    "scope": "只改变一处外部现场。旧记录继续可读，缺失原基线时不能原样重测。还原后恢复原冻结编号。",
+    "evidence": "../exchange/terminal/world.json"
+  },
+  "U20": {
+    "state": "verified",
+    "scope": "原验收在 8gt 首次违例，10gt 实到，12gt 求值。MCP 从相应运行返回来源链和相关窗口。",
+    "evidence": "records/tutorial/diagnosis.json"
+  },
+  "U21": {
+    "state": "verified",
+    "scope": "把激励失效、环境不符、缺记录、中断及混合缺证与真实迟到分开。仅证据充分的机器故障产生修订预览。",
+    "evidence": "records/classify/verification.json"
+  },
+  "U22": {
+    "state": "verified",
+    "scope": "按指定实例核准可替换实现，拒绝未授权实例。改线、单点参数与整体再验另见路由、组修复记录。",
+    "evidence": "records/replace/verification.json"
+  },
+  "U23": {
+    "state": "verified",
+    "scope": "核对发起者、根任务、修订、候选和实例。授权缩小后不能再扩写，共享定义影响未授权对象时只给提案。",
+    "evidence": "records/scope/verification.json"
+  },
+  "U24": {
+    "state": "verified",
+    "scope": "原组含同条件独立样本及另一必验项。原机重现和修订件各运行整组，删样本或缺一项均保留未完成状态。",
+    "evidence": "../independent/supplement/mcp/summary.json"
+  },
+  "U25": {
+    "state": "verified",
+    "scope": "准备和正式执行各 12gt，复现与新机复验一共 48gt。换入口再试停止于用尽的额度，原成果和未完成步骤可查。",
+    "evidence": "records/budget/verification.json"
+  },
+  "U26": {
+    "state": "verified",
+    "scope": "数组只改索引 7 的尾级。两次使用同一构造或外部入口共享时，未授权影响止于预览。",
+    "evidence": "records/scope/verification.json"
+  },
+  "U27": {
+    "state": "verified",
+    "scope": "原机、新机、额外诊断和直接反例按各自身份归档。拒绝拼接不同候选，重复报告不能替代缺少的成员。",
+    "evidence": "records/original/verification.json"
+  }
+}

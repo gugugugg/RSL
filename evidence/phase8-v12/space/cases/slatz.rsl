@@ -1,0 +1,9 @@
+module verification.rig
+
+structure Strip {
+    self[0,0,0] = mc.stone
+    self[1,0,0] = mc.glass
+}
+machine PulseRack {
+    place Strip() as piece at (-5,0,-2) flexible within box((-5,0,-2),(-5,0,-2)) allow rotations [(+Y,+X),(+Y,+Z)]
+}

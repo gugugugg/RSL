@@ -1,0 +1,2205 @@
+{
+  "status": "PASS",
+  "checked": 85,
+  "scope": "Final package, fresh compilation with 85 source inputs",
+  "counts": {
+    "ERROR": 55,
+    "STATIC_OK": 27,
+    "IR_OK": 3
+  },
+  "previousDifferences": [
+    [
+      "Insufficient",
+      "detail"
+    ]
+  ],
+  "cases": {
+    "Shell": {
+      "status": "ERROR",
+      "expected": "PRIVATE",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 162,
+        "end": 212,
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 55
+      },
+      "detail": "src/fixtures.rsl:9:5: PRIVATE: 0,1,0 属于封装实例 sealed，请通过公开端口连接或转出",
+      "matched": true
+    },
+    "Unwrap": {
+      "status": "ERROR",
+      "expected": "PRIVATE",
+      "stage": "structure",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 276,
+        "end": 323,
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 52
+      },
+      "detail": "src/fixtures.rsl:13:5: PRIVATE: 0,1,0 属于封装实例 sealed，请通过公开端口连接或转出",
+      "matched": true
+    },
+    "Window": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 2
+      },
+      "matched": true
+    },
+    "Escalation": {
+      "status": "ERROR",
+      "expected": "READONLY",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 620,
+        "end": 672,
+        "line": 26,
+        "column": 5,
+        "endLine": 26,
+        "endColumn": 57
+      },
+      "detail": "src/fixtures.rsl:26:5: READONLY: 不能通过外层坐标将只读端口改为可写 neon.view",
+      "matched": true
+    },
+    "Corner": {
+      "status": "STATIC_OK",
+      "detail": {
+        "points": [
+          {
+            "x": 10,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 11,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 12,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 13,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 13,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 13,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": 13,
+            "y": 1,
+            "z": 3
+          }
+        ],
+        "tap": [
+          {
+            "x": 13,
+            "y": 1,
+            "z": 0
+          }
+        ]
+      },
+      "matched": true
+    },
+    "Touch": {
+      "status": "ERROR",
+      "expected": "WIRE_SHORT",
+      "stage": "structure",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 1005,
+        "end": 1055,
+        "line": 40,
+        "column": 5,
+        "endLine": 40,
+        "endColumn": 55
+      },
+      "detail": "src/fixtures.rsl:40:5: WIRE_SHORT: secondary[0] @ 10,1,1 紧邻 primary @ 10,1,0",
+      "matched": true
+    },
+    "DockOnly": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 2
+      },
+      "matched": true
+    },
+    "MultiDriver": {
+      "status": "ERROR",
+      "expected": "MULTI_DRIVER",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 1669,
+        "end": 1698,
+        "line": 62,
+        "column": 5,
+        "endLine": 62,
+        "endColumn": 34
+      },
+      "detail": "src/fixtures.rsl:62:5: MULTI_DRIVER a.level (src/fixtures.rsl:61:5) 和 b.level 同时驱动 c.pin",
+      "matched": true
+    },
+    "WrappedFeedback": {
+      "status": "ERROR",
+      "expected": "LOGIC_CYCLE",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 1798,
+        "end": 1800,
+        "line": 69,
+        "column": 13,
+        "endLine": 69,
+        "endColumn": 15
+      },
+      "detail": "src/fixtures.rsl:69:13: LOGIC_CYCLE 组合环 box.inside.x -> box.inside.y -> box.result -> lane.send -> lane.receive -> box.data -> box.inside.x",
+      "matched": true
+    },
+    "UnknownFeedback": {
+      "status": "ERROR",
+      "expected": "LOGIC_DEPENDENCY_UNKNOWN",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 1798,
+        "end": 1800,
+        "line": 69,
+        "column": 13,
+        "endLine": 69,
+        "endColumn": 15
+      },
+      "detail": "src/fixtures.rsl:69:13: LOGIC_DEPENDENCY_UNKNOWN 缺少组合依赖或采样状态契约 box.inside.x -> box.inside.y -> box.result -> lane.pin -> lane.level -> box.data -> box.inside.x",
+      "matched": true
+    },
+    "BesideState": {
+      "status": "ERROR",
+      "expected": "LOGIC_CYCLE",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 3144,
+        "end": 3146,
+        "line": 117,
+        "column": 18,
+        "endLine": 117,
+        "endColumn": 20
+      },
+      "detail": "src/fixtures.rsl:117:18: LOGIC_CYCLE 组合环 bank.x -> bank.bypass -> bank.x",
+      "matched": true
+    },
+    "HiddenByChoice": {
+      "status": "ERROR",
+      "expected": "LOGIC_CYCLE",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 6993,
+        "end": 6995,
+        "line": 253,
+        "column": 13,
+        "endLine": 253,
+        "endColumn": 15
+      },
+      "detail": "src/fixtures.rsl:253:13: LOGIC_CYCLE 组合环 route.x -> route.y -> route.x",
+      "matched": true
+    },
+    "ThroughState": {
+      "status": "IR_OK",
+      "detail": [
+        {
+          "from": "bank.x",
+          "to": "bank.bypass",
+          "kind": "LOGIC",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 3144,
+            "end": 3146,
+            "line": 117,
+            "column": 18,
+            "endLine": 117,
+            "endColumn": 20
+          }
+        },
+        {
+          "from": "bank.y",
+          "to": "bank.x",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 3221,
+            "end": 3250,
+            "line": 122,
+            "column": 5,
+            "endLine": 122,
+            "endColumn": 34
+          }
+        }
+      ],
+      "matched": true
+    },
+    "Manual": {
+      "status": "IR_OK",
+      "detail": [
+        {
+          "from": "a.send",
+          "to": "a.receive",
+          "kind": "TRANSFER",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 1929,
+            "end": 2305,
+            "line": 77,
+            "column": 1,
+            "endLine": 85,
+            "endColumn": 2
+          }
+        },
+        {
+          "from": "b.send",
+          "to": "b.receive",
+          "kind": "TRANSFER",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 1929,
+            "end": 2305,
+            "line": 77,
+            "column": 1,
+            "endLine": 85,
+            "endColumn": 2
+          }
+        },
+        {
+          "from": "a.receive",
+          "to": "b.send",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 3444,
+            "end": 3476,
+            "line": 131,
+            "column": 5,
+            "endLine": 131,
+            "endColumn": 37
+          }
+        },
+        {
+          "from": "b.receive",
+          "to": "a.send",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 3481,
+            "end": 3513,
+            "line": 132,
+            "column": 5,
+            "endLine": 132,
+            "endColumn": 37
+          }
+        }
+      ],
+      "matched": true
+    },
+    "Held": {
+      "status": "ERROR",
+      "expected": "MULTI_DRIVER",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 7496,
+        "end": 7504,
+        "line": 275,
+        "column": 13,
+        "endLine": 275,
+        "endColumn": 21
+      },
+      "detail": "src/fixtures.rsl:275:13: MULTI_DRIVER bit[0] 已由 src/fixtures.rsl:274:13 写入",
+      "matched": true
+    },
+    "Registered": {
+      "status": "STATIC_OK",
+      "detail": {
+        "using": "depot.proofs.Copper",
+        "basis": "declaredInterface"
+      },
+      "matched": true
+    },
+    "Substitute": {
+      "status": "STATIC_OK",
+      "detail": {
+        "using": "depot.proofs.Either",
+        "basis": "booleanEquivalence"
+      },
+      "matched": true
+    },
+    "Weaken": {
+      "status": "ERROR",
+      "expected": "IMPL_BEHAVIOR",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 3704,
+        "end": 3846,
+        "line": 142,
+        "column": 1,
+        "endLine": 149,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:142:1: MISSING_IMPL: Alarm {depot.proofs.OnlyOne=IMPL_BEHAVIOR alarm 不满足规格，反例 {a=true, b=true}}",
+      "matched": true
+    },
+    "Parameters": {
+      "status": "STATIC_OK",
+      "detail": {
+        "using": "depot.proofs.Receiver",
+        "basis": "declaredInterface"
+      },
+      "matched": true
+    },
+    "Narrower": {
+      "status": "ERROR",
+      "expected": "IMPL_PULSE",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 4331,
+        "end": 4574,
+        "line": 174,
+        "column": 1,
+        "endLine": 178,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:174:1: MISSING_IMPL: Relay {depot.proofs.PulseDemand=IMPL_PULSE 最短输入脉宽 4gt 超过允许的 2gt}",
+      "matched": true
+    },
+    "ContactChange": {
+      "status": "ERROR",
+      "expected": "IMPL_CONTACT",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 4331,
+        "end": 4574,
+        "line": 174,
+        "column": 1,
+        "endLine": 178,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:174:1: MISSING_IMPL: Relay {depot.proofs.Shifted=src/fixtures.rsl:176:5: IMPL_CONTACT: dst 相对锚点接触格不符，要求 main/3,1,0，实际 main/4,1,0}",
+      "matched": true
+    },
+    "ExtraStart": {
+      "status": "ERROR",
+      "expected": "IMPL_STARTUP",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 4331,
+        "end": 4574,
+        "line": 174,
+        "column": 1,
+        "endLine": 178,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:174:1: MISSING_IMPL: Relay {depot.proofs.AddedPulse=IMPL_STARTUP 需要额外启动操作、不同的就绪端口或更长准备时间}",
+      "matched": true
+    },
+    "Slower": {
+      "status": "ERROR",
+      "expected": "IMPL_TIMING",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 4331,
+        "end": 4574,
+        "line": 174,
+        "column": 1,
+        "endLine": 178,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:174:1: MISSING_IMPL: Relay {depot.proofs.Late=IMPL_TIMING latestGt 要求 4gt，实现为 8gt}",
+      "matched": true
+    },
+    "ExtraCondition": {
+      "status": "ERROR",
+      "expected": "IMPL_ENVIRONMENT",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 4331,
+        "end": 4574,
+        "line": 174,
+        "column": 1,
+        "endLine": 178,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:174:1: MISSING_IMPL: Relay {depot.proofs.LocalOnly=IMPL_ENVIRONMENT 新增外部前提 dimension == mc.overworld}",
+      "matched": true
+    },
+    "MixedTemplate": {
+      "status": "STATIC_OK",
+      "detail": {
+        "implementation": "isolatedNand",
+        "rejected": {
+          "dualSubtractCarry": "CONFLICT 4,1,15"
+        }
+      },
+      "matched": true
+    },
+    "MixedWire": {
+      "status": "STATIC_OK",
+      "detail": {
+        "implementation": "isolatedNand",
+        "manual": [
+          {
+            "x": -20,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": -19,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": -18,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": -17,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": -17,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": -17,
+            "y": 1,
+            "z": 2
+          },
+          {
+            "x": -17,
+            "y": 1,
+            "z": 3
+          }
+        ]
+      },
+      "matched": true
+    },
+    "Unmapped": {
+      "status": "ERROR",
+      "expected": "TYPE_MISMATCH",
+      "stage": "frontend",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 8481,
+        "end": 8518,
+        "line": 316,
+        "column": 5,
+        "endLine": 316,
+        "endColumn": 42
+      },
+      "detail": "src/fixtures.rsl:316:5: TYPE_MISMATCH: 需要 Signal<Bits<3>>，得到 Bus<3>",
+      "matched": true
+    },
+    "RoutedOrder": {
+      "status": "IR_OK",
+      "detail": [
+        {
+          "from": "send.bar[2]",
+          "to": "receive.word[0]",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 8626,
+            "end": 8685,
+            "line": 321,
+            "column": 5,
+            "endLine": 321,
+            "endColumn": 64
+          }
+        },
+        {
+          "from": "send.bar[1]",
+          "to": "receive.word[1]",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 8626,
+            "end": 8685,
+            "line": 321,
+            "column": 5,
+            "endLine": 321,
+            "endColumn": 64
+          }
+        },
+        {
+          "from": "send.bar[0]",
+          "to": "receive.word[2]",
+          "kind": "CONTACT",
+          "source": {
+            "file": "src/fixtures.rsl",
+            "start": 8626,
+            "end": 8685,
+            "line": 321,
+            "column": 5,
+            "endLine": 321,
+            "endColumn": 64
+          }
+        }
+      ],
+      "matched": true
+    },
+    "DoubleBit": {
+      "status": "ERROR",
+      "expected": "MULTI_DRIVER",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 8839,
+        "end": 8882,
+        "line": 327,
+        "column": 5,
+        "endLine": 327,
+        "endColumn": 48
+      },
+      "detail": "src/fixtures.rsl:327:5: MULTI_DRIVER send.bar[0] (src/fixtures.rsl:326:5) 和 send.bar[2] 同时驱动 receive.word[2]",
+      "matched": true
+    },
+    "PretendArbiter": {
+      "status": "ERROR",
+      "expected": "MULTI_DRIVER",
+      "stage": "logic",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 9088,
+        "end": 9137,
+        "line": 334,
+        "column": 5,
+        "endLine": 334,
+        "endColumn": 54
+      },
+      "detail": "src/fixtures.rsl:334:5: MULTI_DRIVER first.level (src/fixtures.rsl:333:5) 和 second.level 同时驱动 monitor.pin",
+      "matched": true
+    },
+    "SamePlug": {
+      "status": "STATIC_OK",
+      "detail": {
+        "inlet": 10,
+        "outlet": 12
+      },
+      "matched": true
+    },
+    "WrongPlug": {
+      "status": "ERROR",
+      "expected": "IMPL_CONTACT",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 9141,
+        "end": 9332,
+        "line": 337,
+        "column": 1,
+        "endLine": 342,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:337:1: MISSING_IMPL: Jack {depot.proofs.ShiftedJack=src/fixtures.rsl:340:5: IMPL_CONTACT: src 相对锚点接触格不符，要求 main/-1,1,0，实际 main/-2,1,0}",
+      "matched": true
+    },
+    "ReducedRange": {
+      "status": "ERROR",
+      "expected": "IMPL_PARAMETER",
+      "stage": "layout",
+      "source": {
+        "file": "src/fixtures.rsl",
+        "start": 10165,
+        "end": 10236,
+        "line": 370,
+        "column": 1,
+        "endLine": 372,
+        "endColumn": 2
+      },
+      "detail": "src/fixtures.rsl:370:1: MISSING_IMPL: Dial {depot.proofs.HalfDial=IMPL_PARAMETER setting 需要覆盖 Int[0..=15]，实现只接受 Int[0..=8]}",
+      "matched": true
+    },
+    "EqualRange": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 1
+      },
+      "matched": true
+    },
+    "Definition": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 1,
+        "ports": [],
+        "links": []
+      },
+      "matched": true
+    },
+    "Handle": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 6,
+        "ports": [],
+        "links": []
+      },
+      "matched": true
+    },
+    "DefinitionAsHandle": {
+      "status": "ERROR",
+      "expected": "TYPE",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 503,
+        "end": 508,
+        "line": 16,
+        "column": 43,
+        "endLine": 16,
+        "endColumn": 48
+      },
+      "detail": "src/case.rsl:16:43: TYPE_MISMATCH: 需要 Instance<Board> (src/case.rsl:7:1)，得到 Component<Board> (src/case.rsl:7:1)",
+      "matched": true
+    },
+    "HandleAsDefinition": {
+      "status": "ERROR",
+      "expected": "TYPE",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 553,
+        "end": 560,
+        "line": 20,
+        "column": 44,
+        "endLine": 20,
+        "endColumn": 51
+      },
+      "detail": "src/case.rsl:20:44: TYPE_MISMATCH: 需要 Component<Jack> (src/case.rsl:3:1)，得到 Instance<Board> (src/case.rsl:7:1)",
+      "matched": true
+    },
+    "FactoryBoard": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 6,
+        "ports": [
+          "status"
+        ],
+        "links": []
+      },
+      "matched": true
+    },
+    "FactoryFace": {
+      "status": "ERROR",
+      "expected": "接触面",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 546,
+        "end": 551,
+        "line": 20,
+        "column": 37,
+        "endLine": 20,
+        "endColumn": 42
+      },
+      "detail": "src/case.rsl:20:37: Factory.unit expected Component<Jack>: Invalid operands for 端口接触面不符 Jack.trigger: [Board]",
+      "matched": true
+    },
+    "AutomaticFace": {
+      "status": "ERROR",
+      "expected": "IMPL",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 153,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Jack {bench.meter.Board=IMPL_CONTACT trigger 接触面不符}",
+      "matched": true
+    },
+    "SpecifiedFace": {
+      "status": "ERROR",
+      "expected": "IMPL",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 153,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Jack {bench.meter.Board=IMPL_CONTACT trigger 接触面不符}",
+      "matched": true
+    },
+    "MovedLane": {
+      "status": "ERROR",
+      "expected": "IMPL_CONTACT",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 108,
+        "line": 3,
+        "column": 1,
+        "endLine": 5,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Card {bench.meter.Swap=src/case.rsl:4:5: IMPL_CONTACT: pair[0] 相对锚点接触格不符，要求 main/0,1,0，实际 main/0,1,2}",
+      "matched": true
+    },
+    "OwnDefaults": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 12,
+        "ports": [
+          "test",
+          "visible"
+        ],
+        "links": [],
+        "delays": {
+          "direct": 3,
+          "via": 2
+        }
+      },
+      "matched": true
+    },
+    "NoLeak": {
+      "status": "ERROR",
+      "expected": "UNKNOWN_OR_PRIVATE",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 635,
+        "end": 646,
+        "line": 20,
+        "column": 12,
+        "endLine": 20,
+        "endColumn": 23
+      },
+      "detail": "src/case.rsl:20:12: UNKNOWN_OR_PRIVATE: Port.monitor 未声明或不可见",
+      "matched": true
+    },
+    "ReadonlyAlias": {
+      "status": "ERROR",
+      "expected": "READONLY",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 605,
+        "end": 622,
+        "line": 22,
+        "column": 30,
+        "endLine": 22,
+        "endColumn": 47
+      },
+      "detail": "src/case.rsl:22:30: READONLY: 不能驱动只读端口",
+      "matched": true
+    },
+    "TwoAliases": {
+      "status": "ERROR",
+      "expected": "MULTI_DRIVER",
+      "stage": "logic",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 550,
+        "end": 594,
+        "line": 20,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 49
+      },
+      "detail": "src/case.rsl:20:5: MULTI_DRIVER primary.level (src/case.rsl:19:5) 和 secondary.level 同时驱动 target.rival",
+      "matched": true
+    },
+    "Mirrored": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 52,
+        "ports": [
+          "sourceBits[0]",
+          "sourceBits[1]",
+          "sourceBits[2]",
+          "sourceBits[3]"
+        ],
+        "links": [
+          [
+            "sender.lines[1]",
+            "display.ribbon[1]"
+          ],
+          [
+            "sender.lines[2]",
+            "display.ribbon[2]"
+          ]
+        ],
+        "positions": [
+          {
+            "x": 0,
+            "y": 1,
+            "z": 9
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "z": 6
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "z": 3
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        ]
+      },
+      "matched": true
+    },
+    "Array3": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 26,
+        "ports": [
+          "inputLine",
+          "result"
+        ],
+        "links": [
+          [
+            "unit.cells[1].level",
+            "unit.receiver.pin"
+          ]
+        ],
+        "input": {
+          "name": "inputLine",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": -3,
+            "y": 1,
+            "z": 5
+          },
+          "face": "-X",
+          "owner": "unit.cells[1]",
+          "readonly": false
+        },
+        "output": {
+          "name": "result",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 7,
+            "y": 1,
+            "z": 5
+          },
+          "face": "+X",
+          "owner": "unit.receiver",
+          "readonly": false
+        }
+      },
+      "matched": true
+    },
+    "Array5": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 30,
+        "ports": [
+          "inputLine",
+          "result"
+        ],
+        "links": [
+          [
+            "unit.cells[2].level",
+            "unit.receiver.pin"
+          ]
+        ],
+        "input": {
+          "name": "inputLine",
+          "direction": "input",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": -3,
+            "y": 1,
+            "z": 8
+          },
+          "face": "-X",
+          "owner": "unit.cells[2]",
+          "readonly": false
+        },
+        "output": {
+          "name": "result",
+          "direction": "output",
+          "type": "Signal<Bool>",
+          "part": "main",
+          "pos": {
+            "x": 7,
+            "y": 1,
+            "z": 8
+          },
+          "face": "+X",
+          "owner": "unit.receiver",
+          "readonly": false
+        }
+      },
+      "matched": true
+    },
+    "CornerCut": {
+      "status": "ERROR",
+      "expected": "DIAGONAL",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 134,
+        "end": 185,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 56
+      },
+      "detail": "src/case.rsl:6:5: DIAGONAL: pulseLine 0,1,0 -> 4,1,1 需要轴向线段",
+      "matched": true
+    },
+    "NoFoot": {
+      "status": "ERROR",
+      "expected": "SUPPORT",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 130,
+        "end": 182,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 57
+      },
+      "detail": "src/case.rsl:6:5: SUPPORT: pulseLine[6] @ 6,1,0",
+      "matched": true
+    },
+    "Exhausted": {
+      "status": "ERROR",
+      "expected": "WIRE_STRENGTH",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 134,
+        "end": 186,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 57
+      },
+      "detail": "src/case.rsl:6:5: WIRE_STRENGTH: pulseLine[15] @ 15,1,0 从首格输入强度 15 到此已衰减为 0",
+      "matched": true
+    },
+    "TouchAssembly": {
+      "status": "ERROR",
+      "expected": "WIRE_SHORT",
+      "stage": "physical",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 127,
+        "end": 173,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 51
+      },
+      "detail": "src/case.rsl:6:5: WIRE_SHORT one.inside.line @ main/0,1,0 unintended contact with two.inside.line @ 0,1,1 via 0 intermediate dust cells",
+      "matched": true
+    },
+    "NearWire": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 32,
+        "ports": [],
+        "links": [
+          [
+            "emitter.level",
+            "detector.pin"
+          ]
+        ],
+        "manual": [
+          {
+            "x": 3,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 4,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 5,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 6,
+            "y": 1,
+            "z": 1
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 1
+          }
+        ],
+        "automatic": [
+          {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "z": 0
+          },
+          {
+            "x": 3,
+            "y": 3,
+            "z": 0
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "z": 0
+          },
+          {
+            "x": 5,
+            "y": 3,
+            "z": 0
+          },
+          {
+            "x": 6,
+            "y": 3,
+            "z": 0
+          },
+          {
+            "x": 7,
+            "y": 3,
+            "z": 0
+          },
+          {
+            "x": 8,
+            "y": 2,
+            "z": 0
+          },
+          {
+            "x": 9,
+            "y": 1,
+            "z": 0
+          }
+        ]
+      },
+      "matched": true
+    },
+    "AutoSensitive": {
+      "status": "ERROR",
+      "expected": "IMPL_EXPLICIT",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 170,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Port {bench.meter.Real=IMPL_EXPLICIT orientationSensitive 需 using 指定}",
+      "matched": true
+    },
+    "VersionOnly": {
+      "status": "ERROR",
+      "expected": "IMPL_EXPLICIT",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 170,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Port {bench.meter.Real=src/case.rsl:7:1: IMPL_EXPLICIT: bench.meter.Real 有安装依赖，需 using 指定 \"minecraft == \\\"26.4.1\\\"\"}",
+      "matched": true
+    },
+    "InstallationSite": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 6,
+        "ports": [],
+        "links": [],
+        "requirements": {
+          "orientation": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1",
+            "right": "+X",
+            "up": "+Y",
+            "forward": "+Z"
+          },
+          "minecraft": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          },
+          "loader": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          }
+        },
+        "environment": [
+          "dimension == mc.overworld",
+          "dimension == mc.overworld"
+        ]
+      },
+      "matched": true
+    },
+    "ManualSensitive": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 6,
+        "ports": [],
+        "links": [],
+        "requirements": {
+          "orientation": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1",
+            "right": "+X",
+            "up": "+Y",
+            "forward": "+Z"
+          },
+          "minecraft": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          },
+          "loader": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          }
+        }
+      },
+      "matched": true
+    },
+    "RotatedSensitive": {
+      "status": "ERROR",
+      "expected": "INSTALLATION_ORIENTATION",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 250,
+        "end": 288,
+        "line": 9,
+        "column": 9,
+        "endLine": 0,
+        "endColumn": 0
+      },
+      "detail": "src/case.rsl:9:9: INSTALLATION_ORIENTATION receiver.card 安装要求 {\"field\":\"orientation\",\"up\":\"+Y\",\"forward\":\"+Z\",\"right\":\"+X\"}，实际 {\"minecraft\":\"26.4.1\",\"loader\":\"0.20.1\",\"right\":\"-X\",\"up\":\"+Y\",\"forward\":\"-Z\"}",
+      "matched": true
+    },
+    "ReflectedSensitive": {
+      "status": "ERROR",
+      "expected": "INSTALLATION_ORIENTATION",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 250,
+        "end": 288,
+        "line": 9,
+        "column": 9,
+        "endLine": 0,
+        "endColumn": 0
+      },
+      "detail": "src/case.rsl:9:9: INSTALLATION_ORIENTATION receiver.card 安装要求 {\"field\":\"orientation\",\"up\":\"+Y\",\"forward\":\"+Z\",\"right\":\"+X\"}，实际 {\"minecraft\":\"26.4.1\",\"loader\":\"0.20.1\",\"right\":\"-X\",\"up\":\"+Y\",\"forward\":\"+Z\"}",
+      "matched": true
+    },
+    "WrongVersion": {
+      "status": "ERROR",
+      "expected": "IMPL_ENVIRONMENT",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 22,
+        "end": 170,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      },
+      "detail": "src/case.rsl:3:1: MISSING_IMPL: Port {bench.meter.Real=IMPL_ENVIRONMENT src/case.rsl:10:9}",
+      "matched": true
+    },
+    "DoubleRotation": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 6,
+        "ports": [],
+        "links": [],
+        "requirements": {
+          "orientation": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1",
+            "right": "+X",
+            "up": "+Y",
+            "forward": "+Z"
+          },
+          "minecraft": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          },
+          "loader": {
+            "minecraft": "26.4.1",
+            "loader": "0.20.1"
+          }
+        }
+      },
+      "matched": true
+    },
+    "LocalWire": {
+      "status": "ERROR",
+      "expected": "CROSS_PART",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 381,
+        "end": 426,
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 50
+      },
+      "detail": "src/case.rsl:13:5: CROSS_PART 不同分区之间需要显式物理连接器",
+      "matched": true
+    },
+    "Phantom": {
+      "status": "ERROR",
+      "expected": "CONNECTOR_MISSING",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 379,
+        "end": 432,
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 58
+      },
+      "detail": "src/case.rsl:13:5: CONNECTOR_MISSING 没有登记跨分区连接器 Tunnel",
+      "matched": true
+    },
+    "WrongMedium": {
+      "status": "ERROR",
+      "expected": "CONNECTOR",
+      "stage": "logic",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 332,
+        "end": 381,
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 54
+      },
+      "detail": "src/case.rsl:13:5: CONNECTOR_TYPE Space 无法传输 emitter.level 的 Signal<Bool>",
+      "matched": true
+    },
+    "NoConverter": {
+      "status": "ERROR",
+      "expected": "TYPE",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 464,
+        "end": 499,
+        "line": 18,
+        "column": 5,
+        "endLine": 18,
+        "endColumn": 40
+      },
+      "detail": "src/case.rsl:18:5: TYPE_MISMATCH: 需要 Signal<Bool>，得到 Signal<Int[0..=15]>",
+      "matched": true
+    },
+    "WidthOrder": {
+      "status": "ERROR",
+      "expected": "WIDTH",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 160,
+        "end": 165,
+        "line": 7,
+        "column": 22,
+        "endLine": 7,
+        "endColumn": 27
+      },
+      "detail": "src/case.rsl:7:22: BIT_WIDTH: 运算 < 需要同宽位组，得到 Bits<2> 与 Bits<3>",
+      "matched": true
+    },
+    "WidthXor": {
+      "status": "ERROR",
+      "expected": "WIDTH",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 161,
+        "end": 166,
+        "line": 7,
+        "column": 22,
+        "endLine": 7,
+        "endColumn": 27
+      },
+      "detail": "src/case.rsl:7:22: BIT_WIDTH: 运算 ^ 需要同宽位组，得到 Bits<2> 与 Bits<3>",
+      "matched": true
+    },
+    "TooFar": {
+      "status": "ERROR",
+      "expected": "INDEX",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 157,
+        "end": 158,
+        "line": 7,
+        "column": 24,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "detail": "src/case.rsl:7:24: LOGIC_INDEX 2 超出合法范围 0..<2",
+      "matched": true
+    },
+    "TooWide": {
+      "status": "ERROR",
+      "expected": "SHIFT",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 165,
+        "end": 166,
+        "line": 7,
+        "column": 27,
+        "endLine": 7,
+        "endColumn": 28
+      },
+      "detail": "src/case.rsl:7:27: LOGIC_SHIFT 2 超出合法范围 0..<2",
+      "matched": true
+    },
+    "BuildSample": {
+      "status": "ERROR",
+      "expected": "PHASE",
+      "stage": "frontend",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 300,
+        "end": 318,
+        "line": 12,
+        "column": 19,
+        "endLine": 12,
+        "endColumn": 37
+      },
+      "detail": "src/case.rsl:12:19: PHASE: 仅试验或玩家脚本可访问世界，当前为 BUILD",
+      "matched": true
+    },
+    "TinyBoard": {
+      "status": "ERROR",
+      "expected": "BOUNDS",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 73,
+        "end": 84,
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 16
+      },
+      "detail": "src/case.rsl:5:5: BOUNDS:  Pos[x=4, y=1, z=1]",
+      "matched": true
+    },
+    "LoopBare": {
+      "status": "ERROR",
+      "expected": "COMBINATIONAL_LOOP",
+      "stage": "logic",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 112,
+        "end": 113,
+        "line": 6,
+        "column": 18,
+        "endLine": 6,
+        "endColumn": 19
+      },
+      "detail": "src/case.rsl:6:18: COMBINATIONAL_LOOP q -> q",
+      "matched": true
+    },
+    "LoopAuto": {
+      "status": "ERROR",
+      "expected": "COMBINATIONAL_LOOP",
+      "stage": "logic",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 112,
+        "end": 113,
+        "line": 6,
+        "column": 18,
+        "endLine": 6,
+        "endColumn": 19
+      },
+      "detail": "src/case.rsl:6:18: COMBINATIONAL_LOOP q -> q",
+      "matched": true
+    },
+    "LoopFixed": {
+      "status": "ERROR",
+      "expected": "COMBINATIONAL_LOOP",
+      "stage": "logic",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 112,
+        "end": 113,
+        "line": 6,
+        "column": 18,
+        "endLine": 6,
+        "endColumn": 19
+      },
+      "detail": "src/case.rsl:6:18: COMBINATIONAL_LOOP q -> q",
+      "matched": true
+    },
+    "Payload": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 845,
+        "ports": [
+          "request",
+          "clockIn",
+          "ack"
+        ],
+        "links": [],
+        "payload": "Signal<Bit>"
+      },
+      "matched": true
+    },
+    "Insufficient": {
+      "status": "ERROR",
+      "expected": "TIMING",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 185,
+        "end": 388,
+        "line": 9,
+        "column": 9,
+        "endLine": 16,
+        "endColumn": 10
+      },
+      "detail": "src/case.rsl:9:9: TIMING_UNSAT setup 允许 1gt，实现需要 74gt {minHigh=5, hold=12, minLow=5, validAfter=10, minPeriod=74, setup=74}",
+      "matched": true
+    },
+    "ChainedBits": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 1960,
+        "ports": [
+          "request",
+          "result"
+        ],
+        "links": [
+          [
+            "src.ack",
+            "dst.request"
+          ]
+        ],
+        "payload": "Signal<Bit>"
+      },
+      "matched": true
+    },
+    "PlusTwo": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 25898,
+        "ports": [
+          "begin",
+          "beat",
+          "number[0]",
+          "number[1]",
+          "number[2]",
+          "number[3]"
+        ],
+        "links": [],
+        "implementation": "clockedCopperNand",
+        "required": {
+          "setup": 338,
+          "minPeriod": 338,
+          "validAfter": 16,
+          "minLow": 5,
+          "hold": 18,
+          "minHigh": 5
+        }
+      },
+      "matched": true
+    },
+    "FiveBits": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 46765,
+        "ports": [
+          "begin",
+          "beat",
+          "number[0]",
+          "number[1]",
+          "number[2]",
+          "number[3]",
+          "number[4]"
+        ],
+        "links": [],
+        "implementation": "clockedCopperNand",
+        "required": {
+          "minPeriod": 468,
+          "validAfter": 18,
+          "minLow": 5,
+          "hold": 20,
+          "minHigh": 5,
+          "setup": 468
+        }
+      },
+      "matched": true
+    },
+    "EightTooSoon": {
+      "status": "ERROR",
+      "expected": "TIMING",
+      "stage": "layout",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 193,
+        "end": 396,
+        "line": 9,
+        "column": 9,
+        "endLine": 16,
+        "endColumn": 10
+      },
+      "detail": "src/case.rsl:9:9: TIMING_UNSAT validAfter 允许 8gt，实现需要 18gt {minHigh=5, hold=20, minLow=5, validAfter=18, minPeriod=468, setup=468}",
+      "matched": true
+    },
+    "Arithmetic": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 26818,
+        "ports": [
+          "u[0]",
+          "u[1]",
+          "v[0]",
+          "v[1]",
+          "choose",
+          "product[0]",
+          "product[1]",
+          "product[2]",
+          "product[3]",
+          "sum[0]",
+          "sum[1]",
+          "sum[2]",
+          "low[0]",
+          "low[1]",
+          "carry",
+          "up[0]",
+          "up[1]",
+          "down[0]",
+          "down[1]",
+          "reversed[0]",
+          "reversed[1]",
+          "mux[0]",
+          "mux[1]",
+          "ascending"
+        ],
+        "links": [],
+        "netlist": {
+          "columns": [
+            "u",
+            "v",
+            "choose",
+            "product",
+            "sum",
+            "low",
+            "carry",
+            "up",
+            "down",
+            "reversed",
+            "mux",
+            "ascending"
+          ],
+          "rows": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              1,
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              2,
+              2,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              3,
+              3,
+              0,
+              0,
+              1,
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              0,
+              3,
+              3,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              2,
+              2,
+              0,
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              0,
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              2,
+              3,
+              3,
+              0,
+              2,
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2,
+              3,
+              3,
+              0,
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              0,
+              3,
+              4,
+              0,
+              1,
+              2,
+              1,
+              2,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              3,
+              4,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              0,
+              2,
+              2,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              2,
+              3,
+              3,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              2,
+              3,
+              3,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              4,
+              4,
+              0,
+              1,
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              4,
+              4,
+              0,
+              1,
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0,
+              6,
+              5,
+              1,
+              1,
+              0,
+              1,
+              1,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              6,
+              5,
+              1,
+              1,
+              0,
+              1,
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              3,
+              3,
+              0,
+              2,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              0,
+              3,
+              3,
+              0,
+              2,
+              0,
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              3,
+              4,
+              0,
+              1,
+              2,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              1,
+              3,
+              4,
+              0,
+              1,
+              2,
+              0,
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              2,
+              0,
+              6,
+              5,
+              1,
+              1,
+              2,
+              1,
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              1,
+              6,
+              5,
+              1,
+              1,
+              2,
+              1,
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              0,
+              9,
+              6,
+              2,
+              1,
+              2,
+              1,
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              1,
+              9,
+              6,
+              2,
+              1,
+              2,
+              1,
+              3,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "matched": true
+    },
+    "PortPairs": {
+      "status": "STATIC_OK",
+      "detail": {
+        "cells": 21,
+        "ports": [
+          "small",
+          "quickest",
+          "large",
+          "slowest",
+          "narrow",
+          "left",
+          "wide",
+          "right",
+          "shortGate",
+          "first",
+          "longGate",
+          "second"
+        ],
+        "links": [],
+        "limits": {
+          "small": [
+            "quickest",
+            5,
+            null,
+            null
+          ],
+          "large": [
+            "slowest",
+            27,
+            null,
+            null
+          ],
+          "narrow": [
+            "left",
+            null,
+            2,
+            null
+          ],
+          "wide": [
+            "right",
+            null,
+            4,
+            null
+          ],
+          "shortGate": [
+            "first",
+            null,
+            null,
+            3
+          ],
+          "longGate": [
+            "second",
+            null,
+            null,
+            5
+          ]
+        }
+      },
+      "matched": true
+    },
+    "CapacityOnPulse": {
+      "status": "ERROR",
+      "expected": "CONTRACT_MEDIUM",
+      "stage": "structure",
+      "source": {
+        "file": "src/case.rsl",
+        "start": 1408,
+        "end": 1409,
+        "line": 34,
+        "column": 43,
+        "endLine": 34,
+        "endColumn": 44
+      },
+      "detail": "src/case.rsl:34:43: CONTRACT_MEDIUM: capacity 只用于 ITEM 接口",
+      "matched": true
+    }
+  },
+  "messageOrder": {
+    "case": "Insufficient",
+    "previous": "src/case.rsl:9:9: TIMING_UNSAT setup 允许 1gt，实现需要 74gt {setup=74, minPeriod=74, validAfter=10, minLow=5, hold=12, minHigh=5}",
+    "current": "src/case.rsl:9:9: TIMING_UNSAT setup 允许 1gt，实现需要 74gt {minHigh=5, hold=12, minLow=5, validAfter=10, minPeriod=74, setup=74}",
+    "sameValues": {
+      "minHigh": 5,
+      "hold": 12,
+      "minLow": 5,
+      "validAfter": 10,
+      "minPeriod": 74,
+      "setup": 74
+    }
+  }
+}

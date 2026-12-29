@@ -1,0 +1,25 @@
+module maps.river
+
+machine Cross10(margin: PositiveInt = 10) {
+    place Crossbar(lanes = 10, pitch = 3, margin = margin, delay = 4gt) as ridge at (0, 0, 0) fixed
+    expose ridge.X0in as X0in
+    expose ridge.X0out as X0out
+    expose ridge.X1in as X1in
+    expose ridge.X1out as X1out
+    expose ridge.X2in as X2in
+    expose ridge.X2out as X2out
+    expose ridge.X3in as X3in
+    expose ridge.X3out as X3out
+    expose ridge.X4in as X4in
+    expose ridge.X4out as X4out
+    expose ridge.Z0in as Z0in
+    expose ridge.Z0out as Z0out
+    expose ridge.Z1in as Z1in
+    expose ridge.Z1out as Z1out
+    expose ridge.Z2in as Z2in
+    expose ridge.Z2out as Z2out
+    expose ridge.Z3in as Z3in
+    expose ridge.Z3out as Z3out
+    expose ridge.Z4in as Z4in
+    expose ridge.Z4out as Z4out
+}

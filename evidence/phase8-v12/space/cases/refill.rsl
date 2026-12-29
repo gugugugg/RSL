@@ -1,0 +1,7 @@
+module verification.rig
+
+machine PulseRack {
+    self[0,0,0]=mc.barrel
+    override self[0,0,0]=mc.barrel
+    inventory self[0,0,0] { slot[7] = stack(mc.emerald, 4) }
+}

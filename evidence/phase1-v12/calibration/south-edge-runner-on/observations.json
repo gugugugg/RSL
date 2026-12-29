@@ -1,0 +1,1700 @@
+{
+  "runId": "south-edge-runner-on",
+  "designId": "design-9f81fa5d-2b57-4591-9070-5456be29b364",
+  "candidateId": "candidate-ee3a904c-8a27-4770-817a-e2b051c8a49a",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "specId": "spec-e0bb5525-e1b8-43ce-b969-e13b8601145b",
+  "planId": "plan-af90ab74-20a2-3481-a8f4-b6586c819ede",
+  "minecraft": "26.4.1",
+  "dimension": "minecraft:overworld",
+  "seed": 0,
+  "mounts": {
+    "main": {
+      "x": 6,
+      "y": 80,
+      "z": 14
+    }
+  },
+  "ports": {
+    "inA": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-Z",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 14
+      },
+      "drive": {
+        "x": 6,
+        "y": 81,
+        "z": 13
+      }
+    },
+    "headA": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 1
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 15
+      }
+    },
+    "tailA": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 16
+      }
+    },
+    "outA": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 17
+      }
+    },
+    "inB": {
+      "part": "main",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "face": "-Z",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 14
+      },
+      "drive": {
+        "x": 4,
+        "y": 81,
+        "z": 13
+      }
+    },
+    "headB": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 1
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 15
+      }
+    },
+    "tailB": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 16
+      }
+    },
+    "outB": {
+      "part": "main",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "face": "+Z",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 17
+      }
+    }
+  },
+  "cells": [
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 14
+      },
+      "block": "minecraft:stone",
+      "owner": "A",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 15
+      },
+      "block": "minecraft:stone",
+      "owner": "A",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 16
+      },
+      "block": "minecraft:stone",
+      "owner": "A",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 80,
+        "z": 17
+      },
+      "block": "minecraft:stone",
+      "owner": "A",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 0,
+        "z": 0
+      },
+      "world": {
+        "x": 4,
+        "y": 80,
+        "z": 14
+      },
+      "block": "minecraft:stone",
+      "owner": "B",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 0,
+        "z": 1
+      },
+      "world": {
+        "x": 4,
+        "y": 80,
+        "z": 15
+      },
+      "block": "minecraft:stone",
+      "owner": "B",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 0,
+        "z": 2
+      },
+      "world": {
+        "x": 4,
+        "y": 80,
+        "z": 16
+      },
+      "block": "minecraft:stone",
+      "owner": "B",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 0,
+        "z": 3
+      },
+      "world": {
+        "x": 4,
+        "y": 80,
+        "z": 17
+      },
+      "block": "minecraft:stone",
+      "owner": "B",
+      "actualState": "Block{minecraft:stone}"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 1
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 15
+      },
+      "block": "minecraft:repeater",
+      "owner": "A",
+      "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 16
+      },
+      "block": "minecraft:repeater",
+      "owner": "A",
+      "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 1
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 15
+      },
+      "block": "minecraft:repeater",
+      "owner": "B",
+      "actualState": "Block{minecraft:repeater}[delay=2,facing=north,locked=false,powered=false]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 16
+      },
+      "block": "minecraft:repeater",
+      "owner": "B",
+      "actualState": "Block{minecraft:repeater}[delay=3,facing=north,locked=false,powered=false]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 14
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "A",
+      "actualState": "Block{minecraft:redstone_wire}[east=none,north=side,power=0,south=side,west=none]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": 0,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 6,
+        "y": 81,
+        "z": 17
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "A",
+      "actualState": "Block{minecraft:redstone_wire}[east=none,north=side,power=0,south=side,west=none]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 0
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 14
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "B",
+      "actualState": "Block{minecraft:redstone_wire}[east=none,north=side,power=0,south=side,west=none]"
+    },
+    {
+      "part": "main",
+      "local": {
+        "x": -2,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 4,
+        "y": 81,
+        "z": 17
+      },
+      "block": "minecraft:redstone_wire",
+      "owner": "B",
+      "actualState": "Block{minecraft:redstone_wire}[east=none,north=side,power=0,south=side,west=none]"
+    }
+  ],
+  "initialContentsByTrial": [
+    []
+  ],
+  "spatialSamples": [],
+  "injections": [],
+  "teardown": [],
+  "players": [],
+  "chunkMode": "loaded",
+  "chunkActivity": [
+    {
+      "trial": "both",
+      "gt": -12,
+      "phase": "pre",
+      "dimension": "minecraft:overworld",
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "site": {
+    "status": "PASS",
+    "seed": 0,
+    "minY": -64,
+    "maxY": 319,
+    "rules": {
+      "spawnMobs": false,
+      "randomTickSpeed": 0,
+      "difficulty": "PEACEFUL"
+    },
+    "chunks": [
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 0,
+        "volume": {
+          "min": {
+            "x": 4,
+            "y": 80,
+            "z": 14
+          },
+          "max": {
+            "x": 6,
+            "y": 81,
+            "z": 15
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      },
+      {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "z": 1,
+        "volume": {
+          "min": {
+            "x": 4,
+            "y": 80,
+            "z": 16
+          },
+          "max": {
+            "x": 6,
+            "y": 81,
+            "z": 17
+          }
+        },
+        "buildHeight": "PASS",
+        "biomes": [
+          "minecraft:desert"
+        ],
+        "slimeChunk": false,
+        "checks": []
+      }
+    ],
+    "conflicts": [],
+    "unknown": [],
+    "assumptions": {}
+  },
+  "trials": [
+    {
+      "id": "both",
+      "warmup": 12,
+      "duration": 12,
+      "nativeT0": 1946,
+      "chunks": [
+        {
+          "x": 0,
+          "z": 0,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "forced": true,
+          "blockTicking": true,
+          "entityTicking": true,
+          "loaded": true
+        }
+      ],
+      "samples": [
+        {
+          "gt": -12,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -12,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -11,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -11,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -10,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -10,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -9,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -9,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -8,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -8,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -7,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -7,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -6,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -6,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -5,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -5,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -4,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -4,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -3,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -3,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -2,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": -1,
+          "phase": "post",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "pre",
+          "values": {
+            "inA": 0,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 0,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 0,
+            "inB": 0
+          }
+        },
+        {
+          "gt": 0,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 1,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 2,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 3,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 0,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 0,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 4,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 5,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 6,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 6,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 7,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 7,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 0,
+            "outA": 0,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 8,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 8,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 9,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 9,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 0,
+            "outB": 0
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 10,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 10,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 11,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 11,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 12,
+          "phase": "pre",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        },
+        {
+          "gt": 12,
+          "phase": "post",
+          "values": {
+            "inA": 15,
+            "headA": 15,
+            "tailA": 15,
+            "outA": 15,
+            "inB": 15,
+            "headB": 15,
+            "tailB": 15,
+            "outB": 15
+          },
+          "drivers": {
+            "inA": 15,
+            "inB": 15
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "gt": -12,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 13
+          },
+          "block": "minecraft:air",
+          "port": "inA",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 2,
+          "gt": -12,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 13
+          },
+          "block": "minecraft:air",
+          "port": "inB",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "seq": 3,
+          "gt": 0,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 13
+          },
+          "block": "minecraft:redstone_block",
+          "port": "inA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 4,
+          "gt": 0,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 14
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "inA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 5,
+          "gt": 0,
+          "phase": "action",
+          "kind": "drive",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 13
+          },
+          "block": "minecraft:redstone_block",
+          "port": "inB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 6,
+          "gt": 0,
+          "phase": "action",
+          "kind": "power",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 14
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "inB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 7,
+          "gt": 4,
+          "phase": "tick",
+          "kind": "dispatch",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 15
+          },
+          "block": "minecraft:repeater",
+          "port": "headA"
+        },
+        {
+          "seq": 8,
+          "gt": 4,
+          "phase": "tick",
+          "kind": "repeater",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 15
+          },
+          "block": "minecraft:repeater",
+          "port": "headA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 9,
+          "gt": 4,
+          "phase": "tick",
+          "kind": "dispatch",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 15
+          },
+          "block": "minecraft:repeater",
+          "port": "headB"
+        },
+        {
+          "seq": 10,
+          "gt": 4,
+          "phase": "tick",
+          "kind": "repeater",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 15
+          },
+          "block": "minecraft:repeater",
+          "port": "headB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 11,
+          "gt": 8,
+          "phase": "tick",
+          "kind": "dispatch",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 16
+          },
+          "block": "minecraft:repeater",
+          "port": "tailA"
+        },
+        {
+          "seq": 12,
+          "gt": 8,
+          "phase": "tick",
+          "kind": "repeater",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 16
+          },
+          "block": "minecraft:repeater",
+          "port": "tailA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 13,
+          "gt": 8,
+          "phase": "tick",
+          "kind": "power",
+          "world": {
+            "x": 6,
+            "y": 81,
+            "z": 17
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "outA",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 14,
+          "gt": 10,
+          "phase": "tick",
+          "kind": "dispatch",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 16
+          },
+          "block": "minecraft:repeater",
+          "port": "tailB"
+        },
+        {
+          "seq": 15,
+          "gt": 10,
+          "phase": "tick",
+          "kind": "repeater",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 16
+          },
+          "block": "minecraft:repeater",
+          "port": "tailB",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 16,
+          "gt": 10,
+          "phase": "tick",
+          "kind": "power",
+          "world": {
+            "x": 4,
+            "y": 81,
+            "z": 17
+          },
+          "block": "minecraft:redstone_wire",
+          "port": "outB",
+          "before": 0,
+          "after": 15
+        }
+      ]
+    }
+  ],
+  "eventCounts": {
+    "both": 16
+  }
+}

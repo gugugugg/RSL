@@ -1,0 +1,32 @@
+{
+  "specId": "spec-8bd10b40-6038-3762-bde7-2f0dd75a4b0e",
+  "revision": "world-65c2b164-d077-3f3f-b2e7-82ecdab0ea89",
+  "missing": {
+    "read": [],
+    "compile": [],
+    "retest": [
+      "$WORK/exchange-final/external-received/external/world-65c2b164-d077-3f3f-b2e7-82ecdab0ea89/base/level.dat",
+      "MISSING dimensions/minecraft/overworld/region/r.0.0.mca",
+      "MISSING level.dat",
+      "REQUIRED world-65c2b164-d077-3f3f-b2e7-82ecdab0ea89"
+    ],
+    "deploy": []
+  },
+  "canRead": true,
+  "canRetest": false,
+  "restoredSpecId": "spec-8bd10b40-6038-3762-bde7-2f0dd75a4b0e",
+  "connectors": {
+    "Amplify": {
+      "entry": "pulse.pier.Forwarder",
+      "input": "upstream",
+      "output": "downstream",
+      "version": "1.3.2"
+    },
+    "Relay": {
+      "entry": "pulse.pier.Forwarder",
+      "input": "upstream",
+      "output": "downstream",
+      "version": "1.3.2"
+    }
+  }
+}

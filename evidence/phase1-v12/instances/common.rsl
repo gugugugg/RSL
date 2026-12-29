@@ -1,0 +1,45 @@
+module app
+structure Plate(n: Int = 1) {
+   self[0..<n,0,0] = mc.stone
+}
+structure Chest { self[0,0,0] = mc.chest }
+component Store(h: Instance<Chest>) {
+   place h as hidden at (2,0,0)
+}
+component View(h: readonly Instance<Chest>) {
+   place h as hidden at (2,0,0)
+   inventory hidden[0,0,0] { slot[0] = stack(mc.stone, 1) }
+}
+component Factory(f: Structure) {
+   place f() as item at (0,0,0)
+}
+component Counter(n: Int) {
+    self[0..<n,0,0] = mc.stone
+    output out: Signal<Bits<n>> at self[0..<n,0,0] face +Z
+}
+record Box { h: Instance<Plate>
+             n: Int }
+component Wrapper(width: Int, delay: Duration = 1rt) {
+    place Counter(width) as data at (0,0,0)
+    expose data.out as q
+}
+component Shared(h: Instance<Chest>) {
+    place h as hidden at (2,0,0)
+    expose hidden as visible
+}
+component Restricted(h: Instance<Chest>) {
+    place h as hidden at (2,0,0)
+    let view: readonly Instance<Chest> = hidden
+    expose view as visible
+}
+component Platform {
+    place Plate(3) as hidden at (2,0,0)
+    expose hidden[0..=1,0,0] as deck
+}
+structure VisiblePad {
+    place Plate() as pad at (2,0,0)
+}
+component BadPublic {
+    place Shared(Chest()) as privateHost at (2,0,0)
+    expose self[4,0,0] as privateCell
+}

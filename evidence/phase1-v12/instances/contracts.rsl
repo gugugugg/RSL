@@ -1,0 +1,124 @@
+module app
+
+component Header(sizeX: Int = 2) {
+    output data: Signal<Bool> at (0,0,0) face +X
+}
+component Pin {
+    self[0,0,0] = mc.stone
+    output bit: Signal<Bool> at self[0,0,0] face +X
+}
+component Opposite {
+    self[0,0,0] = mc.stone
+    output bit: Signal<Bool> at self[0,0,0] face -X
+}
+component Provider(sizeX: Int = 3) {
+    place Pin() as child at (0,0,0)
+    expose child.bit as data
+    self[sizeX,0,0] = mc.glass
+}
+component WrongFace(sizeX: Int = 3) {
+    place Opposite() as child at (0,0,0)
+    expose child.bit as data
+}
+component WrongPosition(sizeX: Int = 3) {
+    place Pin() as child at (1,0,0)
+    expose child.bit as data
+}
+component Carrier(body: Component<Header>) {
+    place body() as item at (0,0,0)
+    expose item.data as tip
+}
+machine KnownFace { place Carrier(Provider) as unit at (0,0,0) }
+machine SwappedFace { place Carrier(WrongFace) as unit at (0,0,0) }
+machine ShiftedFace { place Carrier(WrongPosition) as unit at (0,0,0) }
+
+structure Recursive(n: Int) {
+    if n == 0 { self[0,0,0] = mc.stone }
+    else { place Recursive(n-1) as again at (0,0,0) }
+}
+structure CallBody(body: Structure) { place body() as item at (0,0,0) }
+structure ViaBody { place CallBody(ViaBody) as next at (0,0,0) }
+
+machine Reenter { place Recursive(1) as first at (0,0,0) }
+machine Skipped { place Recursive(0) as first at (0,0,0) }
+machine ThroughArgument { place ViaBody() as first at (0,0,0) }
+
+component ForwardedHeader {
+    place Pin() as source at (0,0,0)
+    expose source.bit as data
+}
+component ForwardedCarrier(body: Component<ForwardedHeader>) {
+    place body() as item at (0,0,0)
+    expose item.data as tip
+}
+machine Forwarded {
+    place ForwardedCarrier(Provider) as unit at (0,0,0)
+    expose unit.tip as out
+}
+component Word {
+    self[0..=1,0,0] = mc.stone
+    output data: Signal<Bits<2>> at self[0..=1,0,0] face +X
+}
+component Flipped {
+    place Word() as child at (0,0,0)
+    expose child.data[1..=0 step -1] as data
+}
+component WordCarrier(body: Component<Word>) {
+    place body() as item at (0,0,0)
+}
+machine Reordered { place WordCarrier(Flipped) as unit at (0,0,0) }
+
+component Lane {
+    self[0..=3,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = 1rt)
+    self[2,1,0] = repeater(output = +X, delay = 2rt)
+    self[3,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[3,1,0] face +X
+}
+machine Rack(count: Int) {
+    let middle = count div 2
+    let rows = array(count,Lane())
+    for i in 0..<count { place rows[i] at (0,0,i*3) }
+    place Lane() as receiver at (4,0,middle*3)
+    connect rows[middle].dst -> receiver.src auto
+    expose rows[middle].src as start
+    expose receiver.dst as finish
+}
+component Wrapped(count: Int) {
+    place Rack(count) as core at (1,0,0)
+    expose core.start as start
+    expose core.finish as finish
+}
+machine Three {
+    place Wrapped(3) as box at (10,0,0)
+    expose box.start as src
+    expose box.finish as dst
+}
+machine Five {
+    place Wrapped(5) as box at (10,0,0)
+    expose box.start as src
+    expose box.finish as dst
+}
+
+environment Site {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(32,74,96)
+}
+testbench ThreeTrial for Three() in Site() {
+    setup { drive dut.src = false
+        wait 12gt }
+    timeline { drive dut.src = true
+        wait 16gt
+        expect dut.dst.value == true }
+}
+testbench FiveTrial for Five() in Site() {
+    setup { drive dut.src = false
+        wait 12gt }
+    timeline { drive dut.src = true
+        wait 16gt
+        expect dut.dst.value == true }
+}
+

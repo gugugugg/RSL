@@ -1,0 +1,33 @@
+module demo.relay
+
+structure Locker {
+    size = Size(1,1,1)
+    default anchor home = Pos(0,0,0)
+    self[0,0,0] = mc.barrel
+    inventory self[0,0,0] {
+        slot[0] = stack(mc.apple,2)
+        slot[1] = keepExisting
+        slot[2] = emptySlot
+    }
+}
+environment Bare {
+    world = empty(mc.overworld)
+    mount = Pos(86, 99, -51)
+    chunks = loaded
+}
+environment Occupied {
+    use Bare()
+    overlay(box(Pos(86,99,-51),Pos(86,99,-51)),mc.barrel)
+}
+testbench Keep for Locker() in Occupied() {
+    timeline {
+        wait 3gt
+        expect quantity(dut[0,0,0],mc.apple) == 2
+    }
+}
+testbench Missing for Locker() in Bare() {
+    timeline {
+        wait 3gt
+        expect quantity(dut[0,0,0],mc.apple) == 2
+    }
+}

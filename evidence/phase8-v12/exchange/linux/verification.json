@@ -1,0 +1,72 @@
+{
+  "archive": "interlock.rsproj",
+  "referenceRun": "run-7edd52b0-d342-4379-a6f0-8a24f7064f59",
+  "entry": "pulse.pier.Interlock",
+  "specId": "spec-30c665a4-bc49-338e-964c-f3c633190cf0",
+  "candidateId": "candidate-351f0bfb-b37c-4bed-a6c0-76ee2944168a",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "designId": "design-6b22381a-3bb9-330f-9508-a5466c499df3",
+  "guest": "Linux rsl-offline 7.3.9-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-15 07:12:22 x86_64 Linux",
+  "adapters": [
+    "lo"
+  ],
+  "mounts": [
+    "rootfs / rootfs rw,size=1862876k,nr_inodes=465719,inode64 0 0",
+    "none /proc proc rw,relatime 0 0",
+    "none /sys sysfs rw,relatime 0 0",
+    "none /dev devtmpfs rw,relatime,size=1862876k,nr_inodes=465719,mode=755,inode64 0 0",
+    "none /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0"
+  ],
+  "recompiledCells": 56,
+  "recompiledCandidateId": "candidate-2c88b539-6e6a-4d25-9afc-f678483d831b",
+  "physicalChanges": [],
+  "metadataDifferences": 0,
+  "oldVerdict": "PASS",
+  "runs": [
+    {
+      "selector": "by-spec",
+      "runId": "run-32262cde-4e36-4986-a0b6-5b0bd2cc12d3",
+      "status": "PASS",
+      "assertions": 3,
+      "edges": {
+        "default/response/firstRise": 10
+      },
+      "advancedGt": 45,
+      "trials": [
+        {
+          "id": "default",
+          "samples": 92,
+          "events": 15,
+          "nativeT0": 5714,
+          "referenceT0": 4080
+        }
+      ],
+      "gameTest": "by-spec/run-32262cde-4e36-4986-a0b6-5b0bd2cc12d3/gametest.xml",
+      "sameSamples": true,
+      "sameRelativeEvents": true
+    },
+    {
+      "selector": "by-run",
+      "runId": "run-ab445340-5074-4a2d-99b6-e6933e078de6",
+      "status": "PASS",
+      "assertions": 3,
+      "edges": {
+        "default/response/firstRise": 10
+      },
+      "advancedGt": 45,
+      "trials": [
+        {
+          "id": "default",
+          "samples": 92,
+          "events": 15,
+          "nativeT0": 8262,
+          "referenceT0": 4080
+        }
+      ],
+      "gameTest": "by-run/run-ab445340-5074-4a2d-99b6-e6933e078de6/gametest.xml",
+      "sameSamples": true,
+      "sameRelativeEvents": true
+    }
+  ],
+  "status": "PASS"
+}

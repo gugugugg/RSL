@@ -1,0 +1,13 @@
+[project]
+name = "dock.lantern"
+version = "0.1.0"
+language = "1.0"
+entry = "dock.lantern.PearlPier"
+
+[target]
+minecraft = "26.4.1"
+loader = "fabric"
+profile = "profiles/lab-fabric.json"
+
+[dependencies]
+"rsl/std" = "0.1.0"

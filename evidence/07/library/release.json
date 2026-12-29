@@ -1,0 +1,56 @@
+{
+  "status": "STATIC_OK",
+  "jars": [
+    "rsl-compiler-0.1.0.jar",
+    "rsl-core-0.1.0.jar",
+    "rsl-tools-0.1.0.jar"
+  ],
+  "package": "rsl/std",
+  "version": "0.1.0",
+  "developmentProfile": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "releaseProfile": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "mods": {
+    "dev_rsl_rsl-core": {
+      "before": "absent",
+      "after": "0.1.0"
+    },
+    "rsl_probe": {
+      "before": "0.1.0-dev",
+      "after": "0.1.0"
+    }
+  },
+  "remainingProfileFieldsEqual": true,
+  "compiled": 24,
+  "sameDesignAsArchived": 24,
+  "sameBlueprintExceptCandidateAndProfileIds": 24,
+  "roundTrips": 24,
+  "sameTestPlans": 3,
+  "retainedDevelopmentCoverage": true,
+  "newNativeRuns": 0,
+  "entries": [
+    "std.build.Actuator",
+    "std.build.ServiceWalk",
+    "std.farm.Assays",
+    "std.farm.Catchment",
+    "std.farm.Pit",
+    "std.farm.Platform",
+    "std.farm.SlimeFarm",
+    "std.logic.Counter",
+    "std.logic.HalfAdder",
+    "std.logistics.Collector",
+    "std.logistics.FilterHopper",
+    "std.logistics.HopperChain",
+    "std.logistics.SeededBuffer",
+    "std.portal.Gate",
+    "std.portal.PortalReceiver",
+    "std.portal.PortalSender",
+    "std.portal.Relay",
+    "std.routing.Array16",
+    "std.sorting.SlimeSorter",
+    "std.timing.Bed",
+    "std.timing.Cascade",
+    "std.timing.Lane",
+    "std.timing.Track",
+    "std.timing.TwinDelay"
+  ]
+}

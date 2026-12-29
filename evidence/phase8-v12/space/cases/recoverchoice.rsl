@@ -1,0 +1,12 @@
+module verification.rig
+
+structure Rail {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = repeater(output = +X, delay = 2rt)
+}
+component Carrier {
+    place Rail() as plank at (0,0,0) flexible within box((0,0,0),(0,0,0)) allow rotations [(+Z,+Y),(+Y,+Z)]
+}
+machine PulseRack {
+    place Carrier() as stand at (-7,0,5)
+}

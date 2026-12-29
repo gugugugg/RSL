@@ -1,0 +1,35 @@
+module lab.scopes
+
+component Tray(n: PositiveInt) {
+    self[0..<n,0,0] = mc.stone
+    prefer minimize volume()
+}
+machine Scales(a: PositiveInt = 2, b: PositiveInt = 4) {
+    place Tray(a) as first at (0,0,0)
+    place Tray(b) as second at (0,0,4)
+}
+machine SumCost(a: PositiveInt = 2, b: PositiveInt = 4) {
+    place Tray(a) as first at (0,0,0)
+    place Tray(b) as second at (0,0,4)
+    prefer minimize sum(materials())
+}
+machine MaxCost(a: PositiveInt = 2, b: PositiveInt = 4) {
+    place Tray(a) as first at (0,0,0)
+    place Tray(b) as second at (0,0,4)
+    prefer minimize max(volume())
+}
+machine Parent(a: PositiveInt = 2, b: PositiveInt = 4) {
+    place Tray(a) as first at (0,0,0)
+    place Tray(b) as second at (0,0,4)
+    require materials() <= 7
+    prefer maximize materials()
+}
+machine FixedPriority {
+    place Tray(1) as first at (0,0,0) fixed
+    place Tray(2) as second at (0,0,2) flexible within box((0,0,1),(0,0,3)) allow rotations [0]
+    prefer minimize volume()
+    prefer weighted {
+        maximize volume() weight 4 scale 10
+        minimize sum(materials()) weight 1 scale 2
+    }
+}

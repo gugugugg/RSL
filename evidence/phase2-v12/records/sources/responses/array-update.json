@@ -1,0 +1,1601 @@
+{
+  "candidateId": "candidate-c3583b6a-d1f1-4584-a061-0badf2dacef2",
+  "designId": "design-358f2313-cd3b-30ad-8499-70fb881275d5",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "compiler": "0.1.0",
+  "compilerBuild": "v1.2-stage2",
+  "parameters": {
+    "phase": {
+      "type": "Duration",
+      "value": "8",
+      "denominator": "1"
+    }
+  },
+  "parameterOrigins": {
+    "phase": {
+      "file": "src/survey.rsl",
+      "line": 33,
+      "column": 34,
+      "start": 1091,
+      "end": 1094,
+      "path": "phase",
+      "reason": "test-target",
+      "chain": [
+        "phase"
+      ]
+    }
+  },
+  "parameterDeclarations": {
+    "phase": {
+      "file": "src/survey.rsl",
+      "start": 579,
+      "end": 600,
+      "line": 17,
+      "column": 16,
+      "endLine": 17,
+      "endColumn": 37
+    }
+  },
+  "typeArguments": [],
+  "partId": "main",
+  "machinePos": {
+    "x": -9,
+    "y": 3,
+    "z": 4
+  },
+  "cell": {
+    "part": "main",
+    "pos": {
+      "x": -9,
+      "y": 3,
+      "z": 4
+    },
+    "block": "minecraft:repeater",
+    "state": {
+      "powered": "false",
+      "locked": "false",
+      "delay": "3",
+      "facing": "north"
+    },
+    "owner": "south.sensor",
+    "sources": {
+      "block": {
+        "file": "src/survey.rsl",
+        "line": 6,
+        "column": 21,
+        "start": 155,
+        "end": 190,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "facing": {
+        "file": "src/survey.rsl",
+        "line": 6,
+        "column": 39,
+        "start": 173,
+        "end": 175,
+        "path": "south.sensor",
+        "reason": "output",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "delay": {
+        "file": "src/survey.rsl",
+        "line": 19,
+        "column": 14,
+        "start": 646,
+        "end": 649,
+        "path": "row[0]",
+        "reason": "delay",
+        "chain": [
+          "row[0]",
+          "row[0] @ src/survey.rsl:19:14",
+          "tune @ src/survey.rsl:20:19",
+          "south.tune @ src/survey.rsl:20:11",
+          "row[0] @ src/survey.rsl:19:14",
+          "south.tune @ src/survey.rsl:12:17",
+          "south.sensor.tune @ src/survey.rsl:12:11",
+          "row[0] @ src/survey.rsl:19:14",
+          "south.sensor @ src/survey.rsl:6:51"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "block": {
+      "file": "src/survey.rsl",
+      "line": 6,
+      "column": 21,
+      "start": 155,
+      "end": 190,
+      "path": "south.sensor",
+      "reason": "assign",
+      "chain": [
+        "south.sensor"
+      ]
+    },
+    "facing": {
+      "file": "src/survey.rsl",
+      "line": 6,
+      "column": 39,
+      "start": 173,
+      "end": 175,
+      "path": "south.sensor",
+      "reason": "output",
+      "chain": [
+        "south.sensor"
+      ]
+    },
+    "delay": {
+      "file": "src/survey.rsl",
+      "line": 19,
+      "column": 14,
+      "start": 646,
+      "end": 649,
+      "path": "row[0]",
+      "reason": "delay",
+      "chain": [
+        "row[0]",
+        "row[0] @ src/survey.rsl:19:14",
+        "tune @ src/survey.rsl:20:19",
+        "south.tune @ src/survey.rsl:20:11",
+        "row[0] @ src/survey.rsl:19:14",
+        "south.tune @ src/survey.rsl:12:17",
+        "south.sensor.tune @ src/survey.rsl:12:11",
+        "row[0] @ src/survey.rsl:19:14",
+        "south.sensor @ src/survey.rsl:6:51"
+      ]
+    }
+  },
+  "owner": "south.sensor",
+  "field": "delay",
+  "effectiveValue": "3rt",
+  "source": {
+    "file": "src/survey.rsl",
+    "line": 19,
+    "column": 14,
+    "start": 646,
+    "end": 649,
+    "path": "row[0]",
+    "reason": "delay",
+    "chain": [
+      "row[0]",
+      "row[0] @ src/survey.rsl:19:14",
+      "tune @ src/survey.rsl:20:19",
+      "south.tune @ src/survey.rsl:20:11",
+      "row[0] @ src/survey.rsl:19:14",
+      "south.tune @ src/survey.rsl:12:17",
+      "south.sensor.tune @ src/survey.rsl:12:11",
+      "row[0] @ src/survey.rsl:19:14",
+      "south.sensor @ src/survey.rsl:6:51"
+    ]
+  },
+  "sourceStatus": "KNOWN",
+  "provenance": {
+    "expansionStack": [
+      {
+        "path": "",
+        "definition": "review.field.Survey",
+        "kind": "machine",
+        "part": "main",
+        "parameters": {
+          "phase": {
+            "numerator": 8,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "phase": {
+            "file": "src/survey.rsl",
+            "line": 33,
+            "column": 34,
+            "start": 1091,
+            "end": 1094,
+            "path": "phase",
+            "reason": "test-target",
+            "chain": [
+              "phase"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 564,
+          "end": 951,
+          "line": 17,
+          "column": 1,
+          "endLine": 27,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "phase": {
+            "file": "src/survey.rsl",
+            "start": 579,
+            "end": 600,
+            "line": 17,
+            "column": 16,
+            "endLine": 17,
+            "endColumn": 37
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey"
+        ]
+      },
+      {
+        "path": "south",
+        "definition": "review.field.Sampler",
+        "kind": "component",
+        "part": "main",
+        "parameters": {
+          "tune": {
+            "numerator": 6,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 340,
+          "end": 562,
+          "line": 11,
+          "column": 1,
+          "endLine": 16,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "start": 358,
+            "end": 378,
+            "line": 11,
+            "column": 19,
+            "endLine": 11,
+            "endColumn": 39
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey",
+          "review.field.Sampler"
+        ]
+      },
+      {
+        "path": "south.sensor",
+        "definition": "review.field.Crank",
+        "kind": "redstone",
+        "part": "main",
+        "parameters": {
+          "tune": {
+            "numerator": 6,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17",
+              "south.sensor.tune @ src/survey.rsl:12:11"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 23,
+          "end": 338,
+          "line": 3,
+          "column": 1,
+          "endLine": 10,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "start": 38,
+            "end": 58,
+            "line": 3,
+            "column": 16,
+            "endLine": 3,
+            "endColumn": 36
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey",
+          "review.field.Sampler",
+          "review.field.Crank"
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "instance": "south",
+        "parent": "",
+        "part": "main",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 1
+          }
+        },
+        "mode": "fixed",
+        "source": {
+          "file": "src/survey.rsl",
+          "start": 655,
+          "end": 716,
+          "line": 20,
+          "column": 5,
+          "endLine": 20,
+          "endColumn": 66
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-84093c7c-e576-390e-b3ea-5680c4157225",
+        "worldTransform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 1
+          }
+        },
+        "automatic": false
+      },
+      {
+        "instance": "south.sensor",
+        "parent": "south",
+        "part": "main",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "mode": "fixed",
+        "source": {
+          "file": "src/survey.rsl",
+          "start": 387,
+          "end": 427,
+          "line": 12,
+          "column": 5,
+          "endLine": 12,
+          "endColumn": 45
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-7cd1921f-7fb9-3868-a5eb-bc05cfe1a4e1",
+        "worldTransform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 3
+          }
+        },
+        "automatic": false
+      }
+    ],
+    "argumentChain": [
+      {
+        "path": "south.sensor",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "delay",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17",
+            "south.sensor.tune @ src/survey.rsl:12:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.sensor @ src/survey.rsl:6:51"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 6,
+          "column": 51,
+          "start": 185,
+          "end": 189,
+          "path": "south.sensor",
+          "reason": "delay",
+          "chain": [
+            "south.sensor"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17",
+              "south.sensor.tune @ src/survey.rsl:12:11"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 6
+      },
+      {
+        "path": "south",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17",
+            "south.sensor.tune @ src/survey.rsl:12:11"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 12,
+          "column": 11,
+          "start": 393,
+          "end": 404,
+          "path": "south.sensor.tune",
+          "reason": "argument",
+          "chain": [
+            "south.sensor.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 3
+      },
+      {
+        "path": "south",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 12,
+          "column": 17,
+          "start": 399,
+          "end": 403,
+          "path": "south.tune",
+          "reason": "argument",
+          "chain": [
+            "south.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 3
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 20,
+          "column": 11,
+          "start": 661,
+          "end": 676,
+          "path": "south.tune",
+          "reason": "argument",
+          "chain": [
+            "south.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 2
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 20,
+          "column": 19,
+          "start": 669,
+          "end": 675,
+          "path": "tune",
+          "reason": "argument",
+          "chain": [
+            "tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "assignment",
+            "chain": [
+              "row[0]"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 2,
+        "selected": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "tune",
+          "reason": "argument",
+          "chain": [
+            "tune"
+          ]
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "assignment",
+          "chain": [
+            "row[0]"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "assignment",
+          "chain": [
+            "row[0]"
+          ]
+        },
+        "inputs": [],
+        "indices": [],
+        "ordinal": 1
+      }
+    ],
+    "indices": [],
+    "lastUse": {
+      "file": "src/survey.rsl",
+      "line": 6,
+      "column": 51,
+      "start": 185,
+      "end": 189,
+      "path": "south.sensor",
+      "reason": "delay",
+      "chain": [
+        "south.sensor"
+      ]
+    },
+    "operation": 6,
+    "statement": {
+      "path": "south.sensor",
+      "kind": "assign",
+      "policy": "strict",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 6,
+        "column": 5,
+        "start": 139,
+        "end": 190,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "text": "self[1, 1, 0] = repeater(output = +X, delay = tune)",
+      "indices": [],
+      "owner": "south.sensor",
+      "intent": "write"
+    },
+    "networks": [],
+    "ports": []
+  },
+  "upstreamStatus": "TOPOLOGY",
+  "upstreamPath": [
+    {
+      "partId": "main",
+      "machinePos": {
+        "x": -9,
+        "y": 3,
+        "z": 4
+      },
+      "owner": "south.sensor",
+      "block": "minecraft:repeater",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 19,
+        "column": 14,
+        "start": 646,
+        "end": 649,
+        "path": "row[0]",
+        "reason": "delay",
+        "chain": [
+          "row[0]",
+          "row[0] @ src/survey.rsl:19:14",
+          "tune @ src/survey.rsl:20:19",
+          "south.tune @ src/survey.rsl:20:11",
+          "row[0] @ src/survey.rsl:19:14",
+          "south.tune @ src/survey.rsl:12:17",
+          "south.sensor.tune @ src/survey.rsl:12:11",
+          "row[0] @ src/survey.rsl:19:14",
+          "south.sensor @ src/survey.rsl:6:51"
+        ]
+      },
+      "effectiveValue": "3rt"
+    },
+    {
+      "partId": "main",
+      "machinePos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "owner": "south.sensor",
+      "block": "minecraft:redstone_wire",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 5,
+        "column": 21,
+        "start": 117,
+        "end": 133,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      }
+    }
+  ],
+  "upstream": "south.sensor",
+  "upstreamMachinePos": {
+    "x": -9,
+    "y": 3,
+    "z": 4
+  },
+  "upstreamProvenance": {
+    "expansionStack": [
+      {
+        "path": "",
+        "definition": "review.field.Survey",
+        "kind": "machine",
+        "part": "main",
+        "parameters": {
+          "phase": {
+            "numerator": 8,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "phase": {
+            "file": "src/survey.rsl",
+            "line": 33,
+            "column": 34,
+            "start": 1091,
+            "end": 1094,
+            "path": "phase",
+            "reason": "test-target",
+            "chain": [
+              "phase"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 564,
+          "end": 951,
+          "line": 17,
+          "column": 1,
+          "endLine": 27,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "phase": {
+            "file": "src/survey.rsl",
+            "start": 579,
+            "end": 600,
+            "line": 17,
+            "column": 16,
+            "endLine": 17,
+            "endColumn": 37
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey"
+        ]
+      },
+      {
+        "path": "south",
+        "definition": "review.field.Sampler",
+        "kind": "component",
+        "part": "main",
+        "parameters": {
+          "tune": {
+            "numerator": 6,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 340,
+          "end": 562,
+          "line": 11,
+          "column": 1,
+          "endLine": 16,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "start": 358,
+            "end": 378,
+            "line": 11,
+            "column": 19,
+            "endLine": 11,
+            "endColumn": 39
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey",
+          "review.field.Sampler"
+        ]
+      },
+      {
+        "path": "south.sensor",
+        "definition": "review.field.Crank",
+        "kind": "redstone",
+        "part": "main",
+        "parameters": {
+          "tune": {
+            "numerator": 6,
+            "denominator": 1,
+            "dimension": {
+              "game": 1,
+              "wall": 0,
+              "length": 0,
+              "angle": 0,
+              "items": 0
+            }
+          }
+        },
+        "origins": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17",
+              "south.sensor.tune @ src/survey.rsl:12:11"
+            ]
+          }
+        },
+        "definitionSpan": {
+          "file": "src/survey.rsl",
+          "start": 23,
+          "end": 338,
+          "line": 3,
+          "column": 1,
+          "endLine": 10,
+          "endColumn": 2
+        },
+        "parameterDeclarations": {
+          "tune": {
+            "file": "src/survey.rsl",
+            "start": 38,
+            "end": 58,
+            "line": 3,
+            "column": 16,
+            "endLine": 3,
+            "endColumn": 36
+          }
+        },
+        "indices": [],
+        "stack": [
+          "review.field.Survey",
+          "review.field.Sampler",
+          "review.field.Crank"
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "instance": "south",
+        "parent": "",
+        "part": "main",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 1
+          }
+        },
+        "mode": "fixed",
+        "source": {
+          "file": "src/survey.rsl",
+          "start": 655,
+          "end": 716,
+          "line": 20,
+          "column": 5,
+          "endLine": 20,
+          "endColumn": 66
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-84093c7c-e576-390e-b3ea-5680c4157225",
+        "worldTransform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 1
+          }
+        },
+        "automatic": false
+      },
+      {
+        "instance": "south.sensor",
+        "parent": "south",
+        "part": "main",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "transform": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "mode": "fixed",
+        "source": {
+          "file": "src/survey.rsl",
+          "start": 387,
+          "end": 427,
+          "line": 12,
+          "column": 5,
+          "endLine": 12,
+          "endColumn": 45
+        },
+        "indices": [],
+        "access": "private",
+        "readonly": false,
+        "obligation": "requirement-7cd1921f-7fb9-3868-a5eb-bc05cfe1a4e1",
+        "worldTransform": {
+          "xAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -9,
+            "y": 2,
+            "z": 3
+          }
+        },
+        "automatic": false
+      }
+    ],
+    "argumentChain": [
+      {
+        "path": "south.sensor",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "delay",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17",
+            "south.sensor.tune @ src/survey.rsl:12:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.sensor @ src/survey.rsl:6:51"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 6,
+          "column": 51,
+          "start": 185,
+          "end": 189,
+          "path": "south.sensor",
+          "reason": "delay",
+          "chain": [
+            "south.sensor"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17",
+              "south.sensor.tune @ src/survey.rsl:12:11"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 6
+      },
+      {
+        "path": "south",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17",
+            "south.sensor.tune @ src/survey.rsl:12:11"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 12,
+          "column": 11,
+          "start": 393,
+          "end": 404,
+          "path": "south.sensor.tune",
+          "reason": "argument",
+          "chain": [
+            "south.sensor.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11",
+              "row[0] @ src/survey.rsl:19:14",
+              "south.tune @ src/survey.rsl:12:17"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 3
+      },
+      {
+        "path": "south",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11",
+            "row[0] @ src/survey.rsl:19:14",
+            "south.tune @ src/survey.rsl:12:17"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 12,
+          "column": 17,
+          "start": 399,
+          "end": 403,
+          "path": "south.tune",
+          "reason": "argument",
+          "chain": [
+            "south.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19",
+              "south.tune @ src/survey.rsl:20:11"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 3
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19",
+            "south.tune @ src/survey.rsl:20:11"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 20,
+          "column": 11,
+          "start": 661,
+          "end": 676,
+          "path": "south.tune",
+          "reason": "argument",
+          "chain": [
+            "south.tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "argument",
+            "chain": [
+              "row[0]",
+              "row[0] @ src/survey.rsl:19:14",
+              "tune @ src/survey.rsl:20:19"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 2
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "argument",
+          "chain": [
+            "row[0]",
+            "row[0] @ src/survey.rsl:19:14",
+            "tune @ src/survey.rsl:20:19"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 20,
+          "column": 19,
+          "start": 669,
+          "end": 675,
+          "path": "tune",
+          "reason": "argument",
+          "chain": [
+            "tune"
+          ]
+        },
+        "inputs": [
+          {
+            "file": "src/survey.rsl",
+            "line": 19,
+            "column": 14,
+            "start": 646,
+            "end": 649,
+            "path": "row[0]",
+            "reason": "assignment",
+            "chain": [
+              "row[0]"
+            ]
+          }
+        ],
+        "indices": [],
+        "ordinal": 2,
+        "selected": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "tune",
+          "reason": "argument",
+          "chain": [
+            "tune"
+          ]
+        }
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "assignment",
+          "chain": [
+            "row[0]"
+          ]
+        },
+        "use": {
+          "file": "src/survey.rsl",
+          "line": 19,
+          "column": 14,
+          "start": 646,
+          "end": 649,
+          "path": "row[0]",
+          "reason": "assignment",
+          "chain": [
+            "row[0]"
+          ]
+        },
+        "inputs": [],
+        "indices": [],
+        "ordinal": 1
+      }
+    ],
+    "indices": [],
+    "lastUse": {
+      "file": "src/survey.rsl",
+      "line": 6,
+      "column": 51,
+      "start": 185,
+      "end": 189,
+      "path": "south.sensor",
+      "reason": "delay",
+      "chain": [
+        "south.sensor"
+      ]
+    },
+    "operation": 6,
+    "statement": {
+      "path": "south.sensor",
+      "kind": "assign",
+      "policy": "strict",
+      "source": {
+        "file": "src/survey.rsl",
+        "line": 6,
+        "column": 5,
+        "start": 139,
+        "end": 190,
+        "path": "south.sensor",
+        "reason": "assign",
+        "chain": [
+          "south.sensor"
+        ]
+      },
+      "text": "self[1, 1, 0] = repeater(output = +X, delay = tune)",
+      "indices": [],
+      "owner": "south.sensor",
+      "intent": "write"
+    },
+    "networks": [],
+    "ports": []
+  },
+  "upstreamSource": {
+    "file": "src/survey.rsl",
+    "line": 19,
+    "column": 14,
+    "start": 646,
+    "end": 649,
+    "path": "row[0]",
+    "reason": "delay",
+    "chain": [
+      "row[0]",
+      "row[0] @ src/survey.rsl:19:14",
+      "tune @ src/survey.rsl:20:19",
+      "south.tune @ src/survey.rsl:20:11",
+      "row[0] @ src/survey.rsl:19:14",
+      "south.tune @ src/survey.rsl:12:17",
+      "south.sensor.tune @ src/survey.rsl:12:11",
+      "row[0] @ src/survey.rsl:19:14",
+      "south.sensor @ src/survey.rsl:6:51"
+    ]
+  },
+  "upstreamValue": "3rt"
+}

@@ -1,0 +1,14 @@
+module verification.rig
+
+structure Crate(kind: BlockState, stock: ItemStack, liquid: Fluid, crate: BlockEntity, env: Biome, world: Dimension) {
+    self[0,0,0] = kind
+    self[1,0,0] = liquid
+    self[2,0,0] = crate
+    inventory self[2,0,0] { slot[20] = stock }
+    self[3,0,0] = block(mc.stone_slab, state=Map(("type","top")))
+}
+machine PulseRack {
+    place Crate(block(mc.oak_log,axis="x"), stack(mc.iron_ingot,4), fluid(mc.water,level=3),
+        blockEntity(block(mc.barrel, facing="west"), facing="east", CustomName="Seed"),
+        mc.stone, mc.overworld) as frame at (-2,0,2) forward +X
+}

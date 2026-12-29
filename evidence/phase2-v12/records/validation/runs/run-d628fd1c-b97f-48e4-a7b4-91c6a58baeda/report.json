@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-bd280520-d121-3e00-9344-ed666516508c",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "candidateId": "candidate-0a34ca49-dc61-47ba-9615-0ae31b9bac40",
+  "designId": "design-fa00f6c9-087e-3961-940b-e2b0330df03a",
+  "runId": "run-d628fd1c-b97f-48e4-a7b4-91c6a58baeda",
+  "test": "demo.validation.ComponentOnly",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": -1,
+          "volume": {
+            "min": {
+              "x": 3,
+              "y": 79,
+              "z": -1
+            },
+            "max": {
+              "x": 3,
+              "y": 80,
+              "z": -1
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        },
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 3,
+              "y": 79,
+              "z": 0
+            },
+            "max": {
+              "x": 3,
+              "y": 80,
+              "z": 1
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 1,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 142,
+        "column": 9,
+        "start": 3591,
+        "end": 3638,
+        "path": "ComponentOnly",
+        "reason": "timeline",
+        "chain": [
+          "ComponentOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 10,
+        "column": 5,
+        "start": 197,
+        "end": 252,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Shelf() as shelf at (3, 0, 0) forward -X mirror X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "demo.validation.Cabinet",
+      "definition": "demo.validation.Cabinet",
+      "id": "acceptance/requirement-910e69b4-cf0c-3ac9-8e46-db125a75eaa4",
+      "target": "shelf",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "forward": "-X",
+        "mirror": "X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": 3,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 3,
+          "y": -1,
+          "z": 1
+        }
+      },
+      "originalScope": "PUBLIC",
+      "originId": "requirement-910e69b4-cf0c-3ac9-8e46-db125a75eaa4",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-910e69b4-cf0c-3ac9-8e46-db125a75eaa4"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 10,
+        "column": 5,
+        "start": 197,
+        "end": 252,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Shelf() as shelf at (3, 0, 0) forward -X mirror X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "PUBLIC",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "demo.validation.Cabinet",
+      "definition": "demo.validation.Cabinet",
+      "id": "requirement-910e69b4-cf0c-3ac9-8e46-db125a75eaa4",
+      "target": "shelf",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "forward": "-X",
+        "mirror": "X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        "offset": {
+          "x": 3,
+          "y": 0,
+          "z": 0
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": 3,
+          "y": -1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "block": "minecraft:barrel",
+      "operation": "support",
+      "rule": "UNSUPPORTED",
+      "part": "main",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "instance": "shelf",
+      "owner": "shelf",
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 6,
+        "column": 27,
+        "start": 142,
+        "end": 151,
+        "path": "shelf",
+        "reason": "block",
+        "chain": [
+          "shelf"
+        ]
+      },
+      "count": 1,
+      "scope": "IMPLEMENTATION",
+      "status": "PASS",
+      "id": "requirement-ab5c14b3-1fc4-31e9-8c05-bb3e75ea67c8",
+      "basis": "observations.json#cells"
+    }
+  ],
+  "profileCheck": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:barrel",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-238a0d66-b332-3659-b8cb-d1152804ab01",
+  "rootJobId": "job-152bebca-abe8-4b96-ad31-301f0caf5f32",
+  "specRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 0,
+  "reservedGt": 0,
+  "mapping": {},
+  "candidateRevision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4"
+}

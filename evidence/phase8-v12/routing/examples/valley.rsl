@@ -1,0 +1,11 @@
+module valley.forms
+component Bracket(n: PositiveInt) {
+    self[0..<n, 0, 0] = mc.stone
+    prefer minimize volume()
+}
+machine Bank(n: PositiveInt = 2, reach: PositiveInt = 4, cap: PositiveInt = 30) {
+    place Bracket(n) as deck at (0,0,0)
+    self[reach,0,0] = mc.glass
+    require volume() <= cap
+    prefer minimize materials()
+}

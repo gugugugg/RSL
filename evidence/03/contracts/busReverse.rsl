@@ -1,0 +1,18 @@
+module evidence.contract
+
+component Driver {
+    self[0, 0, 0..=2 step 2] = mc.stone
+    self[0, 1, 0..=2 step 2] = mc.redstone_wire
+    output src: Bus<2> at self[0, 1, 0..=2 step 2] face +X
+}
+component Receiver {
+    self[0, 0, 0..=2 step 2] = mc.stone
+    self[0, 1, 0..=2 step 2] = mc.redstone_wire
+    input dst: Signal<Bits<2>> at self[0, 1, 0..=2 step 2] face -X
+}
+machine Top {
+    place Driver() as left at (0, 0, 2) mirror Z
+    place Receiver() as right at (6, 0, 0)
+    
+    expose left.src[0..<2] as reversed
+}

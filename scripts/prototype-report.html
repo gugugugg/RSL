@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红石语言  ·  技术原型实测</title>
+<style>
+:root{--ink:#182321;--muted:#52605d;--line:#ced4ce;--paper:#f6f6f1;--panel:#fff;--red:#a53220;--blue:#005a8e;--mint:#006447;--dark:#142e2a;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-size:16px;line-height:1.7;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #087dc6;outline-offset:4px}
+main,nav,footer{max-width:1120px;margin:auto;padding-inline:34px}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;border-bottom:1px solid var(--line)}
+nav a{font-size:14px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}nav div{display:flex;align-items:center;gap:22px}
+nav b{letter-spacing:.07em;font:bold 18px var(--mono);display:flex;align-items:center;gap:10px}
+header{padding:42px 0 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,56px);line-height:1.25;letter-spacing:-.04em;margin:.17em 0 .27em}h2{font-size:clamp(23px,3.9vw,33px);letter-spacing:-.025em;line-height:1.4}h3{font-size:19px;margin:25px 0 7px}
+.meta,.note,footer,figcaption{font-size:14px;color:var(--muted)}.meta{font-family:var(--mono);letter-spacing:.01em}.status{color:var(--mint);font-weight:700}
+.lede{font-size:17px;max-width:56em}.lead{font-size:16px;color:#374741;margin:10px 0 21px}
+section{border-top:2px solid var(--ink);padding:30px 0 48px}.num{font:500 21px var(--mono);color:var(--red);margin-right:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:27px 0 0;border-block:1px solid var(--line);padding-block:17px}
+.grid div{padding-left:24px;border-left:1px solid var(--line)}.grid div:first-child{border:0;padding-left:0}
+.grid strong{display:block;font:600 29px var(--mono);line-height:1.3}.grid span{display:block;color:var(--muted);font-size:14px}
+figure{margin:0}figcaption{padding-top:10px}
+.panel,.compare{background:var(--panel);border:1px solid var(--line);padding:21px 24px}
+.scroll{overflow-x:auto;scrollbar-width:thin}svg{display:block;width:100%;font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}svg text{font-variant-numeric:tabular-nums}
+#wave{min-width:700px}.wavebox{background:var(--dark);padding:17px 20px;color:#eff8f4;border-radius:4px}
+.wavebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.wavebar span{font-size:14px;color:#c6dfd8}.wavebar strong{font:600 20px var(--mono)}.wavebar label{font-weight:600}
+input[type=range]{width:100%;cursor:pointer;accent-color:#f0aa66;min-height:28px;margin:0}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0}
+button{font:inherit;font-size:14px;line-height:1.4;padding:8px 14px;border-radius:3px;border:1px solid #83918a;color:#172a24;background:var(--panel);cursor:pointer}
+button:hover{border-color:var(--ink);text-decoration:underline}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark);font-weight:700}
+.reading{padding:10px 15px;background:#e6ede7;border-left:4px solid var(--mint);font-size:15px}
+table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;margin:10px 0 6px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right}thead th{font-weight:600;color:#42524b;background:#e7ece7}
+td:first-child,th:first-child{text-align:left}td{font-family:var(--mono),"Microsoft YaHei UI",sans-serif}caption{font-weight:600;text-align:left;margin:4px 0}
+details{margin:12px 0 0}summary{cursor:pointer;font-weight:600;padding:5px 0;font-size:15px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.half{min-width:0}
+.half h3{margin:0 0 10px;font-size:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.bad{color:var(--red)}.good{color:var(--mint)}.compare{padding:18px}.compare svg{max-width:460px;margin:auto}
+code{font:14px var(--mono);overflow-wrap:anywhere}footer{padding-block:0 40px;max-width:1120px}footer p{padding:18px 0 0;border-top:1px solid var(--line)}
+@media (max-width:740px){main,nav,footer{padding-inline:17px}nav div{gap:13px}header{padding:26px 0}nav{padding-block:16px}.duo{grid-template-columns:1fr}.grid{grid-template-columns:1fr;gap:12px}.grid div,.grid div:first-child{display:flex;align-items:center;gap:12px;padding:0;border:0}.grid strong{font-size:21px;min-width:105px}.grid span{font-size:13px}.panel,.compare,.wavebox{padding:13px}section{padding:24px 0 32px}td,th{padding:7px 10px}.num{font-size:17px}.note{font-size:14px}nav b{font-size:16px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.wavebox svg,.compare svg{forced-color-adjust:none}.wavebox svg{background:#142e2a}.compare svg{background:white}}
+@media print{body{background:#fff;font-size:10pt}nav div,button,input{display:none}main{max-width:none;padding:0}section{break-before:page}#replay{break-before:auto}.wavebox,.compare,table{break-inside:avoid;print-color-adjust:exact}#wave{min-width:0}th,td{padding:5px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){#wave{min-width:0}.wavebar label{width:100%}.scroll th:first-child{position:sticky;left:0;background:#e7ece7}}
+.scroll[data-swipe=true]::before{content:"左右滑动查看完整表格  ↔";display:block;position:sticky;left:0;width:fit-content;font-size:13px;color:#52605d;padding:6px 0 0}
+</style>
+<nav aria-label="报告目录"><b><svg aria-hidden="true" style="width:33px;height:25px" viewBox="0 0 33 25"><path d="M1 20H10V5H22V20H32" fill="none" stroke="#a53220" stroke-width="4"/></svg>RSL</b>
+<div><a href="#replay">快照</a><a href="#routes">布线</a><a href="#spawning">刷怪</a></div></nav>
+<main>
+<header>
+<div class="meta">Minecraft Java 26.4.1 &nbsp; / &nbsp; Fabric &nbsp; / &nbsp; <span id="date"></span></div>
+<h1>红石语言原型实测</h1>
+<p class="lede">在隔离世界验证快照恢复、三维布线和虚拟玩家自然刷怪。时序以游戏刻（gt）计。</p>
+<div class="grid">
+<div><strong>78 / 78</strong><span>快照续跑的边界状态一致</span></div>
+<div><strong>256 路</strong><span>通过原版通电测试的最大阵列</span></div>
+<div><strong id="eligibleTotal"></strong><span>虚拟玩家参与自然生成判定</span></div>
+</div>
+</header>
+<section id="replay">
+<h2><span class="num">01</span>快照恢复后，机器能否照常运行？</h2>
+<p class="lead">在第 2 刻施加动作前保存快照。新进程恢复后，原输入下的 24 条有序事件全部相同。若在这一刻撤掉 B 路输入，B 路输出会提前 14 刻回落，A 路保持原样。</p>
+<figure>
+<div class="wavebox">
+<div class="wavebar"><label for="clock">动作后的电平</label><span>高 15　低 0　·　竖线为当前时刻</span><strong id="tick"></strong></div>
+<div class="scroll" tabindex="0" aria-label="时间轴，在窄屏上可水平滚动"><svg id="wave" viewBox="0 0 940 258" role="img" aria-label="A 路第 8 刻升高、第 28 刻回落。B 路第 10 刻升高，原输入下第 30 刻回落，提前撤回后第 16 刻回落。"></svg></div>
+<input id="clock" type="range" min="2" max="40" step="1" value="16" aria-describedby="readout">
+</div>
+<div class="actions" id="steps"><button data-gt="2">保存 2</button><button data-gt="4">同刻动作 4</button><button data-gt="8">A 上升 8</button><button data-gt="10">B 上升 10</button><button data-gt="16">分支回落 16</button><button data-gt="30">基线回落 30</button></div>
+<div class="reading" role="status" id="readout"></div>
+<figcaption>实线表示连续运行，虚线表示分支。第 2 刻前，分支沿用保存前的共同历史。拖动滑块，可核对恢复后的电平、移动物品和库存。</figcaption>
+</figure>
+<div id="frames" class="scroll" tabindex="0" aria-label="当前边界的状态表"></div>
+<details><summary>查看当前刻的原版事件与调换顺序的反例</summary>
+<p class="note">负对照只互换两个计划刻的执行次序。边界状态全部相同，但第 4 刻第 5 条事件由 A 改为 B，所以拒绝这份续跑。缺失队列的另一份快照从初态重跑，只记为 L2。</p>
+<div class="scroll" id="eventTable"></div></details>
+<p class="note">验证区间为动作前的第 2 刻至动作后的第 40 刻。范围限于该单区块装置、移动掉落物和漏斗转箱。全局随机状态、绝对世界时钟和跨维度运输尚未覆盖。</p>
+</section>
+<section id="routes">
+<h2><span class="num">02</span>布线器能否根据串扰改线？</h2>
+<p class="lead">在同一个 16 路候选旁放入红石块。原版实测定位异常上电的红石粉，求解器冻结其余 15 路，将受影响的一段抬高两格。改线前后使用相同的输入组合、干扰位置和 4 刻时限。</p>
+<div id="wireButtons" class="actions" role="group" aria-label="切换干扰位置"><button data-net="array16">第一处 · X0</button><button data-net="alternate16">第二处 · X4</button></div>
+<figure>
+<div class="duo">
+<div class="compare half"><h3>改线前 <span class="bad">18 项失败</span></h3><div id="before"></div></div>
+<div class="compare half"><h3>改线后 <span class="good">576 项通过</span></h3><div id="after"></div></div>
+</div>
+<figcaption id="wireInfo" role="status"></figcaption>
+<div id="wireTable" class="scroll" tabindex="0" aria-label="对照各位置红石粉的高度和信号强度"></div>
+</figure>
+<h3>在游戏中通电</h3>
+<div id="native" class="scroll" tabindex="0" aria-label="实测阵列规模与速度"></div>
+<p class="note">两路和 64 路逐路独热测试，另加全低、全高。两组 16 路测试还覆盖持续干扰。256 路使用全低、全高和 16 组互补编码，任意两路都经历两种相反的输入，不穷举所有组合。运行速度包含测试采样和复位，不含启动与安装。</p>
+<h3>离线搜索与方块复核</h3>
+<div id="scale" class="scroll" tabindex="0" aria-label="布线压测各档耗时与峰值堆采样"></div>
+<p class="note">相同规模独立运行三轮，列出中位秒数。受限通道会迫使部分线路拆除重布。512 和 1,024 路只验证了静态布局。Java 堆为受限通道三轮的采样最大值，不含游戏。</p>
+</section>
+<section id="spawning">
+<h2><span class="num">03</span>虚拟玩家会参与自然刷怪吗？</h2>
+<p class="lead" id="spawnLead"></p>
+<div class="actions" id="seedButtons" role="group" aria-label="切换世界种子"></div>
+<figure>
+<div class="duo">
+<div class="compare half"><h3>客户端玩家 <span id="realSum"></span></h3><div id="realMap"></div></div>
+<div class="compare half"><h3>虚拟玩家 <span id="virtualSum"></span></h3><div id="virtualMap"></div></div>
+</div>
+<figcaption id="spawnNote" role="status"></figcaption>
+<details><summary>查看史莱姆区块坐标与各组出生数</summary><div class="scroll" id="spawnCells"></div></details>
+</figure>
+<div class="scroll" id="allSeeds" tabindex="0" aria-label="各种子的玩家参与及史莱姆出生数"></div>
+<p class="note" id="headless"></p>
+</section>
+<footer><p>数据取自原型证据包中的 <code>states.tsv</code>、<code>events.rsev</code>、<code>interference-wave.tsv</code>、<code>routes.csv</code>、<code>chunks.tsv</code> 和 <code>natural.tsv</code>，统计与断言可通过独立复核脚本重算。运行批次按首次静态测试的 UTC 日期标记。</p></footer>
+</main>
+<script id="records" type="application/json">/*RSL_DATA*/</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), D=JSON.parse($('records').textContent), V=D.verification;
+const fmt=n=>Number(n).toLocaleString('zh-CN'), f=(n,k=2)=>Number(n).toFixed(k);
+$('date').textContent=String(D.time).slice(0,10);
+function table(id,head,body){
+  $(id).innerHTML='<table><thead><tr>'+head.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+
+    body.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+const path=(d,c,w,extra='')=>'<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" '+extra+'/>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const label=(x,y,s,c='#182321',align='middle',size=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+c+'" style="font-size:'+size+'px">'+s+'</text>';
+const svg=(w,h,title,body)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'">'+body+'</svg>';
+const pressed=(id,key,val)=>$(id).querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===String(val))));
+const frame=(run,t,phase='post')=>D.states[run].find(r=>Number(r.gt)===t&&r.phase===phase);
+const compact=matchMedia('(max-width:800px)');
+function showWave(){
+  const small=compact.matches,t=+$('clock').value, x=i=>small?16+i*8.2:151+i*19, xp=x(t);
+  $('wave').setAttribute('viewBox',small?'0 0 360 344':'0 0 940 258');
+  $('tick').textContent=t+' gt'; $('clock').setAttribute('aria-valuetext','第 '+t+' 刻动作后'); pressed('steps','gt',t);
+  let plot='';
+  for(let i=0;i<=40;i+=4){
+    plot+=path('M'+x(i)+' 15 V'+(small?312:222),'#48615a',1);
+    plot+=label(x(i),small?333:245,i,'#d5e6df');
+  }
+  const lines=[['A 输出','baseline','outA'],['B 输出 · 原输入','baseline','outB'],['B 输出 · 提前撤回','branch','outB'],['B 输入 · 提前撤回','branch','inB']];
+  lines.forEach(([title,run,field],r)=>{
+    const y=small?64+r*78:53+r*52, c=r<2?'#91d6f9':'#ffbd74', py=i=>y-(+frame(run==='branch'&&i<2?'baseline':run,i)[field]>0?29:0);
+    if(small)plot+=rect(0,y-64,360,25,'#142e2a');
+    plot+=label(small?12:5,y-(small?46:9),title,'#fff','start',15)+path('M'+x(0)+' '+y+' H'+x(40),'#516b63',1);
+    let d='M'+x(0)+' '+py(0);
+    for(let i=1;i<=40;i++)d+=' H'+x(i)+' V'+py(i);
+    plot+=path(d,c,3,r<2?'':'stroke-dasharray="8 4"');
+    plot+='<circle cx="'+xp+'" cy="'+py(t)+'" r="5.5" stroke="#142e2a" stroke-width="2" fill="'+c+'"/>';
+  });
+  $('wave').innerHTML=path('M'+xp+' 10 V'+(small?312:222),'#fff',1.7)+plot;
+  const b=frame('baseline',t),a=frame('branch',t);
+  $('readout').textContent='第 '+t+' 刻动作后，A 输出 '+b.outA+'，B 原输出 '+b.outB+'，提前撤回后 B 输出 '+a.outB+'。箱子有 '+b.chest+' 个铁锭，漏斗剩 '+b.hopper+' 个。';
+  const rows=[];
+  for (const [n,r] of [['连续运行','baseline'],['快照续跑','resume'],['提前撤回','branch']]){
+    const q=frame(r,t); rows.push([n,q.inB,q.outA,q.outB,f(q.x,5),f(q.z,5),q.hopper,q.chest,q.cooldown]);
+  }
+  table('frames',['动作后','B 输入','A 输出','B 输出','物品 X','物品 Z','漏斗','箱子','冷却 gt'],rows);
+  let ev=[];
+  for(const [title,r] of [['续跑','resume'],['调换次序','swap'],['提前撤回','branch']]){
+    let a=D.events[r].filter(e=>+e.gt===t);
+    if(!a.length)ev.push([title,'—','本刻没有已订阅的事件','—','—']);
+    for (const e of a)ev.push([title,e.seq,({drive:'驱动请求',dispatch:'执行计划刻',power:'红石粉强度',repeater:'中继器状态'})[e.kind],e.row+' · X='+e.x,e.kind==='dispatch'?'中继器':e.old+' → '+e.new]);
+  }
+  table('eventTable',['第 '+t+' 刻','序号','事件','线路与位置','变化'],ev);
+}
+$('clock').oninput=showWave;
+compact.addEventListener('change',showWave);
+$('steps').onclick=e=>{if(e.target.dataset.gt){$('clock').value=e.target.dataset.gt;showWave()}};
+showWave();
+function crossSection(id,data){
+  let body='', xx=x=>35+31*x, yy=y=>137-32*y;
+  for(let y=0;y<=3;y++)body+=label(15,yy(y)+4,y,'#52605d');
+  let d='';
+  data.forEach(p=>{
+    let x=xx(+p.x),y=yy(+p.y);
+    body+=rect(x-14,y+18,28,28,'#c8d0ca');
+    body+=label(x,168,p.x,'#52605d');
+    d+=(p.x==0?'M':' L')+x+' '+y;
+  });
+  body+=path(d,'#37423d',3);
+  data.forEach(p=>{
+    let x=xx(+p.x),y=yy(+p.y),color=+p.power?'#a53220':'#295a71';
+    body+=rect(x-12,y-12,24,24,color)+label(x,y+5,p.power,'white');
+  });
+  body+=label(14,15,'Y','#52605d')+label(441,168,'X','#52605d');
+  $(id).innerHTML=svg(456,178,id==='before'?'红石粉在高度 1，邻近干扰源的红石粉意外通电':'线路抬高后所有采样点均为零',body);
+}
+function showWire(name){
+  const a=D.sections[name],b=D.sections[name+'-repaired'];
+  pressed('wireButtons','net',name);
+  crossSection('before',a);crossSection('after',b);
+  let source=D.routes[name].interferenceLocal.join(', '),fault=D.routes[name].firstPoweredWire;
+  $('wireInfo').textContent='沿 '+fault.net+' 在 Z='+a[0].z+' 的侧视切片。数字为全低输入下第 0 刻动作后的强度，灰块为支撑。干扰源位于相邻一排 ('+source+')，原先 ('+fault.local.join(', ')+') 的强度为 '+fault.power+'。';
+  table('wireTable',['局部 X',...a.map(p=>p.x)],[['原高度',...a.map(p=>p.y)],['新高度',...b.map(p=>p.y)],['原强度',...a.map(p=>p.power)],['新强度',...b.map(p=>p.power)]]);
+}
+$('wireButtons').onclick=e=>{if(e.target.dataset.net)showWire(e.target.dataset.net)};
+showWire('array16');
+const names={crossing:'两路跨线',array16:'X0 改线前','array16-repaired':'X0 改线后',alternate16:'X4 改线前','alternate16-repaired':'X4 改线后',array64:'64 路',array256:'256 路'};
+table('native',['场景','方块','通电延时 gt','用例','断言','失败','实测秒数','每秒游戏刻'],Object.keys(names).map(k=>{
+  const q=D.routes[k],a=V.nativeRouting.trials.find(t=>t.fixture===k);
+  return [names[k],fmt(q.blocks),a.delayGt,q.caseCount,fmt(q.assertions),q.failedAssertions,f(q.measuredRunMs/1000),f(q.measuredTicksPerSecond,1)];
+}));
+const stats=V.scaling.stats;
+table('scale',['路数','并排 s','共享交叉 s','受限通道 s','受限通道拆线路数','交叉处','堆采样 MiB'],[16,64,256,512,1024].map(n=>{
+  const find=s=>stats.find(r=>r.scenario===s&&r.nets===n),c=find('congested');
+  return [n,f(find('parallel').medianMs/1000,3),f(find('weave').medianMs/1000,3),f(c.medianMs/1000,3),c.ripups,fmt(c.crossings),f(c.peakSampledHeap/1048576,1)];
+}));
+const all=V.naturalSpawning.clientTrials,head=V.naturalSpawning.headless;
+const sum=(arm,key)=>all.filter(t=>t.arm===arm).reduce((s,r)=>s+r[key],0);
+const seeds=Object.keys(D.seeds).sort((a,b)=>+a-b);
+$('eligibleTotal').textContent=fmt(sum('VIRTUAL','eligible'))+' gt';
+$('spawnLead').textContent=seeds.length+' 个种子，每个条件观察 '+all[0].ticks+' 刻。真实客户端玩家和虚拟玩家都进入了原版局部生物上限判定。两组分别自然生成 '+sum('REAL','slimes')+' 和 '+sum('VIRTUAL','slimes')+' 只史莱姆。旁观并强加载区块时为 '+sum('LOADED_ONLY','slimes')+' 只。样本用于确认参与资格，不能推算农场产量。';
+function nAt(a,x,z){return a.filter(r=>+r.chunkX===x&&+r.chunkZ===z).length}
+function drawMap(id,group,name){
+  const xx=x=>50+(x-15)*29,zz=z=>48+(z-15)*29;
+  let body=label(15,14,'Z')+label(370,19,'X');
+  for(let i=15;i<=25;i++)body+=label(xx(i),20,i,'#52605d')+label(16,zz(i)+5,i,'#52605d');
+  for(let z=15;z<=25;z++)for(let x=15;x<=25;x++){
+    const count=nAt(group.slimes,x,z), slime=nAt(group.chunks,x,z)>0;
+    let cx=xx(x),cy=zz(z);
+    body+=rect(cx-13.5,cy-13.5,27,27,count?'#005a8e':slime?'#d7e9f3':'#eeeFEb');
+    if(slime)body+=label(cx,cy+5,count,count?'#fff':'#173a50');
+    if(x===20&&z===20)body+=path('M'+(cx-12)+' '+(cy-12)+' h24 v24 h-24 z','#a53220',3);
+  }
+  $(id).innerHTML=svg(390,365,name+'，区块 15 至 25 的史莱姆出生数，合计 '+group.slimes.length+' 只',body);
+}
+function selectSeed(seed){
+  const q=D.seeds[seed],a=q.REAL,b=q.VIRTUAL;
+  pressed('seedButtons','seed',seed);
+  drawMap('realMap',a,'客户端玩家');drawMap('virtualMap',b,'虚拟玩家');
+  $('realSum').textContent=a.slimes.length+' 只';$('virtualSum').textContent=b.slimes.length+' 只';
+  $('spawnNote').textContent='种子 '+seed+' · 121 个区块在整个窗口内持续活动。方框为挂机点，数字标出史莱姆区块中的实际出生数。客户端组 '+a.slimes.length+' 只，虚拟组 '+b.slimes.length+' 只，仅加载组 '+q.LOADED_ONLY.slimes.length+' 只。';
+  table('spawnCells',['区块 X, Z','客户端','虚拟玩家','仅加载'],a.chunks.map(r=>[r.chunkX+', '+r.chunkZ,...['REAL','VIRTUAL','LOADED_ONLY'].map(k=>nAt(q[k].slimes,+r.chunkX,+r.chunkZ))]));
+}
+$('seedButtons').innerHTML=seeds.map(s=>'<button data-seed="'+s+'">种子 '+s+'</button>').join('');
+$('seedButtons').onclick=e=>{if(e.target.dataset.seed)selectSeed(e.target.dataset.seed)};
+selectSeed(seeds[0]);
+const sizeObserver=new ResizeObserver(entries=>requestAnimationFrame(()=>entries.forEach(({target})=>{
+  const next=String(target.scrollWidth>target.clientWidth+1);
+  if(target.dataset.swipe!==next)target.dataset.swipe=next;
+})));
+document.querySelectorAll('.scroll:not(.wavebox .scroll)').forEach(el=>sizeObserver.observe(el));
+table('allSeeds',['种子','每组时长 gt','客户端参与 gt','虚拟参与 gt','仅加载参与 gt','客户端出生','虚拟出生','仅加载出生'],seeds.map(s=>{
+  const rows=all.filter(r=>r.seed===+s);
+  return [s,rows[0].ticks,...rows.map(r=>r.eligible),...rows.map(r=>r.slimes)];
+}));
+$('headless').textContent='另在无客户端的 GameTest 服务端测试。种子 '+head[0].seed+'，地表 Y='+head[0].surfaceY+'，挂机高度 Y='+(head[0].surfaceY+40)+'。有虚拟玩家时 '+head[0].eligible+' 刻参与，生成 '+head[0].slimes+' 只。没有玩家时 '+head[1].eligible+' 刻参与，生成 '+head[1].slimes+' 只。两种世界的高度和地形不同，各自在同一种子内对照。';
+</script>
+</html>

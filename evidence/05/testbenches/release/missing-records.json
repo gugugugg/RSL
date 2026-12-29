@@ -1,0 +1,54 @@
+{
+  "runId": "run-72945287-8b65-44a2-b1ee-6dc42a9faee0",
+  "reportedEvents": {
+    "default": 8
+  },
+  "cases": [
+    {
+      "change": "full",
+      "events": 8,
+      "samples": 8,
+      "status": "PASS",
+      "diagnostics": []
+    },
+    {
+      "change": "event-middle",
+      "events": 7,
+      "samples": 8,
+      "status": "INCONCLUSIVE",
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "MISSING_DATA",
+          "message": "事件流缺失或序号不连续"
+        }
+      ]
+    },
+    {
+      "change": "event-tail",
+      "events": 7,
+      "samples": 8,
+      "status": "INCONCLUSIVE",
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "MISSING_DATA",
+          "message": "事件流缺失或序号不连续"
+        }
+      ]
+    },
+    {
+      "change": "sample",
+      "events": 8,
+      "samples": 7,
+      "status": "INCONCLUSIVE",
+      "diagnostics": [
+        {
+          "trial": "default",
+          "code": "MISSING_DATA",
+          "message": "边界缺失 -2"
+        }
+      ]
+    }
+  ]
+}

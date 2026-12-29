@@ -1,0 +1,322 @@
+{
+  "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+  "planId": "plan-4c4b87ed-00c5-3728-ad4e-a42e3e3f4208",
+  "parts": {
+    "main": {
+      "partId": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "target": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      },
+      "max": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      }
+    }
+  },
+  "ports": [
+    {
+      "port": {
+        "name": "inA",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-X",
+        "owner": "a.path",
+        "readonly": false
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 0
+      },
+      "dimension": "minecraft:overworld"
+    },
+    {
+      "port": {
+        "name": "outA",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "owner": "a.path",
+        "readonly": false
+      },
+      "world": {
+        "x": 3,
+        "y": 81,
+        "z": 0
+      },
+      "dimension": "minecraft:overworld"
+    },
+    {
+      "port": {
+        "name": "inB",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 2
+        },
+        "face": "-X",
+        "owner": "b.path",
+        "readonly": false
+      },
+      "world": {
+        "x": 0,
+        "y": 81,
+        "z": 2
+      },
+      "dimension": "minecraft:overworld"
+    },
+    {
+      "port": {
+        "name": "outB",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "face": "+X",
+        "owner": "b.path",
+        "readonly": false
+      },
+      "world": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "dimension": "minecraft:overworld"
+    }
+  ],
+  "fixtures": [
+    {
+      "port": "inA",
+      "partId": "main",
+      "world": {
+        "x": -1,
+        "y": 81,
+        "z": 0
+      },
+      "dimension": "minecraft:overworld",
+      "type": "Signal<Bool>"
+    },
+    {
+      "port": "inB",
+      "partId": "main",
+      "world": {
+        "x": -1,
+        "y": 81,
+        "z": 2
+      },
+      "dimension": "minecraft:overworld",
+      "type": "Signal<Bool>"
+    }
+  ],
+  "environment": "demo.twin.Lab",
+  "inputPolicy": {
+    "version": 1,
+    "timebase": "T0",
+    "unit": "gt",
+    "sampling": "pre,actions,post,tick",
+    "waitPhase": "post",
+    "resume": "nextOpenAction",
+    "trials": {
+      "default": {
+        "mode": "fixed",
+        "stateWaitChecks": [],
+        "script": {
+          "setup": [
+            {
+              "action": 0,
+              "needsOpen": true
+            },
+            {
+              "action": 1,
+              "needsOpen": true
+            },
+            {
+              "wait": 12
+            },
+            {
+              "checks": [
+                0
+              ]
+            },
+            {
+              "checks": [
+                1
+              ]
+            }
+          ],
+          "timeline": [
+            {
+              "action": 2,
+              "needsOpen": true
+            },
+            {
+              "action": 3,
+              "needsOpen": true
+            },
+            {
+              "checks": [
+                2
+              ]
+            },
+            {
+              "wait": 12
+            },
+            {
+              "checks": [
+                3
+              ]
+            },
+            {
+              "checks": [
+                4
+              ]
+            },
+            {
+              "checks": [
+                5
+              ]
+            },
+            {
+              "checks": [
+                6
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 12,
+      "duration": 12,
+      "actions": [
+        {
+          "gt": -12,
+          "kind": "drive",
+          "port": "inA",
+          "data": {
+            "payload": "Bool",
+            "value": 0
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 46,
+            "column": 9,
+            "start": 1071,
+            "end": 1092,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": -12,
+          "kind": "drive",
+          "port": "inB",
+          "data": {
+            "payload": "Bool",
+            "value": 0
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 47,
+            "column": 9,
+            "start": 1101,
+            "end": 1122,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "inA",
+          "data": {
+            "payload": "Bool",
+            "value": 15
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 53,
+            "column": 9,
+            "start": 1268,
+            "end": 1288,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "inB",
+          "data": {
+            "payload": "Bool",
+            "value": 15
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 54,
+            "column": 9,
+            "start": 1297,
+            "end": 1317,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

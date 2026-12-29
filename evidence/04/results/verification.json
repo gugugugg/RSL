@@ -1,0 +1,609 @@
+{
+  "X0": {
+    "net": "X0",
+    "parent": {
+      "runId": "array16",
+      "candidateId": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+      "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+      "minecraft": "26.4.1",
+      "blocks": 1351,
+      "fixed": 39,
+      "crossings": 64,
+      "reserved": 16,
+      "cases": 36,
+      "checkedSamples": 10368,
+      "assertions": 576,
+      "failed": 18,
+      "firstViolationGt": 0,
+      "phase": "post",
+      "contact": {
+        "x": 5,
+        "y": 1,
+        "z": 10
+      },
+      "failedChecks": [
+        "interference/all-high/X0",
+        "interference/all-low/X0",
+        "interference/only-X0/X0",
+        "interference/only-X1/X0",
+        "interference/only-X2/X0",
+        "interference/only-X3/X0",
+        "interference/only-X4/X0",
+        "interference/only-X5/X0",
+        "interference/only-X6/X0",
+        "interference/only-X7/X0",
+        "interference/only-Z0/X0",
+        "interference/only-Z1/X0",
+        "interference/only-Z2/X0",
+        "interference/only-Z3/X0",
+        "interference/only-Z4/X0",
+        "interference/only-Z5/X0",
+        "interference/only-Z6/X0",
+        "interference/only-Z7/X0"
+      ],
+      "ticks": 576,
+      "workAfterSimulation": 1420
+    },
+    "child": {
+      "runId": "array16-repaired",
+      "candidateId": "candidate-62eae180-0e72-4bb3-aa0e-3cd02db64849",
+      "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+      "minecraft": "26.4.1",
+      "blocks": 1351,
+      "fixed": 39,
+      "crossings": 64,
+      "reserved": 16,
+      "cases": 36,
+      "checkedSamples": 10368,
+      "assertions": 576,
+      "failed": 0,
+      "phase": "",
+      "failedChecks": [],
+      "ticks": 576,
+      "workAfterSimulation": 2056
+    },
+    "sameSpecBytes": true,
+    "edits": [
+      {
+        "x": 4,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 9,
+        "y": 0,
+        "z": 10
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 9,
+        "y": 1,
+        "z": 10
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 9,
+        "y": 2,
+        "z": 10
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "z": 10
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "z": 10
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "z": 10
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "z": 10
+      }
+    ],
+    "reusedSections": {
+      "origins/": {
+        "identical": 7,
+        "total": 8
+      },
+      "blocks/": {
+        "identical": 7,
+        "total": 8
+      }
+    },
+    "comparison": {
+      "parentId": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+      "candidateId": "candidate-62eae180-0e72-4bb3-aa0e-3cd02db64849",
+      "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+      "triggerRunId": "array16",
+      "network": "X0",
+      "changedCells": 22,
+      "unchangedNets": 15,
+      "fullDiffCells": 1126,
+      "samePorts": true,
+      "fullSearchWork": 64970,
+      "total": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 67026,
+        "counts": {
+          "REPAIR": 1,
+          "WIDEN": 8,
+          "EXPANSION": 65737,
+          "PLACEMENT": 128,
+          "SIMULATION": 1152,
+          "CANDIDATE": 3
+        },
+        "action": "independent physical alternative",
+        "cancelled": false
+      }
+    }
+  },
+  "X4": {
+    "net": "X4",
+    "parent": {
+      "runId": "alternate16",
+      "candidateId": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+      "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+      "minecraft": "26.4.1",
+      "blocks": 1351,
+      "fixed": 39,
+      "crossings": 64,
+      "reserved": 16,
+      "cases": 36,
+      "checkedSamples": 10368,
+      "assertions": 576,
+      "failed": 18,
+      "firstViolationGt": 0,
+      "phase": "post",
+      "contact": {
+        "x": 5,
+        "y": 1,
+        "z": 22
+      },
+      "failedChecks": [
+        "interference/all-high/X4",
+        "interference/all-low/X4",
+        "interference/only-X0/X4",
+        "interference/only-X1/X4",
+        "interference/only-X2/X4",
+        "interference/only-X3/X4",
+        "interference/only-X4/X4",
+        "interference/only-X5/X4",
+        "interference/only-X6/X4",
+        "interference/only-X7/X4",
+        "interference/only-Z0/X4",
+        "interference/only-Z1/X4",
+        "interference/only-Z2/X4",
+        "interference/only-Z3/X4",
+        "interference/only-Z4/X4",
+        "interference/only-Z5/X4",
+        "interference/only-Z6/X4",
+        "interference/only-Z7/X4"
+      ],
+      "ticks": 576,
+      "workAfterSimulation": 1420
+    },
+    "child": {
+      "runId": "alternate16-repaired",
+      "candidateId": "candidate-4795b0c5-e1b8-4dec-8c59-2bb6abfc88d6",
+      "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+      "minecraft": "26.4.1",
+      "blocks": 1351,
+      "fixed": 39,
+      "crossings": 64,
+      "reserved": 16,
+      "cases": 36,
+      "checkedSamples": 10368,
+      "assertions": 576,
+      "failed": 0,
+      "phase": "",
+      "failedChecks": [],
+      "ticks": 576,
+      "workAfterSimulation": 2058
+    },
+    "sameSpecBytes": true,
+    "edits": [
+      {
+        "x": 4,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 9,
+        "y": 0,
+        "z": 22
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 9,
+        "y": 1,
+        "z": 22
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 9,
+        "y": 2,
+        "z": 22
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "z": 22
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "z": 22
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "z": 22
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "z": 22
+      }
+    ],
+    "reusedSections": {
+      "origins/": {
+        "identical": 7,
+        "total": 8
+      },
+      "blocks/": {
+        "identical": 7,
+        "total": 8
+      }
+    },
+    "comparison": {
+      "parentId": "candidate-35ea6aea-0ec0-475e-87fa-bf468d21605e",
+      "candidateId": "candidate-4795b0c5-e1b8-4dec-8c59-2bb6abfc88d6",
+      "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+      "triggerRunId": "alternate16",
+      "network": "X4",
+      "changedCells": 22,
+      "unchangedNets": 15,
+      "fullDiffCells": 646,
+      "samePorts": true,
+      "fullSearchWork": 97713,
+      "total": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0,
+          "modelUnits": 0
+        },
+        "used": 99771,
+        "counts": {
+          "REPAIR": 1,
+          "WIDEN": 8,
+          "EXPANSION": 98482,
+          "PLACEMENT": 128,
+          "SIMULATION": 1152,
+          "CANDIDATE": 3
+        },
+        "action": "independent physical alternative",
+        "cancelled": false
+      }
+    }
+  },
+  "cascade": {
+    "schema": 1,
+    "status": "PASS",
+    "measurementOnly": false,
+    "specId": "spec-25e83a94-5d2a-3cf1-b344-66cc7d9eee26",
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "candidateId": "candidate-dec73e14-fa6c-48fa-9eb1-35bdf0e06a91",
+    "designId": "design-bd95b98d-4ff1-3184-a172-f0490e1b200f",
+    "runId": "cascade-native",
+    "test": "demo.cascade.CascadeTiming",
+    "runs": 1,
+    "environment": {
+      "name": "demo.cascade.Lab",
+      "mounts": {
+        "main": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        }
+      },
+      "conditions": {
+        "world": {
+          "kind": "empty",
+          "args": [
+            "minecraft:overworld"
+          ]
+        },
+        "chunks": "loaded"
+      },
+      "assumptions": []
+    },
+    "assertions": 4,
+    "ports": {
+      "dst": "PASS",
+      "src": "PASS"
+    },
+    "observedEdges": {
+      "default.dst.firstRise": 16
+    },
+    "inputs": {
+      "default": {
+        "src": 15
+      }
+    },
+    "checks": [
+      {
+        "trial": "default",
+        "gt": 0,
+        "mode": "instant",
+        "window": 0,
+        "source": {
+          "file": "src/cascade.rsl",
+          "line": 46,
+          "column": 9,
+          "start": 1243,
+          "end": 1282,
+          "path": "CascadeTiming",
+          "reason": "setup",
+          "chain": [
+            "CascadeTiming"
+          ]
+        },
+        "status": "PASS",
+        "ports": [
+          "src",
+          "dst"
+        ]
+      },
+      {
+        "trial": "default",
+        "gt": 0,
+        "mode": "instant",
+        "window": 0,
+        "source": {
+          "file": "src/cascade.rsl",
+          "line": 50,
+          "column": 9,
+          "start": 1341,
+          "end": 1361,
+          "path": "CascadeTiming",
+          "reason": "timeline",
+          "chain": [
+            "CascadeTiming"
+          ]
+        },
+        "status": "PASS",
+        "ports": [
+          "src"
+        ]
+      },
+      {
+        "trial": "default",
+        "gt": 20,
+        "mode": "instant",
+        "window": 0,
+        "source": {
+          "file": "src/cascade.rsl",
+          "line": 52,
+          "column": 9,
+          "start": 1388,
+          "end": 1424,
+          "path": "CascadeTiming",
+          "reason": "timeline",
+          "chain": [
+            "CascadeTiming"
+          ]
+        },
+        "status": "PASS",
+        "ports": [
+          "src"
+        ]
+      },
+      {
+        "trial": "default",
+        "gt": 20,
+        "mode": "instant",
+        "window": 0,
+        "source": {
+          "file": "src/cascade.rsl",
+          "line": 53,
+          "column": 9,
+          "start": 1433,
+          "end": 1479,
+          "path": "CascadeTiming",
+          "reason": "timeline",
+          "chain": [
+            "CascadeTiming"
+          ]
+        },
+        "status": "PASS",
+        "ports": [
+          "dst"
+        ],
+        "edge": {
+          "port": "dst",
+          "phase": "pre",
+          "requestedPhase": "pre",
+          "gt": 16,
+          "expected": 16
+        }
+      }
+    ],
+    "diagnostics": [],
+    "trace": "observations.json"
+  },
+  "otherLayout": {
+    "candidateId": "candidate-e9406495-71f2-4598-8449-d0396f09a7b0",
+    "static": {
+      "valid": true,
+      "detail": "Crossbar reconstructed from final cells",
+      "physical": {
+        "nets": 16,
+        "dust": 674,
+        "repeaters": 32,
+        "stairs": 48,
+        "crossings": 64,
+        "minPower": 1,
+        "sweepCells": 16,
+        "fixed": 39
+      },
+      "unknown": [
+        "runtime interference"
+      ]
+    }
+  }
+}

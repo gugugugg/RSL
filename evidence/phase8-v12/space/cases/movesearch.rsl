@@ -1,0 +1,15 @@
+module verification.rig
+
+structure Plate {
+    self[0,0,0] = mc.stone
+    self[1,0,0] = mc.glass
+}
+structure Ballast {
+    self[0,0,0] = mc.gold_block
+}
+machine PulseRack {
+    place Plate() as a at (0,0,0)
+    place Plate() as b at (-2,0,0) mirror X flexible within box((-2,0,0),(0,0,0))
+    require sharedCell(a[0,0,0], b[0,0,0])
+    place Ballast() as free at (3,0,0) flexible within box((2,0,0),(3,0,0))
+}

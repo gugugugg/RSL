@@ -1,0 +1,78 @@
+OK G10 candidate-38f8dfea-0281-44ab-9a6d-49b870d6c309 -> [minecraft:glass]
+OK G10 candidate-7025e2a5-e8c8-4f85-97b2-26167dd365f9 -> [minecraft:glass]
+OK wait 1gt / 2 -> src/rack.rsl:15:9: TEST_PLAN: Expected whole game ticks, got 1/2gt
+OK wait 1gt / 2 + 1gt / 2 -> [0, 1]
+OK frozen expect 1.1 == 1.9 -> false
+OK frozen expect saved == 1.9 -> false
+OK frozen expect x == 0.1 -> true
+OK frozen expect (2**130 + 2**77 + 1) / (2**130) > 1 -> true
+OK frozen expect 1gt / 2 + 1gt / 2 == 1gt -> true
+OK frozen expect true || 1 div 0 == 0 -> true
+OK frozen expect addCarry((15 as Bits<4>),1)[1] == Bit(true) -> true
+OK frozen expect (11 as Bits<4>)[3..=0 step -1] == 13 -> true
+OK frozen expect keys(m)[0] == 2 -> true
+OK frozen expect m[1] == 4gt -> true
+OK frozen expect len(Set((1,2))) == 1 -> true
+OK frozen expect Map(((1,2),7))[(1,2)] == 7 -> true
+OK frozen expect (0..=3).filter(n => n > 0).map(n => n*2).fold(0,(s,x) => s+x) == 12 -> true
+OK frozen expect first(times) == 4gt -> true
+OK frozen expect total(times) == 6gt -> true
+OK frozen expect first(1..=5 step 2) == 1 -> true
+OK frozen expect capacity([true,false,true]) == 3 -> true
+OK frozen expect copies<Int8,2>(12)[1] == 12 -> true
+OK exact-bigint -> [minecraft:glass{}]
+OK signed-unsigned -> [minecraft:glass{}]
+OK alias-equal -> [minecraft:glass{}]
+OK integer-division -> [minecraft:glass{}]
+OK float32 -> [minecraft:glass{}]
+OK float32-round -> [minecraft:glass{}]
+OK fraction-round -> [minecraft:glass{}]
+OK float-not-integer -> [minecraft:glass{}]
+OK duration -> [minecraft:glass{}]
+OK units -> [minecraft:glass{}]
+OK quantity -> [minecraft:glass{}]
+OK quantity-element -> [minecraft:glass{}]
+OK fraction-restricted -> [minecraft:glass{}]
+OK bits -> [minecraft:glass{}]
+OK bit-reverse -> [minecraft:glass{}]
+OK map-keys -> [minecraft:glass{}]
+OK set-order -> [minecraft:glass{}]
+OK map-operators -> [minecraft:glass{}]
+OK collection-membership -> [minecraft:glass{}]
+OK range-proved -> [minecraft:glass{}]
+OK range-reject -> src/rack.rsl:2:36: TYPE_MISMATCH: 需要 Float32，得到 Int
+OK x-x-reject -> src/rack.rsl:5:18: TYPE_MISMATCH: 需要 Float32，得到 Int
+OK mixed-reject -> src/rack.rsl:2:36: TYPE_MISMATCH: 需要 Float32，得到 Int
+OK int8-overflow -> src/rack.rsl:5:14: Integer overflow: 200 outside Int8
+OK power-overflow -> src/rack.rsl:5:9: Integer overflow: 216 outside Int8
+OK integer-unbound -> src/rack.rsl:4:9: n: Int overflow: 18446744073709551616
+OK quantity-reject -> src/rack.rsl:4:9: TYPE: Invalid operands for Incompatible dimensions: [Duration, WallDuration]
+OK bits-shift -> src/rack.rsl:5:20: LOGIC_SHIFT 4 超出合法范围 0..<4
+OK bits-width -> src/rack.rsl:6:15: BIT_WIDTH: 运算 == 需要同宽位组，得到 Bits<4> 与 Bits<5>
+OK bits-implicit -> src/rack.rsl:5:18: TYPE_MISMATCH: 需要 Bits<4>，得到 Int
+OK try-as -> [minecraft:glass{}]
+OK valid-repeaters -> [minecraft:stone{}, minecraft:stone{}, minecraft:repeater{delay=2, facing=west, locked=false, powered=false}, minecraft:repeater{delay=3, facing=west, locked=false, powered=false}]
+OK invalid-repeater -> src/rack.rsl:4:15: DELAY: 中继器只支持 1rt 到 4rt 的整档延时，实例 audit.numbers.Rack 收到 5gt，实参来源 src/rack.rsl:4:45
+OK proven-range-expr -> [minecraft:glass{}]
+OK float-param -> [minecraft:glass{}]
+OK float-mixed -> [minecraft:glass{}]
+OK try-range -> [minecraft:glass{}]
+OK set-remove-insert -> [minecraft:glass{}]
+OK map-int -> [minecraft:glass{}]
+OK map-equals -> [minecraft:glass{}]
+OK set-equals -> [minecraft:glass{}]
+OK set-range -> [minecraft:glass{}]
+OK array-merge -> [minecraft:glass{}]
+OK token-range -> [minecraft:glass{}]
+OK restricted-add -> [minecraft:glass{}]
+OK wide-bits -> [minecraft:glass{}]
+OK power-route -> [minecraft:glass{}]
+OK duration-exact -> [minecraft:glass{}]
+OK typed-empty-set -> [minecraft:glass{}]
+OK typed-empty-map -> [minecraft:glass{}]
+OK filtered-empty -> [minecraft:glass{}]
+OK untyped-intersection -> [minecraft:glass{}]
+OK uint-range -> [minecraft:glass{}]
+OK int-range -> [minecraft:glass{}]
+OK tuple-set -> [minecraft:glass{}]
+77 integration cases, 0 failed

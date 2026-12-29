@@ -1,0 +1,15 @@
+module verification.rig
+
+structure Plate {
+    self[0,0,0] = mc.stone
+    self[1,0,0] = mc.glass
+}
+structure Insert {
+    self[0,0,0] = mc.iron_block
+    self[1,0,0] = mc.glass
+}
+machine PulseRack {
+    place Plate() as a at (0,0,0)
+    place Insert() as b at (0,0,0) mirror X
+    require replacesCell(b[0,0,0], a[0,0,0])
+}

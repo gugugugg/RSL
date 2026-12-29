@@ -1,0 +1,1081 @@
+{
+  "profile": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "total": 49,
+  "mismatches": 0,
+  "checks": [
+    {
+      "source": "manual.rsl",
+      "expected": "PASS",
+      "mustContain": "cells=12",
+      "actual": "cells=12 pins= using=",
+      "match": true,
+      "evidence": [
+        {
+          "wire": "path",
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "z": 0
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "z": 0
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "z": 0
+            },
+            {
+              "x": 4,
+              "y": 1,
+              "z": 0
+            },
+            {
+              "x": 5,
+              "y": 1,
+              "z": 0
+            }
+          ],
+          "owner": "",
+          "source": {
+            "file": "manual.rsl",
+            "start": 78,
+            "end": 139,
+            "line": 5,
+            "column": 5,
+            "endLine": 5,
+            "endColumn": 66
+          }
+        },
+        {
+          "name": "tap",
+          "position": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "type": "Signal<Power>",
+          "path": "",
+          "part": "main"
+        }
+      ]
+    },
+    {
+      "source": "badTap.rsl",
+      "expected": "WIRE_INDEX",
+      "actual": "badTap.rsl:6:39: WIRE_INDEX: path[6] 长度 6",
+      "match": true
+    },
+    {
+      "source": "weak.rsl",
+      "expected": "WIRE_STRENGTH",
+      "actual": "weak.rsl:5:5: WIRE_STRENGTH: path[15] @ 15,1,0 从首格输入强度 15 到此已衰减为 0",
+      "match": true
+    },
+    {
+      "source": "support.rsl",
+      "expected": "SUPPORT",
+      "actual": "support.rsl:5:5: SUPPORT: path[4] @ 4,1,0",
+      "match": true
+    },
+    {
+      "source": "short.rsl",
+      "expected": "WIRE_SHORT",
+      "actual": "short.rsl:8:5: WIRE_SHORT: adjacent[0] @ 0,1,1 紧邻 path @ 0,1,0",
+      "match": true
+    },
+    {
+      "source": "diagonal.rsl",
+      "expected": "DIAGONAL",
+      "actual": "diagonal.rsl:5:5: DIAGONAL: path 0,1,0 -> 2,1,1 需要轴向线段",
+      "match": true
+    },
+    {
+      "source": "badTapType.rsl",
+      "expected": "BIND_TYPE",
+      "actual": "badTapType.rsl:6:5: BIND_TYPE: 单个探针需要单通道电信号",
+      "match": true
+    },
+    {
+      "source": "bus.rsl",
+      "expected": "PASS",
+      "actual": "cells=28 pins= using=",
+      "match": true,
+      "evidence": {
+        "placements": {
+          "left": {
+            "at": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "yaw": 0,
+            "implementation": 0
+          },
+          "right": {
+            "at": {
+              "x": 6,
+              "y": 0,
+              "z": 0
+            },
+            "yaw": 0,
+            "implementation": 0
+          }
+        },
+        "ports": {
+          "left.src[0]": {
+            "name": "left.src[0]",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "face": "+X",
+            "owner": "left"
+          },
+          "left.src[1]": {
+            "name": "left.src[1]",
+            "direction": "output",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X",
+            "owner": "left"
+          },
+          "right.dst[0]": {
+            "name": "right.dst[0]",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 0
+            },
+            "face": "-X",
+            "owner": "right"
+          },
+          "right.dst[1]": {
+            "name": "right.dst[1]",
+            "direction": "input",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X",
+            "owner": "right"
+          }
+        },
+        "site": "local",
+        "facts": {},
+        "exposed": {},
+        "latencies": [],
+        "reserved": [],
+        "links": [
+          {
+            "from": "left.src[0]",
+            "to": "right.dst[0]",
+            "source": {
+              "file": "bus.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 478,
+              "end": 512,
+              "path": "",
+              "reason": "connect",
+              "chain": [
+                ""
+              ]
+            },
+            "timing": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            }
+          },
+          {
+            "from": "left.src[1]",
+            "to": "right.dst[1]",
+            "source": {
+              "file": "bus.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 478,
+              "end": 512,
+              "path": "",
+              "reason": "connect",
+              "chain": [
+                ""
+              ]
+            },
+            "timing": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            }
+          }
+        ],
+        "timing": {
+          "right.dst[0]": {
+            "driver": "left.src[0]",
+            "gt": 0,
+            "power": 9,
+            "minimumPulseGt": 0,
+            "fanout": 1,
+            "skewGt": 0
+          },
+          "right.dst[1]": {
+            "driver": "left.src[1]",
+            "gt": 0,
+            "power": 9,
+            "minimumPulseGt": 0,
+            "fanout": 1,
+            "skewGt": 0
+          }
+        },
+        "estimates": {
+          "volume": 42.0,
+          "materials": 28.0,
+          "repeaters": 0.0,
+          "delay": 0.0,
+          "latency": 0.0,
+          "wire": 14.0
+        },
+        "measurements": {},
+        "unknown": [
+          "external driver strength of left.src[0]",
+          "external driver strength of left.src[1]"
+        ],
+        "priority": "PRIORITY",
+        "objectives": {},
+        "transforms": {
+          "left": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "right": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 6,
+              "y": 0,
+              "z": 0
+            }
+          }
+        },
+        "atGeneration": {
+          "limits": {
+            "work": 5000000,
+            "deadlineEpochMs": 0,
+            "expansions": 0,
+            "candidates": 0,
+            "iterations": 0,
+            "simulationTicks": 0,
+            "modelUnits": 0
+          },
+          "used": 21,
+          "counts": {
+            "EXPANSION": 14,
+            "CANDIDATE": 1,
+            "PLACEMENT": 4,
+            "WIDEN": 3,
+            "ITERATION": 1
+          },
+          "action": "accept physical layout",
+          "cancelled": false
+        },
+        "work": {
+          "limits": {
+            "work": 5000000,
+            "deadlineEpochMs": 0,
+            "expansions": 0,
+            "candidates": 0,
+            "iterations": 0,
+            "simulationTicks": 0,
+            "modelUnits": 0
+          },
+          "used": 21,
+          "counts": {
+            "EXPANSION": 14,
+            "CANDIDATE": 1,
+            "PLACEMENT": 4,
+            "WIDEN": 3,
+            "ITERATION": 1
+          },
+          "action": "accept physical layout",
+          "cancelled": false
+        },
+        "outcome": "STATIC_OK",
+        "physicalCandidates": 1
+      }
+    },
+    {
+      "source": "bidirectional.rsl",
+      "expected": "PASS",
+      "actual": "cells=28 pins= using=",
+      "match": true,
+      "evidence": {
+        "placements": {
+          "left": {
+            "at": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "yaw": 0,
+            "implementation": 0
+          },
+          "right": {
+            "at": {
+              "x": 6,
+              "y": 0,
+              "z": 0
+            },
+            "yaw": 0,
+            "implementation": 0
+          }
+        },
+        "ports": {
+          "left.src[0]": {
+            "name": "left.src[0]",
+            "direction": "inout",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "face": "+X",
+            "owner": "left"
+          },
+          "left.src[1]": {
+            "name": "left.src[1]",
+            "direction": "inout",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 0,
+              "y": 1,
+              "z": 2
+            },
+            "face": "+X",
+            "owner": "left"
+          },
+          "right.dst[0]": {
+            "name": "right.dst[0]",
+            "direction": "inout",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 0
+            },
+            "face": "-X",
+            "owner": "right"
+          },
+          "right.dst[1]": {
+            "name": "right.dst[1]",
+            "direction": "inout",
+            "type": "Signal<Bool>",
+            "part": "main",
+            "pos": {
+              "x": 6,
+              "y": 1,
+              "z": 2
+            },
+            "face": "-X",
+            "owner": "right"
+          }
+        },
+        "site": "local",
+        "facts": {},
+        "exposed": {},
+        "latencies": [],
+        "reserved": [],
+        "links": [
+          {
+            "from": "left.src[0]",
+            "to": "right.dst[0]",
+            "source": {
+              "file": "bidirectional.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 477,
+              "end": 511,
+              "path": "",
+              "reason": "connect",
+              "chain": [
+                ""
+              ]
+            },
+            "timing": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            }
+          },
+          {
+            "from": "left.src[1]",
+            "to": "right.dst[1]",
+            "source": {
+              "file": "bidirectional.rsl",
+              "line": 17,
+              "column": 5,
+              "start": 477,
+              "end": 511,
+              "path": "",
+              "reason": "connect",
+              "chain": [
+                ""
+              ]
+            },
+            "timing": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            }
+          }
+        ],
+        "timing": {
+          "right.dst[0]": {
+            "driver": "left.src[0]",
+            "gt": 0,
+            "power": 9,
+            "minimumPulseGt": 0,
+            "fanout": 1,
+            "skewGt": 0
+          },
+          "right.dst[1]": {
+            "driver": "left.src[1]",
+            "gt": 0,
+            "power": 9,
+            "minimumPulseGt": 0,
+            "fanout": 1,
+            "skewGt": 0
+          }
+        },
+        "estimates": {
+          "volume": 42.0,
+          "materials": 28.0,
+          "repeaters": 0.0,
+          "delay": 0.0,
+          "latency": 0.0,
+          "wire": 14.0
+        },
+        "measurements": {},
+        "unknown": [
+          "external driver strength of left.src[0]",
+          "external driver strength of left.src[1]"
+        ],
+        "priority": "PRIORITY",
+        "objectives": {},
+        "transforms": {
+          "left": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "right": {
+            "xAxis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "yAxis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "zAxis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "offset": {
+              "x": 6,
+              "y": 0,
+              "z": 0
+            }
+          }
+        },
+        "atGeneration": {
+          "limits": {
+            "work": 5000000,
+            "deadlineEpochMs": 0,
+            "expansions": 0,
+            "candidates": 0,
+            "iterations": 0,
+            "simulationTicks": 0,
+            "modelUnits": 0
+          },
+          "used": 21,
+          "counts": {
+            "EXPANSION": 14,
+            "CANDIDATE": 1,
+            "PLACEMENT": 4,
+            "WIDEN": 3,
+            "ITERATION": 1
+          },
+          "action": "accept physical layout",
+          "cancelled": false
+        },
+        "work": {
+          "limits": {
+            "work": 5000000,
+            "deadlineEpochMs": 0,
+            "expansions": 0,
+            "candidates": 0,
+            "iterations": 0,
+            "simulationTicks": 0,
+            "modelUnits": 0
+          },
+          "used": 21,
+          "counts": {
+            "EXPANSION": 14,
+            "CANDIDATE": 1,
+            "PLACEMENT": 4,
+            "WIDEN": 3,
+            "ITERATION": 1
+          },
+          "action": "accept physical layout",
+          "cancelled": false
+        },
+        "outcome": "STATIC_OK",
+        "physicalCandidates": 1
+      }
+    },
+    {
+      "source": "busReverse.rsl",
+      "expected": "PASS",
+      "mustContain": "reversed[0]@0,1,2|reversed[1]@0,1,0",
+      "actual": "cells=8 pins=reversed[0]@0,1,2|reversed[1]@0,1,0 using=",
+      "match": true
+    },
+    {
+      "source": "wrongDirection.rsl",
+      "expected": "PORT_DIRECTION",
+      "actual": "wrongDirection.rsl:17:5: EXPAND:  PORT_DIRECTION left.src[0] -> right.dst[0] (input -> input)",
+      "match": true
+    },
+    {
+      "source": "wrongWidth.rsl",
+      "expected": "PORT_WIDTH",
+      "actual": "wrongWidth.rsl:17:5: PORT_WIDTH: [left.src[0]] -> [right.dst[0], right.dst[1]]",
+      "match": true
+    },
+    {
+      "source": "twoDrivers.rsl",
+      "expected": "MULTI_DRIVER",
+      "actual": "twoDrivers.rsl:19:5: EXPAND:  MULTI_DRIVER next.src[0] 和 left.src[0] 同时驱动 right.dst[0]",
+      "match": true
+    },
+    {
+      "source": "clockPulse.rsl",
+      "expected": "PORT_TYPE",
+      "actual": "clockPulse.rsl:17:5: EXPAND:  PORT_TYPE left.src -> right.dst Clock -> Pulse",
+      "match": true
+    },
+    {
+      "source": "wrongMedium.rsl",
+      "expected": "PORT_TYPE",
+      "actual": "wrongMedium.rsl:17:5: EXPAND:  PORT_TYPE left.src -> right.dst Entity -> Item",
+      "match": true
+    },
+    {
+      "source": "autoImpl.rsl",
+      "expected": "PASS",
+      "mustContain": "Square",
+      "actual": "cells=7 pins=source@0,1,0|destination@2,1,0 using=evidence.contract.Square",
+      "match": true,
+      "evidence": {
+        "instance": "t",
+        "interface": "Transport",
+        "using": "evidence.contract.Square",
+        "explicit": false,
+        "alternatives": [
+          {
+            "name": "evidence.contract.Square",
+            "shape": {
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 2,
+                "y": 1,
+                "z": 2
+              },
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "contacts": [
+                "src@0,1,0-X",
+                "dst@2,1,0+X"
+              ],
+              "environment": [],
+              "timing": {}
+            },
+            "cells": 7
+          },
+          {
+            "name": "evidence.contract.Narrow",
+            "shape": {
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "contacts": [
+                "src@0,1,0-X",
+                "dst@3,1,0+X"
+              ],
+              "environment": [],
+              "timing": {}
+            },
+            "cells": 8
+          }
+        ],
+        "rejected": {
+          "evidence.contract.BadFace": "IMPL_CONTACT dst 接触面不符",
+          "evidence.contract.WrongWorld": "IMPL_ENVIRONMENT autoImpl.rsl:37:28"
+        }
+      }
+    },
+    {
+      "source": "spaceImpl.rsl",
+      "expected": "PASS",
+      "mustContain": "Narrow",
+      "actual": "cells=8 pins=source@0,1,0|destination@3,1,0 using=evidence.contract.Narrow",
+      "match": true,
+      "evidence": {
+        "instance": "t",
+        "interface": "Transport",
+        "using": "evidence.contract.Narrow",
+        "explicit": false,
+        "alternatives": [
+          {
+            "name": "evidence.contract.Narrow",
+            "shape": {
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "contacts": [
+                "src@0,1,0-X",
+                "dst@3,1,0+X"
+              ],
+              "environment": [],
+              "timing": {}
+            },
+            "cells": 8
+          }
+        ],
+        "rejected": {
+          "evidence.contract.Square": "IMPL_SHAPE Pos[x=0, y=0, z=0] .. Pos[x=2, y=1, z=2]",
+          "evidence.contract.BadFace": "IMPL_CONTACT dst 接触面不符",
+          "evidence.contract.WrongWorld": "IMPL_ENVIRONMENT spaceImpl.rsl:37:28"
+        }
+      }
+    },
+    {
+      "source": "explicitImpl.rsl",
+      "expected": "PASS",
+      "mustContain": "Narrow",
+      "actual": "cells=8 pins=source@0,1,0|destination@3,1,0 using=evidence.contract.Narrow",
+      "match": true,
+      "evidence": {
+        "instance": "t",
+        "interface": "Transport",
+        "using": "evidence.contract.Narrow",
+        "explicit": true,
+        "alternatives": [
+          {
+            "name": "evidence.contract.Narrow",
+            "shape": {
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "contacts": [
+                "src@0,1,0-X",
+                "dst@3,1,0+X"
+              ],
+              "environment": [],
+              "timing": {}
+            },
+            "cells": 8
+          }
+        ],
+        "rejected": {}
+      }
+    },
+    {
+      "source": "wrongContact.rsl",
+      "expected": "IMPL_CONTACT",
+      "actual": "wrongContact.rsl:3:1: MISSING_IMPL: Transport {evidence.contract.BadFace=IMPL_CONTACT dst 接触面不符}",
+      "match": true
+    },
+    {
+      "source": "wrongWorld.rsl",
+      "expected": "IMPL_ENVIRONMENT",
+      "actual": "wrongWorld.rsl:3:1: MISSING_IMPL: Transport {evidence.contract.WrongWorld=IMPL_ENVIRONMENT wrongWorld.rsl:37:28}",
+      "match": true
+    },
+    {
+      "source": "missingImpl.rsl",
+      "expected": "MISSING_IMPL",
+      "actual": "missingImpl.rsl:3:1: MISSING_IMPL: Transport {}",
+      "match": true
+    },
+    {
+      "source": "specialAuto.rsl",
+      "expected": "IMPL_EXPLICIT",
+      "actual": "specialAuto.rsl:3:1: MISSING_IMPL: Transport {evidence.contract.Quasi=IMPL_EXPLICIT quasiConnectivity 需 using 指定}",
+      "match": true
+    },
+    {
+      "source": "tooSlowImpl.rsl",
+      "expected": "TIMING_UNSAT",
+      "actual": "tooSlowImpl.rsl:3:1: MISSING_IMPL: Transport {evidence.contract.Slow=TIMING_UNSAT validAfter 允许 8gt，实现需要 10gt}",
+      "match": true
+    },
+    {
+      "source": "wide.rsl",
+      "expected": "PASS",
+      "actual": "cells=3270 pins=a[0]@0,1,0|a[1]@14,1,0|b[0]@28,1,0|b[1]@42,1,0|out[0]@98,1,26|out[1]@224,1,80|out[2]@238,1,86 using=",
+      "match": true
+    },
+    {
+      "source": "wrap.rsl",
+      "expected": "PASS",
+      "actual": "cells=1014 pins=a[0]@0,1,0|a[1]@14,1,0|b[0]@28,1,0|b[1]@42,1,0|out[0]@56,1,8|out[1]@112,1,32 using=",
+      "match": true
+    },
+    {
+      "source": "multiply.rsl",
+      "expected": "PASS",
+      "actual": "cells=3644 pins=a[0]@0,1,0|a[1]@14,1,0|b[0]@28,1,0|b[1]@42,1,0|out[0]@70,1,14|out[1]@210,1,74|out[2]@280,1,104|out[3]@294,1,110 using=",
+      "match": true
+    },
+    {
+      "source": "slice.rsl",
+      "expected": "PASS",
+      "actual": "cells=2838 pins=a[0]@0,1,0|a[1]@14,1,0|b[0]@28,1,0|b[1]@42,1,0|out[0]@98,1,26|out[1]@224,1,80 using=",
+      "match": true
+    },
+    {
+      "source": "narrow.rsl",
+      "expected": "LOGIC_WIDTH",
+      "actual": "narrow.rsl:9:9: LOGIC_WIDTH 需要 Bits<2>，实际 Bits<3>。缩窄时显式切片或使用 addWrap",
+      "match": true
+    },
+    {
+      "source": "constant.rsl",
+      "expected": "LOGIC_CONSTANT",
+      "actual": "constant.rsl:9:25: LOGIC_CONSTANT 4 不能表示为 Bits<2>",
+      "match": true
+    },
+    {
+      "source": "loop.rsl",
+      "expected": "COMBINATIONAL_LOOP",
+      "actual": "loop.rsl:9:16: COMBINATIONAL_LOOP out -> out",
+      "match": true
+    },
+    {
+      "source": "undriven.rsl",
+      "expected": "UNDRIVEN_OUTPUT",
+      "actual": "undriven.rsl:6:5: UNDRIVEN_OUTPUT out",
+      "match": true
+    },
+    {
+      "source": "multiple.rsl",
+      "expected": "MULTI_DRIVER",
+      "actual": "multiple.rsl:9:9: MULTI_DRIVER out",
+      "match": true
+    },
+    {
+      "source": "clockCrossing.rsl",
+      "expected": "CDC_BRIDGE_REQUIRED",
+      "actual": "clockCrossing.rsl:24:30: CDC_BRIDGE_REQUIRED clk -> nextClk 缺少同步或握手实现",
+      "match": true
+    },
+    {
+      "source": "clock.rsl",
+      "expected": "PASS",
+      "actual": "cells=14 pins= using=",
+      "match": true
+    },
+    {
+      "source": "pulse.rsl",
+      "expected": "PASS",
+      "actual": "cells=14 pins= using=",
+      "match": true
+    },
+    {
+      "source": "specialExplicit.rsl",
+      "expected": "PASS",
+      "mustContain": "Quasi",
+      "actual": "cells=4 pins=source@0,1,0|destination@1,1,0 using=evidence.contract.Quasi",
+      "match": true,
+      "evidence": {
+        "instance": "t",
+        "interface": "Transport",
+        "using": "evidence.contract.Quasi",
+        "explicit": true,
+        "alternatives": [
+          {
+            "name": "evidence.contract.Quasi",
+            "shape": {
+              "min": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "max": {
+                "x": 1,
+                "y": 1,
+                "z": 0
+              },
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "contacts": [
+                "src@0,1,0-X",
+                "dst@1,1,0+X"
+              ],
+              "environment": [
+                "specialExplicit.rsl:12:28"
+              ],
+              "timing": {}
+            },
+            "cells": 4
+          }
+        ],
+        "rejected": {}
+      }
+    },
+    {
+      "source": "shortSetup.rsl",
+      "expected": "TIMING_UNSAT setup",
+      "actual": "shortSetup.rsl:9:9: TIMING_UNSAT setup 允许 1gt，实现需要 2gt",
+      "match": true
+    },
+    {
+      "source": "shortHold.rsl",
+      "expected": "TIMING_UNSAT hold",
+      "actual": "shortHold.rsl:9:9: TIMING_UNSAT hold 允许 1gt，实现需要 2gt",
+      "match": true
+    },
+    {
+      "source": "shortValid.rsl",
+      "expected": "TIMING_UNSAT validAfter",
+      "actual": "shortValid.rsl:9:9: TIMING_UNSAT validAfter 允许 6gt，实现需要 8gt",
+      "match": true
+    },
+    {
+      "source": "shortPeriod.rsl",
+      "expected": "TIMING_UNSAT minPeriod",
+      "actual": "shortPeriod.rsl:9:9: TIMING_UNSAT minPeriod 允许 10gt，实现需要 12gt",
+      "match": true
+    },
+    {
+      "source": "wrongWindow.rsl",
+      "expected": "TIMING_WINDOW",
+      "actual": "wrongWindow.rsl:9:9: TIMING_WINDOW 需要 setup、hold、validAfter < minPeriod",
+      "match": true
+    },
+    {
+      "source": "pulseWidth.rsl",
+      "expected": "TIMING_UNSAT minHigh",
+      "actual": "pulseWidth.rsl:9:9: TIMING_UNSAT minHigh 允许 3gt，实现需要 5gt {setup=102, minPeriod=102, validAfter=10, minLow=5, hold=12, minHigh=5}",
+      "match": true
+    },
+    {
+      "source": "registerSetup.rsl",
+      "expected": "TIMING_UNSAT setup",
+      "actual": "registerSetup.rsl:9:9: TIMING_UNSAT setup 允许 16gt，实现需要 102gt {setup=102, minPeriod=102, validAfter=10, minLow=5, hold=12, minHigh=5}",
+      "match": true
+    },
+    {
+      "source": "registerPeriod.rsl",
+      "expected": "TIMING_UNSAT minPeriod",
+      "actual": "registerPeriod.rsl:9:9: TIMING_UNSAT minPeriod 允许 40gt，实现需要 102gt {setup=102, minPeriod=102, validAfter=10, minLow=5, hold=12, minHigh=5}",
+      "match": true
+    },
+    {
+      "source": "missingState.rsl",
+      "expected": "LOGIC_NAME",
+      "actual": "missingState.rsl:20:15: LOGIC_NAME q",
+      "match": true
+    },
+    {
+      "source": "ClockContracts.transfer",
+      "edgeSetupHoldDelayMinMax": [
+        104,
+        2,
+        0,
+        0,
+        0
+      ],
+      "expected": "SETUP",
+      "actual": "SETUP 稳定 Window[first=104, last=107] 不能覆盖 Window[first=102, last=104]",
+      "match": true
+    },
+    {
+      "source": "ClockContracts.transfer",
+      "edgeSetupHoldDelayMinMax": [
+        106,
+        2,
+        0,
+        0,
+        0
+      ],
+      "expected": "PASS",
+      "actual": "PASS",
+      "match": true
+    },
+    {
+      "source": "ClockContracts.transfer",
+      "edgeSetupHoldDelayMinMax": [
+        106,
+        2,
+        0,
+        0,
+        1
+      ],
+      "expected": "SETUP",
+      "actual": "SETUP 稳定 Window[first=105, last=107] 不能覆盖 Window[first=104, last=106]",
+      "match": true
+    },
+    {
+      "source": "ClockContracts.transfer",
+      "edgeSetupHoldDelayMinMax": [
+        106,
+        2,
+        2,
+        0,
+        0
+      ],
+      "expected": "HOLD",
+      "actual": "HOLD 稳定 Window[first=104, last=107] 不能覆盖 Window[first=104, last=108]",
+      "match": true
+    }
+  ]
+}

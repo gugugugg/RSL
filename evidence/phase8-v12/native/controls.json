@@ -1,0 +1,371 @@
+{
+  "kind": "controlled-replay",
+  "T08": {
+    "open": {
+      "slot": 0,
+      "gt": 0,
+      "phase": "action",
+      "status": "ERROR",
+      "message": "TEST_PHASE 动作阶段尚未取得所需 post 边界",
+      "reads": {},
+      "uses": []
+    },
+    "closed": {
+      "slot": 0,
+      "gt": 0,
+      "phase": "post",
+      "status": "OK",
+      "value": true,
+      "history": [
+        {
+          "gt": 0,
+          "phase": "post",
+          "port": "inA",
+          "value": 15
+        }
+      ],
+      "reads": {},
+      "uses": []
+    }
+  },
+  "T09": [
+    {
+      "highAt": 0,
+      "window": 0,
+      "wait": 0,
+      "nextDriveGt": 1,
+      "nextCheckGt": 2,
+      "feedback": []
+    },
+    {
+      "highAt": 0,
+      "window": 0,
+      "wait": 3,
+      "nextDriveGt": 3,
+      "nextCheckGt": 4,
+      "feedback": []
+    }
+  ],
+  "T10": {
+    "highNextFour": {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 4,
+      "mode": "always",
+      "ports": [
+        "outA"
+      ],
+      "status": "PASS",
+      "window": 4,
+      "deadlineGt": 4
+    },
+    "lowAt2And4": {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 2,
+      "mode": "always",
+      "ports": [
+        "outA"
+      ],
+      "status": "FAIL",
+      "window": 4,
+      "deadlineGt": 4
+    }
+  },
+  "T11": [
+    {
+      "highAt": 3,
+      "window": 8,
+      "wait": 0,
+      "nextDriveGt": 4,
+      "nextCheckGt": 5,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 8,
+          "gt": 3,
+          "outcome": "MATCH"
+        }
+      ]
+    },
+    {
+      "highAt": 8,
+      "window": 8,
+      "wait": 0,
+      "nextDriveGt": 9,
+      "nextCheckGt": 10,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 8,
+          "gt": 8,
+          "outcome": "MATCH"
+        }
+      ]
+    },
+    {
+      "highAt": 0,
+      "window": 0,
+      "wait": 0,
+      "nextDriveGt": 1,
+      "nextCheckGt": 2,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 0,
+          "gt": 0,
+          "outcome": "MATCH"
+        }
+      ]
+    },
+    {
+      "highAt": 1,
+      "window": 0,
+      "wait": 0,
+      "nextDriveGt": 1,
+      "nextCheckGt": 2,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 0,
+          "gt": 0,
+          "outcome": "TIMEOUT"
+        }
+      ]
+    }
+  ],
+  "T12": [
+    {
+      "stateFirst": false,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 1,
+          "outcome": "MATCH",
+          "matchedSeq": 2
+        },
+        {
+          "stage": "timeline",
+          "check": 1,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 1,
+          "outcome": "MATCH",
+          "matchedSeq": 2
+        },
+        {
+          "stage": "timeline",
+          "check": 2,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 5,
+          "outcome": "MATCH"
+        },
+        {
+          "stage": "timeline",
+          "check": 3,
+          "group": 3,
+          "fromGt": 5,
+          "eventStartGt": 5,
+          "cursorSeq": 3,
+          "deadlineGt": 5,
+          "gt": 5,
+          "outcome": "TIMEOUT"
+        }
+      ]
+    },
+    {
+      "stateFirst": true,
+      "feedback": [
+        {
+          "stage": "timeline",
+          "check": 1,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 1,
+          "outcome": "MATCH",
+          "matchedSeq": 2
+        },
+        {
+          "stage": "timeline",
+          "check": 2,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 1,
+          "outcome": "MATCH",
+          "matchedSeq": 2
+        },
+        {
+          "stage": "timeline",
+          "check": 0,
+          "group": 0,
+          "fromGt": 0,
+          "eventStartGt": 0,
+          "cursorSeq": 0,
+          "deadlineGt": 5,
+          "gt": 5,
+          "outcome": "MATCH"
+        },
+        {
+          "stage": "timeline",
+          "check": 3,
+          "group": 3,
+          "fromGt": 5,
+          "eventStartGt": 5,
+          "cursorSeq": 3,
+          "deadlineGt": 5,
+          "gt": 5,
+          "outcome": "TIMEOUT"
+        }
+      ]
+    }
+  ],
+  "T14": {
+    "sameBoundaries": true,
+    "single": {
+      "trial": "default",
+      "gt": 8,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 8,
+      "mode": "instant",
+      "ports": [
+        "outA"
+      ],
+      "status": "PASS",
+      "window": 0,
+      "queries": [
+        {
+          "kind": "singleRise",
+          "port": "outA",
+          "gt": 8,
+          "transitions": 1,
+          "riseSeq": 13
+        }
+      ]
+    },
+    "riseFallRise": {
+      "trial": "default",
+      "gt": 8,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 8,
+      "mode": "instant",
+      "ports": [
+        "outA"
+      ],
+      "status": "FAIL",
+      "window": 0,
+      "queries": [
+        {
+          "kind": "singleRise",
+          "port": "outA",
+          "gt": 8,
+          "transitions": 3,
+          "riseSeq": 15
+        }
+      ]
+    },
+    "noSubscription": {
+      "trial": "default",
+      "gt": 8,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 8,
+      "mode": "instant",
+      "ports": [],
+      "status": "INCONCLUSIVE",
+      "window": 0,
+      "message": "事件流未封存或顺序不完整"
+    }
+  },
+  "T17": {
+    "native": {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [
+        "inA"
+      ],
+      "status": "PASS",
+      "window": 0,
+      "queries": [
+        {
+          "kind": "atEvent",
+          "matchedSeq": 4,
+          "gt": 0,
+          "phase": "action"
+        }
+      ],
+      "matchedSeq": 4
+    },
+    "missingAdjacent": {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [
+        "inA"
+      ],
+      "status": "INCONCLUSIVE",
+      "window": 0,
+      "message": "事件 4 后未订阅 inA",
+      "queries": [
+        {
+          "kind": "atEvent",
+          "matchedSeq": 4,
+          "gt": 0,
+          "phase": "action"
+        }
+      ],
+      "matchedSeq": 4
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "players": [
+    "672c8ee4-6c47-44ca-b91d-1c3e49c84c5f",
+    "bc37f20b-7a4c-421e-8929-a04014af5289"
+  ],
+  "clientConnections": 0,
+  "sharedStockBefore": 2,
+  "sharedStockAfter": 0,
+  "committedSteps": 2,
+  "recovery": [
+    {
+      "forcedPlacement": false,
+      "forcedDebit": false,
+      "status": "COMPLETE",
+      "afterRepeatedResume": {
+        "placed": true,
+        "remaining": 1
+      }
+    },
+    {
+      "forcedPlacement": true,
+      "forcedDebit": false,
+      "status": "RECONCILE",
+      "afterRepeatedResume": {
+        "placed": true,
+        "remaining": 2
+      }
+    },
+    {
+      "forcedPlacement": false,
+      "forcedDebit": true,
+      "status": "RECONCILE",
+      "afterRepeatedResume": {
+        "placed": false,
+        "remaining": 1
+      }
+    },
+    {
+      "forcedPlacement": true,
+      "forcedDebit": true,
+      "status": "COMPLETE",
+      "afterRepeatedResume": {
+        "placed": true,
+        "remaining": 1
+      }
+    }
+  ],
+  "unloaded": "UNAVAILABLE"
+}

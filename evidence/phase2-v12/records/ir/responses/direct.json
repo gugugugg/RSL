@@ -1,0 +1,129 @@
+{
+  "status": "IR_OK",
+  "stage": "physical",
+  "entry": "review.field.Survey",
+  "irId": "ir-b5a81a6c-9d5e-44a7-aaa2-cc39bab0fd40",
+  "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "instances": 5,
+  "operations": 21,
+  "networks": 8,
+  "obligations": 21,
+  "previous": {
+    "stage": "layout",
+    "irId": "ir-255b9a83-9c94-43a5-b193-19a8742ccac7",
+    "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+  },
+  "lineage": [
+    {
+      "stage": "structure",
+      "irId": "ir-d995fd71-4fb2-442f-b79f-bdfb2067af78",
+      "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+    },
+    {
+      "stage": "logic",
+      "irId": "ir-02b1ea3f-7808-4173-ac15-b99f3ed8e796",
+      "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+    },
+    {
+      "stage": "layout",
+      "irId": "ir-255b9a83-9c94-43a5-b193-19a8742ccac7",
+      "designId": "design-1df4ed4c-76e7-3a45-bc4b-e3fac2f80843"
+    }
+  ],
+  "revision": "rev-ad4190f3-db2e-3666-896b-ed0f1b749493",
+  "candidateId": "candidate-8b62d9f7-bb55-42bb-9e4b-397a1c0af132",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": -9,
+        "y": 2,
+        "z": 1
+      },
+      "max": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      },
+      "runMin": {
+        "x": -9,
+        "y": 2,
+        "z": 1
+      },
+      "runMax": {
+        "x": 3,
+        "y": 3,
+        "z": 14
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "start",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 1
+      },
+      "face": "-Z",
+      "owner": "south",
+      "readonly": false
+    },
+    {
+      "name": "finish",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": -9,
+        "y": 3,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "south",
+      "readonly": false
+    }
+  ],
+  "rootJobId": "job-622d0530-89f9-4ba6-8497-b4ca73b18c33",
+  "cells": 12,
+  "ir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\direct.json",
+  "message": "physical · 5 个实例，21 条操作 · F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\direct.json",
+  "jobId": "job-622d0530-89f9-4ba6-8497-b4ca73b18c33",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 60,
+    "counts": {
+      "PREPARATION": 24,
+      "REGION": 24,
+      "CANDIDATE": 1,
+      "PHYSICAL": 12
+    },
+    "action": "physical review.field.Survey",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999940,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\ir\\state\\jobs"
+}

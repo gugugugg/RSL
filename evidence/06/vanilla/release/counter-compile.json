@@ -1,0 +1,136 @@
+{
+  "status": "STATIC_OK",
+  "entry": "demo.logic.Counter",
+  "revision": "rev-7553e053-ad77-3890-a931-346089de39ea",
+  "designId": "design-1f01732b-63b9-3d5a-9afa-7cc75bb978b5",
+  "candidateId": "candidate-15269f85-7f4d-44e2-803d-5168a30dbd00",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "specId": "spec-61bf9d21-be9a-3018-bc1b-8ea67d8b6ef3",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "max": {
+        "x": 21,
+        "y": 7,
+        "z": 12
+      },
+      "runMin": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "runMax": {
+        "x": 21,
+        "y": 7,
+        "z": 12
+      }
+    }
+  ],
+  "cells": 318,
+  "counts": {
+    "minecraft:comparator": 14,
+    "minecraft:glass": 13,
+    "minecraft:redstone_wall_torch": 5,
+    "minecraft:redstone_wire": 131,
+    "minecraft:repeater": 7,
+    "minecraft:stone": 144,
+    "minecraft:waxed_copper_bulb": 4
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "type": "Clock",
+      "part": "main",
+      "pos": {
+        "x": 9,
+        "y": 2,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 2,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[0]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[1]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 9,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[2]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 15,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    },
+    {
+      "name": "count[3]",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 21,
+        "y": 5,
+        "z": 6
+      },
+      "face": "+X",
+      "owner": "Counter"
+    }
+  ],
+  "tests": [
+    "demo.logic.Truth",
+    "demo.logic.CounterTiming"
+  ],
+  "unchecked": []
+}

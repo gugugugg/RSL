@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "test": "demo.validation.Entity",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-d67d6ca5-76af-3f44-b5f1-761463d3ea6f",
+      "candidateId": "candidate-707ffd8f-bd95-4b5b-8ae4-969fe1e9fa49",
+      "fixtureId": null,
+      "runId": "run-4883f9e5-0f50-48b2-a46d-d0f6312ad95a",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.EnvironmentOnly",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-f0af66e2-95a4-3e20-b0ba-5a472599b91e",
+      "candidateId": null,
+      "fixtureId": "fixture-5ac1eb59-f946-45b7-b584-8b91dc47961a",
+      "runId": "run-e709f206-a97f-4ca9-be57-2e46490173d9",
+      "assertions": 2,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.Ordered",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-e874b098-9830-3d53-ba7a-c90ce02bc4cd",
+      "candidateId": "candidate-4798c9cd-7ec4-41bd-8028-26bb66dbc547",
+      "fixtureId": null,
+      "runId": "run-daf9245f-8831-490c-8059-7444848a2bf3",
+      "assertions": 2,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.ReverseOrder",
+      "status": "FAIL",
+      "measurementOnly": false,
+      "specId": "spec-ef35ac51-e5ad-3699-8eff-d95810cb04b4",
+      "candidateId": "candidate-1f0f761d-7bda-4378-8662-3c9cf5e30e94",
+      "fixtureId": null,
+      "runId": "run-648f3476-f6e5-4051-8395-182e5ab5d03b",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.Inventory",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-9825e97c-972b-3d61-a044-7839ec3e857a",
+      "candidateId": "candidate-1e5f0418-7552-4b43-885f-4abc27fad097",
+      "fixtureId": null,
+      "runId": "run-8495eba6-a5f5-468f-8a5e-60f8657fa93e",
+      "assertions": 10,
+      "runs": 2,
+      "metrics": [
+        {
+          "trial": "case-1",
+          "gt": 5,
+          "phase": "post",
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 46,
+            "column": 13,
+            "start": 1304,
+            "end": 1356,
+            "path": "Inventory",
+            "reason": "timeline",
+            "chain": [
+              "Inventory"
+            ]
+          },
+          "value": 4
+        },
+        {
+          "trial": "case-2",
+          "gt": 5,
+          "phase": "post",
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 46,
+            "column": 13,
+            "start": 1304,
+            "end": 1356,
+            "path": "Inventory",
+            "reason": "timeline",
+            "chain": [
+              "Inventory"
+            ]
+          },
+          "value": 7
+        }
+      ]
+    },
+    {
+      "test": "demo.validation.WrongQuantity",
+      "status": "FAIL",
+      "measurementOnly": false,
+      "specId": "spec-8cbb22f0-bfd1-342c-a818-f56859a2a6db",
+      "candidateId": "candidate-9e4dec54-4383-4669-8df5-80c934988fc0",
+      "fixtureId": null,
+      "runId": "run-f2b09912-7fd1-432f-ac3d-3758fccd0613",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.Measurement",
+      "status": null,
+      "measurementOnly": true,
+      "specId": "spec-b76d1f58-7ab6-3051-bebe-65413d8bf34a",
+      "candidateId": "candidate-e06b6f9d-2750-4b11-a26f-4484524eed24",
+      "fixtureId": null,
+      "runId": "run-ba513b7c-202d-4bb1-a839-a43b175f5d9d",
+      "assertions": 0,
+      "runs": 1,
+      "metrics": [
+        {
+          "trial": "default",
+          "gt": 0,
+          "phase": "post",
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 98,
+            "column": 9,
+            "start": 2591,
+            "end": 2603,
+            "path": "Measurement",
+            "reason": "timeline",
+            "chain": [
+              "Measurement"
+            ]
+          },
+          "value": 0
+        },
+        {
+          "trial": "default",
+          "gt": 1,
+          "phase": "post",
+          "source": {
+            "file": "src/validation.rsl",
+            "line": 101,
+            "column": 9,
+            "start": 2694,
+            "end": 2706,
+            "path": "Measurement",
+            "reason": "timeline",
+            "chain": [
+              "Measurement"
+            ]
+          },
+          "value": 4
+        }
+      ]
+    },
+    {
+      "test": "demo.validation.StructureOnly",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-eb811bd0-2a1b-3b3d-bb79-01f296dfb5d3",
+      "candidateId": "candidate-ff3afe8d-2baa-4ebc-8748-7d833d724602",
+      "fixtureId": null,
+      "runId": "run-b35e6650-59b1-4646-a513-f23560ab11d6",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.RedstoneOnly",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-d4514981-9e6a-31d1-a2aa-e3fdd2061aa3",
+      "candidateId": "candidate-73a59a92-f625-42c8-a78b-e7428ef574fd",
+      "fixtureId": null,
+      "runId": "run-636a5136-2b97-4068-bbc2-9c25b0cfb031",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    },
+    {
+      "test": "demo.validation.ComponentOnly",
+      "status": "PASS",
+      "measurementOnly": false,
+      "specId": "spec-68e02eb7-dbb2-3579-ae4b-3a172e4db409",
+      "candidateId": "candidate-ba0da4aa-494a-45a5-822f-9778a6f0c0aa",
+      "fixtureId": null,
+      "runId": "run-cb7f60b5-3ea0-475f-9b27-37235d2ef7b3",
+      "assertions": 1,
+      "runs": 1,
+      "metrics": null
+    }
+  ]
+}

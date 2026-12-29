@@ -1,0 +1,44 @@
+{
+  "status": "ERROR",
+  "code": "FIXED_ANCHOR",
+  "message": "FIXED_ANCHOR checkFloor {\"x\":1,\"y\":0,\"z\":0}",
+  "stage": "compiler",
+  "responsibility": "candidate",
+  "basis": "FIXED_ANCHOR checkFloor {\"x\":1,\"y\":0,\"z\":0}",
+  "stopReason": "FIXED_ANCHOR checkFloor {\"x\":1,\"y\":0,\"z\":0}",
+  "unfinished": [
+    {
+      "operation": "design_compile",
+      "action": "physical lab.stock.CounterRoom"
+    }
+  ],
+  "jobId": "job-abc55335-942a-482d-b7dd-25e6cf8eee01",
+  "rootJobId": "job-abc55335-942a-482d-b7dd-25e6cf8eee01",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 25,
+    "counts": {
+      "PHYSICAL": 5,
+      "REGION": 9,
+      "PREPARATION": 11,
+      "CANDIDATE": 1
+    },
+    "action": "physical lab.stock.CounterRoom",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999975,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\inputs\\state\\jobs"
+}

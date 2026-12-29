@@ -1,0 +1,144 @@
+{
+  "specId": "named-measurement",
+  "name": "demo.fixture.Native",
+  "target": "demo.fixture.SiteFixture",
+  "environment": "Lab",
+  "mounts": {
+    "main": {
+      "z": 5920,
+      "y": 200,
+      "x": 5072
+    }
+  },
+  "conditions": {
+    "teardown": {
+      "cargo": {
+        "duration": 2,
+        "actions": [
+          {
+            "port": "beforeClear",
+            "gt": 0,
+            "kind": "inject",
+            "data": {
+              "count": 1,
+              "pos": {
+                "z": 1,
+                "y": 1,
+                "x": 3
+              },
+              "kind": "stack",
+              "part": "main",
+              "id": "minecraft:diamond"
+            }
+          }
+        ]
+      }
+    },
+    "world": {
+      "kind": "empty",
+      "seed": 821
+    },
+    "probes": [
+      {
+        "part": "main",
+        "pos": {
+          "z": 1,
+          "y": 1,
+          "x": 3
+        }
+      },
+      {
+        "part": "main",
+        "pos": {
+          "z": 2,
+          "y": 1,
+          "x": 2
+        }
+      }
+    ],
+    "chunks": "loaded"
+  },
+  "trials": [
+    {
+      "actions": [
+        {
+          "port": "slimeTest",
+          "gt": 0,
+          "kind": "inject",
+          "data": {
+            "pos": {
+              "z": 2,
+              "y": 1,
+              "x": 2
+            },
+            "part": "main",
+            "kind": "entity",
+            "size": 1,
+            "id": "minecraft:slime"
+          }
+        },
+        {
+          "port": "emeralds",
+          "gt": 0,
+          "kind": "inject",
+          "data": {
+            "count": 4,
+            "pos": {
+              "z": 1,
+              "y": 1,
+              "x": 3
+            },
+            "kind": "stack",
+            "part": "main",
+            "id": "minecraft:emerald"
+          }
+        }
+      ],
+      "checks": [],
+      "warmup": 0,
+      "duration": 2,
+      "id": "cargo"
+    },
+    {
+      "actions": [
+        {
+          "port": "slimeTest",
+          "gt": 0,
+          "kind": "inject",
+          "data": {
+            "pos": {
+              "z": 2,
+              "y": 1,
+              "x": 2
+            },
+            "part": "main",
+            "kind": "entity",
+            "size": 1,
+            "id": "minecraft:slime"
+          }
+        },
+        {
+          "port": "emeralds",
+          "gt": 0,
+          "kind": "inject",
+          "data": {
+            "count": 4,
+            "pos": {
+              "z": 1,
+              "y": 1,
+              "x": 3
+            },
+            "kind": "stack",
+            "part": "main",
+            "id": "minecraft:emerald"
+          }
+        }
+      ],
+      "checks": [],
+      "warmup": 0,
+      "duration": 2,
+      "id": "second"
+    }
+  ],
+  "dependencies": {}
+}

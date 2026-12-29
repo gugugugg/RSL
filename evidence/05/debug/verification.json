@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "runId": "run-f678b03b-c495-4ead-a5a8-46a73498c2e3",
+  "candidateId": "candidate-26e7f930-9479-4665-908c-05dc84423786",
+  "boundaries": 50,
+  "events": 16,
+  "trigger": {
+    "trial": "default",
+    "gt": 10,
+    "phase": "post",
+    "trigger": {
+      "seq": 16,
+      "gt": 10,
+      "phase": "tick",
+      "kind": "power",
+      "world": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "block": "minecraft:redstone_wire",
+      "port": "outB",
+      "before": 0,
+      "after": 15
+    }
+  },
+  "commands": [
+    {
+      "trial": "default",
+      "gt": 10,
+      "action": "step",
+      "speed": 1.0
+    },
+    {
+      "trial": "default",
+      "gt": 11,
+      "action": "speed",
+      "speed": 4.0
+    },
+    {
+      "trial": "default",
+      "gt": 11,
+      "action": "resume",
+      "speed": 4.0
+    }
+  ],
+  "machineStatus": "FAIL",
+  "independentTraceMatch": true
+}

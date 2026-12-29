@@ -1,0 +1,57 @@
+{
+  "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "running": "rsl-18770509-5385-3fce-9f79-a207d3a831f4",
+  "identical": false,
+  "status": "COMPATIBLE",
+  "references": [
+    "minecraft:air",
+    "minecraft:overworld",
+    "minecraft:redstone_block",
+    "minecraft:redstone_wire",
+    "minecraft:repeater",
+    "minecraft:stone"
+  ],
+  "referencesByRegistry": {
+    "minecraft:block": [
+      "minecraft:air",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "minecraft:dimension": [
+      "minecraft:overworld"
+    ]
+  },
+  "changedMods": {},
+  "changedSettings": {},
+  "packsChanged": false,
+  "conflicts": [],
+  "usedChanges": [],
+  "unusedChanges": [
+    {
+      "kind": "block",
+      "id": "minecraft:oak_log",
+      "change": "modified",
+      "domains": {
+        "axis": {
+          "compiled": [
+            "x",
+            "y",
+            "z"
+          ],
+          "running": [
+            "y",
+            "z"
+          ]
+        }
+      },
+      "defaults": {},
+      "rules": {},
+      "changedFields": [
+        "properties"
+      ]
+    }
+  ],
+  "semanticGaps": []
+}

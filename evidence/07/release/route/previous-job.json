@@ -1,0 +1,39 @@
+{
+  "jobId": "job-1cc56536-7727-4e4b-9fe9-b4fb9568dc10",
+  "operation": "assistant_route_repair",
+  "status": "SUCCEEDED",
+  "done": true,
+  "completedCount": 0,
+  "eventCount": 4,
+  "completed": [],
+  "result": {
+    "operation": "assistant_route_repair",
+    "attempts": [],
+    "baseRevision": "rev-bb1ce3d2-1611-3d6d-8b2a-dfef8f14af62",
+    "parentId": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+    "scene": "array16",
+    "authorizedNetwork": "bus.X0",
+    "status": "ERROR",
+    "stopReason": "CHANGED_SPEC",
+    "code": "CHANGED_SPEC",
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 844,
+      "counts": {
+        "EXPANSION": 794,
+        "PLACEMENT": 50,
+        "CANDIDATE": 1
+      },
+      "action": "physical Crossbar",
+      "cancelled": false
+    }
+  }
+}

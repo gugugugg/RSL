@@ -1,0 +1,37 @@
+module demo.relay
+
+component Shelf {
+    size = Size(1,1,1)
+    self[0,0,0] = mc.redstone_wire
+    supportFace(self[0,0,0], -Y)
+    input toggle: Signal<Bool> at self[0,0,0] face -X
+}
+environment Bare {
+    world = empty(mc.overworld)
+    mount = Pos(19,91,32)
+    chunks = loaded
+}
+environment Built {
+    use Bare()
+    overlay(box(Pos(19,90,32),Pos(19,90,32)),mc.stone)
+}
+testbench Temporary for Shelf() in Bare() {
+    timeline {
+        drive dut.toggle = true
+        wait 2gt
+        expect dut.toggle.value
+        drive dut.toggle = false
+        wait 2gt
+        expect !dut.toggle.value
+    }
+}
+testbench Permanent for Shelf() in Built() {
+    timeline {
+        drive dut.toggle = true
+        wait 2gt
+        expect dut.toggle.value
+        drive dut.toggle = false
+        wait 2gt
+        expect !dut.toggle.value
+    }
+}

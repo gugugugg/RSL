@@ -1,0 +1,45 @@
+{
+  "status": "ERROR",
+  "code": "MISSING_DEPENDENCY",
+  "message": "MISSING_DEPENDENCY world field.delay.Arrival CHANGED dimensions/minecraft/overworld/region/r.-1.-1.mca | world field.delay.Arrival REQUIRED world-b2055efc-331b-33b2-941f-27203950eba5",
+  "stage": "simulation",
+  "responsibility": "evidence",
+  "basis": "MISSING_DEPENDENCY world field.delay.Arrival CHANGED dimensions/minecraft/overworld/region/r.-1.-1.mca | world field.delay.Arrival REQUIRED world-b2055efc-331b-33b2-941f-27203950eba5",
+  "missing": [
+    "world field.delay.Arrival CHANGED dimensions/minecraft/overworld/region/r.-1.-1.mca",
+    "world field.delay.Arrival REQUIRED world-b2055efc-331b-33b2-941f-27203950eba5"
+  ],
+  "stopReason": "MISSING_DEPENDENCY world field.delay.Arrival CHANGED dimensions/minecraft/overworld/region/r.-1.-1.mca | world field.delay.Arrival REQUIRED world-b2055efc-331b-33b2-941f-27203950eba5",
+  "unfinished": [
+    {
+      "operation": "sim_run",
+      "action": "prepare sim_run"
+    }
+  ],
+  "jobId": "job-099048b7-cf87-4297-b33f-c91021e221bb",
+  "rootJobId": "job-099048b7-cf87-4297-b33f-c91021e221bb",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 1,
+    "counts": {
+      "PREPARATION": 1
+    },
+    "action": "prepare sim_run",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999999,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\world\\state\\jobs"
+}

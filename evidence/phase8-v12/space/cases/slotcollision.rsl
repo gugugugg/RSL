@@ -1,0 +1,24 @@
+module verification.rig
+
+structure Ring {
+    self[-1,0,0] = mc.glass
+    self[1,0,0] = mc.glass
+}
+structure Post {
+    self[0,0,0] = mc.stone
+}
+structure Tram {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.stone
+    entity cart = spawn(mc.hopper_minecart, at=Point(0.5,1.0625,0.5))
+}
+structure Pusher {
+    self[0,0,0] = block(mc.piston,facing="east")
+}
+machine PulseRack {
+    size = Size(7,2,1)
+    place Ring() as track at (1,0,0)
+    place Post() as insert in box((0,0,0),(2,0,0)) up +Y forward +Z
+    place Tram() as mobile at (3,0,0)
+    place Pusher() as ram at (5,0,0)
+}

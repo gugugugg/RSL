@@ -1,0 +1,757 @@
+{
+  "package": "terminal-mcp",
+  "runs": [
+    {
+      "runId": "run-c4983e0b-4c4b-4d5e-afad-93180238c255",
+      "candidateId": "candidate-33edcc04-3100-4e90-bcdf-cde768ddd6f7",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-4576c408-5cbd-3593-8d2d-f554c6ea672a",
+      "specRevision": "rev-6c715838-5726-3bd0-a0bd-615a1de1ddf2",
+      "test": "dock.kiln.Split",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 119,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 119,
+          "wallMillis": 497.1186,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 240,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 0,
+              "group": 0,
+              "fromGt": 0,
+              "eventStartGt": 0,
+              "cursorSeq": 1,
+              "deadlineGt": 45,
+              "gt": 13,
+              "outcome": "MATCH",
+              "matchedSeq": 3
+            },
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 13,
+              "eventStartGt": 13,
+              "cursorSeq": 3,
+              "deadlineGt": 163,
+              "gt": 24,
+              "outcome": "MATCH",
+              "matchedSeq": 4
+            }
+          ],
+          "events": {
+            "inject": 1,
+            "injected": 1,
+            "entered": 1,
+            "killedIn": 3,
+            "settled": 3,
+            "child": 2,
+            "item.drop": 2
+          },
+          "flows": {
+            "drop": 2
+          },
+          "facts": {
+            "injected": 1,
+            "entered": 1,
+            "killedIn": 3,
+            "settled": 3,
+            "child": 2
+          },
+          "uncovered": [],
+          "dropped": 3,
+          "delivery": [],
+          "participants": {}
+        }
+      ],
+      "suite": "cargoMcp",
+      "folder": "run-c4983e0b-4c4b-4d5e-afad-93180238c255"
+    },
+    {
+      "runId": "run-90bf9f0b-7fd8-4fa0-9ee1-b727779a1884",
+      "candidateId": "candidate-c15ba210-798b-4b74-8896-a53450b3f3ec",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-cdaf9497-e7cf-36b2-8db7-a5e49fafec2f",
+      "specRevision": "rev-bbe2184d-ef77-35a6-b812-b26b15ad3931",
+      "test": "dock.warehouse.Manifest",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 193,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 193,
+          "wallMillis": 1543.8652,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 388,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 0,
+              "group": 0,
+              "fromGt": 0,
+              "eventStartGt": 0,
+              "cursorSeq": 2,
+              "deadlineGt": 1200,
+              "gt": 193,
+              "outcome": "MATCH"
+            }
+          ],
+          "events": {
+            "item.initial": 1,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 48
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 48
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 24,
+              "firstDelivery": {
+                "minimum": 8,
+                "maximum": 8
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "cargoMcp",
+      "folder": "run-90bf9f0b-7fd8-4fa0-9ee1-b727779a1884"
+    },
+    {
+      "runId": "run-dc14a47f-b578-4954-af69-1e82492707fd",
+      "candidateId": "candidate-92f4fcee-2021-4100-a53d-8dc8579fc433",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-b406d5d1-dd21-3300-be4c-6803f6661c1c",
+      "specRevision": "rev-bbe2184d-ef77-35a6-b812-b26b15ad3931",
+      "test": "dock.warehouse.Truncated",
+      "status": "INCONCLUSIVE",
+      "measurementOnly": false,
+      "advancedGt": 66,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 66,
+          "wallMillis": 173.8447,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 134,
+          "feedback": [],
+          "events": {
+            "item.initial": 1,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 17
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 17
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 8,
+              "firstDelivery": {
+                "minimum": 0,
+                "maximum": 8
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 8
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 8
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "cargoMcp",
+      "folder": "run-dc14a47f-b578-4954-af69-1e82492707fd"
+    },
+    {
+      "runId": "run-749b2ca1-d1b1-455b-aaea-3be79473598c",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a25e6b75-2886-3b93-9d18-17f65d992fb8",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "status": "FAIL",
+      "measurementOnly": false,
+      "advancedGt": 53,
+      "branch": {
+        "parentRunId": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+        "baseSpecId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+        "at": 2,
+        "phase": "pre",
+        "trial": "default",
+        "mode": "L3",
+        "comparison": "MATCH",
+        "applied": true
+      },
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 53,
+          "wallMillis": 229.9874,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 108,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 20,
+              "eventStartGt": 20,
+              "cursorSeq": 17,
+              "deadlineGt": 85,
+              "gt": 53,
+              "outcome": "MATCH"
+            }
+          ],
+          "events": {
+            "item.initial": 1,
+            "drive": 4,
+            "power": 6,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 13,
+            "dispatch": 3,
+            "repeater": 3
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 13
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 5,
+              "firstDelivery": {
+                "minimum": 5,
+                "maximum": 5
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "restoreMcp",
+      "folder": "run-749b2ca1-d1b1-455b-aaea-3be79473598c"
+    },
+    {
+      "runId": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 53,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 53,
+          "wallMillis": 330.4597,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 108,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 20,
+              "eventStartGt": 20,
+              "cursorSeq": 18,
+              "deadlineGt": 85,
+              "gt": 53,
+              "outcome": "MATCH"
+            }
+          ],
+          "events": {
+            "item.initial": 1,
+            "drive": 4,
+            "power": 8,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 13,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 13
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 5,
+              "firstDelivery": {
+                "minimum": 5,
+                "maximum": 5
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "restoreMcp",
+      "folder": "run-99bcb942-15a8-4315-af57-7729951a6fd4"
+    },
+    {
+      "runId": "run-ba649854-f3e6-4e20-b1ac-1e69606b1ecf",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 53,
+      "branch": {
+        "parentRunId": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+        "baseSpecId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+        "at": 2,
+        "phase": "pre",
+        "trial": "default",
+        "mode": "L3",
+        "comparison": "MATCH",
+        "applied": true
+      },
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 53,
+          "wallMillis": 221.811,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 108,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 20,
+              "eventStartGt": 20,
+              "cursorSeq": 18,
+              "deadlineGt": 85,
+              "gt": 53,
+              "outcome": "MATCH"
+            }
+          ],
+          "events": {
+            "item.initial": 1,
+            "drive": 4,
+            "power": 8,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 13,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 13
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 5,
+              "firstDelivery": {
+                "minimum": 5,
+                "maximum": 5
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "restoreMcp",
+      "folder": "run-ba649854-f3e6-4e20-b1ac-1e69606b1ecf"
+    },
+    {
+      "runId": "run-d6a6b462-ddc2-444c-ad25-3846a5ee8d2c",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 53,
+      "branch": {
+        "parentRunId": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+        "baseSpecId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+        "at": 2,
+        "phase": "pre",
+        "trial": "default",
+        "mode": "L2",
+        "comparison": "MATCH",
+        "reason": "SNAPSHOT_GAP java.io.IOException: blockTicks",
+        "applied": false
+      },
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 53,
+          "wallMillis": 210.1055,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 108,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 20,
+              "eventStartGt": 20,
+              "cursorSeq": 18,
+              "deadlineGt": 85,
+              "gt": 53,
+              "outcome": "MATCH"
+            }
+          ],
+          "events": {
+            "item.initial": 1,
+            "drive": 4,
+            "power": 8,
+            "inject": 1,
+            "item.inject": 1,
+            "item.move": 13,
+            "dispatch": 4,
+            "repeater": 4
+          },
+          "flows": {
+            "initial": 1,
+            "inject": 1,
+            "move": 13
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "intake": 5,
+              "firstDelivery": {
+                "minimum": 5,
+                "maximum": 5
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {}
+        }
+      ],
+      "suite": "restoreMcp",
+      "folder": "run-d6a6b462-ddc2-444c-ad25-3846a5ee8d2c"
+    },
+    {
+      "runId": "run-0908930b-aa20-4a43-91ff-acca6b07ff67",
+      "candidateId": "candidate-3b6c151e-4d4f-4081-8423-e6e7f0c267d9",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-cdcbcafe-2862-34c6-9a1a-0cd886c6160b",
+      "specRevision": "rev-6557c299-9488-3e53-9351-c9492b8551f1",
+      "test": "dock.marsh.Catchment",
+      "measurementOnly": true,
+      "advancedGt": 1840,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "trialSeed": 853,
+          "completedGt": 1800,
+          "wallMillis": 4341.5838,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 3682,
+          "feedback": [],
+          "events": {},
+          "flows": {},
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "item": "minecraft:slime_ball",
+              "intake": 0,
+              "firstDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {
+            "witness": 1800
+          }
+        }
+      ],
+      "suite": "linkedMcp",
+      "folder": "run-0908930b-aa20-4a43-91ff-acca6b07ff67"
+    },
+    {
+      "runId": "run-bb076559-b9c6-457b-a964-9afa87a40567",
+      "candidateId": "candidate-352f9b99-6f09-4a94-8756-1ca3f71ac1a6",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-0f9db2a8-0bc0-3ca5-aca7-677362d27186",
+      "specRevision": "rev-6557c299-9488-3e53-9351-c9492b8551f1",
+      "test": "dock.marsh.Catchment",
+      "measurementOnly": true,
+      "advancedGt": 1840,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "trialSeed": 852,
+          "completedGt": 1800,
+          "wallMillis": 5646.8117,
+          "observed": true,
+          "gaps": [],
+          "id": "default",
+          "levels": 3682,
+          "feedback": [],
+          "events": {},
+          "flows": {},
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [
+            {
+              "id": "q0",
+              "item": "minecraft:slime_ball",
+              "intake": 0,
+              "firstDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "inTransit": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "lossBeforeDelivery": {
+                "minimum": 0,
+                "maximum": 0
+              },
+              "unknown": 0
+            }
+          ],
+          "participants": {
+            "witness": 1800
+          }
+        }
+      ],
+      "suite": "linkedMcp",
+      "folder": "run-bb076559-b9c6-457b-a964-9afa87a40567"
+    },
+    {
+      "runId": "run-238d496c-d58d-4931-8bf8-f40abaefb2e5",
+      "candidateId": "candidate-cffe2417-9d22-48b1-8357-e917d9cce46e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-fa8793af-8218-3b28-a9f6-c4d8d04eaf13",
+      "specRevision": "rev-c1de2a1e-d9ef-3c8f-901b-20ad0ccc7428",
+      "test": "demo.relay.BothWays",
+      "status": "PASS",
+      "measurementOnly": false,
+      "advancedGt": 402,
+      "trials": [
+        {
+          "worldSeed": 0,
+          "completedGt": 402,
+          "wallMillis": 3825.3332,
+          "observed": true,
+          "gaps": [
+            {
+              "gt": 377,
+              "phase": "pre",
+              "seq": 3,
+              "reason": "UNOBSERVED_DESTINATION",
+              "detail": {
+                "from": "entity:9407c0ac-ae71-4957-a899-79b4e5ddb1f8",
+                "count": 3
+              }
+            },
+            {
+              "gt": 381,
+              "phase": "pre",
+              "seq": 9,
+              "reason": "UNOBSERVED_CREATION",
+              "detail": {
+                "item": "minecraft:emerald",
+                "count": 3
+              }
+            }
+          ],
+          "id": "default",
+          "levels": 806,
+          "feedback": [
+            {
+              "stage": "timeline",
+              "check": 0,
+              "group": 0,
+              "fromGt": 24,
+              "eventStartGt": 24,
+              "cursorSeq": 4,
+              "deadlineGt": 1224,
+              "gt": 377,
+              "outcome": "MATCH",
+              "inputAction": 2,
+              "requestGt": 24,
+              "requestSeq": 4,
+              "effectiveGt": 377,
+              "effectiveSeq": 6
+            },
+            {
+              "stage": "timeline",
+              "check": 1,
+              "group": 1,
+              "fromGt": 378,
+              "eventStartGt": 378,
+              "cursorSeq": 8,
+              "deadlineGt": 1578,
+              "gt": 381,
+              "outcome": "MATCH",
+              "inputAction": 4,
+              "requestGt": 378,
+              "requestSeq": 8,
+              "effectiveGt": 381,
+              "effectiveSeq": 9
+            }
+          ],
+          "events": {
+            "inject": 3,
+            "item.inject": 3,
+            "chunk": 4,
+            "dispatch": 2,
+            "item.remove": 1,
+            "item.create": 1
+          },
+          "flows": {
+            "inject": 3,
+            "remove": 1,
+            "create": 1
+          },
+          "facts": {},
+          "uncovered": [],
+          "dropped": 0,
+          "delivery": [],
+          "participants": {}
+        }
+      ],
+      "suite": "linkedMcp",
+      "folder": "run-238d496c-d58d-4931-8bf8-f40abaefb2e5"
+    }
+  ],
+  "distribution": {
+    "version": "0.1.0",
+    "build": "v1.2-stage8",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "minecraft": "26.4.1"
+  },
+  "manifestEntries": 134,
+  "files": {
+    "mods/rsl-fabric-0.1.0.jar": 1129079,
+    "sdk/python/rsl.py": 29767,
+    "tools/lib/rsl-compiler-0.1.0.jar": 1173844,
+    "tools/lib/rsl-core-0.1.0.jar": 461597,
+    "tools/lib/rsl-sim-0.1.0.jar": 318422,
+    "tools/lib/rsl-tools-0.1.0.jar": 376994
+  }
+}

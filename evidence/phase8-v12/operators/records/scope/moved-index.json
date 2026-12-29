@@ -1,0 +1,51 @@
+{
+  "status": "ERROR",
+  "code": "STALE_REVISION",
+  "message": "STALE_REVISION rev-f8c7f790-1eb5-33e6-91ba-1d2a9af2c290 / rev-7582746e-9da0-318d-ba8d-f4c7162a31e4",
+  "candidateId": "candidate-162661bf-d163-4dce-9a21-6e4963417a45",
+  "expected": "rev-f8c7f790-1eb5-33e6-91ba-1d2a9af2c290",
+  "revision": "rev-7582746e-9da0-318d-ba8d-f4c7162a31e4",
+  "sourceRevision": "rev-7582746e-9da0-318d-ba8d-f4c7162a31e4",
+  "affected": [
+    "rows[7].tail"
+  ],
+  "changedFiles": [
+    "src/twin.rsl"
+  ],
+  "stopReason": "STALE_REVISION rev-f8c7f790-1eb5-33e6-91ba-1d2a9af2c290 / rev-7582746e-9da0-318d-ba8d-f4c7162a31e4",
+  "unfinished": [
+    {
+      "operation": "design_patch",
+      "action": "prepare design_patch"
+    }
+  ],
+  "jobId": "job-6cdfe39e-fabe-4472-af43-b44eb50b86a9",
+  "rootJobId": "job-6cdfe39e-fabe-4472-af43-b44eb50b86a9",
+  "attempt": 5,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 1769,
+    "counts": {
+      "REGION": 1008,
+      "RECOMPUTE": 6,
+      "PHYSICAL": 192,
+      "CANDIDATE": 2,
+      "PREPARATION": 563
+    },
+    "action": "prepare design_patch",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4998231,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$FINAL/scope-final-state/jobs"
+}

@@ -1,0 +1,470 @@
+{
+  "replay": {
+    "resume": {
+      "identicalOrderedEvents": 24,
+      "level": "L3",
+      "interval": "pre(2)..post(40)",
+      "identicalSamples": 78
+    },
+    "missing": {
+      "samples": 82,
+      "events": 28,
+      "level": "L2",
+      "missing": "blockTicks"
+    },
+    "branch": {
+      "fallGt": 16,
+      "identicalEventsToBranchOrigin": 25,
+      "input": "B off at post(2)",
+      "matchesIndependentRun": true
+    },
+    "probeOff": {
+      "fallGt": [
+        28,
+        30
+      ],
+      "riseGt": [
+        8,
+        10
+      ],
+      "identicalSamples": 82
+    },
+    "swapped": {
+      "continuation": "REJECTED",
+      "reference": "5\t4\ttick\tdispatch\tA\t3\trepeater\t-",
+      "identicalSamples": 78,
+      "actual": "5\t4\ttick\tdispatch\tB\t3\trepeater\t-"
+    }
+  },
+  "naturalSpawning": {
+    "comparison": "local-cap participation and actual natural spawns",
+    "clientTrials": [
+      {
+        "seed": 1,
+        "arm": "REAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 71,
+        "firstSlimeGt": 1,
+        "spawnedInAnotherChunk": 25,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 1,
+        "arm": "VIRTUAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 70,
+        "firstSlimeGt": 0,
+        "spawnedInAnotherChunk": 14,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 1,
+        "arm": "LOADED_ONLY",
+        "ticks": 600,
+        "eligible": 0,
+        "passes": 0,
+        "slimes": 0,
+        "firstSlimeGt": -1,
+        "spawnedInAnotherChunk": 0,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 2,
+        "arm": "REAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 71,
+        "firstSlimeGt": 3,
+        "spawnedInAnotherChunk": 24,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 2,
+        "arm": "VIRTUAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 70,
+        "firstSlimeGt": 0,
+        "spawnedInAnotherChunk": 25,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 2,
+        "arm": "LOADED_ONLY",
+        "ticks": 600,
+        "eligible": 0,
+        "passes": 0,
+        "slimes": 0,
+        "firstSlimeGt": -1,
+        "spawnedInAnotherChunk": 0,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 3,
+        "arm": "REAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 70,
+        "firstSlimeGt": 0,
+        "spawnedInAnotherChunk": 20,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 3,
+        "arm": "VIRTUAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 70,
+        "firstSlimeGt": 0,
+        "spawnedInAnotherChunk": 23,
+        "surfaceY": -60,
+        "client": true
+      },
+      {
+        "seed": 3,
+        "arm": "LOADED_ONLY",
+        "ticks": 600,
+        "eligible": 0,
+        "passes": 0,
+        "slimes": 0,
+        "firstSlimeGt": -1,
+        "spawnedInAnotherChunk": 0,
+        "surfaceY": -60,
+        "client": true
+      }
+    ],
+    "pairedSeeds": 3,
+    "headless": [
+      {
+        "seed": 0,
+        "arm": "VIRTUAL",
+        "ticks": 600,
+        "eligible": 600,
+        "passes": 72600,
+        "slimes": 27,
+        "firstSlimeGt": 0,
+        "spawnedInAnotherChunk": 14,
+        "surfaceY": 4,
+        "client": false
+      },
+      {
+        "seed": 0,
+        "arm": "LOADED_ONLY",
+        "ticks": 600,
+        "eligible": 0,
+        "passes": 0,
+        "slimes": 0,
+        "firstSlimeGt": -1,
+        "spawnedInAnotherChunk": 0,
+        "surfaceY": 4,
+        "client": false
+      }
+    ],
+    "result": "PASS"
+  },
+  "nativeRouting": {
+    "result": "PASS",
+    "repairs": [
+      {
+        "repairedId": "bcd0c342-fbac-47be-aae7-c3b862c2e34c",
+        "feedbackNet": "X0",
+        "jointWork": 2056,
+        "changedCells": 22
+      },
+      {
+        "repairedId": "e330699a-a311-472c-9252-d3a247d6266d",
+        "feedbackNet": "X4",
+        "jointWork": 2058,
+        "changedCells": 22
+      }
+    ],
+    "trials": [
+      {
+        "fixture": "crossing",
+        "nets": 2,
+        "cases": 4,
+        "delayGt": 2,
+        "assertions": 8,
+        "failed": 0,
+        "observedTicks": 48,
+        "blockCount": 84,
+        "sampledRows": 112,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "array16",
+        "nets": 16,
+        "cases": 36,
+        "delayGt": 4,
+        "assertions": 576,
+        "failed": 18,
+        "observedTicks": 576,
+        "blockCount": 1351,
+        "sampledRows": 10368,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "array16-repaired",
+        "nets": 16,
+        "cases": 36,
+        "delayGt": 4,
+        "assertions": 576,
+        "failed": 0,
+        "observedTicks": 576,
+        "blockCount": 1351,
+        "sampledRows": 10368,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "alternate16",
+        "nets": 16,
+        "cases": 36,
+        "delayGt": 4,
+        "assertions": 576,
+        "failed": 18,
+        "observedTicks": 576,
+        "blockCount": 1351,
+        "sampledRows": 10368,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "alternate16-repaired",
+        "nets": 16,
+        "cases": 36,
+        "delayGt": 4,
+        "assertions": 576,
+        "failed": 0,
+        "observedTicks": 576,
+        "blockCount": 1351,
+        "sampledRows": 10368,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "array64",
+        "nets": 64,
+        "cases": 66,
+        "delayGt": 14,
+        "assertions": 4224,
+        "failed": 0,
+        "observedTicks": 2376,
+        "blockCount": 14599,
+        "sampledRows": 160512,
+        "pattern": "one-hot"
+      },
+      {
+        "fixture": "array256",
+        "nets": 256,
+        "cases": 18,
+        "delayGt": 50,
+        "assertions": 4608,
+        "failed": 0,
+        "observedTicks": 1944,
+        "blockCount": 205831,
+        "sampledRows": 506880,
+        "pattern": "complementary-binary"
+      }
+    ]
+  },
+  "scaling": {
+    "stats": [
+      {
+        "scenario": "parallel",
+        "nets": 16,
+        "blocks": 1344,
+        "crossings": 0,
+        "work": 688,
+        "ripups": 0,
+        "medianMs": 9.618,
+        "minMs": 0.9369,
+        "maxMs": 11.6595,
+        "peakSampledHeap": 3438512
+      },
+      {
+        "scenario": "weave",
+        "nets": 16,
+        "blocks": 1351,
+        "crossings": 64,
+        "work": 844,
+        "ripups": 0,
+        "medianMs": 4.8923,
+        "minMs": 1.4407,
+        "maxMs": 10.4456,
+        "peakSampledHeap": 3068496
+      },
+      {
+        "scenario": "congested",
+        "nets": 16,
+        "blocks": 1351,
+        "crossings": 64,
+        "work": 1301,
+        "ripups": 8,
+        "medianMs": 11.7441,
+        "minMs": 1.6796,
+        "maxMs": 16.949,
+        "peakSampledHeap": 3388416
+      },
+      {
+        "scenario": "parallel",
+        "nets": 64,
+        "blocks": 5376,
+        "crossings": 0,
+        "work": 2752,
+        "ripups": 0,
+        "medianMs": 20.8145,
+        "minMs": 5.5045,
+        "maxMs": 53.0068,
+        "peakSampledHeap": 5033632
+      },
+      {
+        "scenario": "weave",
+        "nets": 64,
+        "blocks": 14599,
+        "crossings": 1024,
+        "work": 7788,
+        "ripups": 0,
+        "medianMs": 54.3331,
+        "minMs": 12.556,
+        "maxMs": 79.8467,
+        "peakSampledHeap": 10807152
+      },
+      {
+        "scenario": "congested",
+        "nets": 64,
+        "blocks": 14599,
+        "crossings": 1024,
+        "work": 11482,
+        "ripups": 32,
+        "medianMs": 46.2616,
+        "minMs": 33.9323,
+        "maxMs": 113.4779,
+        "peakSampledHeap": 8861088
+      },
+      {
+        "scenario": "parallel",
+        "nets": 256,
+        "blocks": 21504,
+        "crossings": 0,
+        "work": 11008,
+        "ripups": 0,
+        "medianMs": 47.1272,
+        "minMs": 33.0642,
+        "maxMs": 144.7123,
+        "peakSampledHeap": 14558672
+      },
+      {
+        "scenario": "weave",
+        "nets": 256,
+        "blocks": 205831,
+        "crossings": 16384,
+        "work": 100140,
+        "ripups": 0,
+        "medianMs": 301.3214,
+        "minMs": 222.2526,
+        "maxMs": 622.3923,
+        "peakSampledHeap": 139975848
+      },
+      {
+        "scenario": "congested",
+        "nets": 256,
+        "blocks": 205831,
+        "crossings": 16384,
+        "work": 149146,
+        "ripups": 128,
+        "medianMs": 289.9885,
+        "minMs": 269.5765,
+        "maxMs": 447.0021,
+        "peakSampledHeap": 179404112
+      },
+      {
+        "scenario": "parallel",
+        "nets": 512,
+        "blocks": 43008,
+        "crossings": 0,
+        "work": 22016,
+        "ripups": 0,
+        "medianMs": 38.5527,
+        "minMs": 31.3513,
+        "maxMs": 61.1235,
+        "peakSampledHeap": 22344848
+      },
+      {
+        "scenario": "weave",
+        "nets": 512,
+        "blocks": 804871,
+        "crossings": 65536,
+        "work": 384556,
+        "ripups": 0,
+        "medianMs": 914.1143,
+        "minMs": 651.0513,
+        "maxMs": 1346.5838,
+        "peakSampledHeap": 240440600
+      },
+      {
+        "scenario": "congested",
+        "nets": 512,
+        "blocks": 804871,
+        "crossings": 65536,
+        "work": 574618,
+        "ripups": 256,
+        "medianMs": 1029.0325,
+        "minMs": 752.1714,
+        "maxMs": 1902.3838,
+        "peakSampledHeap": 228280968
+      },
+      {
+        "scenario": "parallel",
+        "nets": 1024,
+        "blocks": 86016,
+        "crossings": 0,
+        "work": 44032,
+        "ripups": 0,
+        "medianMs": 80.9014,
+        "minMs": 46.2728,
+        "maxMs": 125.9801,
+        "peakSampledHeap": 64549552
+      },
+      {
+        "scenario": "weave",
+        "nets": 1024,
+        "blocks": 3182599,
+        "crossings": 262144,
+        "work": 1506348,
+        "ripups": 0,
+        "medianMs": 3174.8887,
+        "minMs": 2766.178,
+        "maxMs": 4728.2078,
+        "peakSampledHeap": 471864208
+      },
+      {
+        "scenario": "congested",
+        "nets": 1024,
+        "blocks": 3182599,
+        "crossings": 262144,
+        "work": 2255002,
+        "ripups": 512,
+        "medianMs": 5249.7572,
+        "minMs": 4216.7502,
+        "maxMs": 6148.3275,
+        "peakSampledHeap": 509809896
+      }
+    ],
+    "measured": 51,
+    "controlChecks": 17
+  },
+  "result": "PASS"
+}

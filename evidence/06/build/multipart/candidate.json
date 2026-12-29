@@ -1,0 +1,135 @@
+{
+  "candidateId": "supply-pair",
+  "designId": "a07-multipart",
+  "profileId": "fixture",
+  "name": "SupplyPair",
+  "parts": [
+    {
+      "id": "surface",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "runMin": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lower",
+      "dimension": "minecraft:the_nether",
+      "anchor": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "runMin": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "cells": [
+    {
+      "part": "surface",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:chest",
+      "state": {
+        "facing": "south"
+      },
+      "owner": "supply",
+      "sources": {}
+    },
+    {
+      "part": "lower",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:barrel",
+      "state": {
+        "facing": "east"
+      },
+      "owner": "supply",
+      "sources": {}
+    }
+  ],
+  "ports": [],
+  "entities": [],
+  "blockEntities": [
+    {
+      "part": "surface",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "id": "minecraft:chest",
+      "inventory": [
+        {
+          "slot": 2,
+          "id": "minecraft:slime_ball",
+          "count": 16,
+          "components": {}
+        }
+      ]
+    },
+    {
+      "part": "lower",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "id": "minecraft:barrel",
+      "inventory": [
+        {
+          "slot": 8,
+          "id": "minecraft:redstone",
+          "count": 11,
+          "components": {}
+        }
+      ]
+    }
+  ],
+  "metadata": {}
+}

@@ -1,0 +1,119 @@
+{
+  "designId": "design-78fe1358-b088-345a-8fb7-c24a552184a2",
+  "ports": [
+    {
+      "name": "inA",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-X",
+      "owner": "a.path"
+    },
+    {
+      "name": "outA",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "a.path"
+    },
+    {
+      "name": "inB",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 2
+      },
+      "face": "-X",
+      "owner": "b.path"
+    },
+    {
+      "name": "outB",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      },
+      "face": "+X",
+      "owner": "b.path"
+    }
+  ],
+  "networks": [
+    {
+      "port": {
+        "name": "inA",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-X",
+        "owner": "a.path"
+      }
+    },
+    {
+      "port": {
+        "name": "outA",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "owner": "a.path"
+      }
+    },
+    {
+      "port": {
+        "name": "inB",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 2
+        },
+        "face": "-X",
+        "owner": "b.path"
+      }
+    },
+    {
+      "port": {
+        "name": "outB",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        "face": "+X",
+        "owner": "b.path"
+      }
+    }
+  ]
+}

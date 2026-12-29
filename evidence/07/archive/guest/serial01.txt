@@ -1,0 +1,118 @@
+RSL_GUEST_BOOT
+Linux rsl-offline 7.3.9-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-15 07:12:22 x86_64 Linux
+3.25.1
+NETWORK
+[1;36mlo[m
+MOUNTS
+rootfs / rootfs rw,size=2376836k,nr_inodes=594209,inode64 0 0
+none /proc proc rw,relatime 0 0
+none /sys sysfs rw,relatime 0 0
+none /dev devtmpfs rw,relatime,size=2376836k,nr_inodes=594209,mode=755,inode64 0 0
+none /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+END_MOUNTS
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, emulated-client, sharing)
+RSL_UNPACK
+{"format":1,"project":"demo.twin","entry":"demo.twin.TwinDelay","candidateId":"candidate-745a6e3c-cae8-4a47-af96-0d5182fee654","designId":"design-24fb4654-8c6f-3121-9809-bbfded7fa02d","profileId":"rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd","specId":"spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a","blueprint":"out/candidates/selected.rsbp","spec":"out/specs/selected.json","profile":"profiles/lab-fabric.json","included":["out/runs/repair/report.json","out/runs/repair/observations.json"],"omitted":[],"missingDependencies":[],"missingFiles":[]}
+RSL_RECOMPILE
+{"changes":[]}
+RSL_ARCHIVE_REVIEW
+RSL_LINUX_GAMETEST_START 2026-12-27T21:05:15Z
+[21:05:32] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/engine/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SE
+[21:05:51] [main/WARN]: Did not find udev library in operating system. Some features may not work. java.lang.IllegalArgumentException: Cannot open lib
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+	at java.base/java.lang.Thread.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[21:08:53] [Worker-Main-1/INFO]: Loaded 1919 advancements
+[21:09:11] [Server thread/INFO]: 2 tests are now running at position -7910284, 4, -2083387!
+	... 10 more
+	... 10 more
+[21:10:02] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 51506ms or 1030 ticks behind
+[21:10:25] [Server thread/INFO]: Saving worlds
+[21:10:56] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[21:10:56] [Server thread/INFO]: Game test server shutting down
+RSL_LINUX_GAMETEST_END 2026-12-27T21:11:16Z
+RSL_PORTABLE_EVIDENCE_BEGIN
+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
+RSL_PORTABLE_EVIDENCE_END
+RSL_GUEST_PASS
+[  386.983790] reboot: Restarting system

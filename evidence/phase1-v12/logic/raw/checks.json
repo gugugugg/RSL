@@ -1,0 +1,494 @@
+[
+  {
+    "case": "two",
+    "entry": "field.delay.PulseRack",
+    "source": "module field.delay\n\ncomponent Joiner {\n    input a: Signal<Bits<2>>\n    input b: Signal<Bits<2>>\n    output y: Signal<Bits<2>>\n    logic {\n        y = a ^ b\n    }\n}\nmachine PulseRack {\n    place Joiner() as unit auto\n    expose unit.a as first\n    expose unit.b as second\n    expose unit.y as result\n}\n",
+    "reply": {
+      "status": "STATIC_OK",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "designId": "design-e4639b31-dc32-35f5-9052-800ae33831b4",
+      "cells": 1824
+    }
+  },
+  {
+    "case": "mismatch",
+    "entry": "field.delay.PulseRack",
+    "source": "module field.delay\n\ncomponent Joiner {\n    input a: Signal<Bits<2>>\n    input b: Signal<Bits<3>>\n    output y: Signal<Bits<3>>\n    logic {\n        y = a ^ b\n    }\n}\nmachine PulseRack {\n    place Joiner() as unit auto\n    expose unit.a as first\n    expose unit.b as second\n    expose unit.y as result\n}\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:8:13: BIT_WIDTH: 运算 ^ 需要同宽位组，得到 Bits<2> 与 Bits<3>",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 151,
+            "end": 156,
+            "line": 8,
+            "column": 13,
+            "endLine": 8,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "choiceType",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = enable ? alpha : beta[0..=1]\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:16: INCOMPATIBLE_TYPES: Bits<3> 与 Bits<2> 无公共类型",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 193,
+            "end": 221,
+            "line": 9,
+            "column": 16,
+            "endLine": 9,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "clockValue",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input enable: Signal<Bool>\n    input tick: Clock\n    output lamp: Signal<Bool>\n    logic {\n        lamp = enable & tick\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:8:25: PHASE: 时钟或脉冲不能当作普通逻辑值",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 156,
+            "end": 160,
+            "line": 8,
+            "column": 25,
+            "endLine": 8,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "dynamicShift",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = alpha >> beta\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:16: BIT_TYPE: Bits<3> >> Bits<3>",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 193,
+            "end": 206,
+            "line": 9,
+            "column": 16,
+            "endLine": 9,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "lateShift",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        if true { lamp = alpha } else { lamp = alpha << 3 }\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:57: LOGIC_SHIFT 3 超出合法范围 0..<3",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 234,
+            "end": 235,
+            "line": 9,
+            "column": 57,
+            "endLine": 9,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "lateIndex",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        if true { lamp = alpha } else { lamp[0] = alpha[4] }\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:57: LOGIC_INDEX 4 超出合法范围 0..<3",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 234,
+            "end": 235,
+            "line": 9,
+            "column": 57,
+            "endLine": 9,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "lateZero",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = true ? alpha : (beta >> (1 div 0))\n    }\n}\n\n",
+    "reply": {
+      "status": "STATIC_OK",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "designId": "design-e812d0d7-9b11-3eaf-823e-4d5466a26ff0",
+      "cells": 32
+    }
+  },
+  {
+    "case": "lateArithmetic",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = enable ? alpha : ((1 div 0) as Bits<3>)\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:35: Division by zero（除数不能为零）",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 212,
+            "end": 219,
+            "line": 9,
+            "column": 35,
+            "endLine": 9,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "lateMissing",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = false ? missingName : alpha\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:24: UNKNOWN_OR_PRIVATE: 未定义或不可见的名称 missingName",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 201,
+            "end": 212,
+            "line": 9,
+            "column": 24,
+            "endLine": 9,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "rawSingleBus",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\ncomponent Driver {\n    self[0, 0, 0] = mc.stone\n    self[0, 1, 0] = mc.redstone_wire\n    output src: Bus<1> at self[0, 1, 0] face +X\n}\ncomponent Receiver {\n    self[0, 0, 0] = mc.stone\n    self[0, 1, 0] = mc.redstone_wire\n    input dst: Signal<Bit> at self[0, 1, 0] face -X\n}\nmachine Pins {\n    place Driver() as first at (0, 0, 0)\n    place Receiver() as second at (6, 0, 0)\n    connect first.src -> second.dst auto\n    expose first.src as entry\n    expose second.dst as exit\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:15:5: TYPE_MISMATCH: 需要 Signal<Bit>，得到 Bus<1>",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 399,
+            "end": 435,
+            "line": 15,
+            "column": 5,
+            "endLine": 15,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "singleBus",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\ncomponent Driver {\n    self[0, 0, 0] = mc.stone\n    self[0, 1, 0] = mc.redstone_wire\n    output src: Bus<1> at self[0, 1, 0] face +X\n}\ncomponent Receiver {\n    self[0, 0, 0] = mc.stone\n    self[0, 1, 0] = mc.redstone_wire\n    input dst: Signal<Bit> at self[0, 1, 0] face -X\n}\nmachine Pins {\n    place Driver() as first at (0, 0, 0)\n    place Receiver() as second at (6, 0, 0)\n    connect first.src[0] -> second.dst auto\n    expose first.src as entry\n    expose second.dst as exit\n}\n\n",
+    "reply": {
+      "status": "STATIC_OK",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "designId": "design-bcc4b840-252e-3b8b-a662-348e297a87dd",
+      "cells": 14
+    }
+  },
+  {
+    "case": "physicalNoMap",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\ncomponent Driver {\n    self[0, 0, 0..=2 step 2] = mc.stone\n    self[0, 1, 0..=2 step 2] = mc.redstone_wire\n    output src: Bus<2> at self[0, 1, 0..=2 step 2] face +X\n}\ncomponent Receiver {\n    self[0, 0, 0..=2 step 2] = mc.stone\n    self[0, 1, 0..=2 step 2] = mc.redstone_wire\n    input dst: Signal<Bits<2>> at self[0, 1, 0..=2 step 2] face -X\n}\nmachine Pins {\n    place Driver() as first at (0, 0, 0)\n    place Receiver() as second at (6, 0, 0)\n    connect first.src -> second.dst auto\n    expose first.src as entry\n    expose second.dst as exit\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:15:5: TYPE_MISMATCH: 需要 Signal<Bits<2>>，得到 Bus<2>",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 469,
+            "end": 505,
+            "line": 15,
+            "column": 5,
+            "endLine": 15,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "permuted",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp = alpha[2..=0]\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:22: LOGIC_INDEX 降序切片需要显式负步长，如 step -1",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 199,
+            "end": 204,
+            "line": 9,
+            "column": 22,
+            "endLine": 9,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "aliasConflict",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Driver {\n    self[0,0,0] = mc.stone\n    self[0,1,0] = mc.redstone_wire\n    output signal: Signal<Bool> at self[0,1,0] face +X\n}\n\ncomponent Sensor {\n    self[0,0,0] = mc.stone\n    self[0,1,0] = mc.redstone_wire\n    input sense: Signal<Bool> at self[0,1,0] face -X\n}\n\ncomponent Meter {\n    place Sensor() as channel at (0,0,0)\n    expose channel.sense as direct\n    expose channel.sense as alias\n}\n\nmachine Pins {\n    place Driver() as first at (0,0,0)\n    place Driver() as second at (0,0,2)\n    place Meter() as receiver at (6,0,0)\n    connect first.signal -> receiver.direct auto\n    connect second.signal -> receiver.alias auto\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:26:5: EXPAND:  MULTI_DRIVER first.signal 和 second.signal 同时驱动 receiver.alias",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 615,
+            "end": 659,
+            "line": 26,
+            "column": 5,
+            "endLine": 26,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "missing",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp[0..=1] = alpha[0..<2]\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:7:5: UNDRIVEN_OUTPUT lamp[2]",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 137,
+            "end": 165,
+            "line": 7,
+            "column": 5,
+            "endLine": 7,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "cycle",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    input alpha: Signal<Bits<3>>\n    input beta: Signal<Bits<3>>\n    input enable: Signal<Bool>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp[0] = lamp[1]\n        lamp[1] = lamp[0]\n        lamp[2] = beta[2]\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:9:19: COMBINATIONAL_LOOP lamp[1] -> lamp[0] -> lamp[1]",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 196,
+            "end": 203,
+            "line": 9,
+            "column": 19,
+            "endLine": 9,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "cascadeLogic",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\ncomponent Pins {\n    input source: Signal<Bit>\n    input toggle: Signal<Bits<2>>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp[0] = source\n        lamp[1..=2] = lamp[0..=1] ^ toggle\n    }\n}\n\n",
+    "reply": {
+      "status": "STATIC_OK",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "designId": "design-b1d7393b-8cbf-3948-8ae0-8eb144d63c2c",
+      "cells": 1390
+    }
+  },
+  {
+    "case": "selfMask",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\ncomponent Pins {\n    input source: Signal<Bit>\n    output lamp: Signal<Bits<3>>\n    logic {\n        lamp[0] = source\n        lamp[1..=2] = lamp[1..=2] ^ lamp[1..=2]\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:7:23: COMBINATIONAL_LOOP lamp[1] -> lamp[1]",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 158,
+            "end": 169,
+            "line": 7,
+            "column": 23,
+            "endLine": 7,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "invalidContract",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Specimen {\n    input sensor: Signal<Bool>\n    output lamp: Signal<Bool>\n    logic {\n        lamp = sensor\n        lamp = !sensor\n    }\n}\ncomponent Direct {\n    self[0..=2,0,0] = mc.stone\n    self[0..=2,1,0] = mc.redstone_wire\n    input sensor: Signal<Bool> at self[0,1,0] face -X\n    output lamp: Signal<Bool> at self[2,1,0] face +X\n}\nimpl Direct for Specimen\n\nmachine Pins {\n    place Specimen() as blockOne using Direct at (0,0,0)\n    expose blockOne.sensor as inlet\n    expose blockOne.lamp as outlet\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:8:9: MULTI_DRIVER lamp 已由 src/case.rsl:7:9 驱动",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 144,
+            "end": 158,
+            "line": 8,
+            "column": 9,
+            "endLine": 8,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "invalidAuto",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Specimen {\n    input sensor: Signal<Bool>\n    output lamp: Signal<Bool>\n    logic {\n        lamp = sensor\n        lamp = !sensor\n    }\n}\ncomponent Direct {\n    self[0..=2,0,0] = mc.stone\n    self[0..=2,1,0] = mc.redstone_wire\n    input sensor: Signal<Bool> at self[0,1,0] face -X\n    output lamp: Signal<Bool> at self[2,1,0] face +X\n}\nimpl Direct for Specimen\n\nmachine Pins {\n    place Specimen() as blockOne at (0,0,0)\n    expose blockOne.sensor as inlet\n    expose blockOne.lamp as outlet\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:8:9: MULTI_DRIVER lamp 已由 src/case.rsl:7:9 驱动",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 144,
+            "end": 158,
+            "line": 8,
+            "column": 9,
+            "endLine": 8,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "validContract",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Specimen {\n    input sensor: Signal<Bool>\n    output lamp: Signal<Bool>\n    logic {\n        lamp = sensor\n    }\n}\ncomponent Direct {\n    self[0..=2,0,0] = mc.stone\n    self[0..=2,1,0] = mc.redstone_wire\n    input sensor: Signal<Bool> at self[0,1,0] face -X\n    output lamp: Signal<Bool> at self[2,1,0] face +X\n}\nimpl Direct for Specimen\n\nmachine Pins {\n    place Specimen() as blockOne using Direct at (0,0,0)\n    expose blockOne.sensor as inlet\n    expose blockOne.lamp as outlet\n}\n\n",
+    "reply": {
+      "status": "STATIC_OK",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "designId": "design-24afa6e7-e4fe-32ac-a0fe-df6f49295743",
+      "cells": 6
+    }
+  },
+  {
+    "case": "implWidth",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Specimen {\n    input sensor: Signal<Bool>\n    output lamp: Signal<Bits<2>>\n}\ncomponent Direct {\n    self[0..=2,0,0] = mc.stone\n    self[0..=2,1,0] = mc.redstone_wire\n    input sensor: Signal<Bool> at self[0,1,0] face -X\n    output lamp: Signal<Bits<3>> at self[0..=2,1,0] face +X\n}\nimpl Direct for Specimen\n\nmachine Pins {\n    place Specimen() as blockOne using Direct at (0,0,0)\n    expose blockOne.sensor as inlet\n    expose blockOne.lamp as outlet\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:3:1: MISSING_IMPL: Specimen {bench.logic.Direct=IMPL_PORT lamp[0] 要求 Signal<Bits<2>>，实际 Signal<Bits<3>>}",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 20,
+            "end": 106,
+            "line": 3,
+            "column": 1,
+            "endLine": 6,
+            "endColumn": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "case": "badDrive",
+    "entry": "bench.logic.Pins",
+    "source": "module bench.logic\n\ncomponent Pins {\n    self[0,0,0..=8 step 2] = mc.stone\n    self[0,1,0..=8 step 2] = mc.redstone_wire\n    input code: Signal<Bits<3>> at self[0,1,0..=4 step 2] face -X\n    input level: Signal<Power> at self[0,1,6] face -X\n    input start: Signal<Bool> at self[0,1,8] face -X\n}\n\nenvironment Lab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0,80,0)\n}\n\ntestbench Read for Pins() in Lab() {\n    timeline {\n        drive dut.code = (3 as Bits<3>)\n        drive dut.level = 7\n        drive dut.start = 7\n        expect dut.code.value == (3 as Bits<3>)\n        expect dut.level.value == 7\n        expect dut.start.value\n    }\n}\n\n",
+    "reply": {
+      "status": "ERROR",
+      "diagnostics": [
+        {
+          "code": "SOURCE_ERROR",
+          "message": "src/case.rsl:21:27: TYPE_MISMATCH: 需要 Bool，得到 IntLiteral",
+          "source": {
+            "file": "src/case.rsl",
+            "start": 540,
+            "end": 541,
+            "line": 21,
+            "column": 27,
+            "endLine": 21,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+]

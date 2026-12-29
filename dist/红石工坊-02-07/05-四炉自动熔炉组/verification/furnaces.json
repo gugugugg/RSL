@@ -1,0 +1,259 @@
+{
+  "d09": {
+    "revision": "rev-b4e75b72-d010-357a-b21b-2c9b34ab42f3",
+    "design": "design-896fc496-3fed-37d4-b3bf-29e1fc3dab88",
+    "candidate": "candidate-fb6d36b2-436e-477a-8440-d6a032567468",
+    "runId": "run-92420148-40e7-421d-b1ce-4c9d2baa55ca",
+    "test": "workshop.smelter.FullStack",
+    "checks": 10,
+    "advancedGt": 3416,
+    "status": "PASS",
+    "injections": [
+      [
+        "minecraft:raw_copper",
+        64,
+        11,
+        [
+          3,
+          6,
+          2
+        ]
+      ],
+      [
+        "minecraft:coal",
+        8,
+        11,
+        [
+          8,
+          6,
+          2
+        ]
+      ]
+    ],
+    "furnaceLit": {
+      "(4, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          101,
+          true
+        ],
+        [
+          3301,
+          false
+        ]
+      ],
+      "(5, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          101,
+          true
+        ],
+        [
+          3301,
+          false
+        ]
+      ],
+      "(7, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          73,
+          true
+        ],
+        [
+          3273,
+          false
+        ]
+      ],
+      "(8, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          73,
+          true
+        ],
+        [
+          3273,
+          false
+        ]
+      ]
+    },
+    "output": {
+      "minecraft:copper_ingot": {
+        "firstGt": 294,
+        "lastChangedGt": 3323,
+        "total": 64
+      }
+    },
+    "dimension": [
+      13,
+      7,
+      8
+    ],
+    "blockCount": 446,
+    "entities": 0,
+    "litematicRegions": 47,
+    "matchedBlockStates": 446,
+    "nativeBlockIds": 446,
+    "chestLidsClear": true
+  },
+  "d10": {
+    "revision": "rev-b4e75b72-d010-357a-b21b-2c9b34ab42f3",
+    "design": "design-896fc496-3fed-37d4-b3bf-29e1fc3dab88",
+    "candidate": "candidate-94be8874-1846-404f-aa06-cfcc6a93c2cb",
+    "runId": "run-07bb109d-90b2-42e9-9fed-9c0fb01acc56",
+    "test": "workshop.smelter.Melt",
+    "checks": 19,
+    "advancedGt": 2561,
+    "status": "PASS",
+    "injections": [
+      [
+        "minecraft:coal",
+        4,
+        17,
+        [
+          9,
+          6,
+          2
+        ]
+      ],
+      [
+        "minecraft:raw_iron",
+        32,
+        68,
+        [
+          3,
+          6,
+          2
+        ]
+      ],
+      [
+        "minecraft:sand",
+        8,
+        1844,
+        [
+          4,
+          6,
+          2
+        ]
+      ],
+      [
+        "minecraft:charcoal",
+        4,
+        1966,
+        [
+          8,
+          6,
+          2
+        ]
+      ]
+    ],
+    "furnaceLit": {
+      "(4, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          1716,
+          false
+        ],
+        [
+          2056,
+          true
+        ]
+      ],
+      "(5, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          1716,
+          false
+        ],
+        [
+          2056,
+          true
+        ]
+      ],
+      "(7, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          1730,
+          false
+        ],
+        [
+          2014,
+          true
+        ]
+      ],
+      "(8, 1, 4)": [
+        [
+          0,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          1730,
+          false
+        ],
+        [
+          2014,
+          true
+        ]
+      ]
+    },
+    "output": {
+      "minecraft:iron_ingot": {
+        "firstGt": 330,
+        "lastChangedGt": 1759,
+        "total": 32
+      },
+      "minecraft:glass": {
+        "firstGt": 2235,
+        "lastChangedGt": 2478,
+        "total": 8
+      }
+    },
+    "dimension": [
+      13,
+      7,
+      8
+    ],
+    "blockCount": 446,
+    "entities": 0,
+    "litematicRegions": 47,
+    "matchedBlockStates": 446,
+    "nativeBlockIds": 446,
+    "chestLidsClear": true
+  }
+}

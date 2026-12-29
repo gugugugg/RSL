@@ -1,0 +1,327 @@
+{
+  "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+  "name": "demo.twin.Timing",
+  "target": "demo.twin.TwinDelay",
+  "environment": "demo.twin.Lab",
+  "mounts": {
+    "main": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded"
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 12,
+      "duration": 12,
+      "actions": [
+        {
+          "gt": -12,
+          "kind": "drive",
+          "port": "inA",
+          "data": {
+            "value": 0
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 46,
+            "column": 9,
+            "start": 1072,
+            "end": 1093,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": -12,
+          "kind": "drive",
+          "port": "inB",
+          "data": {
+            "value": 0
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 47,
+            "column": 9,
+            "start": 1102,
+            "end": 1123,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "inA",
+          "data": {
+            "value": 15
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 53,
+            "column": 9,
+            "start": 1269,
+            "end": 1289,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "inB",
+          "data": {
+            "value": 15
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 54,
+            "column": 9,
+            "start": 1298,
+            "end": 1318,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "&&",
+            "left": {
+              "op": "!",
+              "arg": {
+                "op": "value",
+                "port": "inA"
+              }
+            },
+            "right": {
+              "op": "!",
+              "arg": {
+                "op": "value",
+                "port": "inB"
+              }
+            }
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 49,
+            "column": 9,
+            "start": 1150,
+            "end": 1189,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "&&",
+            "left": {
+              "op": "!",
+              "arg": {
+                "op": "value",
+                "port": "outA"
+              }
+            },
+            "right": {
+              "op": "!",
+              "arg": {
+                "op": "value",
+                "port": "outB"
+              }
+            }
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 50,
+            "column": 9,
+            "start": 1198,
+            "end": 1239,
+            "path": "Timing",
+            "reason": "setup",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "&&",
+            "left": {
+              "op": "value",
+              "port": "inA"
+            },
+            "right": {
+              "op": "value",
+              "port": "inB"
+            }
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 55,
+            "column": 9,
+            "start": 1327,
+            "end": 1364,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "held",
+            "port": "inA",
+            "expected": true,
+            "from": 0,
+            "to": 12
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 57,
+            "column": 9,
+            "start": 1391,
+            "end": 1427,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "held",
+            "port": "inB",
+            "expected": true,
+            "from": 0,
+            "to": 12
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 58,
+            "column": 9,
+            "start": 1436,
+            "end": 1472,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "firstRise",
+              "port": "outA",
+              "phase": "pre"
+            },
+            "right": {
+              "op": "const",
+              "value": 8
+            }
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 59,
+            "column": 9,
+            "start": 1481,
+            "end": 1527,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        },
+        {
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "firstRise",
+              "port": "outB",
+              "phase": "pre"
+            },
+            "right": {
+              "op": "const",
+              "value": 10
+            }
+          },
+          "source": {
+            "file": "src/twin.rsl",
+            "line": 60,
+            "column": 9,
+            "start": 1536,
+            "end": 1594,
+            "path": "Timing",
+            "reason": "timeline",
+            "chain": [
+              "Timing"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "dependencies": "{\n  \"format\": 1,\n  \"language\": \"1.0\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"requires\": []\n    }\n  }\n}\n",
+    "demo.twin.Lab": "environment Lab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0, 80, 0)\n}",
+    "demo.twin.expectedDelay": "fn expectedDelay() -> Duration {\n    return 10gt\n}",
+    "demo.twin.Timing": "testbench Timing for TwinDelay() in Lab() {\n    setup {\n        drive dut.inA = false\n        drive dut.inB = false\n        wait 12gt\n        expect !dut.inA.value && !dut.inB.value\n        expect !dut.outA.value && !dut.outB.value\n    }\n    timeline {\n        drive dut.inA = true\n        drive dut.inB = true\n        expect dut.inA.value && dut.inB.value\n        wait 12gt\n        expect heldHigh(dut.inA, 0gt..=12gt)\n        expect heldHigh(dut.inB, 0gt..=12gt)\n        expect firstRise(dut.outA, phase = pre) == 8gt\n        expect firstRise(dut.outB, phase = pre) == expectedDelay()\n    }\n}",
+    "interface": [
+      "inA/Signal<Bool>/input",
+      "outA/Signal<Bool>/output",
+      "inB/Signal<Bool>/input",
+      "outB/Signal<Bool>/output"
+    ]
+  }
+}

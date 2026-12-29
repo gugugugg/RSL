@@ -1,0 +1,26 @@
+module dock.foundry
+
+machine Foundry {
+    self[0, 0, 0] = mc.barrel
+    self[0, 1, 0] = block(mc.hopper, facing = "down")
+    self[0, 2, 0] = block(mc.blast_furnace, facing = "east")
+    inventory self[0, 2, 0] {
+        slot[1] = stack(mc.coal, 2)
+    }
+    expose self[0, 2, 0] as kiln
+    expose self[0, 0, 0] as box
+}
+
+environment FurnaceFloor {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(75, 103, -14)
+}
+
+testbench Copper for Foundry() in FurnaceFloor() {
+    timeline {
+        inject stack(mc.raw_copper, 2) into dut.kiln.slot[0] as ore
+        expect eventually deliveredOnce(ore, dut.box.slot[0]) == 2 within 235gt
+        expect quantity(dut.box, mc.copper_ingot) == 2
+    }
+}

@@ -1,0 +1,20 @@
+module demo.relay
+component Fuse {
+    size = Size(2,2,1)
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = mc.redstone_block
+    input line: Signal<Bool> at self[0,1,0] face -X
+}
+environment Lab {
+    world = empty(mc.overworld)
+    mount = Pos(20,92,40)
+    chunks = loaded
+}
+testbench ReversePower for Fuse() in Lab() {
+    timeline {
+        drive dut.line = false
+        wait 3gt
+        expect !dut.line.value
+    }
+}

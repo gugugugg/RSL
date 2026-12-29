@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rsl_yard",
+  "version": "1.0",
+  "name": "Workshop test devices",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.rsl.yard.YardDevices"],
+    "fabric-gametest": ["dev.rsl.build.YardReview"]
+  },
+  "depends": {
+    "minecraft": "26.4.1",
+    "fabricloader": ">=0.20.1",
+    "java": ">=25"
+  }
+}
+

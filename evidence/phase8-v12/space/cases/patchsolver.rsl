@@ -1,0 +1,15 @@
+module verification.rig
+
+structure Board {
+    self[0,0,0]=mc.stone
+    self[0,1,0]=repeater(output=+X,delay=2rt)
+}
+structure Ballast { self[0,0,0]=mc.glass }
+component Frame {
+    place Board() as side at (0,0,0) forward +Y
+    place Ballast() as marker at (3,0,0) flexible within box((2,0,0),(4,0,0))
+    patch side[0,1,0] {delay=3rt}
+}
+machine PulseRack {
+    place Frame() as rack at (3,0,-9) forward +Y
+}

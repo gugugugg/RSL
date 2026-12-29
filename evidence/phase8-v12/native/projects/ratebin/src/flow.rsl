@@ -1,0 +1,46 @@
+module dock.kiln
+
+machine PumpkinKiln {
+    self[0, 0, 0] = mc.barrel
+    self[0, 1, 0] = block(mc.hopper, facing = "down")
+    self[0, 2, 0] = mc.campfire
+    self[-1, 2..=8, 0] = mc.glass
+    self[1, 2..=8, 0] = mc.glass
+    self[0, 2..=8, -1] = mc.glass
+    self[0, 2..=8, 1] = mc.glass
+    self[0, 3..=8, 0] = mc.air
+    self[3, 0, 0] = mc.barrel
+    self[3, 1, 0] = block(mc.hopper, facing = "down")
+    expose self[3, 1, 0] as funnel
+    expose self[0, 2, 0] as fire
+    expose self[0, 7, 0] as inlet
+    expose self[0, 2..=3, 0] as hearth
+    expose self[0, 0, 0] as storage
+    expose self[3, 0, 0] as spare
+}
+
+environment Turning {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(38, 80, 27)
+    difficulty = "normal"
+    naturalSpawning = false
+}
+
+
+testbench Rates for PumpkinKiln() in Turning() {
+    timeline {
+        wait 4gt
+        inject stack(mc.paper,1) into dut.funnel.slot[0] as soon
+        observe newDeliveries(dut.spare, mc.paper) as sheets
+        observe newDeliveries(dut.spare, mc.emerald) as gems
+        wait 3gt
+        inject stack(mc.emerald,1) into dut.spare as late
+        report rate(sheets)
+        report rate(gems)
+        observe newDeliveries(dut.spare, mc.paper) as fresh
+        report rate(fresh)
+        wait 1gt
+    }
+}
+

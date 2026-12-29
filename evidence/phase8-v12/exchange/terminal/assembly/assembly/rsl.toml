@@ -1,0 +1,11 @@
+[project]
+name = "laboratory.tools"
+version = "1.3.2"
+language = "1.0"
+entry = "laboratory.tools.RelayBench"
+[target]
+minecraft = "26.4.1"
+loader = "fabric"
+profile = "profiles/target.json"
+[dependencies]
+"rsl/std" = "0.1.0"

@@ -1,0 +1,52 @@
+{
+  "status": "NO_SOLUTION",
+  "code": "NO_SOLUTION",
+  "message": "src/pier.rsl:21:1: NO_SOLUTION: Collision mainPost and spare at 8,0,-3",
+  "diagnostics": [
+    {
+      "code": "NO_SOLUTION",
+      "message": "src/pier.rsl:21:1: NO_SOLUTION: Collision mainPost and spare at 8,0,-3",
+      "source": {
+        "file": "src/pier.rsl",
+        "start": 622,
+        "end": 968,
+        "line": 21,
+        "column": 1,
+        "endLine": 29,
+        "endColumn": 2
+      },
+      "stage": "layout",
+      "responsibility": "source",
+      "basis": "src/pier.rsl:21:1: NO_SOLUTION: Collision mainPost and spare at 8,0,-3"
+    }
+  ],
+  "jobId": "job-ce439636-99fa-4019-b83a-2a2797d306df",
+  "rootJobId": "job-ce439636-99fa-4019-b83a-2a2797d306df",
+  "attempt": 3,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 104,
+    "counts": {
+      "WIDEN": 1,
+      "PLACEMENT": 27,
+      "PREPARATION": 25,
+      "REGION": 24,
+      "BACKTRACK": 27
+    },
+    "action": "backtrack approach",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999896,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$WORK/pause-final/state/jobs"
+}

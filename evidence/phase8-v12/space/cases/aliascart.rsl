@@ -1,0 +1,7 @@
+module verification.rig
+
+machine PulseRack {
+    entity roller = spawn(mc.hopper_minecart, at=Point(-0.5,0,0))
+    let alias = roller
+    inventory alias {slot[2] = stack(mc.apple,6)}
+}

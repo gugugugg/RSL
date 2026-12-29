@@ -1,0 +1,611 @@
+{
+  "role": "REOPEN",
+  "pid": 2816,
+  "cases": [
+    {
+      "deployment": "f48b45bf-4a24-4e3c-b6bd-6032dcf42c95",
+      "competitor": "9a3f7499-f3f9-4a5c-a3a7-84278dedaf78",
+      "reconciliation": {
+        "sequence": 1,
+        "step": 1,
+        "action": "APPLY",
+        "state": "DEBITED_ONLY",
+        "siteBefore": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "siteExpected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "siteNow": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "stockBefore": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "stockExpected": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "stockNow": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "decision": "RECONCILE",
+        "note": "INTERRUPTED"
+      },
+      "repeatResume": "RECONCILE",
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "manualRestorationAfterConflict": false,
+      "afterRevision": 0,
+      "competitorClaim": "MISSING_MATERIAL",
+      "wrongSide": "RECONCILE",
+      "otherPlayer": "FORBIDDEN",
+      "repeatSettlement": "STALE_OPERATION",
+      "corrected": "DEBITED_ONLY",
+      "applyAfter": 0,
+      "target": "Block{minecraft:stone}",
+      "stock": 0,
+      "committed": {
+        "1": {
+          "sequence": 1,
+          "deploymentId": "f48b45bf-4a24-4e3c-b6bd-6032dcf42c95",
+          "candidateId": "stone-1",
+          "intent": {
+            "placementId": "f48b45bf-4a24-4e3c-b6bd-6032dcf42c95",
+            "planRevision": 2,
+            "step": 1,
+            "actor": "00000000-0000-23d4-0000-000000000010",
+            "mode": "survival",
+            "action": "APPLY",
+            "location": "minecraft:overworld@111,120,97",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "expected": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "inventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {
+                "id": "minecraft:stone",
+                "count": 1
+              },
+              "hand": 0,
+              "held": {}
+            },
+            "expectedInventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {},
+              "hand": 0,
+              "held": {}
+            }
+          },
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "inventory": {
+            "slot": 0,
+            "supply": true,
+            "take": 1,
+            "stack": {},
+            "hand": 0,
+            "held": {}
+          },
+          "decision": "SKIP",
+          "note": "SETTLED_DEBITED_ONLY"
+        }
+      }
+    },
+    {
+      "deployment": "2e091879-3a87-4f35-9c20-14de9fa4db66",
+      "competitor": "64c675bd-6542-4902-a9dd-88ecdab4dd86",
+      "reconciliation": {
+        "sequence": 1,
+        "step": 1,
+        "action": "APPLY",
+        "state": "PLACED_ONLY",
+        "siteBefore": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "siteExpected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "siteNow": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "stockBefore": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "stockExpected": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "stockNow": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "decision": "RECONCILE",
+        "note": "INTERRUPTED"
+      },
+      "repeatResume": "RECONCILE",
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "manualRestorationAfterConflict": false,
+      "afterRevision": 0,
+      "competitorClaim": "MISSING_MATERIAL",
+      "wrongSide": "RECONCILE",
+      "otherPlayer": "FORBIDDEN",
+      "repeatSettlement": "STALE_OPERATION",
+      "corrected": "PLACED_ONLY",
+      "applyAfter": 0,
+      "target": "Block{minecraft:stone}",
+      "stock": 0,
+      "committed": {
+        "1": {
+          "sequence": 1,
+          "deploymentId": "2e091879-3a87-4f35-9c20-14de9fa4db66",
+          "candidateId": "stone-1",
+          "intent": {
+            "placementId": "2e091879-3a87-4f35-9c20-14de9fa4db66",
+            "planRevision": 2,
+            "step": 1,
+            "actor": "00000000-0000-23d4-0000-000000000010",
+            "mode": "survival",
+            "action": "APPLY",
+            "location": "minecraft:overworld@111,120,100",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "expected": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "inventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {
+                "id": "minecraft:stone",
+                "count": 1
+              },
+              "hand": 0,
+              "held": {}
+            },
+            "expectedInventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {},
+              "hand": 0,
+              "held": {}
+            }
+          },
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "inventory": {
+            "slot": 0,
+            "supply": true,
+            "take": 1,
+            "stack": {},
+            "hand": 0,
+            "held": {}
+          },
+          "decision": "SKIP",
+          "note": "SETTLED_PLACED_ONLY"
+        }
+      }
+    },
+    {
+      "deployment": "8b72f18d-806f-430b-80c6-5784ba1bbfef",
+      "competitor": "399bcd8d-fad6-4f78-b38c-3e10e738cad9",
+      "reconciliation": {
+        "sequence": 1,
+        "step": 1,
+        "action": "APPLY",
+        "state": "CONFLICT",
+        "siteBefore": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "siteExpected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "siteNow": {
+          "id": "minecraft:gold_block",
+          "state": {}
+        },
+        "stockBefore": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "stockExpected": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "stockNow": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "decision": "RECONCILE",
+        "note": "INTERRUPTED"
+      },
+      "repeatResume": "RECONCILE",
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "manualRestorationAfterConflict": true,
+      "afterRevision": 0,
+      "competitorClaim": "MISSING_MATERIAL",
+      "wrongSide": "RECONCILE",
+      "otherPlayer": "FORBIDDEN",
+      "repeatSettlement": "STALE_OPERATION",
+      "corrected": "PLACED_ONLY",
+      "applyAfter": 0,
+      "target": "Block{minecraft:stone}",
+      "stock": 0,
+      "committed": {
+        "1": {
+          "sequence": 1,
+          "deploymentId": "8b72f18d-806f-430b-80c6-5784ba1bbfef",
+          "candidateId": "stone-1",
+          "intent": {
+            "placementId": "8b72f18d-806f-430b-80c6-5784ba1bbfef",
+            "planRevision": 2,
+            "step": 1,
+            "actor": "00000000-0000-23d4-0000-000000000010",
+            "mode": "survival",
+            "action": "APPLY",
+            "location": "minecraft:overworld@111,120,103",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "expected": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "inventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {
+                "id": "minecraft:stone",
+                "count": 1
+              },
+              "hand": 0,
+              "held": {}
+            },
+            "expectedInventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {},
+              "hand": 0,
+              "held": {}
+            }
+          },
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "inventory": {
+            "slot": 0,
+            "supply": true,
+            "take": 1,
+            "stack": {},
+            "hand": 0,
+            "held": {}
+          },
+          "decision": "SKIP",
+          "note": "SETTLED_PLACED_ONLY"
+        }
+      }
+    },
+    {
+      "deployment": "dcf0cbbd-5660-4e59-a1e7-021e3a9ae4a0",
+      "reconciliation": {
+        "sequence": 1,
+        "step": 1,
+        "action": "APPLY",
+        "state": "NOT_EXECUTED",
+        "siteBefore": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "siteExpected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "siteNow": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "stockBefore": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "stockExpected": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "stockNow": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "note": "PENDING"
+      },
+      "whileRevoked": {
+        "status": "FORBIDDEN",
+        "error": "No grant for this operation"
+      },
+      "committed": {
+        "1": {
+          "sequence": 2,
+          "deploymentId": "dcf0cbbd-5660-4e59-a1e7-021e3a9ae4a0",
+          "candidateId": "stone-1",
+          "intent": {
+            "placementId": "dcf0cbbd-5660-4e59-a1e7-021e3a9ae4a0",
+            "planRevision": 2,
+            "step": 1,
+            "actor": "00000000-0000-23d4-0000-000000000010",
+            "mode": "survival",
+            "action": "APPLY",
+            "location": "minecraft:overworld@111,120,106",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "expected": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "inventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {
+                "id": "minecraft:stone",
+                "count": 1
+              },
+              "hand": 0,
+              "held": {}
+            },
+            "expectedInventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {},
+              "hand": 0,
+              "held": {}
+            }
+          },
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "inventory": {
+            "slot": 0,
+            "supply": true,
+            "take": 1,
+            "stack": {},
+            "hand": 0,
+            "held": {}
+          },
+          "decision": "SKIP",
+          "note": "OBSERVED"
+        }
+      },
+      "revisedWithoutGrant": {
+        "status": "FORBIDDEN",
+        "error": "No grant for this operation"
+      },
+      "changed": 1,
+      "afterRevision": 0
+    },
+    {
+      "deployment": "a83a4134-1bb8-442b-8e18-c902dc8fce9f",
+      "reconciliation": {
+        "sequence": 1,
+        "step": 1,
+        "action": "APPLY",
+        "state": "COMPLETE",
+        "siteBefore": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "siteExpected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "siteNow": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "stockBefore": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "stockExpected": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "stockNow": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        },
+        "note": "PENDING"
+      },
+      "whileRevoked": {
+        "status": "FORBIDDEN",
+        "error": "No grant for this operation"
+      },
+      "committed": {
+        "1": {
+          "sequence": 1,
+          "deploymentId": "a83a4134-1bb8-442b-8e18-c902dc8fce9f",
+          "candidateId": "stone-1",
+          "intent": {
+            "placementId": "a83a4134-1bb8-442b-8e18-c902dc8fce9f",
+            "planRevision": 2,
+            "step": 1,
+            "actor": "00000000-0000-23d4-0000-000000000010",
+            "mode": "survival",
+            "action": "APPLY",
+            "location": "minecraft:overworld@111,120,109",
+            "before": {
+              "id": "minecraft:air",
+              "state": {}
+            },
+            "expected": {
+              "id": "minecraft:stone",
+              "state": {}
+            },
+            "inventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {
+                "id": "minecraft:stone",
+                "count": 1
+              },
+              "hand": 0,
+              "held": {}
+            },
+            "expectedInventory": {
+              "slot": 0,
+              "supply": true,
+              "take": 1,
+              "stack": {},
+              "hand": 0,
+              "held": {}
+            }
+          },
+          "actual": {
+            "id": "minecraft:stone",
+            "state": {}
+          },
+          "inventory": {
+            "slot": 0,
+            "supply": true,
+            "take": 1,
+            "stack": {},
+            "hand": 0,
+            "held": {}
+          },
+          "decision": "SKIP",
+          "note": "RECOVERED"
+        }
+      },
+      "revisedWithoutGrant": {
+        "status": "FORBIDDEN",
+        "error": "No grant for this operation"
+      },
+      "changed": 0,
+      "afterRevision": 0
+    }
+  ],
+  "connections": 0
+}

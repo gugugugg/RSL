@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "measurementOnly": false,
+  "specId": "spec-f0af66e2-95a4-3e20-b0ba-5a472599b91e",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "designId": "environment-e202cd0c-f0a5-3735-b1d7-242fcf0d8dea",
+  "runId": "run-b323db86-cf8d-434b-ad12-a26670ca63db",
+  "test": "demo.validation.EnvironmentOnly",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "environmentOnly": true,
+      "probes": [
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            },
+            "max": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 2,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 122,
+        "column": 9,
+        "start": 3132,
+        "end": 3170,
+        "path": "EnvironmentOnly",
+        "reason": "timeline",
+        "chain": [
+          "EnvironmentOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    },
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "always",
+      "window": 2,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 123,
+        "column": 9,
+        "start": 3179,
+        "end": 3232,
+        "path": "EnvironmentOnly",
+        "reason": "timeline",
+        "chain": [
+          "EnvironmentOnly"
+        ]
+      },
+      "status": "PASS",
+      "ports": []
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "profileCheck": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld"
+    ],
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": []
+  },
+  "planId": "plan-0d3f0e89-076b-3180-9a93-8be063fcb737",
+  "fixtureId": "fixture-661da6a1-4049-4363-9567-e3aed49a0157"
+}

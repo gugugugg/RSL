@@ -1,0 +1,2185 @@
+{
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "cases": {
+    "plainpair": {
+      "entry": "checks.signals.Board",
+      "source": "module checks.signals\n\n\ncomponent Board {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    logic {\n        let split = addCarry(word,1)\n        result = split[0]\n    }\n}\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-e9089500-9d89-3c61-adb0-074ee44dbab1",
+        "candidateId": "candidate-e404541f-2354-4224-b96d-a20ef89a3db0",
+        "cells": 2088
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15
+      }
+    },
+    "typedpair": {
+      "entry": "checks.signals.Board",
+      "source": "module checks.signals\n\n\ncomponent Board {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    logic {\n        let split: (Bits<3>, Bit) = addCarry(word,1)\n        result = split[0]\n    }\n}\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-9d05e465-0453-3343-93a7-c2e9eb01c6d5",
+        "candidateId": "candidate-7de3f1ae-d15e-4974-8604-73f545365648",
+        "cells": 2088
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15
+      }
+    },
+    "aliaspair": {
+      "entry": "checks.signals.Board",
+      "source": "module checks.signals\n\n\ncomponent Board {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    logic {\n        let sum = addCarry(word,1)\n        let split = sum\n        result = split[0]\n    }\n}\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-a4c5a172-ff4c-373f-a397-eb5110fdf6a3",
+        "candidateId": "candidate-635d260a-0f66-457c-924e-72d8f3a54395",
+        "cells": 2088
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15
+      }
+    },
+    "pairInline": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        result = addCarry(word,1)[0]\n        overflow = addCarry(word,1)[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-c50983f9-9541-3916-af33-c5cf2d83cce4",
+        "candidateId": "candidate-0fe45cf7-a8f2-4de4-81cd-29018c8bd531",
+        "cells": 2234
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15,
+        "overflow": 16
+      }
+    },
+    "pairNested": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let sum = addCarry(word,1)\n        let entry: (Bool,(Bits<3>, Bit)) = (gate, sum)\n        let copy = entry\n        result = copy[1][0]\n        overflow = copy[1][1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-5ff5574f-3d88-37f2-b126-0e9b77b03702",
+        "candidateId": "candidate-6ad6f98d-c321-4887-bdcb-c81ab916eeee",
+        "cells": 2234
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15,
+        "overflow": 16
+      }
+    },
+    "pairRebuild": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let sum = addCarry(word,1)\n        let split: (Bits<3>, Bit) = (sum[0], sum[1])\n        result = split[0]\n        overflow = split[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-3b8dc483-1974-361d-8f59-64f2586656ab",
+        "candidateId": "candidate-758e3c04-c1c0-41ee-86b4-48d7c9165de0",
+        "cells": 2234
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 6,
+        "result[1]": 10,
+        "result[2]": 15,
+        "overflow": 16
+      }
+    },
+    "pairMux": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let sum = addCarry(word,1)\n        let next: (Bits<3>, Bits<1>) = gate ? sum : addCarry(word,3)\n        let viaAlias = next\n        result = viaAlias[0]\n        overflow = viaAlias[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-9b853c5c-7559-3608-996c-e39c03673efa",
+        "candidateId": "candidate-5a58f84a-b4a3-484e-8924-b3268c66bff5",
+        "cells": 16482
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "op": "nand",
+          "name": "g17",
+          "in": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": 18,
+          "op": "nand",
+          "name": "g18",
+          "in": [
+            2,
+            17
+          ]
+        },
+        {
+          "id": 19,
+          "op": "nand",
+          "name": "g19",
+          "in": [
+            17,
+            18
+          ]
+        },
+        {
+          "id": 20,
+          "op": "nand",
+          "name": "g20",
+          "in": [
+            2,
+            18
+          ]
+        },
+        {
+          "id": 21,
+          "op": "nand",
+          "name": "g21",
+          "in": [
+            19,
+            20
+          ]
+        },
+        {
+          "id": 22,
+          "op": "nand",
+          "name": "g22",
+          "in": [
+            4,
+            19
+          ]
+        },
+        {
+          "id": 23,
+          "op": "nand",
+          "name": "g23",
+          "in": [
+            4,
+            22
+          ]
+        },
+        {
+          "id": 24,
+          "op": "nand",
+          "name": "g24",
+          "in": [
+            19,
+            22
+          ]
+        },
+        {
+          "id": 25,
+          "op": "nand",
+          "name": "g25",
+          "in": [
+            23,
+            24
+          ]
+        },
+        {
+          "id": 26,
+          "op": "nand",
+          "name": "g26",
+          "in": [
+            22,
+            22
+          ]
+        },
+        {
+          "id": 27,
+          "op": "nand",
+          "name": "g27",
+          "in": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": 28,
+          "op": "nand",
+          "name": "g28",
+          "in": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": 29,
+          "op": "nand",
+          "name": "g29",
+          "in": [
+            6,
+            28
+          ]
+        },
+        {
+          "id": 30,
+          "op": "nand",
+          "name": "g30",
+          "in": [
+            27,
+            29
+          ]
+        },
+        {
+          "id": 31,
+          "op": "nand",
+          "name": "g31",
+          "in": [
+            5,
+            10
+          ]
+        },
+        {
+          "id": 32,
+          "op": "nand",
+          "name": "g32",
+          "in": [
+            21,
+            28
+          ]
+        },
+        {
+          "id": 33,
+          "op": "nand",
+          "name": "g33",
+          "in": [
+            31,
+            32
+          ]
+        },
+        {
+          "id": 34,
+          "op": "nand",
+          "name": "g34",
+          "in": [
+            5,
+            15
+          ]
+        },
+        {
+          "id": 35,
+          "op": "nand",
+          "name": "g35",
+          "in": [
+            25,
+            28
+          ]
+        },
+        {
+          "id": 36,
+          "op": "nand",
+          "name": "g36",
+          "in": [
+            34,
+            35
+          ]
+        },
+        {
+          "id": 37,
+          "op": "nand",
+          "name": "g37",
+          "in": [
+            5,
+            16
+          ]
+        },
+        {
+          "id": 38,
+          "op": "nand",
+          "name": "g38",
+          "in": [
+            26,
+            28
+          ]
+        },
+        {
+          "id": 39,
+          "op": "nand",
+          "name": "g39",
+          "in": [
+            37,
+            38
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 30,
+        "result[1]": 33,
+        "result[2]": 36,
+        "overflow": 39
+      }
+    },
+    "pairSelect": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let next = gate ? addCarry(word,1) : (0, 0)\n        result = next[0]\n        overflow = next[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-52c71ff3-55af-3538-aabb-1a4c37e7f265",
+        "candidateId": "candidate-1e418bf9-35c9-47ff-8741-87ca3387a76b",
+        "cells": 7708
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "op": "constant",
+          "name": "0",
+          "in": []
+        },
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "op": "nand",
+          "name": "g17",
+          "in": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": 18,
+          "op": "nand",
+          "name": "g18",
+          "in": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": 19,
+          "op": "nand",
+          "name": "g19",
+          "in": [
+            0,
+            18
+          ]
+        },
+        {
+          "id": 20,
+          "op": "nand",
+          "name": "g20",
+          "in": [
+            17,
+            19
+          ]
+        },
+        {
+          "id": 21,
+          "op": "nand",
+          "name": "g21",
+          "in": [
+            5,
+            10
+          ]
+        },
+        {
+          "id": 22,
+          "op": "nand",
+          "name": "g22",
+          "in": [
+            19,
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "op": "nand",
+          "name": "g23",
+          "in": [
+            5,
+            15
+          ]
+        },
+        {
+          "id": 24,
+          "op": "nand",
+          "name": "g24",
+          "in": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": 25,
+          "op": "nand",
+          "name": "g25",
+          "in": [
+            5,
+            16
+          ]
+        },
+        {
+          "id": 26,
+          "op": "nand",
+          "name": "g26",
+          "in": [
+            19,
+            25
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 20,
+        "result[1]": 22,
+        "result[2]": 24,
+        "overflow": 26
+      }
+    },
+    "pairSelectRev": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let next = gate ? (0, 0) : addCarry(word,1)\n        result = next[0]\n        overflow = next[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-23ea274e-0b69-3f0f-b3b9-d79a4410f55a",
+        "candidateId": "candidate-6a9f0a16-bcd5-42ef-9437-961e46b2b305",
+        "cells": 6760
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "op": "constant",
+          "name": "0",
+          "in": []
+        },
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "op": "nand",
+          "name": "g17",
+          "in": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": 18,
+          "op": "nand",
+          "name": "g18",
+          "in": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": 19,
+          "op": "nand",
+          "name": "g19",
+          "in": [
+            6,
+            18
+          ]
+        },
+        {
+          "id": 20,
+          "op": "nand",
+          "name": "g20",
+          "in": [
+            17,
+            19
+          ]
+        },
+        {
+          "id": 21,
+          "op": "nand",
+          "name": "g21",
+          "in": [
+            10,
+            18
+          ]
+        },
+        {
+          "id": 22,
+          "op": "nand",
+          "name": "g22",
+          "in": [
+            17,
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "op": "nand",
+          "name": "g23",
+          "in": [
+            15,
+            18
+          ]
+        },
+        {
+          "id": 24,
+          "op": "nand",
+          "name": "g24",
+          "in": [
+            17,
+            23
+          ]
+        },
+        {
+          "id": 25,
+          "op": "nand",
+          "name": "g25",
+          "in": [
+            16,
+            18
+          ]
+        },
+        {
+          "id": 26,
+          "op": "nand",
+          "name": "g26",
+          "in": [
+            17,
+            25
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 20,
+        "result[1]": 22,
+        "result[2]": 24,
+        "overflow": 26
+      }
+    },
+    "pairStatic": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let plain = addCarry((7 as Bits<3>),1)\n        let next = gate ? plain : addCarry(word,1)\n        result = next[0]\n        overflow = next[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-d7bbefea-d2fd-3233-abeb-251e8b54dbbd",
+        "candidateId": "candidate-f0a3dda8-f81d-4751-8c66-912b7da150fc",
+        "cells": 8217
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "op": "constant",
+          "name": "0",
+          "in": []
+        },
+        {
+          "id": 1,
+          "op": "constant",
+          "name": "1",
+          "in": []
+        },
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "op": "nand",
+          "name": "g17",
+          "in": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": 18,
+          "op": "nand",
+          "name": "g18",
+          "in": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": 19,
+          "op": "nand",
+          "name": "g19",
+          "in": [
+            6,
+            18
+          ]
+        },
+        {
+          "id": 20,
+          "op": "nand",
+          "name": "g20",
+          "in": [
+            17,
+            19
+          ]
+        },
+        {
+          "id": 21,
+          "op": "nand",
+          "name": "g21",
+          "in": [
+            10,
+            18
+          ]
+        },
+        {
+          "id": 22,
+          "op": "nand",
+          "name": "g22",
+          "in": [
+            17,
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "op": "nand",
+          "name": "g23",
+          "in": [
+            15,
+            18
+          ]
+        },
+        {
+          "id": 24,
+          "op": "nand",
+          "name": "g24",
+          "in": [
+            17,
+            23
+          ]
+        },
+        {
+          "id": 25,
+          "op": "nand",
+          "name": "g25",
+          "in": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": 26,
+          "op": "nand",
+          "name": "g26",
+          "in": [
+            16,
+            18
+          ]
+        },
+        {
+          "id": 27,
+          "op": "nand",
+          "name": "g27",
+          "in": [
+            25,
+            26
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 20,
+        "result[1]": 22,
+        "result[2]": 24,
+        "overflow": 27
+      }
+    },
+    "pairMixed": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let sum = addCarry(word,1)\n        let split = gate ? (sum[0], 0) : (0, sum[1])\n        result = split[0]\n        overflow = split[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "STATIC_OK",
+        "designId": "design-5dbb18a2-384d-39d7-ba29-79379ac6a019",
+        "candidateId": "candidate-abad356e-7d33-4a28-8e41-756d8695cf2c",
+        "cells": 8654
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "op": "constant",
+          "name": "0",
+          "in": []
+        },
+        {
+          "id": 2,
+          "op": "input",
+          "name": "word[0]",
+          "in": []
+        },
+        {
+          "id": 3,
+          "op": "input",
+          "name": "word[1]",
+          "in": []
+        },
+        {
+          "id": 4,
+          "op": "input",
+          "name": "word[2]",
+          "in": []
+        },
+        {
+          "id": 5,
+          "op": "input",
+          "name": "gate",
+          "in": []
+        },
+        {
+          "id": 6,
+          "op": "nand",
+          "name": "g6",
+          "in": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "op": "nand",
+          "name": "g7",
+          "in": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "op": "nand",
+          "name": "g8",
+          "in": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "op": "nand",
+          "name": "g9",
+          "in": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "op": "nand",
+          "name": "g10",
+          "in": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": 11,
+          "op": "nand",
+          "name": "g11",
+          "in": [
+            7,
+            7
+          ]
+        },
+        {
+          "id": 12,
+          "op": "nand",
+          "name": "g12",
+          "in": [
+            4,
+            11
+          ]
+        },
+        {
+          "id": 13,
+          "op": "nand",
+          "name": "g13",
+          "in": [
+            4,
+            12
+          ]
+        },
+        {
+          "id": 14,
+          "op": "nand",
+          "name": "g14",
+          "in": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": 15,
+          "op": "nand",
+          "name": "g15",
+          "in": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": 16,
+          "op": "nand",
+          "name": "g16",
+          "in": [
+            12,
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "op": "nand",
+          "name": "g17",
+          "in": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": 18,
+          "op": "nand",
+          "name": "g18",
+          "in": [
+            5,
+            5
+          ]
+        },
+        {
+          "id": 19,
+          "op": "nand",
+          "name": "g19",
+          "in": [
+            0,
+            18
+          ]
+        },
+        {
+          "id": 20,
+          "op": "nand",
+          "name": "g20",
+          "in": [
+            17,
+            19
+          ]
+        },
+        {
+          "id": 21,
+          "op": "nand",
+          "name": "g21",
+          "in": [
+            5,
+            10
+          ]
+        },
+        {
+          "id": 22,
+          "op": "nand",
+          "name": "g22",
+          "in": [
+            19,
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "op": "nand",
+          "name": "g23",
+          "in": [
+            5,
+            15
+          ]
+        },
+        {
+          "id": 24,
+          "op": "nand",
+          "name": "g24",
+          "in": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": 25,
+          "op": "nand",
+          "name": "g25",
+          "in": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": 26,
+          "op": "nand",
+          "name": "g26",
+          "in": [
+            16,
+            18
+          ]
+        },
+        {
+          "id": 27,
+          "op": "nand",
+          "name": "g27",
+          "in": [
+            25,
+            26
+          ]
+        }
+      ],
+      "outputs": {
+        "result[0]": 20,
+        "result[1]": 22,
+        "result[2]": 24,
+        "overflow": 27
+      }
+    },
+    "pairWrong": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let split: (Bits<3>, Bool) = addCarry(word,1)\n        result = split[0]\n        overflow = Bit(split[1])\n    }\n}\n\n",
+      "reply": {
+        "status": "ERROR",
+        "diagnostics": [
+          {
+            "code": "SOURCE_ERROR",
+            "message": "src/case.rsl:8:38: TYPE_MISMATCH: 需要 Bool，得到 Bit",
+            "source": {
+              "file": "src/case.rsl",
+              "start": 214,
+              "end": 230,
+              "line": 8,
+              "column": 38,
+              "endLine": 8,
+              "endColumn": 54
+            }
+          }
+        ]
+      }
+    },
+    "pairWidth": {
+      "entry": "bench.logic.Pins",
+      "source": "module bench.logic\ncomponent Pins {\n    input word: Signal<Bits<3>>\n    input gate: Signal<Bool>\n    output result: Signal<Bits<3>>\n    output overflow: Signal<Bit>\n    logic {\n        let split: (Bits<2>, Bit) = addCarry(word,1)\n        result = (split[0] as Bits<3>)\n        overflow = split[1]\n    }\n}\n\n",
+      "reply": {
+        "status": "ERROR",
+        "diagnostics": [
+          {
+            "code": "SOURCE_ERROR",
+            "message": "src/case.rsl:8:37: TYPE_MISMATCH: 需要 Bits<2>，得到 Bits<3>",
+            "source": {
+              "file": "src/case.rsl",
+              "start": 213,
+              "end": 229,
+              "line": 8,
+              "column": 37,
+              "endLine": 8,
+              "endColumn": 53
+            }
+          }
+        ]
+      }
+    }
+  }
+}

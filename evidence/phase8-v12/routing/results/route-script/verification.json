@@ -1,0 +1,360 @@
+{
+  "revision": "rev-52d840a0-c0b9-3e7b-a42b-81fbd5eb0edd",
+  "candidate": "candidate-9db532d3-dd6f-433b-b3cc-e40820d5a018",
+  "designId": "design-abf87828-440d-328c-80c0-ce0836547474",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "array16History": {
+    "scope": "history-only",
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "target": "Array16",
+    "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+    "before": {
+      "runId": "array16",
+      "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+      "portSamples": 10368,
+      "wireSamples": 18920,
+      "assertions": 576,
+      "failedAssertions": 18,
+      "result": "FAIL",
+      "scope": "history-only",
+      "routeVersion": 1
+    },
+    "after": {
+      "runId": "array16-repaired",
+      "specId": "spec-83511b14-3dea-3321-a86b-f5d08c0160c0",
+      "portSamples": 10368,
+      "wireSamples": 12840,
+      "assertions": 576,
+      "failedAssertions": 0,
+      "result": "PASS",
+      "scope": "history-only",
+      "routeVersion": 1
+    },
+    "newTarget": "demo.crossbar.Array16",
+    "newSpecId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+    "sameTestProgram": true
+  },
+  "previousProfile": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "previousSpecRejected": true,
+  "array16": {
+    "diagnostic": {
+      "code": "EXTERNAL_CROSSTALK",
+      "runId": "run-5530d0d5-ddc4-40e4-91b4-0ec6e59f7604",
+      "net": "X0",
+      "case": "all-low",
+      "firstViolationGt": 0,
+      "phase": "post",
+      "violations": "input-crosstalk,inactive-wire-powered,output-crosstalk",
+      "firstPoweredWire": {
+        "phase": "post",
+        "gt": 0,
+        "power": 15,
+        "net": "X0",
+        "local": [
+          5,
+          1,
+          10
+        ]
+      },
+      "source": [
+        5,
+        1,
+        9
+      ],
+      "baseline": "PASS"
+    },
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-9db532d3-dd6f-433b-b3cc-e40820d5a018",
+        "runId": "run-5530d0d5-ddc4-40e4-91b4-0ec6e59f7604",
+        "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+        "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-legacy\\route-repair-304b74fe\\crossbar\\out\\repairs\\route-repair\\task-879808dc-7ce0-4a68-8e90-72867bc66fa2\\run-5530d0d5-ddc4-40e4-91b4-0ec6e59f7604\\summary.json",
+        "priorWork": 4980,
+        "allocationId": "71d37792-70a3-4045-96fd-c3a04f17c176",
+        "waveformReview": {
+          "runId": "run-5530d0d5-ddc4-40e4-91b4-0ec6e59f7604",
+          "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+          "portSamples": 10368,
+          "wireSamples": 18920,
+          "assertions": 576,
+          "failedAssertions": 18,
+          "result": "FAIL"
+        },
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 5556,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      },
+      {
+        "stage": "full_fresh_baseline",
+        "candidateId": "candidate-bdcb9a15-93aa-472f-a0c6-ab0ecf9589ac",
+        "runId": "run-e85a3907-279d-47a6-a784-deb0141aebb8",
+        "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+        "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-legacy\\route-repair-304b74fe\\crossbar\\out\\repairs\\route-repair\\task-879808dc-7ce0-4a68-8e90-72867bc66fa2\\run-e85a3907-279d-47a6-a784-deb0141aebb8\\summary.json",
+        "priorWork": 6192,
+        "allocationId": "71a953c3-7a32-42e1-8704-4e8d7047a0c5",
+        "waveformReview": {
+          "runId": "run-e85a3907-279d-47a6-a784-deb0141aebb8",
+          "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+          "portSamples": 10368,
+          "wireSamples": 12840,
+          "assertions": 576,
+          "failedAssertions": 0,
+          "result": "PASS"
+        },
+        "result": "PASS",
+        "simulationTicks": 576,
+        "workAfterSimulation": 6768,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 0
+      }
+    ],
+    "changes": 22,
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 7344,
+      "counts": {
+        "EXPANSION": 833,
+        "PREPARATION": 35,
+        "VERIFY": 1152,
+        "SIMULATION": 1152,
+        "ITERATION": 1,
+        "PHYSICAL": 1367,
+        "REPAIR": 1,
+        "REGION": 2734,
+        "CANDIDATE": 1,
+        "PLACEMENT": 70
+      },
+      "action": "review independent route waveforms run-e85a3907-279d-47a6-a784-deb0141aebb8",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4992656,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "frozenNets": 15,
+    "matchedStimulusAndGeometry": true,
+    "candidate": "candidate-bdcb9a15-93aa-472f-a0c6-ab0ecf9589ac",
+    "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6"
+  },
+  "budget": {
+    "work": {
+      "limits": {
+        "work": 6767,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 6192,
+      "counts": {
+        "EXPANSION": 833,
+        "PREPARATION": 35,
+        "VERIFY": 576,
+        "SIMULATION": 576,
+        "ITERATION": 1,
+        "PHYSICAL": 1367,
+        "REPAIR": 1,
+        "REGION": 2734,
+        "CANDIDATE": 1,
+        "PLACEMENT": 70
+      },
+      "action": "route run-22c3233c-b29f-448f-b30f-7258a5a74de5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 575,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "status": "BUDGET_EXHAUSTED",
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-9db532d3-dd6f-433b-b3cc-e40820d5a018",
+        "runId": "run-9cde3c2f-f6f6-4828-b275-3577572b7ff1",
+        "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+        "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-legacy\\route-repair-304b74fe\\crossbar\\out\\repairs\\route-repair\\task-ba8f37d1-82a2-4a9d-9987-85d37b1725e4\\run-9cde3c2f-f6f6-4828-b275-3577572b7ff1\\summary.json",
+        "priorWork": 4980,
+        "allocationId": "ae02039a-9640-4450-bc4a-819e303a50cf",
+        "waveformReview": {
+          "runId": "run-9cde3c2f-f6f6-4828-b275-3577572b7ff1",
+          "specId": "spec-ec8984e2-f7ef-3259-9e20-d89d56b890e6",
+          "portSamples": 10368,
+          "wireSamples": 18920,
+          "assertions": 576,
+          "failedAssertions": 18,
+          "result": "FAIL"
+        },
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 5556,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      }
+    ],
+    "candidate": "candidate-f31a1593-fd28-4e57-a5b5-ac0cebd681a9"
+  },
+  "alternate16History": {
+    "scope": "history-only",
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "target": "Array16",
+    "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+    "before": {
+      "runId": "alternate16",
+      "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+      "portSamples": 10368,
+      "wireSamples": 18920,
+      "assertions": 576,
+      "failedAssertions": 18,
+      "result": "FAIL",
+      "scope": "history-only",
+      "routeVersion": 1
+    },
+    "after": {
+      "runId": "alternate16-repaired",
+      "specId": "spec-32794882-fd06-3ea0-ba08-8371dd5219b1",
+      "portSamples": 10368,
+      "wireSamples": 12840,
+      "assertions": 576,
+      "failedAssertions": 0,
+      "result": "PASS",
+      "scope": "history-only",
+      "routeVersion": 1
+    },
+    "newTarget": "demo.crossbar.Array16",
+    "newSpecId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be",
+    "sameTestProgram": true
+  },
+  "alternate16": {
+    "diagnostic": {
+      "code": "EXTERNAL_CROSSTALK",
+      "runId": "run-81e20043-b40f-413b-a34d-ca51554b0cde",
+      "net": "X4",
+      "case": "all-low",
+      "firstViolationGt": 0,
+      "phase": "post",
+      "violations": "input-crosstalk,inactive-wire-powered,output-crosstalk",
+      "firstPoweredWire": {
+        "phase": "post",
+        "gt": 0,
+        "power": 15,
+        "net": "X4",
+        "local": [
+          5,
+          1,
+          22
+        ]
+      },
+      "source": [
+        5,
+        1,
+        21
+      ],
+      "baseline": "PASS"
+    },
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-9db532d3-dd6f-433b-b3cc-e40820d5a018",
+        "runId": "run-81e20043-b40f-413b-a34d-ca51554b0cde",
+        "specId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be",
+        "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-legacy\\route-repair-304b74fe\\crossbar\\out\\repairs\\route-repair\\task-6daa7aea-e532-45b3-8c1b-81205e0de219\\run-81e20043-b40f-413b-a34d-ca51554b0cde\\summary.json",
+        "priorWork": 4980,
+        "allocationId": "91a9e67a-dfeb-4de8-8937-15f848464b75",
+        "waveformReview": {
+          "runId": "run-81e20043-b40f-413b-a34d-ca51554b0cde",
+          "specId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be",
+          "portSamples": 10368,
+          "wireSamples": 18920,
+          "assertions": 576,
+          "failedAssertions": 18,
+          "result": "FAIL"
+        },
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 5556,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      },
+      {
+        "stage": "full_fresh_baseline",
+        "candidateId": "candidate-eb22fd59-866e-4641-8649-f441b9b51107",
+        "runId": "run-56108449-4520-4389-8878-138f50ce1fb5",
+        "specId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be",
+        "summary": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase8-v12\\routing\\mcp-legacy\\route-repair-304b74fe\\crossbar\\out\\repairs\\route-repair\\task-6daa7aea-e532-45b3-8c1b-81205e0de219\\run-56108449-4520-4389-8878-138f50ce1fb5\\summary.json",
+        "priorWork": 6194,
+        "allocationId": "1d7a8b12-6846-40ef-944e-ddf4c5656bfa",
+        "waveformReview": {
+          "runId": "run-56108449-4520-4389-8878-138f50ce1fb5",
+          "specId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be",
+          "portSamples": 10368,
+          "wireSamples": 12840,
+          "assertions": 576,
+          "failedAssertions": 0,
+          "result": "PASS"
+        },
+        "result": "PASS",
+        "simulationTicks": 576,
+        "workAfterSimulation": 6770,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 0
+      }
+    ],
+    "changes": 22,
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 7346,
+      "counts": {
+        "EXPANSION": 835,
+        "PREPARATION": 35,
+        "VERIFY": 1152,
+        "SIMULATION": 1152,
+        "ITERATION": 1,
+        "PHYSICAL": 1367,
+        "REPAIR": 1,
+        "REGION": 2734,
+        "CANDIDATE": 1,
+        "PLACEMENT": 70
+      },
+      "action": "review independent route waveforms run-56108449-4520-4389-8878-138f50ce1fb5",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4992654,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "frozenNets": 15,
+    "matchedStimulusAndGeometry": true,
+    "candidate": "candidate-eb22fd59-866e-4641-8649-f441b9b51107",
+    "specId": "spec-d03a117e-e690-3930-99bf-2696f4c3f7be"
+  },
+  "scope": "current-run",
+  "checks": {
+    "policy": "NOT_AUTHORIZED",
+    "stale": "STALE_REVISION",
+    "unauthorized": "NOT_AUTHORIZED",
+    "budget": "BUDGET_EXHAUSTED"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "ERROR",
+  "code": "STALE_REVISION",
+  "message": "STALE_REVISION rev-other / rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+  "stage": "compiler",
+  "responsibility": "request",
+  "basis": "STALE_REVISION rev-other / rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+  "stopReason": "STALE_REVISION rev-other / rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+  "unfinished": [
+    {
+      "operation": "design_compile",
+      "action": "read project and profile"
+    }
+  ],
+  "jobId": "job-ca748c79-195b-44b4-a4eb-cc70c87f22cf",
+  "rootJobId": "job-ca748c79-195b-44b4-a4eb-cc70c87f22cf",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 2,
+    "counts": {
+      "PREPARATION": 2
+    },
+    "action": "read project and profile",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999998,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$WORK/pins-final-state/jobs"
+}

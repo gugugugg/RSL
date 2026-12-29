@@ -1,0 +1,158 @@
+{
+  "parent": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+  "at": 2,
+  "phase": "pre",
+  "ticks": [
+    {
+      "id": "minecraft:repeater",
+      "pos": -11544871952292,
+      "remaining": 4,
+      "priority": -1,
+      "order": 0
+    },
+    {
+      "id": "minecraft:repeater",
+      "pos": -11544871935908,
+      "remaining": 4,
+      "priority": -1,
+      "order": 1
+    }
+  ],
+  "children": [
+    {
+      "case": "restore",
+      "runId": "run-ba649854-f3e6-4e20-b1ac-1e69606b1ecf",
+      "level": "L3",
+      "status": "PASS",
+      "samePrefix": true,
+      "sameTrace": true,
+      "applied": true,
+      "reason": null,
+      "firstDifference": null
+    },
+    {
+      "case": "branch",
+      "runId": "run-749b2ca1-d1b1-455b-aaea-3be79473598c",
+      "level": "L3",
+      "status": "FAIL",
+      "samePrefix": true,
+      "sameTrace": false,
+      "applied": true,
+      "reason": null,
+      "firstDifference": {
+        "trial": "default",
+        "path": "trials/default/events/8",
+        "gt": 2,
+        "phase": "action",
+        "expected": {
+          "seq": 9,
+          "gt": 2,
+          "phase": "action",
+          "stage": "timeline",
+          "kind": "drive",
+          "dimension": "minecraft:overworld",
+          "actionSeq": 4,
+          "world": {
+            "x": -44,
+            "y": 92,
+            "z": 38
+          },
+          "part": "main",
+          "block": "minecraft:air",
+          "port": "two",
+          "before": 15,
+          "after": 0,
+          "beforeValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 15,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 15,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "afterValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 15,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 15,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "samplePhase": "post"
+        },
+        "observed": {
+          "seq": 9,
+          "gt": 2,
+          "phase": "action",
+          "stage": "timeline",
+          "kind": "drive",
+          "dimension": "minecraft:overworld",
+          "actionSeq": 4,
+          "world": {
+            "x": -44,
+            "y": 92,
+            "z": 38
+          },
+          "part": "main",
+          "block": "minecraft:redstone_block",
+          "port": "two",
+          "before": 15,
+          "after": 15,
+          "beforeValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 15,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 15,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "afterValues": {
+            "north.send": 15,
+            "north.lamp": 0,
+            "south.send": 15,
+            "south.lamp": 0,
+            "one": 15,
+            "two": 15,
+            "northLamp": 0,
+            "southLamp": 0
+          },
+          "samplePhase": "post"
+        }
+      }
+    },
+    {
+      "case": "missing",
+      "runId": "run-d6a6b462-ddc2-444c-ad25-3846a5ee8d2c",
+      "level": "L2",
+      "status": "PASS",
+      "samePrefix": true,
+      "sameTrace": true,
+      "applied": false,
+      "reason": "SNAPSHOT_GAP java.io.IOException: blockTicks",
+      "firstDifference": null
+    }
+  ],
+  "inventory": [
+    {
+      "holder": "main@6,1,3#0",
+      "item": "minecraft:prismarine_shard",
+      "count": 15
+    },
+    {
+      "holder": "entity:25692291-033c-4bb6-8ed7-4d016b517236",
+      "item": "minecraft:amethyst_shard",
+      "count": 5
+    },
+    {
+      "holder": "main@6,0,3#0",
+      "item": "minecraft:prismarine_shard",
+      "count": 1
+    }
+  ]
+}

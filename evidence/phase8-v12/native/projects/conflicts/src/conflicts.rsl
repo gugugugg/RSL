@@ -1,0 +1,22 @@
+module demo.relay
+
+
+structure Three {
+    self[0,0,0] = mc.stone
+    requires environment {
+        during(0gt..<10gt, difficulty == "easy" || difficulty == "normal")
+        during(4gt..<8gt, difficulty == "hard" || difficulty == "normal")
+        during(5gt..<6gt, difficulty == "easy" || difficulty == "hard")
+    }
+}
+environment Bench {
+    world = empty(mc.overworld)
+    difficulty = "normal"
+    mount = Pos(60,90,0)
+}
+testbench Incompatible for Three() in Bench() {
+    timeline {
+        wait 10gt
+        report 10gt
+    }
+}

@@ -1,0 +1,206 @@
+{
+  "specId": "spec-fc7374ff-1b71-33ff-8a44-4b93a430fc42",
+  "revision": "rev-5b9810e8-4275-3f12-b49f-b744226932f4",
+  "rule": {
+    "member": 0
+  },
+  "members": [
+    {
+      "role": "dut",
+      "scenario": {
+        "specId": "spec-fc7374ff-1b71-33ff-8a44-4b93a430fc42",
+        "name": "demo.validation.RedstoneOnly",
+        "target": "demo.validation.Input",
+        "environment": "demo.validation.Lab",
+        "mounts": {
+          "main": {
+            "x": 0,
+            "y": 80,
+            "z": 0
+          }
+        },
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded"
+        },
+        "trials": [
+          {
+            "id": "default",
+            "warmup": 0,
+            "duration": 0,
+            "actions": [
+              {
+                "gt": 0,
+                "kind": "drive",
+                "port": "src",
+                "data": {
+                  "payload": "Bool",
+                  "value": 15
+                },
+                "source": {
+                  "file": "src/validation.rsl",
+                  "line": 135,
+                  "column": 9,
+                  "start": 3460,
+                  "end": 3480,
+                  "path": "RedstoneOnly",
+                  "reason": "timeline",
+                  "chain": [
+                    "RedstoneOnly"
+                  ]
+                }
+              }
+            ],
+            "checks": [
+              {
+                "gt": 0,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "value",
+                  "port": "src"
+                },
+                "source": {
+                  "file": "src/validation.rsl",
+                  "line": 136,
+                  "column": 9,
+                  "start": 3489,
+                  "end": 3509,
+                  "path": "RedstoneOnly",
+                  "reason": "timeline",
+                  "chain": [
+                    "RedstoneOnly"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "dependencies": {
+          "language": "1.0",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "compiler": "0.1.0",
+          "compilerBuild": "v1.2-stage2",
+          "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {\n    \"std\": \"rsl/std\"\n  },\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"loader\": \"fabric\",\n      \"requires\": [],\n      \"roots\": {},\n      \"sourceFiles\": [\n        \"src/build.rsl\",\n        \"src/farm.rsl\",\n        \"src/logic.rsl\",\n        \"src/logistics.rsl\",\n        \"src/portal.rsl\",\n        \"src/prelude.rsl\",\n        \"src/routing.rsl\",\n        \"src/sorting.rsl\",\n        \"src/timing.rsl\"\n      ]\n    }\n  }\n}\n",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "minecraft": "26.4.1",
+          "loader": "0.20.1",
+          "testParameters": {},
+          "testOrigins": {},
+          "testParameterDeclarations": {},
+          "demo.validation.Lab": "environment Lab {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(0, 80, 0)\n}",
+          "environmentParameters": {},
+          "environmentOrigins": {},
+          "environmentParameterDeclarations": {},
+          "environmentTypeArguments": [],
+          "demo.validation.RedstoneOnly": "testbench RedstoneOnly for Input() in Lab() {\n    timeline {\n        drive dut.src = true\n        expect dut.src.value\n    }\n}",
+          "requiredDefinitions": [
+            "demo.validation.Lab",
+            "demo.validation.RedstoneOnly"
+          ],
+          "fixedParameters": {},
+          "fixedTypeArguments": [],
+          "portTypes": [
+            {
+              "name": "src",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false
+            }
+          ],
+          "interface": [
+            "src/Signal<Bool>/input"
+          ],
+          "inputPolicy": {
+            "version": 1,
+            "timebase": "T0",
+            "unit": "gt",
+            "sampling": "pre,actions,post,tick",
+            "waitPhase": "post",
+            "resume": "nextOpenAction",
+            "trials": {
+              "default": {
+                "mode": "fixed",
+                "stateWaitChecks": []
+              }
+            }
+          },
+          "contractFormat": 2,
+          "fixedMounts": {
+            "main": {
+              "part": "main",
+              "dimension": "minecraft:overworld",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          "originalContacts": {
+            "src": {
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X"
+            }
+          },
+          "obligations": [
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/validation.rsl",
+                "line": 16,
+                "column": 5,
+                "start": 343,
+                "end": 391,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "input src: Signal<Bool> at self[0, 1, 0] face -X",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.validation.Input",
+              "definition": "demo.validation.Input",
+              "id": "acceptance/requirement-353964e0-53b1-306f-b30b-796cefafe835",
+              "name": "src",
+              "port": "src",
+              "contactFixed": true,
+              "owner": "",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-353964e0-53b1-306f-b30b-796cefafe835",
+              "originalStatus": "PASS"
+            }
+          ],
+          "fixedHolders": []
+        }
+      }
+    }
+  ]
+}

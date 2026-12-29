@@ -1,0 +1,197 @@
+{
+  "status": "CHECKED",
+  "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+  "parentCandidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+  "compatibility": {
+    "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "running": "rsl-36cda9a2-73b2-3276-8e92-7ba9aeee1c4d",
+    "identical": false,
+    "status": "RECOMPILE_REQUIRED",
+    "references": [
+      "minecraft:air",
+      "minecraft:overworld",
+      "minecraft:redstone_block",
+      "minecraft:redstone_wire",
+      "minecraft:repeater",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:air",
+        "minecraft:redstone_block",
+        "minecraft:redstone_wire",
+        "minecraft:repeater",
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": true,
+    "conflicts": [
+      "pack redstone_experiments"
+    ],
+    "usedChanges": [
+      {
+        "kind": "pack",
+        "id": "redstone_experiments",
+        "change": "removed"
+      }
+    ],
+    "unusedChanges": [],
+    "semanticGaps": [],
+    "compiledPacks": [
+      "vanilla",
+      "fabric-convention-tags-v2",
+      "fabric-gametest-api-v1",
+      "minecart_improvements",
+      "redstone_experiments",
+      "trade_rebalance"
+    ],
+    "runningPacks": [
+      "vanilla",
+      "fabric-convention-tags-v2",
+      "fabric-gametest-api-v1",
+      "minecart_improvements",
+      "trade_rebalance"
+    ],
+    "deployment": {
+      "status": "RECOMPILE_REQUIRED",
+      "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+      "compiled": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "running": "rsl-36cda9a2-73b2-3276-8e92-7ba9aeee1c4d",
+      "compatible": false,
+      "conflicts": [
+        "pack redstone_experiments"
+      ],
+      "missing": [],
+      "revalidate": [
+        "candidate",
+        "deployment",
+        "affectedRuns"
+      ],
+      "authorization": "CHECK_IN_GAME"
+    },
+    "missing": {
+      "read": [],
+      "compile": [],
+      "retest": [
+        "RECOMPILE_REQUIRED pack redstone_experiments"
+      ],
+      "deploy": [
+        "RECOMPILE_REQUIRED pack redstone_experiments"
+      ]
+    },
+    "profileDiagnostics": [],
+    "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+    "designId": "design-c43b3a80-e018-3a21-87d3-a4f10e116aa4",
+    "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+    "canRead": true,
+    "canCompile": true,
+    "canRetest": false,
+    "canDeploy": false,
+    "revalidate": [
+      {
+        "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+        "action": "COMPILE_NEW_CANDIDATE"
+      },
+      {
+        "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+        "test": "demo.twin.Timing",
+        "action": "RETEST"
+      },
+      {
+        "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+        "action": "RECHECK_DEPLOYMENT"
+      }
+    ]
+  },
+  "mountMigration": {
+    "status": "MAPPED",
+    "originalRevision": "rsl-1.0-draft.2",
+    "currentRevision": "rsl-1.0-draft.2",
+    "mapping": {
+      "main": "main"
+    },
+    "missing": []
+  },
+  "staticReuse": {
+    "blockStates": true,
+    "supportGeometry": true,
+    "inventoryCounts": true,
+    "portTypes": true,
+    "designChecks": false,
+    "dependencies": {
+      "blockStates": [
+        "states",
+        "blockRules"
+      ],
+      "supportGeometry": [
+        "blockStates",
+        "cells",
+        "parts",
+        "dimensions"
+      ],
+      "inventoryCounts": [
+        "inventories",
+        "items",
+        "components"
+      ],
+      "portTypes": [
+        "ports",
+        "semanticRevision"
+      ],
+      "designChecks": [
+        "designId",
+        "physical",
+        "usedRules"
+      ]
+    }
+  },
+  "physicalReuse": {
+    "equivalent": true,
+    "differences": []
+  },
+  "evidenceReuse": {
+    "allowed": false,
+    "sameSpec": true,
+    "reasons": [
+      "RETEST_DEPENDENCIES_CHANGED"
+    ],
+    "records": [
+      {
+        "runId": "run-197d56d4-3558-44db-b710-72626fccc5f8",
+        "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\check\\RSL-0.1.0-v1.2-stage2\\preview\\twin-pass.rsbp.files\\report.json",
+        "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+        "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+        "originalStatus": "PASS",
+        "memberRunIds": [
+          "run-197d56d4-3558-44db-b710-72626fccc5f8"
+        ],
+        "duplicate": false,
+        "referenceOnly": true
+      },
+      {
+        "runId": "run-197d56d4-3558-44db-b710-72626fccc5f8",
+        "report": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\check\\RSL-0.1.0-v1.2-stage2\\preview\\twin-pass.rsbp.files\\report.json",
+        "candidateId": "candidate-027c79d4-26ec-44eb-add5-5cfc840923d7",
+        "specId": "spec-1477ca8f-5fd9-390a-8517-42d6155f0904",
+        "originalStatus": "PASS",
+        "memberRunIds": [
+          "run-197d56d4-3558-44db-b710-72626fccc5f8"
+        ],
+        "duplicate": true,
+        "referenceOnly": true
+      }
+    ],
+    "rejected": [],
+    "independentRuns": 1,
+    "independentSamples": 1,
+    "applicableSamples": 0,
+    "newIndependentSamples": 0,
+    "newRuns": 0,
+    "deploymentAuthorization": false
+  }
+}

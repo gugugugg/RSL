@@ -1,0 +1,33 @@
+{
+  "package": "kit10a",
+  "runId": "run-15fcf3ca-54e7-4cf1-9bb0-78f5255cb5b0",
+  "test": "demo.validation.Inventory",
+  "status": "PASS",
+  "specId": "spec-cd592aad-91ea-3a81-85a1-1e7e9a3aa4b7",
+  "specRevision": "rev-f682f4ec-83fa-3565-b172-e21de8e7173a",
+  "sampleCoverage": [
+    {
+      "trial": "case-1",
+      "timelineBoundaries": 8,
+      "expectedBoundaries": 8,
+      "complete": true,
+      "eventStreamComplete": true
+    },
+    {
+      "trial": "case-2",
+      "timelineBoundaries": 8,
+      "expectedBoundaries": 8,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "measurement": [
+    "small 0 4 4",
+    "large 0 7 7",
+    "2 {'minimum': 5.5, 'maximum': 5.5}"
+  ],
+  "ledger": [
+    "INCONCLUSIVE 8 8 {'minimum': 0, 'maximum': 8}",
+    "PASS 24 8 {'minimum': 8, 'maximum': 8}"
+  ]
+}

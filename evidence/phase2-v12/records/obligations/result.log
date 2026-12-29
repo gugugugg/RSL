@@ -1,0 +1,48 @@
+limit OK cells=8 costs={PREPARATION=12, REGION=16} obligations=6
+  "latency" "CALLER" "" "UNKNOWN" 3 []
+  Pos[x=4, y=1, z=2] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate]]
+  Pos[x=5, y=1, z=2] 2rt Source[file=src/rack.rsl, line=13, column=36, start=432, end=435, path=span, reason=delay, chain=[span, span @ src/rack.rsl:13:36, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:13:36, gate @ src/rack.rsl:7:51]]
+slack OK cells=8 costs={PREPARATION=12, REGION=16} obligations=6
+  "latency" "CALLER" "" "UNKNOWN" 9 []
+  Pos[x=4, y=1, z=2] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate]]
+  Pos[x=5, y=1, z=2] 2rt Source[file=src/rack.rsl, line=13, column=36, start=432, end=435, path=span, reason=delay, chain=[span, span @ src/rack.rsl:13:36, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:13:36, gate @ src/rack.rsl:7:51]]
+head OK cells=8 costs={PREPARATION=11, REGION=16} obligations=5
+  Pos[x=4, y=1, z=2] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate]]
+  Pos[x=5, y=1, z=2] 4rt Source[file=src/rack.rsl, line=25, column=40, start=708, end=711, path=span, reason=delay, chain=[span, span @ src/rack.rsl:25:40, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:25:40, gate @ src/rack.rsl:7:51]]
+cascade OK cells=16 costs={PREPARATION=35, PLACEMENT=18, WIDEN=9, EXPANSION=52, ITERATION=9, REGION=64, CANDIDATE=9, BACKTRACK=10} obligations=16
+  "size" "CALLER" "left.path.bed" "PASS" null []
+  "size" "CALLER" "right.path.bed" "PASS" null []
+  "connection" "CALLER" "" "PASS" null []
+  "latency" "CALLER" "" "UNKNOWN" 20 []
+  Pos[x=1, y=1, z=0] 2rt Source[file=src/rack.rsl, line=14, column=50, start=368, end=371, path=left.path, reason=delay, chain=[left.path, left at 0,0,0 yaw 0]]
+  Pos[x=2, y=1, z=0] 2rt Source[file=src/rack.rsl, line=19, column=33, start=499, end=502, path=left.tail, reason=delay, chain=[left.tail, left.tail @ src/rack.rsl:19:33, left.tail @ src/rack.rsl:20:17, left.path.tail @ src/rack.rsl:20:11, left.tail @ src/rack.rsl:19:33, left.path @ src/rack.rsl:15:50, left at 0,0,0 yaw 0]]
+  Pos[x=5, y=1, z=0] 2rt Source[file=src/rack.rsl, line=14, column=50, start=368, end=371, path=right.path, reason=delay, chain=[right.path, right at 4,0,0 yaw 0]]
+  Pos[x=6, y=1, z=0] 2rt Source[file=src/rack.rsl, line=19, column=33, start=499, end=502, path=right.tail, reason=delay, chain=[right.tail, right.tail @ src/rack.rsl:19:33, right.tail @ src/rack.rsl:20:17, right.path.tail @ src/rack.rsl:20:11, right.tail @ src/rack.rsl:19:33, right.path @ src/rack.rsl:15:50, right at 4,0,0 yaw 0]]
+implementations OK cells=16 costs={PREPARATION=25, REGION=32} obligations=19
+  "require" "PUBLIC" "a" "PASS" null []
+  "require" "PUBLIC" "b" "PASS" null []
+  "require" "IMPLEMENTATION" "a" "PASS" null []
+  "environment" "IMPLEMENTATION" "a" "UNKNOWN" null []
+  "require" "IMPLEMENTATION" "b" "PASS" null []
+  Pos[x=1, y=1, z=0] 4rt Source[file=src/rack.rsl, line=14, column=51, start=395, end=398, path=a, reason=delay, chain=[a]]
+  Pos[x=1, y=1, z=3] 2rt Source[file=src/rack.rsl, line=24, column=51, start=714, end=717, path=b, reason=delay, chain=[b]]
+  Pos[x=2, y=1, z=3] 3rt Source[file=src/rack.rsl, line=25, column=51, start=769, end=772, path=b, reason=delay, chain=[b]]
+loop OK cells=8 costs={PREPARATION=20, REGION=16} obligations=7
+  "latency" "CALLER" "" "UNKNOWN" 3 [{"path":"","name":"i","ordinal":0,"value":{"type":"Int","value":"4"},"source":{"file":"src/rack.rsl","line":19,"column":9,"start":610,"end":763,"path":"","reason":"iteration","chain":[""]}}]
+  "latency" "CALLER" "" "UNKNOWN" 9 [{"path":"","name":"i","ordinal":1,"value":{"type":"Int","value":"3"},"source":{"file":"src/rack.rsl","line":19,"column":9,"start":610,"end":763,"path":"","reason":"iteration","chain":[""]}}]
+  Pos[x=4, y=1, z=2] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate]]
+  Pos[x=5, y=1, z=2] 2rt Source[file=src/rack.rsl, line=13, column=36, start=432, end=435, path=span, reason=delay, chain=[span, span @ src/rack.rsl:13:36, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:13:36, gate @ src/rack.rsl:7:51]]
+autoLoop OK cells=8 costs={REGION=16, ITERATION=1, WIDEN=1, PREPARATION=20, CANDIDATE=1, PLACEMENT=1} obligations=7
+  "latency" "CALLER" "" "UNKNOWN" 9 [{"path":"","name":"i","ordinal":0,"value":{"type":"Int","value":"4"},"source":{"file":"src/rack.rsl","line":19,"column":9,"start":647,"end":800,"path":"","reason":"iteration","chain":[""]}}]
+  "latency" "CALLER" "" "UNKNOWN" 15 [{"path":"","name":"i","ordinal":1,"value":{"type":"Int","value":"3"},"source":{"file":"src/rack.rsl","line":19,"column":9,"start":647,"end":800,"path":"","reason":"iteration","chain":[""]}}]
+  Pos[x=4, y=1, z=2] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate, gate at 3,0,2 yaw 0]]
+  Pos[x=5, y=1, z=2] 2rt Source[file=src/rack.rsl, line=13, column=36, start=432, end=435, path=span, reason=delay, chain=[span, span @ src/rack.rsl:13:36, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:13:36, gate @ src/rack.rsl:7:51, gate at 3,0,2 yaw 0]]
+missing dev.rsl.lang.SyntaxError: src/rack.rsl:17:13: MISSING_ARGUMENT: latency 需要起点、终点和 from、to 两个边沿 cost={}
+rotated OK cells=8 costs={PREPARATION=12, REGION=16} obligations=6
+  "latency" "CALLER" "" "UNKNOWN" 3 []
+  Pos[x=-12, y=1, z=-8] 1rt Source[file=src/rack.rsl, line=6, column=51, start=179, end=182, path=gate, reason=delay, chain=[gate]]
+  Pos[x=-12, y=1, z=-9] 2rt Source[file=src/rack.rsl, line=13, column=36, start=432, end=435, path=span, reason=delay, chain=[span, span @ src/rack.rsl:13:36, width @ src/rack.rsl:14:24, gate.width @ src/rack.rsl:14:11, span @ src/rack.rsl:13:36, gate @ src/rack.rsl:7:51]]
+big dev.rsl.route.WorkBudget$Stop: work limit at write main/9,0,0 (requested 1, available 0) cost={PREPARATION=2, REGION=9}
+sparse dev.rsl.route.WorkBudget$Stop: work limit at select sparse grid  (requested 1000000000, available 9998) cost={PREPARATION=2}
+probe dev.rsl.lang.SyntaxError: src/rack.rsl:5:2: ATTACHED_BINDING: main/0,0,0 已在 src/rack.rsl:4:2 绑定 t，整体替换会使原绑定失效 cost={PREPARATION=4, REGION=2}
+holder OK cells=1 costs={PREPARATION=3, REGION=1} obligations=0

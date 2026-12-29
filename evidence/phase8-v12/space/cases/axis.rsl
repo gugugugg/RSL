@@ -1,0 +1,6 @@
+module verification.rig
+
+structure Rack { anchor one = Pos(7, 0, 0)
+    self[7,0,0] = mc.stone
+}
+machine PulseRack { place Rack() as left at (1,2,3) forward +Y }

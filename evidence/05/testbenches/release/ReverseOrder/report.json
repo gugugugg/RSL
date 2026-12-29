@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "FAIL",
+  "measurementOnly": false,
+  "specId": "spec-ef35ac51-e5ad-3699-8eff-d95810cb04b4",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "candidateId": "candidate-79d8b025-2fdd-4f81-8a9c-f10455a7d8c7",
+  "designId": "design-91c197ef-a1cb-3738-8e80-b88ce4fbf793",
+  "runId": "run-4d0e985e-4a61-4e32-b72f-97f2ae201d6d",
+  "test": "demo.validation.ReverseOrder",
+  "runs": 1,
+  "environment": {
+    "name": "demo.validation.Lab",
+    "mounts": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded"
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": 0,
+          "z": 0,
+          "volume": {
+            "min": {
+              "x": 0,
+              "y": 80,
+              "z": 0
+            },
+            "max": {
+              "x": 7,
+              "y": 81,
+              "z": 3
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": []
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {}
+    }
+  },
+  "assertions": 1,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {
+      "inA": 15,
+      "inB": 15
+    }
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "mode": "instant",
+      "window": 0,
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 91,
+        "column": 9,
+        "start": 2400,
+        "end": 2444,
+        "path": "ReverseOrder",
+        "reason": "timeline",
+        "chain": [
+          "ReverseOrder"
+        ]
+      },
+      "status": "FAIL",
+      "ports": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "trial": "default",
+      "code": "ASSERTION_FAILED",
+      "source": {
+        "file": "src/validation.rsl",
+        "line": 91,
+        "column": 9,
+        "start": 2400,
+        "end": 2444,
+        "path": "ReverseOrder",
+        "reason": "timeline",
+        "chain": [
+          "ReverseOrder"
+        ]
+      },
+      "firstViolationGt": 0,
+      "evaluatedGt": 0,
+      "ports": []
+    }
+  ],
+  "trace": "observations.json",
+  "profileCheck": {
+    "compiled": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "running": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:barrel",
+      "minecraft:overworld",
+      "minecraft:redstone_wire",
+      "minecraft:stone"
+    ],
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": []
+  },
+  "planId": "plan-02aea06f-9f77-31fb-b7be-d7e049f6df18"
+}

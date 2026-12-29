@@ -1,0 +1,575 @@
+{
+  "candidateId": "candidate-dec73e14-fa6c-48fa-9eb1-35bdf0e06a91",
+  "cells": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "east": "none",
+        "power": "0",
+        "north": "none",
+        "south": "none",
+        "west": "none"
+      },
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 13,
+          "column": 20,
+          "start": 302,
+          "end": 318,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "locked": "false",
+        "delay": "2",
+        "facing": "west"
+      },
+      "owner": "left.left.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 50,
+          "start": 368,
+          "end": 371,
+          "path": "left.left.path",
+          "reason": "delay",
+          "chain": [
+            "left.path",
+            "left at 0,0,0 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 20,
+          "start": 338,
+          "end": 372,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 38,
+          "start": 356,
+          "end": 358,
+          "path": "left.left.path",
+          "reason": "output",
+          "chain": [
+            "left.path",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "locked": "false",
+        "delay": "2",
+        "facing": "west"
+      },
+      "owner": "left.left.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/cascade.rsl",
+          "line": 19,
+          "column": 33,
+          "start": 499,
+          "end": 502,
+          "path": "left.left.tail",
+          "reason": "delay",
+          "chain": [
+            "left.tail",
+            "left.tail @ src/cascade.rsl:20:17",
+            "left.path.tail @ src/cascade.rsl:15:50",
+            "left at 0,0,0 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 15,
+          "column": 20,
+          "start": 392,
+          "end": 427,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/cascade.rsl",
+          "line": 15,
+          "column": 38,
+          "start": 410,
+          "end": 412,
+          "path": "left.left.path",
+          "reason": "output",
+          "chain": [
+            "left.path",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "east": "none",
+        "power": "0",
+        "north": "none",
+        "south": "none",
+        "west": "none"
+      },
+      "owner": "left.left.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 447,
+          "end": 463,
+          "path": "left.left.path.bed",
+          "reason": "assign",
+          "chain": [
+            "left.path.bed",
+            "left at 0,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 8,
+          "column": 30,
+          "start": 195,
+          "end": 203,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "east": "none",
+        "power": "0",
+        "north": "none",
+        "south": "none",
+        "west": "none"
+      },
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 13,
+          "column": 20,
+          "start": 302,
+          "end": 318,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "locked": "false",
+        "delay": "2",
+        "facing": "west"
+      },
+      "owner": "right.right.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 50,
+          "start": 368,
+          "end": 371,
+          "path": "right.right.path",
+          "reason": "delay",
+          "chain": [
+            "right.path",
+            "right at 4,0,0 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 20,
+          "start": 338,
+          "end": 372,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/cascade.rsl",
+          "line": 14,
+          "column": 38,
+          "start": 356,
+          "end": 358,
+          "path": "right.right.path",
+          "reason": "output",
+          "chain": [
+            "right.path",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "powered": "false",
+        "locked": "false",
+        "delay": "2",
+        "facing": "west"
+      },
+      "owner": "right.right.path.bed",
+      "sources": {
+        "delay": {
+          "file": "src/cascade.rsl",
+          "line": 19,
+          "column": 33,
+          "start": 499,
+          "end": 502,
+          "path": "right.right.tail",
+          "reason": "delay",
+          "chain": [
+            "right.tail",
+            "right.tail @ src/cascade.rsl:20:17",
+            "right.path.tail @ src/cascade.rsl:15:50",
+            "right at 4,0,0 yaw 0"
+          ]
+        },
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 15,
+          "column": 20,
+          "start": 392,
+          "end": 427,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        },
+        "facing": {
+          "file": "src/cascade.rsl",
+          "line": 15,
+          "column": 38,
+          "start": 410,
+          "end": 412,
+          "path": "right.right.path",
+          "reason": "output",
+          "chain": [
+            "right.path",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    },
+    {
+      "part": "main",
+      "pos": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "block": "minecraft:redstone_wire",
+      "state": {
+        "east": "none",
+        "power": "0",
+        "north": "none",
+        "south": "none",
+        "west": "none"
+      },
+      "owner": "right.right.path.bed",
+      "sources": {
+        "block": {
+          "file": "src/cascade.rsl",
+          "line": 16,
+          "column": 20,
+          "start": 447,
+          "end": 463,
+          "path": "right.right.path.bed",
+          "reason": "assign",
+          "chain": [
+            "right.path.bed",
+            "right at 4,0,0 yaw 0"
+          ]
+        }
+      }
+    }
+  ],
+  "blockEntities": [],
+  "entities": []
+}

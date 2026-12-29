@@ -1,0 +1,65 @@
+{
+  "format": 2,
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "minecraft": "26.4.1",
+  "loader": "fabric",
+  "roots": {
+    "panels": "studio/panels",
+    "std": "rsl/std"
+  },
+  "packages": {
+    "rsl/std": {
+      "id": "rsl/std",
+      "version": "0.1.0",
+      "source": "official",
+      "language": "1.0",
+      "minecraft": "26.4.1",
+      "loader": "fabric",
+      "requires": [],
+      "roots": {},
+      "sourceFiles": [
+        "src/build.rsl",
+        "src/farm.rsl",
+        "src/logic.rsl",
+        "src/logistics.rsl",
+        "src/portal.rsl",
+        "src/prelude.rsl",
+        "src/routing.rsl",
+        "src/sorting.rsl",
+        "src/timing.rsl"
+      ]
+    },
+    "studio/panels": {
+      "id": "studio/panels",
+      "version": "1",
+      "source": "project",
+      "language": "1.0",
+      "minecraft": "26.4.1",
+      "loader": "fabric",
+      "requires": [
+        "metal/tile"
+      ],
+      "roots": {
+        "tile": "metal/tile"
+      },
+      "sourceFiles": [
+        "src/part.rsl"
+      ]
+    },
+    "metal/tile": {
+      "id": "metal/tile",
+      "version": "1",
+      "source": "project",
+      "language": "1.0",
+      "minecraft": "26.4.1",
+      "loader": "fabric",
+      "requires": [],
+      "roots": {},
+      "sourceFiles": [
+        "src/part.rsl",
+        "src/spare.rsl"
+      ]
+    }
+  }
+}

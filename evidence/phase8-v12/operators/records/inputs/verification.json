@@ -1,0 +1,259 @@
+{
+  "status": "PASS",
+  "cases": {
+    "Feedback": [
+      {
+        "specId": "spec-3fa333a9-7c98-310e-af52-d7f461e304bc",
+        "runId": "run-a93ee748-8283-4186-8c5b-a0989960d2e2",
+        "candidateId": "candidate-c349ceed-596c-4c7d-9025-d31e20dcfebd",
+        "feedback": [
+          {
+            "stage": "timeline",
+            "check": 0,
+            "group": 0,
+            "fromGt": 1,
+            "eventStartGt": 1,
+            "cursorSeq": 3,
+            "deadlineGt": 9,
+            "gt": 3,
+            "outcome": "MATCH"
+          }
+        ],
+        "driveGt": 4,
+        "advancedGt": 9,
+        "reservedGt": 15
+      },
+      {
+        "specId": "spec-3fa333a9-7c98-310e-af52-d7f461e304bc",
+        "runId": "run-e5a17ac5-da0b-4193-ad91-b6f49c396d77",
+        "candidateId": "candidate-a0695e75-efa7-47d3-8a56-a2f7bae06187",
+        "feedback": [
+          {
+            "stage": "timeline",
+            "check": 0,
+            "group": 0,
+            "fromGt": 1,
+            "eventStartGt": 1,
+            "cursorSeq": 3,
+            "deadlineGt": 9,
+            "gt": 5,
+            "outcome": "MATCH"
+          }
+        ],
+        "driveGt": 6,
+        "advancedGt": 11,
+        "reservedGt": 15
+      }
+    ],
+    "Fixed": [
+      {
+        "specId": "spec-c0101463-345d-3c49-b43b-b15bfdb3493d",
+        "runId": "run-11fcc687-3d18-4bde-b695-68615e80ca3e",
+        "candidateId": "candidate-2f8f620b-207d-41ce-9676-166dbec32151",
+        "feedback": [],
+        "driveGt": 4,
+        "advancedGt": 9,
+        "reservedGt": 9
+      },
+      {
+        "specId": "spec-c0101463-345d-3c49-b43b-b15bfdb3493d",
+        "runId": "run-c0b3fbcf-e09b-4229-9de4-20b798672ca4",
+        "candidateId": "candidate-02a6ff08-2548-4ebb-80be-69a7d995af39",
+        "feedback": [],
+        "driveGt": 4,
+        "advancedGt": 9,
+        "reservedGt": 9
+      }
+    ],
+    "sameTick": [
+      {
+        "order": 1,
+        "gt": 0,
+        "nativeTime": 6081,
+        "phase": "action",
+        "stage": "timeline",
+        "requestedPort": "start",
+        "port": "start",
+        "requested": 15,
+        "driverWorld": {
+          "x": 6,
+          "y": 82,
+          "z": 10
+        },
+        "contactWorld": {
+          "x": 7,
+          "y": 82,
+          "z": 10
+        },
+        "status": "APPLIED",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "actionSeq": 1,
+        "source": {
+          "file": "src/station.rsl",
+          "line": 78,
+          "column": 9,
+          "start": 1814,
+          "end": 1836,
+          "path": "SwitchTwice",
+          "reason": "timeline",
+          "chain": [
+            "SwitchTwice"
+          ]
+        },
+        "driver": 15,
+        "contact": 15,
+        "requestSeq": 1,
+        "effectiveGt": 0,
+        "effectiveNativeTime": 6081
+      },
+      {
+        "order": 2,
+        "gt": 0,
+        "nativeTime": 6081,
+        "phase": "action",
+        "stage": "timeline",
+        "requestedPort": "start",
+        "port": "start",
+        "requested": 0,
+        "driverWorld": {
+          "x": 6,
+          "y": 82,
+          "z": 10
+        },
+        "contactWorld": {
+          "x": 7,
+          "y": 82,
+          "z": 10
+        },
+        "status": "APPLIED",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "actionSeq": 2,
+        "source": {
+          "file": "src/station.rsl",
+          "line": 79,
+          "column": 9,
+          "start": 1845,
+          "end": 1868,
+          "path": "SwitchTwice",
+          "reason": "timeline",
+          "chain": [
+            "SwitchTwice"
+          ]
+        },
+        "driver": 0,
+        "contact": 0,
+        "requestSeq": 3,
+        "effectiveGt": 0,
+        "effectiveNativeTime": 6081
+      }
+    ]
+  },
+  "inventory": {
+    "status": "PASS",
+    "specId": "spec-3ac67dd2-29e8-34bb-a5f2-edc48c35c7a7",
+    "candidateId": "candidate-0c8a0917-2723-4227-841b-6731c8eaa396",
+    "runId": "run-04528e63-0841-4ee3-9620-cb903a500524",
+    "checks": [
+      {
+        "trial": "default",
+        "gt": 0,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/room.rsl",
+          "line": 27,
+          "column": 9,
+          "start": 694,
+          "end": 736,
+          "path": "Count",
+          "reason": "timeline",
+          "chain": [
+            "Count"
+          ]
+        },
+        "evaluatedGt": 0,
+        "mode": "instant",
+        "ports": [],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "trial": "default",
+        "gt": 0,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/room.rsl",
+          "line": 28,
+          "column": 9,
+          "start": 746,
+          "end": 789,
+          "path": "Count",
+          "reason": "timeline",
+          "chain": [
+            "Count"
+          ]
+        },
+        "evaluatedGt": 0,
+        "mode": "instant",
+        "ports": [],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "trial": "default",
+        "gt": 1,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/room.rsl",
+          "line": 31,
+          "column": 9,
+          "start": 879,
+          "end": 930,
+          "path": "Count",
+          "reason": "timeline",
+          "chain": [
+            "Count"
+          ]
+        },
+        "evaluatedGt": 1,
+        "mode": "instant",
+        "ports": [],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "trial": "default",
+        "gt": 1,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/room.rsl",
+          "line": 32,
+          "column": 9,
+          "start": 940,
+          "end": 984,
+          "path": "Count",
+          "reason": "timeline",
+          "chain": [
+            "Count"
+          ]
+        },
+        "evaluatedGt": 1,
+        "mode": "instant",
+        "ports": [],
+        "status": "PASS",
+        "window": 0
+      }
+    ]
+  },
+  "rejected": {
+    "mount": "FIXED_MOUNT",
+    "reject-bin": "FIXED_HOLDER",
+    "reject-marker": "FIXED_ANCHOR",
+    "reject-span": "FIXED_AREA"
+  }
+}

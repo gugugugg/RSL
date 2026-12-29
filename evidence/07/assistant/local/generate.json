@@ -1,0 +1,102 @@
+{
+  "candidates": [
+    {
+      "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+      "status": "FAIL",
+      "blueprint": "candidates/candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639/candidate.rsbp",
+      "designId": "design-9569518d-b872-3711-b258-56d7a3b58963",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "runId": "run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb",
+      "report": "runs/run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb/report.json",
+      "spec": "candidates/candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639/scenario.json"
+    }
+  ],
+  "changes": [],
+  "diagnostics": [
+    {
+      "trial": "default",
+      "code": "TIMING_LATE",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "delay",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:20:17",
+          "b.path.tail @ src/twin.rsl:15:50"
+        ]
+      },
+      "firstViolationGt": 8,
+      "evaluatedGt": 12,
+      "ports": [
+        "outB"
+      ],
+      "port": "outB",
+      "expectedGt": 8,
+      "observedGt": 10,
+      "probeWorld": {
+        "x": 3,
+        "y": 81,
+        "z": 2
+      },
+      "upstreamWorld": {
+        "x": 2,
+        "y": 81,
+        "z": 2
+      },
+      "upstream": "b.path.bed",
+      "event": 15
+    }
+  ],
+  "components": [
+    "std.timing.Lane"
+  ],
+  "target": "demo.twin.TwinDelay",
+  "actions": [
+    "search",
+    "generate",
+    "locate",
+    "repair",
+    "preview"
+  ],
+  "editableParameters": [
+    "b.tail"
+  ],
+  "status": "FAIL",
+  "work": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0,
+      "modelUnits": 0
+    },
+    "used": 25,
+    "counts": {
+      "ITERATION": 1,
+      "SIMULATION": 24,
+      "EXPANSION": 1,
+      "CANDIDATE": 1
+    },
+    "action": "advance world",
+    "cancelled": false
+  },
+  "test": "Timing",
+  "previewCandidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+  "attempts": [
+    {
+      "stage": "initial",
+      "runId": "run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb",
+      "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+      "candidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+      "status": "FAIL",
+      "report": "runs/run-3bfc9d4e-530d-41ec-9e53-d36f519a3fcb/report.json"
+    }
+  ]
+}

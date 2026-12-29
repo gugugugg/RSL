@@ -1,0 +1,30 @@
+{
+  "generation": "module field.delay\n@defs@\nmachine PulseRack {\n\n    self[(@expr@) ? 1 : 2, 0, 0] = mc.stone\n}\n",
+  "trial": "module field.delay\n\ncomponent Spur(width: Duration) {\n    self[0..=3, 0, 0] = mc.stone\n    self[0, 1, 0] = mc.redstone_wire\n    self[1, 1, 0] = repeater(output = +X, delay = 1rt)\n    self[2, 1, 0] = repeater(output = +X, delay = width)\n    self[3, 1, 0] = mc.redstone_wire\n    input touch: Signal<Bool> at self[0, 1, 0] face -X\n    output tip: Signal<Bool> at self[3, 1, 0] face +X\n}\n\nmachine PulseRack(span: Duration = 2rt) {\n    place Spur(width = span) as gate at (3, 0, 2)\n    expose gate.touch as start\n    expose gate.tip as arrival\n}\n\nenvironment Court {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(32, 74, 96)\n}\n\n@defs@\ntestbench Arrival for PulseRack() in Court() {\n    setup {\n        drive dut.start = false\n        wait 12gt\n    }\n    timeline {\n        drive dut.start = false\n        wait 2gt\n        expect @expr@\n    }\n}\n",
+  "declarations": {
+    "common": "enum Mark { _, B }\nrecord Pair<T> { left: T\nright: T }\nfn first(xs: Array<Int,2>) -> Int { return xs.length }\nfn eqcount(a: Int) -> Bool { var n = 0\nfor i in 2147483648..=2147483650 { n = n + 1 }\nreturn n == a }\nfn eqhalf(a: Int) -> Bool { var n = 0\nfor i in 0gt..=1gt step 0.5gt { n = n + 1 }\nreturn n == a }\nfn pass(b: Bool) -> Bool { return b }\nfn measure(m: Mark) -> Bool { return match m { _ => false, B => true } }\nfn clean(x: Int) -> Bool { return match tryAs<Int8>(x) { Ok(y) => true, Err(e) => false } }\n",
+    "arraymutation": "fn bump(a: Array<Int,2>) -> Int { var copy = a\ncopy[0] = copy[0]+1\nreturn copy[0] }",
+    "recordmutation": "enum Mark { _, B }\nrecord Pair<T> { left: T\nright: T }\nfn first(xs: Array<Int,2>) -> Int { return xs.length }\nfn eqcount(a: Int) -> Bool { var n = 0\nfor i in 2147483648..=2147483650 { n = n + 1 }\nreturn n == a }\nfn eqhalf(a: Int) -> Bool { var n = 0\nfor i in 0gt..=1gt step 0.5gt { n = n + 1 }\nreturn n == a }\nfn pass(b: Bool) -> Bool { return b }\nfn measure(m: Mark) -> Bool { return match m { _ => false, B => true } }\nfn clean(x: Int) -> Bool { return match tryAs<Int8>(x) { Ok(y) => true, Err(e) => false } }\n\nfn bump(a: Pair<Int>) -> Int { var copy = a\ncopy.left = copy.left+1\nreturn copy.left }"
+  },
+  "cases": {
+    "v0": "match tryAs<Int>(\"no\") { Ok(x) => false, Err(e) => true }",
+    "v1": "match tryAs<Int>(Some(3)) { Ok(x) => false, Err(e) => true }",
+    "v2": "match tryAs<Int>(Mark.B) { Ok(x) => false, Err(e) => true }",
+    "v3": "measure(Mark.B)",
+    "v4": "first([1,2]) == 2",
+    "v5": "[1,2,3].length == 3",
+    "v6": "\"abc\".length == 3",
+    "v7": "len([1,2,3]) == 3",
+    "v8": "Pair<Int>(3,4).right == 4",
+    "v9": "Pos(1,2,3).x == 1",
+    "v10": "eqcount(3)",
+    "v11": "eqhalf(3)",
+    "v12": "pass(true)",
+    "v13": "clean(1) && !clean(130)",
+    "v14": "true || pass(10 div 0 == 1)",
+    "v15": "match tryAs<Int8>(3) { Ok(n) => n==3, Err(e) => false }",
+    "v16": "(1gt/3)*3 == 1gt",
+    "arraymutation": "bump([2,4]) == 3",
+    "recordmutation": "bump(Pair<Int>(2,4)) == 3"
+  }
+}

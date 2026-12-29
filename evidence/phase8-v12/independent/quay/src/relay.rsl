@@ -1,0 +1,30 @@
+module port.hardware
+
+structure Pier {
+    size = Size(1, 2, 6)
+    self[0, 0, 0..<6] = mc.stone
+}
+
+redstone Sounder(coils: Array<Duration,2>, fine: Duration) {
+    place Pier() as deck at (0, 0, 0)
+    for i in 0..<2 {
+        deck[0, 1, i * 2] = mc.redstone_wire
+        deck[0, 1, i * 2 + 1] = repeater(output = +Z, delay = coils[i])
+    }
+    deck[0, 1, 4] = repeater(output = +Z, delay = fine)
+    deck[0, 1, 5] = mc.redstone_wire
+}
+
+pub component Beacon(coarse: Array<Duration,2>, trim: Duration) {
+    place Sounder(coarse, trim) as horn at (0, 0, 0)
+    input summon: Signal<Bool> at horn[0, 1, 0] face -Z
+    output heard: Signal<Bool> at horn[0, 1, 5] face +Z
+}
+
+pub structure Tickets {
+    self[0, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.chest
+    inventory self[0, 1, 0] {
+        slot[4] = stack(mc.paper, 9)
+    }
+}

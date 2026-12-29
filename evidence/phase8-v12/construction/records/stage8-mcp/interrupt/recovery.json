@@ -1,0 +1,456 @@
+{
+  "role": "INTERRUPT",
+  "pid": 59600,
+  "cases": [
+    {
+      "deployment": "98336dcd-ca0c-4df6-982a-3229f49cde8e",
+      "competitor": "ef58bf50-1ed2-465c-a5e3-23e96d1a9264",
+      "step": {
+        "index": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 111,
+          "y": 120,
+          "z": 97
+        },
+        "block": "minecraft:stone",
+        "state": {},
+        "item": "minecraft:stone",
+        "cost": 1,
+        "owner": "platform",
+        "data": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "source": {
+            "file": "platform.rsl",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 1,
+            "path": "platform",
+            "reason": "fixture",
+            "chain": []
+          }
+        }
+      },
+      "intent": {
+        "placementId": "98336dcd-ca0c-4df6-982a-3229f49cde8e",
+        "planRevision": 2,
+        "step": 1,
+        "actor": "00000000-0000-23d4-0000-000000000010",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@111,120,97",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        }
+      },
+      "world": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "stock": {
+        "slot": 0,
+        "supply": true,
+        "take": 1,
+        "stack": {},
+        "hand": 0,
+        "held": {}
+      },
+      "state": "DEBITED_ONLY"
+    },
+    {
+      "deployment": "f64e0607-98cd-43cb-8496-78f9148db90f",
+      "competitor": "205a0393-945a-4196-9d86-df16efb3115c",
+      "step": {
+        "index": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 111,
+          "y": 120,
+          "z": 100
+        },
+        "block": "minecraft:stone",
+        "state": {},
+        "item": "minecraft:stone",
+        "cost": 1,
+        "owner": "platform",
+        "data": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "source": {
+            "file": "platform.rsl",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 1,
+            "path": "platform",
+            "reason": "fixture",
+            "chain": []
+          }
+        }
+      },
+      "intent": {
+        "placementId": "f64e0607-98cd-43cb-8496-78f9148db90f",
+        "planRevision": 2,
+        "step": 1,
+        "actor": "00000000-0000-23d4-0000-000000000010",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@111,120,100",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        }
+      },
+      "world": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "stock": {
+        "slot": 0,
+        "supply": true,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {}
+      },
+      "state": "PLACED_ONLY"
+    },
+    {
+      "deployment": "d78982ba-172c-4d5d-8d4b-db0858b22473",
+      "competitor": "7f8b95d4-e756-4002-a744-160ede3ca980",
+      "step": {
+        "index": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 111,
+          "y": 120,
+          "z": 103
+        },
+        "block": "minecraft:stone",
+        "state": {},
+        "item": "minecraft:stone",
+        "cost": 1,
+        "owner": "platform",
+        "data": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "source": {
+            "file": "platform.rsl",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 1,
+            "path": "platform",
+            "reason": "fixture",
+            "chain": []
+          }
+        }
+      },
+      "intent": {
+        "placementId": "d78982ba-172c-4d5d-8d4b-db0858b22473",
+        "planRevision": 2,
+        "step": 1,
+        "actor": "00000000-0000-23d4-0000-000000000010",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@111,120,103",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        }
+      },
+      "world": {
+        "id": "minecraft:gold_block",
+        "state": {}
+      },
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "stock": {
+        "slot": 0,
+        "supply": true,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {}
+      },
+      "state": "CONFLICT"
+    },
+    {
+      "deployment": "379b3508-9c32-4a9c-96f7-89722e800825",
+      "competitor": "ad7c4821-0d45-4a23-98bb-dd9725daa9fb",
+      "step": {
+        "index": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 111,
+          "y": 120,
+          "z": 106
+        },
+        "block": "minecraft:stone",
+        "state": {},
+        "item": "minecraft:stone",
+        "cost": 1,
+        "owner": "platform",
+        "data": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "source": {
+            "file": "platform.rsl",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 1,
+            "path": "platform",
+            "reason": "fixture",
+            "chain": []
+          }
+        }
+      },
+      "intent": {
+        "placementId": "379b3508-9c32-4a9c-96f7-89722e800825",
+        "planRevision": 2,
+        "step": 1,
+        "actor": "00000000-0000-23d4-0000-000000000010",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@111,120,106",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        }
+      },
+      "world": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "stock": {
+        "slot": 0,
+        "supply": true,
+        "take": 1,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 1
+        },
+        "hand": 0,
+        "held": {}
+      },
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "deployment": "71a18525-4944-42e8-9a67-13406fc0c8f7",
+      "competitor": "74dce8cf-d742-40e1-9815-d1fdeaf89411",
+      "step": {
+        "index": 1,
+        "kind": "BLOCK",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 111,
+          "y": 120,
+          "z": 109
+        },
+        "block": "minecraft:stone",
+        "state": {},
+        "item": "minecraft:stone",
+        "cost": 1,
+        "owner": "platform",
+        "data": {
+          "local": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "source": {
+            "file": "platform.rsl",
+            "line": 1,
+            "column": 1,
+            "start": 0,
+            "end": 1,
+            "path": "platform",
+            "reason": "fixture",
+            "chain": []
+          }
+        }
+      },
+      "intent": {
+        "placementId": "71a18525-4944-42e8-9a67-13406fc0c8f7",
+        "planRevision": 2,
+        "step": 1,
+        "actor": "00000000-0000-23d4-0000-000000000010",
+        "mode": "survival",
+        "action": "APPLY",
+        "location": "minecraft:overworld@111,120,109",
+        "before": {
+          "id": "minecraft:air",
+          "state": {}
+        },
+        "expected": {
+          "id": "minecraft:stone",
+          "state": {}
+        },
+        "inventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {
+            "id": "minecraft:stone",
+            "count": 1
+          },
+          "hand": 0,
+          "held": {}
+        },
+        "expectedInventory": {
+          "slot": 0,
+          "supply": true,
+          "take": 1,
+          "stack": {},
+          "hand": 0,
+          "held": {}
+        }
+      },
+      "world": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "targetChunk": 6,
+      "supplyChunk": 7,
+      "stock": {
+        "slot": 0,
+        "supply": true,
+        "take": 1,
+        "stack": {},
+        "hand": 0,
+        "held": {}
+      },
+      "state": "COMPLETE"
+    }
+  ],
+  "connections": 0
+}

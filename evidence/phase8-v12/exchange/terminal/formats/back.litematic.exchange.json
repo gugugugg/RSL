@@ -1,0 +1,181 @@
+{
+  "format": "litematic",
+  "dataVersion": 5141,
+  "losses": [
+    {
+      "kind": "DESIGN_METADATA",
+      "part": "*",
+      "detail": [
+        "exchange",
+        "language",
+        "semanticRevision",
+        "compiler",
+        "compilerBuild",
+        "targetRules"
+      ]
+    },
+    {
+      "kind": "DIMENSION_AND_ANCHOR",
+      "part": "north.pier",
+      "detail": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": -22,
+          "y": -12,
+          "z": 4
+        },
+        "localMin": {
+          "x": -30,
+          "y": -12,
+          "z": 3
+        },
+        "file": "back.litematic"
+      }
+    },
+    {
+      "kind": "SOURCE_MAP",
+      "part": "north.pier",
+      "detail": 36
+    },
+    {
+      "kind": "DIMENSION_AND_ANCHOR",
+      "part": "east.pier",
+      "detail": {
+        "dimension": "minecraft:the_nether",
+        "anchor": {
+          "x": -7,
+          "y": -6,
+          "z": -8
+        },
+        "localMin": {
+          "x": -7,
+          "y": -7,
+          "z": -8
+        },
+        "file": "back.litematic"
+      }
+    },
+    {
+      "kind": "SOURCE_MAP",
+      "part": "east.pier",
+      "detail": 36
+    }
+  ],
+  "regions": [
+    {
+      "part": "north.pier",
+      "region": "north.pier",
+      "offset": {
+        "x": -30,
+        "y": -12,
+        "z": 3
+      },
+      "size": {
+        "x": 9,
+        "y": 2,
+        "z": 2
+      },
+      "signedSize": {
+        "x": -9,
+        "y": 2,
+        "z": -2
+      },
+      "blocks": 36,
+      "entities": 1,
+      "carrier": false,
+      "file": "back.litematic"
+    },
+    {
+      "part": "east.pier",
+      "region": "east.pier",
+      "offset": {
+        "x": -7,
+        "y": -7,
+        "z": -8
+      },
+      "size": {
+        "x": 9,
+        "y": 2,
+        "z": 2
+      },
+      "signedSize": {
+        "x": 9,
+        "y": -2,
+        "z": 2
+      },
+      "blocks": 36,
+      "entities": 1,
+      "carrier": false,
+      "file": "back.litematic"
+    }
+  ],
+  "candidateId": "import-cb027f13-a2c0-4f5c-a0bf-1c7a57df0ad5",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "exchangeVersion": 2,
+  "parts": [
+    {
+      "id": "north.pier",
+      "dimension": "minecraft:the_nether",
+      "anchor": {
+        "x": -22,
+        "y": -12,
+        "z": 4
+      },
+      "min": {
+        "x": -30,
+        "y": -12,
+        "z": 3
+      },
+      "max": {
+        "x": -22,
+        "y": -11,
+        "z": 4
+      },
+      "runMin": {
+        "x": -30,
+        "y": -12,
+        "z": 3
+      },
+      "runMax": {
+        "x": -22,
+        "y": -11,
+        "z": 4
+      }
+    },
+    {
+      "id": "east.pier",
+      "dimension": "minecraft:the_nether",
+      "anchor": {
+        "x": -7,
+        "y": -6,
+        "z": -8
+      },
+      "min": {
+        "x": -7,
+        "y": -7,
+        "z": -8
+      },
+      "max": {
+        "x": 1,
+        "y": -6,
+        "z": -7
+      },
+      "runMin": {
+        "x": -7,
+        "y": -7,
+        "z": -8
+      },
+      "runMax": {
+        "x": 1,
+        "y": -6,
+        "z": -7
+      }
+    }
+  ],
+  "name": "Two independent piers",
+  "formatVersion": 7,
+  "subVersion": 1,
+  "files": [
+    "back.litematic"
+  ]
+}

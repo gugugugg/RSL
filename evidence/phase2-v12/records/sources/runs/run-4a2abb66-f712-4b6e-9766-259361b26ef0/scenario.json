@@ -1,0 +1,450 @@
+{
+  "specId": "spec-420c826d-1997-31e4-9c36-e04933619559",
+  "name": "field.delay.OnTime",
+  "target": "field.delay.LampChain",
+  "environment": "field.delay.Court",
+  "mounts": {
+    "main": {
+      "x": 32,
+      "y": 74,
+      "z": 96
+    }
+  },
+  "conditions": {
+    "world": {
+      "kind": "empty",
+      "args": [
+        "minecraft:overworld"
+      ]
+    },
+    "chunks": "loaded"
+  },
+  "trials": [
+    {
+      "id": "default",
+      "warmup": 12,
+      "duration": 12,
+      "actions": [
+        {
+          "gt": -12,
+          "kind": "drive",
+          "port": "start",
+          "data": {
+            "payload": "Bool",
+            "value": 0
+          },
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 28,
+            "column": 9,
+            "start": 776,
+            "end": 799,
+            "path": "OnTime",
+            "reason": "setup",
+            "chain": [
+              "OnTime"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "drive",
+          "port": "start",
+          "data": {
+            "payload": "Bool",
+            "value": 15
+          },
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 32,
+            "column": 9,
+            "start": 847,
+            "end": 869,
+            "path": "OnTime",
+            "reason": "timeline",
+            "chain": [
+              "OnTime"
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "gt": 12,
+          "mode": "instant",
+          "window": 0,
+          "expression": {
+            "op": "==",
+            "left": {
+              "op": "firstRise",
+              "phase": "pre",
+              "port": "arrival"
+            },
+            "right": {
+              "op": "const",
+              "value": {
+                "type": "Duration",
+                "value": "8",
+                "denominator": "1"
+              }
+            }
+          },
+          "source": {
+            "file": "src/rack.rsl",
+            "line": 34,
+            "column": 9,
+            "start": 896,
+            "end": 945,
+            "path": "OnTime",
+            "reason": "timeline",
+            "chain": [
+              "OnTime"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.2",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.2-stage2",
+    "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {\n    \"std\": \"rsl/std\"\n  },\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"loader\": \"fabric\",\n      \"requires\": [],\n      \"roots\": {},\n      \"sourceFiles\": [\n        \"src/build.rsl\",\n        \"src/farm.rsl\",\n        \"src/logic.rsl\",\n        \"src/logistics.rsl\",\n        \"src/portal.rsl\",\n        \"src/prelude.rsl\",\n        \"src/routing.rsl\",\n        \"src/sorting.rsl\",\n        \"src/timing.rsl\"\n      ]\n    }\n  }\n}\n",
+    "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+    "minecraft": "26.4.1",
+    "loader": "0.20.1",
+    "testParameters": {},
+    "testOrigins": {},
+    "testParameterDeclarations": {},
+    "field.delay.Court": "environment Court {\n    world = empty(mc.overworld)\n    chunks = loaded\n    mount = Pos(32, 74, 96)\n}",
+    "environmentParameters": {},
+    "environmentOrigins": {},
+    "environmentParameterDeclarations": {},
+    "environmentTypeArguments": [],
+    "field.delay.OnTime": "testbench OnTime for LampChain(lastDelay = 3rt) in Court() {\n    setup {\n        drive dut.start = false\n        wait 12gt\n    }\n    timeline {\n        drive dut.start = true\n        wait 12gt\n        expect firstRise(dut.arrival, phase = pre) == 8gt\n    }\n}",
+    "requiredDefinitions": [
+      "field.delay.Court",
+      "field.delay.OnTime"
+    ],
+    "fixedParameters": {
+      "lastDelay": {
+        "type": "Duration",
+        "value": "6",
+        "denominator": "1"
+      }
+    },
+    "fixedTypeArguments": [],
+    "portTypes": [
+      {
+        "name": "start",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false
+      },
+      {
+        "name": "arrival",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false
+      }
+    ],
+    "interface": [
+      "start/Signal<Bool>/input",
+      "arrival/Signal<Bool>/output"
+    ],
+    "inputPolicy": {
+      "version": 1,
+      "timebase": "T0",
+      "unit": "gt",
+      "sampling": "pre,actions,post,tick",
+      "waitPhase": "post",
+      "resume": "nextOpenAction",
+      "trials": {
+        "default": {
+          "mode": "fixed",
+          "stateWaitChecks": []
+        }
+      }
+    },
+    "contractFormat": 2,
+    "fixedMounts": {
+      "main": {
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "originalContacts": {
+      "start": {
+        "part": "main",
+        "pos": {
+          "x": -7,
+          "y": 1,
+          "z": 5
+        },
+        "face": "-X"
+      },
+      "arrival": {
+        "part": "main",
+        "pos": {
+          "x": -3,
+          "y": 1,
+          "z": 5
+        },
+        "face": "+X"
+      }
+    },
+    "obligations": [
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 10,
+          "column": 5,
+          "start": 315,
+          "end": 365,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "input touch: Signal<Bool> at self[0, 1, 0] face -X",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "UNKNOWN",
+        "instance": "gate",
+        "definition": "field.delay.Strip",
+        "id": "acceptance/requirement-1771293e-dfbe-306e-b2b5-6900ff518eed",
+        "name": "gate.touch",
+        "port": "touch",
+        "contactFixed": true,
+        "owner": "gate",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "face": "-X",
+        "originalScope": "PUBLIC",
+        "originId": "requirement-1771293e-dfbe-306e-b2b5-6900ff518eed",
+        "originalStatus": "PASS"
+      },
+      {
+        "path": "gate",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 11,
+          "column": 5,
+          "start": 370,
+          "end": 419,
+          "path": "gate",
+          "reason": "port",
+          "chain": [
+            "gate"
+          ]
+        },
+        "indices": [],
+        "text": "output tip: Signal<Bool> at self[4, 1, 0] face +X",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "UNKNOWN",
+        "instance": "gate",
+        "definition": "field.delay.Strip",
+        "id": "acceptance/requirement-ac2ca6c5-2a04-3df9-9223-613e22328fc7",
+        "name": "gate.tip",
+        "port": "tip",
+        "contactFixed": true,
+        "owner": "gate",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "originalScope": "PUBLIC",
+        "originId": "requirement-ac2ca6c5-2a04-3df9-9223-613e22328fc7",
+        "originalStatus": "PASS"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 15,
+          "column": 5,
+          "start": 474,
+          "end": 526,
+          "path": "",
+          "reason": "placement",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "place Strip(width = lastDelay) as gate at (-7, 0, 5)",
+        "policy": "strict",
+        "captures": {},
+        "scope": "ACCEPTANCE",
+        "operation": "placement",
+        "rule": "LAYOUT",
+        "status": "UNKNOWN",
+        "instance": "field.delay.LampChain",
+        "definition": "field.delay.LampChain",
+        "id": "acceptance/requirement-201d58e5-79f3-371e-ae12-53c3cc657414",
+        "target": "gate",
+        "mode": "fixed",
+        "readonly": false,
+        "orientation": {
+          "rotate": 0,
+          "readonly": false
+        },
+        "arrangement": {
+          "pin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "offset": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          },
+          "deferred": false
+        },
+        "transform": {
+          "xAxis": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "yAxis": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "zAxis": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "offset": {
+            "x": -7,
+            "y": 0,
+            "z": 5
+          }
+        },
+        "originalScope": "CALLER",
+        "originId": "requirement-201d58e5-79f3-371e-ae12-53c3cc657414",
+        "originalStatus": "PASS"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 16,
+          "column": 5,
+          "start": 531,
+          "end": 557,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.touch as start",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "scope": "ACCEPTANCE",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "UNKNOWN",
+        "instance": "field.delay.LampChain",
+        "definition": "field.delay.LampChain",
+        "id": "acceptance/requirement-571d801a-dbb7-3f14-9167-2fd12bdb441f",
+        "name": "start",
+        "port": "start",
+        "contactFixed": false,
+        "target": "gate.touch",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "originalScope": "PUBLIC",
+        "originId": "requirement-571d801a-dbb7-3f14-9167-2fd12bdb441f",
+        "originalStatus": "PASS"
+      },
+      {
+        "path": "",
+        "part": "main",
+        "source": {
+          "file": "src/rack.rsl",
+          "line": 17,
+          "column": 5,
+          "start": 562,
+          "end": 588,
+          "path": "",
+          "reason": "port",
+          "chain": [
+            ""
+          ]
+        },
+        "indices": [],
+        "text": "expose gate.tip as arrival",
+        "policy": "strict",
+        "captures": {
+          "gate": {
+            "type": "Instance",
+            "readonly": false,
+            "path": "gate"
+          }
+        },
+        "scope": "ACCEPTANCE",
+        "operation": "port",
+        "rule": "STATIC",
+        "status": "UNKNOWN",
+        "instance": "field.delay.LampChain",
+        "definition": "field.delay.LampChain",
+        "id": "acceptance/requirement-773eb3bf-2876-33d3-a127-c35c8529638c",
+        "name": "arrival",
+        "port": "arrival",
+        "contactFixed": false,
+        "target": "gate.tip",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "readonly": false,
+        "originalScope": "PUBLIC",
+        "originId": "requirement-773eb3bf-2876-33d3-a127-c35c8529638c",
+        "originalStatus": "PASS"
+      }
+    ],
+    "fixedHolders": []
+  }
+}

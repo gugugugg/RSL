@@ -1,0 +1,288 @@
+{
+  "status": "PASS",
+  "runId": "run-b1e94975-8249-46a2-8028-7044ef4400dc",
+  "candidateId": "candidate-f72a45eb-7004-4f3c-b593-2f693172cc1f",
+  "specId": "spec-b1a78077-6fc1-3bd6-9bd0-fb53bd7005b7",
+  "window": {
+    "start": 3,
+    "end": 17
+  },
+  "network": "connect[left.dst]",
+  "cells": 26,
+  "endpoints": [
+    "left.dst",
+    "right.src"
+  ],
+  "intersection": [
+    {
+      "x": 5,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 0
+    }
+  ],
+  "pages": {
+    "cross": {
+      "total": 5,
+      "offsets": [
+        0,
+        2,
+        4
+      ],
+      "events": []
+    },
+    "both": {
+      "total": 30,
+      "offsets": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27
+      ],
+      "events": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "segment": {
+      "total": 30,
+      "offsets": [
+        0,
+        7,
+        14,
+        21,
+        28
+      ],
+      "events": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "events": {
+      "total": 5,
+      "offsets": [
+        0,
+        2,
+        4
+      ],
+      "events": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "source": {
+      "total": 2,
+      "offsets": [
+        0,
+        1
+      ],
+      "events": [
+        15,
+        16
+      ]
+    }
+  },
+  "point": {
+    "x": 6,
+    "y": 1,
+    "z": 0
+  },
+  "event": {
+    "seq": 11,
+    "gt": 8,
+    "phase": "tick",
+    "stage": "timeline",
+    "kind": "power",
+    "dimension": "minecraft:overworld",
+    "nativeTime": 4230,
+    "actionSeq": 0,
+    "world": {
+      "x": 6,
+      "y": 81,
+      "z": 0
+    },
+    "part": "main",
+    "block": "minecraft:redstone_wire",
+    "before": 0,
+    "after": 12,
+    "beforeValues": {
+      "left.src": 15,
+      "left.dst": 15,
+      "right.src": 0,
+      "right.dst": 0,
+      "src": 15,
+      "dst": 0
+    },
+    "afterValues": {
+      "left.src": 15,
+      "left.dst": 15,
+      "right.src": 0,
+      "right.dst": 0,
+      "src": 15,
+      "dst": 0
+    }
+  },
+  "source": {
+    "file": "src/cascade.rsl",
+    "line": 28,
+    "column": 5,
+    "start": 797,
+    "end": 831,
+    "path": "",
+    "reason": "automatic dust",
+    "chain": [
+      "",
+      "connect left.dst -> right.src",
+      "layout 6,1,0"
+    ]
+  },
+  "upstream": {
+    "file": "src/cascade.rsl",
+    "line": 19,
+    "column": 33,
+    "start": 517,
+    "end": 520,
+    "path": "left.tail",
+    "reason": "delay",
+    "chain": [
+      "left.tail",
+      "left.tail @ src/cascade.rsl:19:33",
+      "left.tail @ src/cascade.rsl:20:17",
+      "left.path.tail @ src/cascade.rsl:20:11",
+      "left.tail @ src/cascade.rsl:19:33",
+      "left.path @ src/cascade.rsl:15:50",
+      "left at 0,0,0 up +Y forward +Z"
+    ]
+  },
+  "path": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    null
+  ],
+  "receiverEvents": [
+    {
+      "seq": 15,
+      "gt": 12,
+      "phase": "tick",
+      "stage": "timeline",
+      "kind": "dispatch",
+      "dimension": "minecraft:overworld",
+      "nativeTime": 4234,
+      "actionSeq": 0,
+      "world": {
+        "x": 10,
+        "y": 81,
+        "z": 0
+      },
+      "part": "main",
+      "block": "minecraft:repeater",
+      "beforeValues": {
+        "left.src": 15,
+        "left.dst": 15,
+        "right.src": 9,
+        "right.dst": 0,
+        "src": 15,
+        "dst": 0
+      },
+      "afterValues": {
+        "left.src": 15,
+        "left.dst": 15,
+        "right.src": 9,
+        "right.dst": 0,
+        "src": 15,
+        "dst": 0
+      },
+      "trial": "default"
+    },
+    {
+      "seq": 16,
+      "gt": 12,
+      "phase": "tick",
+      "stage": "timeline",
+      "kind": "repeater",
+      "dimension": "minecraft:overworld",
+      "nativeTime": 4234,
+      "actionSeq": 0,
+      "world": {
+        "x": 10,
+        "y": 81,
+        "z": 0
+      },
+      "part": "main",
+      "block": "minecraft:repeater",
+      "before": 0,
+      "after": 15,
+      "beforeValues": {
+        "left.src": 15,
+        "left.dst": 15,
+        "right.src": 9,
+        "right.dst": 0,
+        "src": 15,
+        "dst": 0
+      },
+      "afterValues": {
+        "left.src": 15,
+        "left.dst": 15,
+        "right.src": 9,
+        "right.dst": 0,
+        "src": 15,
+        "dst": 0
+      },
+      "trial": "default"
+    }
+  ],
+  "interfaces": [
+    "sdk",
+    "mcp"
+  ]
+}

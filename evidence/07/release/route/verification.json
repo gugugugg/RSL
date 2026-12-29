@@ -1,0 +1,226 @@
+{
+  "revision": "rev-bb1ce3d2-1611-3d6d-8b2a-dfef8f14af62",
+  "candidate": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+  "designId": "design-ddcf7caf-55f5-30e0-afdd-060971b24fb2",
+  "profileId": "rsl-889f8709-e31b-38d7-816f-c1adaa9a13fd",
+  "previousProfile": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "previousSpecRejected": true,
+  "array16": {
+    "diagnostic": {
+      "code": "EXTERNAL_CROSSTALK",
+      "runId": "run-e0ad7be1-be8e-4393-a8a5-6257cc3b1b61",
+      "net": "X0",
+      "case": "all-low",
+      "firstViolationGt": 0,
+      "phase": "post",
+      "violations": "input-crosstalk,inactive-wire-powered,output-crosstalk",
+      "firstPoweredWire": {
+        "local": [
+          5,
+          1,
+          10
+        ],
+        "net": "X0",
+        "power": 15,
+        "gt": 0,
+        "phase": "post"
+      },
+      "source": [
+        5,
+        1,
+        9
+      ],
+      "baseline": "PASS"
+    },
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+        "runId": "run-e0ad7be1-be8e-4393-a8a5-6257cc3b1b61",
+        "specId": "spec-3ebd2be1-537f-34a1-ad10-184d8ff30c42",
+        "summary": "crossbar/out/assistant/route-repair/task-fa2334e0-36ca-40ad-a98c-39c5d7138ccc/run-e0ad7be1-be8e-4393-a8a5-6257cc3b1b61/summary.json",
+        "priorWork": 844,
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 1420,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      },
+      {
+        "stage": "full_fresh_baseline",
+        "candidateId": "candidate-e4ff1a33-d86f-46f7-9f57-dd3aa49463eb",
+        "runId": "run-04b77d73-820e-46b1-b74e-f73fde38c5fd",
+        "specId": "spec-3ebd2be1-537f-34a1-ad10-184d8ff30c42",
+        "summary": "crossbar/out/assistant/route-repair/task-fa2334e0-36ca-40ad-a98c-39c5d7138ccc/run-04b77d73-820e-46b1-b74e-f73fde38c5fd/summary.json",
+        "priorWork": 1480,
+        "result": "PASS",
+        "simulationTicks": 576,
+        "workAfterSimulation": 2056,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 0
+      }
+    ],
+    "changes": 22,
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 2056,
+      "counts": {
+        "REPAIR": 1,
+        "EXPANSION": 833,
+        "PLACEMENT": 70,
+        "ITERATION": 1,
+        "SIMULATION": 1152,
+        "CANDIDATE": 2
+      },
+      "action": "advance world",
+      "cancelled": false
+    },
+    "frozenNets": 15,
+    "matchesStage04": true,
+    "candidate": "candidate-e4ff1a33-d86f-46f7-9f57-dd3aa49463eb",
+    "specId": "spec-3ebd2be1-537f-34a1-ad10-184d8ff30c42"
+  },
+  "budget": {
+    "work": {
+      "limits": {
+        "work": 2055,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 1480,
+      "counts": {
+        "REPAIR": 1,
+        "EXPANSION": 833,
+        "PLACEMENT": 70,
+        "ITERATION": 1,
+        "SIMULATION": 576,
+        "CANDIDATE": 2
+      },
+      "action": "advance world",
+      "cancelled": false
+    },
+    "status": "BUDGET_EXHAUSTED",
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+        "runId": "run-ccb9b246-a712-4a08-a6ae-9c70683fb591",
+        "specId": "spec-3ebd2be1-537f-34a1-ad10-184d8ff30c42",
+        "summary": "crossbar/out/assistant/route-repair/task-0a129939-4bbe-4f7b-aa22-8376e5e26a22/run-ccb9b246-a712-4a08-a6ae-9c70683fb591/summary.json",
+        "priorWork": 844,
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 1420,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      }
+    ],
+    "candidate": "candidate-9f512351-b6a3-4ea3-a0af-78b651133b52"
+  },
+  "alternate16": {
+    "diagnostic": {
+      "code": "EXTERNAL_CROSSTALK",
+      "runId": "run-88ac3ff4-835e-4fb2-b50d-90876da7bf25",
+      "net": "X4",
+      "case": "all-low",
+      "firstViolationGt": 0,
+      "phase": "post",
+      "violations": "input-crosstalk,inactive-wire-powered,output-crosstalk",
+      "firstPoweredWire": {
+        "phase": "post",
+        "gt": 0,
+        "power": 15,
+        "net": "X4",
+        "local": [
+          5,
+          1,
+          22
+        ]
+      },
+      "source": [
+        5,
+        1,
+        21
+      ],
+      "baseline": "PASS"
+    },
+    "attempts": [
+      {
+        "stage": "reproduce",
+        "candidateId": "candidate-fa8a1a90-1a58-43e7-84af-fa3137208357",
+        "runId": "run-88ac3ff4-835e-4fb2-b50d-90876da7bf25",
+        "specId": "spec-831d0853-40c8-3a0a-8fa7-288915120bfb",
+        "summary": "crossbar/out/assistant/route-repair/task-4ad6f113-d7f2-4c72-ba34-5750ffaf5a48/run-88ac3ff4-835e-4fb2-b50d-90876da7bf25/summary.json",
+        "priorWork": 844,
+        "result": "FAIL",
+        "simulationTicks": 576,
+        "workAfterSimulation": 1420,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 18
+      },
+      {
+        "stage": "full_fresh_baseline",
+        "candidateId": "candidate-b05a60f0-4768-4e4a-ae69-769f4671f89b",
+        "runId": "run-01d07dcd-402c-4169-b2e6-afeee0b89211",
+        "specId": "spec-831d0853-40c8-3a0a-8fa7-288915120bfb",
+        "summary": "crossbar/out/assistant/route-repair/task-4ad6f113-d7f2-4c72-ba34-5750ffaf5a48/run-01d07dcd-402c-4169-b2e6-afeee0b89211/summary.json",
+        "priorWork": 1482,
+        "result": "PASS",
+        "simulationTicks": 576,
+        "workAfterSimulation": 2058,
+        "caseCount": 36,
+        "assertions": 576,
+        "failedAssertions": 0
+      }
+    ],
+    "changes": 22,
+    "work": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0,
+        "modelUnits": 0
+      },
+      "used": 2058,
+      "counts": {
+        "REPAIR": 1,
+        "EXPANSION": 835,
+        "PLACEMENT": 70,
+        "ITERATION": 1,
+        "SIMULATION": 1152,
+        "CANDIDATE": 2
+      },
+      "action": "advance world",
+      "cancelled": false
+    },
+    "frozenNets": 15,
+    "matchesStage04": true,
+    "candidate": "candidate-b05a60f0-4768-4e4a-ae69-769f4671f89b",
+    "specId": "spec-831d0853-40c8-3a0a-8fa7-288915120bfb"
+  },
+  "checks": {
+    "policy": "NOT_AUTHORIZED",
+    "stale": "STALE_REVISION",
+    "unauthorized": "NOT_AUTHORIZED",
+    "budget": "BUDGET_EXHAUSTED"
+  }
+}

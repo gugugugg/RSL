@@ -1,0 +1,43 @@
+{
+  "status": "ERROR",
+  "code": "RECOMPILE_REQUIRED",
+  "message": "RECOMPILE_REQUIRED [\"item rsl_yard:gauge\"] $WORK\\profiles-final\\first\\out\\runs\\run-e506a132-3e40-489c-b765-3649389fd703\\active-profile.json",
+  "stage": "simulation",
+  "responsibility": "profile",
+  "basis": "RECOMPILE_REQUIRED [\"item rsl_yard:gauge\"] $WORK\\profiles-final\\first\\out\\runs\\run-e506a132-3e40-489c-b765-3649389fd703\\active-profile.json",
+  "stopReason": "RECOMPILE_REQUIRED [\"item rsl_yard:gauge\"] $WORK\\profiles-final\\first\\out\\runs\\run-e506a132-3e40-489c-b765-3649389fd703\\active-profile.json",
+  "unfinished": [
+    {
+      "member": 0,
+      "test": "canal.office.Level",
+      "role": "dut",
+      "specId": "spec-42c6862b-e840-347c-99fb-0e476d4c7dcb"
+    }
+  ],
+  "jobId": "job-7791ced8-da97-4964-8f88-5ae2b8e2c9c9",
+  "rootJobId": "job-7791ced8-da97-4964-8f88-5ae2b8e2c9c9",
+  "attempt": 1,
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 1,
+    "counts": {
+      "SIMULATION": 0,
+      "PREPARATION": 1
+    },
+    "action": "run run-e506a132-3e40-489c-b765-3649389fd703",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999999,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "meteringVersion": "rsl-work-1.2.1",
+  "jobsDir": "$WORK/profiles-final-state/jobs"
+}

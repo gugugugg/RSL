@@ -1,0 +1,145 @@
+{
+  "designId": "design-c1070938-47e4-3ed5-99e9-f1d557a3c0d6",
+  "ports": [
+    {
+      "name": "a",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 6
+      },
+      "face": "-X",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "b",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "face": "+X",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "sum",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 3
+      },
+      "face": "+Z",
+      "owner": "HalfAdder"
+    },
+    {
+      "name": "carry",
+      "direction": "output",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 15
+      },
+      "face": "+Z",
+      "owner": "HalfAdder"
+    }
+  ],
+  "networks": [
+    {
+      "kind": "halfAdder",
+      "instance": "HalfAdder",
+      "nodes": [
+        {
+          "op": "xor",
+          "in": [
+            "a",
+            "b"
+          ],
+          "out": "sum",
+          "implementation": "dualSubtract"
+        },
+        {
+          "op": "and",
+          "in": [
+            "a",
+            "b"
+          ],
+          "out": "carry",
+          "implementation": "norOfInverses"
+        }
+      ],
+      "estimatedSettleGt": 8,
+      "warmupGt": 20
+    },
+    {
+      "port": {
+        "name": "a",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 0,
+          "y": 1,
+          "z": 6
+        },
+        "face": "-X",
+        "owner": "HalfAdder"
+      }
+    },
+    {
+      "port": {
+        "name": "b",
+        "direction": "input",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 8,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "owner": "HalfAdder"
+      }
+    },
+    {
+      "port": {
+        "name": "sum",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 3
+        },
+        "face": "+Z",
+        "owner": "HalfAdder"
+      }
+    },
+    {
+      "port": {
+        "name": "carry",
+        "direction": "output",
+        "type": "Signal<Bool>",
+        "part": "main",
+        "pos": {
+          "x": 4,
+          "y": 1,
+          "z": 15
+        },
+        "face": "+Z",
+        "owner": "HalfAdder"
+      }
+    }
+  ]
+}

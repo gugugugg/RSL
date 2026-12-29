@@ -1,0 +1,189 @@
+{
+  "bounded": {
+    "candidateId": "candidate-d766c9dd-ca99-4a90-9f31-a601b526ffdb",
+    "status": "STATIC_OK",
+    "foot": {
+      "x": 3,
+      "y": 0,
+      "z": 0
+    },
+    "counts": {
+      "PLACEMENT": 4,
+      "REGION": 10,
+      "VERIFY": 6,
+      "CANDIDATE": 1,
+      "PHYSICAL": 2,
+      "ITERATION": 3,
+      "WIDEN": 1,
+      "BACKTRACK": 4,
+      "PREPARATION": 9
+    },
+    "backtrack": [
+      {
+        "retry": "tray/main placement 2",
+        "code": "BOUNDS",
+        "reason": "src/main.rsl:11:1: BOUNDS:  main/4,0,0 outside Pos[x=4, y=1, z=1]",
+        "source": {
+          "file": "src/main.rsl",
+          "start": 237,
+          "end": 321,
+          "line": 11,
+          "column": 1,
+          "endLine": 14,
+          "endColumn": 2
+        }
+      }
+    ]
+  },
+  "cabinet": {
+    "candidateId": "candidate-1fdb925e-8a39-4686-8176-131167399620",
+    "status": "STATIC_OK",
+    "foot": {
+      "x": 4,
+      "y": 0,
+      "z": 0
+    },
+    "counts": {
+      "CANDIDATE": 1,
+      "VERIFY": 9,
+      "REGION": 10,
+      "PLACEMENT": 7,
+      "PREPARATION": 10,
+      "BACKTRACK": 4,
+      "WIDEN": 2,
+      "ITERATION": 4,
+      "PHYSICAL": 3
+    },
+    "backtrack": []
+  },
+  "compact": {
+    "candidateId": "candidate-af5cea52-1077-4db6-a705-82b10aab4574",
+    "status": "STATIC_OK",
+    "foot": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+    },
+    "counts": {
+      "PREPARATION": 9,
+      "CANDIDATE": 3,
+      "REGION": 14,
+      "BACKTRACK": 3,
+      "WIDEN": 1,
+      "PHYSICAL": 6,
+      "ITERATION": 3,
+      "PLACEMENT": 4,
+      "VERIFY": 6
+    },
+    "backtrack": []
+  },
+  "resumed": {
+    "candidateId": "candidate-0e38304c-6625-4a50-b317-f709c9e07bf2",
+    "status": "IR_OK",
+    "parts": [
+      {
+        "id": "main",
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "min": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "max": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "runMin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "runMax": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "limited": {
+    "lastFeasible": "candidate-e7500696-1f4b-452a-a1f0-05600cf62a99",
+    "status": "BUDGET_EXHAUSTED",
+    "stopReason": "CANDIDATE limit at physical trial.anchor.Compact (requested 1, available 0)",
+    "budget": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 1,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 37,
+      "counts": {
+        "BACKTRACK": 3,
+        "PREPARATION": 9,
+        "PLACEMENT": 4,
+        "REGION": 10,
+        "VERIFY": 6,
+        "CANDIDATE": 1,
+        "PHYSICAL": 4,
+        "ITERATION": 4,
+        "WIDEN": 1
+      },
+      "action": "physical trial.anchor.Compact",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999963,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "unfinished": [
+      {
+        "parameters": {}
+      }
+    ]
+  },
+  "free": {
+    "candidateId": "candidate-6c56953d-6bdb-4255-b70e-c655af406ad4",
+    "status": "STATIC_OK",
+    "foot": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+    },
+    "counts": {
+      "PREPARATION": 8,
+      "VERIFY": 8,
+      "BACKTRACK": 4,
+      "WIDEN": 2,
+      "PHYSICAL": 2,
+      "CANDIDATE": 1,
+      "ITERATION": 4,
+      "REGION": 10,
+      "PLACEMENT": 6
+    },
+    "backtrack": [
+      {
+        "retry": "tray/main placement 2",
+        "code": "BOUNDS",
+        "reason": "src/main.rsl:11:1: BOUNDS:  main/4,0,0 outside Pos[x=4, y=1, z=1]",
+        "source": {
+          "file": "src/main.rsl",
+          "start": 213,
+          "end": 297,
+          "line": 11,
+          "column": 1,
+          "endLine": 14,
+          "endColumn": 2
+        }
+      }
+    ]
+  }
+}

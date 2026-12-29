@@ -1,0 +1,16 @@
+module field.delay
+
+component Spur(width: Duration) {
+    self[0..=3, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = 1rt)
+    self[2, 1, 0] = repeater(output = +X, delay = width)
+    self[3, 1, 0] = mc.redstone_wire
+    input touch: Signal<Bool> at self[0, 1, 0] face -X
+    output tip: Signal<Bool> at self[3, 1, 0] face +X
+}
+
+
+machine PulseRack {
+    place Spur(1rt) as line at (0,0,0) forward +Y
+}

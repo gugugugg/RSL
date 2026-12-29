@@ -1,0 +1,173 @@
+{
+  "design": "design-e2179b20-b9d7-33ed-acbe-251a5ec118f1",
+  "candidate": "candidate-f91c7aed-7322-4c01-82c6-9de2867b7867",
+  "lanes": "8",
+  "native": {
+    "status": "PASS",
+    "test": "workshop.sorter.Mixed",
+    "run": "run-edcf0939-e19d-4e57-bf4a-d1a37b5c88ed",
+    "gt": 463,
+    "checks": 64,
+    "inventoryEvents": {
+      "initial": 40,
+      "inject": 11,
+      "move": 310
+    },
+    "historyGaps": [],
+    "withdrawalRequests": [],
+    "byItem": {
+      "initial": {
+        "minecraft:iron_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 32,
+        "minecraft:gold_ingot": 41,
+        "minecraft:redstone": 41,
+        "minecraft:diamond": 41,
+        "minecraft:copper_ingot": 41,
+        "minecraft:emerald": 41,
+        "minecraft:coal": 41,
+        "minecraft:lapis_lazuli": 41
+      },
+      "inject": {
+        "minecraft:stick": 3,
+        "minecraft:iron_ingot": 1,
+        "minecraft:gold_ingot": 2,
+        "minecraft:redstone": 3,
+        "minecraft:diamond": 4,
+        "minecraft:copper_ingot": 1,
+        "minecraft:emerald": 2,
+        "minecraft:coal": 3,
+        "minecraft:lapis_lazuli": 4,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1
+      },
+      "withdraw": {},
+      "ending": {
+        "minecraft:stick": 3,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1,
+        "minecraft:iron_ingot": 42,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 32,
+        "minecraft:gold_ingot": 43,
+        "minecraft:redstone": 44,
+        "minecraft:diamond": 45,
+        "minecraft:copper_ingot": 42,
+        "minecraft:emerald": 43,
+        "minecraft:coal": 44,
+        "minecraft:lapis_lazuli": 45
+      }
+    },
+    "difference": {},
+    "finalHolders": {
+      "main@10,1,0": {
+        "minecraft:stick": 3,
+        "minecraft:apple": 2,
+        "minecraft:iron_ingot{minecraft:custom_name=>literal{纪念品}}": 1
+      },
+      "main@2,1,0": {
+        "minecraft:iron_ingot": 1
+      },
+      "main@2,3,1": {
+        "minecraft:iron_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@3,1,0": {
+        "minecraft:gold_ingot": 2
+      },
+      "main@3,3,1": {
+        "minecraft:gold_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@4,1,0": {
+        "minecraft:redstone": 3
+      },
+      "main@4,3,1": {
+        "minecraft:redstone": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@5,1,0": {
+        "minecraft:diamond": 4
+      },
+      "main@5,3,1": {
+        "minecraft:diamond": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@6,1,0": {
+        "minecraft:copper_ingot": 1
+      },
+      "main@6,3,1": {
+        "minecraft:copper_ingot": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@7,1,0": {
+        "minecraft:emerald": 2
+      },
+      "main@7,3,1": {
+        "minecraft:emerald": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@8,1,0": {
+        "minecraft:coal": 3
+      },
+      "main@8,3,1": {
+        "minecraft:coal": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      },
+      "main@9,1,0": {
+        "minecraft:lapis_lazuli": 4
+      },
+      "main@9,3,1": {
+        "minecraft:lapis_lazuli": 41,
+        "minecraft:stick{minecraft:custom_name=>literal{RSL | 留在滤斗}}": 4
+      }
+    },
+    "deliveryGt": {
+      "main@2,1,0": [
+        58,
+        58
+      ],
+      "main@3,1,0": [
+        73,
+        81
+      ],
+      "main@10,1,0": [
+        82,
+        282
+      ],
+      "main@4,1,0": [
+        96,
+        112
+      ],
+      "main@5,1,0": [
+        127,
+        151
+      ],
+      "main@6,1,0": [
+        166,
+        166
+      ],
+      "main@7,1,0": [
+        181,
+        189
+      ],
+      "main@8,1,0": [
+        204,
+        220
+      ],
+      "main@9,1,0": [
+        235,
+        259
+      ]
+    }
+  },
+  "exports": {
+    "size": [
+      12,
+      6,
+      7
+    ],
+    "blocks": 413,
+    "matchedContainers": 8,
+    "matchedSlots": 40,
+    "matchedUnits": 360
+  }
+}

@@ -1,0 +1,39 @@
+module estuary.crane
+
+fn dwell() -> Duration { return 3rt }
+fn transit() -> Duration { return 2rt + dwell() }
+
+component SignalPost(hold: Duration) {
+    self[0, 0, 0..=4] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[0, 1, 1] = repeater(output = +Z, delay = 1rt)
+    self[0, 1, 2] = repeater(output = +Z, delay = hold)
+    self[0, 1, 3] = repeater(output = +Z, delay = 1rt)
+    self[0, 1, 4] = mc.redstone_wire
+    input bell: Signal<Bool> at self[0, 1, 0] face -Z
+    output clear: Signal<Bool> at self[0, 1, 4] face +Z
+}
+
+machine Turnstile {
+    place SignalPost(hold = dwell()) as pier at (-9, 0, 7)
+    expose pier.bell as request
+    expose pier.clear as release
+}
+
+environment Quay {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(-74, 91, 139)
+}
+
+testbench AfterBell for Turnstile() in Quay() {
+    setup {
+        drive dut.request = false
+        wait 16gt
+    }
+    timeline {
+        drive dut.request = true
+        wait 16gt
+        expect firstRise(dut.release, phase = pre) == transit()
+    }
+}

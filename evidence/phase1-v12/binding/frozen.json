@@ -1,0 +1,2861 @@
+{
+  "int": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-c98a2f9a-170c-3bbc-8dfd-597d90551038",
+      "designId": "design-9e850c39-e11a-3724-8c76-36784232b04c",
+      "candidateId": "candidate-858f14a5-ec22-4df9-92f1-ef2c4fcb7ec7",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-96e2f707-5009-3406-995c-b9123535641f",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-int\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 7,
+      "counts": {
+        "minecraft:stone": 7
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "7"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 193,
+          "end": 194,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 43,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 29
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-int\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-c98a2f9a-170c-3bbc-8dfd-597d90551038",
+      "designId": "design-9e850c39-e11a-3724-8c76-36784232b04c",
+      "candidateId": "candidate-8c7b6bff-8621-4074-80f7-21fa831ffc69",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-96e2f707-5009-3406-995c-b9123535641f",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-int\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 7,
+      "counts": {
+        "minecraft:stone": 7
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "7"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-int\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-96e2f707-5009-3406-995c-b9123535641f",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 43,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 29
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-int\\Check-again\\scenario.json"
+    }
+  },
+  "str": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-03de6bce-23bc-3c20-a662-8db176ca9cbc",
+      "designId": "design-50c1be3b-d800-3b95-b14d-fd3473a78b78",
+      "candidateId": "candidate-e04a08cd-70b1-439a-8a72-8ff8f1254484",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-4905d336-2eef-3ff2-8f52-e8f5ebd809cc",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-str\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": "4rt"
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 196,
+          "end": 201,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 50,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 36
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-str\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-03de6bce-23bc-3c20-a662-8db176ca9cbc",
+      "designId": "design-50c1be3b-d800-3b95-b14d-fd3473a78b78",
+      "candidateId": "candidate-0fc18466-8eed-44bc-8f9f-7eb4f0258c91",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-4905d336-2eef-3ff2-8f52-e8f5ebd809cc",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-str\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": "4rt"
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-str\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-4905d336-2eef-3ff2-8f52-e8f5ebd809cc",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 50,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 36
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-str\\Check-again\\scenario.json"
+    }
+  },
+  "enum": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-dc20c636-655b-3c7b-84cb-b247bcaa4d03",
+      "designId": "design-df176f09-bca9-31b3-ada7-195926aba4dc",
+      "candidateId": "candidate-4a30824e-a3a9-4d19-a661-ba07ba22f964",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-c0443530-cb15-3af8-91e1-4f1c61c79ff8",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-enum\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "$local$survey.Size",
+          "name": "Large"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 225,
+          "end": 235,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 55,
+          "end": 79,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 39
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-enum\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-dc20c636-655b-3c7b-84cb-b247bcaa4d03",
+      "designId": "design-df176f09-bca9-31b3-ada7-195926aba4dc",
+      "candidateId": "candidate-b0353154-40f3-4780-ba39-6a60576bacdb",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-c0443530-cb15-3af8-91e1-4f1c61c79ff8",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-enum\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "$local$survey.Size",
+          "name": "Large"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-enum\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-c0443530-cb15-3af8-91e1-4f1c61c79ff8",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 55,
+          "end": 79,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 39
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-enum\\Check-again\\scenario.json"
+    }
+  },
+  "record": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-1994505d-38f4-3f5b-88e6-d2c3e55b0717",
+      "designId": "design-a9b2b7f8-0e87-3d2c-90dc-4f7bf39b896d",
+      "candidateId": "candidate-e8469785-88d4-4748-b84d-88e890067fb6",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-b98f51dd-ac2a-357d-a226-43999407f4e6",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-record\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "$local$survey.Size",
+          "fields": {
+            "n": {
+              "type": "Int",
+              "value": "5"
+            }
+          }
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 224,
+          "end": 231,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 51,
+          "end": 72,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 36
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-record\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-1994505d-38f4-3f5b-88e6-d2c3e55b0717",
+      "designId": "design-a9b2b7f8-0e87-3d2c-90dc-4f7bf39b896d",
+      "candidateId": "candidate-8811d231-7b85-4ff8-9046-a0aaf80b5345",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-b98f51dd-ac2a-357d-a226-43999407f4e6",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-record\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "$local$survey.Size",
+          "fields": {
+            "n": {
+              "type": "Int",
+              "value": "5"
+            }
+          }
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-record\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-b98f51dd-ac2a-357d-a226-43999407f4e6",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 51,
+          "end": 72,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 36
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-record\\Check-again\\scenario.json"
+    }
+  },
+  "opt": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-a57cbf71-5011-3977-b2e4-009fa4378377",
+      "designId": "design-bf424e3e-c731-39e0-9b53-2ed82676cbb7",
+      "candidateId": "candidate-6f2c8c0a-bf01-40b8-b9d5-ace8ff5fd263",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-91e5ed05-3917-3f63-be9b-1a56d3a9aec3",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-opt\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "tag": "Some",
+          "items": [
+            {
+              "type": "Int",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 205,
+          "end": 212,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 59,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 45
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-opt\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-a57cbf71-5011-3977-b2e4-009fa4378377",
+      "designId": "design-bf424e3e-c731-39e0-9b53-2ed82676cbb7",
+      "candidateId": "candidate-606d67da-5ac3-4942-8bde-f68f1c5c5f41",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-91e5ed05-3917-3f63-be9b-1a56d3a9aec3",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-opt\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "tag": "Some",
+          "items": [
+            {
+              "type": "Int",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-opt\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-91e5ed05-3917-3f63-be9b-1a56d3a9aec3",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 59,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 45
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-opt\\Check-again\\scenario.json"
+    }
+  },
+  "result": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-ae1199c5-73a7-38b2-9f65-dcb624068b9f",
+      "designId": "design-cf3b3658-ab0e-3d57-9c36-f4e7a3546da0",
+      "candidateId": "candidate-5ac85f7d-0273-4a58-979e-b1281a2ad552",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-8dd1ce87-bbaf-3bc2-a89b-8e99bbba22c9",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-result\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "tag": "Ok",
+          "items": [
+            {
+              "type": "Int",
+              "value": "8"
+            }
+          ]
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 208,
+          "end": 213,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 62,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 48
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-result\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-ae1199c5-73a7-38b2-9f65-dcb624068b9f",
+      "designId": "design-cf3b3658-ab0e-3d57-9c36-f4e7a3546da0",
+      "candidateId": "candidate-1145d365-c594-4544-8f6c-f95a4fe92298",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-8dd1ce87-bbaf-3bc2-a89b-8e99bbba22c9",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-result\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "tag": "Ok",
+          "items": [
+            {
+              "type": "Int",
+              "value": "8"
+            }
+          ]
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-result\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-8dd1ce87-bbaf-3bc2-a89b-8e99bbba22c9",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 62,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 48
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-result\\Check-again\\scenario.json"
+    }
+  },
+  "periods": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-7c802a79-512c-3a66-903d-dfeaefdd4a10",
+      "designId": "design-e8bb3cc0-6e4a-33cb-a38f-b1955dda165e",
+      "candidateId": "candidate-ba881cfa-5949-48c8-8da3-f05bf3bfaafa",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-64dc1af8-cd5e-3035-b7af-e5788750d334",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-periods\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": [
+          {
+            "type": "Duration",
+            "value": "6",
+            "denominator": "1"
+          },
+          {
+            "type": "Duration",
+            "value": "8",
+            "denominator": "1"
+          }
+        ]
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 213,
+          "end": 223,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 67,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 53
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-periods\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-7c802a79-512c-3a66-903d-dfeaefdd4a10",
+      "designId": "design-e8bb3cc0-6e4a-33cb-a38f-b1955dda165e",
+      "candidateId": "candidate-f1c77dc8-9607-452f-9dd4-ee470a808de5",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-64dc1af8-cd5e-3035-b7af-e5788750d334",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-periods\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": [
+          {
+            "type": "Duration",
+            "value": "6",
+            "denominator": "1"
+          },
+          {
+            "type": "Duration",
+            "value": "8",
+            "denominator": "1"
+          }
+        ]
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-periods\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-64dc1af8-cd5e-3035-b7af-e5788750d334",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 67,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 53
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-periods\\Check-again\\scenario.json"
+    }
+  },
+  "arr": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-efab4ddf-8d50-316c-8bad-8f2c891e1857",
+      "designId": "design-969a14ea-fc97-33ee-999c-c5250abb5bb1",
+      "candidateId": "candidate-c2422e65-4515-4ca0-9b77-71b58d99f2af",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-0ec01ef1-b61f-3e33-a6d2-7fb2f3e7e742",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-arr\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": [
+          {
+            "type": "Int",
+            "value": "5"
+          },
+          {
+            "type": "Int",
+            "value": "4"
+          }
+        ]
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 211,
+          "end": 217,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 58,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 44
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-arr\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-efab4ddf-8d50-316c-8bad-8f2c891e1857",
+      "designId": "design-969a14ea-fc97-33ee-999c-c5250abb5bb1",
+      "candidateId": "candidate-c1e59253-bfd9-492a-89e9-1b3453f1191d",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-0ec01ef1-b61f-3e33-a6d2-7fb2f3e7e742",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-arr\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": [
+          {
+            "type": "Int",
+            "value": "5"
+          },
+          {
+            "type": "Int",
+            "value": "4"
+          }
+        ]
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-arr\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-0ec01ef1-b61f-3e33-a6d2-7fb2f3e7e742",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 58,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 44
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-arr\\Check-again\\scenario.json"
+    }
+  },
+  "pos": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-489dd04e-e441-3546-8c3a-2bf7ba6c757a",
+      "designId": "design-d05d4f61-8b3e-3f59-98d9-af54b16c1695",
+      "candidateId": "candidate-57829fd9-4988-4e88-8a34-6dc6584b73d9",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-0af1c4da-6537-3b5f-8dc1-967d0d665232",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-pos\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "x": 2,
+          "y": 3,
+          "z": 4
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 198,
+          "end": 208,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 52,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 38
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-pos\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-489dd04e-e441-3546-8c3a-2bf7ba6c757a",
+      "designId": "design-d05d4f61-8b3e-3f59-98d9-af54b16c1695",
+      "candidateId": "candidate-f93e87c9-6d00-42c1-8fe1-1f4dbd18416a",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-0af1c4da-6537-3b5f-8dc1-967d0d665232",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-pos\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "x": 2,
+          "y": 3,
+          "z": 4
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-pos\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-0af1c4da-6537-3b5f-8dc1-967d0d665232",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 52,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 38
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-pos\\Check-again\\scenario.json"
+    }
+  },
+  "flag": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-a9eec36b-0002-3e14-88ac-abcaeca99f1b",
+      "designId": "design-3adf17fa-1d86-371b-b6b7-2b785b0653cc",
+      "candidateId": "candidate-7d6890d3-3592-4bc7-9380-3091d3994707",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-bff011db-3d82-3c9b-be43-0e1884a2da54",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-flag\\Check\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": true
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 35,
+          "start": 194,
+          "end": 198,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 48,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 34
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-flag\\Check\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-a9eec36b-0002-3e14-88ac-abcaeca99f1b",
+      "designId": "design-3adf17fa-1d86-371b-b6b7-2b785b0653cc",
+      "candidateId": "candidate-f4cc2520-28ea-4419-bf75-67eceac07ce7",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-bff011db-3d82-3c9b-be43-0e1884a2da54",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-flag\\Check-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 2,
+      "counts": {
+        "minecraft:stone": 2
+      },
+      "ports": [],
+      "tests": [
+        "survey.Check"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": true
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-flag\\Check\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-bff011db-3d82-3c9b-be43-0e1884a2da54",
+            "fixedParameters",
+            "width"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 48,
+          "line": 3,
+          "column": 15,
+          "endLine": 3,
+          "endColumn": 34
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\value-flag\\Check-again\\scenario.json"
+    }
+  },
+  "Small": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-eb6324c1-5359-36ba-889c-dff5c33597ce",
+      "designId": "design-690d1dc3-0661-3897-9e90-90a6550a5572",
+      "candidateId": "candidate-4a8a978f-3570-4bef-ac3c-8600c89590fa",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-848f927a-ee55-3d29-a78f-7fea1e8a979c",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Small\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 3,
+      "counts": {
+        "minecraft:stone": 3
+      },
+      "ports": [],
+      "tests": [
+        "survey.Large",
+        "survey.Small"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {},
+      "parameterOrigins": {},
+      "parameterDeclarations": {},
+      "typeArguments": [
+        "3"
+      ],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Small\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-eb6324c1-5359-36ba-889c-dff5c33597ce",
+      "designId": "design-690d1dc3-0661-3897-9e90-90a6550a5572",
+      "candidateId": "candidate-90354b28-7585-4043-a0b9-7b8fce208024",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-848f927a-ee55-3d29-a78f-7fea1e8a979c",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Small-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 3,
+      "counts": {
+        "minecraft:stone": 3
+      },
+      "ports": [],
+      "tests": [
+        "survey.Large",
+        "survey.Small"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {},
+      "parameterOrigins": {},
+      "parameterDeclarations": {},
+      "typeArguments": [
+        "3"
+      ],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Small-again\\scenario.json"
+    }
+  },
+  "Large": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-eb6324c1-5359-36ba-889c-dff5c33597ce",
+      "designId": "design-39bafb2c-2e0c-3ce8-a2e7-f8a3e6847bd1",
+      "candidateId": "candidate-3c05f105-176f-436b-bc44-6a463f5e3ee1",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-30d23ecd-82cd-330d-9bbd-e20bc1bfcdbd",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Large\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 7,
+      "counts": {
+        "minecraft:stone": 7
+      },
+      "ports": [],
+      "tests": [
+        "survey.Large",
+        "survey.Small"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {},
+      "parameterOrigins": {},
+      "parameterDeclarations": {},
+      "typeArguments": [
+        "7"
+      ],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Large\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-eb6324c1-5359-36ba-889c-dff5c33597ce",
+      "designId": "design-39bafb2c-2e0c-3ce8-a2e7-f8a3e6847bd1",
+      "candidateId": "candidate-5a0006dd-b274-4c8b-896e-79b572b1c976",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-30d23ecd-82cd-330d-9bbd-e20bc1bfcdbd",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Large-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 7,
+      "counts": {
+        "minecraft:stone": 7
+      },
+      "ports": [],
+      "tests": [
+        "survey.Large",
+        "survey.Small"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {},
+      "parameterOrigins": {},
+      "parameterDeclarations": {},
+      "typeArguments": [
+        "7"
+      ],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\typed\\Large-again\\scenario.json"
+    }
+  },
+  "scene": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Meadow",
+      "revision": "rev-5a0ad7a2-fdb7-3fb9-a596-edbd5f3e1404",
+      "designId": "environment-80339601-b2f5-37ad-a635-852395dc064f",
+      "candidateId": "fixture-8e09bc5e-a95f-410f-8939-b01c68716b4d",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-dadf5c64-ce4e-33b6-806e-698642c53c68",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Site\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 0,
+      "counts": {},
+      "ports": [],
+      "tests": [
+        "survey.Measure",
+        "survey.Site"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "y": {
+          "type": "Int",
+          "value": "99"
+        }
+      },
+      "parameterOrigins": {
+        "y": {
+          "file": "src/tool.rsl",
+          "line": 16,
+          "column": 48,
+          "start": 420,
+          "end": 425,
+          "path": "y",
+          "reason": "argument",
+          "chain": [
+            "survey.Meadow",
+            "y"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "y": {
+          "file": "src/tool.rsl",
+          "start": 127,
+          "end": 138,
+          "line": 5,
+          "column": 20,
+          "endLine": 5,
+          "endColumn": 31
+        }
+      },
+      "typeArguments": [],
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Site\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Meadow",
+      "revision": "rev-5a0ad7a2-fdb7-3fb9-a596-edbd5f3e1404",
+      "designId": "environment-80339601-b2f5-37ad-a635-852395dc064f",
+      "candidateId": "fixture-5b8e4d9b-1d14-4445-ad99-7af1a9671a17",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-dadf5c64-ce4e-33b6-806e-698642c53c68",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Site-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 0,
+      "counts": {},
+      "ports": [],
+      "tests": [
+        "survey.Measure",
+        "survey.Site"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "y": {
+          "type": "Int",
+          "value": "99"
+        }
+      },
+      "parameterOrigins": {
+        "y": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Site\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "y",
+          "reason": "frozen",
+          "chain": [
+            "spec-dadf5c64-ce4e-33b6-806e-698642c53c68",
+            "fixedParameters",
+            "y"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "y": {
+          "file": "src/tool.rsl",
+          "start": 127,
+          "end": 138,
+          "line": 5,
+          "column": 20,
+          "endLine": 5,
+          "endColumn": 31
+        }
+      },
+      "typeArguments": [],
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Site-again\\scenario.json"
+    }
+  },
+  "arguments": {
+    "first": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-5a0ad7a2-fdb7-3fb9-a596-edbd5f3e1404",
+      "designId": "design-54ffa39c-0212-35f9-bb5c-a1900291e196",
+      "candidateId": "candidate-3215725d-87be-4b4d-936a-f4a95ac91624",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-a0903ab2-6756-3348-910b-1facd12c7624",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Measure",
+        "survey.Site"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "5"
+        },
+        "high": {
+          "type": "Int",
+          "value": "6"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "src/tool.rsl",
+          "line": 10,
+          "column": 69,
+          "start": 290,
+          "end": 294,
+          "path": "width",
+          "reason": "test-target",
+          "chain": [
+            "width"
+          ]
+        },
+        "high": {
+          "file": "src/tool.rsl",
+          "line": 2,
+          "column": 43,
+          "start": 57,
+          "end": 66,
+          "path": "high",
+          "reason": "default",
+          "chain": [
+            "high"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 43,
+          "line": 2,
+          "column": 15,
+          "endLine": 2,
+          "endColumn": 29
+        },
+        "high": {
+          "file": "src/tool.rsl",
+          "start": 45,
+          "end": 66,
+          "line": 2,
+          "column": 31,
+          "endLine": 2,
+          "endColumn": 52
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure\\scenario.json"
+    },
+    "reopened": {
+      "status": "STATIC_OK",
+      "entry": "survey.Model",
+      "revision": "rev-5a0ad7a2-fdb7-3fb9-a596-edbd5f3e1404",
+      "designId": "design-54ffa39c-0212-35f9-bb5c-a1900291e196",
+      "candidateId": "candidate-fa338c49-a8d3-4995-875d-e01f3e4e7a00",
+      "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+      "specId": "spec-a0903ab2-6756-3348-910b-1facd12c7624",
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure-again\\candidate.rsbp",
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 4,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "cells": 5,
+      "counts": {
+        "minecraft:stone": 5
+      },
+      "ports": [],
+      "tests": [
+        "survey.Measure",
+        "survey.Site"
+      ],
+      "unchecked": [],
+      "language": "1.0",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "compiler": "0.1.0",
+      "compilerBuild": "v1.2-stage1",
+      "minecraft": "26.4.1",
+      "loader": "0.20.1",
+      "parameters": {
+        "width": {
+          "type": "Int",
+          "value": "5"
+        },
+        "high": {
+          "type": "Int",
+          "value": "6"
+        }
+      },
+      "parameterOrigins": {
+        "width": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "width",
+          "reason": "frozen",
+          "chain": [
+            "spec-a0903ab2-6756-3348-910b-1facd12c7624",
+            "fixedParameters",
+            "width"
+          ]
+        },
+        "high": {
+          "file": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure\\scenario.json",
+          "line": 1,
+          "column": 1,
+          "start": 0,
+          "end": 0,
+          "path": "high",
+          "reason": "frozen",
+          "chain": [
+            "spec-a0903ab2-6756-3348-910b-1facd12c7624",
+            "fixedParameters",
+            "high"
+          ]
+        }
+      },
+      "parameterDeclarations": {
+        "width": {
+          "file": "src/tool.rsl",
+          "start": 29,
+          "end": 43,
+          "line": 2,
+          "column": 15,
+          "endLine": 2,
+          "endColumn": 29
+        },
+        "high": {
+          "file": "src/tool.rsl",
+          "start": 45,
+          "end": 66,
+          "line": 2,
+          "column": 31,
+          "endLine": 2,
+          "endColumn": 52
+        }
+      },
+      "typeArguments": [],
+      "pendingChecks": [],
+      "capabilities": {
+        "minecraft:stone": {
+          "behavior": "WORLD",
+          "placement": "WORLD",
+          "state": "STATIC",
+          "support": "STATIC",
+          "transform": "STATIC",
+          "wiring": "UNSUPPORTED"
+        }
+      },
+      "warnings": [],
+      "spec": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase1-v12\\root\\binding-k11\\worker\\Measure-again\\scenario.json"
+    }
+  }
+}

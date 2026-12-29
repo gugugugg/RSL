@@ -1,0 +1,80 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def probeId = providers.gradleProperty('rslId').getOrElse('local')
+def probeMode = providers.gradleProperty('rslMode').getOrElse('smoke')
+def probeDirectory = rootProject.file(providers.gradleProperty('rslDir').getOrElse(".lab/results"))
+def probeRunPath = ".lab/runs/${providers.gradleProperty('rslBatch').getOrElse('manual')}/${probeId}"
+def probeWork = rootProject.file(probeRunPath)
+def worldReport = new File(probeDirectory, "${probeId}/world.json")
+def probeOptions = [
+        "-Drsl.mode=${probeMode}", "-Drsl.runId=${probeId}",
+        "-Drsl.root=${probeDirectory.absolutePath}",
+        "-Drsl.input=${providers.gradleProperty('rslInput').getOrElse('baseline')}",
+        "-Drsl.rounds=${providers.gradleProperty('rslRounds').get()}",
+        "-Drsl.window=${providers.gradleProperty('rslWindow').get()}",
+        '-XX:ActiveProcessorCount=6', '-Xmx2500m', '-Dfile.encoding=UTF-8'
+]
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        rsl_probe {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+    runs {
+        probeServer {
+            server()
+            runDir "../${probeRunPath}"
+            vmArgs probeOptions
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${probeWork}/gametest.xml"
+        }
+        probeWorld {
+            server()
+            runDir "../${probeRunPath}"
+            vmArgs probeOptions
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${probeWork}/gametest.xml"
+            vmArg "-Drsl.world=${worldReport.absolutePath}"
+        }
+        probeClient {
+            client()
+            runDir "../${probeRunPath}"
+            vmArgs probeOptions
+            vmArg '-Dfabric.client.gametest'
+            vmArg '-Dfabric.client.gametest.modid=rsl_probe'
+        }
+    }
+}
+
+tasks.register('prepareProbeWorld', JavaExec) {
+    dependsOn ':rsl-sim:classes'
+    classpath = project(':rsl-sim').sourceSets.main.runtimeClasspath
+    mainClass = 'dev.rsl.history.WorldCopy'
+    doFirst {
+        args rootProject.file(providers.gradleProperty('rslWorld').get()).absolutePath,
+                new File(probeWork, 'world').absolutePath, worldReport.absolutePath
+    }
+}
+tasks.matching { it.name == 'runProbeWorld' }.configureEach { dependsOn 'prepareProbeWorld' }
+
+dependencies {
+    implementation project(':rsl-core')
+    include project(':rsl-core')
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    def modVersion = project.version
+    inputs.property 'version', modVersion
+    filesMatching('fabric.mod.json') {
+        expand version: modVersion
+    }
+}
+

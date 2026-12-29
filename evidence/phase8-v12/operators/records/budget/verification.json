@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "jobId": "job-c2839542-916c-4369-b59d-e01dea546bc4",
+  "simulationTicks": 48,
+  "rootBefore": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 48
+    },
+    "used": 263,
+    "counts": {
+      "REPAIR": 1,
+      "PHYSICAL": 32,
+      "REGION": 112,
+      "SIMULATION": 48,
+      "PREPARATION": 70,
+      "CANDIDATE": 1,
+      "ITERATION": 2
+    },
+    "action": "run run-cee63bf2-232d-4b3c-9025-1bcb5d7bbfba",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999737,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "rootAfter": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 48
+    },
+    "used": 264,
+    "counts": {
+      "PREPARATION": 71,
+      "CANDIDATE": 1,
+      "REPAIR": 1,
+      "ITERATION": 3,
+      "SIMULATION": 48,
+      "REGION": 112,
+      "PHYSICAL": 32
+    },
+    "action": "run run-f9040d25-eb0c-4438-9e95-6b7627dba7fb",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999736,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "attempts": [
+    {
+      "stage": "reproduce",
+      "runId": "run-bb9c14ee-f317-4d36-8d5e-6e541f1d6b8a",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "role": "dut",
+      "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+      "status": "FAIL",
+      "report": "$FINAL/budget-final/pr/out/runs/run-bb9c14ee-f317-4d36-8d5e-6e541f1d6b8a/report.json"
+    },
+    {
+      "stage": "full_fresh_baseline",
+      "runId": "run-cee63bf2-232d-4b3c-9025-1bcb5d7bbfba",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "role": "dut",
+      "candidateId": "candidate-94e9cb53-7df0-4f7d-8534-660c6cf4ecd7",
+      "status": "PASS",
+      "report": "$FINAL/budget-final/pr/out/runs/run-cee63bf2-232d-4b3c-9025-1bcb5d7bbfba/report.json"
+    }
+  ],
+  "unfinished": [
+    {
+      "step": {
+        "stage": "reproduce"
+      },
+      "member": {
+        "member": 0,
+        "test": "demo.twin.Timing",
+        "role": "dut",
+        "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258"
+      }
+    },
+    {
+      "stage": "repair"
+    },
+    {
+      "stage": "full_fresh_baseline"
+    }
+  ],
+  "retainedCandidate": "candidate-94e9cb53-7df0-4f7d-8534-660c6cf4ecd7",
+  "retry": "BUDGET_EXHAUSTED",
+  "runIds": [
+    "run-cee63bf2-232d-4b3c-9025-1bcb5d7bbfba",
+    "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "run-bb9c14ee-f317-4d36-8d5e-6e541f1d6b8a"
+  ],
+  "failedCandidate": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7"
+}

@@ -1,0 +1,84 @@
+module review.wires
+
+redstone Lane {
+    self[0..<3, 0, 0] = mc.stone
+    wire line on self via [(0,1,0), (2,1,0)] fixed
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output dst: Signal<Bool> at self[2,1,0] face +X
+}
+
+machine Adjacent {
+    place Lane() as north at (0,0,0)
+    place Lane() as south at (0,0,1)
+    expose north.src as source
+    expose north.dst as upper
+    expose south.dst as lower
+}
+
+machine Separate {
+    place Lane() as north at (0,0,0)
+    place Lane() as south at (0,0,2)
+    expose north.src as source
+    expose north.dst as upper
+    expose south.dst as lower
+}
+
+redstone InlineAdjacent {
+    self[0..<3, 0, 0..<2] = mc.stone
+    wire north on self via [(0,1,0), (2,1,0)] fixed
+    wire south on self via [(0,1,1), (2,1,1)] fixed
+    input source: Signal<Bool> at self[0,1,0] face -X
+    output upper: Signal<Bool> at self[2,1,0] face +X
+    output lower: Signal<Bool> at self[2,1,1] face +X
+}
+
+environment Lab {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0,80,0)
+}
+
+testbench Near for Adjacent() in Lab() {
+    setup {
+        drive dut.source = false
+        wait 12gt
+        expect !dut.source.value && !dut.upper.value && !dut.lower.value
+    }
+    timeline {
+        drive dut.source = true
+        expect dut.source.value
+        wait 8gt
+        expect dut.upper.value
+        expect !dut.lower.value
+    }
+}
+
+testbench Gap for Separate() in Lab() {
+    setup {
+        drive dut.source = false
+        wait 12gt
+        expect !dut.source.value && !dut.upper.value && !dut.lower.value
+    }
+    timeline {
+        drive dut.source = true
+        expect dut.source.value
+        wait 8gt
+        expect dut.upper.value
+        expect !dut.lower.value
+    }
+}
+component RelayBridge {
+    place Lane() as feeder at (0,0,0) fixed
+    place Lane() as sink at (8,0,0) fixed
+    connect feeder.dst -> sink.src auto
+    expose feeder.src as entry
+    expose sink.dst as done
+}
+machine Mixed(spacing: PositiveInt = 1) {
+    place RelayBridge() as north at (0,0,0) fixed
+    place Lane() as loose at (3,0,spacing) fixed
+    expose north.entry as signal
+    expose north.done as result
+    expose loose.dst as second
+}
+

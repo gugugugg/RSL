@@ -1,0 +1,171 @@
+{
+  "archive": "release-mcp/records.zip",
+  "transport": "mcp",
+  "operation": "sim_run(report)",
+  "fields": [
+    "runId",
+    "candidateId",
+    "specId",
+    "specRevision",
+    "test",
+    "advancedGt",
+    "measurementOnly",
+    "status",
+    "checks",
+    "metrics",
+    "diagnostics",
+    "unexecuted",
+    "uncovered",
+    "branch"
+  ],
+  "runs": [
+    {
+      "runId": "run-0908930b-aa20-4a43-91ff-acca6b07ff67",
+      "candidateId": "candidate-3b6c151e-4d4f-4081-8423-e6e7f0c267d9",
+      "specId": "spec-cdcbcafe-2862-34c6-9a1a-0cd886c6160b",
+      "specRevision": "rev-6557c299-9488-3e53-9351-c9492b8551f1",
+      "test": "dock.marsh.Catchment",
+      "advancedGt": 1840,
+      "measurementOnly": true,
+      "checks": 0,
+      "metrics": 2,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-238d496c-d58d-4931-8bf8-f40abaefb2e5",
+      "candidateId": "candidate-cffe2417-9d22-48b1-8357-e917d9cce46e",
+      "specId": "spec-fa8793af-8218-3b28-a9f6-c4d8d04eaf13",
+      "specRevision": "rev-c1de2a1e-d9ef-3c8f-901b-20ad0ccc7428",
+      "test": "demo.relay.BothWays",
+      "advancedGt": 402,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 4,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-749b2ca1-d1b1-455b-aaea-3be79473598c",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "specId": "spec-a25e6b75-2886-3b93-9d18-17f65d992fb8",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "advancedGt": 53,
+      "measurementOnly": false,
+      "status": "FAIL",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [
+        "ASSERTION_FAILED"
+      ],
+      "different": []
+    },
+    {
+      "runId": "run-90bf9f0b-7fd8-4fa0-9ee1-b727779a1884",
+      "candidateId": "candidate-c15ba210-798b-4b74-8896-a53450b3f3ec",
+      "specId": "spec-cdaf9497-e7cf-36b2-8db7-a5e49fafec2f",
+      "specRevision": "rev-bbe2184d-ef77-35a6-b812-b26b15ad3931",
+      "test": "dock.warehouse.Manifest",
+      "advancedGt": 193,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-99bcb942-15a8-4315-af57-7729951a6fd4",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "advancedGt": 53,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-ba649854-f3e6-4e20-b1ac-1e69606b1ecf",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "advancedGt": 53,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-bb076559-b9c6-457b-a964-9afa87a40567",
+      "candidateId": "candidate-352f9b99-6f09-4a94-8756-1ca3f71ac1a6",
+      "specId": "spec-0f9db2a8-0bc0-3ca5-aca7-677362d27186",
+      "specRevision": "rev-6557c299-9488-3e53-9351-c9492b8551f1",
+      "test": "dock.marsh.Catchment",
+      "advancedGt": 1840,
+      "measurementOnly": true,
+      "checks": 0,
+      "metrics": 2,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-c4983e0b-4c4b-4d5e-afad-93180238c255",
+      "candidateId": "candidate-33edcc04-3100-4e90-bcdf-cde768ddd6f7",
+      "specId": "spec-4576c408-5cbd-3593-8d2d-f554c6ea672a",
+      "specRevision": "rev-6c715838-5726-3bd0-a0bd-615a1de1ddf2",
+      "test": "dock.kiln.Split",
+      "advancedGt": 119,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-d6a6b462-ddc2-444c-ad25-3846a5ee8d2c",
+      "candidateId": "candidate-feef5ac5-6ee1-4fae-b642-efa3886dfded",
+      "specId": "spec-5a3185a8-2eeb-3b85-948a-eed691a214a1",
+      "specRevision": "rev-69febf91-7453-33a2-860f-c0e24e268d71",
+      "test": "dock.lantern.Crown",
+      "advancedGt": 53,
+      "measurementOnly": false,
+      "status": "PASS",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [],
+      "different": []
+    },
+    {
+      "runId": "run-dc14a47f-b578-4954-af69-1e82492707fd",
+      "candidateId": "candidate-92f4fcee-2021-4100-a53d-8dc8579fc433",
+      "specId": "spec-b406d5d1-dd21-3300-be4c-6803f6661c1c",
+      "specRevision": "rev-bbe2184d-ef77-35a6-b812-b26b15ad3931",
+      "test": "dock.warehouse.Truncated",
+      "advancedGt": 66,
+      "measurementOnly": false,
+      "status": "INCONCLUSIVE",
+      "checks": 2,
+      "metrics": 0,
+      "diagnostics": [
+        "MIXED_HISTORIES"
+      ],
+      "different": []
+    }
+  ],
+  "verdicts": {
+    "MEASURE": 2,
+    "PASS": 6,
+    "FAIL": 1,
+    "INCONCLUSIVE": 1
+  }
+}

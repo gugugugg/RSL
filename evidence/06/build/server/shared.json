@@ -1,0 +1,108 @@
+{
+  "2": {
+    "sequence": 1,
+    "intent": {
+      "placementId": "f290cf09-5b63-4c40-9e3f-10505807dac2",
+      "planRevision": 2,
+      "step": 2,
+      "actor": "bc37f20b-7a4c-421e-8929-a04014af5289",
+      "mode": "survival",
+      "action": "APPLY",
+      "location": "minecraft:overworld@97,120,96",
+      "before": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "expected": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "inventory": {
+        "slot": 0,
+        "supply": true,
+        "hand": 0,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 2
+        },
+        "held": {}
+      },
+      "expectedInventory": {
+        "slot": 0,
+        "supply": true,
+        "hand": 0,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 1
+        },
+        "held": {}
+      }
+    },
+    "actual": {
+      "id": "minecraft:stone",
+      "state": {}
+    },
+    "inventory": {
+      "slot": 0,
+      "supply": true,
+      "hand": 0,
+      "stack": {
+        "id": "minecraft:stone",
+        "count": 1
+      },
+      "held": {}
+    },
+    "decision": "SKIP",
+    "note": "OBSERVED"
+  },
+  "1": {
+    "sequence": 2,
+    "intent": {
+      "placementId": "f290cf09-5b63-4c40-9e3f-10505807dac2",
+      "planRevision": 2,
+      "step": 1,
+      "actor": "672c8ee4-6c47-44ca-b91d-1c3e49c84c5f",
+      "mode": "survival",
+      "action": "APPLY",
+      "location": "minecraft:overworld@96,120,96",
+      "before": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "expected": {
+        "id": "minecraft:stone",
+        "state": {}
+      },
+      "inventory": {
+        "slot": 0,
+        "supply": true,
+        "hand": 0,
+        "stack": {
+          "id": "minecraft:stone",
+          "count": 1
+        },
+        "held": {}
+      },
+      "expectedInventory": {
+        "slot": 0,
+        "supply": true,
+        "hand": 0,
+        "stack": {},
+        "held": {}
+      }
+    },
+    "actual": {
+      "id": "minecraft:stone",
+      "state": {}
+    },
+    "inventory": {
+      "slot": 0,
+      "supply": true,
+      "hand": 0,
+      "stack": {},
+      "held": {}
+    },
+    "decision": "SKIP",
+    "note": "OBSERVED"
+  }
+}

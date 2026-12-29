@@ -1,0 +1,1473 @@
+{
+  "specId": "spec-60670a46-7fb7-3cfd-81ec-fefcc1a0b2c5",
+  "rule": {
+    "member": 0
+  },
+  "members": [
+    {
+      "role": "dut",
+      "scenario": {
+        "specId": "spec-60670a46-7fb7-3cfd-81ec-fefcc1a0b2c5",
+        "name": "demo.twin.Timing",
+        "target": "demo.twin.TwinDelay",
+        "environment": "demo.twin.Lab",
+        "mounts": {
+          "main": {
+            "x": 0,
+            "y": 80,
+            "z": 0
+          }
+        },
+        "conditions": {
+          "world": {
+            "kind": "empty",
+            "args": [
+              "minecraft:overworld"
+            ]
+          },
+          "chunks": "loaded"
+        },
+        "trials": [
+          {
+            "id": "default",
+            "warmup": 12,
+            "duration": 12,
+            "actions": [
+              {
+                "gt": -12,
+                "kind": "drive",
+                "port": "inA",
+                "data": {
+                  "payload": "Bool",
+                  "value": 0
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 46,
+                  "column": 9,
+                  "start": 1140,
+                  "end": 1161,
+                  "path": "Timing",
+                  "reason": "setup",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": -12,
+                "kind": "drive",
+                "port": "inB",
+                "data": {
+                  "payload": "Bool",
+                  "value": 0
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 47,
+                  "column": 9,
+                  "start": 1171,
+                  "end": 1192,
+                  "path": "Timing",
+                  "reason": "setup",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 0,
+                "kind": "drive",
+                "port": "inA",
+                "data": {
+                  "payload": "Bool",
+                  "value": 15
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 53,
+                  "column": 9,
+                  "start": 1344,
+                  "end": 1364,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 0,
+                "kind": "drive",
+                "port": "inB",
+                "data": {
+                  "payload": "Bool",
+                  "value": 15
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 54,
+                  "column": 9,
+                  "start": 1374,
+                  "end": 1394,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 4,
+                "kind": "drive",
+                "port": "inA",
+                "data": {
+                  "value": 0
+                }
+              }
+            ],
+            "checks": [
+              {
+                "gt": 0,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "&&",
+                  "left": {
+                    "op": "unary",
+                    "operator": "!",
+                    "arg": {
+                      "op": "value",
+                      "port": "inA"
+                    }
+                  },
+                  "right": {
+                    "op": "unary",
+                    "operator": "!",
+                    "arg": {
+                      "op": "value",
+                      "port": "inB"
+                    }
+                  }
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 49,
+                  "column": 9,
+                  "start": 1221,
+                  "end": 1260,
+                  "path": "Timing",
+                  "reason": "setup",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 0,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "&&",
+                  "left": {
+                    "op": "unary",
+                    "operator": "!",
+                    "arg": {
+                      "op": "value",
+                      "port": "outA"
+                    }
+                  },
+                  "right": {
+                    "op": "unary",
+                    "operator": "!",
+                    "arg": {
+                      "op": "value",
+                      "port": "outB"
+                    }
+                  }
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 50,
+                  "column": 9,
+                  "start": 1270,
+                  "end": 1311,
+                  "path": "Timing",
+                  "reason": "setup",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 0,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "&&",
+                  "left": {
+                    "op": "value",
+                    "port": "inA"
+                  },
+                  "right": {
+                    "op": "value",
+                    "port": "inB"
+                  }
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 55,
+                  "column": 9,
+                  "start": 1404,
+                  "end": 1441,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 12,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "held",
+                  "predicate": "heldHigh",
+                  "window": {
+                    "op": "..=",
+                    "left": {
+                      "op": "const",
+                      "value": {
+                        "type": "Duration",
+                        "value": "0",
+                        "denominator": "1"
+                      }
+                    },
+                    "right": {
+                      "op": "const",
+                      "value": {
+                        "type": "Duration",
+                        "value": "12",
+                        "denominator": "1"
+                      }
+                    }
+                  },
+                  "port": "inA"
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 57,
+                  "column": 9,
+                  "start": 1470,
+                  "end": 1506,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 12,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "held",
+                  "predicate": "heldHigh",
+                  "window": {
+                    "op": "..=",
+                    "left": {
+                      "op": "const",
+                      "value": {
+                        "type": "Duration",
+                        "value": "0",
+                        "denominator": "1"
+                      }
+                    },
+                    "right": {
+                      "op": "const",
+                      "value": {
+                        "type": "Duration",
+                        "value": "12",
+                        "denominator": "1"
+                      }
+                    }
+                  },
+                  "port": "inB"
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 58,
+                  "column": 9,
+                  "start": 1516,
+                  "end": 1552,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 12,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "==",
+                  "left": {
+                    "op": "firstRise",
+                    "phase": "pre",
+                    "port": "outA"
+                  },
+                  "right": {
+                    "op": "const",
+                    "value": {
+                      "type": "Duration",
+                      "value": "8",
+                      "denominator": "1"
+                    }
+                  }
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 59,
+                  "column": 9,
+                  "start": 1562,
+                  "end": 1608,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              },
+              {
+                "gt": 12,
+                "mode": "instant",
+                "window": 0,
+                "expression": {
+                  "op": "==",
+                  "left": {
+                    "op": "firstRise",
+                    "phase": "pre",
+                    "port": "outB"
+                  },
+                  "right": {
+                    "op": "call",
+                    "name": "$local$demo.twin.expectedDelay",
+                    "args": [],
+                    "params": [],
+                    "result": "Duration",
+                    "body": [
+                      {
+                        "op": "return",
+                        "value": {
+                          "op": "const",
+                          "value": {
+                            "type": "Duration",
+                            "value": "8",
+                            "denominator": "1"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "source": {
+                  "file": "src/twin.rsl",
+                  "line": 60,
+                  "column": 9,
+                  "start": 1618,
+                  "end": 1676,
+                  "path": "Timing",
+                  "reason": "timeline",
+                  "chain": [
+                    "Timing"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "dependencies": {
+          "language": "1.0",
+          "semanticRevision": "rsl-1.0-draft.2",
+          "compiler": "0.1.0",
+          "compilerBuild": "v1.2-stage2",
+          "dependencies": "{\n  \"format\": 2,\n  \"language\": \"1.0\",\n  \"semanticRevision\": \"rsl-1.0-draft.2\",\n  \"minecraft\": \"26.4.1\",\n  \"loader\": \"fabric\",\n  \"roots\": {\n    \"std\": \"rsl/std\"\n  },\n  \"packages\": {\n    \"rsl/std\": {\n      \"id\": \"rsl/std\",\n      \"version\": \"0.1.0\",\n      \"source\": \"official\",\n      \"language\": \"1.0\",\n      \"minecraft\": \"26.4.1\",\n      \"loader\": \"fabric\",\n      \"requires\": [],\n      \"roots\": {},\n      \"sourceFiles\": [\n        \"src/build.rsl\",\n        \"src/farm.rsl\",\n        \"src/logic.rsl\",\n        \"src/logistics.rsl\",\n        \"src/portal.rsl\",\n        \"src/prelude.rsl\",\n        \"src/routing.rsl\",\n        \"src/sorting.rsl\",\n        \"src/timing.rsl\"\n      ]\n    }\n  }\n}\n",
+          "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+          "minecraft": "26.4.1",
+          "loader": "0.20.1",
+          "testParameters": {},
+          "testOrigins": {},
+          "testParameterDeclarations": {},
+          "demo.twin.Lab": "environment Lab {\r\n    world = empty(mc.overworld)\r\n    chunks = loaded\r\n    mount = Pos(0, 80, 0)\r\n}",
+          "environmentParameters": {},
+          "environmentOrigins": {},
+          "environmentParameterDeclarations": {},
+          "environmentTypeArguments": [],
+          "demo.twin.expectedDelay": "fn expectedDelay() -> Duration {\r\n    return 8gt\r\n}",
+          "demo.twin.Timing": "testbench Timing for TwinDelay() in Lab() {\r\n    setup {\r\n        drive dut.inA = false\r\n        drive dut.inB = false\r\n        wait 12gt\r\n        expect !dut.inA.value && !dut.inB.value\r\n        expect !dut.outA.value && !dut.outB.value\r\n    }\r\n    timeline {\r\n        drive dut.inA = true\r\n        drive dut.inB = true\r\n        expect dut.inA.value && dut.inB.value\r\n        wait 12gt\r\n        expect heldHigh(dut.inA, 0gt..=12gt)\r\n        expect heldHigh(dut.inB, 0gt..=12gt)\r\n        expect firstRise(dut.outA, phase = pre) == 8gt\r\n        expect firstRise(dut.outB, phase = pre) == expectedDelay()\r\n    }\r\n}",
+          "requiredDefinitions": [
+            "demo.twin.Lab",
+            "demo.twin.Timing",
+            "demo.twin.expectedDelay"
+          ],
+          "fixedParameters": {
+            "gap": {
+              "type": "Int",
+              "value": "2"
+            }
+          },
+          "fixedTypeArguments": [],
+          "portTypes": [
+            {
+              "name": "inA",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false
+            },
+            {
+              "name": "outA",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false
+            },
+            {
+              "name": "inB",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false
+            },
+            {
+              "name": "outB",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false
+            }
+          ],
+          "interface": [
+            "inA/Signal<Bool>/input",
+            "outA/Signal<Bool>/output",
+            "inB/Signal<Bool>/input",
+            "outB/Signal<Bool>/output"
+          ],
+          "inputPolicy": {
+            "version": 1,
+            "timebase": "T0",
+            "unit": "gt",
+            "sampling": "pre,actions,post,tick",
+            "waitPhase": "post",
+            "resume": "nextOpenAction",
+            "trials": {
+              "default": {
+                "mode": "fixed",
+                "stateWaitChecks": []
+              }
+            }
+          },
+          "contractFormat": 2,
+          "fixedMounts": {
+            "main": {
+              "part": "main",
+              "dimension": "minecraft:overworld",
+              "anchor": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              }
+            }
+          },
+          "originalContacts": {
+            "inA": {
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X"
+            },
+            "outA": {
+              "part": "main",
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "face": "+X"
+            },
+            "inB": {
+              "part": "main",
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 2
+              },
+              "face": "-X"
+            },
+            "outB": {
+              "part": "main",
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 2
+              },
+              "face": "+X"
+            }
+          },
+          "obligations": [
+            {
+              "path": "a.path.bed",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 62,
+                "end": 87,
+                "path": "a.path.bed",
+                "reason": "size",
+                "chain": [
+                  "a.path.bed"
+                ]
+              },
+              "indices": [],
+              "text": "size = Size(length, 2, 1)",
+              "policy": "strict",
+              "captures": {
+                "length": {
+                  "type": "Int",
+                  "value": "4"
+                }
+              },
+              "captureOrigins": {
+                "length": {
+                  "file": "src/twin.rsl",
+                  "line": 12,
+                  "column": 15,
+                  "start": 268,
+                  "end": 269,
+                  "path": "a.path.bed.length",
+                  "reason": "argument",
+                  "chain": [
+                    "a.path.bed.length",
+                    "a.path.bed.length @ src/twin.rsl:12:11"
+                  ]
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "size",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "a.path.bed",
+              "definition": "demo.twin.Bed",
+              "id": "acceptance/requirement-5e55d332-4a87-340c-ad30-d7516fd0023f",
+              "value": {
+                "x": 4,
+                "y": 2,
+                "z": 1
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-5e55d332-4a87-340c-ad30-d7516fd0023f",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "a.path",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 12,
+                "column": 5,
+                "start": 258,
+                "end": 290,
+                "path": "a.path",
+                "reason": "placement",
+                "chain": [
+                  "a.path"
+                ]
+              },
+              "indices": [],
+              "text": "place Bed(4) as bed at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "a.path",
+              "definition": "demo.twin.Track",
+              "id": "acceptance/requirement-f757f71c-15f9-3f95-9790-921efa4a9945",
+              "target": "a.path.bed",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-f757f71c-15f9-3f95-9790-921efa4a9945",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "a",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 20,
+                "column": 5,
+                "start": 526,
+                "end": 564,
+                "path": "a",
+                "reason": "placement",
+                "chain": [
+                  "a"
+                ]
+              },
+              "indices": [],
+              "text": "place Track(tail) as path at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "a",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-c52f28af-ab88-306e-a16e-1de7fcb76b9d",
+              "target": "a.path",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "PUBLIC",
+              "originId": "requirement-c52f28af-ab88-306e-a16e-1de7fcb76b9d",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "a",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 21,
+                "column": 5,
+                "start": 570,
+                "end": 618,
+                "path": "a",
+                "reason": "port",
+                "chain": [
+                  "a"
+                ]
+              },
+              "indices": [],
+              "text": "input src: Signal<Bool> at path[0, 1, 0] face -X",
+              "policy": "strict",
+              "captures": {
+                "path": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "a.path"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "a",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-919baf47-76ad-3f4a-b02e-990c6cf8da7f",
+              "name": "a.src",
+              "port": "src",
+              "contactFixed": true,
+              "owner": "a.path",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-919baf47-76ad-3f4a-b02e-990c6cf8da7f",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "a",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 22,
+                "column": 5,
+                "start": 624,
+                "end": 673,
+                "path": "a",
+                "reason": "port",
+                "chain": [
+                  "a"
+                ]
+              },
+              "indices": [],
+              "text": "output dst: Signal<Bool> at path[3, 1, 0] face +X",
+              "policy": "strict",
+              "captures": {
+                "path": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "a.path"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "a",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-24df79c2-a979-3cda-978b-65044661ace9",
+              "name": "a.dst",
+              "port": "dst",
+              "contactFixed": true,
+              "owner": "a.path",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "face": "+X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-24df79c2-a979-3cda-978b-65044661ace9",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 26,
+                "column": 5,
+                "start": 727,
+                "end": 757,
+                "path": "",
+                "reason": "placement",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "place Lane() as a at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-a59a4d0c-341b-3499-a76c-93fcca87768d",
+              "target": "a",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-a59a4d0c-341b-3499-a76c-93fcca87768d",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b.path.bed",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 4,
+                "column": 5,
+                "start": 62,
+                "end": 87,
+                "path": "b.path.bed",
+                "reason": "size",
+                "chain": [
+                  "b.path.bed"
+                ]
+              },
+              "indices": [],
+              "text": "size = Size(length, 2, 1)",
+              "policy": "strict",
+              "captures": {
+                "length": {
+                  "type": "Int",
+                  "value": "4"
+                }
+              },
+              "captureOrigins": {
+                "length": {
+                  "file": "src/twin.rsl",
+                  "line": 12,
+                  "column": 15,
+                  "start": 268,
+                  "end": 269,
+                  "path": "b.path.bed.length",
+                  "reason": "argument",
+                  "chain": [
+                    "b.path.bed.length",
+                    "b.path.bed.length @ src/twin.rsl:12:11"
+                  ]
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "size",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "b.path.bed",
+              "definition": "demo.twin.Bed",
+              "id": "acceptance/requirement-ee3e0f37-644a-30da-95a7-9a0a8d03c23b",
+              "value": {
+                "x": 4,
+                "y": 2,
+                "z": 1
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-ee3e0f37-644a-30da-95a7-9a0a8d03c23b",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b.path",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 12,
+                "column": 5,
+                "start": 258,
+                "end": 290,
+                "path": "b.path",
+                "reason": "placement",
+                "chain": [
+                  "b.path"
+                ]
+              },
+              "indices": [],
+              "text": "place Bed(4) as bed at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "b.path",
+              "definition": "demo.twin.Track",
+              "id": "acceptance/requirement-12a6eef1-54e0-3244-b61d-2f4c1f13fa69",
+              "target": "b.path.bed",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-12a6eef1-54e0-3244-b61d-2f4c1f13fa69",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 20,
+                "column": 5,
+                "start": 526,
+                "end": 564,
+                "path": "b",
+                "reason": "placement",
+                "chain": [
+                  "b"
+                ]
+              },
+              "indices": [],
+              "text": "place Track(tail) as path at (0, 0, 0)",
+              "policy": "strict",
+              "captures": {},
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "b",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-fb6c2fad-81ac-368b-b925-0df14ed8aa40",
+              "target": "b.path",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "originalScope": "PUBLIC",
+              "originId": "requirement-fb6c2fad-81ac-368b-b925-0df14ed8aa40",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 21,
+                "column": 5,
+                "start": 570,
+                "end": 618,
+                "path": "b",
+                "reason": "port",
+                "chain": [
+                  "b"
+                ]
+              },
+              "indices": [],
+              "text": "input src: Signal<Bool> at path[0, 1, 0] face -X",
+              "policy": "strict",
+              "captures": {
+                "path": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "b.path"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "b",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-3365f05c-9d08-36dd-8d2f-20a4cae20a20",
+              "name": "b.src",
+              "port": "src",
+              "contactFixed": true,
+              "owner": "b.path",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "face": "-X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-3365f05c-9d08-36dd-8d2f-20a4cae20a20",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "b",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 22,
+                "column": 5,
+                "start": 624,
+                "end": 673,
+                "path": "b",
+                "reason": "port",
+                "chain": [
+                  "b"
+                ]
+              },
+              "indices": [],
+              "text": "output dst: Signal<Bool> at path[3, 1, 0] face +X",
+              "policy": "strict",
+              "captures": {
+                "path": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "b.path"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "b",
+              "definition": "demo.twin.Lane",
+              "id": "acceptance/requirement-ce7ae6d0-b5d8-3c2a-ae69-209ffb0e14bc",
+              "name": "b.dst",
+              "port": "dst",
+              "contactFixed": true,
+              "owner": "b.path",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "pos": {
+                "x": 3,
+                "y": 1,
+                "z": 0
+              },
+              "face": "+X",
+              "originalScope": "PUBLIC",
+              "originId": "requirement-ce7ae6d0-b5d8-3c2a-ae69-209ffb0e14bc",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 27,
+                "column": 5,
+                "start": 763,
+                "end": 805,
+                "path": "",
+                "reason": "placement",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "place Lane(tail = 2rt) as b at (0, 0, gap)",
+              "policy": "strict",
+              "captures": {
+                "gap": {
+                  "type": "Int",
+                  "value": "2"
+                }
+              },
+              "captureOrigins": {
+                "gap": {
+                  "file": "parameters",
+                  "line": 1,
+                  "column": 8,
+                  "start": 7,
+                  "end": 8,
+                  "path": "gap",
+                  "reason": "parameter",
+                  "chain": [
+                    "gap"
+                  ]
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "placement",
+              "rule": "LAYOUT",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-4a367a64-394d-36f2-8348-f6d226f31585",
+              "target": "b",
+              "mode": "fixed",
+              "readonly": false,
+              "orientation": {
+                "rotate": 0,
+                "readonly": false
+              },
+              "arrangement": {
+                "pin": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2
+                },
+                "deferred": false
+              },
+              "transform": {
+                "xAxis": {
+                  "x": 1,
+                  "y": 0,
+                  "z": 0
+                },
+                "yAxis": {
+                  "x": 0,
+                  "y": 1,
+                  "z": 0
+                },
+                "zAxis": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 1
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2
+                }
+              },
+              "originalScope": "CALLER",
+              "originId": "requirement-4a367a64-394d-36f2-8348-f6d226f31585",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 28,
+                "column": 5,
+                "start": 811,
+                "end": 830,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose a.src as inA",
+              "policy": "strict",
+              "captures": {
+                "a": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "a"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-4398b80c-8418-3263-92a5-f1166cb4789a",
+              "name": "inA",
+              "port": "inA",
+              "contactFixed": false,
+              "target": "a.src",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-4398b80c-8418-3263-92a5-f1166cb4789a",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 29,
+                "column": 5,
+                "start": 836,
+                "end": 856,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose a.dst as outA",
+              "policy": "strict",
+              "captures": {
+                "a": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "a"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-48370455-284a-3787-8aa0-b28de5e61f7a",
+              "name": "outA",
+              "port": "outA",
+              "contactFixed": false,
+              "target": "a.dst",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-48370455-284a-3787-8aa0-b28de5e61f7a",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 30,
+                "column": 5,
+                "start": 862,
+                "end": 881,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose b.src as inB",
+              "policy": "strict",
+              "captures": {
+                "b": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "b"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-5416ebce-f7d1-3ff7-9117-b8dd895a4f8d",
+              "name": "inB",
+              "port": "inB",
+              "contactFixed": false,
+              "target": "b.src",
+              "direction": "input",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-5416ebce-f7d1-3ff7-9117-b8dd895a4f8d",
+              "originalStatus": "PASS"
+            },
+            {
+              "path": "",
+              "part": "main",
+              "source": {
+                "file": "src/twin.rsl",
+                "line": 31,
+                "column": 5,
+                "start": 887,
+                "end": 907,
+                "path": "",
+                "reason": "port",
+                "chain": [
+                  ""
+                ]
+              },
+              "indices": [],
+              "text": "expose b.dst as outB",
+              "policy": "strict",
+              "captures": {
+                "b": {
+                  "type": "Instance",
+                  "readonly": false,
+                  "path": "b"
+                }
+              },
+              "scope": "ACCEPTANCE",
+              "operation": "port",
+              "rule": "STATIC",
+              "status": "UNKNOWN",
+              "instance": "demo.twin.TwinDelay",
+              "definition": "demo.twin.TwinDelay",
+              "id": "acceptance/requirement-2bd9bf14-feb0-3b90-a6b3-64cdbc469f34",
+              "name": "outB",
+              "port": "outB",
+              "contactFixed": false,
+              "target": "b.dst",
+              "direction": "output",
+              "type": "Signal<Bool>",
+              "readonly": false,
+              "originalScope": "PUBLIC",
+              "originId": "requirement-2bd9bf14-feb0-3b90-a6b3-64cdbc469f34",
+              "originalStatus": "PASS"
+            }
+          ],
+          "fixedHolders": [],
+          "diagnostic": {
+            "baseSpecId": "spec-460e2133-a980-38bf-af34-b5986157f609",
+            "at": 4,
+            "request": {
+              "runId": "run-a7cbae6e-4850-45ed-baf1-e0e34e072a59",
+              "at": 4,
+              "inputs": [
+                {
+                  "port": "inA",
+                  "value": false
+                }
+              ],
+              "project": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\final1\\jobs\\twin",
+              "trial": "default",
+              "offline": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "slotPlan": {
+    "status": "PLANNED",
+    "placementId": "98cfe3bb-684f-48a9-8604-653f5f7dac8f",
+    "planRevision": 1,
+    "candidateId": "loaded",
+    "mode": "survival",
+    "next": {
+      "step": 2,
+      "part": "main",
+      "world": {
+        "x": 104,
+        "y": 120,
+        "z": 98
+      },
+      "block": "minecraft:chest",
+      "item": "minecraft:slime_ball",
+      "dimension": "minecraft:overworld",
+      "difference": "SHORT",
+      "stand": {
+        "x": 104,
+        "y": 120,
+        "z": 100
+      },
+      "face": "south",
+      "support": {
+        "x": 104,
+        "y": 120,
+        "z": 98
+      },
+      "interactions": 16
+    },
+    "materials": [
+      {
+        "line": {
+          "part": "main",
+          "use": "SLOT",
+          "id": "minecraft:slime_ball"
+        },
+        "needed": 8,
+        "inStock": 8,
+        "shortage": 0
+      }
+    ],
+    "diff": [
+      {
+        "step": 2,
+        "part": "main",
+        "pos": {
+          "x": 104,
+          "y": 120,
+          "z": 98
+        },
+        "difference": "SHORT",
+        "target": "minecraft:chest"
+      }
+    ],
+    "counts": {
+      "MATCH": 1,
+      "SHORT": 1
+    },
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 104,
+          "y": 120,
+          "z": 98
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "compiledProfile": "fixture"
+  },
+  "slotResult": {
+    "status": "COMPLETE",
+    "placementId": "98cfe3bb-684f-48a9-8604-653f5f7dac8f",
+    "planRevision": 1,
+    "candidateId": "loaded",
+    "mode": "survival",
+    "materials": [],
+    "diff": [],
+    "counts": {
+      "MATCH": 2
+    },
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 104,
+          "y": 120,
+          "z": 98
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "compiledProfile": "fixture",
+    "changed": 1,
+    "preserved": []
+  },
+  "otherItemPreserved": {
+    "status": "MIGRATE",
+    "placementId": "172b5ac7-447f-498c-ba16-984310be4122",
+    "planRevision": 1,
+    "candidateId": "loaded",
+    "mode": "survival",
+    "error": "Migrate the contents of minecraft:overworld@104,120,98"
+  },
+  "reserved": {
+    "status": "RESERVED",
+    "placementId": "ee4b8610-f089-41c3-b6e3-c3c73ef9527f",
+    "planRevision": 1,
+    "candidateId": "reserve",
+    "mode": "survival",
+    "error": "Obstruction at minecraft:overworld@104,120,98"
+  },
+  "entityFixture": {
+    "point": "(106.5, 120.0, 98.5)",
+    "type": "entity.minecraft.armor_stand",
+    "alive": true,
+    "bounds": "AABB[106.25, 120.0, 98.25] -> [106.75, 121.97500002384186, 98.75]"
+  },
+  "binding": {
+    "status": "REVISED",
+    "placementId": "a12c4ec4-a66c-495d-ab81-b30dbce214a3",
+    "planRevision": 2,
+    "candidateId": "actors",
+    "mode": "survival"
+  },
+  "duplicateBinding": {
+    "status": "CONFLICT",
+    "placementId": "a12c4ec4-a66c-495d-ab81-b30dbce214a3",
+    "planRevision": 2,
+    "candidateId": "actors",
+    "mode": "survival",
+    "error": "Invalid entity binding"
+  },
+  "entityCount": {
+    "status": "READY",
+    "placementId": "a12c4ec4-a66c-495d-ab81-b30dbce214a3",
+    "planRevision": 2,
+    "candidateId": "actors",
+    "mode": "survival",
+    "next": {
+      "step": 2,
+      "part": "main",
+      "world": {
+        "x": 106,
+        "y": 120,
+        "z": 98
+      },
+      "block": "minecraft:armor_stand",
+      "item": "minecraft:armor_stand",
+      "dimension": "minecraft:overworld",
+      "difference": "MISSING",
+      "stand": {
+        "x": 104,
+        "y": 120,
+        "z": 100
+      },
+      "face": "up",
+      "support": {
+        "x": 106,
+        "y": 119,
+        "z": 98
+      },
+      "interactions": 1
+    },
+    "materials": [
+      {
+        "line": {
+          "part": "main",
+          "use": "ENTITY",
+          "id": "minecraft:armor_stand"
+        },
+        "needed": 1,
+        "inStock": 0,
+        "shortage": 1
+      }
+    ],
+    "diff": [
+      {
+        "step": 2,
+        "part": "main",
+        "pos": {
+          "x": 106,
+          "y": 120,
+          "z": 98
+        },
+        "difference": "MISSING",
+        "target": "minecraft:armor_stand"
+      }
+    ],
+    "counts": {
+      "MATCH": 1,
+      "MISSING": 1
+    },
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 106,
+          "y": 120,
+          "z": 98
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "compiledProfile": "fixture"
+  },
+  "risk": {
+    "status": "REHEARSE",
+    "placementId": "c3dec18d-5eca-41ef-b26d-3dd399fb3d9f",
+    "planRevision": 1,
+    "candidateId": "risky",
+    "mode": "survival",
+    "error": "Rehearse the plan on a world copy: minecraft:overworld@105,120,98"
+  },
+  "temporary": {
+    "status": "PLANNED",
+    "placementId": "e8c5e787-d7f9-4dd8-83dc-e9e1454455ff",
+    "planRevision": 1,
+    "candidateId": "temp",
+    "mode": "survival",
+    "next": {
+      "step": 1,
+      "part": "main",
+      "world": {
+        "x": 106,
+        "y": 120,
+        "z": 98
+      },
+      "block": "minecraft:stone",
+      "item": "minecraft:stone",
+      "dimension": "minecraft:overworld",
+      "difference": "MISSING",
+      "stand": {
+        "x": 104,
+        "y": 120,
+        "z": 100
+      },
+      "face": "up",
+      "support": {
+        "x": 106,
+        "y": 119,
+        "z": 98
+      },
+      "interactions": 1
+    },
+    "materials": [
+      {
+        "line": {
+          "part": "main",
+          "use": "TEMP",
+          "id": "minecraft:stone"
+        },
+        "needed": 1,
+        "inStock": 1,
+        "shortage": 0
+      },
+      {
+        "line": {
+          "part": "main",
+          "use": "BLOCK",
+          "id": "minecraft:stone"
+        },
+        "needed": 1,
+        "inStock": 0,
+        "shortage": 1
+      }
+    ],
+    "diff": [
+      {
+        "step": 1,
+        "part": "main",
+        "pos": {
+          "x": 106,
+          "y": 120,
+          "z": 98
+        },
+        "difference": "MISSING",
+        "target": "minecraft:stone"
+      },
+      {
+        "step": 2,
+        "part": "main",
+        "pos": {
+          "x": 105,
+          "y": 120,
+          "z": 98
+        },
+        "difference": "MISSING",
+        "target": "minecraft:stone"
+      }
+    ],
+    "counts": {
+      "MATCH": 1,
+      "MISSING": 2
+    },
+    "mounts": {
+      "main": {
+        "dimension": "minecraft:overworld",
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "target": {
+          "x": 105,
+          "y": 120,
+          "z": 98
+        }
+      }
+    },
+    "warnings": [],
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "compiledProfile": "fixture"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,795 @@
+{
+  "both": {
+    "candidates": [
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "west",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 86,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              87,
+              88,
+              20
+            ],
+            [
+              87,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "height": 2,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "footprint": 2,
+          "transportDistance": 3,
+          "excavation": 0,
+          "transport": 3,
+          "yield": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          }
+        ],
+        "dominatedBy": 0
+      },
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "east",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 94,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              95,
+              88,
+              20
+            ],
+            [
+              95,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "height": 2,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "footprint": 2,
+          "transportDistance": 7,
+          "excavation": 2,
+          "transport": 7,
+          "yield": {
+            "minimum": 2.0,
+            "maximum": 2.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "pareto",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize"
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize"
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize"
+              }
+            ]
+          }
+        ],
+        "dominatedBy": 0
+      }
+    ],
+    "selectedSite": null,
+    "status": "STATIC_OK",
+    "unknown": [
+      "site.dry",
+      "transport",
+      "yield"
+    ],
+    "conflicts": [
+      "SITE_OCCUPIED 86,88,21"
+    ],
+    "comparison": {
+      "n": 1,
+      "zeroSamples": 0,
+      "mean": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "minimum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "maximum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "median": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p90": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "percentile": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p": 0.5,
+      "method": "nearest-rank"
+    },
+    "plan": {
+      "metric": "count",
+      "sourceMetric": "firstDelivery",
+      "item": "minecraft:copper_ingot",
+      "pairs": [
+        {
+          "id": "station",
+          "left": "west",
+          "right": "east"
+        }
+      ],
+      "compareBy": [
+        "siteRevision",
+        "mounts"
+      ],
+      "windowGt": 48
+    },
+    "runIds": [
+      "run-087835b1-0518-4e48-b21b-e285f65788cc",
+      "run-a5f0a341-9bea-4c42-adfb-913c5a4aef94"
+    ]
+  },
+  "freight": {
+    "candidates": [
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "east",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 94,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              95,
+              88,
+              20
+            ],
+            [
+              95,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "footprint": 2,
+          "height": 2,
+          "transportDistance": 7,
+          "excavation": 2,
+          "transport": 7,
+          "yield": {
+            "minimum": 2.0,
+            "maximum": 2.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 1
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 2
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize",
+                "weight": 4,
+                "scale": 1
+              }
+            ],
+            "score": {
+              "low": -2.5,
+              "high": -2.5
+            }
+          }
+        ],
+        "dominatedBy": 0
+      },
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "west",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 86,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              87,
+              88,
+              20
+            ],
+            [
+              87,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "footprint": 2,
+          "height": 2,
+          "transportDistance": 3,
+          "excavation": 0,
+          "transport": 3,
+          "yield": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 1
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 2
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize",
+                "weight": 4,
+                "scale": 1
+              }
+            ],
+            "score": {
+              "low": 1.5,
+              "high": 1.5
+            }
+          }
+        ],
+        "dominatedBy": 1
+      }
+    ],
+    "selectedSite": "east",
+    "status": "STATIC_OK",
+    "unknown": [
+      "site.dry",
+      "transport",
+      "yield"
+    ],
+    "conflicts": [
+      "SITE_OCCUPIED 86,88,21"
+    ],
+    "comparison": {
+      "n": 1,
+      "zeroSamples": 0,
+      "mean": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "minimum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "maximum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "median": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p90": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "percentile": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p": 0.5,
+      "method": "nearest-rank"
+    },
+    "plan": {
+      "metric": "count",
+      "sourceMetric": "firstDelivery",
+      "item": "minecraft:copper_ingot",
+      "pairs": [
+        {
+          "id": "station",
+          "left": "west",
+          "right": "east"
+        }
+      ],
+      "compareBy": [
+        "siteRevision",
+        "mounts"
+      ],
+      "windowGt": 48
+    },
+    "runIds": [
+      "run-087835b1-0518-4e48-b21b-e285f65788cc",
+      "run-a5f0a341-9bea-4c42-adfb-913c5a4aef94"
+    ]
+  },
+  "distance": {
+    "candidates": [
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "west",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 86,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              87,
+              88,
+              20
+            ],
+            [
+              87,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "footprint": 2,
+          "height": 2,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "transportDistance": 3,
+          "excavation": 0,
+          "transport": 3,
+          "yield": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 1
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 2
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize",
+                "weight": 1,
+                "scale": 1
+              }
+            ],
+            "score": {
+              "low": 1.5,
+              "high": 1.5
+            }
+          }
+        ],
+        "dominatedBy": 0
+      },
+      {
+        "candidateId": "candidate-07751d20-9e79-41ab-8437-e400823d1186",
+        "site": {
+          "id": "east",
+          "occupied": [
+            [
+              86,
+              88,
+              21
+            ]
+          ],
+          "diggable": [
+            [
+              94,
+              88,
+              19
+            ],
+            [
+              95,
+              88,
+              19
+            ]
+          ],
+          "anchor": {
+            "x": 94,
+            "y": 88,
+            "z": 20
+          },
+          "transportPath": [
+            [
+              95,
+              88,
+              20
+            ],
+            [
+              95,
+              88,
+              19
+            ],
+            [
+              89,
+              88,
+              19
+            ]
+          ]
+        },
+        "metrics": {
+          "footprint": 2,
+          "height": 2,
+          "parts": 1,
+          "wireLength": 0,
+          "blocks": 3,
+          "volume": 4,
+          "materials": 3,
+          "repeaters": 0,
+          "wire": 0,
+          "area": 2,
+          "transportDistance": 7,
+          "excavation": 2,
+          "transport": 7,
+          "yield": {
+            "minimum": 2.0,
+            "maximum": 2.0
+          }
+        },
+        "yieldBasis": "native reports",
+        "groups": [
+          {
+            "scope": "",
+            "depth": -1,
+            "ordinal": 0,
+            "mode": "weighted",
+            "terms": [
+              {
+                "objective": "excavation",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 1
+              },
+              {
+                "objective": "transport",
+                "direction": "minimize",
+                "weight": 1,
+                "scale": 2
+              },
+              {
+                "objective": "yield",
+                "direction": "maximize",
+                "weight": 1,
+                "scale": 1
+              }
+            ],
+            "score": {
+              "low": 3.5,
+              "high": 3.5
+            }
+          }
+        ],
+        "dominatedBy": 1
+      }
+    ],
+    "selectedSite": "west",
+    "status": "STATIC_OK",
+    "unknown": [
+      "site.dry",
+      "transport",
+      "yield"
+    ],
+    "conflicts": [
+      "SITE_OCCUPIED 86,88,21"
+    ],
+    "comparison": {
+      "n": 1,
+      "zeroSamples": 0,
+      "mean": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "minimum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "maximum": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "median": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p90": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "percentile": {
+        "minimum": -2.0,
+        "maximum": -2.0
+      },
+      "p": 0.5,
+      "method": "nearest-rank"
+    },
+    "plan": {
+      "metric": "count",
+      "sourceMetric": "firstDelivery",
+      "item": "minecraft:copper_ingot",
+      "pairs": [
+        {
+          "id": "station",
+          "left": "west",
+          "right": "east"
+        }
+      ],
+      "compareBy": [
+        "siteRevision",
+        "mounts"
+      ],
+      "windowGt": 48
+    },
+    "runIds": [
+      "run-087835b1-0518-4e48-b21b-e285f65788cc",
+      "run-a5f0a341-9bea-4c42-adfb-913c5a4aef94"
+    ]
+  },
+  "revised": {
+    "status": "INCONCLUSIVE",
+    "unknown": [
+      "site.dry",
+      "transport",
+      "yield",
+      "yield.siteRevision"
+    ]
+  },
+  "moved": {
+    "status": "INCONCLUSIVE",
+    "unknown": [
+      "site.dry",
+      "transport",
+      "yield",
+      "yield.anchor"
+    ]
+  }
+}

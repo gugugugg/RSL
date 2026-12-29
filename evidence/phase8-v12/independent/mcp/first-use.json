@@ -1,0 +1,201 @@
+{
+  "package": {
+    "file": "RSL-0.1.0-v1.2-stage8.zip",
+    "entries": 135,
+    "masterAndCleanCopyMatchEveryZipEntry": true
+  },
+  "directory": "含空格的 发布目录",
+  "protocol": "2025-11-25",
+  "raw": {
+    "bat": {
+      "toolCount": 54,
+      "entry": "demo.twin.TwinDelay",
+      "revision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "matches": 2
+    },
+    "java": {
+      "toolCount": 54,
+      "entry": "demo.twin.TwinDelay",
+      "revision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "matches": 2
+    }
+  },
+  "static": {
+    "entry": "demo.twin.TwinDelay",
+    "candidateId": "candidate-bac9f3e1-3006-4f7f-bf1b-9b23f05e6b80",
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "revision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+    "cells": 16,
+    "status": "STATIC_OK",
+    "source": {
+      "path": "b.tail",
+      "file": "src/twin.rsl",
+      "line": 27
+    },
+    "effective": "3rt"
+  },
+  "fail": {
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+    "runId": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "status": "FAIL",
+    "observedEdges": {
+      "default/outA/firstRise": 8,
+      "default/outB/firstRise": 10
+    },
+    "samples": [
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "pre",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "post",
+        "port": "outB",
+        "value": 0
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      }
+    ]
+  },
+  "diagnosis": {
+    "expectedGt": 8,
+    "observedGt": 10,
+    "evaluatedGt": 12,
+    "code": "TIMING_LATE",
+    "world": {
+      "x": 3,
+      "y": 81,
+      "z": 2
+    },
+    "upstreamWorld": {
+      "x": 2,
+      "y": 81,
+      "z": 2
+    },
+    "upstreamValue": "3rt"
+  },
+  "pass": {
+    "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+    "candidateId": "candidate-33dc0c96-5411-4620-a221-ade836350b57",
+    "runId": "run-c5e93bf0-d994-4540-a985-00cf1ad6c9e9",
+    "status": "PASS",
+    "observedEdges": {
+      "default/outA/firstRise": 8,
+      "default/outB/firstRise": 8
+    },
+    "samples": [
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 8,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 9,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "pre",
+        "port": "outB",
+        "value": 15
+      },
+      {
+        "trial": "default",
+        "gt": 10,
+        "phase": "post",
+        "port": "outB",
+        "value": 15
+      }
+    ]
+  },
+  "status": "PASS",
+  "freshGameRuns": 0,
+  "archivedPreview": {
+    "status": "PREVIEW",
+    "applicable": true,
+    "applied": false,
+    "proposalId": "proposal-0f0b994b-938e-343b-b07c-e496682eed43",
+    "parentRunId": "run-6666b769-9d94-45c3-8335-3831f8163bea",
+    "authorization": {
+      "actor": "local",
+      "rootJobId": "job-7ec6e584-1564-48f2-ad55-6e823d337c24",
+      "candidateId": "candidate-52d78ddf-8e06-486a-a9b3-1a58689db8e7",
+      "baseRevision": "rev-2441eeb8-924d-3393-b539-63a143c12b1d",
+      "role": "dut",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "paths": [
+        "b.tail"
+      ]
+    },
+    "physicalChanges": [
+      {
+        "kind": "state",
+        "change": "modified",
+        "before": "3",
+        "after": "2",
+        "part": "main",
+        "pos": {
+          "x": 2,
+          "y": 1,
+          "z": 2
+        },
+        "block": "minecraft:repeater",
+        "property": "delay",
+        "sourcePath": "b.tail"
+      }
+    ]
+  }
+}

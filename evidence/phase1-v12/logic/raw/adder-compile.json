@@ -1,0 +1,674 @@
+{
+  "status": "STATIC_OK",
+  "entry": "bench.logic.Adder",
+  "revision": "rev-70c4979e-d2ca-37f4-ae7c-6184bc789ef4",
+  "designId": "design-59ca9135-a09f-3178-a894-5ef5936844ac",
+  "candidateId": "candidate-b03ae77f-63b5-4b1e-8e97-838700be7312",
+  "profileId": "rsl-8575b9a3-66c4-3a99-893e-72ce1c72da02",
+  "blueprint": "candidate.rsbp",
+  "parts": [
+    {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 966,
+        "y": 4,
+        "z": 380
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "runMax": {
+        "x": 966,
+        "y": 4,
+        "z": 380
+      }
+    }
+  ],
+  "cells": 43546,
+  "counts": {
+    "minecraft:redstone_wall_torch": 113,
+    "minecraft:redstone_wire": 19832,
+    "minecraft:repeater": 1828,
+    "minecraft:stone": 21773
+  },
+  "ports": [
+    {
+      "name": "left[0]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "left[1]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 28,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "left[2]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 42,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "right[0]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 56,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<2>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "right[1]",
+      "direction": "input",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 70,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<2>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "choose",
+      "direction": "input",
+      "type": "Signal<Bool>",
+      "part": "main",
+      "pos": {
+        "x": 84,
+        "y": 1,
+        "z": 0
+      },
+      "face": "-Z",
+      "owner": "Adder",
+      "readonly": false
+    },
+    {
+      "name": "wide[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 140,
+        "y": 1,
+        "z": 122
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<4>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "wide[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 266,
+        "y": 1,
+        "z": 134
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<4>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "wide[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 336,
+        "y": 1,
+        "z": 146
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<4>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "wide[3]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 350,
+        "y": 1,
+        "z": 116
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<4>>",
+      "lane": 3,
+      "readonly": false
+    },
+    {
+      "name": "modular[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 140,
+        "y": 1,
+        "z": 125
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "modular[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 266,
+        "y": 1,
+        "z": 137
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "modular[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 336,
+        "y": 1,
+        "z": 149
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "limited[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 378,
+        "y": 1,
+        "z": 128
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "limited[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 406,
+        "y": 1,
+        "z": 140
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "limited[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 434,
+        "y": 1,
+        "z": 152
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "carry",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 350,
+        "y": 1,
+        "z": 119
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "readonly": false
+    },
+    {
+      "name": "low[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 140,
+        "y": 1,
+        "z": 128
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "low[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 266,
+        "y": 1,
+        "z": 140
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "low[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 336,
+        "y": 1,
+        "z": 152
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "product[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 154,
+        "y": 1,
+        "z": 71
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<5>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "product[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 616,
+        "y": 1,
+        "z": 230
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<5>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "product[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 742,
+        "y": 1,
+        "z": 284
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<5>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "product[3]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 812,
+        "y": 1,
+        "z": 314
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<5>>",
+      "lane": 3,
+      "readonly": false
+    },
+    {
+      "name": "product[4]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 826,
+        "y": 1,
+        "z": 320
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<5>>",
+      "lane": 4,
+      "readonly": false
+    },
+    {
+      "name": "backward[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 42,
+        "y": 1,
+        "z": 365
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "backward[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 28,
+        "y": 1,
+        "z": 347
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "backward[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 14,
+        "y": 1,
+        "z": 323
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    },
+    {
+      "name": "selected[0]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 882,
+        "y": 1,
+        "z": 344
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 0,
+      "readonly": false
+    },
+    {
+      "name": "selected[1]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 924,
+        "y": 1,
+        "z": 362
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 1,
+      "readonly": false
+    },
+    {
+      "name": "selected[2]",
+      "direction": "output",
+      "type": "Signal<Bit>",
+      "part": "main",
+      "pos": {
+        "x": 966,
+        "y": 1,
+        "z": 380
+      },
+      "face": "+X",
+      "owner": "Adder",
+      "aggregate": "Signal<Bits<3>>",
+      "lane": 2,
+      "readonly": false
+    }
+  ],
+  "tests": [
+    "bench.signals.Read"
+  ],
+  "unchecked": [
+    "minecraft:redstone_wire",
+    "minecraft:repeater",
+    "minecraft:redstone_wall_torch"
+  ],
+  "language": "1.0",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "compiler": "0.1.0",
+  "compilerBuild": "v1.2-stage1",
+  "minecraft": "26.4.1",
+  "loader": "0.20.1",
+  "parameters": {},
+  "parameterOrigins": {},
+  "parameterDeclarations": {},
+  "typeArguments": [],
+  "pendingChecks": [
+    {
+      "block": "minecraft:redstone_wire",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "instance": "Adder",
+      "source": {
+        "file": "src/bank.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 415,
+        "end": 837,
+        "path": "Adder.0",
+        "reason": "logic.fanout",
+        "chain": [
+          "Adder.0",
+          "fanout"
+        ]
+      },
+      "count": 19832
+    },
+    {
+      "block": "minecraft:repeater",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 12
+      },
+      "instance": "Adder",
+      "source": {
+        "file": "src/bank.rsl",
+        "line": 15,
+        "column": 5,
+        "start": 415,
+        "end": 837,
+        "path": "Adder.0",
+        "reason": "logic.fanout",
+        "chain": [
+          "Adder.0",
+          "fanout"
+        ]
+      },
+      "count": 1828
+    },
+    {
+      "block": "minecraft:redstone_wall_torch",
+      "operation": "support",
+      "rule": "WORLD",
+      "part": "main",
+      "position": {
+        "x": 97,
+        "y": 1,
+        "z": 2
+      },
+      "instance": "Adder",
+      "source": {
+        "file": "src/bank.rsl",
+        "line": 18,
+        "column": 16,
+        "start": 521,
+        "end": 533,
+        "path": "Adder.g8",
+        "reason": "logic.nand",
+        "chain": [
+          "Adder.g8",
+          "nand"
+        ]
+      },
+      "count": 113
+    }
+  ],
+  "capabilities": {
+    "minecraft:redstone_wall_torch": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "WORLD",
+      "transform": "STATIC",
+      "wiring": "UNSUPPORTED"
+    },
+    "minecraft:redstone_wire": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "WORLD",
+      "transform": "STATIC",
+      "wiring": "WORLD"
+    },
+    "minecraft:repeater": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "WORLD",
+      "transform": "STATIC",
+      "wiring": "WORLD"
+    },
+    "minecraft:stone": {
+      "behavior": "WORLD",
+      "placement": "WORLD",
+      "state": "STATIC",
+      "support": "STATIC",
+      "transform": "STATIC",
+      "wiring": "UNSUPPORTED"
+    }
+  },
+  "warnings": []
+}

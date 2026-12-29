@@ -1,0 +1,96 @@
+{
+  "file": "dist/RSL-0.1.0-v1.2-stage1.zip",
+  "bytes": 5121902,
+  "files": 105,
+  "byteComparison": "archive = extracted = local directory",
+  "version": "0.1.0",
+  "build": "v1.2-stage1",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "minecraft": "26.4.1",
+  "sameExecutableFiles": [
+    "mods/rsl-fabric-0.1.0.jar",
+    "tools/lib/error_prone_annotations-2.50.0.jar",
+    "tools/lib/gson-2.15.0.jar",
+    "tools/lib/rsl-compiler-0.1.0.jar",
+    "tools/lib/rsl-core-0.1.0.jar",
+    "tools/lib/rsl-sim-0.1.0.jar",
+    "tools/lib/rsl-tools-0.1.0.jar"
+  ],
+  "installedComparedWithPriorTrial": {
+    "changedFiles": [
+      "manifest.json",
+      "tools/lib/rsl-sim-0.1.0.jar"
+    ],
+    "changedClasses": [
+      "dev/rsl/sim/Judge.class"
+    ]
+  },
+  "examples": [
+    {
+      "folder": "bank",
+      "entry": "lesson.bank.Bank",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "cascade",
+      "entry": "demo.cascade.Cascade",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "crossbar",
+      "entry": "demo.crossbar.Array16",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "farm",
+      "entry": "demo.farm.SlimeFarm",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "implementation",
+      "entry": "demo.implementation.Pair",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "logic",
+      "entry": "demo.logic.HalfAdder",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "relay",
+      "entry": "demo.relay.Relay",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "sorter",
+      "entry": "demo.sorter.Sorter",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "../twin/profiles/lab-fabric.json"
+    },
+    {
+      "folder": "space",
+      "entry": "demo.space.SpaceRig",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "twin",
+      "entry": "demo.twin.TwinDelay",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    },
+    {
+      "folder": "validation",
+      "entry": "demo.validation.Rig",
+      "semanticRevision": "rsl-1.0-draft.2",
+      "target": "profiles/lab-fabric.json"
+    }
+  ]
+}

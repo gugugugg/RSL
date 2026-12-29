@@ -1,0 +1,90 @@
+{
+  "designId": "design-02b497ec-2a25-3770-9b01-472bfd45804b",
+  "instances": [
+    {
+      "path": "",
+      "definition": "demo.implementation.Pair",
+      "kind": "machine",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/pair.rsl",
+        "start": 781,
+        "end": 997,
+        "line": 27,
+        "column": 1,
+        "endLine": 34,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "a",
+      "definition": "demo.implementation.DelayLine",
+      "kind": "component",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/pair.rsl",
+        "start": 28,
+        "end": 124,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "a",
+      "definition": "demo.implementation.Fast",
+      "kind": "impl",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/pair.rsl",
+        "start": 126,
+        "end": 426,
+        "line": 8,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "b",
+      "definition": "demo.implementation.DelayLine",
+      "kind": "component",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/pair.rsl",
+        "start": 28,
+        "end": 124,
+        "line": 3,
+        "column": 1,
+        "endLine": 6,
+        "endColumn": 2
+      }
+    },
+    {
+      "path": "b",
+      "definition": "demo.implementation.Fast",
+      "kind": "impl",
+      "part": "main",
+      "parameters": {},
+      "origins": {},
+      "definitionSpan": {
+        "file": "src/pair.rsl",
+        "start": 126,
+        "end": 426,
+        "line": 8,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+subprojects {
+    apply plugin: 'java-library'
+    group = 'dev.rsl'
+    version = '0.1.0'
+    repositories {
+        mavenCentral()
+        maven { url = 'https://libraries.minecraft.net/' }
+    }
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+    }
+}
+
+project(':rsl-compiler') { dependencies { implementation project(':rsl-core') } }
+project(':rsl-sim') { dependencies { implementation project(':rsl-core') } }

@@ -1,0 +1,74 @@
+{
+  "2": {
+    "sequence": 1,
+    "intent": {
+      "placementId": "51c462e4-8983-476a-abb7-4538dead68e6",
+      "planRevision": 1,
+      "step": 2,
+      "actor": "1b4ad876-9f2c-479b-a901-5a574d0e57f7",
+      "mode": "creative",
+      "action": "APPLY",
+      "location": "minecraft:the_nether@166,78,163",
+      "before": {
+        "id": "minecraft:air",
+        "state": {}
+      },
+      "expected": {
+        "id": "minecraft:barrel",
+        "state": {
+          "facing": "west",
+          "open": "false"
+        }
+      },
+      "inventory": {},
+      "expectedInventory": {}
+    },
+    "actual": {
+      "id": "minecraft:barrel",
+      "state": {
+        "facing": "west",
+        "open": "false"
+      },
+      "blockEntity": "minecraft:barrel",
+      "config": "{Items:[],components:{}}"
+    },
+    "inventory": {},
+    "decision": "SKIP",
+    "note": "OBSERVED"
+  },
+  "4": {
+    "sequence": 2,
+    "intent": {
+      "placementId": "51c462e4-8983-476a-abb7-4538dead68e6",
+      "planRevision": 1,
+      "step": 4,
+      "actor": "1b4ad876-9f2c-479b-a901-5a574d0e57f7",
+      "mode": "creative",
+      "action": "APPLY",
+      "location": "minecraft:the_nether@166,78,163",
+      "before": {
+        "slot": 8,
+        "stack": {}
+      },
+      "expected": {
+        "slot": 8,
+        "stack": {
+          "id": "minecraft:redstone",
+          "count": 11
+        }
+      },
+      "inventory": {},
+      "expectedInventory": {}
+    },
+    "actual": {
+      "slot": 8,
+      "stack": {
+        "id": "minecraft:redstone",
+        "count": 11
+      }
+    },
+    "inventory": {},
+    "decision": "SKIP",
+    "note": "OBSERVED"
+  }
+}

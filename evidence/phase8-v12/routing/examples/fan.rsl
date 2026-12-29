@@ -1,0 +1,24 @@
+module test.branch
+component Source {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0,1,0] face -X
+    output send: Signal<Bool> at self[0,1,0] face +X
+}
+component Receiver {
+    self[0..=1,0,0] = mc.stone
+    self[0..=1,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+    output show: Signal<Bool> at self[1,1,0] face +X
+    contract = transfer(read, show, path=combinational, relation=identity, delay=0gt, minimumPower=8)
+}
+machine Fan {
+    place Source() as sender at (0,0,0) fixed
+    place Receiver() as near at (5,0,0) fixed
+    place Receiver() as far at (9,0,3) fixed
+    connect sender.send -> near.read auto
+    connect sender.send -> far.read auto
+    expose sender.src as trigger
+    expose near.show as mainLamp
+    expose far.show as spareLamp
+}

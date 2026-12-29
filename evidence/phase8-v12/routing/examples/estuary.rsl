@@ -1,0 +1,41 @@
+module site.estuary
+
+component Emitter {
+    output send: Signal<Bool>
+}
+impl Standard for Emitter {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    output send: Signal<Bool> at self[0,1,0] face +X
+}
+impl Enclosed for Emitter {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[-1,0,0] = mc.glass
+    output send: Signal<Bool> at self[0,1,0] face +X
+}
+component Reader {
+    self[0,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+}
+component Relay {
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = 1rt)
+    self[2,1,0] = mc.redstone_wire
+    input read: Signal<Bool> at self[0,1,0] face -X
+    output forward: Signal<Bool> at self[2,1,0] face +X
+}
+machine Buoy(width: PositiveInt = 12) {
+    place Emitter() as crane using Standard at (0,0,0) fixed
+    place Reader() as display at (width,0,4) fixed
+    place Relay() as relay at (21,0,0) fixed
+    place Reader() as hook at (31,0,0) fixed
+    place Emitter() as signal using Standard at (0,0,38) fixed
+    place Reader() as lamp at (13,0,38) fixed
+    connect signal.send -> lamp.read auto
+    connect crane.send -> relay.read auto
+    connect relay.forward -> hook.read auto
+    connect crane.send -> display.read auto
+}

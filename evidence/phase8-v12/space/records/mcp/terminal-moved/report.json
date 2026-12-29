@@ -1,0 +1,954 @@
+{
+  "schema": 1,
+  "measurementOnly": false,
+  "specId": "spec-e2b3889b-bba5-356e-8045-1382d54d4913",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "candidateId": "candidate-43077647-2ce9-4f5c-bc5e-260320ff92d7",
+  "designId": "design-c15c01c2-3481-346e-aa66-1e894d18701e",
+  "runId": "run-3bf82788-6fd6-4cea-b253-a70a1a0d6b61",
+  "test": "verification.rig.Moved",
+  "runs": 1,
+  "environment": {
+    "name": "verification.rig.Lab",
+    "mounts": {
+      "main": {
+        "x": -9,
+        "y": 75,
+        "z": 20
+      }
+    },
+    "conditions": {
+      "world": {
+        "kind": "empty",
+        "args": [
+          "minecraft:overworld"
+        ]
+      },
+      "chunks": "loaded",
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    },
+    "assumptions": {},
+    "site": {
+      "status": "PASS",
+      "seed": 0,
+      "minY": -64,
+      "maxY": 319,
+      "rules": {
+        "spawnMobs": false,
+        "randomTickSpeed": 0,
+        "difficulty": "PEACEFUL"
+      },
+      "chunks": [
+        {
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "x": -1,
+          "z": 1,
+          "volume": {
+            "min": {
+              "x": -15,
+              "y": 74,
+              "z": 19
+            },
+            "max": {
+              "x": -12,
+              "y": 74,
+              "z": 19
+            }
+          },
+          "buildHeight": "PASS",
+          "biomes": [
+            "minecraft:desert"
+          ],
+          "slimeChunk": false,
+          "checks": [
+            {
+              "scope": {
+                "min": {
+                  "x": -15,
+                  "y": 74,
+                  "z": 19
+                },
+                "max": {
+                  "x": -12,
+                  "y": 74,
+                  "z": 19
+                }
+              },
+              "rule": {
+                "part": "main",
+                "area": {
+                  "min": {
+                    "x": -15,
+                    "y": 74,
+                    "z": 19
+                  },
+                  "max": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "field": "world.x",
+                "allowed": [
+                  "0"
+                ],
+                "minY": -64,
+                "maxY": 319,
+                "source": {
+                  "instance": "foot",
+                  "span": {
+                    "file": "src/world.rsl",
+                    "start": 120,
+                    "end": 256,
+                    "line": 6,
+                    "column": 5,
+                    "endLine": 10,
+                    "endColumn": 6
+                  },
+                  "text": "world(self[-2,0,0]).x < 0",
+                  "part": "main",
+                  "volume": {
+                    "min": {
+                      "x": -15,
+                      "y": 74,
+                      "z": 19
+                    },
+                    "max": {
+                      "x": -12,
+                      "y": 74,
+                      "z": 19
+                    }
+                  },
+                  "statementSpan": {
+                    "file": "src/world.rsl",
+                    "start": 152,
+                    "end": 177,
+                    "line": 7,
+                    "column": 9,
+                    "endLine": 7,
+                    "endColumn": 34
+                  },
+                  "obligation": "requirement-79829760-5a7e-3633-bb0e-afa3e29d57c9",
+                  "matches": true,
+                  "localPoint": {
+                    "x": -2,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "partitionPoint": {
+                    "x": -1,
+                    "y": 0,
+                    "z": 2
+                  },
+                  "worldPoint": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "op": "<",
+                "fromGt": 0,
+                "untilGt": 2147483647
+              },
+              "status": "PASS"
+            },
+            {
+              "scope": {
+                "min": {
+                  "x": -15,
+                  "y": 74,
+                  "z": 19
+                },
+                "max": {
+                  "x": -12,
+                  "y": 74,
+                  "z": 19
+                }
+              },
+              "rule": {
+                "part": "main",
+                "area": {
+                  "min": {
+                    "x": -15,
+                    "y": 74,
+                    "z": 19
+                  },
+                  "max": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "field": "world.y",
+                "allowed": [
+                  "74"
+                ],
+                "minY": -64,
+                "maxY": 319,
+                "source": {
+                  "instance": "foot",
+                  "span": {
+                    "file": "src/world.rsl",
+                    "start": 120,
+                    "end": 256,
+                    "line": 6,
+                    "column": 5,
+                    "endLine": 10,
+                    "endColumn": 6
+                  },
+                  "text": "world(Pos(-2,0,0)).y == 74",
+                  "part": "main",
+                  "volume": {
+                    "min": {
+                      "x": -15,
+                      "y": 74,
+                      "z": 19
+                    },
+                    "max": {
+                      "x": -12,
+                      "y": 74,
+                      "z": 19
+                    }
+                  },
+                  "statementSpan": {
+                    "file": "src/world.rsl",
+                    "start": 187,
+                    "end": 213,
+                    "line": 8,
+                    "column": 9,
+                    "endLine": 8,
+                    "endColumn": 35
+                  },
+                  "obligation": "requirement-968a87dd-6ebb-3b27-89f6-ffc127b33636",
+                  "matches": true,
+                  "localPoint": {
+                    "x": -2,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "partitionPoint": {
+                    "x": -1,
+                    "y": 0,
+                    "z": 2
+                  },
+                  "worldPoint": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "op": "==",
+                "fromGt": 0,
+                "untilGt": 2147483647
+              },
+              "status": "PASS"
+            },
+            {
+              "scope": {
+                "min": {
+                  "x": -15,
+                  "y": 74,
+                  "z": 19
+                },
+                "max": {
+                  "x": -12,
+                  "y": 74,
+                  "z": 19
+                }
+              },
+              "rule": {
+                "part": "main",
+                "area": {
+                  "min": {
+                    "x": -15,
+                    "y": 74,
+                    "z": 19
+                  },
+                  "max": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "field": "world.z",
+                "allowed": [
+                  "19"
+                ],
+                "minY": -64,
+                "maxY": 319,
+                "source": {
+                  "instance": "foot",
+                  "span": {
+                    "file": "src/world.rsl",
+                    "start": 120,
+                    "end": 256,
+                    "line": 6,
+                    "column": 5,
+                    "endLine": 10,
+                    "endColumn": 6
+                  },
+                  "text": "19 == world(Pos(-2,0,0)).z",
+                  "part": "main",
+                  "volume": {
+                    "min": {
+                      "x": -15,
+                      "y": 74,
+                      "z": 19
+                    },
+                    "max": {
+                      "x": -12,
+                      "y": 74,
+                      "z": 19
+                    }
+                  },
+                  "statementSpan": {
+                    "file": "src/world.rsl",
+                    "start": 223,
+                    "end": 249,
+                    "line": 9,
+                    "column": 9,
+                    "endLine": 9,
+                    "endColumn": 35
+                  },
+                  "obligation": "requirement-23532cfa-7201-33a3-bb2c-dc97b3cd5d1c",
+                  "matches": true,
+                  "localPoint": {
+                    "x": -2,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "partitionPoint": {
+                    "x": -1,
+                    "y": 0,
+                    "z": 2
+                  },
+                  "worldPoint": {
+                    "x": -12,
+                    "y": 74,
+                    "z": 19
+                  }
+                },
+                "op": "==",
+                "fromGt": 0,
+                "untilGt": 2147483647
+              },
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "unknown": [],
+      "assumptions": {},
+      "dimensions": {
+        "main": "minecraft:overworld"
+      }
+    }
+  },
+  "assertions": 1,
+  "ports": {},
+  "observedEdges": {},
+  "inputs": {
+    "default": {}
+  },
+  "checks": [
+    {
+      "trial": "default",
+      "gt": 0,
+      "phase": "post",
+      "stage": "timeline",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 35,
+        "column": 9,
+        "start": 896,
+        "end": 944,
+        "path": "Moved",
+        "reason": "timeline",
+        "chain": [
+          "Moved"
+        ]
+      },
+      "evaluatedGt": 0,
+      "mode": "instant",
+      "ports": [],
+      "status": "PASS",
+      "window": 0
+    }
+  ],
+  "diagnostics": [],
+  "trace": "observations.json",
+  "status": "PASS",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "obligations": [
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 7,
+        "column": 9,
+        "start": 152,
+        "end": 177,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "world(self[-2,0,0]).x < 0",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "acceptance/requirement-79829760-5a7e-3633-bb0e-afa3e29d57c9",
+      "originalScope": "CALLER",
+      "originId": "requirement-79829760-5a7e-3633-bb0e-afa3e29d57c9",
+      "originalStatus": "UNKNOWN",
+      "candidateCheckId": "requirement-79829760-5a7e-3633-bb0e-afa3e29d57c9",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 8,
+        "column": 9,
+        "start": 187,
+        "end": 213,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "world(Pos(-2,0,0)).y == 74",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "acceptance/requirement-968a87dd-6ebb-3b27-89f6-ffc127b33636",
+      "originalScope": "CALLER",
+      "originId": "requirement-968a87dd-6ebb-3b27-89f6-ffc127b33636",
+      "originalStatus": "UNKNOWN",
+      "candidateCheckId": "requirement-968a87dd-6ebb-3b27-89f6-ffc127b33636",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 9,
+        "column": 9,
+        "start": 223,
+        "end": 249,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "19 == world(Pos(-2,0,0)).z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "acceptance/requirement-23532cfa-7201-33a3-bb2c-dc97b3cd5d1c",
+      "originalScope": "CALLER",
+      "originId": "requirement-23532cfa-7201-33a3-bb2c-dc97b3cd5d1c",
+      "originalStatus": "UNKNOWN",
+      "candidateCheckId": "requirement-23532cfa-7201-33a3-bb2c-dc97b3cd5d1c",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 323,
+        "end": 364,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Deck() as foot at (-4,0,2) mirror X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "ACCEPTANCE",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "verification.rig.PulseRack",
+      "definition": "verification.rig.PulseRack",
+      "id": "acceptance/requirement-a5dd900b-00bc-313c-a0a2-7a55c5f39156",
+      "target": "foot",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "mirror": "X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -4,
+          "y": 0,
+          "z": 2
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -3,
+          "y": 0,
+          "z": 2
+        }
+      },
+      "originalScope": "CALLER",
+      "originId": "requirement-a5dd900b-00bc-313c-a0a2-7a55c5f39156",
+      "originalStatus": "PASS",
+      "candidateCheckId": "requirement-a5dd900b-00bc-313c-a0a2-7a55c5f39156"
+    },
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 7,
+        "column": 9,
+        "start": 152,
+        "end": 177,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "world(self[-2,0,0]).x < 0",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "requirement-79829760-5a7e-3633-bb0e-afa3e29d57c9",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 8,
+        "column": 9,
+        "start": 187,
+        "end": 213,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "world(Pos(-2,0,0)).y == 74",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "requirement-968a87dd-6ebb-3b27-89f6-ffc127b33636",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "foot",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 9,
+        "column": 9,
+        "start": 223,
+        "end": 249,
+        "path": "foot",
+        "reason": "environment",
+        "chain": [
+          "foot"
+        ]
+      },
+      "indices": [],
+      "text": "19 == world(Pos(-2,0,0)).z",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "environment",
+      "rule": "WORLD",
+      "status": "PASS",
+      "instance": "foot",
+      "definition": "verification.rig.Deck",
+      "id": "requirement-23532cfa-7201-33a3-bb2c-dc97b3cd5d1c",
+      "regions": {
+        "self": {
+          "min": {
+            "x": -4,
+            "y": 0,
+            "z": 2
+          },
+          "max": {
+            "x": -1,
+            "y": 0,
+            "z": 2
+          },
+          "cells": {
+            "boxes": [
+              {
+                "lo": {
+                  "x": -4,
+                  "y": 0,
+                  "z": 2
+                },
+                "hi": {
+                  "x": -1,
+                  "y": 0,
+                  "z": 2
+                }
+              }
+            ]
+          }
+        }
+      },
+      "basis": "observations.json#site/chunks/checks"
+    },
+    {
+      "path": "",
+      "part": "main",
+      "source": {
+        "file": "src/world.rsl",
+        "line": 14,
+        "column": 5,
+        "start": 323,
+        "end": 364,
+        "path": "",
+        "reason": "placement",
+        "chain": [
+          ""
+        ]
+      },
+      "indices": [],
+      "text": "place Deck() as foot at (-4,0,2) mirror X",
+      "policy": "strict",
+      "captures": {},
+      "scope": "CALLER",
+      "operation": "placement",
+      "rule": "LAYOUT",
+      "status": "PASS",
+      "instance": "verification.rig.PulseRack",
+      "definition": "verification.rig.PulseRack",
+      "id": "requirement-a5dd900b-00bc-313c-a0a2-7a55c5f39156",
+      "target": "foot",
+      "mode": "fixed",
+      "readonly": false,
+      "orientation": {
+        "mirror": "X",
+        "rotate": 0,
+        "readonly": false
+      },
+      "arrangement": {
+        "pin": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "offset": {
+          "x": -4,
+          "y": 0,
+          "z": 2
+        },
+        "deferred": false
+      },
+      "transform": {
+        "xAxis": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": -3,
+          "y": 0,
+          "z": 2
+        }
+      }
+    }
+  ],
+  "initialStateChanges": [],
+  "timingSemantics": 1,
+  "sampleCoverage": [
+    {
+      "trial": "default",
+      "timelineBoundaries": 4,
+      "expectedBoundaries": 4,
+      "complete": true,
+      "eventStreamComplete": true
+    }
+  ],
+  "unexecuted": [],
+  "uncovered": [],
+  "complete": true,
+  "profileCheck": {
+    "compiled": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "running": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identical": true,
+    "status": "COMPATIBLE",
+    "references": [
+      "minecraft:overworld",
+      "minecraft:stone"
+    ],
+    "referencesByRegistry": {
+      "minecraft:block": [
+        "minecraft:stone"
+      ],
+      "minecraft:dimension": [
+        "minecraft:overworld"
+      ]
+    },
+    "changedMods": {},
+    "changedSettings": {},
+    "packsChanged": false,
+    "conflicts": [],
+    "usedChanges": [],
+    "unusedChanges": [],
+    "semanticGaps": []
+  },
+  "planId": "plan-08618dd2-41b5-3833-bb3c-7c888deb8b22",
+  "history": {
+    "format": "rsl.events/2",
+    "runId": "run-3bf82788-6fd6-4cea-b253-a70a1a0d6b61",
+    "file": "history.rsev",
+    "trials": [
+      {
+        "trial": "default",
+        "samples": 4,
+        "events": 0,
+        "duration": 1,
+        "snapshots": []
+      }
+    ]
+  },
+  "rootJobId": "job-6322d36c-1864-4b5e-93cf-6f4a4972774d",
+  "specRevision": "rev-aa1c393a-a007-3217-b183-71643a7919af",
+  "member": 0,
+  "role": "dut",
+  "advancedGt": 1,
+  "reservedGt": 1,
+  "mapping": {},
+  "candidateRevision": "rev-aa1c393a-a007-3217-b183-71643a7919af"
+}

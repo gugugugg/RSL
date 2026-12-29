@@ -1,0 +1,326 @@
+{
+  "routes": [
+    {
+      "candidateId": "candidate-8f6aaacc-d163-4367-9c77-cf598c5f682d",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-4f80b823-ea41-3af1-95cd-24e0ed2d21e9",
+      "counts": {
+        "minecraft:barrel": 1,
+        "minecraft:redstone_wire": 8,
+        "minecraft:stone": 8
+      },
+      "tests": [
+        "verification.rig.CheckA",
+        "verification.rig.CheckB"
+      ],
+      "cells": 17,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 7,
+            "y": 1,
+            "z": 3
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 7,
+            "y": 1,
+            "z": 3
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "candidate-b0eb9f68-19f9-4982-a131-024db7b7d0b0",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-4f80b823-ea41-3af1-95cd-24e0ed2d21e9",
+      "counts": {
+        "minecraft:barrel": 1,
+        "minecraft:redstone_wire": 8,
+        "minecraft:stone": 8
+      },
+      "tests": [
+        "verification.rig.CheckA",
+        "verification.rig.CheckB"
+      ],
+      "cells": 17,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 7,
+            "y": 3,
+            "z": 3
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 7,
+            "y": 3,
+            "z": 3
+          }
+        }
+      ]
+    }
+  ],
+  "search": {
+    "designId": "design-4f80b823-ea41-3af1-95cd-24e0ed2d21e9",
+    "order": "distance"
+  },
+  "preference": {
+    "designId": "design-47d9d909-c5ca-308e-926f-d72efdbf07c3"
+  },
+  "trial": {
+    "specId": "spec-0bc2f043-012c-3afc-9918-89acb8016399",
+    "mount": {
+      "main": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    "player": {
+      "pos": {
+        "x": 5.5,
+        "y": 87.0,
+        "z": 1.5
+      },
+      "mode": "creative",
+      "actions": [
+        {
+          "gt": 0,
+          "kind": "inventory",
+          "port": "inspector",
+          "data": {
+            "inventory": [
+              {
+                "id": "minecraft:emerald",
+                "count": 7,
+                "slot": 1
+              }
+            ]
+          },
+          "source": {
+            "file": "src/cable.rsl",
+            "line": 30,
+            "column": 9,
+            "start": 874,
+            "end": 910,
+            "path": "verification.rig.Workbench.inspector",
+            "reason": "player",
+            "chain": [
+              "verification.rig.Workbench.inspector"
+            ]
+          }
+        },
+        {
+          "gt": 0,
+          "kind": "mode",
+          "port": "inspector",
+          "data": {
+            "mode": "spectator"
+          },
+          "source": {
+            "file": "src/cable.rsl",
+            "line": 31,
+            "column": 9,
+            "start": 920,
+            "end": 944,
+            "path": "verification.rig.Workbench.inspector",
+            "reason": "player",
+            "chain": [
+              "verification.rig.Workbench.inspector"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "second": {
+    "specId": "spec-4b439456-138a-38a9-af91-57f2d2b008a5",
+    "mount": {
+      "main": {
+        "x": 160,
+        "y": 80,
+        "z": 0
+      }
+    }
+  },
+  "measured": {
+    "runId": "run-7e921df3-1d4a-41bc-821a-197929337fa7",
+    "candidateId": "candidate-8f6aaacc-d163-4367-9c77-cf598c5f682d",
+    "initial": [
+      {
+        "kind": "blockEntity",
+        "world": {
+          "x": 0,
+          "y": 80,
+          "z": 3
+        },
+        "id": "minecraft:barrel",
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "inventory": [
+          {
+            "id": "minecraft:paper",
+            "count": 3,
+            "slot": 4
+          }
+        ]
+      }
+    ],
+    "injected": [
+      {
+        "trial": "default",
+        "gt": -2,
+        "alias": "guest",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 1,
+          "y": 1,
+          "z": 3
+        },
+        "world": {
+          "x": 1,
+          "y": 81,
+          "z": 3
+        },
+        "kind": "entity",
+        "id": "minecraft:minecart",
+        "point": [
+          1.5,
+          81.0,
+          3.5
+        ],
+        "count": 1,
+        "uuid": "24fb62b3-82b3-496f-8ab7-78493684a55e",
+        "request": {
+          "kind": "entity",
+          "part": "main",
+          "pos": {
+            "x": 1,
+            "y": 1,
+            "z": 3
+          },
+          "id": "minecraft:minecart",
+          "point": {
+            "x": 1.5,
+            "y": 1.0,
+            "z": 3.5
+          },
+          "count": 1
+        },
+        "nativeTime": 5120,
+        "effectiveNativeTime": 5120,
+        "effectiveGt": -2,
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "stage": "setup"
+      },
+      {
+        "trial": "default",
+        "gt": -2,
+        "alias": "sample",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": 3
+        },
+        "world": {
+          "x": 0,
+          "y": 80,
+          "z": 3
+        },
+        "kind": "stack",
+        "id": "minecraft:diamond",
+        "count": 6,
+        "before": [
+          {
+            "id": "minecraft:paper",
+            "count": 3,
+            "slot": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "minecraft:diamond",
+            "count": 6,
+            "slot": 0
+          },
+          {
+            "id": "minecraft:paper",
+            "count": 3,
+            "slot": 4
+          }
+        ],
+        "request": {
+          "kind": "stack",
+          "part": "main",
+          "pos": {
+            "x": 0,
+            "y": 0,
+            "z": 3
+          },
+          "id": "minecraft:diamond",
+          "count": 6
+        },
+        "nativeTime": 5120,
+        "effectiveNativeTime": 5120,
+        "effectiveGt": -2,
+        "requestSeq": 2,
+        "actionSeq": 2,
+        "stage": "setup"
+      }
+    ],
+    "snapshot": {
+      "file": "pre-2.rssp",
+      "sections": [
+        "format",
+        "gt",
+        "phase",
+        "trial",
+        "parent",
+        "candidateId",
+        "specId",
+        "profileId",
+        "game",
+        "cursors",
+        "worlds"
+      ]
+    }
+  },
+  "physicalUnchanged": true
+}

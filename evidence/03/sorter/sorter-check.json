@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "candidateId": "candidate-14e4b812-8063-4abc-9fe0-c0fb702f8a34",
+  "designId": "design-6899be38-00ad-32c8-bb0f-4491bd3e1705",
+  "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+  "runId": "sort-040009835",
+  "input": {
+    "minecraft:cobblestone": 7,
+    "minecraft:dirt": 5,
+    "minecraft:slime_ball": 13
+  },
+  "samples": 281,
+  "windowGt": 280,
+  "sorted": {
+    "minecraft:slime_ball": 13
+  },
+  "bypass": {
+    "minecraft:cobblestone": 7,
+    "minecraft:dirt": 5
+  },
+  "filter": {
+    "minecraft:slime_ball": 41,
+    "minecraft:stick": 4
+  },
+  "gateEnabledGt": 100,
+  "measuredStrengths": [
+    2,
+    3
+  ],
+  "firstSeenGt": {
+    "bypass/minecraft:cobblestone": 153,
+    "bypass/minecraft:dirt": 73,
+    "conveyor/minecraft:cobblestone": 145,
+    "conveyor/minecraft:dirt": 65,
+    "drain/minecraft:slime_ball": 7,
+    "feed/minecraft:cobblestone": 0,
+    "feed/minecraft:dirt": 0,
+    "feed/minecraft:slime_ball": 0,
+    "filter/minecraft:slime_ball": 0,
+    "filter/minecraft:stick": 0,
+    "sorted/minecraft:slime_ball": 15
+  },
+  "peakStocks": {
+    "bypass/minecraft:cobblestone": 7,
+    "bypass/minecraft:dirt": 5,
+    "conveyor/minecraft:cobblestone": 1,
+    "conveyor/minecraft:dirt": 1,
+    "drain/minecraft:slime_ball": 1,
+    "feed/minecraft:cobblestone": 7,
+    "feed/minecraft:dirt": 5,
+    "feed/minecraft:slime_ball": 13,
+    "filter/minecraft:slime_ball": 42,
+    "filter/minecraft:stick": 4,
+    "sorted/minecraft:slime_ball": 13
+  },
+  "sourceBounds": {
+    "minecraft:cobblestone": [
+      {
+        "source": "minecraft:cobblestone",
+        "bornGt": 0,
+        "deadlineGt": 280,
+        "count": 7,
+        "firstDelivery": {
+          "minimum": 7,
+          "maximum": 7
+        },
+        "status": "PASS"
+      }
+    ],
+    "minecraft:dirt": [
+      {
+        "source": "minecraft:dirt",
+        "bornGt": 0,
+        "deadlineGt": 280,
+        "count": 5,
+        "firstDelivery": {
+          "minimum": 5,
+          "maximum": 5
+        },
+        "status": "PASS"
+      }
+    ],
+    "minecraft:slime_ball": [
+      {
+        "source": "minecraft:slime_ball",
+        "bornGt": 0,
+        "deadlineGt": 280,
+        "count": 13,
+        "firstDelivery": {
+          "minimum": 0,
+          "maximum": 13
+        },
+        "status": "INCONCLUSIVE"
+      }
+    ]
+  }
+}

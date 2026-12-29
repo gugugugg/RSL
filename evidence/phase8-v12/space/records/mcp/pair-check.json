@@ -1,0 +1,283 @@
+{
+  "status": "PASS",
+  "previous": "records/terminal",
+  "current": "records/mcp/terminal",
+  "ignoredFields": [
+    "cases[*].candidateId",
+    "cases[?case=worldmat].newCandidate",
+    "cases[?case=header].header.candidateId"
+  ],
+  "sameAfterListedFieldsRemoved": "assembly/results.json",
+  "sameBytes": "boundaries.md",
+  "sameCliSummary": "summary.json#cli",
+  "cases": 175,
+  "freshCandidates": 78,
+  "expectedDiagnostics": 97,
+  "rotations": 24,
+  "mirrors": [
+    "",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "poses": 96,
+  "roundTripCells": 384,
+  "positiveExamples": {
+    "six": {
+      "designId": "design-c33d671d-4deb-3802-bc05-96e23caed446",
+      "cells": 16,
+      "entities": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 3,
+            "y": 1,
+            "z": 2
+          }
+        }
+      ],
+      "resumed": true,
+      "readBack": true
+    },
+    "negbox": {
+      "designId": "design-f77e7876-9af2-3d60-8ccf-131ec19cd55b",
+      "cells": 0,
+      "entities": 2,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          },
+          "max": {
+            "x": 3,
+            "y": -1,
+            "z": -1
+          },
+          "runMin": {
+            "x": -1,
+            "y": -1,
+            "z": -1
+          },
+          "runMax": {
+            "x": 3,
+            "y": -1,
+            "z": -1
+          }
+        }
+      ],
+      "resumed": true,
+      "readBack": true
+    },
+    "itercart": {
+      "designId": "design-7752c900-167b-3fa7-9fc5-b70ab949f53d",
+      "cells": 0,
+      "entities": 4,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "max": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "runMin": {
+            "x": -1,
+            "y": 0,
+            "z": -1
+          },
+          "runMax": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "resumed": true,
+      "readBack": true
+    },
+    "cascade16": {
+      "designId": "design-5296f788-df86-39ef-9891-4cab265ef5d8",
+      "cells": 32,
+      "entities": 0,
+      "parts": [
+        {
+          "id": "main",
+          "dimension": "minecraft:overworld",
+          "anchor": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "min": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "max": {
+            "x": 15,
+            "y": 1,
+            "z": 0
+          },
+          "runMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "runMax": {
+            "x": 15,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "resumed": true,
+      "readBack": true
+    }
+  },
+  "negativeExamples": {
+    "badpos": {
+      "case": "badpos",
+      "expected": "frontend/OPERATOR",
+      "diagnostic": "OPERATOR",
+      "stage": "frontend",
+      "message": "src/badpos.rsl:8:22: OPERATOR: 不支持 Pos + Pos",
+      "source": {
+        "file": "src/badpos.rsl",
+        "start": 218,
+        "end": 242,
+        "line": 8,
+        "column": 22,
+        "endLine": 8,
+        "endColumn": 46
+      },
+      "status": "PASS"
+    },
+    "cycle": {
+      "case": "cycle",
+      "expected": "structure/RECURSION",
+      "diagnostic": "RECURSION",
+      "stage": "structure",
+      "message": "src/cycle.rsl:3:24: RECURSION: verification.rig.PulseRack -> verification.rig.Nest -> verification.rig.Nest",
+      "source": {
+        "file": "src/cycle.rsl",
+        "start": 48,
+        "end": 54,
+        "line": 3,
+        "column": 24,
+        "endLine": 3,
+        "endColumn": 30
+      },
+      "status": "PASS"
+    },
+    "private": {
+      "case": "private",
+      "expected": "layout/PRIVATE",
+      "diagnostic": "PRIVATE",
+      "stage": "layout",
+      "message": "src/private.rsl:9:5: PRIVATE: 0,1,0 属于封装实例 box.mask，请通过公开端口连接或转出",
+      "source": {
+        "file": "src/private.rsl",
+        "start": 167,
+        "end": 214,
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 52
+      },
+      "status": "PASS"
+    },
+    "foreign": {
+      "case": "foreign",
+      "expected": "structure/OWNERSHIP",
+      "diagnostic": "OWNERSHIP",
+      "stage": "structure",
+      "message": "src/foreign.rsl:6:5: OWNERSHIP: 0,0,0 属于 bin，请通过有写权的实例装载",
+      "source": {
+        "file": "src/foreign.rsl",
+        "start": 123,
+        "end": 172,
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 54
+      },
+      "status": "PASS"
+    },
+    "face": {
+      "case": "face",
+      "expected": "physical/ORIENTATION",
+      "diagnostic": "ORIENTATION",
+      "stage": "physical",
+      "message": "src/face.rsl:15:5: ORIENTATION line main/0,0,1 Unsupported orientation for minecraft:redstone_wire with local up +Z",
+      "source": {
+        "file": "src/face.rsl",
+        "start": 424,
+        "end": 469,
+        "line": 15,
+        "column": 5,
+        "endLine": 15,
+        "endColumn": 50
+      },
+      "status": "PASS"
+    },
+    "cascade": {
+      "case": "cascade",
+      "expected": "structure/BOUNDS/15,0,0",
+      "diagnostic": "BOUNDS",
+      "stage": "structure",
+      "message": "src/cascade.rsl:25:1: BOUNDS:  main/15,0,0 outside Pos[x=15, y=2, z=1]",
+      "source": {
+        "file": "src/cascade.rsl",
+        "start": 663,
+        "end": 1017,
+        "line": 25,
+        "column": 1,
+        "endLine": 35,
+        "endColumn": 2
+      },
+      "status": "PASS"
+    }
+  }
+}

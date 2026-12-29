@@ -1,0 +1,5 @@
+module verification.rig
+
+machine PulseRack {
+    entity cart = spawn(mc.hopper_minecart,at=Point(0.5,0,0.5),width=0.1,height=0.1)
+}

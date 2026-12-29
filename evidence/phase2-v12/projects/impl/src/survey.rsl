@@ -1,0 +1,49 @@
+module review.field
+
+import review.probes as inst
+fn driveTicks() -> Duration {
+    return 3rt
+}
+component Sprint(tune: Duration = 1rt) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = driveTicks())
+    self[2, 1, 0] = mc.redstone_wire
+    input rx: Signal<Bool> at self[0, 1, 0] face -X
+    output tx: Signal<Bool> at self[2, 1, 0] face +X
+    require latency(rx, tx, from = rising, to = rising) <= 7gt
+}
+component Calm(tune: Duration = 3rt) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = tune)
+    self[2, 1, 0] = mc.redstone_wire
+    input rx: Signal<Bool> at self[0, 1, 0] face -X
+    output tx: Signal<Bool> at self[2, 1, 0] face +X
+    require latency(rx, tx, from = rising, to = rising) <= 11gt
+}
+impl Sprint for inst.Osc
+impl Calm for inst.Osc
+machine Survey(phase: Duration = 2rt) {
+    place inst.Osc(phase) as south using Sprint at (-9, 2, 1) forward -X fixed
+    place inst.Osc(3rt) as north using Calm at (1, 2, 14) fixed
+    expose south.rx as start
+    expose south.tx as finish
+    require latency(start, finish, from = rising, to = rising) <= 5gt
+}
+environment Hall {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(-5, 72, 2)
+}
+testbench Run for Survey(phase = 4rt) in Hall() {
+    setup {
+        drive dut.start = false
+        wait 12gt
+    }
+    timeline {
+        drive dut.start = true
+        wait 15gt
+        expect firstRise(dut.finish, phase = pre) == 6gt
+    }
+}

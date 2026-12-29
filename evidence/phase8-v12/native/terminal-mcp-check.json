@@ -1,0 +1,113 @@
+{
+  "from": "release-01",
+  "to": "terminal-mcp",
+  "scope": "编译与原生试验调用的列出类，含内部类。比较归档解压后的单项内容。",
+  "classes": {
+    "fabric": {
+      "InitialContents": 1,
+      "NativeActors": 1,
+      "NativeBlocks": 1,
+      "NativeLayout": 7,
+      "NativePortals": 4,
+      "NativeRun": 5,
+      "NativeSite": 4,
+      "NativeSpace": 2,
+      "NativeSupports": 1,
+      "NativeWorlds": 2,
+      "SlotFixture": 1,
+      "WorldLoaderMixin": 1,
+      "AfkPlayer": 2,
+      "RslTests": 1
+    },
+    "embeddedCore": {
+      "ActionValues": 2,
+      "AssertionRead": 5,
+      "FrozenBindings": 1,
+      "InputPolicy": 3,
+      "TrialArchive": 1,
+      "TrialScript": 3,
+      "ValueProgram": 5
+    },
+    "compiler": {
+      "AssertionCompiler": 1,
+      "SemanticBuiltins": 2,
+      "SemanticChecks": 6,
+      "SiteRequirements": 2,
+      "TestCompiler": 4,
+      "Parser": 2
+    },
+    "core": {
+      "ActionValues": 2,
+      "AssertionRead": 5,
+      "FrozenBindings": 1,
+      "InputPolicy": 3,
+      "TrialArchive": 1,
+      "TrialScript": 3,
+      "ValueProgram": 5
+    },
+    "sim": {
+      "InputAudit": 3,
+      "InstallationEvidence": 2,
+      "SceneAudit": 1,
+      "Judge": 5
+    },
+    "tools": {
+      "Simulations": 4
+    }
+  },
+  "scripts": {
+    "Run-World.ps1": 4106,
+    "Start-Engine.ps1": 3461,
+    "World-Trials.ps1": 3493
+  },
+  "scenario": {
+    "method": "javap -c -p dev.rsl.core.Scenario，比较已有方法的指令与注释，忽略常量池序号和空白差异。",
+    "unchanged": [
+      "private com.google.gson.JsonElement stimulus();",
+      "private com.google.gson.JsonObject contract();",
+      "private com.google.gson.JsonObject executablePlan();",
+      "private static boolean lambda$playerKeys$0(java.lang.String);",
+      "private static boolean lambda$requireCompatible$0(java.lang.String, dev.rsl.core.Blueprint$Port);",
+      "private static boolean lambda$stimulus$0(com.google.gson.JsonElement);",
+      "private static com.google.gson.JsonElement canonical(com.google.gson.JsonElement);",
+      "private static java.lang.IllegalArgumentException lambda$requireCompatible$1(java.lang.String);",
+      "private static void normalizeWorldLocation(com.google.gson.JsonObject);",
+      "public boolean sameExecution(dev.rsl.core.Scenario);",
+      "public boolean sameStimulus(dev.rsl.core.Scenario);",
+      "public boolean timingSemantics();",
+      "public com.google.gson.JsonArray obligations(dev.rsl.core.Blueprint);",
+      "public com.google.gson.JsonObject conditions();",
+      "public com.google.gson.JsonObject dependencies();",
+      "public com.google.gson.JsonObject mapping(dev.rsl.core.Blueprint);",
+      "public dev.rsl.core.Pos mount(java.lang.String);",
+      "public dev.rsl.core.Scenario freeze(dev.rsl.core.Blueprint);",
+      "public dev.rsl.core.Scenario memberOf(java.lang.String, int);",
+      "public dev.rsl.core.Scenario withDependencies(com.google.gson.JsonObject);",
+      "public dev.rsl.core.Scenario(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, dev.rsl.core.Pos>, com.google.gson.JsonObject, java.util.List<dev.rsl.core.Scenario$Trial>, com.google.gson.JsonObject);",
+      "public final boolean equals(java.lang.Object);",
+      "public final int hashCode();",
+      "public final java.lang.String toString();",
+      "public java.lang.String environment();",
+      "public java.lang.String name();",
+      "public java.lang.String planId();",
+      "public java.lang.String specId();",
+      "public java.lang.String target();",
+      "public java.util.List<dev.rsl.core.Scenario$Trial> trials();",
+      "public java.util.Map<java.lang.String, dev.rsl.core.Pos> mounts();",
+      "public static com.google.gson.JsonObject describe(dev.rsl.core.Blueprint$Port);",
+      "public static com.google.gson.JsonObject requirements(com.google.gson.JsonObject);",
+      "public static java.lang.String identity(java.lang.String, com.google.gson.JsonElement);",
+      "public static java.util.List<java.lang.String> playerKeys(com.google.gson.JsonObject);",
+      "public void requireCompatible(dev.rsl.core.Blueprint);",
+      "public void validateContract();"
+    ],
+    "added": [
+      "private static com.google.gson.JsonArray fixedSteps(dev.rsl.core.Scenario$Trial, boolean);",
+      "private static java.util.List lambda$fixedSteps$0(java.lang.Integer);",
+      "private static java.util.List lambda$fixedSteps$1(java.lang.Integer);",
+      "public dev.rsl.core.Scenario freezeGenerated(dev.rsl.core.Blueprint);"
+    ],
+    "embeddedMatchesTools": true
+  },
+  "classCount": 105
+}

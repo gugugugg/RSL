@@ -1,0 +1,6 @@
+module verification.rig
+
+machine PulseRack {
+    self[0,0,0] = block(mc.piston, facing="east")
+    clear self[1,0,0]
+}

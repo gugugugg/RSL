@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "operation": "candidate_save -> library_promote -> lock_update -> design_compile",
+  "package": "review/twin-fixed",
+  "version": "0.1.0",
+  "defaultHitsBefore": 0,
+  "includeCandidatesHits": 1,
+  "maxVolume23Hits": 0,
+  "maxVolume24Hits": 1,
+  "resolutionBefore": "Missing local dependency review.consumer -> review/twin-fixed@0.1.0 (source )",
+  "defaultHitsAfter": 1,
+  "tierAfter": "personal",
+  "originalSourceUnchanged": true,
+  "candidateSourceEqualsRepairedSource": true,
+  "byteIdenticalInBothTiers": [
+    "candidate.rsbp",
+    "profile.json",
+    "scenario.json",
+    "patch.json",
+    "repair.json",
+    "report.json",
+    "observations.json"
+  ],
+  "savedCandidateId": "candidate-c73c2d4b-1e3c-47ba-b255-99a0e0d7da06",
+  "parentCandidateId": "candidate-b2dd03b6-6bc4-49c5-80b6-01c2b9b98639",
+  "savedDesignId": "design-24fb4654-8c6f-3121-9809-bbfded7fa02d",
+  "nativeReportReevaluated": {
+    "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+    "runId": "run-a78b3130-56c8-4252-a2d7-2231f1df65de",
+    "status": "PASS",
+    "specId": "spec-578d76d9-3b6b-3ff3-a4e8-677edecb861a",
+    "test": "demo.twin.Timing"
+  },
+  "changedEnvironmentFieldsOnReevaluation": [
+    "assumptions",
+    "site"
+  ],
+  "allOtherReportFieldsEqual": true,
+  "edges": {
+    "default.outA.firstRise": 8,
+    "default.outB.firstRise": 8
+  },
+  "sourceChanges": [
+    {
+      "path": "b.tail",
+      "before": "3rt",
+      "after": "2rt",
+      "source": {
+        "file": "src/twin.rsl",
+        "line": 27,
+        "column": 23,
+        "start": 733,
+        "end": 736,
+        "path": "b.tail",
+        "reason": "delay",
+        "chain": [
+          "b.tail",
+          "b.tail @ src/twin.rsl:20:17",
+          "b.path.tail @ src/twin.rsl:15:50"
+        ]
+      }
+    }
+  ],
+  "physicalChanges": [
+    {
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "before": "3",
+      "after": "2",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "consumer": {
+    "candidateId": "candidate-4b0afd37-ad58-4f3e-b4b5-81ef6d05c48b",
+    "designId": "design-3f8e8924-6e92-3244-aba6-b88d6cd35a35",
+    "entry": "consumer.Panel",
+    "status": "STATIC_OK",
+    "cells": 16,
+    "samePortTypesAndGeometry": true,
+    "physicalChanges": []
+  }
+}

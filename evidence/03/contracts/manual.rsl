@@ -1,0 +1,8 @@
+module evidence.contract
+
+redstone Top {
+    self[0..<6, 0, 0] = mc.stone
+    wire path on self via [(0, 1, 0), (2, 1, 0), (5, 1, 0)] fixed
+    bind signal tap: Signal<Power> to path[3]
+    
+}

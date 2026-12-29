@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "rsl_probe",
+  "version": "${version}",
+  "name": "RSL 红石编程语言",
+  "description": "从 RSL 工程导入蓝图，在游戏内投影红石机器、核对施工差异并协作建造。",
+  "environment": "*",
+  "mixins": ["rsl-probe.mixins.json","rsl-farm.mixins.json","rsl-world.mixins.json"],
+  "entrypoints": {
+    "main": ["dev.rsl.probe.ProbeMod"],
+    "fabric-gametest": ["dev.rsl.probe.RslTests"],
+    "client": ["dev.rsl.client.RslClient"],
+    "fabric-client-gametest": ["dev.rsl.probe.ReferenceTest", "dev.rsl.client.ProjectionTest", "dev.rsl.farm.ClientFarmTest", "dev.rsl.build.BuildTest"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

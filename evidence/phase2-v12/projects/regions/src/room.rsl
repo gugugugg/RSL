@@ -1,0 +1,33 @@
+module lab.stock
+
+machine CounterRoom(span: Int = 3, bin: Int = 0, marker: Int = 1) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.barrel
+    self[2, 1, 0] = mc.barrel
+    inventory self[0, 1, 0] {
+        slot[bin] = stack(mc.emerald, 3)
+    }
+    inventory self[2, 1, 0] {
+        slot[0] = stack(mc.emerald, 5)
+    }
+    expose self[0..<span, 1, 0] as aisle
+    expose self[0, 1, 0] as intake
+    anchor checkFloor = Pos(marker, 0, 0)
+}
+
+environment Scene {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(-6, 79, 6)
+}
+
+testbench Count for CounterRoom() in Scene() {
+    timeline {
+        expect blockAt(dut.checkFloor) == mc.stone
+        expect quantity(dut.aisle, mc.emerald) == 8
+        wait 1gt
+        inject stack(mc.emerald, 2) into dut.intake as goods
+        expect quantity(dut[0..=2, 1, 0], mc.emerald) == 10
+        expect entityCount(dut.aisle, mc.slime) == 0
+    }
+}

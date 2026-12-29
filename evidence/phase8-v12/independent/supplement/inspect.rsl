@@ -1,0 +1,28 @@
+testbench ToothGauge for Dispatch() in SaltPit() {
+    setup {
+        drive dut.request = false
+        wait 10gt
+        expect !dut.ready.value
+    }
+    timeline {
+        drive dut.request = true
+        wait 12gt
+        expect blockAt(dut.chute[2, 1, 0]) == mc.redstone_wire
+        expect stateAt(dut.chute[3, 1, 0], "delay") == "3"
+    }
+}
+
+testbench DelayedCart for Dispatch() in SaltPit() {
+    setup {
+        drive dut.request = false
+        wait 10gt
+        expect !dut.ready.value
+    }
+    timeline {
+        wait 2gt
+        drive dut.request = true
+        wait 12gt
+        expect heldAt(dut.request, false, 0gt..=1gt)
+        expect heldHigh(dut.ready, 10gt..=14gt)
+    }
+}

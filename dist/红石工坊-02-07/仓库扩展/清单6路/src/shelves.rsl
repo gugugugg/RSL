@@ -1,0 +1,13 @@
+module workshop.sorter
+
+// Edit only this list to choose the kinds, order and number of storage barrels.
+// Pair each ordinary 64-stack item with an unpowered shelf label.
+fn shelves() -> List<Bin> {
+    return list(
+        Bin(mc.brick, mc.bricks),
+        Bin(mc.copper_ingot, mc.waxed_copper_block),
+        Bin(mc.prismarine_shard, mc.prismarine),
+        Bin(mc.apple, mc.red_concrete),
+        Bin(mc.honeycomb, mc.honeycomb_block),
+        Bin(mc.diamond, mc.diamond_block))
+}

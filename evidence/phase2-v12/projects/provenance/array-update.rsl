@@ -1,0 +1,43 @@
+module review.field
+
+redstone Crank(tune: Duration = 1rt) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = tune)
+    self[2, 1, 0] = mc.redstone_wire
+    input rx: Signal<Bool> at self[0, 1, 0] face -X
+    output tx: Signal<Bool> at self[2, 1, 0] face +X
+}
+component Sampler(tune: Duration = 2rt) {
+    place Crank(tune) as sensor at (2, 0, 0)
+    expose sensor.rx as arm
+    expose sensor.tx as readout
+    require latency(arm, readout, from = rising, to = rising) <= 9gt
+}
+machine Survey(phase: Duration = 2rt) {
+    var row = [phase, 1rt]
+    row[0] = 3rt
+    place Sampler(row[0]) as south at (-9, 2, 1) forward -X fixed
+    place Sampler(3rt) as north at (1, 2, 14) fixed
+    expose south.arm as start
+    expose south.readout as finish
+    var bound = 3gt
+    require latency(start, finish, from = rising, to = rising) <= bound
+    bound = 18gt
+}
+environment Hall {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(-5, 72, 2)
+}
+testbench Run for Survey(phase = 4rt) in Hall() {
+    setup {
+        drive dut.start = false
+        wait 12gt
+    }
+    timeline {
+        drive dut.start = true
+        wait 15gt
+        expect firstRise(dut.finish, phase = pre) == 6gt
+    }
+}

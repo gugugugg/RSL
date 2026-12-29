@@ -1,0 +1,103 @@
+case	status	expression	expected	observed
+001	PASS	2rt + 2rt	8gt	8gt
+002	PASS	10gt / 2	5gt	5gt
+003	PASS	0.05s	1gt	1gt
+004	PASS	1min == 60s	true	true
+005	PASS	1h == 3600s	true	true
+006	PASS	1Hz * 1s	1.0	1.0
+007	PASS	1block / 3gt * 3gt == 1block	true	true
+008	PASS	3items / 1gt * 3gt == 9items	true	true
+009	PASS	4gt as Duration[1gt..<5gt]	4gt	4gt
+010	PASS	1wall.s + 1s	reject: Incompatible dimensions	case-10.rsl:1:1: Incompatible dimensions: 1wall.s and 20gt
+011	PASS	5gt as Duration[1gt..<5gt]	reject: outside	case-11.rsl:1:1: Invalid operands for outside 1gt..<5gt: [5gt]
+012	PASS	0gt / 0	reject: Division by zero	case-12.rsl:1:1: Division by zero
+013	PASS	Values.ticks(1gt / 2)	reject: whole ticks	Expected whole game ticks, got 1/2gt
+014	PASS	-2**2	-4	-4
+015	PASS	2**3**2	512	512
+016	PASS	-5 div 2	-2	-2
+017	PASS	-5 % 2	-1	-1
+018	PASS	floorDiv(-1,16)	-1	-1
+019	PASS	floorMod(-1,16)	15	15
+020	PASS	ceilDiv(-5,2)	-2	-2
+021	PASS	ceilDiv(5,2)	3	3
+022	PASS	1 + 2 << 3 & 31 ^ 2 | 32	58	58
+023	PASS	!true || false && false ? 0 : 42	42	42
+024	PASS	3.5 as Float32	3.5	3.5
+025	PASS	16777217 as Float32	reject: lossy float conversion	case-25.rsl:1:1: Invalid operands for lossy float conversion: [16777217]
+026	PASS	1.5 as Int	reject: rounding policy	case-26.rsl:1:1: Invalid operands for specify a rounding policy: [1.5]
+027	PASS	round(2.5) as Int	2	2
+028	PASS	1.0 as Int	1	1
+029	PASS	0 as PositiveInt	reject: outside	case-29.rsl:1:1: Invalid operands for outside 1..: [0]
+030	PASS	15 as Power	15	15
+031	PASS	16 as Power	reject: outside	case-31.rsl:1:1: Invalid operands for outside 0..=15: [16]
+032	PASS	(2 as BigInt) ** 128	340282366920938463463374607431768211456	340282366920938463463374607431768211456
+033	PASS	9223372036854775807 + 1	reject: overflow	case-33.rsl:1:1: Int overflow: 9223372036854775808
+034	PASS	128 as Int8	reject: overflow	case-34.rsl:1:1: Integer overflow: 128 outside Int8
+035	PASS	(-1) as UInt32	reject: overflow	case-35.rsl:1:1: Integer overflow: -1 outside UInt32
+036	PASS	(255 as UInt8) + 1	reject: overflow	case-36.rsl:1:1: Integer overflow: 256 outside UInt8
+037	PASS	1 / 0	reject: Division by zero	case-37.rsl:1:1: Division by zero
+038	PASS	~(0 as UInt8) == 255	true	true
+039	PASS	18446744073709551615 as UInt64 == 18446744073709551615	true	true
+040	PASS	tryAs<UInt8>(256) == tryAs<UInt8>(256)	true	true
+041	PASS	Some(0) as Optional<Int>	Variant[tag=Some, items=[0]]	Variant[tag=Some, items=[0]]
+042	PASS	None() as Optional<Bool>	Variant[tag=None, items=[]]	Variant[tag=None, items=[]]
+043	PASS	Err("故障") as Result<Int,String>	Variant[tag=Err, items=[故障]]	Variant[tag=Err, items=[故障]]
+044	PASS	addWrap(15 as Bits<4>,1)	Bits[width=4, value=0]	Bits[width=4, value=0]
+045	PASS	addSaturate(15 as Bits<4>,1)	Bits[width=4, value=15]	Bits[width=4, value=15]
+046	PASS	addCarry(15 as Bits<4>,1)	[Bits[width=4, value=0], Bits[width=1, value=1]]	[Bits[width=4, value=0], Bits[width=1, value=1]]
+047	PASS	(15 as Bits<4>) + 1	Bits[width=5, value=16]	Bits[width=5, value=16]
+048	PASS	slice(11 as Bits<4>,0,2)	Bits[width=2, value=3]	Bits[width=2, value=3]
+049	PASS	16 as Bits<4>	reject: does not fit	case-49.rsl:1:1: 16 does not fit Bits<4>
+050	PASS	(7 as Bits<4>) as Bits<3>	reject: requires a slice	case-50.rsl:1:1: Invalid operands for narrowing requires a slice: [Bits[width=4, value=7], 3]
+051	PASS	slice([1,2,3],0,2)	[1, 2]	[1, 2]
+052	PASS	[1,2] as Array<Int,2>	[1, 2]	[1, 2]
+053	PASS	[1,2] as Array<Int,1>	reject: length	case-53.rsl:1:1: Invalid operands for Array<Int,1> length: [2]
+054	PASS	Set(1,2) & Set(2,3)	[2]	[2]
+055	PASS	Set(1,2) | Set(2,3)	[1, 2, 3]	[1, 2, 3]
+056	PASS	keys(Map(("b",2),("a",1)))	[b, a]	[b, a]
+057	PASS	('中',true) as (Char,Bool)	[中, true]	[中, true]
+058	PASS	'😀' as Int	128512	128512
+059	PASS	"汉字\n\u7532"	汉字\n甲	汉字\n甲
+060	PASS	[1,2,3,4].map(twice)	[2, 4, 6, 8]	[2, 4, 6, 8]
+061	PASS	[2,4,6,8].filter(dividesByFour)	[4, 8]	[4, 8]
+062	PASS	[4,8].fold(0,add)	12	12
+063	PASS	foreign()	reject: foreign	case-63.rsl:1:1: foreign
+064	PASS	1 as foreign	reject: foreign	case-64.rsl:1:1: Unknown type or unresolved constant foreign
+065	PASS	9007199254740993 + 1.0	reject: lossy float conversion	case-65.rsl:1:1: Invalid operands for lossy float conversion: [9007199254740993]
+066	PASS	16777217 * (1.0 as Float32)	reject: lossy float conversion	case-66.rsl:1:1: Invalid operands for lossy float conversion: [16777217]
+067	PASS	9007199254740993 > 9007199254740992.0	true	true
+068	PASS	2 + 1.5	3.5	3.5
+069	PASS	0..1	reject: 指明区间终点	case-69.rsl:1:4: 请用 ..< 或 ..= 指明区间终点是否包含，遇到'1'
+070	PASS	0 < 1 < 2	reject: 连续比较	case-70.rsl:1:7: 连续比较需要拆开，遇到'<'
+071	PASS	'ab'	reject: 恰好一个字符	case-71.rsl:1:1: 字符常量需要恰好一个字符
+072	PASS	3 + 中文	reject: 无法识别	case-72.rsl:1:5: 无法识别的字符 中
+073	PASS	/* unclosed	reject: 块注释	case-73.rsl:1:1: 块注释缺少 */
+074	PASS	rowCount(10,4)	3	3
+075	PASS	capacity([3,4,5])	3	3
+076	PASS	capacity<Int,3>([3,4,5])	3	3
+077	PASS	defaults()	6	6
+078	PASS	defaults(b=8,a=1)	9	9
+079	PASS	defaults(5)	15	15
+080	PASS	positiveSum([1,-2,4])	5	5
+081	PASS	pair().right	4	4
+082	PASS	PortPair<Bool>(true,false).left	true	true
+083	PASS	identity<String>("测试")	测试	测试
+084	PASS	match Some(0) { Some(n) => n, None => 99 }	0	0
+085	PASS	match None { Some(n) => n, None => 99 }	99	99
+086	PASS	match tryAs<UInt8>(256) { Ok(n) => 1, Err(e) => 0 }	0	0
+087	PASS	match Fit.Wider { Fit.Exact => 1, Fit.Wider => 2, Fit.TooSmall => 3 }	2	2
+088	PASS	match false { true => 1, false => 2 }	2	2
+089	PASS	[3,4] as Array<Width,2>	[3, 4]	[3, 4]
+090	PASS	helpers.resolve()	8	8
+091	PASS	helpers.resolve(helper())	46	46
+092	PASS	0..<16 step 2	Range[lo=0, hi=16, inclusive=false, step=2]	Range[lo=0, hi=16, inclusive=false, step=2]
+093	PASS	5..=1 step -2	Range[lo=5, hi=1, inclusive=true, step=-2]	Range[lo=5, hi=1, inclusive=true, step=-2]
+094	PASS	a()	reject: a -> b -> a	sample.rsl:41:24: Recursive call: a -> b -> a
+095	PASS	updateLet()	reject: not mutable	sample.rsl:44:5: Invalid operands for not mutable: [x]
+096	PASS	rowCount(0,1)	reject: expected Width	case-96.rsl:1:10: rowCount.count expected Width: Invalid operands for outside 1..: [0]
+097	PASS	defaults(1,a=2)	reject: Duplicate argument	case-97.rsl:1:12: Duplicate argument defaults.a
+098	PASS	defaults(z=3)	reject: Unknown parameter	case-98.rsl:1:10: Unknown parameter defaults.z
+099	PASS	capacity<Int,2>([3,4,5])	reject: length	case-99.rsl:1:17: capacity.xs expected Array<T,N>: Invalid operands for Array<Int,2> length: [3]
+100	PASS	match Some(3) { Some(n) => n }	reject: Missing patterns	case-100.rsl:1:1: Missing patterns [None]
+101	PASS	Fit.Unknown	reject: unknown variant	case-101.rsl:1:1: Invalid operands for unknown variant Fit: [Unknown]
+102	PASS	[0,4] as Array<Width,2>	reject: outside	case-102.rsl:1:1: Invalid operands for outside 1..: [0]

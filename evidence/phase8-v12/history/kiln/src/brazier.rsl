@@ -1,0 +1,113 @@
+module dock.kiln
+
+machine PumpkinKiln {
+    self[0, 0, 0] = mc.barrel
+    self[0, 1, 0] = block(mc.hopper, facing = "down")
+    self[0, 2, 0] = mc.campfire
+    self[-1, 2..=8, 0] = mc.glass
+    self[1, 2..=8, 0] = mc.glass
+    self[0, 2..=8, -1] = mc.glass
+    self[0, 2..=8, 1] = mc.glass
+    self[0, 3..=8, 0] = mc.air
+    self[3, 0, 0] = mc.barrel
+    expose self[0, 7, 0] as inlet
+    expose self[0, 2..=3, 0] as hearth
+    expose self[0, 0, 0] as storage
+    expose self[3, 0, 0] as spare
+}
+
+environment Turning {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(38, 80, 27)
+    difficulty = "normal"
+    naturalSpawning = false
+}
+
+testbench Live for PumpkinKiln() in Turning() {
+    timeline {
+        inject entity(mc.slime, size = 1) into dut.inlet as traveler
+        expect eventually entered(traveler, dut.hearth, by = overlap) within 80gt
+        expect eventually killedIn(traveler, dut.hearth) within 50gt
+        let drops = deathDrops(traveler, mc.slime_ball)
+        if drops.count > 0 {
+            expect eventually deliveredOnce(drops, dut.storage) == drops.count within 80gt
+        } else {
+            uncovered("death_to_box")
+        }
+    }
+}
+
+testbench LiveWrong for PumpkinKiln() in Turning() {
+    timeline {
+        inject entity(mc.slime, size = 1) into dut.inlet as traveler
+        expect eventually entered(traveler, dut.hearth) within 80gt
+        expect eventually killedIn(traveler, dut.hearth) within 50gt
+        let drops = deathDrops(traveler, mc.slime_ball)
+        if drops.count > 0 {
+            expect eventually deliveredOnce(drops, dut.spare) == drops.count within 80gt
+        } else {
+            uncovered("death_to_box")
+        }
+    }
+}
+
+testbench InitialInside for PumpkinKiln() in Turning() {
+    timeline {
+        inject entity(mc.slime, size = 1) into dut.inlet as traveler
+        expect eventually entered(traveler, dut.inlet) within 4gt
+    }
+}
+
+testbench Quiet for PumpkinKiln() in Turning() {
+    timeline {
+        observe naturalSpawns(mc.slime, region = dut.inlet) as flock
+        observe newDeliveries(dut.storage, mc.slime_ball, source = flock) as catchment
+        wait 86gt
+        report rate(catchment)
+    }
+}
+
+testbench Delayed for PumpkinKiln() in Turning() {
+    timeline {
+        inject entity(mc.slime, size = 1) into dut.inlet as traveler
+        expect eventually entered(traveler, dut.hearth, by = overlap) within 2gt
+        expect eventually killedIn(traveler, dut.hearth) within 3gt
+        let drops = deathDrops(traveler, mc.slime_ball)
+        expect eventually deliveredOnce(drops, dut.storage) == drops.count within 4gt
+    }
+}
+
+machine WideKiln {
+    self[-2..=2, 1..=9, -2] = mc.glass
+    self[-2..=2, 1..=9, 2] = mc.glass
+    self[-2, 1..=9, -1..=1] = mc.glass
+    self[2, 1..=9, -1..=1] = mc.glass
+    self[-1..=1, 1, -1..=1] = mc.campfire
+    self[-1..=1, 2..=9, -1..=1] = mc.air
+    expose self[0, 8, 0] as inlet
+    expose self[-1..=1, 1..=2, -1..=1] as flames
+}
+
+testbench Split for WideKiln() in Turning() {
+    timeline {
+        inject entity(mc.slime, size = 2) into dut.inlet as family
+        expect eventually entered(family, dut.flames) within 45gt
+        expect eventually killedIn(family, dut.flames) within 150gt
+        wait 95gt
+    }
+}
+
+testbench NoLoot for PumpkinKiln() in Turning() {
+    timeline {
+        inject entity(mc.silverfish) into dut.inlet as traveler
+        expect eventually entered(traveler, dut.hearth) within 80gt
+        expect eventually killedIn(traveler, dut.hearth) within 130gt
+        let drops = deathDrops(traveler, mc.slime_ball)
+        if drops.count > 0 {
+            expect eventually deliveredOnce(drops, dut.storage) == drops.count within 80gt
+        } else {
+            uncovered("death_to_box")
+        }
+    }
+}

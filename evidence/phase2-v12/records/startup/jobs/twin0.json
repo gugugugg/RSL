@@ -1,0 +1,162 @@
+{
+  "jobId": "job-9991c54e-1c20-4a06-908d-189a6c55aa87",
+  "rootJobId": "job-9991c54e-1c20-4a06-908d-189a6c55aa87",
+  "eventCount": 8,
+  "completedCount": 0,
+  "attempt": 1,
+  "meteringVersion": "rsl-work-1.2.1",
+  "startedEpochMs": 1798511728668,
+  "operation": "sim_batch",
+  "budget": {
+    "limits": {
+      "work": 5000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 24,
+      "modelUnits": 0
+    },
+    "used": 1,
+    "counts": {
+      "PREPARATION": 1,
+      "SIMULATION": 0
+    },
+    "action": "run run-3245c2d2-5ffb-446c-a7f8-a529faab611b",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 4999999,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "status": "SUCCEEDED",
+  "unfinished": [
+    {}
+  ],
+  "outcome": "ERROR",
+  "stopReason": "ENGINE_NOT_STARTED 原生世界未开始，见 F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\runs\\run-3245c2d2-5ffb-446c-a7f8-a529faab611b\\server.log",
+  "endedEpochMs": 1798511730557,
+  "done": true,
+  "elapsedMs": 1889,
+  "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\state\\jobs",
+  "commission": {
+    "operation": "sim_batch",
+    "args": {
+      "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\candidates\\candidate-f3fc8276-dfb0-4b30-83cb-ffd7d235b6ee\\candidate.rsbp",
+      "project": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin",
+      "cases": [
+        {}
+      ],
+      "budget": {
+        "simulationTicks": 24
+      }
+    },
+    "cwd": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\kit9",
+    "startedEpochMs": 1798511728668,
+    "budget": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 24,
+        "modelUnits": 0
+      },
+      "used": 0,
+      "counts": {},
+      "action": "ready",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 5000000,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    }
+  },
+  "completed": [],
+  "result": {
+    "status": "ERROR",
+    "code": "ENGINE_NOT_STARTED",
+    "message": "ENGINE_NOT_STARTED 原生世界未开始，见 F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\runs\\run-3245c2d2-5ffb-446c-a7f8-a529faab611b\\server.log",
+    "stage": "simulation",
+    "responsibility": "engine",
+    "basis": "ENGINE_NOT_STARTED 原生世界未开始，见 F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\runs\\run-3245c2d2-5ffb-446c-a7f8-a529faab611b\\server.log",
+    "stopReason": "ENGINE_NOT_STARTED 原生世界未开始，见 F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\runs\\run-3245c2d2-5ffb-446c-a7f8-a529faab611b\\server.log",
+    "unfinished": [
+      {}
+    ],
+    "jobId": "job-9991c54e-1c20-4a06-908d-189a6c55aa87",
+    "rootJobId": "job-9991c54e-1c20-4a06-908d-189a6c55aa87",
+    "attempt": 1,
+    "budget": {
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 24,
+        "modelUnits": 0
+      },
+      "used": 1,
+      "counts": {
+        "PREPARATION": 1,
+        "SIMULATION": 0
+      },
+      "action": "run run-3245c2d2-5ffb-446c-a7f8-a529faab611b",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 4999999,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    },
+    "meteringVersion": "rsl-work-1.2.1",
+    "jobsDir": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\state\\jobs"
+  },
+  "attempts": [
+    {
+      "operation": "sim_batch",
+      "args": {
+        "blueprint": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\candidates\\candidate-f3fc8276-dfb0-4b30-83cb-ffd7d235b6ee\\candidate.rsbp",
+        "project": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin",
+        "cases": [
+          {}
+        ],
+        "budget": {
+          "simulationTicks": 24
+        }
+      },
+      "cwd": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\kit9",
+      "startedEpochMs": 1798511728668,
+      "budget": {
+        "limits": {
+          "work": 5000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 24,
+          "modelUnits": 0
+        },
+        "used": 1,
+        "counts": {
+          "PREPARATION": 1,
+          "SIMULATION": 0
+        },
+        "action": "run run-3245c2d2-5ffb-446c-a7f8-a529faab611b",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 4999999,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "status": "SUCCEEDED",
+      "endedEpochMs": 1798511730557,
+      "stopReason": "ENGINE_NOT_STARTED 原生世界未开始，见 F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\twin\\out\\runs\\run-3245c2d2-5ffb-446c-a7f8-a529faab611b\\server.log",
+      "unfinished": [
+        {}
+      ],
+      "record": "F:\\Projects\\ChatGPT\\红石语言\\.lab\\phase2-v12\\integral\\startup\\state\\jobs\\job-9991c54e-1c20-4a06-908d-189a6c55aa87\\result-1.json"
+    }
+  ]
+}

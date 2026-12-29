@@ -1,0 +1,7 @@
+module verification.rig
+
+machine PulseRack {
+    entity runner = spawn(mc.hopper_minecart, at=Point(-0.5,0.0,1.5),
+        travel=box((-4,0,1), (-1,1,1)), clearance=box((-4,2,1),(-1,2,1)))
+    self[-1,0,1] = mc.stone
+}

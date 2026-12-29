@@ -1,0 +1,868 @@
+{
+  "format": "rsl.logic-evidence/1",
+  "installation": {
+    "name": "terminal-mcp",
+    "build": "v1.2-stage8",
+    "version": "0.1.0",
+    "minecraft": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.2"
+  },
+  "runs": {
+    "Truth": {
+      "bundle": "terminal-mcp",
+      "status": "PASS",
+      "expected": "PASS",
+      "candidateId": "candidate-06b7ac95-1886-4590-928d-934a105742b2",
+      "specId": "spec-9839d68c-5260-3df0-8a3a-ca6a81a0ef1b",
+      "runId": "run-a046b716-1f7c-40a3-8a4a-194257dca797",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "evidence": ".lab/phase8-v12/logic/release-mcp/a03/demo/out/runs/run-a046b716-1f7c-40a3-8a4a-194257dca797",
+      "verdict": "report.json",
+      "advancedGt": 176,
+      "installed": 98,
+      "observations": [
+        {
+          "trial": "case-1",
+          "a": 0,
+          "b": 0,
+          "sum": 0,
+          "carry": 0,
+          "lastGt": 44
+        },
+        {
+          "trial": "case-2",
+          "a": 0,
+          "b": 1,
+          "sum": 1,
+          "carry": 0,
+          "lastGt": 44
+        },
+        {
+          "trial": "case-3",
+          "a": 1,
+          "b": 0,
+          "sum": 1,
+          "carry": 0,
+          "lastGt": 44
+        },
+        {
+          "trial": "case-4",
+          "a": 1,
+          "b": 1,
+          "sum": 0,
+          "carry": 1,
+          "lastGt": 44
+        }
+      ],
+      "truthCoverage": {
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "sum",
+          "carry"
+        ],
+        "rows": [
+          {
+            "trial": "case-1",
+            "readyGt": 0,
+            "throughGt": 44,
+            "windows": [
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "instant",
+                "window": 0,
+                "status": "PASS"
+              },
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "always",
+                "window": 4,
+                "status": "PASS"
+              }
+            ],
+            "input": "00",
+            "output": "00",
+            "status": "PASS"
+          },
+          {
+            "trial": "case-2",
+            "readyGt": 0,
+            "throughGt": 44,
+            "windows": [
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "instant",
+                "window": 0,
+                "status": "PASS"
+              },
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "always",
+                "window": 4,
+                "status": "PASS"
+              }
+            ],
+            "input": "01",
+            "output": "10",
+            "status": "PASS"
+          },
+          {
+            "trial": "case-3",
+            "readyGt": 0,
+            "throughGt": 44,
+            "windows": [
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "instant",
+                "window": 0,
+                "status": "PASS"
+              },
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "always",
+                "window": 4,
+                "status": "PASS"
+              }
+            ],
+            "input": "10",
+            "output": "10",
+            "status": "PASS"
+          },
+          {
+            "trial": "case-4",
+            "readyGt": 0,
+            "throughGt": 44,
+            "windows": [
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "instant",
+                "window": 0,
+                "status": "PASS"
+              },
+              {
+                "ports": [
+                  "sum",
+                  "carry"
+                ],
+                "gt": 40,
+                "mode": "always",
+                "window": 4,
+                "status": "PASS"
+              }
+            ],
+            "input": "11",
+            "output": "01",
+            "status": "PASS"
+          }
+        ],
+        "total": 4,
+        "passed": 4,
+        "passedInputs": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "distinctInputs": 4,
+        "missingCount": 0,
+        "complete": true,
+        "missingRanges": [],
+        "missing": []
+      }
+    },
+    "Miswired": {
+      "bundle": "terminal-mcp",
+      "status": "ERROR",
+      "expected": "ERROR",
+      "candidateId": "candidate-b2c76aac-902b-41d7-9dee-e042e638dd41",
+      "specId": "spec-4b968d85-93ad-3ef5-b353-4afdd8e1b52e",
+      "runId": "run-30c6d469-2249-4984-99d2-3ded9c115b1c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "evidence": ".lab/phase8-v12/logic/release-mcp/a03/lab/out/runs/run-30c6d469-2249-4984-99d2-3ded9c115b1c",
+      "verdict": "report.json",
+      "advancedGt": 120,
+      "installed": 715,
+      "observations": {
+        "final": {
+          "west": 15,
+          "east": 0,
+          "double": 0,
+          "odd": 12
+        },
+        "reasons": [
+          "TEST_INPUT"
+        ],
+        "checks": [
+          {
+            "status": "PASS",
+            "ports": [
+              "odd",
+              "double"
+            ]
+          },
+          {
+            "status": "ERROR",
+            "ports": [
+              "west"
+            ]
+          },
+          {
+            "status": "PASS",
+            "ports": null
+          },
+          {
+            "status": "PASS",
+            "ports": null
+          }
+        ]
+      }
+    },
+    "CounterTiming": {
+      "bundle": "terminal-mcp",
+      "status": "PASS",
+      "expected": "PASS",
+      "candidateId": "candidate-226a064f-4252-4edc-bc78-14f83de3a1f1",
+      "specId": "spec-eac6b895-4848-3970-bf4e-ba9649b30aa2",
+      "runId": "run-3d2fdb75-0fa4-4dab-b7d7-b9a4561a327e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "evidence": ".lab/phase8-v12/logic/release-mcp/a03/demo/out/runs/run-3d2fdb75-0fa4-4dab-b7d7-b9a4561a327e",
+      "verdict": "report.json",
+      "advancedGt": 327,
+      "installed": 318,
+      "observations": {
+        "windows": [
+          {
+            "riseGt": 0,
+            "phase": "post",
+            "reset": true,
+            "old": 0,
+            "count": 0,
+            "validGt": 8,
+            "lastGt": 12
+          },
+          {
+            "riseGt": 12,
+            "phase": "post",
+            "reset": false,
+            "old": 0,
+            "count": 1,
+            "validGt": 20,
+            "lastGt": 24
+          },
+          {
+            "riseGt": 24,
+            "phase": "post",
+            "reset": false,
+            "old": 1,
+            "count": 2,
+            "validGt": 32,
+            "lastGt": 36
+          },
+          {
+            "riseGt": 36,
+            "phase": "post",
+            "reset": false,
+            "old": 2,
+            "count": 3,
+            "validGt": 44,
+            "lastGt": 48
+          },
+          {
+            "riseGt": 48,
+            "phase": "post",
+            "reset": false,
+            "old": 3,
+            "count": 4,
+            "validGt": 56,
+            "lastGt": 60
+          },
+          {
+            "riseGt": 60,
+            "phase": "post",
+            "reset": false,
+            "old": 4,
+            "count": 5,
+            "validGt": 68,
+            "lastGt": 72
+          },
+          {
+            "riseGt": 72,
+            "phase": "post",
+            "reset": false,
+            "old": 5,
+            "count": 6,
+            "validGt": 80,
+            "lastGt": 84
+          },
+          {
+            "riseGt": 84,
+            "phase": "post",
+            "reset": false,
+            "old": 6,
+            "count": 7,
+            "validGt": 92,
+            "lastGt": 96
+          },
+          {
+            "riseGt": 96,
+            "phase": "post",
+            "reset": false,
+            "old": 7,
+            "count": 8,
+            "validGt": 104,
+            "lastGt": 108
+          },
+          {
+            "riseGt": 108,
+            "phase": "post",
+            "reset": false,
+            "old": 8,
+            "count": 9,
+            "validGt": 116,
+            "lastGt": 120
+          },
+          {
+            "riseGt": 120,
+            "phase": "post",
+            "reset": false,
+            "old": 9,
+            "count": 10,
+            "validGt": 128,
+            "lastGt": 132
+          },
+          {
+            "riseGt": 132,
+            "phase": "post",
+            "reset": false,
+            "old": 10,
+            "count": 11,
+            "validGt": 140,
+            "lastGt": 144
+          },
+          {
+            "riseGt": 144,
+            "phase": "post",
+            "reset": false,
+            "old": 11,
+            "count": 12,
+            "validGt": 152,
+            "lastGt": 156
+          },
+          {
+            "riseGt": 156,
+            "phase": "post",
+            "reset": false,
+            "old": 12,
+            "count": 13,
+            "validGt": 164,
+            "lastGt": 168
+          },
+          {
+            "riseGt": 168,
+            "phase": "post",
+            "reset": false,
+            "old": 13,
+            "count": 14,
+            "validGt": 176,
+            "lastGt": 180
+          },
+          {
+            "riseGt": 180,
+            "phase": "post",
+            "reset": false,
+            "old": 14,
+            "count": 15,
+            "validGt": 188,
+            "lastGt": 192
+          },
+          {
+            "riseGt": 192,
+            "phase": "post",
+            "reset": false,
+            "old": 15,
+            "count": 0,
+            "validGt": 200,
+            "lastGt": 204
+          },
+          {
+            "riseGt": 204,
+            "phase": "post",
+            "reset": false,
+            "old": 0,
+            "count": 1,
+            "validGt": 212,
+            "lastGt": 216
+          },
+          {
+            "riseGt": 216,
+            "phase": "post",
+            "reset": false,
+            "old": 1,
+            "count": 2,
+            "validGt": 224,
+            "lastGt": 228
+          },
+          {
+            "riseGt": 228,
+            "phase": "post",
+            "reset": false,
+            "old": 2,
+            "count": 3,
+            "validGt": 236,
+            "lastGt": 241
+          },
+          {
+            "riseGt": 241,
+            "phase": "post",
+            "reset": true,
+            "old": 3,
+            "count": 0,
+            "validGt": 249,
+            "lastGt": 254
+          },
+          {
+            "riseGt": 254,
+            "phase": "post",
+            "reset": false,
+            "old": 0,
+            "count": 1,
+            "validGt": 262,
+            "lastGt": 303
+          }
+        ],
+        "carry": [
+          {
+            "gt": 96,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 97,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 97,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 98,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 98,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 99,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 99,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 100,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 100,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 101,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 101,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 102,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 102,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 103,
+            "phase": "pre",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 103,
+            "phase": "post",
+            "levels": [
+              15,
+              15,
+              15,
+              0
+            ],
+            "value": 7,
+            "inWindow": false
+          },
+          {
+            "gt": 104,
+            "phase": "pre",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": false
+          },
+          {
+            "gt": 104,
+            "phase": "post",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 105,
+            "phase": "pre",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 105,
+            "phase": "post",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 106,
+            "phase": "pre",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 106,
+            "phase": "post",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 107,
+            "phase": "pre",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 107,
+            "phase": "post",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          },
+          {
+            "gt": 108,
+            "phase": "pre",
+            "levels": [
+              0,
+              0,
+              0,
+              15
+            ],
+            "value": 8,
+            "inWindow": true
+          }
+        ],
+        "carryEvents": [
+          {
+            "gt": 104,
+            "phase": "tick",
+            "seq": 3738,
+            "pin": "count[1]",
+            "before": 15,
+            "after": 0,
+            "word": 5
+          },
+          {
+            "gt": 104,
+            "phase": "tick",
+            "seq": 3741,
+            "pin": "count[0]",
+            "before": 15,
+            "after": 0,
+            "word": 4
+          },
+          {
+            "gt": 104,
+            "phase": "tick",
+            "seq": 3744,
+            "pin": "count[2]",
+            "before": 15,
+            "after": 0,
+            "word": 0
+          },
+          {
+            "gt": 104,
+            "phase": "tick",
+            "seq": 3747,
+            "pin": "count[3]",
+            "before": 0,
+            "after": 15,
+            "word": 8
+          }
+        ],
+        "receivers": [
+          {
+            "sampleGt": 104,
+            "phase": "post",
+            "setupGt": 2,
+            "words": [
+              7,
+              7,
+              7,
+              8,
+              8
+            ],
+            "status": "FAIL"
+          },
+          {
+            "sampleGt": 106,
+            "phase": "post",
+            "setupGt": 2,
+            "words": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "status": "PASS"
+          }
+        ],
+        "downstreamSetup": {
+          "sampleGt": 104,
+          "setupGt": 2,
+          "requiredFromGt": 102,
+          "observed": 7,
+          "required": 8,
+          "status": "FAIL",
+          "criterion": "stable before the next stage samples"
+        }
+      },
+      "initialState": {
+        "status": "PASS",
+        "trials": [
+          {
+            "trial": "default",
+            "status": "PASS",
+            "coldStart": "NOT_RUN",
+            "observations": [
+              {
+                "at": {
+                  "gt": 0,
+                  "phase": "pre"
+                },
+                "initial": {
+                  "count[0]": false,
+                  "count[1]": false,
+                  "count[2]": false,
+                  "count[3]": false
+                },
+                "observed": {
+                  "count[0]": false,
+                  "count[1]": false,
+                  "count[2]": false,
+                  "count[3]": false
+                },
+                "unassisted": false,
+                "firstRise": {
+                  "gt": 0,
+                  "phase": "post"
+                }
+              }
+            ]
+          }
+        ],
+        "coldStart": "NOT_RUN",
+        "basis": "observations.json#trials/samples"
+      }
+    }
+  }
+}
