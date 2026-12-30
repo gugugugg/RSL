@@ -5,13 +5,15 @@ param(
     [string]$Destination,
     [string]$Portable,
     [switch]$Development,
+    [switch]$PrototypeBase,
     [switch]$Archive
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-if (!$Destination) { $Destination=Join-Path $root "dist/RSL-$Version-v1.3" }
+$build=if ($PrototypeBase) { 'v1.4-prototype' } else { 'v1.4-preview.1' }
+if (!$Destination) { $Destination=Join-Path $root "dist/RSL-$Version-$build" }
 $target=[IO.Path]::GetFullPath($Destination,(Get-Location).Path)
-if (Test-Path -LiteralPath $target) { throw "输出目录已存在，请指定新目录 $target" }
+if ((Test-Path -LiteralPath $target) -or ($Archive -and (Test-Path -LiteralPath "$target.zip"))) { throw "输出目录或归档已存在，请指定新目录 $target" }
 foreach($dir in 'tools/lib','mods','library/official','scripts','sdk/python','examples','docs','preview') {
     [IO.Directory]::CreateDirectory((Join-Path $target $dir))|Out-Null
 }
@@ -56,19 +58,45 @@ foreach($example in Get-ChildItem -LiteralPath "$root/examples" -Directory) {
 if(Test-Path -LiteralPath "$PSScriptRoot/engine/Resolve-Engine.ps1"){
     Copy-Item -LiteralPath "$PSScriptRoot/engine" -Recurse -Destination "$target/scripts"
 }
+if (!$PrototypeBase) {
+    $examples = [ordered]@{
+        'logic-lab'='evidence/prototype-v14/logic'
+        'r16'='evidence/wide-v14/r16'
+        'wires'='evidence/wide-v14/wires'
+        'ironworks'='六台机器/U2-超高速刷铁机'
+    }
+    foreach ($name in $examples.Keys) {
+        $dest = Join-Path $target "examples/$name"
+        [IO.Directory]::CreateDirectory($dest) | Out-Null
+        foreach ($part in 'src','rsl.toml','rsl.lock') {
+            Copy-Item -LiteralPath "$root/$($examples[$name])/$part" -Recurse -Destination $dest
+        }
+        $profile = Join-Path $root "$($examples[$name])/profiles"
+        if (!(Test-Path -LiteralPath $profile)) { $profile = Join-Path $target 'examples/twin/profiles' }
+        Copy-Item -LiteralPath $profile -Recurse -Destination $dest
+    }
+    $proof = Join-Path $root 'evidence/wide-v14'
+    foreach ($part in 'README.md','verify.py','native.py','observe.py') {
+        Copy-Item -LiteralPath "$proof/r16/$part" -Destination "$target/examples/r16"
+    }
+    [IO.Directory]::CreateDirectory("$target/examples/r16/challenges") | Out-Null
+    Copy-Item -LiteralPath "$proof/blind/Blind.rsl" -Destination "$target/examples/r16/challenges"
+    Copy-Item -LiteralPath "$proof/variants/Exchange.rsl","$proof/variants/Palette.rsl","$proof/startup.rsl" -Destination "$target/examples/logic-lab/src"
+}
 foreach($doc in @(Get-ChildItem -LiteralPath "$root/docs" -File | Where-Object { $_.Extension -eq '.md' -or $_.Name -eq 'Apache-2.0.txt' } | Sort-Object Name | ForEach-Object Name)) {
     $content=Get-Content -LiteralPath "$root/docs/$doc" -Raw -Encoding utf8
+    $content=$content.Replace('../evidence/wide-v14/r16/','../examples/r16/').Replace('../evidence/prototype-v14/logic/src/','../examples/logic-lab/src/')
     $content=$content.Replace('[隔离世界验收记录](../evidence/06/build/README.md) ','源码工程的隔离世界验收记录')
     $content=$content -replace '\[([^\]]+)\]\(\.\./(evidence/[^)]+)\)','$1（源码目录 `$2`）'
     Set-Content -LiteralPath "$target/docs/$doc" -Value $content -NoNewline -Encoding utf8
 }
 if (Test-Path -LiteralPath "$root/docs/guide.md") {
     $guide=Get-Content -LiteralPath "$root/docs/guide.md" -Raw -Encoding utf8
-    $guide = $guide.Replace('](../examples/','](examples/')
+    $guide = $guide.Replace('](../examples/','](examples/').Replace('../evidence/wide-v14/r16/','examples/r16/')
     ($guide -replace '\]\(([A-Za-z0-9_-]+\.md)\)','](docs/$1)') |Set-Content -Encoding utf8 -LiteralPath "$target/README.md"
 }
 $files=Get-ChildItem -LiteralPath $target -Recurse -File
-[ordered]@{version=$Version; build='v1.3'; semanticRevision='rsl-1.0-draft.3'; supportedSemanticRevisions=@('rsl-1.0-draft.2','rsl-1.0-draft.3'); minecraft='26.4.1'; files=@($files|ForEach-Object {
+[ordered]@{version=$Version; build=$build; semanticRevision='rsl-1.0-draft.4'; supportedSemanticRevisions=@('rsl-1.0-draft.2','rsl-1.0-draft.3','rsl-1.0-draft.4'); minecraft='26.4.1'; files=@($files|Sort-Object FullName|ForEach-Object {
     [ordered]@{name=[IO.Path]::GetRelativePath($target,$_.FullName).Replace('\','/');bytes=$_.Length}
 })} |ConvertTo-Json -Depth 4|Set-Content -Encoding utf8 -LiteralPath "$target/manifest.json"
 if($Archive) {

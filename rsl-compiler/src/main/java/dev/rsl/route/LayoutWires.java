@@ -27,15 +27,26 @@ final class LayoutWires {
     private final Blueprint parent;
     private final Feedback feedback;
     private final Set<String> rewire;
+    private final boolean materialFirst;
     private final Set<Pos> congestion=new HashSet<>();
     private final Map<Pos,String> approaches=new HashMap<>();
     private final Map<String,List<Link>> trees=new LinkedHashMap<>();
     private final Set<String> sinks=new HashSet<>();
+    private RouteReuse reuse;
     private String active;
 
     LayoutWires(Layout layout,WorkBudget work,Blueprint parent,Feedback feedback,Set<String> rewire) {
         this.layout=layout; this.work=work; this.parent=parent; this.feedback=feedback;
         this.rewire=rewire;
+        materialFirst=materialFirst(layout);
+    }
+
+    static boolean materialFirst(Layout layout) {
+        if(!Semantics.isV4() || layout.order!=Order.PRIORITY)return false;
+        if(layout.preferences.isEmpty())return !layout.objectives.isEmpty() &&
+                layout.objectives.keySet().iterator().next().equals("materials") && !layout.maximize.contains("materials");
+        var first=layout.preferences.getFirst().terms().getFirst();
+        return first.name().equals("materials") && first.factor()>0;
     }
 
     static void checkDriver(Port from,Port to,Map<PortContracts.Pin,String> drivers,Link link,String using) {
@@ -91,25 +102,8 @@ final class LayoutWires {
             if (feedback==null || rewire.contains(entry.getKey())) order.add(entry.getKey());
         }
         order.sort(Comparator.comparingLong(n->slack(placed,trees.get(n).getFirst())));
-        if(feedback==null && layout.incrementalFrom!=null) {
-            var reuse=new RouteReuse(layout,base,trees,work);
-            if(!reuse.reused().isEmpty()) {
-                try {
-                    var result=lay(reuse.restore(base),order.stream().filter(n->!reuse.reused().contains(n)).toList());
-                    result.world().reuse=reuse.report(null);
-                    return result;
-                } catch(Conflict conflict) {
-                    work.spend(RECOMPUTE,"expand incremental routing to whole part");
-                    congestion.clear();
-                    var result=lay(base,order);
-                    result.world().reuse=reuse.report(conflict.getMessage());
-                    return result;
-                }
-            }
-            var result=lay(base,order);
-            result.world().reuse=reuse.report(null);
-            return result;
-        }
+        if(feedback==null && (!trees.isEmpty() || layout.incrementalFrom!=null))
+            reuse=new RouteReuse(layout,base,trees,approaches,work);
         return lay(base,order);
     }
 
@@ -127,8 +121,11 @@ final class LayoutWires {
                     tree(w,network,trees.get(network));
                     done.add(network);
                 }
-                return new SignalAudit(layout,w,trees,sinks,work).check();
+                var checked=new SignalAudit(layout,w,trees,sinks,work).check();
+                if(reuse!=null)w.reuse=reuse.report(checked);
+                return checked;
             } catch (Conflict e) {
+                if(reuse!=null)reuse.retry(e.getMessage());
                 if (!e.heuristic || priority.isEmpty()) throw e;
                 for (String net:done) {
                     work.spend(RIPUP,"rip up " + net);
@@ -179,7 +176,11 @@ final class LayoutWires {
                 }
                 if (!waits) { ready=candidate; break; }
             }
-            if (ready==null) { result.addAll(pending); break; }
+            if (ready==null) {
+                if(reuse!=null)reuse.cycle(pending);
+                result.addAll(pending);
+                break;
+            }
             pending.remove(ready);
             result.add(ready);
         }
@@ -228,6 +229,9 @@ final class LayoutWires {
         List<Tap> taps=new ArrayList<>();
         int power=SignalAudit.drivenPower(w,sinks,source);
         if (DIODE.equals(w.cells.get(source.pos()).block())) power=16;
+        // Restore only at the exact point of a cold solve. Earlier trees, changed or
+        // otherwise, are already present and later trees cannot constrain this search.
+        if(reuse!=null && reuse.begin(w,network,branches,power))return;
         taps.add(new Tap(source.pos(),power,0,true));
         // A stricter receiver can constrain the first branch, even when it is declared last.
         long skew=Integer.MAX_VALUE, slowest=0, earliestDeadline=Integer.MAX_VALUE;
@@ -245,7 +249,10 @@ final class LayoutWires {
             int high=(int)Math.min(deadline(w,branch),earliestDeadline+skew);
             if (low>high) throw stalled("No arrival margin on " + branch.to());
             List<Tap> choices=new ArrayList<>(taps);
-            choices.sort(Comparator.comparingInt(t->horizontal(t.pos(),sink.pos())+t.delay()));
+            // Every routed branch must reach the outside face before entering its
+            // receiver. Ranking by the cell behind it can force a costly U-turn.
+            Pos approach=materialFirst?sink.outside():sink.pos();
+            choices.sort(Comparator.comparingInt(t->horizontal(t.pos(),approach)+t.delay()));
             boolean connected=false;
             for (Tap tap:choices) {
                 if (tap.delay()>high) continue;
@@ -278,7 +285,9 @@ final class LayoutWires {
                 }
                 throw stalled(detail);
             }
+            if(reuse!=null)reuse.branch(w,branch);
         }
+        if(reuse!=null)reuse.finish();
     }
     /** A fanout tap that already belongs to this tree can itself be the next launch point. */
     private static Pos obstacle(World w,Pos at,String owner) {
@@ -298,12 +307,46 @@ final class LayoutWires {
     private static Circuit.Pos point(Pos p) { return new Circuit.Pos(p.x(),p.y(),p.z()); }
     private static Pos world(Circuit.Pos p) { return new Pos(p.x(),p.y(),p.z()); }
 
+    // Draw a shared trunk towards the receiver bank before passing the first tap.
+    // The two lanes leave the same one-cell electrical gap required by open().
+    private record Trunk(boolean alongX,int lane) {
+        int distance(Pos p) { return Math.abs((alongX?p.z():p.x())-lane); }
+    }
+    private Trunk trunk(World w,Port source,Tap tap) {
+        var branches=trees.get(active);
+        if(!materialFirst || !tap.launch() || branches.size()<2)return null;
+        boolean alongX=Pos.dir(source.face()).x()!=0;
+        int low=Integer.MAX_VALUE, high=Integer.MIN_VALUE;
+        for(var branch:branches) {
+            Pos receiver=w.port(branch.to()).pos();
+            int lane=alongX?receiver.z():receiver.x();
+            low=Math.min(low,lane);
+            high=Math.max(high,lane);
+        }
+        int start=alongX?tap.pos().z():tap.pos().x();
+        if(start<low-2)return new Trunk(alongX,low-2);
+        if(start>high+2)return new Trunk(alongX,high+2);
+        return null;
+    }
+    // Look for an existing deck at the destination level. Charge only the
+    // estimated approach to it: accumulating a discount for each supported step
+    // also advances repeaters unnecessarily and can reduce the delivered power.
+    private long guidance(World w,Pos p,Pos goal,Trunk trunk) {
+        long guide=trunk==null ? 0 : 10L*trunk.distance(p);
+        if(p.y()==goal.y())return guide;
+        Pos floor=new Pos(p.x(),goal.y()-1,p.z());
+        if(reuse!=null)reuse.probe(floor);
+        Cell support=w.cells.get(floor);
+        return support!=null && STONE.equals(support.block()) ? guide+4L*Math.abs(p.y()-goal.y()) : guide;
+    }
+
     private Circuit.Trace connect(World w,Tap tap,Port src,Port dst,int earliest,int latest,Timing timing) {
         Pos start=tap.pos(),goal=dst.pos();
         if (start.equals(goal) || 2L*Circuit.restorers(horizontal(start,goal),tap.power()-timing.minimumPower()+1)>latest) return null;
         if (!start.equals(dst.outside()) && !open(w,dst.outside(),start,src,dst,tap.launch())) return null;
         if (tap.launch() && (goal.equals(src.outside()) || !open(w,src.outside(),start,src,dst,true))) return null;
         Region known=w.runtime.plus(start).plus(goal);
+        Trunk trunk=trunk(w,src,tap);
         int margin=0;
         while (true) {
             work.spend(WIDEN,"route shell " + margin);
@@ -319,8 +362,12 @@ final class LayoutWires {
             Router.Channel channel=new Router.Channel(
                     local->open(w,world(local).add(offset),start,src,dst,tap.launch()),
                     local->congestion.contains(world(local).add(offset)) ? 5 : 0,
+                    materialFirst ? local->guidance(w,world(local).add(offset),goal,trunk) : null,
                     tap.launch()? direction(Pos.dir(src.face())) : null,direction(Pos.dir(dst.face()).scale(-1)),
-                    tap.power(),timing.minimumPower(),!src.type().equals(dst.type()),()->clipped[0]=true);
+                    tap.power(),timing.minimumPower(),!src.type().equals(dst.type()),local->{
+                        clipped[0]=true;
+                        if(reuse!=null)reuse.probe(world(local).add(offset));
+                    });
             Circuit.Trace trace=Router.branch(segment,box,new Circuit.Budget(work),channel);
             if (trace!=null) {
                 List<Circuit.Block> mapped=new ArrayList<>();
@@ -336,6 +383,7 @@ final class LayoutWires {
         }
     }
     private boolean open(World w,Pos p,Pos start,Port src,Port dst,boolean launch) {
+        if(reuse!=null)reuse.probe(p);
         if (p.equals(dst.pos())) return true;
         // A later network must retain both its mandatory port cells and their electrical separation.
         if(!active.equals(approaches.getOrDefault(p,active)))return false;
@@ -353,7 +401,12 @@ final class LayoutWires {
             for (int dy=-1;dy<=1;dy++) {
                 Pos q=p.add(step).add(0,dy,0);
                 if(!active.equals(approaches.getOrDefault(q,active)))return false;
-                if (!signal(w.cells.get(q))) continue;
+                Cell neighbor=w.cells.get(q);
+                if(dy==0 && neighbor!=null && Semantics.isV4()) {
+                    if(reuse!=null && STONE.equals(neighbor.block()))reuse.probe(q);
+                    if(SignalAudit.powerSource(w.cells,neighbor,null)!=null)return false;
+                }
+                if (!signal(neighbor)) continue;
                 if (q.equals(start) && (!launch || p.equals(src.outside()))) continue;
                 if (q.equals(dst.pos()) && p.equals(dst.outside())) continue;
                 return false;
@@ -384,7 +437,10 @@ final class LayoutWires {
             }
         }
     }
-    private static void add(World w,Pos p,String block,Map<String,String> state,String owner,Link link,String why) {
+    private void add(World w,Pos p,String block,Map<String,String> state,String owner,Link link,String why) {
+        add(w,p,block,state,owner,link,why,reuse);
+    }
+    static void add(World w,Pos p,String block,Map<String,String> state,String owner,Link link,String why,RouteReuse reuse) {
         Source s=link.source();
         List<String> chain=new ArrayList<>(s.chain());
         chain.add("connect " + link.from() + " -> " + link.to());
@@ -394,5 +450,6 @@ final class LayoutWires {
         sources.put("block",origin);
         state.keySet().forEach(key->sources.put(key,origin));
         w.add(new Cell(Blueprint.MAIN,p,block,state,owner,sources),owner);
+        if(reuse!=null)reuse.installed(p);
     }
 }

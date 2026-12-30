@@ -8,11 +8,12 @@ import static dev.rsl.logic.Synthesizer.error;
 /** Every next-state expression reads the old bank. A change bit gates a single physical clock pulse. */
 record StatePlan(String clock,Map<String,Integer> timing,List<Register> registers,Ast.Block contract) {
     record Register(int read,int next,int inhibit,boolean initial,Ast.Node source) {}
+    private record Write(Ast.Assign assignment,int ordinal) {}
 
     static StatePlan lower(LogicGraph graph,Ast.Block body) {
         var states=new LinkedHashMap<String,Ast.Binding>();
         var clocks=new LinkedHashMap<String,String>();
-        var updates=new LinkedHashMap<String,List<Ast.Assign>>();
+        var updates=new LinkedHashMap<String,List<Write>>();
         var owner=new LinkedHashMap<String,Ast.Block>();
         var edges=new ArrayList<Ast.Block>();
         var contracts=new LinkedHashMap<String,Ast.Block>();
@@ -28,34 +29,44 @@ record StatePlan(String clock,Map<String,Integer> timing,List<Register> register
                 continue;
             }
             edges.add(block);
+            int ordinal=0;
             for(var nested:block.body()) {
                 if(!(nested instanceof Ast.Assign a))
                     throw error(nested,"REGISTER_ASSIGN 需要寄存器赋值");
                 String name=LogicGraph.targetName(a.target());
                 var old=owner.putIfAbsent(name,block);
                 if(old!=null && old!=block)throw error(a,"MULTI_DRIVER "+name+" 已属于另一沿块 "+old.span().location());
-                updates.computeIfAbsent(name,k->new ArrayList<>()).add(a);
+                var update=graph.registerWrite(name,a);
+                updates.computeIfAbsent(LogicGraph.targetName(update.target()),k->new ArrayList<>()).add(new Write(update,++ordinal));
                 clocks.put(name,clock);
             }
         }
-        for(var update:updates.entrySet())if(!states.containsKey(update.getKey()))
-            throw error(update.getValue().getFirst(),"REGISTER_ASSIGN 未声明的状态 "+update.getKey());
+        for(var name:owner.keySet())if(!states.containsKey(name))
+            throw error(updates.get(name).getFirst().assignment(),"REGISTER_ASSIGN 未声明的状态 "+name);
         for(var entry:states.entrySet())if(!clocks.containsKey(entry.getKey())) {
             if(edges.size()!=1)throw error(entry.getValue(),"REGISTER_ASSIGN 无法确定 "+entry.getKey()+" 所属的沿块");
             clocks.put(entry.getKey(),ClockContracts.clock(edges.getFirst()));
         }
         var result=new ArrayList<Register>();
         Map<Integer,String> domain=new HashMap<>();
-        for(var e:states.entrySet())for(int id:graph.named(e.getKey(),e.getValue()).bits())domain.put(id,clocks.get(e.getKey()));
-        for(var entry:states.entrySet()) {
-            String name=entry.getKey(),clock=clocks.get(name);
-            var binding=entry.getValue();
+        for(var state:states.values())for(var row:graph.registers(state))
+            for(int id:graph.named(row.name(),row).bits())domain.put(id,clocks.get(state.name()));
+        for(var state:states.values())for(var binding:graph.registers(state)) {
+            String name=binding.name(),clock=clocks.get(state.name());
             var read=graph.named(name,binding);
             var initial=graph.expr(binding.value(),read.type());
             LogicGraph.require(initial,read.type(),binding);
             var next=new ArrayList<>(read.bits());
             var writers=new Ast.Assign[read.bits().size()];
-            for(var update:updates.getOrDefault(name,List.of())) {
+            var writes=updates.getOrDefault(name,List.of());
+            if (!name.equals(state.name()) && writes.size()>1) {
+                Write first=writes.getFirst(), second=writes.get(1);
+                throw error(second.assignment(),"MULTI_DRIVER "+name+" 在沿块展开后重复写入，第 "+
+                        first.ordinal()+" 项 "+first.assignment().span().location()+" 和第 "+second.ordinal()+" 项 "+
+                        second.assignment().span().location());
+            }
+            for(var write:writes) {
+                var update=write.assignment();
                 var target=graph.target(update.target(),read.type());
                 var need=target.indexed()?new LogicGraph.Width(target.indices().size(),false):read.type();
                 var value=graph.expr(update.value(),need);

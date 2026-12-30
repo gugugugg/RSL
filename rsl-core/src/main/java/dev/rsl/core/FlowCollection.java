@@ -76,7 +76,9 @@ final class FlowCollection {
         int last=extend?Math.min(latest,observed):end;
         int cut=extend?post.getOrDefault(last,Integer.MAX_VALUE):through;
         var request=prefix(history,last,cut,!extend && phase.equals("pre"));
-        request.addProperty("semanticRevision",Semantics.V3);
+        // Preserve the legacy fallback for untagged standalone collection requests.
+        if(!request.has("semanticRevision") && !Semantics.isV3())
+            request.addProperty("semanticRevision",Semantics.V3);
         var q=obj("id",str(query,"id","collection"),"batches",sources,"cursorSeq",cursor,"dropOnly",true);
         q.add("targets",query.get("targets"));
         if(item!=null)q.addProperty("item",item);

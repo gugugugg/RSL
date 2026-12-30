@@ -1,0 +1,34 @@
+module six.m_u6.input_lock
+
+machine InputLock {
+    self[-24, 105, 200] = block("minecraft:comparator", facing = "south", mode = "compare")
+    self[-23, 105, 201] = block("minecraft:repeater", facing = "east", delay = "1")
+    self[-13, 107, 197] = block("minecraft:repeater", facing = "east", delay = "1")
+    self[-4, 107, 197] = block("minecraft:repeater", facing = "east", delay = "1")
+    self[-29..=-19, 105, 215] = block("minecraft:repeater", facing = "east", delay = "4")
+    self[-18, 105, 202..=214] = block("minecraft:repeater", facing = "north", delay = "4")
+    self[-24, 105, 199] = block("minecraft:repeater", facing = "south", delay = "1")
+    self[-30, 105, 202..=214] = block("minecraft:repeater", facing = "south", delay = "4")
+    self[-29..=-25, 105, 201] = block("minecraft:repeater", facing = "west", delay = "4")
+    self[-24, 105, 201] = mc.copper_bulb
+    self[-24, 104, 199..=200] = mc.light_blue_concrete
+    self[-30, 104, 201..=215] = mc.light_blue_concrete
+    self[-29..=-25, 104, 201] = mc.light_blue_concrete
+    self[-23..=-18, 104, 201] = mc.light_blue_concrete
+    self[-18, 104, 202..=215] = mc.light_blue_concrete
+    self[-29..=-19, 104, 215] = mc.light_blue_concrete
+    self[-2, 105, 196] = mc.light_blue_concrete
+    self[-18, 105, 200] = mc.light_blue_concrete
+    self[-18..=-2, 106, 197] = mc.light_blue_concrete
+    self[-18, 106, 198..=199] = mc.light_blue_concrete
+    self[-30, 105, 201] = mc.redstone_wire
+    self[-22..=-18, 105, 201] = mc.redstone_wire
+    self[-30, 105, 215] = mc.redstone_wire
+    self[-18, 105, 215] = mc.redstone_wire
+    self[-2, 106, 196] = mc.redstone_wire
+    self[-18, 106, 200] = mc.redstone_wire
+    self[-18..=-14, 107, 197] = mc.redstone_wire
+    self[-12..=-5, 107, 197] = mc.redstone_wire
+    self[-3..=-2, 107, 197] = mc.redstone_wire
+    self[-18, 107, 198..=199] = mc.redstone_wire
+}

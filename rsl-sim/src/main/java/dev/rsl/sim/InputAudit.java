@@ -79,15 +79,14 @@ public final class InputAudit {
         var captures = new ActionValues(bp);
         var evaluations = array(actual, "evaluations");
         int next = 0, expected = -frozen.warmup();
+        var levels=new SampleLevels();
         try {
             for (var element : array(actual, "samples")) {
                 var sample = element.getAsJsonObject();
                 int gt = sample.get("gt").getAsInt();
                 String phase = sample.get("phase").getAsString();
-                var values = new LinkedHashMap<String,Integer>();
-                if (sample.has("values")) sample.getAsJsonObject("values").entrySet()
-                        .forEach(e -> values.put(e.getKey(), e.getValue().getAsInt()));
-                captures.sample(gt, phase, values);
+                var values=levels.read(sample,false);
+                captures.sample(gt,phase,values);
                 if (!phase.equals("post")) continue;
                 if (gt != expected++) throw new ActionValues.Missing("缺少连续 post 样本，当前 " + gt);
                 for (var action : clock.actionsAt(gt)) if (action.kind().equals("evaluate")) {
@@ -163,6 +162,7 @@ public final class InputAudit {
                     if(gt>=0 && matches(item,"trial",plan.id()))script.spatial(gt,item.get("phase").getAsString(),item);
                 }
                 int boundary=0;
+                var levels=new SampleLevels();
                 for(var element:array(actual,setup?"setupSamples":"samples")) {
                     var row=element.getAsJsonObject();
                     int gt=row.get("gt").getAsInt()+(setup?warm:0);
@@ -182,9 +182,7 @@ public final class InputAudit {
                         script.event(local);
                         eventIndex++;
                     }
-                    var measured=new LinkedHashMap<String,Integer>();
-                    if (row.has("values"))row.getAsJsonObject("values").entrySet().forEach(e->measured.put(e.getKey(),e.getValue().getAsInt()));
-                    script.sample(gt,post?"post":"pre",measured);
+                    script.sample(gt,post?"post":"pre",levels.read(row,false));
                     if(!post && gt==0)script.initialSubscriptions(effects);
                     script.run(gt,post,effects);
                 }

@@ -17,10 +17,13 @@ final class FarmReports {
 
     static Scenario freeze(Scenario scenario,JsonObject options) {
         if(!options.has("farmPlan") && !options.has("farmSlots"))return scenario;
-        if(!Semantics.isV3(Semantics.revision(scenario.dependencies())))
-            throw new IllegalArgumentException("FARM_PLAN_REVISION 正式统计须使用 draft.3 冻结新测试");
+        String revision=Semantics.revision(scenario.dependencies());
+        if(!Semantics.isV3(revision))
+            throw new IllegalArgumentException("FARM_PLAN_REVISION 正式统计须使用 draft.3 或 draft.4 冻结新测试");
         var plan=options.getAsJsonObject("farmPlan");
         if(plan==null || !yes(plan,"formal",false))throw new IllegalArgumentException("FARM_PLAN_REQUIRED 需提供 formal=true 的 farmPlan");
+        if(plan.has("semanticRevision") && !revision.equals(Semantics.revision(plan)))
+            throw new IllegalArgumentException("FARM_PLAN_REVISION 统计计划与测试的语义修订不一致");
         FarmStatistics.validateFormal(plan);
         var roster=new LinkedHashMap<String,JsonObject>();
         for(var item:plan.getAsJsonArray("frozen")) {
@@ -75,7 +78,8 @@ final class FarmReports {
                     continue;
                 }
                 var spec=Json.read(file,Scenario.class);
-                if(!Semantics.isV3(Semantics.revision(spec.dependencies()))) {
+                String revision=Semantics.revision(spec.dependencies());
+                if(!Semantics.isV3(revision)) {
                     if(formal)throw new IOException("UNVERIFIED_SEMANTIC_REVISION");
                     legacy.add(reference);
                     continue;
@@ -83,7 +87,7 @@ final class FarmReports {
                 var report=dir.resolve("report.json");
                 if(Files.isRegularFile(Path.of(reference)) && !Files.isSameFile(Path.of(reference),report))
                     throw new IOException("MEMBER_REPORT_REQUIRED");
-                try(var scope=Semantics.use(Semantics.V3)) {
+                try(var scope=Semantics.use(revision)) {
                     Acceptance.readGroup(file);
                     Simulations.verify(obj("report",report.toString()),(root,bp,frozen,observed,result,facts)->{
                         if(formal)original(root,frozen,observed,result);
@@ -102,7 +106,8 @@ final class FarmReports {
     }
 
     private static void original(Path root,Scenario scenario,JsonObject raw,JsonObject verified) throws IOException {
-        if(!Semantics.isV3(Semantics.revision(raw)) || !scenario.planId().equals(str(raw,"planId",null)))
+        if(!Objects.equals(Semantics.revision(scenario.dependencies()),Semantics.revision(raw))
+                || !scenario.planId().equals(str(raw,"planId",null)))
             throw new IOException("EXECUTION_PLAN_CHANGED");
         if(verified.has("branch") || scenario.dependencies().has("diagnostic") || Files.exists(root.resolve("branch.json"))
                 || raw.has("replayOf") || raw.has("parentRunId"))throw new IOException("REPLAY_OR_BRANCH");

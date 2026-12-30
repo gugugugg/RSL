@@ -1,0 +1,49 @@
+module bench.routes
+
+component Deck {
+    self[0..=2,0,0..=12 step 4] = mc.stone
+    self[0,1,0..=12 step 4] = mc.redstone_wire
+    self[1,1,0..=12 step 4] = repeater(output=+X, delay=1rt)
+    self[2,1,0..=12 step 4] = mc.redstone_wire
+    input word: Signal<Bits<4>> at self[0,1,0..=12 step 4] face -X
+    output pins: Bus<4> at self[2,1,0..=12 step 4] face +X
+}
+
+component Foot {
+    self[0,0,0..=12 step 4] = mc.stone
+    self[0,1,0..=12 step 4] = mc.redstone_wire
+    input lanes: Signal<Bits<4>> at self[0,1,0..=12 step 4] face -X
+    output word: Signal<Bits<4>> at self[0,1,0..=12 step 4] face +X
+}
+
+machine Landing {
+    size = Size(30,7,15)
+    origin = Pos(0,0,0)
+    self[3..=26,0,0..=14] = mc.stone
+    place Deck() as upper at (0,3,1) fixed
+    place Foot() as lower at (27,0,1) fixed
+    connect upper.pins[0..=3] -> lower.lanes[0..=3] auto
+    expose upper.word as send
+    expose lower.word as read
+    for k in 0..<4 {
+        require latency(send[k], read[k], from = rising, to = rising) <= 4gt
+    }
+    prefer minimize materials()
+    prefer minimize volume()
+}
+
+testbench Transfer for Landing() in Field() {
+    setup {
+        drive dut.send = 0
+        wait 16gt
+        expect dut.read.value == 0
+    }
+    timeline {
+        let values = [1, 2, 4, 8, 5, 10, 15, 0]
+        for i in 0..<8 {
+            drive dut.send = Bits<4>(values[i])
+            wait 12gt
+            expect dut.read.value == Bits<4>(values[i])
+        }
+    }
+}

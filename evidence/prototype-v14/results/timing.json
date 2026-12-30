@@ -1,0 +1,83 @@
+{
+  "singleBoard": {
+    "estimatedRequiredGt": {
+      "minLow": 5,
+      "hold": 42,
+      "minHigh": 5,
+      "setup": 1294,
+      "minPeriod": 1294,
+      "validAfter": 40
+    },
+    "timingGt": {
+      "setup": 1300,
+      "hold": 48,
+      "validAfter": 56,
+      "minPeriod": 1440,
+      "minHigh": 12,
+      "minLow": 12
+    },
+    "implementation": "clockedCopperNand",
+    "cells": 567649
+  },
+  "preflight": {
+    "status": "ERROR",
+    "code": "TIMING_UNSAT",
+    "message": "src/Bank.rsl:29:13: TIMING_UNSAT setup 允许 465gt，实现需要 466gt clockedCopperNand sample[1] feedback=464gt"
+  },
+  "firstAttempt": {
+    "server": "run-bc6587e9-d7fa-4fe2-b7ec-5472175b0c25",
+    "result": "MISSING_TICK_ACCOUNTING",
+    "log": "java.lang.OutOfMemoryError: GC overhead limit exceeded",
+    "heapMiB": 2500
+  },
+  "earlierRuns": {
+    "bankGood": {
+      "status": "PASS",
+      "cells": 251742,
+      "advancedGt": 5664,
+      "runId": "run-658455c5-ec66-4362-a3b9-d9f33cfcc25c",
+      "specId": "spec-65aa25ed-5bff-349b-88e6-3d2b40664c22",
+      "counts": {
+        "trials": 1,
+        "drives": 59,
+        "driveDifferences": 0,
+        "edges": 9,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 9,
+        "candidateOutputDifferences": 0,
+        "checks": 10,
+        "unresolved": 0,
+        "logicMismatches": 0,
+        "nativeMismatches": 0,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 0
+      }
+    },
+    "bankLate": {
+      "status": "ERROR",
+      "cells": 251742,
+      "advancedGt": 5664,
+      "runId": "run-fe9ecaff-cc8f-4b62-9a9b-c8611d3d39ce",
+      "specId": "spec-05c31071-e4f0-3fd6-b0f2-b3b6b152af5f",
+      "counts": {
+        "trials": 1,
+        "drives": 59,
+        "driveDifferences": 0,
+        "edges": 9,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 1,
+        "candidateOutputDifferences": 0,
+        "checks": 10,
+        "unresolved": 0,
+        "logicMismatches": 0,
+        "nativeMismatches": 0,
+        "valueDifferences": 0,
+        "inputWindowViolations": 1,
+        "candidateFindings": 1,
+        "frozenFindings": 1
+      }
+    }
+  }
+}

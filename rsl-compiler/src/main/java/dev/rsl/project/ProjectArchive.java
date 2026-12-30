@@ -108,6 +108,51 @@ public final class ProjectArchive {
         return summary;
     }
 
+    /** Reproduce the recorded export of parameter source locations. A rebuilt timing check
+     * can still carry the original local file name through its immutable scenario.
+     * No test value, timing, proof, identifier or relative source location is ignored. */
+    public static boolean matchesPortableOrigins(Path member,JsonObject archived,JsonObject replay) throws IOException {
+        Path runs=member.getParent();
+        if(runs==null || !runs.endsWith("out/runs"))return false;
+        Path file=runs.getParent().getParent().resolve("bundle.json");
+        if(!Files.isRegularFile(file) || !archived.has("obligations") || !replay.has("obligations"))return false;
+        var bundle=Json.read(file);
+        var id=archived.get("runId");
+        if(!bundle.has("runs") || !bundle.getAsJsonArray("runs").contains(id) ||
+                !bundle.has("redactions") || !member.endsWith(id.getAsString()))return false;
+        String label=id.getAsString()+"/report.json#";
+        var allowed=new HashMap<String,Integer>();
+        for(var entry:bundle.getAsJsonArray("redactions"))
+            allowed.merge(entry.getAsString(),1,Integer::sum);
+        var saved=archived.getAsJsonArray("obligations");
+        // Match the same JSON representation used to seal the report. The live judge can
+        // produce absent optional fields as JsonNull, which Gson omits when writing objects.
+        var restored=JsonParser.parseString(Json.GSON.toJson(replay.get("obligations"))).getAsJsonArray();
+        if(saved.size()!=restored.size())return false;
+        for(int i=0;i<saved.size();i++) {
+            if(saved.get(i).equals(restored.get(i)))continue;
+            var row=restored.get(i).getAsJsonObject();
+            if(!row.has("captureOrigins"))return false;
+            var portable=row.deepCopy();
+            for(var entry:portable.getAsJsonObject("captureOrigins").entrySet()) {
+                if(!entry.getValue().isJsonObject())continue;
+                var origin=entry.getValue().getAsJsonObject();
+                if(PortableHistory.local(origin.get("file"))) {
+                    if(allowed.merge(label+"file",-1,Integer::sum)<0)return false;
+                    origin.remove("file");
+                }
+                if(origin.has("chain"))for(var it=origin.getAsJsonArray("chain").iterator();it.hasNext();) {
+                    if(PortableHistory.local(it.next())) {
+                        if(allowed.merge(label+"local-path",-1,Integer::sum)<0)return false;
+                        it.remove();
+                    }
+                }
+            }
+            if(!portable.equals(saved.get(i)))return false;
+        }
+        return true;
+    }
+
     private static boolean sensitive(JsonElement node) {
         if (node.isJsonObject()) {
             for (var e : node.getAsJsonObject().entrySet()) {
@@ -301,10 +346,10 @@ public final class ProjectArchive {
         revisionReport(report,lock,blueprint,scenario);
         if (original!=null && Semantics.supported(pinned) && !original.equals(pinned))
             throw new IOException("SEMANTIC_REVISION bundle.json 与 rsl.lock 不一致");
-        boolean usesV3=Semantics.isV3(pinned) || Semantics.isV3(original) ||
-                report.has("revisionConflict") && report.getAsJsonObject("revisionConflict").asMap()
-                        .containsValue(new JsonPrimitive(Semantics.V3));
-        if (usesV3 && (original==null || report.has("revisionConflict") || report.has("lockConflict")))
+        boolean modern=Semantics.isV3(pinned) || Semantics.isV3(original) ||
+                report.has("revisionConflict") && report.getAsJsonObject("revisionConflict").asMap().values()
+                        .stream().anyMatch(value -> Semantics.isV3(value.getAsString()));
+        if (modern && (original==null || report.has("revisionConflict") || report.has("lockConflict")))
             throw new IOException("SEMANTIC_REVISION 导入包的清单、锁、候选或冻结验收不一致");
         return report;
     }

@@ -405,8 +405,8 @@ public final class LogisticsWait {
             if(context.v3) {
                 for(String key:List.of("facts","trial","observed","capabilities"))
                     if(history.has(key))request.add(key,history.get(key));
-                request.addProperty("semanticRevision",Semantics.V3);
-            } else if(history.has("semanticRevision"))request.add("semanticRevision",history.get("semanticRevision"));
+            }
+            if(history.has("semanticRevision"))request.add("semanticRevision",history.get("semanticRevision"));
             var result=FlowLedger.review(request,observations);
             if(window!=null)result.add("window",window);
             if(!context.v3 && context.sequence>=0)result.addProperty("matchedSeq",context.sequence);

@@ -1,0 +1,232 @@
+{
+  "request": {
+    "project": "work\\impact\\s09\\project",
+    "parent": "work\\impact\\s09\\project\\out\\candidates\\candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691\\candidate.rsbp",
+    "child": "work\\impact\\s09\\project\\out\\candidates\\candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691\\candidate.rsbp",
+    "view": "impact",
+    "limit": 5,
+    "spec": "spec-3a8ce177-4341-3a6e-89f6-a93091d11bb3"
+  },
+  "result": {
+    "view": "impact",
+    "viewVersion": 1,
+    "parent": {
+      "blueprint": "work\\impact\\s09\\project\\out\\candidates\\candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691\\candidate.rsbp",
+      "candidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "designId": "design-3cc748e0-0aed-3b7f-993c-744ae9438479",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "revision": "rev-84dd36fe-2683-318b-b9f4-2f06e930dab6",
+      "entry": "bench.impact.Relay",
+      "cells": 152,
+      "buildParentCandidateId": null,
+      "workSnapshot": {
+        "source": "ir/physical.json",
+        "evidence": "BUILD_RECEIPT",
+        "coverage": "候选完成物理阶段时的账本快照，不是本次父子比较的增量收益",
+        "meteringVersion": "rsl-work-1.2.1",
+        "action": "physical bench.impact.Relay",
+        "used": 460,
+        "counts": {
+          "PREPARATION": 156,
+          "REGION": 152,
+          "CANDIDATE": 1,
+          "PHYSICAL": 152
+        },
+        "materialization": {
+          "sectionsPerAxis": 2,
+          "slices": 2,
+          "peakActiveSlices": 1,
+          "peakActiveCells": 120,
+          "layoutReferences": 152,
+          "reusedCells": 0,
+          "newCells": 152,
+          "assembledCells": 152
+        }
+      }
+    },
+    "child": {
+      "blueprint": "work\\impact\\s09\\project\\out\\candidates\\candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691\\candidate.rsbp",
+      "candidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "designId": "design-3cc748e0-0aed-3b7f-993c-744ae9438479",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "revision": "rev-84dd36fe-2683-318b-b9f4-2f06e930dab6",
+      "entry": "bench.impact.Relay",
+      "cells": 152,
+      "buildParentCandidateId": null,
+      "workSnapshot": {
+        "source": "ir/physical.json",
+        "evidence": "BUILD_RECEIPT",
+        "coverage": "候选完成物理阶段时的账本快照，不是本次父子比较的增量收益",
+        "meteringVersion": "rsl-work-1.2.1",
+        "action": "physical bench.impact.Relay",
+        "used": 460,
+        "counts": {
+          "PREPARATION": 156,
+          "REGION": 152,
+          "CANDIDATE": 1,
+          "PHYSICAL": 152
+        },
+        "materialization": {
+          "sectionsPerAxis": 2,
+          "slices": 2,
+          "peakActiveSlices": 1,
+          "peakActiveCells": 120,
+          "layoutReferences": 152,
+          "reusedCells": 0,
+          "newCells": 152,
+          "assembledCells": 152
+        }
+      }
+    },
+    "pageRef": "page-fce986b3-53f7-3ad3-ba15-89f5bd347178",
+    "dependencies": {
+      "status": "AVAILABLE",
+      "source": "ir/logic.json + ir/physical.json#lineage",
+      "scope": "dependency-preview",
+      "beforeIrId": "ir-ea6f03f4-3964-4327-b62e-60ce1e560e42",
+      "afterIrId": "ir-ea6f03f4-3964-4327-b62e-60ce1e560e42",
+      "changed": 0,
+      "transitive": 0,
+      "affectedInstances": 0,
+      "affectedDrivers": 0,
+      "requiresWholeMachineCheck": true
+    },
+    "physical": {
+      "evidence": "POSTHOC",
+      "comparedSections": 3,
+      "changedSections": 0,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "sourceOnly": 0,
+      "portSectionsChanged": 0,
+      "entitySectionsChanged": 0
+    },
+    "regression": {
+      "specId": "spec-3a8ce177-4341-3a6e-89f6-a93091d11bb3",
+      "role": "dut",
+      "candidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "binding": "COMPATIBLE",
+      "coverage": "仅按冻结计划静态关联，实际覆盖须另选成员 report 核实",
+      "members": 1,
+      "possible": 0,
+      "unknown": 2
+    },
+    "recomputation": {
+      "evidence": "NOT_RECORDED",
+      "source": "manifest.json/metadata/incremental",
+      "parentCandidateId": null,
+      "status": "NOT_RECORDED",
+      "fallback": null
+    },
+    "wholeMachineRecheck": {
+      "status": "STATIC_OK",
+      "source": "compile.json",
+      "scope": "whole-machine",
+      "evidence": "BUILD_RECEIPT",
+      "pendingChecks": 3,
+      "unchecked": 3,
+      "coverage": "新候选静态构建结果，未核对原版运行"
+    },
+    "counts": {
+      "direct": 0,
+      "transitive": 0,
+      "unknown": 1,
+      "physical": 0,
+      "recompute": 0,
+      "trial": 2
+    },
+    "first": {
+      "trial": {
+        "kind": "trial",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "frozen-plan",
+        "target": "0/0",
+        "reason": "暂无可核对的端口传播路径",
+        "evidence": "POSTHOC",
+        "source": "spec + parent/child .rsbp + ir/logic.json",
+        "coverage": "静态可能影响或未知，不推断历史覆盖",
+        "status": "UNKNOWN",
+        "memberIndex": 0,
+        "role": "dut",
+        "test": "bench.impact.Drive",
+        "entry": "bench.impact.Relay",
+        "planId": "plan-5c9334eb-1700-3bfa-9f73-15647086f3ee",
+        "trialIndex": 0,
+        "trial": "case-1",
+        "ports": []
+      },
+      "unknown": {
+        "kind": "unknown",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "unresolved",
+        "target": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "reason": "没有相对于所选父件的增量回执",
+        "evidence": "POSTHOC",
+        "source": "manifest.json/metadata/incremental",
+        "coverage": "没有记录不能认定未受影响"
+      }
+    },
+    "firstOffset": {
+      "trial": 0,
+      "unknown": 2
+    },
+    "total": 3,
+    "offset": 0,
+    "limit": 5,
+    "returned": 3,
+    "next": null,
+    "items": [
+      {
+        "kind": "trial",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "frozen-plan",
+        "target": "0/0",
+        "reason": "暂无可核对的端口传播路径",
+        "evidence": "POSTHOC",
+        "source": "spec + parent/child .rsbp + ir/logic.json",
+        "coverage": "静态可能影响或未知，不推断历史覆盖",
+        "status": "UNKNOWN",
+        "memberIndex": 0,
+        "role": "dut",
+        "test": "bench.impact.Drive",
+        "entry": "bench.impact.Relay",
+        "planId": "plan-5c9334eb-1700-3bfa-9f73-15647086f3ee",
+        "trialIndex": 0,
+        "trial": "case-1",
+        "ports": []
+      },
+      {
+        "kind": "trial",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "frozen-plan",
+        "target": "0/1",
+        "reason": "暂无可核对的端口传播路径",
+        "evidence": "POSTHOC",
+        "source": "spec + parent/child .rsbp + ir/logic.json",
+        "coverage": "静态可能影响或未知，不推断历史覆盖",
+        "status": "UNKNOWN",
+        "memberIndex": 0,
+        "role": "dut",
+        "test": "bench.impact.Drive",
+        "entry": "bench.impact.Relay",
+        "planId": "plan-5c9334eb-1700-3bfa-9f73-15647086f3ee",
+        "trialIndex": 1,
+        "trial": "case-2",
+        "ports": []
+      },
+      {
+        "kind": "unknown",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "unresolved",
+        "target": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "reason": "没有相对于所选父件的增量回执",
+        "evidence": "POSTHOC",
+        "source": "manifest.json/metadata/incremental",
+        "coverage": "没有记录不能认定未受影响"
+      }
+    ]
+  }
+}

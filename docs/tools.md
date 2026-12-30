@@ -1,5 +1,7 @@
 # RSL 0.1.0 工具与 SDK
 
+[字表、逐沿预演和 16 位处理器](v14.md)介绍 `logic-preview`、`locate --view logic`、`diagnose --section comparison` 以及相应的 MCP 操作。
+
 [MCP 工作流](mcp.md)从外部客户端连接工具包，按一次原生故障完成定位、预览和复验。[复核原组](review.md)介绍按旧规格换机复测、单独列出附加反例和拒绝跨批拼接。[同组复测示例](stage2.md)包含四级 IR、分节读取、兼容性、现场档案、来源和预算的操作示例。
 
 以下命令在发行包根目录的 PowerShell 7.2 或更新版本中运行。保留 `rsl.bat`、`tools/lib`、`scripts`、`mods`、`library` 的相对位置。工具使用 Java 25。若本机安装了多个版本，请把 `JAVA_HOME` 指向 JDK 25 根目录。Python 部分另需 Python 3.10 或更新版本，只用标准库。

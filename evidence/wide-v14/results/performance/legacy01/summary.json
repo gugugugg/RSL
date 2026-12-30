@@ -1,0 +1,164 @@
+{
+  "workload": "legacy",
+  "armsRecorded": 16,
+  "interrupted": [],
+  "groups": [
+    {
+      "temperature": "cold",
+      "valid": {
+        "noise": 0,
+        "comparison": 0
+      },
+      "pairs": [],
+      "invalid": [
+        {
+          "pair": "cold-1",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "cold-2",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "cold-3",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "cold-4",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        }
+      ],
+      "slowest": {
+        "readyMs": {
+          "value": 16623.1597,
+          "id": "cold-2-2"
+        },
+        "totalMs": {
+          "value": 16634.7815,
+          "id": "cold-2-2"
+        },
+        "compileMs": {
+          "value": 1352.6317,
+          "id": "cold-2-2"
+        },
+        "sessionMs": {
+          "value": 16781.169700000002,
+          "id": "cold-2-2"
+        },
+        "processTreePeakRss": {
+          "value": 1846947840,
+          "id": "cold-1-2"
+        },
+        "combinedPeakRss": {
+          "value": 1877061632,
+          "id": "cold-1-2"
+        },
+        "requestBytes": {
+          "value": 38887,
+          "id": "cold-2-2"
+        },
+        "responseBytes": {
+          "value": 513073,
+          "id": "cold-2-2"
+        },
+        "observationBytes": {
+          "value": 30670,
+          "id": "cold-4-2"
+        },
+        "retainedBytes": {
+          "value": 26419319,
+          "id": "cold-4-2"
+        }
+      },
+      "decision": "PENDING_OR_INCOMPARABLE"
+    },
+    {
+      "temperature": "warm",
+      "valid": {
+        "noise": 0,
+        "comparison": 0
+      },
+      "pairs": [],
+      "invalid": [
+        {
+          "pair": "warm-1",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "warm-2",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "warm-3",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        },
+        {
+          "pair": "warm-4",
+          "problems": [
+            "UNEQUAL_WORK_OR_FACT"
+          ]
+        }
+      ],
+      "slowest": {
+        "readyMs": {
+          "value": 13884.6566,
+          "id": "warm-1-2"
+        },
+        "totalMs": {
+          "value": 13904.1478,
+          "id": "warm-1-2"
+        },
+        "compileMs": {
+          "value": 564.4296,
+          "id": "warm-1-1"
+        },
+        "sessionMs": {
+          "value": 15228.3438,
+          "id": "warm-1-2"
+        },
+        "processTreePeakRss": {
+          "value": 1897508864,
+          "id": "warm-3-1"
+        },
+        "combinedPeakRss": {
+          "value": 1930076160,
+          "id": "warm-3-1"
+        },
+        "requestBytes": {
+          "value": 34639,
+          "id": "warm-1-2"
+        },
+        "responseBytes": {
+          "value": 470040,
+          "id": "warm-1-2"
+        },
+        "observationBytes": {
+          "value": 30670,
+          "id": "warm-4-1"
+        },
+        "retainedBytes": {
+          "value": 34922781,
+          "id": "warm-1-2"
+        }
+      },
+      "decision": "PENDING_OR_INCOMPARABLE"
+    }
+  ],
+  "sampledVolumeFreeDropBytes": 491499520,
+  "retainedBytes": 494621219,
+  "disturbances": {}
+}

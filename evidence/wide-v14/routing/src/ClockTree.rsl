@@ -1,0 +1,68 @@
+module bench.routes
+
+component Source {
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output=+X, delay=1rt)
+    self[2,1,0] = mc.redstone_wire
+    input pin: Clock at self[0,1,0] face -X
+    output trunk: Clock at self[2,1,0] face +X
+}
+
+component Tap {
+    self[0..=2,0,0] = mc.stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output=+X, delay=1rt)
+    self[2,1,0] = mc.redstone_wire
+    input clockIn: Clock at self[0,1,0] face -X
+    output sense: Signal<Bool> at self[2,1,0] face +X
+}
+
+machine ClockTree {
+    size = Size(50,5,18)
+    origin = Pos(0,0,0)
+    place Source() as source at (0,0,0) fixed
+    place Tap() as near at (14,0,13) fixed
+    place Tap() as middle at (29,0,13) fixed
+    place Tap() as remote at (44,0,13) fixed
+    connect source.trunk -> remote.clockIn auto
+    connect source.trunk -> middle.clockIn auto
+    connect source.trunk -> near.clockIn auto
+    expose source.pin as beat
+    expose near.sense as tapA
+    expose middle.sense as tapB
+    expose remote.sense as tapC
+    require latency(beat, tapA, from = rising, to = rising) <= 8gt
+    require latency(beat, tapB, from = rising, to = rising) <= 10gt
+    require latency(beat, tapC, from = rising, to = rising) <= 12gt
+    prefer minimize materials()
+    prefer minimize volume()
+}
+
+environment Field {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0,80,0)
+}
+
+testbench Tick for ClockTree() in Field() {
+    setup {
+        drive dut.beat = false
+        wait 20gt
+        expect !dut.tapA.value && !dut.tapB.value && !dut.tapC.value
+    }
+    timeline {
+        for i in 0..<4 {
+            drive dut.beat = true
+            wait 16gt
+            expect dut.tapA.value
+            expect dut.tapB.value
+            expect dut.tapC.value
+            drive dut.beat = false
+            wait 16gt
+            expect !dut.tapA.value
+            expect !dut.tapB.value
+            expect !dut.tapC.value
+        }
+    }
+}

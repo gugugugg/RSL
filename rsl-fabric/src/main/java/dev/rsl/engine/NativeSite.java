@@ -8,11 +8,13 @@ import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
 import dev.rsl.core.Scenario;
 import dev.rsl.core.Semantics;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
@@ -179,15 +181,29 @@ final class NativeSite {
         for(var box:boxes)rules.add(new Rule(part,box.at(offset),field,allowed,level.getMinY(),level.getMaxY(),source,op,from,until));
     }
 
+    /** The slice has already been clipped to one chunk. The 26.4.1 biome
+     * container stores a value per block. A uniform section is exact even
+     * for a partial slice; mixed sections need the actual covered cells. */
     private Set<String> biomes(Box bounds) {
-        var names = new TreeSet<String>();
-        var cursor = new BlockPos.MutableBlockPos();
-        for (int y = bounds.min.y(); y <= bounds.max.y(); y++)
-            for (int z = bounds.min.z(); z <= bounds.max.z(); z++)
-                for (int x = bounds.min.x(); x <= bounds.max.x(); x++) {
-                    var biome = level.getBiome(cursor.set(x, y, z)).unwrapKey().orElseThrow();
-                    names.add(biome.identifier().toString());
-                }
+        var lo=bounds.min;
+        var hi=bounds.max;
+        var chunk=level.getChunk(lo.x()>>4,lo.z()>>4,ChunkStatus.BIOMES,false);
+        var found=new HashSet<Holder<Biome>>();
+        for(int first=lo.y();first<=hi.y();) {
+            int last=Math.min(first|15,hi.y());
+            var palette=chunk==null || first<chunk.getMinY() || last>chunk.getMaxY()?null:
+                    chunk.getSection(chunk.getSectionIndex(first)).getBiomes();
+            if(palette!=null && palette.bitsPerEntry()==0)found.add(palette.get(0,0,0));
+            else if(palette!=null && last-first==15 && hi.x()-lo.x()==15 && hi.z()-lo.z()==15)
+                palette.getAll(found::add);
+            else for(int y=first;y<=last;y++)
+                for(int z=lo.z();z<=hi.z();z++)
+                    for(int x=lo.x();x<=hi.x();x++)
+                        found.add(chunk==null?level.getBiome(x,y,z):chunk.getBiome(x,y,z));
+            first=last+1;
+        }
+        var names=new TreeSet<String>();
+        for(var biome:found)names.add(biome.unwrapKey().orElseThrow().identifier().toString());
         return names;
     }
 

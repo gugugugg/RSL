@@ -1,0 +1,1087 @@
+{
+  "preview": {
+    "kind": "logic",
+    "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+    "firstMismatch": null,
+    "match": 31,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 0,
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "verdict": null,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "complete": true,
+    "work": 42574
+  },
+  "good": {
+    "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+    "status": "STATIC_OK",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-d88c6529-d909-4679-8701-1647baad1e0d",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "cells": 215104,
+    "work": 2974658
+  },
+  "good-run": {
+    "status": "PASS",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-d88c6529-d909-4679-8701-1647baad1e0d",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-5aec55ee-13c6-40a7-8ae0-02631fdb1927",
+    "complete": true,
+    "work": 2999859
+  },
+  "good-diagnosis": {
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-d88c6529-d909-4679-8701-1647baad1e0d",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "verdict": "PASS",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-5aec55ee-13c6-40a7-8ae0-02631fdb1927",
+    "verified": true,
+    "comparisonSummary": {
+      "binding": {
+        "target": "bench.word.WordStep",
+        "test": "bench.word.Issue",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "candidateId": "candidate-d88c6529-d909-4679-8701-1647baad1e0d",
+        "semanticRevision": "rsl-1.0-draft.4",
+        "planId": "plan-f8d9c1a0-0a49-3328-a64b-94d6dc46bb4a",
+        "inputPolicy": {
+          "version": 1,
+          "timebase": "T0",
+          "unit": "gt",
+          "sampling": "pre,actions,post,tick"
+        }
+      },
+      "sources": {
+        "ideal": "candidate.rsbp#metadata.logicContracts + scenario.json#trials",
+        "candidateOnReceived": "candidate.rsbp#metadata.logicContracts + observed clock inputs",
+        "frozenOnReceived": "scenario.json#dependencies.obligations + observed clock inputs",
+        "expected": "scenario.json#trials.checks",
+        "observed": "observations.json#trials"
+      },
+      "observationPlan": {
+        "format": "rsl.logicObservation/1",
+        "id": "logic-observation-6785ff30-406c-38fa-99d4-e8ca795cb0f1",
+        "sampling": "pre,actions,post,tick",
+        "inputPolicyId": "input-policy-3a145a04-2ba7-3612-8293-8cf3bb39e973",
+        "order": [
+          "actionIndex",
+          "actionSeq",
+          "seq"
+        ],
+        "status": "VERIFIED"
+      },
+      "clock": "clk",
+      "candidateModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "windowGt": {
+        "setup": 1200,
+        "hold": 400,
+        "validAfter": 800,
+        "minPeriod": 2400,
+        "minHigh": 600,
+        "minLow": 600
+      },
+      "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "sameModel": true,
+      "counts": {
+        "drive": 213,
+        "edge": 10,
+        "checkpoint": 31,
+        "timing": 0,
+        "gap": 0,
+        "different": 0,
+        "unresolved": 0,
+        "unpaired": 0,
+        "subscription": 7,
+        "initial": 2
+      },
+      "status": "MATCH"
+    },
+    "complete": true
+  },
+  "summary": {
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "verdict": "PASS",
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "complete": true
+  },
+  "again": {
+    "kind": "logic",
+    "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+    "firstMismatch": {
+      "test": "bench.word.Issue",
+      "trial": "default",
+      "trialIndex": 0,
+      "stage": "timeline",
+      "source": {
+        "file": "src/WordStep.rsl",
+        "line": 75,
+        "column": 13,
+        "start": 2503,
+        "end": 2536,
+        "path": "Issue",
+        "reason": "timeline",
+        "chain": [
+          "Issue",
+          "i=2"
+        ]
+      },
+      "generatedIndices": [
+        "i=2"
+      ],
+      "requestedGt": 5600,
+      "phase": "post",
+      "edgeIndex": 2,
+      "planCheckIndex": 6,
+      "mode": "instant",
+      "expected": 1,
+      "ideal": 2,
+      "operator": "==",
+      "object": "dut.cursor",
+      "status": "mismatch",
+      "reads": {
+        "dut.cursor": 2
+      }
+    },
+    "match": 21,
+    "mismatch": 10,
+    "unresolved": 0,
+    "unreached": 0,
+    "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+    "verdict": null,
+    "rootJobId": "job-a5b1fe3e-6465-49e7-bb1b-e8e3d307ed33",
+    "complete": true,
+    "work": 42514
+  },
+  "fault": {
+    "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+    "status": "STATIC_OK",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-473a53d8-4aa4-441a-983c-0b0903db9803",
+    "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "cells": 219648,
+    "work": 5957510
+  },
+  "fault-run": {
+    "status": "FAIL",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-473a53d8-4aa4-441a-983c-0b0903db9803",
+    "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-b0299fc7-13ba-448c-8914-31fbd22df85f",
+    "complete": true,
+    "work": 5982711
+  },
+  "fault-diagnosis": {
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-473a53d8-4aa4-441a-983c-0b0903db9803",
+    "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+    "verdict": "FAIL",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-b0299fc7-13ba-448c-8914-31fbd22df85f",
+    "verified": true,
+    "comparisonSummary": {
+      "binding": {
+        "target": "bench.word.WordStep",
+        "test": "bench.word.Issue",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "candidateId": "candidate-473a53d8-4aa4-441a-983c-0b0903db9803",
+        "semanticRevision": "rsl-1.0-draft.4",
+        "planId": "plan-f8d9c1a0-0a49-3328-a64b-94d6dc46bb4a",
+        "inputPolicy": {
+          "version": 1,
+          "timebase": "T0",
+          "unit": "gt",
+          "sampling": "pre,actions,post,tick"
+        }
+      },
+      "sources": {
+        "ideal": "candidate.rsbp#metadata.logicContracts + scenario.json#trials",
+        "candidateOnReceived": "candidate.rsbp#metadata.logicContracts + observed clock inputs",
+        "frozenOnReceived": "scenario.json#dependencies.obligations + observed clock inputs",
+        "expected": "scenario.json#trials.checks",
+        "observed": "observations.json#trials"
+      },
+      "observationPlan": {
+        "format": "rsl.logicObservation/1",
+        "id": "logic-observation-6785ff30-406c-38fa-99d4-e8ca795cb0f1",
+        "sampling": "pre,actions,post,tick",
+        "inputPolicyId": "input-policy-3a145a04-2ba7-3612-8293-8cf3bb39e973",
+        "order": [
+          "actionIndex",
+          "actionSeq",
+          "seq"
+        ],
+        "status": "VERIFIED"
+      },
+      "clock": "clk",
+      "candidateModelId": "logic-model-d83f153e-51b5-3d83-bdb9-acf80bbad55c",
+      "windowGt": {
+        "setup": 1200,
+        "hold": 400,
+        "validAfter": 800,
+        "minPeriod": 2400,
+        "minHigh": 600,
+        "minLow": 600
+      },
+      "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "sameModel": false,
+      "firstDifference": {
+        "kind": "checkpoint",
+        "trial": "default",
+        "trialIndex": 0,
+        "gt": 5600,
+        "port": "cursor",
+        "planCheckIndex": 6,
+        "stage": "timeline",
+        "phase": "post",
+        "mode": "instant",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "line": 75,
+          "column": 13,
+          "start": 2511,
+          "end": 2544,
+          "path": "Issue",
+          "reason": "timeline",
+          "chain": [
+            "Issue",
+            "i=2"
+          ]
+        },
+        "edgeIndex": 2,
+        "expected": 1,
+        "ideal": 2,
+        "operator": "==",
+        "requestedGt": 5600,
+        "logicStatus": "mismatch",
+        "paired": true,
+        "nativeStatus": "FAIL",
+        "observed": 2,
+        "requestMatches": true,
+        "edge": {
+          "gt": 4800,
+          "phase": "action",
+          "stage": "timeline",
+          "seq": 96,
+          "actionSeq": 65,
+          "actionIndex": 64,
+          "part": "main",
+          "world": {
+            "x": 3,
+            "y": 114,
+            "z": -57
+          },
+          "dimension": "minecraft:overworld",
+          "port": "clk",
+          "before": 0,
+          "after": 15,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.175"
+        },
+        "receivedEdgeIndex": 2,
+        "candidateOnReceived": 2,
+        "candidateMatches": true,
+        "frozenOnReceived": 1,
+        "frozenMatches": false,
+        "status": "DIFFERENT",
+        "previousMatch": {
+          "gt": 3200,
+          "phase": "post",
+          "port": "cursor",
+          "planCheckIndex": 3,
+          "observed": 1,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.622"
+        },
+        "interval": {
+          "fromExclusive": 3200,
+          "toInclusive": 5600
+        },
+        "influence": [
+          {
+            "pin": "cursor[0]",
+            "lane": 0,
+            "observed": false,
+            "differsFrom": [
+              "frozenOnReceived",
+              "expected"
+            ],
+            "basis": "STATIC_DEPENDENCY",
+            "gate": 24,
+            "node": {
+              "name": "pc[0]",
+              "op": "register",
+              "in": [],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 426,
+                "end": 447,
+                "line": 15,
+                "column": 9,
+                "endLine": 15,
+                "endColumn": 30
+              }
+            },
+            "register": {
+              "next": 570,
+              "storage": [
+                12,
+                34,
+                -2
+              ],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 1219,
+                "end": 1264,
+                "line": 36,
+                "column": 13,
+                "endLine": 36,
+                "endColumn": 58
+              }
+            },
+            "terminal": {
+              "part": "main",
+              "local": {
+                "x": 6,
+                "y": 97,
+                "z": 204
+              },
+              "world": {
+                "x": 6,
+                "y": 177,
+                "z": 204
+              },
+              "dimension": "minecraft:overworld"
+            }
+          },
+          {
+            "pin": "cursor[1]",
+            "lane": 1,
+            "observed": true,
+            "differsFrom": [
+              "frozenOnReceived",
+              "expected"
+            ],
+            "basis": "STATIC_DEPENDENCY",
+            "gate": 25,
+            "node": {
+              "name": "pc[1]",
+              "op": "register",
+              "in": [],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 426,
+                "end": 447,
+                "line": 15,
+                "column": 9,
+                "endLine": 15,
+                "endColumn": 30
+              }
+            },
+            "register": {
+              "next": 572,
+              "storage": [
+                24,
+                34,
+                -2
+              ],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 1219,
+                "end": 1264,
+                "line": 36,
+                "column": 13,
+                "endLine": 36,
+                "endColumn": 58
+              }
+            },
+            "terminal": {
+              "part": "main",
+              "local": {
+                "x": 18,
+                "y": 97,
+                "z": 204
+              },
+              "world": {
+                "x": 18,
+                "y": 177,
+                "z": 204
+              },
+              "dimension": "minecraft:overworld"
+            }
+          }
+        ],
+        "rowIndex": 83,
+        "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.623"
+      },
+      "firstCheckpointDifference": {
+        "kind": "checkpoint",
+        "trial": "default",
+        "trialIndex": 0,
+        "gt": 5600,
+        "port": "cursor",
+        "planCheckIndex": 6,
+        "stage": "timeline",
+        "phase": "post",
+        "mode": "instant",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "line": 75,
+          "column": 13,
+          "start": 2511,
+          "end": 2544,
+          "path": "Issue",
+          "reason": "timeline",
+          "chain": [
+            "Issue",
+            "i=2"
+          ]
+        },
+        "edgeIndex": 2,
+        "expected": 1,
+        "ideal": 2,
+        "operator": "==",
+        "requestedGt": 5600,
+        "logicStatus": "mismatch",
+        "paired": true,
+        "nativeStatus": "FAIL",
+        "observed": 2,
+        "requestMatches": true,
+        "edge": {
+          "gt": 4800,
+          "phase": "action",
+          "stage": "timeline",
+          "seq": 96,
+          "actionSeq": 65,
+          "actionIndex": 64,
+          "part": "main",
+          "world": {
+            "x": 3,
+            "y": 114,
+            "z": -57
+          },
+          "dimension": "minecraft:overworld",
+          "port": "clk",
+          "before": 0,
+          "after": 15,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.175"
+        },
+        "receivedEdgeIndex": 2,
+        "candidateOnReceived": 2,
+        "candidateMatches": true,
+        "frozenOnReceived": 1,
+        "frozenMatches": false,
+        "status": "DIFFERENT",
+        "previousMatch": {
+          "gt": 3200,
+          "phase": "post",
+          "port": "cursor",
+          "planCheckIndex": 3,
+          "observed": 1,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.622"
+        },
+        "interval": {
+          "fromExclusive": 3200,
+          "toInclusive": 5600
+        },
+        "influence": [
+          {
+            "pin": "cursor[0]",
+            "lane": 0,
+            "observed": false,
+            "differsFrom": [
+              "frozenOnReceived",
+              "expected"
+            ],
+            "basis": "STATIC_DEPENDENCY",
+            "gate": 24,
+            "node": {
+              "name": "pc[0]",
+              "op": "register",
+              "in": [],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 426,
+                "end": 447,
+                "line": 15,
+                "column": 9,
+                "endLine": 15,
+                "endColumn": 30
+              }
+            },
+            "register": {
+              "next": 570,
+              "storage": [
+                12,
+                34,
+                -2
+              ],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 1219,
+                "end": 1264,
+                "line": 36,
+                "column": 13,
+                "endLine": 36,
+                "endColumn": 58
+              }
+            },
+            "terminal": {
+              "part": "main",
+              "local": {
+                "x": 6,
+                "y": 97,
+                "z": 204
+              },
+              "world": {
+                "x": 6,
+                "y": 177,
+                "z": 204
+              },
+              "dimension": "minecraft:overworld"
+            }
+          },
+          {
+            "pin": "cursor[1]",
+            "lane": 1,
+            "observed": true,
+            "differsFrom": [
+              "frozenOnReceived",
+              "expected"
+            ],
+            "basis": "STATIC_DEPENDENCY",
+            "gate": 25,
+            "node": {
+              "name": "pc[1]",
+              "op": "register",
+              "in": [],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 426,
+                "end": 447,
+                "line": 15,
+                "column": 9,
+                "endLine": 15,
+                "endColumn": 30
+              }
+            },
+            "register": {
+              "next": 572,
+              "storage": [
+                24,
+                34,
+                -2
+              ],
+              "source": {
+                "file": "src/WordStep.rsl",
+                "start": 1219,
+                "end": 1264,
+                "line": 36,
+                "column": 13,
+                "endLine": 36,
+                "endColumn": 58
+              }
+            },
+            "terminal": {
+              "part": "main",
+              "local": {
+                "x": 18,
+                "y": 97,
+                "z": 204
+              },
+              "world": {
+                "x": 18,
+                "y": 177,
+                "z": 204
+              },
+              "dimension": "minecraft:overworld"
+            }
+          }
+        ],
+        "rowIndex": 83,
+        "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.623"
+      },
+      "firstEdgeDifference": {
+        "kind": "edge",
+        "trial": "default",
+        "trialIndex": 0,
+        "gt": 5600,
+        "edge": {
+          "gt": 4800,
+          "phase": "action",
+          "stage": "timeline",
+          "seq": 96,
+          "actionSeq": 65,
+          "actionIndex": 64,
+          "part": "main",
+          "world": {
+            "x": 3,
+            "y": 114,
+            "z": -57
+          },
+          "dimension": "minecraft:overworld",
+          "port": "clk",
+          "before": 0,
+          "after": 15,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.175"
+        },
+        "boundary": {
+          "gt": 4800,
+          "phase": "post"
+        },
+        "receivedEdgeIndex": 2,
+        "paired": true,
+        "edgeIndex": 2,
+        "actionIndex": 64,
+        "requestedGt": 4800,
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "addr": 2,
+          "dataIn": 31
+        },
+        "ideal": {
+          "ack": true,
+          "result": 13,
+          "cursor": 2
+        },
+        "window": {
+          "setupFrom": {
+            "gt": 3600,
+            "phase": "post"
+          },
+          "holdThrough": {
+            "gt": 5200,
+            "phase": "post"
+          },
+          "validFrom": {
+            "gt": 5600,
+            "phase": "post"
+          },
+          "untilExclusive": {
+            "gt": 7200,
+            "phase": "post",
+            "seq": 174,
+            "nativePhase": "action",
+            "world": {
+              "x": 3,
+              "y": 114,
+              "z": -57
+            },
+            "dimension": "minecraft:overworld",
+            "part": "main",
+            "actionSeq": 86
+          },
+          "periodThrough": {
+            "gt": 7200,
+            "phase": "post"
+          }
+        },
+        "frozenWindow": {
+          "setupFrom": {
+            "gt": 3600,
+            "phase": "post"
+          },
+          "holdThrough": {
+            "gt": 5200,
+            "phase": "post"
+          },
+          "validFrom": {
+            "gt": 5600,
+            "phase": "post"
+          },
+          "untilExclusive": {
+            "gt": 7200,
+            "phase": "post",
+            "seq": 174,
+            "nativePhase": "action",
+            "world": {
+              "x": 3,
+              "y": 114,
+              "z": -57
+            },
+            "dimension": "minecraft:overworld",
+            "part": "main",
+            "actionSeq": 86
+          },
+          "periodThrough": {
+            "gt": 7200,
+            "phase": "post"
+          }
+        },
+        "receivedInputs": {
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "addr": 2,
+          "dataIn": 31
+        },
+        "inputSample": {
+          "gt": 4800,
+          "phase": "post",
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.174"
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "result": 13,
+          "cursor": 2
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "result": 13,
+          "cursor": 1
+        },
+        "observed": {
+          "ack": true,
+          "result": 13,
+          "cursor": 2
+        },
+        "outputSample": {
+          "gt": 5600,
+          "phase": "post"
+        },
+        "candidateMatches": true,
+        "frozenMatches": false,
+        "requestMatches": true,
+        "edgeOnTime": true,
+        "changedInputs": [],
+        "differences": [
+          {
+            "port": "cursor",
+            "gt": 5600,
+            "phase": "post",
+            "observed": 2,
+            "candidateOnReceived": 2,
+            "frozenOnReceived": 1,
+            "previousMatch": {
+              "port": "cursor",
+              "gt": 3200,
+              "phase": "post",
+              "observed": 1,
+              "candidateOnReceived": 1,
+              "frozenOnReceived": 1,
+              "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.622"
+            },
+            "interval": {
+              "fromExclusive": 3200,
+              "toInclusive": 5600
+            },
+            "influence": [
+              {
+                "pin": "cursor[0]",
+                "lane": 0,
+                "observed": false,
+                "differsFrom": [
+                  "frozenOnReceived"
+                ],
+                "basis": "STATIC_DEPENDENCY",
+                "gate": 24,
+                "node": {
+                  "name": "pc[0]",
+                  "op": "register",
+                  "in": [],
+                  "source": {
+                    "file": "src/WordStep.rsl",
+                    "start": 426,
+                    "end": 447,
+                    "line": 15,
+                    "column": 9,
+                    "endLine": 15,
+                    "endColumn": 30
+                  }
+                },
+                "register": {
+                  "next": 570,
+                  "storage": [
+                    12,
+                    34,
+                    -2
+                  ],
+                  "source": {
+                    "file": "src/WordStep.rsl",
+                    "start": 1219,
+                    "end": 1264,
+                    "line": 36,
+                    "column": 13,
+                    "endLine": 36,
+                    "endColumn": 58
+                  }
+                },
+                "terminal": {
+                  "part": "main",
+                  "local": {
+                    "x": 6,
+                    "y": 97,
+                    "z": 204
+                  },
+                  "world": {
+                    "x": 6,
+                    "y": 177,
+                    "z": 204
+                  },
+                  "dimension": "minecraft:overworld"
+                }
+              },
+              {
+                "pin": "cursor[1]",
+                "lane": 1,
+                "observed": true,
+                "differsFrom": [
+                  "frozenOnReceived"
+                ],
+                "basis": "STATIC_DEPENDENCY",
+                "gate": 25,
+                "node": {
+                  "name": "pc[1]",
+                  "op": "register",
+                  "in": [],
+                  "source": {
+                    "file": "src/WordStep.rsl",
+                    "start": 426,
+                    "end": 447,
+                    "line": 15,
+                    "column": 9,
+                    "endLine": 15,
+                    "endColumn": 30
+                  }
+                },
+                "register": {
+                  "next": 572,
+                  "storage": [
+                    24,
+                    34,
+                    -2
+                  ],
+                  "source": {
+                    "file": "src/WordStep.rsl",
+                    "start": 1219,
+                    "end": 1264,
+                    "line": 36,
+                    "column": 13,
+                    "endLine": 36,
+                    "endColumn": 58
+                  }
+                },
+                "terminal": {
+                  "part": "main",
+                  "local": {
+                    "x": 18,
+                    "y": 97,
+                    "z": 204
+                  },
+                  "world": {
+                    "x": 18,
+                    "y": 177,
+                    "z": 204
+                  },
+                  "dimension": "minecraft:overworld"
+                }
+              }
+            ],
+            "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.623"
+          }
+        ],
+        "phase": "post",
+        "status": "DIFFERENT",
+        "rowIndex": 86,
+        "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.623"
+      },
+      "firstTimingViolation": {
+        "id": "acceptance/requirement-f09e4cee-1cae-38ab-a3a5-2227184b26a3",
+        "scope": "ACCEPTANCE",
+        "clock": "clk",
+        "windowGt": {
+          "setup": 1200,
+          "hold": 400,
+          "validAfter": 800,
+          "minPeriod": 2400,
+          "minHigh": 600,
+          "minLow": 600
+        },
+        "observation": "boundary",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "line": 26,
+          "column": 9,
+          "start": 915,
+          "end": 1124,
+          "path": "",
+          "reason": "timing",
+          "chain": [
+            ""
+          ]
+        },
+        "instance": "bench.word.WordStep",
+        "kind": "timing",
+        "trial": "default",
+        "trialIndex": 0,
+        "gt": 5600,
+        "phase": "post",
+        "finding": {
+          "status": "FAIL",
+          "code": "OUTPUT_VALID",
+          "port": "cursor[0]",
+          "firstViolationGt": 5600,
+          "firstViolationPhase": "post",
+          "expected": true,
+          "actual": false,
+          "responsibility": "candidate",
+          "edge": {
+            "gt": 4800,
+            "phase": "post",
+            "seq": 96,
+            "nativePhase": "action",
+            "world": {
+              "x": 3,
+              "y": 114,
+              "z": -57
+            },
+            "dimension": "minecraft:overworld",
+            "part": "main",
+            "actionSeq": 65
+          }
+        },
+        "status": "DIFFERENT",
+        "observedEdge": {
+          "gt": 4800,
+          "phase": "action",
+          "stage": "timeline",
+          "seq": 96,
+          "actionSeq": 65,
+          "actionIndex": 64,
+          "part": "main",
+          "world": {
+            "x": 3,
+            "y": 114,
+            "z": -57
+          },
+          "dimension": "minecraft:overworld",
+          "port": "clk",
+          "before": 0,
+          "after": 15,
+          "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.0"
+        },
+        "rowIndex": 87,
+        "evidenceRef": "c.member-b1a8f892-c224-356a-a859-27909c7984fc~v-5ba26241-7c81-37d9-96f8-763fcb95655c.1"
+      },
+      "counts": {
+        "drive": 213,
+        "edge": 10,
+        "checkpoint": 31,
+        "timing": 21,
+        "gap": 0,
+        "different": 39,
+        "unresolved": 0,
+        "unpaired": 0,
+        "subscription": 7,
+        "initial": 2,
+        "failedChecks": 10,
+        "frozenMismatchedChecks": 10
+      },
+      "status": "DIFFERENT"
+    },
+    "complete": true
+  },
+  "repaired": {
+    "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+    "status": "STATIC_OK",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-beb33c50-f966-4975-9a9e-56eab6d75880",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "cells": 215104,
+    "work": 6429723
+  },
+  "repaired-run": {
+    "status": "PASS",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-beb33c50-f966-4975-9a9e-56eab6d75880",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-8da406b0-f6bd-4e96-b93a-146e53f8bb0c",
+    "complete": true,
+    "work": 6454924
+  },
+  "repaired-diagnosis": {
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-beb33c50-f966-4975-9a9e-56eab6d75880",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "verdict": "PASS",
+    "advancedGt": 25200,
+    "rootJobId": "job-0b01393e-5652-43b0-b381-8f7cd8f25ae8",
+    "runId": "run-8da406b0-f6bd-4e96-b93a-146e53f8bb0c",
+    "verified": true,
+    "comparisonSummary": {
+      "binding": {
+        "target": "bench.word.WordStep",
+        "test": "bench.word.Issue",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "candidateId": "candidate-beb33c50-f966-4975-9a9e-56eab6d75880",
+        "semanticRevision": "rsl-1.0-draft.4",
+        "planId": "plan-f8d9c1a0-0a49-3328-a64b-94d6dc46bb4a",
+        "inputPolicy": {
+          "version": 1,
+          "timebase": "T0",
+          "unit": "gt",
+          "sampling": "pre,actions,post,tick"
+        }
+      },
+      "sources": {
+        "ideal": "candidate.rsbp#metadata.logicContracts + scenario.json#trials",
+        "candidateOnReceived": "candidate.rsbp#metadata.logicContracts + observed clock inputs",
+        "frozenOnReceived": "scenario.json#dependencies.obligations + observed clock inputs",
+        "expected": "scenario.json#trials.checks",
+        "observed": "observations.json#trials"
+      },
+      "observationPlan": {
+        "format": "rsl.logicObservation/1",
+        "id": "logic-observation-6785ff30-406c-38fa-99d4-e8ca795cb0f1",
+        "sampling": "pre,actions,post,tick",
+        "inputPolicyId": "input-policy-3a145a04-2ba7-3612-8293-8cf3bb39e973",
+        "order": [
+          "actionIndex",
+          "actionSeq",
+          "seq"
+        ],
+        "status": "VERIFIED"
+      },
+      "clock": "clk",
+      "candidateModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "windowGt": {
+        "setup": 1200,
+        "hold": 400,
+        "validAfter": 800,
+        "minPeriod": 2400,
+        "minHigh": 600,
+        "minLow": 600
+      },
+      "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "sameModel": true,
+      "counts": {
+        "drive": 213,
+        "edge": 10,
+        "checkpoint": 31,
+        "timing": 0,
+        "gap": 0,
+        "different": 0,
+        "unresolved": 0,
+        "unpaired": 0,
+        "subscription": 7,
+        "initial": 2
+      },
+      "status": "MATCH"
+    },
+    "complete": true
+  }
+}

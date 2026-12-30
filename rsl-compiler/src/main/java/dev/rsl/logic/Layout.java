@@ -19,6 +19,9 @@ final class Layout {
     private final Map<Pos, Blueprint.Cell> cells = new LinkedHashMap<>();
     private final List<Blueprint.Port> ports = new ArrayList<>();
     private Blueprint.Source origin;
+    private int baseY;
+
+    void baseY(int offset) { baseY=offset; }
 
     Layout(String instance, Map<String,PortContracts.Channel> channels) {
         this.instance = instance;
@@ -29,12 +32,13 @@ final class Layout {
         var s = node.span();
         String path = instance.isEmpty() ? name : instance + "." + name;
         origin = new Blueprint.Source(s.file(), s.line(), s.column(), s.start(), s.end(),
-                path, "logic." + operation, List.of(path, operation));
+                path, "logic." + operation, baseY==0 ? List.of(path, operation) :
+                        List.of(path, operation, "busY="+(baseY+1)));
     }
 
     void put(int x, int y, int z, String block, Map<String, String> state) {
         if(budget!=null)budget.spend(dev.rsl.route.WorkBudget.Kind.PREPARATION,"logic template "+instance);
-        var p = new Pos(x, y, z);
+        var p = new Pos(x, y+baseY, z);
         var sources = new LinkedHashMap<String, Blueprint.Source>();
         sources.put("block", origin);
         for (String key : state.keySet()) sources.put(key, origin);
@@ -73,7 +77,7 @@ final class Layout {
         port(p.name(), x, y, z, face);
     }
     void port(String name, int x, int y, int z, String face) {
-        ports.add(channels.get(name).place(name,Blueprint.MAIN,new Pos(x,y,z),face,instance));
+        ports.add(channels.get(name).place(name,Blueprint.MAIN,new Pos(x,y+baseY,z),face,instance));
     }
     Synthesizer.Template finish(JsonObject logic) {
         var inputs=new JsonObject();

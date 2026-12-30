@@ -21,7 +21,7 @@ public final class RslApi implements AutoCloseable {
 
     private static boolean metered(String op,JsonObject args) {
         return switch (op) {
-            case "design_ir","design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview",
+            case "logic_preview","design_ir","design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview",
                     "design_repair","design_route_repair","design_impl_repair",
                     "sim_batch","sim_branch","history_restore","spec_freeze" -> true;
             case "sim_run" -> !args.has("report");
@@ -30,7 +30,7 @@ public final class RslApi implements AutoCloseable {
     }
     public JsonObject call(String operation,JsonObject args) throws Exception {
         boolean async=yes(args,"background",false) && metered(operation,args)
-                || Set.of("sim_batch","sim_branch","history_restore","design_optimize","design_repair","design_route_repair","design_impl_repair").contains(operation)
+                || Set.of("logic_preview","sim_batch","sim_branch","history_restore","design_optimize","design_repair","design_route_repair","design_impl_repair").contains(operation)
                 || operation.equals("sim_run") && !args.has("report");
         return dispatch(operation,args,async);
     }
@@ -55,7 +55,7 @@ public final class RslApi implements AutoCloseable {
     /** Enter on the worker thread. Pure historical operations select their own frozen revision. */
     private static Semantics.Scope requestScope(String operation,JsonObject a) throws IOException {
         boolean source=switch(operation) {
-            case "project_inspect","design_check","design_compile","design_optimize","design_patch",
+            case "project_inspect","logic_preview","design_check","design_compile","design_optimize","design_patch",
                  "design_patch_preview","design_repair_preview","design_repair","design_route_repair",
                  "design_impl_repair","spec_freeze","library_promote","library_compare","library_search",
                  "structure_import","sim_batch","project_export","candidate_save" -> true;
@@ -80,9 +80,10 @@ public final class RslApi implements AutoCloseable {
 
     private JsonObject invoke(String operation,JsonObject a,Jobs.Context job) throws Exception {
         try (var scope=requestScope(operation,a)) {
+            if (operation.equals("logic_preview")) return Design.preview(a,Design.budget(a,job));
             if (operation.equals("design_diagnose")) {
                 if ("explain".equals(str(a,"view",""))) return EvidenceView.explain(a);
-                if (a.has("view") || a.has("problemRef") || a.has("section") || a.has("pageRef") || a.has("offset") || a.has("limit"))
+                if (a.has("view") || a.has("problemRef") || a.has("trial") || a.has("planCheckIndex") || a.has("section") || a.has("pageRef") || a.has("offset") || a.has("limit"))
                     throw new IllegalArgumentException("INVALID_VIEW 问题与分页参数需要 view=explain");
             }
             if (operation.equals("trace_read")) {
@@ -90,6 +91,7 @@ public final class RslApi implements AutoCloseable {
                 if (a.has("evidenceRef") || a.has("pageRef"))
                     throw new IllegalArgumentException("INVALID_VIEW 证据引用需要 view=evidence");
             }
+            if (operation.equals("source_locate") && a.has("view")) return LogicLocation.read(a);
             if (a.has("candidateId") && !a.has("blueprint") && !BuildBridge.OPERATIONS.contains(operation))
                 a.addProperty("blueprint",require(a,"candidateId"));
             if (a.has("blueprint") && !operation.equals("design_ir")) {
@@ -100,8 +102,13 @@ public final class RslApi implements AutoCloseable {
             }
             if (operation.equals("design_compile") && a.has("incrementalFrom"))
                 a.addProperty("incrementalFrom",Acceptance.candidate(a,require(a,"incrementalFrom")).toString());
-            if (operation.equals("design_diff")) for (String key:List.of("parent","child"))
-                a.addProperty(key,Acceptance.candidate(a,require(a,key)).toString());
+            if (operation.equals("design_diff")) {
+                for (String key:List.of("parent","child"))
+                    a.addProperty(key,Acceptance.candidate(a,require(a,key)).toString());
+                if (a.has("view")) return ImpactView.read(a);
+                if (a.has("spec") || a.has("role") || a.has("pageRef") || a.has("offset") || a.has("limit"))
+                    throw new IllegalArgumentException("INVALID_VIEW 规格与分页参数需要 view=impact");
+            }
             if (operation.equals("deployment_view")) return DeploymentTools.view(a);
             if (a.has("deploymentId")) {
                 if (a.has("placementId") && !require(a,"placementId").equals(require(a,"deploymentId")))

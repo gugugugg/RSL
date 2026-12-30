@@ -1,0 +1,2146 @@
+{
+  "generated": "2026-12-30T13:59:50.576814+00:00",
+  "iron": {
+    "compile": {
+      "revision": "rev-59d82bc3-2cbd-3b39-97fd-ca1b44845175",
+      "candidateId": "candidate-bb5397ef-6a60-47be-806f-562c7bf3d74d",
+      "designId": "design-0108c8ce-609d-38c5-94c4-f4402f001d64",
+      "specId": null,
+      "blueprint": "work/user/field20/iron/out/candidates/candidate-bb5397ef-6a60-47be-806f-562c7bf3d74d/candidate.rsbp",
+      "status": "STATIC_OK",
+      "cells": 8520,
+      "semanticRevision": "rsl-1.0-draft.3",
+      "pendingByKind": {
+        "entityShape": 48,
+        "support": 156
+      },
+      "elapsedSeconds": 4.748778200002562
+    },
+    "parameters": {
+      "columns": {
+        "type": "Int",
+        "value": "4"
+      },
+      "rows": {
+        "type": "Int",
+        "value": "3"
+      },
+      "pitch": {
+        "type": "Int",
+        "value": "40"
+      }
+    },
+    "location": {
+      "owner": "cells[11].furnace",
+      "machinePos": {
+        "x": 128,
+        "y": 0,
+        "z": 90
+      },
+      "localPos": {
+        "x": 8,
+        "y": 0,
+        "z": 10
+      },
+      "source": {
+        "file": "src/iron.rsl",
+        "line": 5,
+        "column": 28,
+        "start": 96,
+        "end": 105,
+        "path": "cells[11].furnace",
+        "reason": "block",
+        "chain": [
+          "cells[11].furnace",
+          "[i=11] #11"
+        ]
+      },
+      "sourceStatus": "KNOWN",
+      "effectiveValue": "minecraft:barrel",
+      "transform": {
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "offset": {
+          "x": 120,
+          "y": 0,
+          "z": 80
+        }
+      }
+    },
+    "lava": {
+      "owner": "cells[11].furnace",
+      "machinePos": {
+        "x": 128,
+        "y": 4,
+        "z": 88
+      },
+      "source": {
+        "file": "src/iron.rsl",
+        "line": 17,
+        "column": 29,
+        "start": 642,
+        "end": 649,
+        "path": "cells[11].furnace",
+        "reason": "assign",
+        "chain": [
+          "cells[11].furnace",
+          "[i=11] #11"
+        ]
+      },
+      "sourceStatus": "KNOWN",
+      "effectiveValue": "minecraft:lava"
+    }
+  },
+  "processor": {
+    "compile": {
+      "revision": "rev-577a7ced-e7ff-3219-bdf0-a1181ee4062e",
+      "candidateId": "candidate-909a896f-99df-4de4-86ed-4546580794de",
+      "designId": "design-5854bc83-2b25-3b12-8694-835f5712e16f",
+      "specId": "spec-9dfe50da-d335-34ec-bdac-a805c3137081",
+      "blueprint": "work/user/field20/kit/examples/r16/out/candidates/candidate-909a896f-99df-4de4-86ed-4546580794de/candidate.rsbp",
+      "status": "STATIC_OK",
+      "cells": 1375671,
+      "semanticRevision": "rsl-1.0-draft.4",
+      "pendingByKind": {
+        "support": 4
+      },
+      "elapsedSeconds": 130.20845829999598
+    },
+    "idUnchanged": true,
+    "edit": [
+      "--- evidence\\R16.before.rsl",
+      "+++ kit\\examples\\r16\\src\\R16.rsl",
+      "@@ -107,7 +107,7 @@",
+      "         let readRam = (op == 3) | (op == 5) | (op == 9) | (op == 10) | (op == 12) | (op == 13) | (op == 14)",
+      "         let store = (op == 4) | (op == 6)",
+      "         let send = op == 27",
+      "-        let accept = (op == 26) & request & !busy",
+      "+        let accept = (op == 26) & request & !busy & !seen",
+      "         let ready = (op == 26) ? accept : !(send & busy)",
+      "         let fire = !reset & !stopped & ready & (op <= 28)",
+      " "
+    ],
+    "before": {
+      "test": "bench.r16.Trace",
+      "testParameters": {
+        "choice": {
+          "type": "Int",
+          "value": "5"
+        },
+        "unitTime": {
+          "type": "Duration",
+          "value": "1000",
+          "denominator": "1"
+        }
+      },
+      "kind": "logic",
+      "verdict": null,
+      "match": 320,
+      "mismatch": 76,
+      "unresolved": 0,
+      "unreached": 0,
+      "trialSummary": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "warmupGt": 3000,
+          "durationGt": 174000,
+          "plannedActions": 610,
+          "plannedChecks": 425,
+          "drives": 610,
+          "checkpoints": 425,
+          "edges": 29,
+          "stopped": false
+        }
+      ],
+      "firstMismatch": {
+        "test": "bench.r16.Trace",
+        "trial": "default",
+        "trialIndex": 0,
+        "stage": "timeline",
+        "source": {
+          "file": "src/Bench.rsl",
+          "line": 152,
+          "column": 13,
+          "start": 4802,
+          "end": 4837,
+          "path": "Trace",
+          "reason": "timeline",
+          "chain": [
+            "Trace",
+            "i=3"
+          ]
+        },
+        "generatedIndices": [
+          "i=3"
+        ],
+        "requestedGt": 20000,
+        "phase": "post",
+        "edgeIndex": 3,
+        "planCheckIndex": 41,
+        "mode": "instant",
+        "expected": false,
+        "ideal": true,
+        "operator": "==",
+        "object": "dut.commit",
+        "status": "mismatch",
+        "reads": {
+          "dut.commit": true
+        }
+      },
+      "elapsedSeconds": 4.178389499997138,
+      "rows": {
+        "0": {
+          "gt": 2000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "1": {
+          "gt": 8000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "2": {
+          "gt": 14000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "3": {
+          "gt": 20000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 2,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "4": {
+          "gt": 26000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 3,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "5": {
+          "gt": 32000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 4,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "6": {
+          "gt": 38000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 5,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "7": {
+          "gt": 44000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 6,
+            "expected": 2
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "8": {
+          "gt": 50000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 7,
+            "expected": 3
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": true,
+            "expected": false
+          }
+        },
+        "9": {
+          "gt": 56000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 4
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "10": {
+          "gt": 62000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 5
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "11": {
+          "gt": 68000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "12": {
+          "gt": 74000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "13": {
+          "gt": 80000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 7
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.port": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.portData": {
+            "ideal": 0,
+            "expected": 13
+          }
+        },
+        "14": {
+          "gt": 86000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "15": {
+          "gt": 92000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "16": {
+          "gt": 98000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "17": {
+          "gt": 104000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "18": {
+          "gt": 110000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "19": {
+          "gt": 116000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "20": {
+          "gt": 122000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "21": {
+          "gt": 128000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 2,
+            "expected": 2
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "22": {
+          "gt": 134000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "23": {
+          "gt": 140000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 4,
+            "expected": 4
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "24": {
+          "gt": 146000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 5,
+            "expected": 5
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "25": {
+          "gt": 152000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "26": {
+          "gt": 158000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.port": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.portData": {
+            "ideal": 8,
+            "expected": 8
+          }
+        },
+        "27": {
+          "gt": 164000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "28": {
+          "gt": 170000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        }
+      }
+    },
+    "after": {
+      "test": "bench.r16.Trace",
+      "testParameters": {
+        "choice": {
+          "type": "Int",
+          "value": "5"
+        },
+        "unitTime": {
+          "type": "Duration",
+          "value": "1000",
+          "denominator": "1"
+        }
+      },
+      "kind": "logic",
+      "verdict": null,
+      "match": 396,
+      "mismatch": 0,
+      "unresolved": 0,
+      "unreached": 0,
+      "trialSummary": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "warmupGt": 3000,
+          "durationGt": 174000,
+          "plannedActions": 610,
+          "plannedChecks": 425,
+          "drives": 610,
+          "checkpoints": 425,
+          "edges": 29,
+          "stopped": false
+        }
+      ],
+      "firstMismatch": null,
+      "elapsedSeconds": 5.408065799994802,
+      "rows": {
+        "0": {
+          "gt": 2000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "1": {
+          "gt": 8000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "2": {
+          "gt": 14000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "3": {
+          "gt": 20000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "4": {
+          "gt": 26000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "5": {
+          "gt": 32000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "6": {
+          "gt": 38000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "7": {
+          "gt": 44000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 2,
+            "expected": 2
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "8": {
+          "gt": 50000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "9": {
+          "gt": 56000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 4,
+            "expected": 4
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "10": {
+          "gt": 62000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 5,
+            "expected": 5
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "11": {
+          "gt": 68000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "12": {
+          "gt": 74000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "13": {
+          "gt": 80000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.a": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.port": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.portData": {
+            "ideal": 13,
+            "expected": 13
+          }
+        },
+        "14": {
+          "gt": 86000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "15": {
+          "gt": 92000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "16": {
+          "gt": 98000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "17": {
+          "gt": 104000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 12,
+            "expected": 12
+          },
+          "dut.lamps": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "18": {
+          "gt": 110000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "19": {
+          "gt": 116000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "20": {
+          "gt": 122000,
+          "dut.commit": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.pc": {
+            "ideal": 1,
+            "expected": 1
+          },
+          "dut.a": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "21": {
+          "gt": 128000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 2,
+            "expected": 2
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "22": {
+          "gt": 134000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "23": {
+          "gt": 140000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 4,
+            "expected": 4
+          },
+          "dut.a": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "24": {
+          "gt": 146000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 5,
+            "expected": 5
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "25": {
+          "gt": 152000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "26": {
+          "gt": 158000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.a": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.port": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.portData": {
+            "ideal": 8,
+            "expected": 8
+          }
+        },
+        "27": {
+          "gt": 164000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        },
+        "28": {
+          "gt": 170000,
+          "dut.commit": {
+            "ideal": true,
+            "expected": true
+          },
+          "dut.pc": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.a": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.lamps": {
+            "ideal": 8,
+            "expected": 8
+          },
+          "dut.ack": {
+            "ideal": false,
+            "expected": false
+          },
+          "dut.portWrite": {
+            "ideal": false,
+            "expected": false
+          }
+        }
+      }
+    },
+    "testSourceUnchanged": {
+      "Bench": true,
+      "Handshake": true
+    }
+  },
+  "yard": {
+    "compile": {
+      "revision": "rev-e0ab629b-926e-305d-a231-5e77629bd69d",
+      "candidateId": "candidate-6f96ec59-2723-4628-836a-3cd461289cf3",
+      "designId": "design-3ef7dbe3-0909-3b24-a24f-07e52aefbb5b",
+      "specId": "spec-3a96b67e-07ee-3fb2-94d6-fe08cfb5f0df",
+      "blueprint": "work/user/field20/yard/out/candidates/candidate-6f96ec59-2723-4628-836a-3cd461289cf3/candidate.rsbp",
+      "status": "STATIC_OK",
+      "cells": 19761,
+      "semanticRevision": "rsl-1.0-draft.4",
+      "pendingByKind": {
+        "support": 4
+      },
+      "elapsedSeconds": 5.8382121000031475
+    },
+    "idUnchanged": true,
+    "edit": [
+      "--- evidence\\Meter.before.rsl",
+      "+++ yard\\src\\Meter.rsl",
+      "@@ -26,7 +26,7 @@",
+      "         }",
+      "         on rising(beat) {",
+      "             total = clear ? 0 : (commit ? addWrap(total, amount) : total)",
+      "-            last = clear ? 0 : (commit ? total : amount)",
+      "+            last = clear ? 0 : (commit ? total : last)",
+      "         }",
+      "         tally = total",
+      "         prior = last"
+    ],
+    "before": {
+      "test": "bench.meter.Parcels",
+      "testParameters": {},
+      "kind": "logic",
+      "verdict": null,
+      "match": 15,
+      "mismatch": 1,
+      "unresolved": 0,
+      "unreached": 0,
+      "trialSummary": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "warmupGt": 1000,
+          "durationGt": 12800,
+          "plannedActions": 73,
+          "plannedChecks": 16,
+          "drives": 73,
+          "checkpoints": 16,
+          "edges": 8,
+          "stopped": false
+        }
+      ],
+      "firstMismatch": {
+        "test": "bench.meter.Parcels",
+        "trial": "default",
+        "trialIndex": 0,
+        "stage": "timeline",
+        "source": {
+          "file": "src/Meter.rsl",
+          "line": 54,
+          "column": 13,
+          "start": 1452,
+          "end": 1487,
+          "path": "Parcels",
+          "reason": "timeline",
+          "chain": [
+            "Parcels",
+            "t=2"
+          ]
+        },
+        "generatedIndices": [
+          "t=2"
+        ],
+        "requestedGt": 3600,
+        "phase": "post",
+        "edgeIndex": 2,
+        "planCheckIndex": 5,
+        "mode": "instant",
+        "expected": 3,
+        "ideal": 17,
+        "operator": "==",
+        "object": "dut.prior",
+        "status": "mismatch",
+        "reads": {
+          "dut.prior": 17
+        }
+      },
+      "elapsedSeconds": 1.1733672999980627,
+      "rows": {
+        "0": {
+          "gt": 400,
+          "dut.tally": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "1": {
+          "gt": 2000,
+          "dut.tally": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.prior": {
+            "ideal": 3,
+            "expected": 3
+          }
+        },
+        "2": {
+          "gt": 3600,
+          "dut.tally": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.prior": {
+            "ideal": 17,
+            "expected": 3
+          }
+        },
+        "3": {
+          "gt": 5200,
+          "dut.tally": {
+            "ideal": 11,
+            "expected": 11
+          },
+          "dut.prior": {
+            "ideal": 6,
+            "expected": 6
+          }
+        },
+        "4": {
+          "gt": 6800,
+          "dut.tally": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.prior": {
+            "ideal": 11,
+            "expected": 11
+          }
+        },
+        "5": {
+          "gt": 8400,
+          "dut.tally": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "6": {
+          "gt": 10000,
+          "dut.tally": {
+            "ideal": 9,
+            "expected": 9
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "7": {
+          "gt": 11600,
+          "dut.tally": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.prior": {
+            "ideal": 9,
+            "expected": 9
+          }
+        }
+      }
+    },
+    "after": {
+      "test": "bench.meter.Parcels",
+      "testParameters": {},
+      "kind": "logic",
+      "verdict": null,
+      "match": 16,
+      "mismatch": 0,
+      "unresolved": 0,
+      "unreached": 0,
+      "trialSummary": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "warmupGt": 1000,
+          "durationGt": 12800,
+          "plannedActions": 73,
+          "plannedChecks": 16,
+          "drives": 73,
+          "checkpoints": 16,
+          "edges": 8,
+          "stopped": false
+        }
+      ],
+      "firstMismatch": null,
+      "elapsedSeconds": 1.6449859000058495,
+      "rows": {
+        "0": {
+          "gt": 400,
+          "dut.tally": {
+            "ideal": 3,
+            "expected": 3
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "1": {
+          "gt": 2000,
+          "dut.tally": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.prior": {
+            "ideal": 3,
+            "expected": 3
+          }
+        },
+        "2": {
+          "gt": 3600,
+          "dut.tally": {
+            "ideal": 6,
+            "expected": 6
+          },
+          "dut.prior": {
+            "ideal": 3,
+            "expected": 3
+          }
+        },
+        "3": {
+          "gt": 5200,
+          "dut.tally": {
+            "ideal": 11,
+            "expected": 11
+          },
+          "dut.prior": {
+            "ideal": 6,
+            "expected": 6
+          }
+        },
+        "4": {
+          "gt": 6800,
+          "dut.tally": {
+            "ideal": 7,
+            "expected": 7
+          },
+          "dut.prior": {
+            "ideal": 11,
+            "expected": 11
+          }
+        },
+        "5": {
+          "gt": 8400,
+          "dut.tally": {
+            "ideal": 0,
+            "expected": 0
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "6": {
+          "gt": 10000,
+          "dut.tally": {
+            "ideal": 9,
+            "expected": 9
+          },
+          "dut.prior": {
+            "ideal": 0,
+            "expected": 0
+          }
+        },
+        "7": {
+          "gt": 11600,
+          "dut.tally": {
+            "ideal": 13,
+            "expected": 13
+          },
+          "dut.prior": {
+            "ideal": 9,
+            "expected": 9
+          }
+        }
+      }
+    },
+    "testSourceUnchanged": true
+  }
+}

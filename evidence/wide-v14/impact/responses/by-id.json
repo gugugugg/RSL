@@ -1,0 +1,330 @@
+{
+  "request": {
+    "project": "work\\impact\\s09\\project",
+    "parent": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+    "child": "candidate-2a595c57-5a12-4a05-b11e-786a6f0b2e4d",
+    "view": "impact",
+    "limit": 5
+  },
+  "result": {
+    "view": "impact",
+    "viewVersion": 1,
+    "parent": {
+      "blueprint": "work\\impact\\s09\\project\\out\\candidates\\candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691\\candidate.rsbp",
+      "candidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "designId": "design-3cc748e0-0aed-3b7f-993c-744ae9438479",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "revision": "rev-84dd36fe-2683-318b-b9f4-2f06e930dab6",
+      "entry": "bench.impact.Relay",
+      "cells": 152,
+      "buildParentCandidateId": null,
+      "workSnapshot": {
+        "source": "ir/physical.json",
+        "evidence": "BUILD_RECEIPT",
+        "coverage": "候选完成物理阶段时的账本快照，不是本次父子比较的增量收益",
+        "meteringVersion": "rsl-work-1.2.1",
+        "action": "physical bench.impact.Relay",
+        "used": 460,
+        "counts": {
+          "PREPARATION": 156,
+          "REGION": 152,
+          "CANDIDATE": 1,
+          "PHYSICAL": 152
+        },
+        "materialization": {
+          "sectionsPerAxis": 2,
+          "slices": 2,
+          "peakActiveSlices": 1,
+          "peakActiveCells": 120,
+          "layoutReferences": 152,
+          "reusedCells": 0,
+          "newCells": 152,
+          "assembledCells": 152
+        }
+      }
+    },
+    "child": {
+      "blueprint": "work\\impact\\s09\\project\\out\\candidates\\candidate-2a595c57-5a12-4a05-b11e-786a6f0b2e4d\\candidate.rsbp",
+      "candidateId": "candidate-2a595c57-5a12-4a05-b11e-786a6f0b2e4d",
+      "designId": "design-09490f14-001c-31b2-8f58-c8c25533db24",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "revision": "rev-1614a3b1-19d7-31db-b75f-3fb83f878899",
+      "entry": "bench.impact.Relay",
+      "cells": 276,
+      "buildParentCandidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "workSnapshot": {
+        "source": "ir/physical.json",
+        "evidence": "BUILD_RECEIPT",
+        "coverage": "候选完成物理阶段时的账本快照，不是本次父子比较的增量收益",
+        "meteringVersion": "rsl-work-1.2.1",
+        "action": "physical bench.impact.Relay",
+        "used": 838,
+        "counts": {
+          "REGION": 276,
+          "RECOMPUTE": 6,
+          "CANDIDATE": 1,
+          "PREPARATION": 280,
+          "PHYSICAL": 276
+        },
+        "materialization": {
+          "sectionsPerAxis": 2,
+          "slices": 2,
+          "peakActiveSlices": 1,
+          "peakActiveCells": 154,
+          "layoutReferences": 276,
+          "reusedCells": 0,
+          "newCells": 276,
+          "assembledCells": 276
+        }
+      }
+    },
+    "pageRef": "page-a77e4efe-8cf3-3456-9a2a-e8e0da8b42a8",
+    "dependencies": {
+      "status": "AVAILABLE",
+      "source": "ir/logic.json + ir/physical.json#lineage",
+      "scope": "dependency-preview",
+      "beforeIrId": "ir-ea6f03f4-3964-4327-b62e-60ce1e560e42",
+      "afterIrId": "ir-9e006a47-cc4a-4921-b9cd-e831d808f412",
+      "changed": 3,
+      "transitive": 6,
+      "affectedInstances": 1,
+      "affectedDrivers": 0,
+      "requiresWholeMachineCheck": true
+    },
+    "physical": {
+      "evidence": "POSTHOC",
+      "comparedSections": 6,
+      "changedSections": 6,
+      "added": 155,
+      "removed": 31,
+      "modified": 1,
+      "sourceOnly": 6,
+      "portSectionsChanged": 2,
+      "entitySectionsChanged": 0
+    },
+    "recomputation": {
+      "evidence": "BUILD_RECEIPT",
+      "source": "manifest.json/metadata/incremental",
+      "parentCandidateId": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+      "status": "MATCHED",
+      "scope": "whole-machine",
+      "checks": "fresh logic, assembled geometry, all current receivers, obligations and profile",
+      "reuseBasis": "same profile, part, positions, block states, owner and field origins outside invalidated sections",
+      "reusedCells": 0,
+      "rebuiltCells": 276,
+      "fallback": false,
+      "coverage": "按节复用格位的记录不能证明跳过了展开、综合或布线",
+      "invalidated": 388,
+      "reusedSections": 0,
+      "rebuiltSections": 6
+    },
+    "wholeMachineRecheck": {
+      "status": "STATIC_OK",
+      "source": "compile.json",
+      "scope": "whole-machine",
+      "evidence": "BUILD_RECEIPT",
+      "pendingChecks": 3,
+      "unchecked": 3,
+      "coverage": "新候选静态构建结果，未核对原版运行",
+      "checks": "fresh logic, assembled geometry, all current receivers, obligations and profile"
+    },
+    "counts": {
+      "direct": 6,
+      "transitive": 6,
+      "unknown": 2,
+      "physical": 6,
+      "recompute": 394,
+      "trial": 0
+    },
+    "first": {
+      "direct": {
+        "kind": "direct",
+        "start": "sourceRevisions",
+        "dependency": "archive-field",
+        "target": "src/Relay.rsl",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "manifest.json/metadata/sourceRevisions",
+        "coverage": "归档字段变化，单凭此项不能认定功能改变或实际重算",
+        "before": "unit-c71980a3-24ac-3cf4-9f1d-3da547134e01",
+        "after": "unit-fa3f359d-144a-3223-b571-6d8dc69a140c"
+      },
+      "transitive": {
+        "kind": "transitive",
+        "start": "operation:$root/logic",
+        "dependency": "instance",
+        "target": "instance:$root",
+        "reason": "依赖 operation:$root/logic 可能需要重新计算",
+        "evidence": "POSTHOC",
+        "source": "ir/logic.json + ir/physical.json#lineage",
+        "coverage": "前后依赖图中的一条传播路径，不能排除其他接触、环境或时序影响",
+        "path": [
+          "operation:$root/logic",
+          "instance:$root"
+        ]
+      },
+      "unknown": {
+        "kind": "unknown",
+        "start": "logic",
+        "dependency": "unresolved",
+        "target": "environment",
+        "reason": "逻辑依赖图不覆盖所有邻接接触、机械及外部时序行为",
+        "evidence": "POSTHOC",
+        "source": "ir/logic.json + ir/physical.json#lineage",
+        "coverage": "没有记录不能认定未受影响"
+      },
+      "physical": {
+        "kind": "physical",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "section",
+        "target": "main/0,0,0",
+        "reason": "比较同一分区和节内的机器坐标、接点与实体",
+        "evidence": "POSTHOC",
+        "source": "parent + child .rsbp",
+        "coverage": "格位差异不证明复用或运行影响",
+        "added": 20,
+        "removed": 2,
+        "modified": 0,
+        "sourceOnly": 0,
+        "portsChanged": false,
+        "entitiesChanged": false
+      },
+      "recompute": {
+        "kind": "recompute",
+        "start": "candidate-5c0a18d4-ea23-4039-99c9-eec0d5387691",
+        "dependency": "rebuiltSection",
+        "target": "main/0,0,0",
+        "reason": "cell or provenance changed at 0,0,3",
+        "evidence": "BUILD_RECEIPT",
+        "source": "manifest.json/metadata/incremental",
+        "coverage": "仅格位重建"
+      }
+    },
+    "firstOffset": {
+      "direct": 0,
+      "transitive": 6,
+      "unknown": 12,
+      "physical": 13,
+      "recompute": 20
+    },
+    "total": 414,
+    "offset": 0,
+    "limit": 5,
+    "returned": 5,
+    "next": 5,
+    "items": [
+      {
+        "kind": "direct",
+        "start": "sourceRevisions",
+        "dependency": "archive-field",
+        "target": "src/Relay.rsl",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "manifest.json/metadata/sourceRevisions",
+        "coverage": "归档字段变化，单凭此项不能认定功能改变或实际重算",
+        "before": "unit-c71980a3-24ac-3cf4-9f1d-3da547134e01",
+        "after": "unit-fa3f359d-144a-3223-b571-6d8dc69a140c"
+      },
+      {
+        "kind": "direct",
+        "start": "parts",
+        "dependency": "archive-field",
+        "target": "bounds[0]",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "manifest.json/parts",
+        "coverage": "归档字段变化，单凭此项不能认定功能改变或实际重算"
+      },
+      {
+        "kind": "direct",
+        "start": "$root/let/opened",
+        "dependency": "logic-declaration",
+        "target": "$root/let/opened",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "ir/logic.json/networks/logic/body",
+        "coverage": "按实例和声明对比语法树，忽略源码跨度变化",
+        "before": {
+          "file": "src/Relay.rsl",
+          "start": 158,
+          "end": 184,
+          "line": 8,
+          "column": 9,
+          "endLine": 8,
+          "endColumn": 35
+        },
+        "after": {
+          "file": "src/Relay.rsl",
+          "start": 158,
+          "end": 184,
+          "line": 8,
+          "column": 9,
+          "endLine": 8,
+          "endColumn": 35
+        }
+      },
+      {
+        "kind": "direct",
+        "start": "operation:$root/logic",
+        "dependency": "logic-ir",
+        "target": "operation:$root/logic",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "ir/logic.json + ir/physical.json#lineage",
+        "coverage": "归档中间表示变化，不证明实际执行了哪个构建步骤",
+        "before": {
+          "source": {
+            "file": "src/Relay.rsl",
+            "line": 7,
+            "column": 5,
+            "start": 141,
+            "end": 216,
+            "path": "",
+            "reason": "logic",
+            "chain": [
+              ""
+            ]
+          },
+          "definition": "bench.impact.Relay",
+          "indices": [],
+          "path": ""
+        },
+        "after": {
+          "source": {
+            "file": "src/Relay.rsl",
+            "line": 7,
+            "column": 5,
+            "start": 141,
+            "end": 216,
+            "path": "",
+            "reason": "logic",
+            "chain": [
+              ""
+            ]
+          },
+          "definition": "bench.impact.Relay",
+          "indices": [],
+          "path": ""
+        }
+      },
+      {
+        "kind": "direct",
+        "start": "circuit:$root#2",
+        "dependency": "logic-ir",
+        "target": "circuit:$root#2",
+        "reason": "modified",
+        "evidence": "POSTHOC",
+        "source": "ir/logic.json + ir/physical.json#lineage",
+        "coverage": "归档中间表示变化，不证明实际执行了哪个构建步骤",
+        "before": {
+          "instance": ""
+        },
+        "after": {
+          "instance": ""
+        }
+      }
+    ]
+  }
+}

@@ -455,6 +455,7 @@ final class Simulations {
             timing.mark("identityVerified");
             var judge=new Judge(physical,src.spec,observed).collectExplanations();
             var report=judge.evaluate();
+            if (!report.has("unverifiedRequirements")) report.add("unverifiedRequirements",new JsonArray());
             timing.mark("judged");
             for(var key:List.of("rootJobId","groupRunId","member","role","specRevision","reservedGt","attempt","baseSpecId","caseIndex"))
                 if(reservation.has(key))report.add(key,reservation.get(key));

@@ -4,6 +4,7 @@ import dev.rsl.lang.Ast.Call;
 import dev.rsl.lang.Ast.Decl;
 import dev.rsl.lang.Ast.Expr;
 import java.util.*;
+import java.util.function.Consumer;
 
 /** One file's lexical imports and the declaration identities shared by this compilation. */
 public final class ModuleScope extends AbstractMap<String,Decl> {
@@ -15,6 +16,7 @@ public final class ModuleScope extends AbstractMap<String,Decl> {
     private final Map<Call,CallType> callTypes = new IdentityHashMap<>();
     private final Map<Expr,CallType> callbackTypes = new IdentityHashMap<>();
     private final Map<Call,Decl> constructionTargets = new IdentityHashMap<>();
+    private final Map<Ast.Block,Consumer<Map<String,Object>>> logicChecks = new IdentityHashMap<>();
 
     /** Type information in formal parameter order. An unresolved slot retains its position as null. */
     public record CallType(List<String> types, List<String> params, String result) {
@@ -92,5 +94,15 @@ public final class ModuleScope extends AbstractMap<String,Decl> {
 
     public static Decl target(Map<String,Decl> visible, Call site) {
         return visible instanceof ModuleScope scope ? scope.constructionTargets.get(site) : null;
+    }
+
+    /** Checks belong to this compilation's AST. Actual component arguments are supplied afresh at each expansion. */
+    public static void logic(Map<String,Decl> visible, Ast.Block block, Consumer<Map<String,Object>> check) {
+        if (visible instanceof ModuleScope scope) scope.logicChecks.put(block,check);
+    }
+
+    void checkLogic(Ast.Block block, Map<String,Object> arguments) {
+        var check=logicChecks.get(block);
+        if (check!=null) check.accept(arguments);
     }
 }

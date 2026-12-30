@@ -64,8 +64,10 @@ final class AcceptanceReview {
             return;
         }
         var actual=Json.read(dir.resolve("scenario.json"),Scenario.class);
-        var trace=Json.read(dir.resolve("observations.json"));
-        if(!trace.has("receipt") || !actual.timingSemantics()) {
+        // Simulations.verify has already required a matching receipt for every numbered attempt.
+        // Avoid decoding the entire trace again just to establish its presence.
+        JsonObject trace=result.has("attempt")?null:ObservationJson.read(dir.resolve("observations.json"));
+        if(!actual.timingSemantics() || trace!=null && !trace.has("receipt")) {
             excerpt.addProperty("reason","NO_CURRENT_RECEIPT");
             ignored.add(excerpt);
             return;
@@ -101,6 +103,7 @@ final class AcceptanceReview {
             var member=selected.members().get(i);
             if (!member.role().equals(role) || !member.physical().candidateId().equals(id)
                     || !member.plan().sameStimulus(actual)) continue;
+            if(trace==null)trace=ObservationJson.read(dir.resolve("observations.json"));
             var failures=Judge.counterexamples(member.physical(),member.plan(),actual,trace);
             matches.add(obj("member",i,"violations",failures));
             if(!failures.isEmpty()) violations.computeIfAbsent(i,k->new JsonArray())

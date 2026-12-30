@@ -245,7 +245,7 @@ final class ClockAudit {
         long left=physical && start==e?e+1:start;
         long right=physical && end==e?e-1:end;
         int previous=start==e?sampled:trace.level(port,start);
-        for(long pos=left;pos<=right;pos++) {
+        for(long pos=left;pos<=right;pos=trace.unchangedThrough(pos)+1) {
             int value=trace.level(port,pos);
             if(value!=previous) {
                 audit.breach(pos<=e?"SETUP":"HOLD",port,pos,previous,value);
@@ -272,7 +272,7 @@ final class ClockAudit {
                 }
             }
         }
-        for(long pos=valid;pos<end;pos++) {
+        for(long pos=valid;pos<end;pos=trace.unchangedThrough(pos)+1) {
             int value=trace.level(port,pos);
             if(value!=expected) {
                 audit.breach("OUTPUT_STABILITY",port,pos,expected,value);

@@ -167,6 +167,12 @@ final class TrialRunner {
                 row.add("native",Json.read(child.resolve("native-timing.json")));
             else row.addProperty("nativeTimingMissing",true);
             if(!multi)return data;
+            // The merger keeps one installation for identical physical
+            // layouts. Share it as soon as a sibling receipt has been checked.
+            if(!children.isEmpty()) {
+                var first=children.getFirst().observations().get("cells");
+                if(first!=null && first.equals(data.get("cells")))data.add("cells",first);
+            }
             children.add(new TrialArchive.Isolated(child,data,execution));
             suite.append(Files.readString(child.resolve("gametest.xml")).replaceFirst("^\\s*<\\?xml.*?\\?>","")).append('\n');
         }
@@ -181,7 +187,7 @@ final class TrialRunner {
 
     private static JsonObject readReceipt(Path file,boolean required) throws IOException {
         if(Files.isRegularFile(file))try {
-            var value=Json.read(file);
+            var value=dev.rsl.history.ObservationReader.read(file);
             if(value!=null)return value;
         } catch(JsonSyntaxException truncated) {
             // An interrupted write is not a second receipt. A decoded but conflicting record is.

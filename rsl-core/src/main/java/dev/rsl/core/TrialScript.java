@@ -21,6 +21,7 @@ public final class TrialScript {
     public interface Effects {
         /** Last event strictly before the operation became effective, or null for a read. */
         Position perform(Action step) throws IOException;
+        default Position perform(int actionIndex,Action step) throws IOException { return perform(step); }
         JsonObject history();
     }
     private final Trial plan;
@@ -89,7 +90,7 @@ public final class TrialScript {
             if(!step.has("action") || step.has("when"))break;
             var action=plan.actions().get(number(step,"action"));
             if(!action.kind().equals("observe"))break;
-            effects.perform(action);
+            effects.perform(number(step,"action"),action);
             issued.add(action);
             pc++;
         }
@@ -155,7 +156,7 @@ public final class TrialScript {
             if(op.has("action")) {
                 if(post && op.get("needsOpen").getAsBoolean())return;
                 var action=at(plan.actions().get(number(op,"action")),dt,post);
-                var effect=effects.perform(action);
+                var effect=effects.perform(number(op,"action"),action);
                 issued.add(action);
                 if(effect!=null)cursor=effect;
                 pc++;

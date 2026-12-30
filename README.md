@@ -1,18 +1,33 @@
-# RSL 红石语言 · v1.3
+# RSL 红石语言 · v1.4 预览版
 
 用 RSL 描述红石机器、运行环境和验收条件。编译器把源码变成能追到每一格的蓝图，Minecraft 在独立世界执行测试。外部客户端通过 MCP 查库、编译、读逐刻事件，比较候选，复测修改后的机器。
 
-**[下载工具包](dist/RSL-0.1.0-v1.3.zip)** · [配套模组](dist/RSL-0.1.0-v1.3/mods/rsl-fabric-0.1.0.jar) · [从零上手](docs/guide.md) · [接入 MCP](docs/mcp.md) · [v1.3 使用与迁移](docs/v13.md)
+**[下载 v1.4-preview.1](dist/RSL-0.1.0-v1.4-preview.1.zip)** · [配套模组](dist/RSL-0.1.0-v1.4-preview.1/mods/rsl-fabric-0.1.0.jar) · [从零上手](docs/guide.md) · [接入 MCP](docs/mcp.md) · [跑一台 16 位机器](docs/v14.md)
 
-[总体设计](RSL-总体设计方案-v1.3.md) · [接口与判例](RSL-v1.3-接口与验收.md) · [验收结果](evidence/v1.3/README.md) · [反例和实测](evidence/v1.3/)
+[打开 R16 实测档案](https://github.com/gugugugg/RSL/releases/download/v1.4-preview.1/RSL-v1.4-preview.1-R16-sample.rsproj) · [离线复判步骤](docs/v14.md#直接重开-r16-实测档案) · [下载复现材料](https://github.com/gugugugg/RSL/releases/download/v1.4-preview.1/RSL-v1.4-preview.1-evidence.zip)
 
-本版支持 Minecraft Java 26.4.1、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1、Java 25。模组版本为 0.1.0，支持 `rsl-1.0-draft.2` 和 `rsl-1.0-draft.3` 两个语义修订。工具包有 15 个工程、54 张标准库卡片、两份带观测的蓝图和一份可以迁移的已修复工程。新仿真使用[本机 Minecraft 引擎](docs/engine.md)，游戏本体需自行准备。
+[v1.4 总体设计](RSL-总体设计方案-v1.4.md) · [接口与判例](RSL-v1.4-接口与验收.md) · [开发与实测](RSL-v1.4-开发与实测.md) · [复现材料](evidence/wide-v14/README.md)
+
+[稳定版 v1.3](dist/RSL-0.1.0-v1.3.zip) · [v1.3 使用与迁移](docs/v13.md) · [v1.3 验收结果](evidence/v1.3/README.md)
+
+本版支持 Minecraft Java 26.4.1、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1、Java 25。模组版本为 0.1.0，支持 `rsl-1.0-draft.2`、`rsl-1.0-draft.3` 和 `rsl-1.0-draft.4`。工具包有 19 个工程、54 张标准库卡片、两份带观测的蓝图和一份可以迁移的已修复工程。新仿真使用[本机 Minecraft 引擎](docs/engine.md)，游戏本体需自行准备。
+
+## 从 16 位机器开始
+
+解压后在工具包目录运行下列命令。第一步只需 Java 25，可以查看每一拍的输入、寄存器值与检查结果。第二步生成实体蓝图。启动独立世界、读取实测时序和换程序的步骤见[使用指南](docs/v14.md)。
+
+```powershell
+.\rsl.bat logic-preview bench.word.Issue --project examples/logic-lab --json
+.\rsl.bat compile --project examples/logic-lab --test bench.word.Issue --json
+```
+
+[完整 R16 处理器](evidence/wide-v14/r16/README.md)另有 256 个可替换的程序字、16 个数据字和 29 条指令。预演验证逻辑行为，实体安装后的输入到达、接收沿、输出灯和时序由原版实测。
 
 ## 接入外部客户端
 
 把标准输入输出连接的工作目录指向解压后的工具包，命令用 `rsl.bat mcp`。需要可执行文件参数的客户端可以按[完整连接示例](docs/mcp.md)直接启动 Java。客户端自行决定如何编写源码和使用工具。RSL 不要求模型地址、账号或密钥。游戏内保留世界投影、选格定位和施工操作，无内置操作面板。
 
-1. 用 `tools/list` 查看 54 个工具和参数。调用 `project_inspect`，传入 `{"project":"examples/twin"}`，查看工程入口和测试。
+1. 用 `tools/list` 查看 55 个工具和参数。调用 `project_inspect`，传入 `{"project":"examples/twin"}`，查看工程入口和测试。
 2. 对 `Timing` 调用 `design_check` 与 `design_compile`。保留返回的 `candidateId` 和 `specId`，后续按编号选择机器和验收。
 3. 用 `sim_run` 启动一次新试验，通过 `job_status` 和 `job_result` 取回结果。读已有记录时直接指定 `report`。
 4. 用 `design_diagnose` 查故障来源，`design_repair_preview` 看具体格子。提交时带回 `rootJobId` 与 `lastPreview.proposalId`。对已有具体改动，可直接用 `design_patch_preview` 与 `design_patch`。

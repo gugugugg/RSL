@@ -1,0 +1,24 @@
+module bench.flow
+
+machine Ring {
+    self[0,1,0] = block(mc.hopper, facing="east")
+    self[1,1,0] = block(mc.hopper, facing="west")
+    expose self[0,1,0] as inlet
+    expose self[1,1,0] as receiving
+}
+
+environment LoopLab {
+    world = empty(mc.overworld)
+    mount = Pos(4, 84, 4)
+    chunks = loaded
+    naturalSpawning = false
+}
+
+testbench Revisit for Ring() in LoopLab() {
+    timeline {
+        inject stack(mc.copper_ingot, 1) into dut.inlet as sample
+        wait 90gt
+        expect deliveredOnce(sample, dut.receiving) == 1
+        report quantity(dut.receiving, mc.copper_ingot)
+    }
+}

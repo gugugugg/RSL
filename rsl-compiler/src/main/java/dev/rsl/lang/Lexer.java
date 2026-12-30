@@ -1,63 +1,80 @@
 package dev.rsl.lang;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import dev.rsl.lang.Ast.Span;
 
 /** Lossless token stream for source tools, including comments, whitespace and physical lines. */
-public final class Lexer {
+public final class Lexer implements Iterator<Lexer.Token> {
     public enum Kind { ID, NUMBER, STRING, CHAR, SYMBOL, COMMENT, SPACE, NEWLINE, EOF }
     public record Token(Kind kind, String text, Span span) implements Ast.Node {}
 
     private final String file, source;
+    private final int offset;
     private int cursor, first, firstLine, firstColumn;
-    private int line = 1, column = 1;
-    private final ArrayList<Token> result = new ArrayList<>();
+    private int line, column;
+    private boolean finished;
 
-    private Lexer(String file, String source) {
+    private Lexer(String file, String source, Span origin) {
         this.file = file;
         this.source = source;
+        offset = origin == null ? 0 : origin.start();
+        line = origin == null ? 1 : origin.line();
+        column = origin == null ? 1 : origin.column();
     }
 
     public static List<Token> lex(String file, String source) {
-        return new Lexer(file, source).scan();
+        var result = new ArrayList<Token>();
+        for (Token t : tokens(file, source)) result.add(t);
+        return List.copyOf(result);
     }
 
-    private List<Token> scan() {
-        while (!end()) {
-            start();
-            char c = peek();
-            if (lineBreak(c)) {
-                advance();
-                emit(Kind.NEWLINE);
-            } else if (c == ' ' || c == '\t' || cursor == 0 && c == '\ufeff') {
-                advance();
-                while (peek() == ' ' || peek() == '\t') advance();
-                emit(Kind.SPACE);
-            } else if (head(c)) {
-                word();
-                emit(Kind.ID);
-            } else if (digit(c)) {
-                number();
-                emit(Kind.NUMBER);
-            } else if (c == '"' || c == '\'') {
-                quoted(c);
-                emit(c == '"' ? Kind.STRING : Kind.CHAR);
-            } else if (take("//")) {
-                while (!end() && !lineBreak(peek())) advance();
-                emit(Kind.COMMENT);
-            } else if (take("/*")) {
-                while (!end() && !source.startsWith("*/", cursor)) advance();
-                if (!take("*/")) throw error("块注释缺少 */");
-                emit(Kind.COMMENT);
-            } else {
-                symbol();
-                emit(Kind.SYMBOL);
-            }
-        }
+    /** Same lossless stream as lex, including exactly one EOF token. */
+    public static Iterable<Token> tokens(String file, String source) {
+        return () -> new Lexer(file, source, null);
+    }
+
+    static Iterator<Token> tokens(String file, String source, Span origin) {
+        return new Lexer(file, source, origin);
+    }
+
+    @Override public boolean hasNext() { return !finished; }
+    @Override public Token next() {
+        if (finished) throw new NoSuchElementException();
         start();
-        emit(Kind.EOF);
-        return List.copyOf(result);
+        if (end()) {
+            finished = true;
+            return token(Kind.EOF);
+        }
+        char c = peek();
+        if (lineBreak(c)) {
+            advance();
+            return token(Kind.NEWLINE);
+        } else if (c == ' ' || c == '\t' || offset + cursor == 0 && c == '\ufeff') {
+            advance();
+            while (peek() == ' ' || peek() == '\t') advance();
+            return token(Kind.SPACE);
+        } else if (head(c)) {
+            word();
+            return token(Kind.ID);
+        } else if (digit(c)) {
+            number();
+            return token(Kind.NUMBER);
+        } else if (c == '"' || c == '\'') {
+            quoted(c);
+            return token(c == '"' ? Kind.STRING : Kind.CHAR);
+        } else if (take("//")) {
+            while (!end() && !lineBreak(peek())) advance();
+            return token(Kind.COMMENT);
+        } else if (take("/*")) {
+            while (!end() && !source.startsWith("*/", cursor)) advance();
+            if (!take("*/")) throw error("块注释缺少 */");
+            return token(Kind.COMMENT);
+        }
+        symbol();
+        return token(Kind.SYMBOL);
     }
 
     private void start() {
@@ -67,11 +84,11 @@ public final class Lexer {
     }
 
     private Span span() {
-        return new Span(file, first, cursor, firstLine, firstColumn, line, column);
+        return new Span(file, offset + first, offset + cursor, firstLine, firstColumn, line, column);
     }
 
     private SyntaxError error(String message) { return new SyntaxError(span(), message); }
-    private void emit(Kind kind) { result.add(new Token(kind, source.substring(first, cursor), span())); }
+    private Token token(Kind kind) { return new Token(kind, source.substring(first, cursor), span()); }
     private boolean end() { return cursor >= source.length(); }
     private char peek() { return end() ? '\0' : source.charAt(cursor); }
     private char ahead(int n) { return cursor+n >= source.length() ? '\0' : source.charAt(cursor+n); }

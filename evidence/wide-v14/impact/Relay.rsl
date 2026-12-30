@@ -1,0 +1,41 @@
+module bench.impact
+
+component Relay {
+    input data: Signal<Bool>
+    input enable: Signal<Bool>
+    output result: Signal<Bool>
+    logic {
+        let opened = data & enable
+        result = opened
+    }
+}
+
+environment Chamber {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(33, 92, 67)
+}
+
+testbench Drive for Relay() in Chamber() {
+    cases (active) in [true, false] {
+        timeline {
+            if active {
+                drive dut.data = true
+                drive dut.enable = false
+                wait 64gt
+                expect !dut.result.value
+            } else { wait 64gt }
+        }
+    }
+}
+
+testbench Follow for Relay() in Chamber() {
+    cases (level) in [false, true] {
+        timeline {
+            drive dut.data = level
+            drive dut.enable = true
+            wait 64gt
+            expect dut.result.value == level
+        }
+    }
+}

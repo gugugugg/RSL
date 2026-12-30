@@ -48,7 +48,8 @@ final class NativeLayout {
     final Map<String, Pos> mounts = new LinkedHashMap<>();
     final Map<String, Port> ports = new LinkedHashMap<>();
     final Map<String, BlockPos> contacts = new LinkedHashMap<>();
-    final Map<BlockPos, String> owners = new LinkedHashMap<>();
+    private final Map<BlockPos,String> owners=new LinkedHashMap<>();
+    private final Map<BlockPos,String> contactOwners=new HashMap<>();
     final Map<BlockPos, String> probes = new HashMap<>();
     final Map<String, BlockPos> drivers = new LinkedHashMap<>();
     final Set<String> powerInputs = new LinkedHashSet<>();
@@ -63,8 +64,11 @@ final class NativeLayout {
     private List<Chunk> previousChunks = List.of();
     private static final Set<String> SETTINGS = Set.of("facing", "delay", "mode", "axis");
     final ServerLevel level;
-    private final List<Placement> placements = new ArrayList<>();
-    private final Set<BlockPos> occupied = new LinkedHashSet<>();
+    final String dimension;
+    private final ArrayList<Placement> placements=new ArrayList<>();
+    private final List<Placement> storage = new ArrayList<>();
+    private final Set<BlockPos> occupied=owners.keySet();
+    private final List<BlockPos> clearance=new ArrayList<>();
     private final JsonObject deployment;
     private final Set<BlockPos> portalCells=new LinkedHashSet<>();
     final Set<ChunkPos> chunks = new LinkedHashSet<>();
@@ -73,6 +77,7 @@ final class NativeLayout {
 
     NativeLayout(ServerLevel level, Blueprint bp, Scenario scenario, TargetProfile profile,dev.rsl.core.Installation installation) throws IOException {
         this.level = level;
+        dimension=level.dimension().identifier().toString();
         deployment=bp.metadata().getAsJsonObject("deploymentSnapshot");
         if(deployment!=null && (!deployment.equals(scenario.dependencies().get("deploymentSnapshot"))
                 || !scenario.conditions().has("world")
@@ -92,14 +97,25 @@ final class NativeLayout {
             offsets.put(part.id(), installation.offset(part.id()));
         }
         contents = new InitialContents(level, bp, offsets);
+        // The frozen block ID and properties alone determine the requested
+        // state. Placement and survival are still checked at every position.
+        record Material(String block,Map<String,String> state) {}
+        var palette=new HashMap<Material,BlockState>();
         for (var cell : bp.cells()) {
             var p = blockPos(cell.pos().add(offsets.get(cell.part())));
-            owners.put(p,cell.part());
-            if (!occupied.add(p)) throw new IOException("Overlapping cells at " + p);
+            if(owners.putIfAbsent(p,cell.part())!=null)throw new IOException("Overlapping cells at "+p);
             if (deployment!=null && Blueprint.AIR.equals(cell.block())) portalCells.add(p);
-            if (!cell.material()) continue;
-            profile.block(cell.block(), cell.state());
-            placements.add(new Placement(p, decode(cell), cell));
+            if(!cell.material()) {
+                if(scenario.conditions().has("logicWorld"))clearance.add(p);
+                continue;
+            }
+            var requested=palette.computeIfAbsent(new Material(cell.block(),cell.state()),key->{
+                profile.block(key.block(),key.state());
+                return decode(key.block(),key.state());
+            });
+            var placement=new Placement(p,requested,cell);
+            placements.add(placement);
+            if(placement.state().getBlock() instanceof CopperBulbBlock)storage.add(placement);
         }
         placements.sort(Comparator.comparingInt(Placement::order));
         for (var port : bp.ports()) {
@@ -109,9 +125,9 @@ final class NativeLayout {
             if (dev.rsl.core.Installation.electricalInput(port)) {
                 drive = port.outside().add(offset);
                 BlockPos p = blockPos(drive);
-                if (!occupied.add(p)) throw new IOException("Driver for " + port.name() + " overlaps " + p);
+                if(owners.putIfAbsent(p,port.part())!=null)
+                    throw new IOException("Driver for "+port.name()+" overlaps "+p);
                 drivers.put(port.name(), p);
-                owners.put(p,port.part());
                 if (port.type().equals("Signal<Power>")) powerInputs.add(port.name());
             }
             if(port.readonly())probes.putIfAbsent(blockPos(world),port.name());
@@ -126,7 +142,7 @@ final class NativeLayout {
             if(!offsets.containsKey(part))continue;
             var p=blockPos(Json.GSON.fromJson(row.get("pos"),Pos.class).add(offsets.get(part)));
             contacts.put(name,p);
-            owners.putIfAbsent(p,part);
+            if(!owners.containsKey(p))contactOwners.putIfAbsent(p,part);
             probes.putIfAbsent(p,name);
         }
         var footprint = new ArrayList<>(occupied);
@@ -160,14 +176,34 @@ final class NativeLayout {
 
     boolean tracks(BlockPos p) { return occupied.contains(p) || probes.containsKey(p); }
 
+    String owner(BlockPos point) {
+        String part=owners.get(point);
+        return part!=null?part:contactOwners.get(point);
+    }
+
     List<Chunk> readyChunks(boolean installing) {
-        List<Chunk> result = new ArrayList<>();
+        // Re-read every flag on every boundary. Only a change needs another
+        // snapshot, and scripted chunk requests may grow the footprint.
+        var forcedChunks=level.getForceLoadedChunks();
+        var result=chunks.size()==previousChunks.size()?previousChunks:new ArrayList<Chunk>(chunks.size());
+        int index=0;
         for (var c : chunks) {
-            boolean forced = level.getForceLoadedChunks().contains(c.pack());
+            boolean forced = forcedChunks.contains(c.pack());
             boolean scheduled = level.isPositionTickingWithEntitiesLoaded(c.pack());
             boolean entities = level.areEntitiesActuallyLoadedAndTicking(c);
             if ((installing || chunkMode.equals("loaded")) && (!forced || !scheduled || !entities)) return List.of();
-            result.add(new Chunk(level.dimension().identifier().toString(),c.x(), c.z(), forced, scheduled, entities, level.getChunkSource().hasChunk(c.x(), c.z())));
+            boolean loaded=level.getChunkSource().hasChunk(c.x(),c.z());
+            if(result==previousChunks) {
+                var old=previousChunks.get(index);
+                if(old.x==c.x() && old.z==c.z() && old.forced==forced && old.blockTicking==scheduled
+                        && old.entityTicking==entities && old.loaded==loaded) {
+                    index++;
+                    continue;
+                }
+                result=new ArrayList<>(chunks.size());
+                result.addAll(previousChunks.subList(0,index));
+            }
+            result.add(new Chunk(dimension,c.x(),c.z(),forced,scheduled,entities,loaded));
         }
         return result;
     }
@@ -202,6 +238,7 @@ final class NativeLayout {
     void recordInitialState(String trial,String phase) {
         for(var placement:placements) {
             var cell=placement.cell();
+            if(cell.sources().size()==1 && cell.sources().containsKey("block"))continue;
             var actual=level.getBlockState(placement.point());
             for(var property:placement.state().getProperties()) {
                 String key=property.getName();
@@ -216,6 +253,25 @@ final class NativeLayout {
                 initialStateChanges.add(row);
             }
         }
+    }
+
+    void observeStorage(com.google.gson.JsonArray rows,String phase) {
+        for(var p:storage) {
+            var actual=level.getBlockState(p.point());
+            var row=Json.obj("phase",phase,"part",p.cell().part(),"local",p.cell().pos(),"world",pos(p.point()),
+                    "source",p.cell().sources().get("block"),"installedLit",p.cell().state().get("lit"),
+                    "block",actual.toString());
+            if(actual.is(p.state().getBlock()))
+                row.addProperty("observedLit",actual.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT));
+            rows.add(row);
+        }
+    }
+
+    /** After the last startup readback only the storage locations, actual
+     * cells and occupied coordinates are needed for observation. */
+    void finishInstallation() {
+        placements.clear();
+        placements.trimToSize();
     }
 
     private static <T extends Comparable<T>> String propertyName(BlockState state,Property<T> property) {
@@ -286,7 +342,28 @@ final class NativeLayout {
             }
         }
         installedContents.add(contents.install());
+        readCells(false);
+        return powerFixtures(powerDrivers);
+    }
+
+    /** Attach probes to an existing machine without placing blocks or updating neighbours. */
+    void reopen(JsonObject savedDrivers) throws IOException {
+        readCells(true);
+        for(var driver:drivers.entrySet()) {
+            var power=savedDrivers.get(driver.getKey());
+            if(power==null)throw new IOException("LOGIC_WORLD_DRIVER "+driver.getKey());
+            var actual=level.getBlockState(driver.getValue());
+            if(power.getAsInt()==0?!actual.isAir():power.getAsInt()!=15 || !actual.is(Blocks.REDSTONE_BLOCK))
+                throw new IOException("LOGIC_WORLD_DRIVER "+driver.getKey());
+        }
+        for(var p:clearance)if(!level.getBlockState(p).isAir())
+            throw new IOException("LOGIC_WORLD_CLEARANCE "+p+" "+level.getBlockState(p));
+        installedContents.add(List.of());
+    }
+
+    private void readCells(boolean reopen) throws IOException {
         boolean initial = cells.isEmpty();
+        var stateNames=new IdentityHashMap<BlockState,String>();
         int index = 0;
         for (var placement : placements) {
             var p = placement.point;
@@ -297,18 +374,23 @@ final class NativeLayout {
                 throw new IOException("Installation failed: " + cell.owner() + " at " + p + " is " + actual);
             }
             for (var property : actual.getProperties()) {
-                if (SETTINGS.contains(property.getName())
+                if ((SETTINGS.contains(property.getName()) ||
+                        reopen && dev.rsl.build.BuildPlan.stableSetting(cell.block(),property.getName()))
                         && !actual.getValue(property).equals(placement.state.getValue(property))) {
                     throw new IOException("Setting changed at " + p + ": " + placement.state + " -> " + actual);
                 }
             }
-            var observed = new Cell(cell.part(), cell.pos(), pos(p), cell.block(), cell.owner(), actual.toString(), canSurvive);
+            var observed = new Cell(cell.part(), cell.pos(), pos(p), cell.block(), cell.owner(),
+                    stateNames.computeIfAbsent(actual,BlockState::toString), canSurvive);
             if (initial) cells.add(observed);
             else if (!cells.get(index).equals(observed)) {
                 throw new IOException("Trial reset mismatch at " + p + ": " + cells.get(index).actualState + " -> " + actual);
             }
             index++;
         }
+    }
+
+    private List<PowerFixture> powerFixtures(Set<String> powerDrivers) throws IOException {
         // Check the machine without external supports. A new target resets nonzero POWER on placement.
         for (String name : powerDrivers) {
             var p = drivers.get(name);

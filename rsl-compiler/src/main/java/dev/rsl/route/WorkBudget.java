@@ -78,6 +78,9 @@ public final class WorkBudget {
         final Map<String,Allocation> reservations = new LinkedHashMap<>();
         final Map<String,Long> settled = new HashMap<>();
         long used, allocated, lastPublished;
+        private long statusInterval=1024;
+        private boolean sampling;
+        private long lastSignal, nextProbe;
         int verificationDepth;
         volatile boolean cancelled;
         String action = "ready";
@@ -137,6 +140,15 @@ public final class WorkBudget {
     public void onChange(Consumer<Change> journal, Runnable control) {
         synchronized (account) { account.journal=journal; account.control=control; }
     }
+
+    /** A disk-backed job need not rewrite its entire progress snapshot for each
+     * thousand search nodes. Keep per-operation charging and interactive control. */
+    public void sampleProgress() {
+        synchronized(account) {
+            account.statusInterval=Math.clamp(limit()/1024,1024,65536);
+            account.sampling=true;
+        }
+    }
     public Progress progress() {
         synchronized (account) {
             return new Progress(account.limits,account.used,account.counts,account.action,account.cancelled,
@@ -161,6 +173,7 @@ public final class WorkBudget {
     }
     private void publish(String event,Allocation hold,long actual) {
         account.lastPublished=account.used;
+        if(account.sampling)account.lastSignal=System.nanoTime();
         if (account.journal==null && account.listener==null) return;
         var state=progress();
         if (account.journal!=null) account.journal.accept(new Change(event,hold,actual,state));
@@ -186,8 +199,14 @@ public final class WorkBudget {
     public void spend(Kind kind,long amount,String what) {
         synchronized (account) {
             account.action=what;
+            long pending=account.used-account.lastPublished;
+            boolean due=false;
+            if(account.sampling && account.used>=account.nextProbe) {
+                account.nextProbe=account.used+1024;
+                due=System.nanoTime()-account.lastSignal>=150_000_000L;
+            }
             boolean boundary=kind==Kind.CANDIDATE || kind==Kind.ITERATION || kind==Kind.SIMULATION ||
-                    amount>=1024-(account.used-account.lastPublished);
+                    amount>=account.statusInterval-pending || due;
             check(boundary);
             if (kind==Kind.CANDIDATE && account.verificationDepth>0) return;
             require(kind,amount);

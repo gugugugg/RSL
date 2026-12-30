@@ -1,5 +1,7 @@
 # RSL 本地工具与 Python SDK
 
+v1.4 增加 `client.logic_preview(project, test)`。在解压目录可用 `examples/logic-lab` 与 `bench.word.Issue`。使用 `client.job_result` 续读时，保留原任务的 `attempt` 和上一页给出的 `pageRef`。参见[预演与原版比较](v14.md)。
+
 在工程根目录运行。已构建的工具需要 Java 25，Python 3.10 或更新版本即可直接导入 `sdk/python/rsl.py`，只用标准库。接入外部客户端、查看工具模式与复验补丁的完整示例见 [MCP 工作流](mcp.md)。
 
 ```powershell

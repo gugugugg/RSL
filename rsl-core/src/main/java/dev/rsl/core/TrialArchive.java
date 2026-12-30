@@ -20,7 +20,7 @@ public final class TrialArchive {
         var isolated=new ArrayList<Isolated>();
         for(int i=1;i<args.length;i++) {
             var dir=Path.of(args[i]);
-            isolated.add(new Isolated(dir,Json.read(dir.resolve("observations.json")),Json.read(dir.resolve("execution.json"))));
+            isolated.add(new Isolated(dir,ObservationJson.read(dir.resolve("observations.json")),Json.read(dir.resolve("execution.json"))));
         }
         merge(root,isolated);
     }

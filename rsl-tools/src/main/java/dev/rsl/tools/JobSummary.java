@@ -502,14 +502,65 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
         return result;
     }
 
+    /** A logical submission has no simulation members and cannot mint a native evidence reference. */
+    public JsonObject logic(JsonObject args) throws IOException {
+        for(String key:args.keySet()) if (!Set.of("jobId","project","rootJobId","jobsDir","view","attempt",
+                "offset","limit","pageRef").contains(key))
+            throw new IllegalArgumentException("INVALID_SELECTOR logic 不接受 "+key);
+        if (!"logic_preview".equals(str(request,"operation","")))
+            throw new IllegalArgumentException("NOT_LOGIC_PREVIEW 选中的提交不是逻辑预演");
+        int offset=number(args,"offset",0,0),limit=number(args,"limit",20,1);
+        if(args.has("pageRef") && !args.has("attempt"))
+            throw new IllegalArgumentException("REFERENCE_MISMATCH 预演续页需传回首页的 attempt、pageRef 和相同的 limit，offset 使用上一页的 next");
+        var out=obj("view","logic","viewVersion",1,"kind","logic","jobId",root.get("jobId"),
+                "rootJobId",root.get("jobId"),"attempt",attempt,"complete",false);
+        out.add("verdict",JsonNull.INSTANCE);
+        boolean finished=attempt<root.get("attempt").getAsInt() || root.has("endedEpochMs");
+        if (!finished) {
+            if (args.has("pageRef") || offset!=0) throw mismatch();
+            out.add("job",pick(root,"status","done"));
+            return out;
+        }
+        Path file=directory.resolve("result-"+attempt+".json");
+        if (!Files.isRegularFile(file)) throw invalid(args.has("pageRef"));
+        var record=Json.read(file);
+        if (number(record,"attempt",0,1)!=attempt || !"logic_preview".equals(str(record,"operation","")))
+            throw invalid(args.has("pageRef"));
+        var result=record.has("result")?record.getAsJsonObject("result"):new JsonObject();
+        if (!result.has("rootJobId") || !root.get("jobId").equals(result.get("rootJobId")) ||
+                number(result,"attempt",0,1)!=attempt) throw invalid(args.has("pageRef"));
+        out.add("job",obj("status",record.get("status"),"done",true));
+        for (var e:result.entrySet()) if (!Set.of("checkpoints","edges","drives","jobsDir","verdict").contains(e.getKey()))
+            out.add(e.getKey(),e.getValue());
+        if (record.has("error")) out.add("error",record.get("error"));
+        var list=rows(result,"checkpoints");
+        int total=list.size();
+        String token=stamp(obj("view","logic","version",1,"ledger",directory.toString(),
+                "project",String.valueOf(project),"limit",limit,"request",request,"record",record.toString()));
+        if (args.has("pageRef") ? !new JsonPrimitive(token).equals(args.get("pageRef"))
+                : offset!=0) throw mismatch();
+        int end=(int)Math.min((long)offset+limit,total);
+        var page=new JsonArray();
+        for (int i=offset;i<end;i++) page.add(list.get(i));
+        out.add("checkpoints",page);
+        out.addProperty("pageRef",token);
+        out.addProperty("limit",limit);
+        out.addProperty("offset",offset);
+        out.addProperty("total",total);
+        out.addProperty("returned",page.size());
+        out.add("next",end<total?new JsonPrimitive(end):JsonNull.INSTANCE);
+        return out;
+    }
+
     public JsonObject read(JsonObject args,Cache cache) {
-        for (String key:args.keySet()) if (!Set.of("jobId","rootJobId","project","jobsDir","view","attempt","offset","limit","pageRef").contains(key)) {
+        for (String key:args.keySet()) if (!Set.of("jobId","rootJobId","project","jobsDir","view","attempt","offset","limit","pageRef","includeRequirements").contains(key)) {
             if (args.has("pageRef")) throw mismatch();
             throw new IllegalArgumentException("INVALID_SELECTOR summary 不接受 "+key);
         }
         String operation=str(request,"operation","");
         boolean batch=operation.equals("sim_batch");
-        var result=obj("view","summary","viewVersion",1,"jobId",root.get("jobId"),"rootJobId",root.get("jobId"),
+        boolean requirements=yes(args,"includeRequirements");
+        var result=obj("view","summary","viewVersion",requirements?2:1,"jobId",root.get("jobId"),"rootJobId",root.get("jobId"),
                 "attempt",attempt,"operation",operation);
         if (!batch && !operation.equals("sim_run")) {
             if (args.has("pageRef")) throw mismatch();
@@ -523,6 +574,7 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
             boolean finished=attempt<root.get("attempt").getAsInt() || root.has("endedEpochMs");
             String scope=stamp(obj("ledger",directory.toRealPath().toString(),"owner",Objects.toString(project,""),
                     "projectSelected",args.has("project"),"jobId",root.get("jobId"),"attempt",attempt,"limit",limit));
+            if (requirements) scope=stamp(obj("scope",scope,"viewVersion",2,"includeRequirements",true));
             var cached=cache.latest;
             if (finished && cached!=null && scope.equals(cached.scope) &&
                     (!args.has("pageRef") || args.get("pageRef").equals(cached.header.get("pageRef"))) && cached.unchanged()) {
@@ -552,6 +604,18 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
                     unfinished.isEmpty() || range.size!=window.size?null:unfinished.get(0);
             var pending=pick(nextPending!=null && nextPending.isJsonObject()?nextPending.getAsJsonObject():null,
                     "specId","planId","member","test","role","caseIndex","baseSpecId","groupRunId");
+            if (requirements) {
+                var remaining=new JsonArray();
+                for (int i=window.size;i<window.planned;i++) {
+                    int index=i-range.size;
+                    var item=i<schedule.size()?schedule.get(i):index>=0 && index<unfinished.size()?unfinished.get(index):null;
+                    var row=pick(item!=null && item.isJsonObject()?item.getAsJsonObject():null,
+                            "specId","planId","member","test","role","caseIndex","baseSpecId","groupRunId");
+                    row.addProperty(batch?"caseIndex":"member",i);
+                    remaining.add(row);
+                }
+                result.add("unfinishedMembers",remaining);
+            }
             var job=jobView(record,output,range.size,finished);
             if (!window.finished) {
                 var latest=pick(job,"status","done","completedCount","endedEpochMs");
@@ -581,12 +645,14 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
             var runs=new HashSet<String>();
             for (int i=0;i<window.size;i++) {
                 var member=member(range.from+i,i,batch,source);
+                if (requirements) RequirementReview.head(member.head,member.report);
                 require(runs.add(str(member.report,"runId","")));
                 if (i<schedule.size()) for (var item:schedule.get(i).getAsJsonObject().entrySet())
                     require(item.getValue().equals(member.head.get(item.getKey())));
                 members.add(member);
             }
             aggregate(result,members,window,batch,window.finished?output:new JsonObject(),pending,source);
+            if (requirements) versions.add(result.get("unfinishedMembers"));
             var version=stamp(versions);
             if (window.version!=null && !window.version.equals(version)) throw invalid(true);
             result.addProperty("pageRef",window.prefix+version);

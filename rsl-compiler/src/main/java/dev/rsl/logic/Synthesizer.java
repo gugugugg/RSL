@@ -56,7 +56,7 @@ public final class Synthesizer {
 
     /** Called only on the selected path, including iterations and nested generation blocks. */
     public static void checkFixed(Ast.Stmt stmt) {
-        if(stmt instanceof Ast.If || stmt instanceof Ast.For || stmt instanceof Ast.Assign || stmt instanceof Ast.Anchor)return;
+        if(stmt instanceof Ast.If || stmt instanceof Ast.For || stmt instanceof Ast.Assign || stmt instanceof Ast.CellBatch || stmt instanceof Ast.Anchor)return;
         if(stmt instanceof Ast.Binding b && Set.of("let","const","var","bind").contains(b.kind()))return;
         if(stmt instanceof Ast.Command c && Set.of("fill","clear","reserve","require","wire").contains(c.kind()))return;
         if(stmt instanceof Ast.Place p && p.mode().equals("fixed"))return;
@@ -73,14 +73,20 @@ public final class Synthesizer {
     public record GateNode(String kind,String name,int a,int b,Ast.Span source) {}
     public record OutputPin(String name,int id,Ast.Span source) {}
     public record Prepared(Ast.Block logic,Map<String,Ast.Port> ports,Map<String,PortContracts.Channel> channels,
-                           List<GateNode> nodes,List<OutputPin> outputs,List<LogicGraph.Selector> selectors,StatePlan state) {}
+                           List<GateNode> nodes,List<OutputPin> outputs,List<LogicGraph.Selector> selectors,StatePlan state,
+                           List<LogicOrigins.Symbol> symbols,List<LogicGraph.Rom> roms) {
+        public Prepared(Ast.Block logic,Map<String,Ast.Port> ports,Map<String,PortContracts.Channel> channels,
+                        List<GateNode> nodes,List<OutputPin> outputs,List<LogicGraph.Selector> selectors,StatePlan state) {
+            this(logic,ports,channels,nodes,outputs,selectors,state,null,List.of());
+        }
+    }
 
     public static Prepared prepare(Ast.Decl decl,Map<String,Object> args,Eval eval) {
         var network=network(decl,args,eval);
         var graph=network.graph();
         var nodes=graph.nodes.stream().map(n->new GateNode(n.kind(),n.name(),n.a(),n.b(),n.origin().span())).toList();
         var outputs=graph.outputs.stream().map(o->new OutputPin(o.name(),o.id(),o.origin().span())).toList();
-        return new Prepared(network.logic(),graph.ports,graph.channels,nodes,outputs,graph.selectors,network.storage());
+        return new Prepared(network.logic(),graph.ports,graph.channels,nodes,outputs,graph.selectors,network.storage(),graph.symbols,graph.roms.isEmpty()?null:List.copyOf(graph.roms));
     }
 
     public static Template synthesize(Ast.Decl decl, Map<String, Object> args, String instance, Eval eval) {
@@ -95,6 +101,11 @@ public final class Synthesizer {
 
     /** A compact match is an option. A general NAND realization stays available for a different site. */
     public static Alternatives alternatives(Ast.Decl decl,Map<String,Object> args,String instance,Prepared program) {
+        return alternatives(decl,args,instance,program,false);
+    }
+
+    public static Alternatives alternatives(Ast.Decl decl,Map<String,Object> args,String instance,Prepared program,
+                                             boolean constrained) {
         var graph=new LogicGraph(program,args);
         var options=new LinkedHashMap<String,Template>();
         var rejected=new LinkedHashMap<String,String>();
@@ -113,10 +124,23 @@ public final class Synthesizer {
             if(options.isEmpty())throw e;
             rejected.put(generic,e.getMessage());
         }
+        // An implementation with different contacts must not displace a valid
+        // pinned one before the frame has checked fixed geometry and site limits.
+        var selected=options.get(generic);
+        if(selected!=null && graph.roms.isEmpty() && selected.logic().has("fabric") && (constrained ||
+                program.ports().values().stream().anyMatch(p->p.at()!=null || p.face()!=null))) {
+            try { options.put("stackedCopperNand",GateArray.stacked(graph,instance,program.state())); }
+            catch(IllegalArgumentException e) { rejected.put("stackedCopperNand",e.getMessage()); }
+        }
+        options.replaceAll((name,template)->LogicOrigins.attach(template,graph,program.state()));
         return new Alternatives(java.util.Collections.unmodifiableMap(options),java.util.Collections.unmodifiableMap(rejected));
     }
 
     private static Template lower(Ast.Decl decl,String instance,Network net) {
+        return LogicOrigins.attach(select(decl,instance,net),net.graph(),net.storage());
+    }
+
+    private static Template select(Ast.Decl decl,String instance,Network net) {
         var graph=net.graph();
         for(var p:graph.ports.values())if(p.at()!=null || p.face()!=null)
             throw error(p,"LOGIC_PORT 逻辑布局不能移动手工端口 "+p.name());
@@ -133,8 +157,12 @@ public final class Synthesizer {
         var ports = new LinkedHashMap<String, Ast.Port>();
         var channels=new LinkedHashMap<String,PortContracts.Channel>();
         var params=new LinkedHashMap<>(args);
-        for(var p:decl.params())if(!params.containsKey(p.name()) && p.defaultValue() instanceof Ast.Literal l)
-            params.put(p.name(),Values.literal(l));
+        for(var p:decl.params())if(!params.containsKey(p.name()) && p.defaultValue()!=null) {
+            if (dev.rsl.core.Semantics.isV4()) {
+                var binding=new Ast.Binding("const",p.name(),p.type(),p.defaultValue(),p.span());
+                params.put(p.name(),eval.binding(binding,params));
+            } else if (p.defaultValue() instanceof Ast.Literal l) params.put(p.name(),Values.literal(l));
+        }
         Ast.Block logic = null;
         for (var stmt : decl.body()) {
             boolean readonly=stmt instanceof Ast.Block b && b.kind().equals("readonly");
@@ -162,11 +190,14 @@ public final class Synthesizer {
             throw error(stmt,"LOGIC_BUILD 选择替代实现时无法保留规格内的构建语句，请在外层组合固定结构");
         }
         if (logic == null) throw error(decl, "LOGIC_BLOCK 缺少 logic 块");
-        logic=new LogicExpansion(eval,params).expand(logic,ports.keySet());
+        var expansion=new LogicExpansion(eval,params);
+        logic=expansion.expand(logic,ports.keySet());
         var graph=new LogicGraph(logic,ports,params,channels);
         boolean stateful=logic.body().stream().anyMatch(s->s instanceof Ast.Binding b && b.kind().equals("state")
                 || s instanceof Ast.Block);
-        return new Network(logic,graph,stateful?StatePlan.lower(graph,logic):null);
+        var state=stateful?StatePlan.lower(graph,logic):null;
+        if(dev.rsl.core.Semantics.isV4())graph.symbols=LogicOrigins.capture(decl,expansion,graph);
+        return new Network(logic,graph,state);
     }
 
     static IllegalArgumentException error(Ast.Node node, String message) {

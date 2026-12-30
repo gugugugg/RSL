@@ -118,7 +118,9 @@ final class JobLedger {
     private void write(String name,JsonObject data) throws IOException {
         Path target=dir.resolve(name);
         Path tmp=dir.resolve(name+".pending");
-        Files.writeString(tmp,Json.GSON.toJson(data));
+        // Logic observations distinguish an unknown value (explicit null) from an absent field.
+        boolean preview=name.startsWith("result-") && "logic_preview".equals(value(data,"operation"));
+        Files.writeString(tmp,preview?data.toString():Json.GSON.toJson(data));
         for (int retry=0;;retry++) {
             try {
                 Files.move(tmp,target,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);

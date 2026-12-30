@@ -8,6 +8,8 @@ public final class Region implements Iterable<Pos> {
     public static final Region EMPTY = new Region(List.of());
     private final List<Box> boxes;
 
+    int boxCount() { return boxes.size(); }
+
     private Region(List<Box> boxes) { this.boxes = List.copyOf(boxes); }
 
     private static Pos lower(Pos a, Pos b) {

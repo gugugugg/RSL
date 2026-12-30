@@ -1,0 +1,480 @@
+{
+  "request": {
+    "project": "work\\t02\\project",
+    "candidate_id": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "view": "logic",
+    "part_id": "main",
+    "instance": "",
+    "symbol": "words",
+    "word": 3,
+    "bit": 14,
+    "limit": 2
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "KNOWN",
+    "pageRef": "page-04bd33e4-fe56-356c-aeca-c3a14f03d544",
+    "instance": "",
+    "declaration": {
+      "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+      "partId": "main",
+      "instance": "",
+      "symbol": "words",
+      "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+      "kind": "state",
+      "type": "Array<Bits<16>, 4>",
+      "source": {
+        "file": "src/WordStep.rsl",
+        "start": 527,
+        "end": 576,
+        "line": 18,
+        "column": 9,
+        "endLine": 18,
+        "endColumn": 58
+      },
+      "definition": "bench.word.WordStep",
+      "definitionSource": {
+        "file": "src/WordStep.rsl",
+        "start": 21,
+        "end": 1554,
+        "line": 3,
+        "column": 1,
+        "endLine": 46,
+        "endColumn": 2
+      }
+    },
+    "selectedBits": 1,
+    "dependsOn": [
+      {
+        "symbol": "clk",
+        "symbolRef": "symbol-f4a0e9ef-f933-3650-8b0a-1b83b0598e1f",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "reset",
+        "symbolRef": "symbol-b5f2a713-f92e-3fdb-9704-e1cd9a801aec",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "request",
+        "symbolRef": "symbol-4e38dc98-34e6-3090-8b2c-fd7faaac4ddc",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "busy",
+        "symbolRef": "symbol-ccb4df65-77da-3f00-96d9-8580f249f91e",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "addr",
+        "symbolRef": "symbol-1cb78aa6-d817-3698-944c-6a3a70656f2e",
+        "kind": "input",
+        "bits": [
+          0,
+          1
+        ]
+      },
+      {
+        "symbol": "ack",
+        "symbolRef": "symbol-185d5d42-4a8a-392c-9da3-f40df55802c6",
+        "kind": "output",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "result",
+        "symbolRef": "symbol-b7f80b7a-633f-3540-8297-d761d059cae0",
+        "kind": "output",
+        "bits": [
+          14
+        ]
+      },
+      {
+        "symbol": "cursor",
+        "symbolRef": "symbol-4715c4c0-5c6a-3b4f-b962-4cffad648cc1",
+        "kind": "output",
+        "bits": [
+          0,
+          1
+        ]
+      },
+      {
+        "symbol": "pc",
+        "symbolRef": "symbol-d14213df-93b4-3ea5-b4d8-3fb829a38620",
+        "kind": "state",
+        "bits": [
+          0,
+          1
+        ]
+      },
+      {
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "bits": [
+          14
+        ]
+      },
+      {
+        "symbol": "seen",
+        "symbolRef": "symbol-4ae2788a-bbd2-3c61-bd2b-f5d96dda62c2",
+        "kind": "state",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "op",
+        "symbolRef": "symbol-2cb215e2-9ed1-3f38-ba90-a3f280c9e11a",
+        "kind": "let",
+        "bits": [
+          0,
+          1
+        ]
+      },
+      {
+        "symbol": "take",
+        "symbolRef": "symbol-86dc7eb8-0103-3532-8d91-1a7868a86874",
+        "kind": "let",
+        "bits": [
+          0
+        ]
+      }
+    ],
+    "usedBy": [
+      {
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "bits": [
+          14
+        ],
+        "examplePath": {
+          "bit": 14,
+          "readNode": 40,
+          "toNext": [
+            105,
+            203,
+            205,
+            252,
+            254,
+            505,
+            507,
+            555,
+            556,
+            628,
+            630,
+            662,
+            663
+          ],
+          "toInhibit": [
+            105,
+            203,
+            205,
+            252,
+            254,
+            505,
+            507,
+            555,
+            556,
+            628,
+            630,
+            662,
+            663,
+            738,
+            739,
+            740
+          ]
+        }
+      },
+      {
+        "symbol": "old",
+        "symbolRef": "symbol-671419d4-1bea-3165-a451-be95b4a04784",
+        "kind": "let",
+        "bits": [
+          14
+        ]
+      },
+      {
+        "symbol": "nextAcc",
+        "symbolRef": "symbol-e740573f-7378-377d-b2e5-5900d9a7ba9c",
+        "kind": "let",
+        "bits": [
+          14
+        ]
+      }
+    ],
+    "sharedWith": [],
+    "physicalCells": 32304,
+    "total": 32304,
+    "offset": 0,
+    "limit": 2,
+    "returned": 2,
+    "next": 2,
+    "items": [
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 3,
+        "bit": 14,
+        "node": 105,
+        "nextNode": 1335,
+        "inhibitNode": 1412,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "support",
+        "direct": false,
+        "network": "WordStep.0",
+        "stage": "constant",
+        "physicalNode": 0,
+        "block": "minecraft:stone",
+        "machinePos": {
+          "x": 102,
+          "y": 49,
+          "z": 84
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 14,
+          "column": 5,
+          "start": 409,
+          "end": 1551,
+          "path": "WordStep.0",
+          "reason": "logic.constant",
+          "chain": [
+            "WordStep.0",
+            "constant"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 3,
+        "bit": 14,
+        "node": 105,
+        "nextNode": 1335,
+        "inhibitNode": 1412,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "support",
+        "direct": false,
+        "network": "WordStep.0",
+        "stage": "fanout",
+        "physicalNode": 0,
+        "block": "minecraft:stone",
+        "machinePos": {
+          "x": 101,
+          "y": 48,
+          "z": 84
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 14,
+          "column": 5,
+          "start": 409,
+          "end": 1551,
+          "path": "WordStep.0",
+          "reason": "logic.fanout",
+          "chain": [
+            "WordStep.0",
+            "fanout"
+          ]
+        }
+      }
+    ],
+    "relationCounts": {
+      "support": 16150,
+      "wire": 16088,
+      "gate": 61,
+      "storage": 5
+    },
+    "directRelations": 693,
+    "firstByPhysical": {
+      "support": {
+        "machinePos": {
+          "x": 63,
+          "y": 33,
+          "z": 84
+        },
+        "block": "minecraft:stone",
+        "network": "WordStep.words[3][14]",
+        "physical": "support",
+        "role": "read",
+        "stage": "fanout",
+        "direct": true,
+        "physicalNode": 105
+      },
+      "wire": {
+        "machinePos": {
+          "x": 63,
+          "y": 34,
+          "z": 84
+        },
+        "block": "minecraft:redstone_wire",
+        "network": "WordStep.words[3][14]",
+        "physical": "wire",
+        "role": "read",
+        "stage": "fanout",
+        "direct": true,
+        "physicalNode": 105
+      },
+      "gate": {
+        "machinePos": {
+          "x": 72,
+          "y": 82,
+          "z": -8
+        },
+        "block": "minecraft:comparator",
+        "network": "WordStep.words[3][14]",
+        "physical": "gate",
+        "role": "enable",
+        "stage": "clock.rising",
+        "direct": true,
+        "physicalNode": 105
+      },
+      "storage": {
+        "machinePos": {
+          "x": 72,
+          "y": 82,
+          "z": -2
+        },
+        "block": "minecraft:waxed_copper_bulb",
+        "network": "WordStep.words[3][14]",
+        "physical": "storage",
+        "role": "read",
+        "stage": "register",
+        "direct": true,
+        "physicalNode": 105
+      }
+    },
+    "firstByRole": {
+      "write": {
+        "machinePos": {
+          "x": 84,
+          "y": 58,
+          "z": 85
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "WordStep.g264",
+        "physical": "gate",
+        "role": "write",
+        "stage": "nand",
+        "direct": false,
+        "physicalNode": 264
+      },
+      "read": {
+        "machinePos": {
+          "x": 72,
+          "y": 82,
+          "z": -2
+        },
+        "block": "minecraft:waxed_copper_bulb",
+        "network": "WordStep.words[3][14]",
+        "physical": "storage",
+        "role": "read",
+        "stage": "register",
+        "direct": true,
+        "physicalNode": 105
+      },
+      "enable": {
+        "machinePos": {
+          "x": 30,
+          "y": 103,
+          "z": 11
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "WordStep.g1408",
+        "physical": "gate",
+        "role": "enable",
+        "stage": "nand",
+        "direct": false,
+        "physicalNode": 1408
+      }
+    }
+  }
+}

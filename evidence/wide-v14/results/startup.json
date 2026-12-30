@@ -1,0 +1,253 @@
+{
+  "save": {
+    "registers": 83,
+    "snapshots": {
+      "installed": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "timelineStart": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "timelineEnd": {
+        "seen": true,
+        "pc": 2,
+        "acc": 42330,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 42330,
+        "words[3]": 0
+      }
+    },
+    "checkpoints": [
+      {
+        "gt": 0,
+        "state": {
+          "seen": false,
+          "pc": 0,
+          "acc": 0,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 0,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": false,
+          "result": 0,
+          "cursor": 0
+        }
+      },
+      {
+        "gt": 2100,
+        "state": {
+          "seen": true,
+          "pc": 1,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 0,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": true,
+          "result": 42330,
+          "cursor": 1
+        }
+      },
+      {
+        "gt": 4500,
+        "state": {
+          "seen": false,
+          "pc": 1,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 0,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": false,
+          "result": 42330,
+          "cursor": 1
+        }
+      },
+      {
+        "gt": 6900,
+        "state": {
+          "seen": true,
+          "pc": 2,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 42330,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": true,
+          "result": 42330,
+          "cursor": 2
+        }
+      },
+      {
+        "gt": 8500,
+        "state": {
+          "seen": true,
+          "pc": 2,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 42330,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": true,
+          "result": 42330,
+          "cursor": 2
+        }
+      }
+    ],
+    "changedBits": 19,
+    "transitions": 22,
+    "runId": "run-7e9bb708-5642-4c05-a48a-cd4543b189ad",
+    "candidateId": "candidate-7a737893-cc3a-4f65-bcde-7ee550fe41cb",
+    "specId": "spec-e37ee72c-8398-34c3-9b8b-4d89e2a6d30a",
+    "native": "PASS",
+    "rejudge": "PASS",
+    "sourceRunId": "run-7e9bb708-5642-4c05-a48a-cd4543b189ad",
+    "warmupGt": 1200,
+    "durationGt": 8500,
+    "assertions": 15,
+    "startNativeTime": 20247,
+    "endNativeTime": 29947
+  },
+  "reopen": {
+    "registers": 83,
+    "snapshots": {
+      "reopened": {
+        "seen": true,
+        "pc": 2,
+        "acc": 42330,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 42330,
+        "words[3]": 0
+      },
+      "timelineStart": {
+        "seen": true,
+        "pc": 2,
+        "acc": 42330,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 42330,
+        "words[3]": 0
+      },
+      "timelineEnd": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      }
+    },
+    "checkpoints": [
+      {
+        "gt": 0,
+        "state": {
+          "seen": true,
+          "pc": 2,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 42330,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": true,
+          "result": 42330,
+          "cursor": 2
+        }
+      },
+      {
+        "gt": 2100,
+        "state": {
+          "seen": false,
+          "pc": 2,
+          "acc": 42330,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 42330,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": false,
+          "result": 42330,
+          "cursor": 2
+        }
+      },
+      {
+        "gt": 4500,
+        "state": {
+          "seen": false,
+          "pc": 0,
+          "acc": 0,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 0,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": false,
+          "result": 0,
+          "cursor": 0
+        }
+      },
+      {
+        "gt": 6100,
+        "state": {
+          "seen": false,
+          "pc": 0,
+          "acc": 0,
+          "words[0]": 0,
+          "words[1]": 0,
+          "words[2]": 0,
+          "words[3]": 0
+        },
+        "outputs": {
+          "ack": false,
+          "result": 0,
+          "cursor": 0
+        }
+      }
+    ],
+    "changedBits": 18,
+    "transitions": 18,
+    "runId": "run-24f08b4b-3342-488f-9b63-7c50d0d162e7",
+    "candidateId": "candidate-7a737893-cc3a-4f65-bcde-7ee550fe41cb",
+    "specId": "spec-bc6428de-e1c1-3ed7-9406-4ed5b34c7799",
+    "native": "PASS",
+    "rejudge": "PASS",
+    "sourceRunId": "run-7e9bb708-5642-4c05-a48a-cd4543b189ad",
+    "warmupGt": 1200,
+    "durationGt": 6100,
+    "assertions": 12,
+    "startNativeTime": 32120,
+    "endNativeTime": 39420
+  },
+  "worldRevision": "world-0e65f4a9-0ab5-31eb-a18c-356fac691391",
+  "serializedMachineChunks": 336,
+  "frozenWorldFiles": 32,
+  "savedHighBits": 18
+}

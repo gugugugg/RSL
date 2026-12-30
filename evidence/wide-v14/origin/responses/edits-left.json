@@ -1,0 +1,280 @@
+{
+  "request": {
+    "project": "work\\origin\\integrated\\edits",
+    "partId": "main",
+    "view": "logic",
+    "limit": 2,
+    "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+    "instance": "first",
+    "symbol": "center"
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+    "designId": "design-8b651464-022b-3d6a-aa79-166fd2b1720b",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "KNOWN",
+    "pageRef": "page-4230be89-1f81-3bf6-bff2-2efbd4137da3",
+    "instance": "first",
+    "declaration": {
+      "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+      "partId": "main",
+      "instance": "first",
+      "symbol": "center",
+      "symbolRef": "symbol-09c22b98-1f10-33eb-bfbc-e989c49ea45f",
+      "kind": "let",
+      "type": "Bool",
+      "source": {
+        "file": "src/Variant.rsl",
+        "start": 188,
+        "end": 229,
+        "line": 8,
+        "column": 9,
+        "endLine": 8,
+        "endColumn": 50
+      },
+      "definition": "bench.variant.Path",
+      "definitionSource": {
+        "file": "src/Variant.rsl",
+        "start": 24,
+        "end": 276,
+        "line": 3,
+        "column": 1,
+        "endLine": 11,
+        "endColumn": 2
+      }
+    },
+    "selectedBits": 1,
+    "dependsOn": [
+      {
+        "symbol": "x",
+        "symbolRef": "symbol-a5169db9-73c7-35f4-8592-0160b26e0e61",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      },
+      {
+        "symbol": "y",
+        "symbolRef": "symbol-87327128-6509-3095-a0ca-d1899b27746f",
+        "kind": "input",
+        "bits": [
+          0
+        ]
+      }
+    ],
+    "usedBy": [],
+    "sharedWith": [
+      {
+        "symbol": "z",
+        "symbolRef": "symbol-9e76d47f-2802-39be-83f6-e8ba11500893",
+        "kind": "output",
+        "bits": [
+          0
+        ]
+      }
+    ],
+    "physicalCells": 522,
+    "total": 522,
+    "offset": 0,
+    "limit": 2,
+    "returned": 2,
+    "next": 2,
+    "items": [
+      {
+        "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+        "partId": "main",
+        "instance": "first",
+        "symbol": "center",
+        "symbolRef": "symbol-09c22b98-1f10-33eb-bfbc-e989c49ea45f",
+        "kind": "let",
+        "type": "Bool",
+        "source": {
+          "file": "src/Variant.rsl",
+          "start": 188,
+          "end": 229,
+          "line": 8,
+          "column": 9,
+          "endLine": 8,
+          "endColumn": 50
+        },
+        "definition": "bench.variant.Path",
+        "definitionSource": {
+          "file": "src/Variant.rsl",
+          "start": 24,
+          "end": 276,
+          "line": 3,
+          "column": 1,
+          "endLine": 11,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 7,
+        "role": "read",
+        "physical": "support",
+        "direct": false,
+        "network": "first.x",
+        "stage": "fanout",
+        "physicalNode": 2,
+        "block": "minecraft:stone",
+        "machinePos": {
+          "x": -300,
+          "y": 0,
+          "z": 0
+        },
+        "physicalSource": {
+          "file": "src/Variant.rsl",
+          "line": 4,
+          "column": 5,
+          "start": 89,
+          "end": 110,
+          "path": "first.x",
+          "reason": "logic.fanout",
+          "chain": [
+            "first.x",
+            "fanout"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+        "partId": "main",
+        "instance": "first",
+        "symbol": "center",
+        "symbolRef": "symbol-09c22b98-1f10-33eb-bfbc-e989c49ea45f",
+        "kind": "let",
+        "type": "Bool",
+        "source": {
+          "file": "src/Variant.rsl",
+          "start": 188,
+          "end": 229,
+          "line": 8,
+          "column": 9,
+          "endLine": 8,
+          "endColumn": 50
+        },
+        "definition": "bench.variant.Path",
+        "definitionSource": {
+          "file": "src/Variant.rsl",
+          "start": 24,
+          "end": 276,
+          "line": 3,
+          "column": 1,
+          "endLine": 11,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 7,
+        "role": "read",
+        "physical": "wire",
+        "direct": false,
+        "network": "first.x",
+        "stage": "fanout",
+        "physicalNode": 2,
+        "block": "minecraft:redstone_wire",
+        "machinePos": {
+          "x": -300,
+          "y": 1,
+          "z": 0
+        },
+        "physicalSource": {
+          "file": "src/Variant.rsl",
+          "line": 4,
+          "column": 5,
+          "start": 89,
+          "end": 110,
+          "path": "first.x",
+          "reason": "logic.fanout",
+          "chain": [
+            "first.x",
+            "fanout"
+          ]
+        }
+      }
+    ],
+    "relationCounts": {
+      "support": 261,
+      "wire": 253,
+      "gate": 8
+    },
+    "directRelations": 84,
+    "firstByPhysical": {
+      "support": {
+        "machinePos": {
+          "x": -257,
+          "y": 0,
+          "z": 20
+        },
+        "block": "minecraft:stone",
+        "network": "first.g7",
+        "physical": "support",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 7
+      },
+      "wire": {
+        "machinePos": {
+          "x": -257,
+          "y": 1,
+          "z": 20
+        },
+        "block": "minecraft:repeater",
+        "network": "first.g7",
+        "physical": "wire",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 7
+      },
+      "gate": {
+        "machinePos": {
+          "x": -231,
+          "y": 1,
+          "z": 20
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "first.g7",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 7
+      }
+    },
+    "firstByRole": {
+      "read": {
+        "machinePos": {
+          "x": -300,
+          "y": 0,
+          "z": 0
+        },
+        "block": "minecraft:stone",
+        "network": "first.x",
+        "physical": "support",
+        "role": "read",
+        "stage": "fanout",
+        "direct": false,
+        "physicalNode": 2
+      },
+      "combinational": {
+        "machinePos": {
+          "x": -273,
+          "y": 1,
+          "z": 2
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "first.g4",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": false,
+        "physicalNode": 4
+      }
+    }
+  }
+}

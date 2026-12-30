@@ -1,0 +1,60 @@
+{
+  "binding": {
+    "target": "bench.meter.Meter",
+    "test": "bench.meter.Parcels",
+    "specId": "spec-3a96b67e-07ee-3fb2-94d6-fe08cfb5f0df",
+    "candidateId": "candidate-6f96ec59-2723-4628-836a-3cd461289cf3",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "planId": "plan-45357753-92d2-3da7-bb3c-35dcf055539b",
+    "inputPolicy": {
+      "version": 1,
+      "timebase": "T0",
+      "unit": "gt",
+      "sampling": "pre,actions,post,tick"
+    }
+  },
+  "sources": {
+    "ideal": "candidate.rsbp#metadata.logicContracts + scenario.json#trials",
+    "candidateOnReceived": "candidate.rsbp#metadata.logicContracts + observed clock inputs",
+    "frozenOnReceived": "scenario.json#dependencies.obligations + observed clock inputs",
+    "expected": "scenario.json#trials.checks",
+    "observed": "observations.json#trials"
+  },
+  "observationPlan": {
+    "format": "rsl.logicObservation/1",
+    "id": "logic-observation-c882829d-1ed9-3dc4-b045-f5619e835c86",
+    "sampling": "pre,actions,post,tick",
+    "inputPolicyId": "input-policy-044a42cf-3655-3068-be81-896fdf37c025",
+    "order": [
+      "actionIndex",
+      "actionSeq",
+      "seq"
+    ],
+    "status": "VERIFIED"
+  },
+  "clock": "beat",
+  "candidateModelId": "logic-model-ab2915fe-c630-358e-b6fe-b8f0283fc867",
+  "windowGt": {
+    "setup": 900,
+    "hold": 200,
+    "validAfter": 400,
+    "minPeriod": 1600,
+    "minHigh": 200,
+    "minLow": 200
+  },
+  "frozenModelId": "logic-model-ab2915fe-c630-358e-b6fe-b8f0283fc867",
+  "sameModel": true,
+  "counts": {
+    "drive": 73,
+    "edge": 8,
+    "checkpoint": 16,
+    "timing": 0,
+    "gap": 0,
+    "different": 0,
+    "unresolved": 0,
+    "unpaired": 0,
+    "subscription": 7,
+    "initial": 2
+  },
+  "status": "MATCH"
+}

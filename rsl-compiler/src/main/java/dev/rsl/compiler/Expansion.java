@@ -34,6 +34,7 @@ final class Expansion {
     final String design;
     // Definitions identify templates. The root layout also binds evaluated arguments.
     String layoutDesign;
+    LiteralLayout literals;
     Map<String,Object> rootArguments=Map.of();
     final List<JsonObject> instances = new ArrayList<>(), networks = new ArrayList<>(), placements = new ArrayList<>();
     final List<JsonObject> operations = new ArrayList<>();
@@ -218,6 +219,7 @@ final class Expansion {
         final Map<Address,Source> probes = new LinkedHashMap<>();
         final Map<String,JsonObject> portDetails = new LinkedHashMap<>();
         private JsonObject currentOperation;
+        private boolean literalCells;
         final Map<Address,Cell> cells = new LinkedHashMap<>();
         final Map<String,Blueprint.Port> ports = new LinkedHashMap<>();
         final Map<String,Port> contactSites = new LinkedHashMap<>();
@@ -410,7 +412,10 @@ final class Expansion {
                 default -> statement.getClass().getSimpleName().toLowerCase(Locale.ROOT);
             };
             budget.spend(WorkBudget.Kind.PREPARATION,"expand "+path+" "+kind+" "+statement.span().location());
-            var row=snapshot(statement,kind);
+            var row=statement instanceof CellBatch b?
+                    Json.obj("path",path,"part",part,"source",source(b,path,kind),"indices",activeIndices,
+                            "text",IrState.pack(b.text()),"encoding","gzip-json","policy",writePolicy,"captures",new JsonObject()):
+                    snapshot(statement,kind);
             row.addProperty("kind",kind);
             row.addProperty("ordinal",operations.size());
             row.addProperty("definition",definitions.name(decl));
@@ -807,7 +812,8 @@ final class Expansion {
             if(program==null)throw new IllegalArgumentException("IR_MISSING 逻辑网络 "+path);
             Synthesizer.Alternatives candidates;
             try(var meter=budget.bind()) {
-                candidates=Synthesizer.alternatives(plan.circuit(),circuitArgs,path.isEmpty()?decl.name():path,program);
+                candidates=Synthesizer.alternatives(plan.circuit(),circuitArgs,path.isEmpty()?decl.name():path,program,
+                        site!=null || size!=null || !cells.isEmpty() || !plan.after().isEmpty() || !path.isEmpty());
             }
             var eligible=new ArrayList<ImplSelector.Option<Synthesizer.Template>>();
             var rejected=new LinkedHashMap<>(candidates.rejected());
@@ -849,13 +855,42 @@ final class Expansion {
             template.logic().add("alternatives",Json.GSON.toJsonTree(decision.alternatives().stream()
                     .map(o->Json.obj("name",o.name(),"shape",o.shape(),"cells",o.cost())).toList()));
             template.logic().add("rejected",Json.GSON.toJsonTree(rejected));
+            if(template.logic().has("origins")) {
+                var index=template.logic().getAsJsonObject("origins");
+                index.addProperty("instance",path);
+                index.addProperty("partId",part);
+            }
             records("logicTemplates").add(template.logic());
             if(!cells.isEmpty() || !plan.after().isEmpty())circuitSites=new HashSet<>();
             try { installCircuit(template); }
             finally { circuitSites=null; }
         }
 
+        /** An omitted pulse width does not remove a selected physical receiver's minimum. */
+        private void bindPulseWidths(JsonObject layout) {
+            if(!Semantics.isV4() || !layout.has("clock"))return;
+            for(var item:records("obligations")) {
+                var check=item.getAsJsonObject();
+                if(!"timing".equals(check.get("operation").getAsString()) ||
+                        !path.equals(check.get("path").getAsString()) ||
+                        !Objects.equals(check.get("localClock"),layout.get("clock")))continue;
+                var window=check.getAsJsonObject("windowGt");
+                var supplied=new JsonObject();
+                for(String key:List.of("minHigh","minLow")) {
+                    if(window.has(key))continue;
+                    var bound=layout.has("estimatedRequiredGt") ?
+                            layout.getAsJsonObject("estimatedRequiredGt").get(key):layout.get(key+"Gt");
+                    if(bound!=null) {
+                        window.add(key,bound);
+                        supplied.add(key,bound);
+                    }
+                }
+                if(!supplied.isEmpty())check.add("implementationPulseGt",supplied);
+            }
+        }
+
         void installCircuit(Synthesizer.Template t) {
+            bindPulseWidths(t.logic());
             // A root template has a display name, but its fixed cells belong to the root frame.
             // Keep the display name in logic diagnostics and use one owner for mixed construction.
             for(var c:t.cells()) {
@@ -906,6 +941,59 @@ final class Expansion {
             alternatives.addAll(candidates);
         }
 
+        private void bindImplementation(Frame body) {
+            var args=new ArrayList<Arg>();
+            for(var p:body.decl.params())if(vars.containsKey(p.name()))
+                args.add(new Arg(p.name(),new Name(p.name(),p.span()),p.span()));
+            body.run(body.evaluator(decl),args,vars,argSources,List.of());
+            body.checkLogic(new LinkedHashMap<>());
+        }
+
+        /** A named implementation can supply behavior when the interface declares
+         * only its pins and timing. Never speculate about a layout-dependent choice. */
+        void previewProviders() {
+            for(var child:pieces.values())child.frame.previewProviders();
+            if(!selecting || implementation==null || program!=null ||
+                    implementation.body().stream().noneMatch(t->t instanceof Block b && b.kind().equals("logic")))return;
+            var trial=new Expansion(definitions,profile,design,budget,defaultPolicy);
+            trial.inheritContext(Expansion.this,implementation,path);
+            trial.dimensions.putAll(dimensions);
+            trial.stack.addAll(stack);
+            var body=trial.new Frame(implementation,path,part);
+            bindImplementation(body);
+            if(body.program==null || !body.pieces.isEmpty())
+                throw error(implementation,"LOGIC_UNSUPPORTED","需要可独立预演的行为实现");
+            ImplSelector.parameters(decl,vars,eval,body.decl,body.vars,body.eval);
+            ImplSelector.timing(decl,vars,body.decl,body.vars);
+            if(decl.body().stream().map(this::portOf).filter(Objects::nonNull).anyMatch(p->p.face()!=null))
+                throw error(decl,"LOGIC_UNSUPPORTED","固定端口方向须经布局验证");
+            ImplSelector.ports(decl,vars,body.ports,this::value,eval);
+            for(var item:trial.records("logicContracts"))records("logicContracts").add(item);
+        }
+
+        /** A timing-only interface has no transition model of its own. Freeze the
+         * selected implementation's behavior for the public receiver as well. Keep
+         * the caller's windows, obligation IDs, source and scope intact. */
+        private void freezeProvider(Frame body,JsonArray offered) {
+            if(!Semantics.isV4() || program!=null || body.program==null)return;
+            for(var item:records("obligations")) {
+                var check=item.getAsJsonObject();
+                if(check.has("model") || !"timing".equals(check.get("operation").getAsString()) ||
+                        !path.equals(check.get("path").getAsString()) ||
+                        !definitions.name(decl).equals(check.get("definition").getAsString()))continue;
+                for(var source:offered) {
+                    var rule=source.getAsJsonObject();
+                    if(!rule.has("model") || !Objects.equals(rule.get("clock"),check.get("clock")) ||
+                            !Objects.equals(rule.get("path"),check.get("path")) ||
+                            !Objects.equals(rule.get("operation"),check.get("operation")) ||
+                            !definitions.name(body.decl).equals(rule.get("definition").getAsString()))continue;
+                    for(String key:List.of("model","inputs","outputs"))check.add(key,rule.get(key));
+                    check.add("behaviorProvider",rule.get("definition"));
+                    break;
+                }
+            }
+        }
+
         void selectImplementation() {
             if(logic && alternatives.isEmpty()) { synthesize(); return; }
             var eligible=new ArrayList<ImplSelector.Option<Evaluated>>();
@@ -938,11 +1026,7 @@ final class Expansion {
                         body.bounds();
                         body.registerPorts();
                     } else {
-                        var args=new ArrayList<Arg>();
-                        for(var p:d.params())if(vars.containsKey(p.name()))
-                            args.add(new Arg(p.name(),new Name(p.name(),p.span()),p.span()));
-                        body.run(body.evaluator(decl),args,vars,argSources,List.of());
-                        body.checkLogic(new LinkedHashMap<>());
+                        bindImplementation(body);
                         body.installedPose=installedPose;
                         body.lowerLayout();
                     }
@@ -980,6 +1064,7 @@ final class Expansion {
             var winner=decision.winner();
             var trial=winner.value().trial();
             var body=winner.value().body();
+            freezeProvider(body,trial.records("obligations"));
             locations.putAll(trial.locations);
             trial.indexedNames.forEach(indexedNames::putIfAbsent);
             groups.addAll(trial.groups);
@@ -1027,6 +1112,35 @@ final class Expansion {
                     }
                     switch (s) {
                         case Assign a -> assign(a);
+                        case CellBatch b -> {
+                            step.addProperty("cellStart",cells.size());
+                            var prior=literals==null?null:literals.reuse(step,budget);
+                            if(prior!=null) {
+                                assembly.ordinary(part,b);
+                                for(var cell:prior) {
+                                    checkWrite(cell,false,b);
+                                    commitCell(cell,false);
+                                }
+                                step.addProperty("cellCount",prior.size());
+                                literals.record(step,true);
+                                continue;
+                            }
+                            var assignments=b.assignments();
+                            step.addProperty("assignments",assignments.size());
+                            budget.spend(WorkBudget.Kind.PREPARATION,assignments.size()-1,"expand "+path+" "+b.span().location());
+                            currentOperation=null;
+                            // A literal has no variable, loop or function dependencies. Its complete
+                            // origin is already present in the cell's per-property source table.
+                            var previousEval=eval;
+                            try {
+                                literalCells=true;
+                                String file=b.span().file();
+                                eval=new Eval(definitions.scopes.get(file),file,definitions::visible);
+                                for(var a:assignments)assign(a);
+                            } finally { eval=previousEval;literalCells=false; }
+                            step.addProperty("cellCount",cells.size()-step.get("cellStart").getAsInt());
+                            if(literals!=null)literals.record(step,false);
+                        }
                         case Anchor a -> {
                             var p=pos(value(a.value()));
                             if(named.putIfAbsent(a.name(),p)!=null) throw error(a,"DUPLICATE",a.name());
@@ -1525,6 +1639,7 @@ final class Expansion {
         }
 
         Source trace(Expr e,String target,String reason) {
+            if(literalCells)return contextual(source(e,target,reason));
             var upstream=reads.sources(e);
             var controls=reads.controls(e);
             var expression=reads.valueExpression(e);

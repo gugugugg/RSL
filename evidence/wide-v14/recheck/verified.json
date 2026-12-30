@@ -1,0 +1,339 @@
+{
+  "kit": "k08",
+  "changedPhysicalCells": 1,
+  "component": {
+    "runId": "run-a51f234e-88ad-42a8-99b0-7e6e9613016b",
+    "candidateId": "candidate-a59a3e13-7cd0-4d5f-bb80-e5d9a7e50867",
+    "test": "bench.recheck.Isolated",
+    "specId": "spec-4d66fd35-39d6-314d-aa54-e5c2bbd05866",
+    "member": 0,
+    "planId": "plan-8397e6af-b6dc-30e9-aae9-c2712bdd87e2",
+    "status": "PASS",
+    "attempt": 6,
+    "rootJobId": "job-9950006e-2704-43f1-8985-8c4b94c60255",
+    "advancedGt": 32,
+    "nativeTrials": 1,
+    "trials": [
+      {
+        "trial": "default",
+        "trialIndex": 0,
+        "advancedGt": 32,
+        "setupGt": 8,
+        "dataDrives": [
+          [
+            -8,
+            0
+          ],
+          [
+            7,
+            15
+          ]
+        ],
+        "atGt": 15,
+        "readings": {
+          "data": 15,
+          "received": 15
+        },
+        "lockReadings": {},
+        "repeaterEdges": [
+          {
+            "gt": 11,
+            "world": {
+              "x": 33,
+              "y": 97,
+              "z": 32
+            },
+            "before": 0,
+            "after": 15
+          }
+        ],
+        "end": {
+          "data": 15,
+          "received": 15
+        },
+        "failedChecks": 0
+      }
+    ]
+  },
+  "diagnostic": {
+    "baseSpecId": "spec-f287450c-9c94-3e53-ae47-fd9e230ed457",
+    "runId": "run-d8759a13-e4a2-4ee9-872a-eff849a2ee0a",
+    "candidateId": "candidate-8c295dfd-190a-49ae-8966-e9ebd8c2bd95",
+    "test": "bench.recheck.Probe",
+    "specId": "spec-8758cd29-b1c1-3a6c-b530-cf4b244cebe7",
+    "member": 0,
+    "planId": "plan-e28e38ab-b877-351a-843c-bb2ca582ad95",
+    "status": "FAIL",
+    "attempt": 7,
+    "rootJobId": "job-9950006e-2704-43f1-8985-8c4b94c60255",
+    "advancedGt": 32,
+    "nativeTrials": 1,
+    "trials": [
+      {
+        "trial": "case-1",
+        "trialIndex": 0,
+        "advancedGt": 32,
+        "setupGt": 8,
+        "dataDrives": [
+          [
+            -8,
+            0
+          ],
+          [
+            7,
+            15
+          ]
+        ],
+        "atGt": 15,
+        "readings": {
+          "data": 15,
+          "received": 0,
+          "arm": 15
+        },
+        "lockReadings": {
+          "15": "true",
+          "24": "false"
+        },
+        "repeaterEdges": [
+          {
+            "gt": 2,
+            "world": {
+              "x": 33,
+              "y": 97,
+              "z": 31
+            },
+            "before": 0,
+            "after": 15
+          },
+          {
+            "gt": 18,
+            "world": {
+              "x": 33,
+              "y": 97,
+              "z": 31
+            },
+            "before": 15,
+            "after": 0
+          },
+          {
+            "gt": 22,
+            "world": {
+              "x": 33,
+              "y": 97,
+              "z": 32
+            },
+            "before": 0,
+            "after": 15
+          }
+        ],
+        "end": {
+          "data": 15,
+          "received": 15,
+          "arm": 0
+        },
+        "failedChecks": 1
+      }
+    ]
+  },
+  "group": {
+    "runId": "run-f57bc4cc-cb88-4a1a-9ff2-5e70a87390bc",
+    "originalSpecId": "spec-660f48c7-46ba-3b79-8b04-334a8b51881c",
+    "workspaceSpecId": "spec-07107ac2-2545-341f-a62e-3fc87dfdca87",
+    "status": "FAIL",
+    "nativeTrials": 3,
+    "advancedGt": 86,
+    "members": [
+      {
+        "runId": "run-436887ea-4da0-487b-a4bf-335e39bf2d64",
+        "candidateId": "candidate-8c295dfd-190a-49ae-8966-e9ebd8c2bd95",
+        "test": "bench.recheck.Probe",
+        "specId": "spec-660f48c7-46ba-3b79-8b04-334a8b51881c",
+        "member": 0,
+        "planId": "plan-272a2bf0-aa1a-33a6-bbc6-05d752bc1382",
+        "status": "FAIL",
+        "attempt": 8,
+        "rootJobId": "job-9950006e-2704-43f1-8985-8c4b94c60255",
+        "advancedGt": 64,
+        "nativeTrials": 2,
+        "trials": [
+          {
+            "trial": "case-1",
+            "trialIndex": 0,
+            "advancedGt": 32,
+            "setupGt": 8,
+            "dataDrives": [
+              [
+                -8,
+                0
+              ],
+              [
+                7,
+                15
+              ]
+            ],
+            "atGt": 15,
+            "readings": {
+              "data": 15,
+              "received": 0,
+              "arm": 15
+            },
+            "lockReadings": {
+              "15": "true",
+              "24": "false"
+            },
+            "repeaterEdges": [
+              {
+                "gt": 2,
+                "world": {
+                  "x": 33,
+                  "y": 97,
+                  "z": 31
+                },
+                "before": 0,
+                "after": 15
+              },
+              {
+                "gt": 18,
+                "world": {
+                  "x": 33,
+                  "y": 97,
+                  "z": 31
+                },
+                "before": 15,
+                "after": 0
+              },
+              {
+                "gt": 22,
+                "world": {
+                  "x": 33,
+                  "y": 97,
+                  "z": 32
+                },
+                "before": 0,
+                "after": 15
+              }
+            ],
+            "end": {
+              "data": 15,
+              "received": 15,
+              "arm": 0
+            },
+            "failedChecks": 1
+          },
+          {
+            "trial": "case-2",
+            "trialIndex": 1,
+            "advancedGt": 32,
+            "setupGt": 8,
+            "dataDrives": [
+              [
+                -8,
+                0
+              ],
+              [
+                7,
+                15
+              ]
+            ],
+            "atGt": 15,
+            "readings": {
+              "data": 15,
+              "received": 15,
+              "arm": 0
+            },
+            "lockReadings": {
+              "15": "false",
+              "24": "false"
+            },
+            "repeaterEdges": [
+              {
+                "gt": 11,
+                "world": {
+                  "x": 33,
+                  "y": 97,
+                  "z": 32
+                },
+                "before": 0,
+                "after": 15
+              }
+            ],
+            "end": {
+              "data": 15,
+              "received": 15,
+              "arm": 0
+            },
+            "failedChecks": 0
+          }
+        ]
+      },
+      {
+        "runId": "run-3fce8672-ffb6-4a92-8854-8bc313e9a8a6",
+        "candidateId": "candidate-8c295dfd-190a-49ae-8966-e9ebd8c2bd95",
+        "test": "bench.recheck.Quiet",
+        "specId": "spec-660f48c7-46ba-3b79-8b04-334a8b51881c",
+        "member": 1,
+        "planId": "plan-b4dc4900-5e4d-3074-81bd-fa275e1edfe1",
+        "status": "PASS",
+        "attempt": 8,
+        "rootJobId": "job-9950006e-2704-43f1-8985-8c4b94c60255",
+        "advancedGt": 22,
+        "nativeTrials": 1,
+        "trials": [
+          {
+            "trial": "case-1",
+            "trialIndex": 0,
+            "advancedGt": 22,
+            "setupGt": 8,
+            "dataDrives": [
+              [
+                -8,
+                0
+              ],
+              [
+                6,
+                15
+              ]
+            ],
+            "atGt": 14,
+            "readings": {
+              "data": 15,
+              "received": 15,
+              "arm": 0
+            },
+            "lockReadings": {},
+            "repeaterEdges": [
+              {
+                "gt": 10,
+                "world": {
+                  "x": 33,
+                  "y": 97,
+                  "z": 32
+                },
+                "before": 0,
+                "after": 15
+              }
+            ],
+            "end": {
+              "data": 15,
+              "received": 15,
+              "arm": 0
+            },
+            "failedChecks": 0
+          }
+        ]
+      }
+    ]
+  },
+  "independentSamples": {
+    "unit": 1,
+    "batch": 0,
+    "whole": 3
+  },
+  "batchExclusion": "DIAGNOSTIC_ONLY run-d8759a13-e4a2-4ee9-872a-eff849a2ee0a",
+  "rejected": {
+    "reject-group": "批次诊断须选一项基准，复测整组请使用 sim_run",
+    "reject-member": "批次诊断须选一项基准，复测整组请使用 sim_run"
+  },
+  "newTrialsOnRejudge": 0,
+  "advancedGt": 150
+}

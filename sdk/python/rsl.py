@@ -193,6 +193,12 @@ class Client:
         return self._invoke("design_check", project=project, source=source, entry=entry, test=test, ast=ast,
                             revision=revision, profileId=profile_id, parameters=parameters, testParameters=test_parameters, budget=budget, rootJobId=root_job_id)
 
+    def logic_preview(self, project, test, *, test_parameters=None, revision=None, profile_id=None,
+                      budget=None, root_job_id=None) -> dict:
+        """Submit a logic-only job. Read checkpoints with job_result(view="logic")."""
+        return self._invoke("logic_preview", project=project, test=test, testParameters=test_parameters,
+                            revision=revision, profileId=profile_id, budget=budget, rootJobId=root_job_id)
+
     def design_compile(self, entry=None, *, project=None, test=None, out=None, parameters=None, revision=None,
                        budget=None, spec=None, spec_id=None, spec_from_run=None, test_parameters=None,
                        root_job_id=None, incremental_from=None, site=None, profile_id=None,
@@ -303,18 +309,24 @@ class Client:
                             evidenceRef=evidence_ref, pageRef=page_ref,
                             **{"from": start, "to": end})
 
-    def source_locate(self, blueprint, *, instance=None, pos=None, port=None, part_id=None, project=None, state=None,
+    def source_locate(self, blueprint=None, *, instance=None, pos=None, port=None, part_id=None, project=None, state=None,
                       slot=None, entity=None, network=None, report=None, trial=None, event=None,
-                      offset=None, limit=None, start=None, end=None) -> dict:
+                      offset=None, limit=None, start=None, end=None, candidate_id=None, view=None, symbol=None,
+                      symbol_ref=None, word=None, bit=None, page_ref=None) -> dict:
         return self._invoke("source_locate", blueprint=blueprint, instance=instance, pos=pos, project=project,
+                            candidateId=candidate_id, view=view, symbol=symbol, symbolRef=symbol_ref,
+                            word=word, bit=bit, pageRef=page_ref,
                             port=port, partId=part_id, state=state, slot=slot, entity=entity, network=network,
                             report=report, trial=trial, event=event, offset=offset, limit=limit, **{"from": start, "to": end})
 
     def blueprint_read(self, blueprint, *, project=None, section=None, part=None, full=None) -> dict:
         return self._invoke("blueprint_read", blueprint=blueprint, project=project, part=part, section=section, full=full)
 
-    def design_diff(self, parent, child, *, project=None, section=None, part=None) -> dict:
-        return self._invoke("design_diff", parent=parent, child=child, project=project, part=part, section=section)
+    def design_diff(self, parent, child, *, project=None, section=None, part=None, view=None,
+                    spec=None, role=None, page_ref=None, offset=None, limit=None) -> dict:
+        """Use view='impact' to inspect physical changes and optionally select a frozen specification."""
+        return self._invoke("design_diff", parent=parent, child=child, project=project, part=part, section=section,
+                            view=view, spec=spec, role=role, pageRef=page_ref, offset=offset, limit=limit)
 
     def profile_compare(self, blueprint, profile, *, compiled_profile=None, project=None, spec=None) -> dict:
         return self._invoke("profile_compare", blueprint=blueprint, profile=profile, compiledProfile=compiled_profile,
@@ -348,11 +360,13 @@ class Client:
                             specId=spec_id, specFromRun=spec_from_run)
 
     def design_diagnose(self, project, report, *, blueprint=None, candidate_id=None, role=None,
-                        view=None, section=None, problem_ref=None, page_ref=None, offset=None, limit=None) -> dict:
-        """Use view='explain' for problems, metrics, conditions or gaps from a sealed member."""
+                        view=None, section=None, problem_ref=None, page_ref=None, offset=None, limit=None,
+                        trial=None, plan_check_index=None) -> dict:
+        """Use view='explain' for a sealed member, section='flow' for one trial and plan check."""
         return self._invoke("design_diagnose", project=project, report=report, blueprint=blueprint,
                             candidateId=candidate_id, role=role, view=view, section=section,
-                            problemRef=problem_ref, pageRef=page_ref, offset=offset, limit=limit)
+                            problemRef=problem_ref, pageRef=page_ref, offset=offset, limit=limit,
+                            trial=trial, planCheckIndex=plan_check_index)
 
     def design_repair_preview(self, project, report, *, blueprint=None, candidate_id=None, role=None,
                               actor=None, authorization=None, budget=None, root_job_id=None, background=None) -> dict:
@@ -432,9 +446,11 @@ class Client:
     def job_cancel(self, job_id, *, project=None) -> dict:
         return self._invoke("job_cancel", jobId=job_id, project=project)
 
-    def job_result(self, job_id, *, project=None, view=None, attempt=None, page_ref=None, offset=None, limit=None) -> dict:
-        """Request view='summary' and retain attempt and page_ref to page through one submission."""
+    def job_result(self, job_id, *, project=None, view=None, attempt=None, page_ref=None, offset=None, limit=None,
+                   include_requirements=None) -> dict:
+        """Request view='summary' or view='logic' and pass attempt, page_ref, the same limit and offset=next for each later page."""
         return self._invoke("job_result", jobId=job_id, project=project, view=view, attempt=attempt,
+                            includeRequirements=include_requirements,
                             pageRef=page_ref, offset=offset, limit=limit)
 
     def close(self) -> None:

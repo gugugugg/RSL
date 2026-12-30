@@ -1,0 +1,685 @@
+{
+  "comparison": {
+    "priority": [
+      "materials",
+      "volume"
+    ],
+    "limits": {
+      "work": 500000,
+      "expansions": 80000
+    },
+    "reference": {
+      "candidateId": "candidate-c73a7256-b591-4f2b-9614-f256b727086f",
+      "specId": "spec-555af689-e622-3816-bb5d-24ee0da2bb59",
+      "revision": "rev-e808a3e5-79c9-3305-9d42-e70458233c38",
+      "designId": "design-2323c981-6168-3d5e-acf1-18d8a16e65b9",
+      "compilerBuild": "v1.4-prototype",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "work": 7972,
+      "workCounts": {
+        "VERIFY": 270,
+        "WIDEN": 4,
+        "REGION": 236,
+        "PHYSICAL": 188,
+        "EXPANSION": 7218,
+        "PREPARATION": 45,
+        "CANDIDATE": 1,
+        "BACKTRACK": 4,
+        "ITERATION": 1,
+        "PLACEMENT": 7
+      },
+      "search": {
+        "VERIFY": 188,
+        "ITERATION": 1,
+        "WIDEN": 4,
+        "PREPARATION": 45,
+        "REGION": 48,
+        "CANDIDATE": 1,
+        "EXPANSION": 7218,
+        "BACKTRACK": 4,
+        "PLACEMENT": 7
+      },
+      "seconds": 3.675102599998354,
+      "bill": {
+        "minecraft:stone": 94,
+        "minecraft:redstone_wire": 85,
+        "minecraft:repeater": 9
+      },
+      "estimates": {
+        "materials": 188.0,
+        "repeaters": 9.0,
+        "wire": 85.0,
+        "area": 658.0,
+        "footprint": 658.0,
+        "height": 2.0,
+        "parts": 1.0,
+        "wireLength": 85.0,
+        "blocks": 188.0,
+        "volume": 1316.0,
+        "delay": 10.0,
+        "latency": 10.0
+      },
+      "fixedCells": 24,
+      "routedCells": 164,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          46,
+          1,
+          13
+        ]
+      ],
+      "deploymentVolume": 4500,
+      "clearance": [],
+      "routeHeadroom": 82,
+      "paths": {
+        "tapA": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "near.clockIn",
+          "power": 4,
+          "skewGt": 4,
+          "routeGt": 2,
+          "publicGt": 6,
+          "limitGt": 8,
+          "slackGt": 2
+        },
+        "tapB": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "middle.clockIn",
+          "power": 5,
+          "skewGt": 4,
+          "routeGt": 4,
+          "publicGt": 8,
+          "limitGt": 10,
+          "slackGt": 2
+        },
+        "tapC": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "remote.clockIn",
+          "power": 8,
+          "skewGt": 4,
+          "routeGt": 6,
+          "publicGt": 10,
+          "limitGt": 12,
+          "slackGt": 2
+        }
+      },
+      "worstSlackGt": 2,
+      "worstReceivers": [
+        "tapA",
+        "tapB",
+        "tapC"
+      ]
+    },
+    "improved": {
+      "candidateId": "candidate-7154c8c5-5c3c-4cd9-8e85-47ab433d4475",
+      "specId": "spec-555af689-e622-3816-bb5d-24ee0da2bb59",
+      "revision": "rev-e808a3e5-79c9-3305-9d42-e70458233c38",
+      "designId": "design-2323c981-6168-3d5e-acf1-18d8a16e65b9",
+      "compilerBuild": "v1.4-prototype",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "work": 653,
+      "workCounts": {
+        "WIDEN": 4,
+        "VERIFY": 198,
+        "PLACEMENT": 7,
+        "ITERATION": 1,
+        "BACKTRACK": 4,
+        "CANDIDATE": 1,
+        "PREPARATION": 45,
+        "EXPANSION": 67,
+        "PHYSICAL": 140,
+        "REGION": 188
+      },
+      "search": {
+        "ITERATION": 1,
+        "VERIFY": 140,
+        "PLACEMENT": 7,
+        "BACKTRACK": 4,
+        "EXPANSION": 67,
+        "CANDIDATE": 1,
+        "REGION": 48,
+        "PREPARATION": 45,
+        "WIDEN": 4
+      },
+      "seconds": 3.013896399999794,
+      "bill": {
+        "minecraft:stone": 70,
+        "minecraft:redstone_wire": 63,
+        "minecraft:repeater": 7
+      },
+      "estimates": {
+        "materials": 140.0,
+        "volume": 1316.0,
+        "blocks": 140.0,
+        "wireLength": 63.0,
+        "parts": 1.0,
+        "height": 2.0,
+        "footprint": 658.0,
+        "area": 658.0,
+        "wire": 63.0,
+        "repeaters": 7.0,
+        "delay": 10.0,
+        "latency": 10.0
+      },
+      "fixedCells": 24,
+      "routedCells": 116,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          46,
+          1,
+          13
+        ]
+      ],
+      "deploymentVolume": 4500,
+      "clearance": [],
+      "routeHeadroom": 58,
+      "paths": {
+        "tapA": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "near.clockIn",
+          "power": 6,
+          "skewGt": 4,
+          "routeGt": 2,
+          "publicGt": 6,
+          "limitGt": 8,
+          "slackGt": 2
+        },
+        "tapB": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "middle.clockIn",
+          "power": 7,
+          "skewGt": 4,
+          "routeGt": 4,
+          "publicGt": 8,
+          "limitGt": 10,
+          "slackGt": 2
+        },
+        "tapC": {
+          "source": "beat",
+          "driver": "source.trunk",
+          "receiver": "remote.clockIn",
+          "power": 8,
+          "skewGt": 4,
+          "routeGt": 6,
+          "publicGt": 10,
+          "limitGt": 12,
+          "slackGt": 2
+        }
+      },
+      "worstSlackGt": 2,
+      "worstReceivers": [
+        "tapA",
+        "tapB",
+        "tapC"
+      ]
+    },
+    "savedMaterials": 48.0
+  },
+  "native": {
+    "reference": {
+      "status": "PASS",
+      "candidateId": "candidate-c73a7256-b591-4f2b-9614-f256b727086f",
+      "specId": "spec-555af689-e622-3816-bb5d-24ee0da2bb59",
+      "runId": "run-e6857da9-1203-4fd3-a1d4-5850b3bc561f",
+      "installed": 188,
+      "checks": 25,
+      "boundaries": 272,
+      "advancedGt": 155,
+      "paths": {
+        "tapA": {
+          "source": "beat",
+          "receiver": "near.clockIn",
+          "transitions": [
+            [
+              6,
+              "tick",
+              true
+            ],
+            [
+              23,
+              "tick",
+              false
+            ],
+            [
+              40,
+              "tick",
+              true
+            ],
+            [
+              57,
+              "tick",
+              false
+            ],
+            [
+              74,
+              "tick",
+              true
+            ],
+            [
+              91,
+              "tick",
+              false
+            ],
+            [
+              108,
+              "tick",
+              true
+            ],
+            [
+              125,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              6
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              68,
+              74
+            ],
+            [
+              102,
+              108
+            ]
+          ],
+          "maxGt": 6,
+          "slackGt": 2,
+          "highPower": [
+            4
+          ]
+        },
+        "tapB": {
+          "source": "beat",
+          "receiver": "middle.clockIn",
+          "transitions": [
+            [
+              8,
+              "tick",
+              true
+            ],
+            [
+              25,
+              "tick",
+              false
+            ],
+            [
+              42,
+              "tick",
+              true
+            ],
+            [
+              59,
+              "tick",
+              false
+            ],
+            [
+              76,
+              "tick",
+              true
+            ],
+            [
+              93,
+              "tick",
+              false
+            ],
+            [
+              110,
+              "tick",
+              true
+            ],
+            [
+              127,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              8
+            ],
+            [
+              34,
+              42
+            ],
+            [
+              68,
+              76
+            ],
+            [
+              102,
+              110
+            ]
+          ],
+          "maxGt": 8,
+          "slackGt": 2,
+          "highPower": [
+            5
+          ]
+        },
+        "tapC": {
+          "source": "beat",
+          "receiver": "remote.clockIn",
+          "transitions": [
+            [
+              10,
+              "tick",
+              true
+            ],
+            [
+              27,
+              "tick",
+              false
+            ],
+            [
+              44,
+              "tick",
+              true
+            ],
+            [
+              61,
+              "tick",
+              false
+            ],
+            [
+              78,
+              "tick",
+              true
+            ],
+            [
+              95,
+              "tick",
+              false
+            ],
+            [
+              112,
+              "tick",
+              true
+            ],
+            [
+              129,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              10
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              68,
+              78
+            ],
+            [
+              102,
+              112
+            ]
+          ],
+          "maxGt": 10,
+          "slackGt": 2,
+          "highPower": [
+            8
+          ]
+        }
+      },
+      "worstSlackGt": 2,
+      "worstReceivers": [
+        "tapA",
+        "tapB",
+        "tapC"
+      ]
+    },
+    "improved": {
+      "status": "PASS",
+      "candidateId": "candidate-7154c8c5-5c3c-4cd9-8e85-47ab433d4475",
+      "specId": "spec-555af689-e622-3816-bb5d-24ee0da2bb59",
+      "runId": "run-64544a1f-69dd-4c0a-b8f5-5709588ce067",
+      "installed": 140,
+      "checks": 25,
+      "boundaries": 272,
+      "advancedGt": 155,
+      "paths": {
+        "tapA": {
+          "source": "beat",
+          "receiver": "near.clockIn",
+          "transitions": [
+            [
+              6,
+              "tick",
+              true
+            ],
+            [
+              23,
+              "tick",
+              false
+            ],
+            [
+              40,
+              "tick",
+              true
+            ],
+            [
+              57,
+              "tick",
+              false
+            ],
+            [
+              74,
+              "tick",
+              true
+            ],
+            [
+              91,
+              "tick",
+              false
+            ],
+            [
+              108,
+              "tick",
+              true
+            ],
+            [
+              125,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              6
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              68,
+              74
+            ],
+            [
+              102,
+              108
+            ]
+          ],
+          "maxGt": 6,
+          "slackGt": 2,
+          "highPower": [
+            6
+          ]
+        },
+        "tapB": {
+          "source": "beat",
+          "receiver": "middle.clockIn",
+          "transitions": [
+            [
+              8,
+              "tick",
+              true
+            ],
+            [
+              25,
+              "tick",
+              false
+            ],
+            [
+              42,
+              "tick",
+              true
+            ],
+            [
+              59,
+              "tick",
+              false
+            ],
+            [
+              76,
+              "tick",
+              true
+            ],
+            [
+              93,
+              "tick",
+              false
+            ],
+            [
+              110,
+              "tick",
+              true
+            ],
+            [
+              127,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              8
+            ],
+            [
+              34,
+              42
+            ],
+            [
+              68,
+              76
+            ],
+            [
+              102,
+              110
+            ]
+          ],
+          "maxGt": 8,
+          "slackGt": 2,
+          "highPower": [
+            7
+          ]
+        },
+        "tapC": {
+          "source": "beat",
+          "receiver": "remote.clockIn",
+          "transitions": [
+            [
+              10,
+              "tick",
+              true
+            ],
+            [
+              27,
+              "tick",
+              false
+            ],
+            [
+              44,
+              "tick",
+              true
+            ],
+            [
+              61,
+              "tick",
+              false
+            ],
+            [
+              78,
+              "tick",
+              true
+            ],
+            [
+              95,
+              "tick",
+              false
+            ],
+            [
+              112,
+              "tick",
+              true
+            ],
+            [
+              129,
+              "tick",
+              false
+            ]
+          ],
+          "rising": [
+            [
+              0,
+              10
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              68,
+              78
+            ],
+            [
+              102,
+              112
+            ]
+          ],
+          "maxGt": 10,
+          "slackGt": 2,
+          "highPower": [
+            8
+          ]
+        }
+      },
+      "worstSlackGt": 2,
+      "worstReceivers": [
+        "tapA",
+        "tapB",
+        "tapC"
+      ]
+    }
+  }
+}

@@ -275,7 +275,7 @@ final class CompatibilityTools {
                                  Set<String> samples,Set<String> runs) throws IOException {
         var plan=prior.plans.get(index);
         var original=Json.read(dir.resolve("scenario.json"),Scenario.class);
-        var raw=Json.read(dir.resolve("observations.json"));
+        var raw=ObservationJson.read(dir.resolve("observations.json"));
         var report=Json.read(dir.resolve("report.json"));
         String run=require(raw,"runId");
         requireEvidence(run.equals(require(report,"runId")) && runs.add(run),"DUPLICATE_OR_MISMATCHED_MEMBER "+run);

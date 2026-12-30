@@ -1,0 +1,74 @@
+{
+  "transport": "MCP",
+  "kit": ".lab/wide14/k02",
+  "request": {
+    "project": ".lab/wide14/t02/project",
+    "jobId": "job-08de4aac-9097-4b64-b9df-54206f956924",
+    "attempt": 3,
+    "view": "summary",
+    "includeRequirements": true
+  },
+  "summary": {
+    "view": "summary",
+    "viewVersion": 2,
+    "jobId": "job-08de4aac-9097-4b64-b9df-54206f956924",
+    "attempt": 3,
+    "operation": "sim_run",
+    "plannedCount": 1,
+    "sealedCount": 1,
+    "unfinishedCount": 0,
+    "unfinishedMembers": [],
+    "members": [
+      {
+        "report": "run-d067afb1-6060-4b05-b871-09393c491dfd",
+        "measurementOnly": false,
+        "runId": "run-d067afb1-6060-4b05-b871-09393c491dfd",
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+        "specId": "spec-fe18edd5-1a39-36e7-a15d-f5d377e21f57",
+        "planId": "plan-395f90f2-07d3-366c-b78c-d3ea8204b1da",
+        "test": "bench.word.Issue",
+        "role": "dut",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "semanticRevision": "rsl-1.0-draft.4",
+        "member": 0,
+        "rootJobId": "job-08de4aac-9097-4b64-b9df-54206f956924",
+        "specRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+        "complete": true,
+        "advancedGt": 25200,
+        "assertions": 33,
+        "reservedGt": 25200,
+        "uncovered": 0,
+        "unexecuted": 0,
+        "verdict": "PASS",
+        "elapsedMs": 140642.0726,
+        "assertionStatus": null,
+        "requirementsStatus": "REPORTED",
+        "unverifiedRequirementCount": 0
+      }
+    ],
+    "total": 1,
+    "verdict": "PASS",
+    "complete": true,
+    "access": {
+      "source": "REPORT",
+      "cacheHit": false,
+      "fullDecodes": 0,
+      "observationBytes": 0,
+      "reportBytes": 765694
+    }
+  },
+  "receipt": ".lab/wide14/t02/base/0001/native.json",
+  "report": ".lab/wide14/t02/trials/run-d067afb1-6060-4b05-b871-09393c491dfd/report.json",
+  "archived": {
+    "runId": "run-d067afb1-6060-4b05-b871-09393c491dfd",
+    "test": "bench.word.Issue",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "assertions": 33,
+    "unverifiedRequirements": [],
+    "status": "PASS",
+    "advancedGt": 25200
+  },
+  "assertionStatusRecorded": false,
+  "checksMatchedToReceipt": true
+}

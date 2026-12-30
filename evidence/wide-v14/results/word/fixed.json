@@ -1,0 +1,951 @@
+{
+  "binding": {
+    "status": "verified",
+    "missing": [],
+    "mismatched": [],
+    "test": "bench.word.Issue",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+    "candidateId": "candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "candidateRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+    "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+    "planId": "plan-f8d9c1a0-0a49-3328-a64b-94d6dc46bb4a",
+    "logicJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+    "previewModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "candidateModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95"
+  },
+  "counts": {
+    "trials": 1,
+    "drives": 213,
+    "driveDifferences": 0,
+    "edges": 10,
+    "edgeInputDifferences": 0,
+    "candidateEdgesCompared": 10,
+    "candidateOutputDifferences": 0,
+    "checks": 31,
+    "unresolved": 0,
+    "logicMismatches": 0,
+    "nativeMismatches": 0,
+    "valueDifferences": 0,
+    "inputWindowViolations": 0,
+    "candidateFindings": 0,
+    "frozenFindings": 0
+  },
+  "firstNativeMismatch": null,
+  "firstFrozenFinding": null,
+  "initial": {
+    "at": {
+      "gt": 0,
+      "phase": "pre"
+    },
+    "declaredOutputs": {
+      "ack": false,
+      "result": 0,
+      "cursor": 0
+    },
+    "observedOutputs": {
+      "ack": false,
+      "result": 0,
+      "cursor": 0
+    },
+    "matches": true,
+    "coldStart": "NOT_RUN",
+    "unassisted": false,
+    "storage": {
+      "status": "recorded",
+      "bits": 83,
+      "declared": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "installed": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "timelineStart": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "matches": true
+    }
+  },
+  "edges": [
+    {
+      "edgeIndex": 0,
+      "edge": {
+        "gt": 0,
+        "phase": "post",
+        "seq": 26,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 23
+      },
+      "validFrom": {
+        "gt": 800,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": true,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": true,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": false,
+        "result": 0,
+        "cursor": 0
+      },
+      "candidateOnReceived": {
+        "ack": false,
+        "result": 0,
+        "cursor": 0
+      },
+      "frozenOnReceived": {
+        "ack": false,
+        "result": 0,
+        "cursor": 0
+      },
+      "observed": {
+        "ack": false,
+        "result": 0,
+        "cursor": 0
+      },
+      "expected": {
+        "cursor": 0,
+        "result": 0,
+        "ack": false
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "bulbEventSeq": []
+    },
+    {
+      "edgeIndex": 1,
+      "edge": {
+        "gt": 2400,
+        "phase": "post",
+        "seq": 61,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 44
+      },
+      "validFrom": {
+        "gt": 3200,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 13
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 13
+      },
+      "ideal": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "observed": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "expected": {
+        "cursor": 1,
+        "result": 13,
+        "ack": true
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 0,
+        "acc": 0,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": true,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "edgeIndex": 2,
+      "edge": {
+        "gt": 4800,
+        "phase": "post",
+        "seq": 96,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 65
+      },
+      "validFrom": {
+        "gt": 5600,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 31
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 31
+      },
+      "ideal": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "observed": {
+        "ack": true,
+        "result": 13,
+        "cursor": 1
+      },
+      "expected": {
+        "cursor": 1,
+        "result": 13,
+        "ack": true
+      },
+      "beforeEdge": {
+        "seen": true,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": true,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "bulbEventSeq": []
+    },
+    {
+      "edgeIndex": 3,
+      "edge": {
+        "gt": 7200,
+        "phase": "post",
+        "seq": 167,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 86
+      },
+      "validFrom": {
+        "gt": 8000,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "candidateOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "frozenOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "observed": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "expected": {
+        "cursor": 1,
+        "result": 13,
+        "ack": false
+      },
+      "beforeEdge": {
+        "seen": true,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": false,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        168
+      ]
+    },
+    {
+      "edgeIndex": 4,
+      "edge": {
+        "gt": 9600,
+        "phase": "post",
+        "seq": 194,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 107
+      },
+      "validFrom": {
+        "gt": 10400,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": true,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": true,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "candidateOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "frozenOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "observed": {
+        "ack": false,
+        "result": 13,
+        "cursor": 1
+      },
+      "expected": {
+        "cursor": 1,
+        "result": 13,
+        "ack": false
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": false,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "bulbEventSeq": []
+    },
+    {
+      "edgeIndex": 5,
+      "edge": {
+        "gt": 12000,
+        "phase": "post",
+        "seq": 225,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 128
+      },
+      "validFrom": {
+        "gt": 12800,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": true,
+        "result": 13,
+        "cursor": 2
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 2
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 2
+      },
+      "observed": {
+        "ack": true,
+        "result": 13,
+        "cursor": 2
+      },
+      "expected": {
+        "cursor": 2,
+        "result": 13,
+        "ack": true
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 1,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 0,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": true,
+        "pc": 2,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        226,
+        227,
+        228,
+        229,
+        230,
+        231
+      ]
+    },
+    {
+      "edgeIndex": 6,
+      "edge": {
+        "gt": 14400,
+        "phase": "post",
+        "seq": 265,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 149
+      },
+      "validFrom": {
+        "gt": 15200,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": false,
+        "result": 13,
+        "cursor": 2
+      },
+      "candidateOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 2
+      },
+      "frozenOnReceived": {
+        "ack": false,
+        "result": 13,
+        "cursor": 2
+      },
+      "observed": {
+        "ack": false,
+        "result": 13,
+        "cursor": 2
+      },
+      "expected": {
+        "cursor": 2,
+        "result": 13,
+        "ack": false
+      },
+      "beforeEdge": {
+        "seen": true,
+        "pc": 2,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": false,
+        "pc": 2,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        266
+      ]
+    },
+    {
+      "edgeIndex": 7,
+      "edge": {
+        "gt": 16800,
+        "phase": "post",
+        "seq": 295,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 170
+      },
+      "validFrom": {
+        "gt": 17600,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 15
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 15
+      },
+      "ideal": {
+        "ack": true,
+        "result": 2,
+        "cursor": 3
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "result": 2,
+        "cursor": 3
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "result": 2,
+        "cursor": 3
+      },
+      "observed": {
+        "ack": true,
+        "result": 2,
+        "cursor": 3
+      },
+      "expected": {
+        "cursor": 3,
+        "result": 2,
+        "ack": true
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 2,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": true,
+        "pc": 3,
+        "acc": 2,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ]
+    },
+    {
+      "edgeIndex": 8,
+      "edge": {
+        "gt": 19200,
+        "phase": "post",
+        "seq": 370,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 191
+      },
+      "validFrom": {
+        "gt": 20000,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": false,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": false,
+        "result": 2,
+        "cursor": 3
+      },
+      "candidateOnReceived": {
+        "ack": false,
+        "result": 2,
+        "cursor": 3
+      },
+      "frozenOnReceived": {
+        "ack": false,
+        "result": 2,
+        "cursor": 3
+      },
+      "observed": {
+        "ack": false,
+        "result": 2,
+        "cursor": 3
+      },
+      "expected": {
+        "cursor": 3,
+        "result": 2,
+        "ack": false
+      },
+      "beforeEdge": {
+        "seen": true,
+        "pc": 3,
+        "acc": 2,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": false,
+        "pc": 3,
+        "acc": 2,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        371
+      ]
+    },
+    {
+      "edgeIndex": 9,
+      "edge": {
+        "gt": 21600,
+        "phase": "post",
+        "seq": 396,
+        "nativePhase": "action",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 212
+      },
+      "validFrom": {
+        "gt": 22400,
+        "phase": "post"
+      },
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "receivedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "addr": 2,
+        "dataIn": 0
+      },
+      "ideal": {
+        "ack": true,
+        "result": 13,
+        "cursor": 0
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 0
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "result": 13,
+        "cursor": 0
+      },
+      "observed": {
+        "ack": true,
+        "result": 13,
+        "cursor": 0
+      },
+      "expected": {
+        "cursor": 0,
+        "result": 13,
+        "ack": true
+      },
+      "beforeEdge": {
+        "seen": false,
+        "pc": 3,
+        "acc": 2,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "atValidFrom": {
+        "seen": true,
+        "pc": 0,
+        "acc": 13,
+        "words[0]": 0,
+        "words[1]": 0,
+        "words[2]": 13,
+        "words[3]": 0
+      },
+      "bulbEventSeq": [
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403
+      ]
+    }
+  ],
+  "final": {
+    "planCheckIndex": 30,
+    "stage": "timeline",
+    "gt": 24000,
+    "phase": "post",
+    "edgeIndex": 9,
+    "port": "result",
+    "expected": 13,
+    "ideal": 13,
+    "observed": 13,
+    "logicStatus": "match",
+    "nativeStatus": "PASS",
+    "paired": true,
+    "comparison": "same"
+  }
+}

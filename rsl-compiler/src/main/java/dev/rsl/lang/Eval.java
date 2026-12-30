@@ -2,6 +2,7 @@ package dev.rsl.lang;
 
 import dev.rsl.core.Aggregates;
 import dev.rsl.core.Pos;
+import dev.rsl.core.Semantics;
 import dev.rsl.core.TypeText;
 import dev.rsl.space.Region;
 import dev.rsl.lang.Ast.*;
@@ -125,6 +126,16 @@ public final class Eval {
     }
     public Eval projections(Projection reader) {
         return with(new Hooks(hooks.constructor,reader,hooks.regions,hooks.readonly,hooks.reads));
+    }
+    /** Check actual parameter values before folding, then expose the logic-only built-in in this scope. */
+    public Eval forLogic(Block block, Map<String,Object> arguments, Projection readWord) {
+        if (visible instanceof ModuleScope scope) scope.checkLogic(block,arguments);
+        if (visible.containsKey("readWord")) return this;
+        return projections((expr,vars) -> {
+            if (expr instanceof Call c && c.callee() instanceof Name n && n.name().equals("readWord")
+                    && !vars.containsKey(n.name())) return readWord.read(c,vars);
+            return hooks.projection==null ? null : hooks.projection.read(expr,vars);
+        });
     }
     public Eval regionDerived(RegionObserver observer) {
         return with(new Hooks(hooks.constructor,hooks.projection,observer,hooks.readonly,hooks.reads));
@@ -745,10 +756,8 @@ public final class Eval {
             if (actual == null && p.defaultValue()==null) throw new SyntaxError(site,"Missing argument "+decl.name()+"."+p.name());
             Object value = actual == null ? eval(p.defaultValue(),result) : actual.value;
             Span source=actual==null ? p.defaultValue().span() : actual.span;
-            try { value=p.type()==null ? defaultValue(value) : check(value,p.type(),result); }
-            catch (IllegalArgumentException | UnsupportedOperationException ex) {
-                throw new SyntaxError(source,decl.name()+"."+p.name()+" expected "+p.type()+": "+ex.getMessage());
-            }
+            value=checkedSlot(value,p.type(),result,actual==null?p.defaultValue():actual.expression,source,
+                    decl.name()+"."+p.name()+" expected "+p.type());
             if (result.putIfAbsent(p.name(),value)!=null) throw new SyntaxError(p.span(),"Duplicate parameter "+p.name());
             if (hooks.reads!=null && (decl.kind().equals("fn") || decl.kind().equals("record")))
                 hooks.reads.bind(result,p.name(),actual==null?p.defaultValue():actual.expression);
@@ -1081,10 +1090,33 @@ public final class Eval {
 
     public Object binding(Binding binding, Map<String,Object> vars) {
         Object value=eval(binding.value(),vars);
+        return checkedSlot(value,binding.type(),vars,binding.value(),binding.value().span(),binding.name());
+    }
+
+    /** A symbolic word width may only become known here. Locate the failing item without re-evaluating it. */
+    private Object checkedSlot(Object value,String type,Map<String,Object> vars,Expr expression,Span source,String label) {
+        String resolved=null;
         try {
-            return binding.type()==null ? defaultValue(value) : check(value,binding.type(),vars);
+            if (type==null) return defaultValue(value);
+            resolved=resolveType(type,vars);
+            return convert(value,resolved,false);
         } catch (IllegalArgumentException | UnsupportedOperationException e) {
-            throw new SyntaxError(binding.value().span(),binding.name()+": "+e.getMessage());
+            if (Semantics.isV4() && resolved!=null && base(resolved).equals("Array")
+                    && expression instanceof ArrayLiteral literal && value instanceof List<?> rows) {
+                var args=typeArgs(resolved);
+                if (args.size()==2 && Set.of("Bit","Bits").contains(base(args.getFirst()))) {
+                    if (!args.getLast().equals(String.valueOf(rows.size())))
+                        throw new SyntaxError(source,"WORD_LENGTH "+label+" 需要 "+resolved+"，实际 "+rows.size()+" 字");
+                    for (int i=0;i<rows.size();i++) {
+                        try { convert(rows.get(i),args.getFirst(),false); }
+                        catch (IllegalArgumentException invalid) {
+                            throw new SyntaxError(literal.items().get(i).span(),"WORD_INIT "+label+" 第 "+i+
+                                    " 号字需要 "+args.getFirst()+"，"+invalid.getMessage());
+                        }
+                    }
+                }
+            }
+            throw new SyntaxError(source,label+": "+e.getMessage());
         }
     }
 

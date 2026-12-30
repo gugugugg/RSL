@@ -1,0 +1,350 @@
+{
+  "parent": {
+    "status": "STATIC_OK",
+    "apiMs": 3429.6939,
+    "processMs": 4116.7587,
+    "peakBytes": 246128640,
+    "stageCalls": {
+      "alternatives": 2,
+      "archiveReadback": 1,
+      "check": 1,
+      "installCircuit": 2,
+      "layout": 1,
+      "lowerPhysical": 1,
+      "prepare": 2,
+      "publish": 1,
+      "recordCandidate": 1,
+      "route": 1,
+      "run": 1,
+      "write": 1
+    },
+    "stagesMs": {
+      "alternatives": 18.9772,
+      "archiveReadback": 72.4892,
+      "check": 22.2982,
+      "installCircuit": 48.0185,
+      "layout": 400.396,
+      "lowerPhysical": 60.5438,
+      "prepare": 28.4949,
+      "publish": 574.5916,
+      "recordCandidate": 1.7282,
+      "route": 103.8895,
+      "run": 1248.973,
+      "write": 200.3968
+    },
+    "blueprint": "work/audit31/reuse/program/project/out/candidates/candidate-1c80c7be-2e32-4ea2-9550-b68f06c50190/candidate.rsbp",
+    "candidateId": "candidate-1c80c7be-2e32-4ea2-9550-b68f06c50190",
+    "designId": "design-27b20ec4-b7a7-3972-a40c-b3ae123afabc",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0",
+    "revision": "rev-0bcc31fc-961f-3a53-8a04-433172c64933",
+    "archiveBytes": 62146,
+    "reopenMs": 46.8888,
+    "readyMs": 3488.4424,
+    "auditMs": 144.2242,
+    "cells": 1092,
+    "budget": {
+      "ITERATION": 1,
+      "WIDEN": 5,
+      "PREPARATION": 863,
+      "VERIFY": 1208,
+      "REGION": 2866,
+      "PHYSICAL": 1092,
+      "EXPANSION": 544,
+      "PLACEMENT": 8,
+      "CANDIDATE": 1
+    },
+    "materialization": {
+      "sectionsPerAxis": 2,
+      "slices": 8,
+      "peakActiveSlices": 1,
+      "peakActiveCells": 292,
+      "layoutReferences": 1092,
+      "reusedCells": 0,
+      "newCells": 1092,
+      "assembledCells": 1092
+    },
+    "routing": {
+      "searches": 4,
+      "expansions": 544,
+      "reusedSearches": 0,
+      "reusedExpansions": 0,
+      "indexedSlices": 0,
+      "sliceVisits": 0,
+      "prefixCellsExamined": 0,
+      "checkedCells": 1092,
+      "checkedReceivers": 4
+    },
+    "reused": [],
+    "rerouted": [
+      "westFeed.lines[0]",
+      "westFeed.lines[1]",
+      "eastFeed.lines[0]",
+      "eastFeed.lines[1]"
+    ],
+    "checkedReceivers": [
+      "west.pc[0]",
+      "west.pc[1]",
+      "east.pc[0]",
+      "east.pc[1]"
+    ],
+    "parentCandidateId": null,
+    "fallback": null
+  },
+  "incremental": {
+    "status": "STATIC_OK",
+    "apiMs": 3076.713,
+    "processMs": 3617.1969,
+    "peakBytes": 272773120,
+    "stageCalls": {
+      "alternatives": 2,
+      "archiveReadback": 1,
+      "check": 1,
+      "evaluate": 1,
+      "installCircuit": 2,
+      "layout": 1,
+      "lowerPhysical": 1,
+      "prepare": 2,
+      "priorRead": 1,
+      "publish": 1,
+      "recordCandidate": 1,
+      "route": 1,
+      "run": 1,
+      "write": 1
+    },
+    "stagesMs": {
+      "alternatives": 39.6778,
+      "archiveReadback": 53.308,
+      "check": 27.5917,
+      "evaluate": 74.171,
+      "installCircuit": 27.5792,
+      "layout": 449.6247,
+      "lowerPhysical": 139.0485,
+      "prepare": 21.4031,
+      "priorRead": 89.9585,
+      "publish": 685.0676,
+      "recordCandidate": 2.6858,
+      "route": 101.4326,
+      "run": 1049.1005,
+      "write": 214.3934
+    },
+    "blueprint": "work/audit31/reuse/program/project/out/candidates/candidate-82ae90c9-23b4-4083-a7ec-e780317a2738/candidate.rsbp",
+    "candidateId": "candidate-82ae90c9-23b4-4083-a7ec-e780317a2738",
+    "designId": "design-e1f796e2-be84-3ad5-85af-5a32b6e91653",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "specId": "spec-09208c1c-b40c-3009-983a-b4fc77e95dd1",
+    "revision": "rev-1b1b505d-adba-3437-a106-aad5db72b30f",
+    "archiveBytes": 85669,
+    "reopenMs": 47.9489,
+    "readyMs": 3139.1551,
+    "auditMs": 153.8603,
+    "cells": 2375,
+    "budget": {
+      "CANDIDATE": 1,
+      "PLACEMENT": 6,
+      "WIDEN": 3,
+      "ITERATION": 1,
+      "PHYSICAL": 1951,
+      "PREPARATION": 2146,
+      "REGION": 6715,
+      "VERIFY": 2491,
+      "EXPANSION": 272,
+      "RECOMPUTE": 44
+    },
+    "materialization": {
+      "sectionsPerAxis": 2,
+      "slices": 14,
+      "peakActiveSlices": 1,
+      "peakActiveCells": 336,
+      "layoutReferences": 2375,
+      "reusedCells": 424,
+      "newCells": 1951,
+      "assembledCells": 2375
+    },
+    "routing": {
+      "searches": 2,
+      "expansions": 272,
+      "reusedSearches": 2,
+      "reusedExpansions": 272,
+      "indexedSlices": 33,
+      "sliceVisits": 7,
+      "prefixCellsExamined": 746,
+      "checkedCells": 2375,
+      "checkedReceivers": 4
+    },
+    "reused": [
+      "eastFeed.lines[0]",
+      "eastFeed.lines[1]"
+    ],
+    "rerouted": [
+      "westFeed.lines[0]",
+      "westFeed.lines[1]"
+    ],
+    "checkedReceivers": [
+      "west.pc[0]",
+      "west.pc[1]",
+      "east.pc[0]",
+      "east.pc[1]"
+    ],
+    "parentCandidateId": "candidate-1c80c7be-2e32-4ea2-9550-b68f06c50190",
+    "fallback": null
+  },
+  "cold": {
+    "status": "STATIC_OK",
+    "apiMs": 2727.7354,
+    "processMs": 3277.9849,
+    "peakBytes": 277950464,
+    "stageCalls": {
+      "alternatives": 2,
+      "archiveReadback": 1,
+      "check": 1,
+      "installCircuit": 2,
+      "layout": 1,
+      "lowerPhysical": 1,
+      "prepare": 2,
+      "publish": 1,
+      "recordCandidate": 1,
+      "route": 1,
+      "run": 1,
+      "write": 1
+    },
+    "stagesMs": {
+      "alternatives": 48.0483,
+      "archiveReadback": 85.2977,
+      "check": 31.337,
+      "installCircuit": 31.6678,
+      "layout": 492.0723,
+      "lowerPhysical": 69.8097,
+      "prepare": 21.015,
+      "publish": 552.6205,
+      "recordCandidate": 1.6616,
+      "route": 94.2039,
+      "run": 1141.9362,
+      "write": 171.5343
+    },
+    "blueprint": "work/audit31/reuse/program/fresh/out/candidates/candidate-27deb965-47da-4177-89eb-66ba24b7461f/candidate.rsbp",
+    "candidateId": "candidate-27deb965-47da-4177-89eb-66ba24b7461f",
+    "designId": "design-e1f796e2-be84-3ad5-85af-5a32b6e91653",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "specId": "spec-09208c1c-b40c-3009-983a-b4fc77e95dd1",
+    "revision": "rev-1b1b505d-adba-3437-a106-aad5db72b30f",
+    "archiveBytes": 84487,
+    "reopenMs": 61.8763,
+    "readyMs": 2798.8065,
+    "auditMs": 177.3046,
+    "cells": 2375,
+    "budget": {
+      "PLACEMENT": 8,
+      "CANDIDATE": 1,
+      "ITERATION": 1,
+      "WIDEN": 5,
+      "PREPARATION": 2146,
+      "VERIFY": 2491,
+      "REGION": 6715,
+      "PHYSICAL": 2375,
+      "EXPANSION": 544
+    },
+    "materialization": {
+      "sectionsPerAxis": 2,
+      "slices": 14,
+      "peakActiveSlices": 1,
+      "peakActiveCells": 336,
+      "layoutReferences": 2375,
+      "reusedCells": 0,
+      "newCells": 2375,
+      "assembledCells": 2375
+    },
+    "routing": {
+      "searches": 4,
+      "expansions": 544,
+      "reusedSearches": 0,
+      "reusedExpansions": 0,
+      "indexedSlices": 0,
+      "sliceVisits": 0,
+      "prefixCellsExamined": 0,
+      "checkedCells": 2375,
+      "checkedReceivers": 4
+    },
+    "reused": [],
+    "rerouted": [
+      "westFeed.lines[0]",
+      "westFeed.lines[1]",
+      "eastFeed.lines[0]",
+      "eastFeed.lines[1]"
+    ],
+    "checkedReceivers": [
+      "west.pc[0]",
+      "west.pc[1]",
+      "east.pc[0]",
+      "east.pc[1]"
+    ],
+    "parentCandidateId": null,
+    "fallback": null
+  },
+  "parentUnchanged": true,
+  "checks": {
+    "parentId": true,
+    "sameRevision": true,
+    "sameDesign": true,
+    "sameProfile": true,
+    "sameSpec": true,
+    "ir/structure.json": true,
+    "ir/logic.json": true,
+    "ir/layout.json": true,
+    "ir/physical.json": true,
+    "compile.json": true,
+    "scenario.json": true,
+    "acceptance.json": true,
+    "searches": true,
+    "expansions": true,
+    "newCells": true,
+    "reusedCells": true,
+    "cold": true,
+    "parentUnchanged": true,
+    "sameRoutes": true,
+    "allDrivers": true,
+    "allRechecked": true,
+    "placementWork": true,
+    "logicContracts": true,
+    "logicTemplates": true,
+    "eastCells": true,
+    "oneWord": true,
+    "nonemptyLocalDelta": true,
+    "unaffectedLines": true,
+    "changedLines": true,
+    "stageReuse": true
+  },
+  "changedBlocks": 1828,
+  "causes": {
+    "westFeed.lines[0]": "changed component west",
+    "westFeed.lines[1]": "changed component west"
+  },
+  "before": {
+    "west": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "east": [
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "after": {
+    "west": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "east": [
+      3,
+      2,
+      1,
+      0
+    ]
+  }
+}

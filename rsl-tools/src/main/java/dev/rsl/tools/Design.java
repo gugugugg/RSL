@@ -95,6 +95,29 @@ final class Design {
         return Json.GSON.toJsonTree(value);
     }
 
+    /** Compile the logical contract and test stimulus without constructing or registering a candidate. */
+    static JsonObject preview(JsonObject args,WorkBudget budget) throws IOException {
+        require(args,"project");
+        String test=require(args,"test");
+        for(String key:args.keySet()) if (!Set.of("project","test","testParameters",ParameterSource.key("testParameters"),"revision","profileId",
+                "rootJobId","budget","jobsDir","background").contains(key))
+            throw new IllegalArgumentException("INVALID_SELECTOR logic_preview 不接受 "+key);
+        var project=project(args);
+        var sources=project.sources(null,test);
+        var profile=Compile.targetProfile(project);
+        String revision=Compile.revision(project,sources);
+        Compile.requireSelection(args,revision,profile.id());
+        var compiler=new RslCompiler(sources,profile,project.lock(),project.writePolicy(),project.editableParameters());
+        var plan=compiler.logicPlan(test,parameters(args.getAsJsonObject("testParameters")),budget,
+                ParameterSource.origins(args,"testParameters"));
+        var result=LogicPreview.evaluate(plan,budget);
+        Semantics.stamp(result);
+        result.addProperty("revision",revision);
+        result.addProperty("profileId",profile.id());
+        result.add("testParameters",plan.testParameters());
+        result.addProperty("viewVersion",1);
+        return result;
+    }
     static Compile.Product build(JsonObject a,WorkBudget budget) throws IOException {
         a=Acceptance.normalized(a,true);
         var p=project(a);

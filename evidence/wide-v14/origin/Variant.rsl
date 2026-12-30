@@ -1,0 +1,22 @@
+module bench.variant
+
+component Path(opposite: Bool = true, high: Bool = false) {
+    input x: Signal<Bool>
+    input y: Signal<Bool>
+    output z: Signal<Bool>
+    logic {
+        let center = opposite ? (x ^ y) : (x & y)
+        z = high ? !center : center
+    }
+}
+
+machine Harness {
+    place Path() as first at (-300,0,0) fixed
+    place Path() as rotated at (300,12,23) forward -X mirror X fixed
+    expose first.x as leftX
+    expose first.y as leftY
+    expose first.z as leftZ
+    expose rotated.x as rightX
+    expose rotated.y as rightY
+    expose rotated.z as rightZ
+}

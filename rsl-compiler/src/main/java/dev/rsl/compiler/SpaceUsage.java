@@ -60,7 +60,7 @@ final class SpaceUsage {
         }
         var bound=root.occupied.get(part);
         var run=root.running.getOrDefault(part,Region.EMPTY).union(bound);
-        return obj("initial",obj("materials",Region.of(materials),"air",Region.of(air),
+        return obj("initial",obj("materials",Occupancy.encode(materials),"air",Occupancy.encode(air),
                         "min",bound.min(),"max",bound.max(),"fixedBounds",Assembly.fixedBounds(root,part)),
                 "entities",entities,"transit",transit,"mechanical",mechanical,"clearance",clearance,
                 "runMin",run.min(),"runMax",run.max());

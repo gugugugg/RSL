@@ -1,0 +1,62 @@
+module bench.r16
+
+fn doubleInput() -> Array<Bits<16>, 256> {
+    // 连续两条 IN。LD r9 在 ST r9 之前，重启后能读出复位是否清空了旧数据。
+    return program([
+        53248, 53248, 14336, 6153, 16384,    // IN, IN, TAX, LD r9, TXA
+        8201, 55296, 24575, 0                // ST r9, OUT 0, ADDI -1, HALT
+    ])
+}
+
+fn inputTrace() -> List<Frame> {
+    return [
+        // 未按下、设备忙、设备就绪。第一次受理后仍在等待第二条 IN。
+        step(0, 0, waiting=true, commit=false),
+        step(0, 0, inputWord=13, busy=true, waiting=true, commit=false),
+        step(1, 13, inputWord=13, accept=true, waiting=true),
+        // 保持按下。更改数据也不能绕过释放条件。
+        step(1, 13, inputWord=13, waiting=true, commit=false),
+        step(1, 13, inputWord=99, waiting=true, commit=false),
+        step(1, 13, inputWord=13, waiting=true, commit=false),
+        step(1, 13, waiting=true, commit=false),
+        step(2, 13, inputWord=13, accept=true),
+        step(3, 13, x=13),
+        step(4, 0, x=13, read=9, data=0),
+        step(5, 13, x=13),
+        step(6, 13, x=13, write=9, data=13),
+        step(6, 13, x=13, busy=true, commit=false),
+        step(7, 13, x=13, out=0, lamp=13),
+        step(8, 12, true, 13, lamp=13),
+        step(8, 12, true, 13, lamp=13, halt=true),
+        // 停机后即使送入新字也保持原有现场。复位清除 A、C、X、PC、RAM 和灯。
+        step(8, 12, true, 13, lamp=13, inputWord=7, halt=true, commit=false),
+        step(8, 12, true, 13, lamp=13, halt=true, commit=false),
+        step(0, 0, reset=true, commit=false, waiting=true),
+        step(1, 3, inputWord=3, accept=true, waiting=true),
+        step(1, 3, waiting=true, commit=false),
+        step(2, 8, inputWord=8, accept=true),
+        step(3, 8, x=8),
+        step(4, 0, x=8, read=9, data=0),
+        step(5, 8, x=8),
+        step(6, 8, x=8, write=9, data=8),
+        step(7, 8, x=8, out=0, lamp=8),
+        step(8, 7, true, 8, lamp=8),
+        step(8, 7, true, 8, lamp=8, halt=true)
+    ]
+}
+
+fn wrapAround() -> Array<Bits<16>, 256> {
+    // IN, JZ 4, JMP 255, HALT, HALT。地址 255 的 NOP 将 PC 回绕到 0。
+    var words = program([53248, 40964, 39167, 0, 0])
+    words[255] = Bits<16>(57344)
+    return words
+}
+
+fn wrapTrace() -> List<Frame> {
+    return [
+        step(1, 1, inputWord=1, accept=true),
+        step(2, 1), step(255, 1), step(0, 1, waiting=true),
+        step(1, 0, inputWord=0, accept=true),
+        step(4, 0), step(4, 0, halt=true)
+    ]
+}

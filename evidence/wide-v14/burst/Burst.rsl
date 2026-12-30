@@ -1,0 +1,55 @@
+module bench.burst
+
+environment Court {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+component Register {
+    input clk: Clock
+    input d: Signal<Bool>
+    output q: Signal<Bool>
+    logic {
+        state old: Bool = false
+        timing on rising(clk) {
+            setup = 100gt
+            hold = 24gt
+            validAfter = 32gt
+            minPeriod = 160gt
+            minHigh = 5gt
+            minLow = 5gt
+        }
+        on rising(clk) {
+            old = d
+        }
+        q = old
+    }
+}
+
+testbench Sample(last: Bool = false, burst: Bool = true) for Register() in Court() {
+    setup {
+        drive dut.clk = false
+        drive dut.d = last
+        wait 160gt
+    }
+    timeline {
+        if burst {
+            for n in 0..<8 {
+                drive dut.d = !last
+                wait 4gt
+                drive dut.d = last
+                wait 4gt
+            }
+        } else { wait 64gt }
+        expect dut.d.value == last && !dut.q.value && !dut.clk.value
+        wait 96gt
+        drive dut.clk = true
+        wait 32gt
+        expect dut.q.value == last
+        wait 8gt
+        drive dut.clk = false
+        wait 120gt
+        expect dut.q.value == last
+    }
+}

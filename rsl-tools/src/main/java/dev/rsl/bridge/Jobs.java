@@ -139,15 +139,24 @@ public final class Jobs implements AutoCloseable {
         String id=reference(args);
         if (id==null) throw new IllegalArgumentException("jobId is required");
         boolean summary=op.equals("job_result") && args.has("view");
-        if (args.has("view") && (!summary || !new JsonPrimitive("summary").equals(args.get("view"))))
-            throw new IllegalArgumentException("INVALID_VIEW job_result 仅支持 summary");
+        if (args.has("includeRequirements")) {
+            if (!summary || !new JsonPrimitive("summary").equals(args.get("view")))
+                throw new IllegalArgumentException("INVALID_VIEW includeRequirements 仅用于 job_result 的 summary 视图");
+            var value=args.get("includeRequirements");
+            if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean())
+                throw new IllegalArgumentException("INVALID_SELECTOR includeRequirements 需要布尔值");
+        }
+        if (args.has("view") && (!summary || !(new JsonPrimitive("summary").equals(args.get("view")) ||
+                new JsonPrimitive("logic").equals(args.get("view")))))
+            throw new IllegalArgumentException("INVALID_VIEW job_result 仅支持 summary 或 logic");
         if (op.equals("job_result") && !summary &&
                 (args.has("attempt") || args.has("pageRef") || args.has("offset") || args.has("limit")))
-            throw new IllegalArgumentException("INVALID_VIEW 指定提交或分页需使用 job_result(view=summary)");
+            throw new IllegalArgumentException("INVALID_VIEW 指定提交或分页需使用 job_result 的 summary 或 logic 视图");
         try {
             JobLedger ledger=JobLedger.find(id,args);
             if (summary) {
                 JobSummary selected=ledger.read(e->e.select(args));
+                if ("logic".equals(args.get("view").getAsString())) return selected.logic(args);
                 return selected.read(args,summaries);
             }
             if (Set.of("job_pause","job_resume","job_cancel").contains(op))
@@ -322,6 +331,9 @@ public final class Jobs implements AutoCloseable {
                     output.addProperty("stopReason","deadline at "+budget.progress().action());
                 }
                 String verdict=output.has("status")?output.get("status").getAsString():"";
+                if ("logic_preview".equals(submitted.get("operation").getAsString()) &&
+                        Set.of("BUDGET_EXHAUSTED","CANCELLED","INTERRUPTED","ERROR").contains(verdict))
+                    output.addProperty("complete",false);
                 String state=Set.of("CANCELLED","INTERRUPTED").contains(verdict)?verdict:
                         error!=null || ("ERROR".equals(verdict) && !output.has("runId"))?"FAILED":"SUCCEEDED";
                 if ("CANCELLED".equals(state)) budget.cancel();

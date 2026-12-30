@@ -350,8 +350,15 @@ final class IrDiff {
     }
 
     static JsonObject compare(JsonObject before,JsonObject after) {
-        String stage=IrPipeline.check(before);
-        if(!stage.equals(IrPipeline.check(after)))throw new IllegalArgumentException("IR_COMPARE_STAGE 两份存档需在相同阶段");
+        return compare(before,after,null);
+    }
+
+    /** A streamed layout has already compared the typed placements. All changed cells
+     * of an owner invalidate the same layout and checks. Use one witness per owner
+     * rather than building a second full pair of dependency graphs for the cells. */
+    static JsonObject compare(JsonObject before,JsonObject after,Map<String,String> layoutChanges) {
+        String stage=IrPipeline.check(before,layoutChanges!=null);
+        if(!stage.equals(IrPipeline.check(after,layoutChanges!=null)))throw new IllegalArgumentException("IR_COMPARE_STAGE 两份存档需在相同阶段");
         var previous=new Graph(before);
         var next=new Graph(after);
         var names=new LinkedHashSet<String>(previous.values.keySet());
@@ -362,10 +369,21 @@ final class IrDiff {
         for(String name:names) {
             var a=previous.values.get(name);
             var b=next.values.get(name);
-            if(a!=null && b!=null && semantic(a).equals(semantic(b)))continue;
-            changed.add(obj("key",name,"change",a==null?"added":b==null?"removed":"modified","before",a,"after",b));
+            if(a!=null && b!=null && (a.equals(b) || semantic(a).equals(semantic(b))))continue;
+            if(layoutChanges==null)
+                changed.add(obj("key",name,"change",a==null?"added":b==null?"removed":"modified","before",a,"after",b));
             affected.add(name);
         }
+        if(layoutChanges!=null)layoutChanges.forEach((name,where)->{
+            for(var graph:List.of(previous,next)) {
+                var owner=graph.owner(name);
+                String key="layoutCell:"+owner+"/"+where;
+                affected.add(key);
+                graph.edge(key,"layout:"+owner);
+                graph.edge(key,"check:"+owner);
+                graph.edge(key,"physicalCell:"+owner+"/"+where);
+            }
+        });
         var work=new ArrayDeque<>(affected);
         while(!work.isEmpty()) {
             String key=work.removeFirst();
@@ -375,6 +393,7 @@ final class IrDiff {
                     work.addLast(target);
                 }
         }
+        if(layoutChanges!=null)return obj("invalidated",affected,"causes",causes);
         var drivers=new LinkedHashSet<String>();
         var instances=new LinkedHashSet<String>();
         for(var key:affected) {

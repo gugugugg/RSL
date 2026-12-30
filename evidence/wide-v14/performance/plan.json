@@ -1,0 +1,50 @@
+{
+  "format": "rsl.performance.first-value/1",
+  "revision": "rsl-1.0-draft.4",
+  "target": "26.4.1",
+  "transport": "MCP stdio via kit Python SDK",
+  "process": {
+    "jdk": 25, "toolVm": ["-Xmx6144m", "-XX:ActiveProcessorCount=6", "-XX:TieredStopAtLevel=1", "-XX:+UseParallelGC", "-XX:CompileThresholdScaling=0.16", "-XX:CICompilerCount=3"],
+    "engine": "direct offline, stock kit server JVM, fresh world and run ID per arm",
+    "env": {"RSL_DIRECT_ENGINE": "1", "RSL_ENGINE_TIER1": "1", "RSL_LOGIC_TRACE": "split"},
+    "workBudget": 1000000000, "pollSeconds": 0.1, "sampleSeconds": 0.25, "pageSize": 1
+  },
+  "arms": {
+    "A": "edit, inspect revision, full build, native run, sealed summary, verified comparison",
+    "P": "edit, inspect revision, logic preview and first mismatch, full build, native run, sealed summary, verified comparison"
+  },
+  "clock": {
+    "start": "immediately before writing the faulty source revision to a fresh project",
+    "first": "the client has decoded and selected the first wrong fact including trial, plan check, edge, stage, phase, gt, object, expected and actual",
+    "full": "the client has decoded the corresponding verified native comparison, after the entire scenario has run",
+    "startup": "measured separately from process launch through MCP initialization, also included in cold end-to-end time"
+  },
+  "workloads": [
+    {
+      "id": "word", "project": "bench.word", "entry": "WordStep", "file": "WordStep.rsl",
+      "remove": " & !seen", "test": "bench.word.Issue", "warmupGt": 1200, "durationGt": 24000,
+      "checkpoints": 31, "edges": 10,
+      "fact": {"trial": "default", "trialIndex": 0, "stage": "timeline", "phase": "post", "edgeIndex": 2, "planCheckIndex": 6, "gt": 5600, "object": "dut.cursor", "expected": 1, "actual": 2}
+    },
+    {
+      "id": "stamp", "project": "bench.stamp", "entry": "StampGate", "file": "StampGate.rsl",
+      "remove": " & !admitted", "test": "bench.stamp.HoldLabel", "warmupGt": 512, "durationGt": 5376,
+      "checkpoints": 14, "edges": 7,
+      "fact": {"trial": "default", "trialIndex": 0, "stage": "timeline", "phase": "post", "edgeIndex": 4, "planCheckIndex": 9, "gt": 3296, "object": "dut.seal", "expected": true, "actual": false}
+    }
+  ],
+  "order": {
+    "cold": [["A1","A2"],["A","P"],["A2","A1"],["P","A"]],
+    "warm": [["A2","A1"],["P","A"],["A1","A2"],["A","P"]]
+  },
+  "session": "Separate cold process per arm. Keep the last cold A process per workload for all eight warm arms. Separate project, candidate, jobs, trial and ledger per arm. A1 and A2 both follow A.",
+  "validPairsPerWorkloadAndTemperature": {"noise": 2, "comparison": 2},
+  "exclusions": [
+    "Preserve all failed, interrupted, unavailable and unexpected attempts. No substitutions or outlier removal.",
+    "Earlier input, edge or timing difference, unresolved prefix, wrong, unpaired or absent fact: incomparable.",
+    "Different revision, design, profile, spec, advance, input coverage, first failure or check outcomes: incomparable.",
+    "Missing process or budget evidence, unavailable full recheck, incomplete planned pairs or unexplained disturbance: pending."
+  ],
+  "statistics": "For each workload and temperature, B = nearest-rank p95(abs(A1-A2)), D = median(A-P), even median averages the middle two. First-value threshold D > B. Show complete-run costs separately.",
+  "legacy": "No v1.3 speed claim. Only tasks with the same supported revision, inputs, profile, native work, observations and returned facts are comparable across tool versions."
+}

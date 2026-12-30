@@ -1,0 +1,34 @@
+module bench.origin
+
+component Probe {
+    input tick: Clock
+    input request: Signal<Bool>
+    input waitFlag: Signal<Bool>
+    input addr: Signal<Bits<1>>
+    input dataIn: Signal<Bits<2>>
+    output result: Signal<Bits<2>>
+    logic {
+        state cells: Array<Bits<2>, 2> = [1, 2]
+        state pointer: Bits<2> = 0
+        const addresses: Array<Bits<1>, 2> = [0, 1]
+        let receive = request & !waitFlag
+        let duplicate = request & !waitFlag
+        let folded = request ^ request
+        timing on rising(tick) {
+            setup = 1000gt
+            hold = 200gt
+            validAfter = 300gt
+            minPeriod = 1500gt
+            minHigh = 50gt
+            minLow = 50gt
+        }
+        on rising(tick) {
+            pointer = receive ? readWord(cells, addr, 0) : pointer
+            for i in 0..<2 {
+                let selected = duplicate & (addr == addresses[i])
+                cells[i] = selected ? dataIn : cells[i]
+            }
+        }
+        result = pointer
+    }
+}

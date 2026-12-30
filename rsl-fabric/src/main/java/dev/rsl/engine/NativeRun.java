@@ -15,6 +15,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -50,7 +51,8 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         final List<JsonObject> supportFixtures=new ArrayList<>();
         final List<JsonObject> events=new ArrayList<>(),driveReadbacks=new ArrayList<>(),setupSpatial=new ArrayList<>(),
                 uncovered=new ArrayList<>(),evaluations=new ArrayList<>();
-        JsonObject history;
+        JsonObject history,logicObservation;
+        OutputLamps outputLamps;
         Object feedback,skipped;
         boolean complete;
     }
@@ -65,6 +67,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     private final Scenario scenario;
     private final Scenario.Trial plan;
     private final NativeWorlds worlds;
+    private final LogicWorld logicWorld;
     private final NativeContactEvidence media;
     private final NativeActors actors;
     private final SlotFixture slotFixture=new SlotFixture();
@@ -78,8 +81,11 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     private final TrialScript script;
     private JsonObject site;
     private TrialHistory history;
+    private LogicTrace logicTrace;
     private Observation trial;
+    private Map<String,Integer> scriptValues;
     private int driveOrder,actionSeq,boundary;
+    private int actionIndex=-1;
     private long origin,last;
     private String phase="tick";
     private boolean cleaning;
@@ -136,6 +142,9 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         legacy=script==null?new InputPolicy.Clock(candidate,scenario,plan):null;
         var requested=folder.resolve("history-request.json");
         checkpoint=Files.isRegularFile(requested) || Files.isRegularFile(out.resolve("history-request.json"));
+        logicWorld=scenario.conditions().has("logicWorld")?new LogicWorld(level,out,candidate,scenario):null;
+        if(logicWorld!=null && (debugger!=null || checkpoint || fixtureSwap!=null || teardown!=null))
+            throw new IOException("LOGIC_WORLD requires an unmodified trial");
         if(Files.isRegularFile(requested) && !Files.exists(out.resolve("history-request.json")))
             Files.copy(requested,out.resolve("history-request.json"));
         if(checkpoint) {
@@ -158,8 +167,17 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
             if(worlds.powerInputs.contains(target))powerDrivers.add(target);
         }
         List<NativeLayout.PowerFixture> fixtures;
+        boolean reopen=logicWorld!=null && logicWorld.reopen;
+        if(logicWorld!=null) {
+            logicTrace=LogicTrace.open(out,candidate,scenario);
+            if(logicTrace==null || !powerDrivers.isEmpty())
+                throw new IOException("LOGIC_WORLD requires a clocked root and binary drivers");
+        }
         try {
-            fixtures=worlds.install(powerDrivers);
+            if(reopen) {
+                logicWorld.attach(worlds);
+                fixtures=List.of();
+            } else fixtures=worlds.install(powerDrivers);
         } catch (NativeLayout.OccupiedSite occupied) {
             site.add("conditionStatus",site.get("status"));
             site.addProperty("status","FAIL");
@@ -168,11 +186,21 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
             Json.write(out.resolve("site.json"),site);
             throw occupied;
         }
-        for(var section:worlds.levels.values())section.recordInitialState(plan.id(),"installed");
-        timing.mark("installed");
+        String phase=reopen?"reopened":"installed";
+        for(var section:worlds.levels.values())section.recordInitialState(plan.id(),phase);
+        if(logicWorld==null && debugger==null && !checkpoint)logicTrace=LogicTrace.open(out,candidate,scenario);
+        if(logicTrace!=null)logicTrace.snapshot(worlds,phase);
+        if(logicWorld!=null)logicWorld.verifyStart(logicTrace,phase);
+        timing.mark(phase);
         portals=new NativePortals(candidate,worlds,plan.id());
         trial=new Observation();
         trial.id=plan.id();
+        trial.outputLamps=OutputLamps.open(worlds,candidate);
+        if(scenario.dependencies().has(LogicObservationPlan.KEY)) {
+            var contacts=new TreeSet<String>();
+            for(var layout:worlds.levels.values())contacts.addAll(layout.contacts.keySet());
+            trial.logicObservation=LogicObservationPlan.subscribe(scenario,trial.id,worlds.ports.keySet(),contacts,worlds.drivers);
+        }
         trial.chunks=chunks;
         trial.warmup=plan.warmup();
         trial.duration=plan.duration();
@@ -190,6 +218,9 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         timing.mark("setupStart");
     }
     private void startHistory() throws IOException {
+        for(var layout:worlds.levels.values())layout.finishInstallation();
+        if(logicTrace!=null)logicTrace.snapshot(worlds,"timelineStart");
+        if(logicWorld!=null)logicWorld.verifyStart(logicTrace,"timelineStart");
         timing.mark("timelineStart");
         // begin() emits initial stacks immediately. The preceding setup visit left
         // the event clock pointing at its next tick, outside the timeline.
@@ -207,6 +238,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     private void finishSetup(long now) {
         script.timeline();
         int warmup=trial.warmup=script.warmup();
+        if(trial.outputLamps!=null)trial.outputLamps.finishSetup(warmup);
         if(warmup>0)for(var section:worlds.levels.values())section.recordInitialState(trial.id,"timelineStart");
         trial.nativeT0=now;
         trial.setupSamples.replaceAll(s->new Sample(s.gt-warmup,s.phase,s.values,s.drivers,s.contacts));
@@ -229,6 +261,11 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     }
     @Override public TrialScript.Position perform(Action action) throws IOException {
         return perform(action,false);
+    }
+    @Override public TrialScript.Position perform(int index,Action action) throws IOException {
+        if(trial.logicObservation!=null)actionIndex=index;
+        try { return perform(action,false); }
+        finally { actionIndex=-1; }
     }
 
     private TrialScript.Position perform(Action action,boolean player) throws IOException {
@@ -353,6 +390,11 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                 if(script!=null)script.resolved(); else legacy.resolved();
                 trial.duration=gt;
                 active=null;
+                if(logicWorld!=null) {
+                    logicTrace.snapshot(worlds,"timelineEnd");
+                    logicWorld.finish(logicTrace,gt,trial.samples.getLast().drivers);
+                }
+                if(logicTrace!=null)logicTrace.close();
                 if(history!=null)trial.history=history.finish();
                 site=worlds.siteReport();
                 Json.write(out.resolve("site.json"),site);
@@ -383,6 +425,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
             return true;
         } catch(Exception failure) {
             active=null;
+            if(logicTrace!=null)try { logicTrace.close(); } catch(IOException ex) { failure.addSuppressed(ex); }
             try { Json.write(out.resolve("tick-usage.json"),usage(false)); }
             catch(IOException e) { failure.addSuppressed(e); }
             throw failure;
@@ -468,6 +511,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         if(driver!=null)row.addProperty("driver",driver);
         if(measured!=null)row.addProperty("contact",measured);
         if(request!=null)row.addProperty("requestSeq",request);
+        if(actionIndex>=0)row.addProperty("actionIndex",actionIndex);
         if(!missing && !effective && driver==power && power==0 && measured>0)
             backfeed(layout,blockPos(contact),p,measured,row);
         if(effective) {
@@ -482,7 +526,8 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         if(!layout.level.getBlockState(contact).is(Blocks.REDSTONE_WIRE))return;
         for(var direction:net.minecraft.core.Direction.values()) {
             var adjacent=contact.relative(direction);
-            if(adjacent.equals(driver) || !layout.owners.containsKey(adjacent))continue;
+            var part=layout.owner(adjacent);
+            if(adjacent.equals(driver) || part==null)continue;
             var state=layout.level.getBlockState(adjacent);
             if(!state.is(Blocks.REDSTONE_BLOCK) && !state.is(Blocks.REDSTONE_TORCH)
                     && !state.is(Blocks.REDSTONE_WALL_TORCH) && !state.is(Blocks.REPEATER)
@@ -490,7 +535,6 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                     && !state.is(Blocks.LEVER))continue;
             int emitted=layout.level.getSignal(adjacent,direction);
             if(emitted!=power)continue;
-            var part=layout.owners.get(adjacent);
             var world=pos(adjacent);
             var local=world.sub(Installation.of(candidate,scenario).offset(part));
             var declared=candidate.cell(part,local).orElse(null);
@@ -547,6 +591,11 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         }
         return values;
     }
+    // Each map is freshly read from the world. Only sealed, equal snapshots
+    // share storage; event snapshots are separate mutable maps.
+    private static Map<String,Integer> seal(Map<String,Integer> fresh,Map<String,Integer> previous) {
+        return fresh.equals(previous)?previous:Collections.unmodifiableMap(fresh);
+    }
     private Sample sample(int gt,String phase) throws IOException {
         worlds.readChunks(phase);
         if(!setup() && gt>=0)media.sample(gt,phase,trial.contactEvidence);
@@ -567,10 +616,19 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                 if(value!=null)drivers.put(key,value);
             });
         }
-        var sample=new Sample(gt,phase,values(),drivers,contacts());
-        (setup()?trial.setupSamples:trial.samples).add(sample);
-        if(script!=null)script.sample(gt,phase,sample.values);
-        else control.sample(gt,phase,sample.values);
+        var samples=setup()?trial.setupSamples:trial.samples;
+        var previous=samples.isEmpty()?null:samples.getLast();
+        var sample=new Sample(gt,phase,seal(values(),previous==null?null:previous.values),
+                seal(drivers,previous==null?null:previous.drivers),seal(contacts(),previous==null?null:previous.contacts));
+        samples.add(sample);
+        if(trial.outputLamps!=null)trial.outputLamps.sample(gt,phase,setup());
+        if(logicWorld!=null && !setup())logicWorld.sample(sample.values);
+        if(script!=null) {
+            // AssertionRead also calls Map.copyOf. Supply an immutable map it
+            // can retain directly while preserving declaration order in the file.
+            if(!sample.values.equals(scriptValues))scriptValues=Map.copyOf(sample.values);
+            script.sample(gt,phase,scriptValues);
+        } else control.sample(gt,phase,sample.values);
         if(debugger!=null && !setup())debugger.sample(trial.id,sample);
         return sample;
     }
@@ -579,17 +637,32 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                       Integer before,Integer after,JsonObject data,boolean player) {
         var layout=worlds.levels.get(world);
         int seq=trial.events.size()+1;
+        String dimension=layout==null?world.dimension().identifier().toString():layout.dimension;
+        String part=layout==null || point==null?null:layout.owner(point);
+        String blockId=block==null?null:BuiltInRegistries.BLOCK.getKey(block).toString();
+        int action=phase.equals("action")?actionSeq:0;
+        if(logicTrace!=null && block!=null && point!=null && port==null && data==null &&
+                !(block instanceof CopperBulbBlock) && !kind.equals("drive")) {
+            logicTrace.internal(seq-1,boundary,phase,stage(),kind,dimension,world.getGameTime(),
+                    action,pos(point),part,blockId,before,after);
+            return -1;
+        }
         var row=obj("seq",seq,"gt",boundary,"phase",phase,"stage",stage(),"kind",kind,
-                "dimension",world.dimension().identifier().toString(),"nativeTime",world.getGameTime(),
-                "actionSeq",phase.equals("action")?actionSeq:0);
+                "dimension",dimension,"nativeTime",world.getGameTime(),"actionSeq",action);
+        if(actionIndex>=0&&phase.equals("action"))row.addProperty("actionIndex",actionIndex);
         if(point!=null) {
             row.add("world",Json.GSON.toJsonTree(pos(point)));
-            if(layout!=null && layout.owners.containsKey(point))row.addProperty("part",layout.owners.get(point));
+            if(part!=null)row.addProperty("part",part);
         }
-        if(block!=null)row.addProperty("block",BuiltInRegistries.BLOCK.getKey(block).toString());
+        if(block!=null)row.addProperty("block",blockId);
         if(port!=null)row.addProperty("port",port);
         if(before!=null)row.addProperty("before",before);
         if(after!=null)row.addProperty("after",after);
+        if(trial.outputLamps!=null && block!=null && point!=null && before!=null && after!=null &&
+                (before==0)!=(after==0) && !kind.equals("drive")) {
+            var bits=trial.outputLamps.onEdge(world,point);
+            if(bits!=null)row.addProperty("outputLamps",bits);
+        }
         if(player)row.addProperty("player",port);
         if(data!=null) {
             row.add("data",data);
@@ -698,13 +771,14 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         var report=new LinkedHashMap<String,Object>();
         report.put("runId",System.getProperty("rsl.runId",out.getFileName().toString()));
         report.put("designId",candidate.designId());
+        if(logicTrace!=null)report.put("logicTrace",logicTrace);
         report.put("candidateId",candidate.candidateId());
         report.put("profileId",candidate.profileId());
         report.put("profileCheck",profileCheck);
         report.put("specId",scenario.specId());
         report.put("planId",scenario.planId());
-        if(Semantics.isV3(Semantics.revision(scenario.dependencies())))
-            report.put("semanticRevision",Semantics.V3);
+        String revision=Semantics.revision(scenario.dependencies());
+        if(Semantics.isV3(revision))report.put("semanticRevision",revision);
         if(receipt!=null)report.put("receipt",receipt);
         report.put("minecraft",level.getServer().getServerVersion());
         report.put("dimension",level.dimension().identifier().toString());
@@ -715,7 +789,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         report.put("ports",worlds.ports);
         if(!powerDrivers.isEmpty())report.put("powerDrivers",obj("block","minecraft:target","ports",powerDrivers));
         var layouts=worlds.levels.values();
-        report.put("cells",layouts.stream().flatMap(l->l.cells.stream()).toList());
+        report.put("cells",layouts.size()==1?layouts.iterator().next().cells:layouts.stream().flatMap(l->l.cells.stream()).toList());
         report.put("initialStateChanges",layouts.stream().flatMap(l->l.initialStateChanges.stream()).toList());
         report.put("initialContentsByTrial",List.of(layouts.stream().flatMap(l->l.installedContents.getFirst().stream()).toList()));
         var kept=layouts.stream().flatMap(l->l.contents.keepExisting.stream()).toList();
@@ -733,14 +807,16 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         report.put("portalLinks",portals.records);
         report.put("site",site);
         report.put("overlays",worlds.overlays);
-        if(Files.isRegularFile(out.resolve("world.json")))report.put("world",Json.read(out.resolve("world.json")));
+        if(logicWorld!=null)report.put("world",logicWorld.report());
+        else if(Files.isRegularFile(out.resolve("world.json")))report.put("world",Json.read(out.resolve("world.json")));
         report.put("trials",List.of(trial));
         var usage=usage(true);
         Json.write(out.resolve("tick-usage.json"),usage);
         usage.entrySet().forEach(e->report.put(e.getKey(),e.getValue()));
         report.put("eventCounts",Map.of(trial.id,trial.events.size()));
         try(var output=Files.newBufferedWriter(out.resolve("observations.json"))) {
-            Json.GSON.toJson(report,output);
+            if(logicTrace==null)Json.GSON.toJson(report,output);
+            else logicTrace.writeReport(output,report,script==null?0:trial.warmup);
             output.write('\n');
         }
     }

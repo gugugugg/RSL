@@ -1,0 +1,408 @@
+{
+  "edge": {
+    "runId": "run-1ba3abb1-c009-4116-8431-c6009ce7059b",
+    "candidateId": "candidate-b00b11a1-c69a-4e45-a7d4-d8d8d450ed9e",
+    "specId": "spec-a9fe0d2a-4311-3bca-9b45-c8b3b5ae3bac",
+    "status": "PASS",
+    "installed": 360,
+    "boundaries": 306,
+    "valueChecks": 28,
+    "lanes": {
+      "left[0]": {
+        "receiver": "leftOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            102,
+            106
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[1]": {
+        "receiver": "leftOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            85,
+            89
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[2]": {
+        "receiver": "leftOut[2]",
+        "status": "PASS",
+        "rising": [
+          [
+            51,
+            57
+          ],
+          [
+            102,
+            108
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 6,
+        "highPower": [
+          9
+        ]
+      },
+      "right[0]": {
+        "receiver": "rightOut[2]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[1]": {
+        "receiver": "rightOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            51,
+            55
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[2]": {
+        "receiver": "rightOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            85,
+            89
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      }
+    },
+    "advancedGt": 168,
+    "worstObservedGt": 6
+  },
+  "strict": {
+    "runId": "run-99ae2cfd-1fbd-40ba-a3e9-ab3cfafdae0d",
+    "candidateId": "candidate-239d50ca-4785-4cae-9091-81dfb7c712da",
+    "specId": "spec-568dedb9-ef22-3bd7-a7b0-0de9e21aaa5a",
+    "status": "FAIL",
+    "installed": 360,
+    "boundaries": 306,
+    "valueChecks": 28,
+    "lanes": {
+      "left[0]": {
+        "receiver": "leftOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            102,
+            106
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[1]": {
+        "receiver": "leftOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            85,
+            89
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[2]": {
+        "receiver": "leftOut[2]",
+        "status": "FAIL",
+        "rising": [
+          [
+            51,
+            57
+          ],
+          [
+            102,
+            108
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 6,
+        "highPower": [
+          9
+        ]
+      },
+      "right[0]": {
+        "receiver": "rightOut[2]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[1]": {
+        "receiver": "rightOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            51,
+            55
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[2]": {
+        "receiver": "rightOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            85,
+            89
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      }
+    },
+    "advancedGt": 168,
+    "worstObservedGt": 6
+  },
+  "quiet": {
+    "runId": "run-273bbb87-3bd8-45e8-91fd-89e532554402",
+    "candidateId": "candidate-abbdd798-0c68-4827-82cf-045440be2bc4",
+    "specId": "spec-cb04b63a-60bd-33bb-9f5d-3885b19cc955",
+    "status": "INCONCLUSIVE",
+    "installed": 360,
+    "boundaries": 306,
+    "valueChecks": 28,
+    "lanes": {
+      "left[0]": {
+        "receiver": "leftOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            102,
+            106
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[1]": {
+        "receiver": "leftOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            85,
+            89
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "left[2]": {
+        "receiver": "leftOut[2]",
+        "status": "INCONCLUSIVE",
+        "rising": [],
+        "transitions": 0,
+        "maxLatencyGt": null,
+        "highPower": []
+      },
+      "right[0]": {
+        "receiver": "rightOut[2]",
+        "status": "PASS",
+        "rising": [
+          [
+            34,
+            38
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[1]": {
+        "receiver": "rightOut[1]",
+        "status": "PASS",
+        "rising": [
+          [
+            51,
+            55
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 4,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      },
+      "right[2]": {
+        "receiver": "rightOut[0]",
+        "status": "PASS",
+        "rising": [
+          [
+            17,
+            21
+          ],
+          [
+            85,
+            89
+          ],
+          [
+            119,
+            123
+          ]
+        ],
+        "transitions": 6,
+        "maxLatencyGt": 4,
+        "highPower": [
+          9
+        ]
+      }
+    },
+    "advancedGt": 168,
+    "worstObservedGt": 4
+  }
+}

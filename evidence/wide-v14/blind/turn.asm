@@ -1,0 +1,9 @@
+IN
+IN
+ST r11
+SHR
+ADD r11
+OUT 3
+OUT 0
+OUT 0
+HALT

@@ -1,0 +1,356 @@
+{
+  "move": {
+    "pairs": 6,
+    "faster": 1,
+    "apiDeltaMs": {
+      "median": 34.80004999999994,
+      "minimum": -5.919900000000098,
+      "maximum": 150.13290000000006
+    },
+    "incremental": {
+      "apiMs": {
+        "median": 1799.25745,
+        "minimum": 1697.924,
+        "maximum": 1945.1112
+      },
+      "processMs": {
+        "median": 2114.27035,
+        "minimum": 2011.9327,
+        "maximum": 2296.2755
+      },
+      "peakBytes": {
+        "median": 296431616.0,
+        "minimum": 292970496,
+        "maximum": 301248512
+      },
+      "archiveBytes": {
+        "median": 41736.5,
+        "minimum": 41735,
+        "maximum": 41743
+      },
+      "reopenMs": {
+        "median": 14.877500000000001,
+        "minimum": 13.2405,
+        "maximum": 18.1583
+      },
+      "checkMs": {
+        "median": 68.21625,
+        "minimum": 65.9371,
+        "maximum": 76.4625
+      },
+      "stagesMs": {
+        "archiveReadback": {
+          "median": 18.900599999999997,
+          "minimum": 15.1176,
+          "maximum": 20.2295
+        },
+        "check": {
+          "median": 8.668399999999998,
+          "minimum": 8.0694,
+          "maximum": 9.1034
+        },
+        "evaluate": {
+          "median": 35.543099999999995,
+          "minimum": 32.3862,
+          "maximum": 36.2597
+        },
+        "layout": {
+          "median": 159.4699,
+          "minimum": 156.926,
+          "maximum": 176.1887
+        },
+        "physical": {
+          "median": 57.07115,
+          "minimum": 53.3645,
+          "maximum": 59.4568
+        },
+        "priorRead": {
+          "median": 35.6737,
+          "minimum": 33.1178,
+          "maximum": 38.5433
+        },
+        "publish": {
+          "median": 297.50784999999996,
+          "minimum": 232.1249,
+          "maximum": 326.8044
+        },
+        "recordCandidate": {
+          "median": 5.0119,
+          "minimum": 3.372,
+          "maximum": 7.6439
+        },
+        "route": {
+          "median": 54.50815,
+          "minimum": 53.3886,
+          "maximum": 58.674
+        },
+        "run": {
+          "median": 696.94955,
+          "minimum": 642.7479,
+          "maximum": 774.5467
+        },
+        "write": {
+          "median": 82.85055,
+          "minimum": 71.2572,
+          "maximum": 92.9673
+        }
+      }
+    },
+    "cold": {
+      "apiMs": {
+        "median": 1719.16085,
+        "minimum": 1673.3259,
+        "maximum": 1850.7189
+      },
+      "processMs": {
+        "median": 2040.30465,
+        "minimum": 2007.0824,
+        "maximum": 2205.6876
+      },
+      "peakBytes": {
+        "median": 282322944.0,
+        "minimum": 277975040,
+        "maximum": 286277632
+      },
+      "archiveBytes": {
+        "median": 39783.5,
+        "minimum": 39782,
+        "maximum": 39790
+      },
+      "reopenMs": {
+        "median": 17.1296,
+        "minimum": 15.7503,
+        "maximum": 19.7201
+      },
+      "checkMs": {
+        "median": 71.23445000000001,
+        "minimum": 65.5634,
+        "maximum": 91.4321
+      },
+      "stagesMs": {
+        "archiveReadback": {
+          "median": 37.123400000000004,
+          "minimum": 32.1954,
+          "maximum": 44.7661
+        },
+        "check": {
+          "median": 8.483,
+          "minimum": 7.5511,
+          "maximum": 10.0766
+        },
+        "layout": {
+          "median": 159.15480000000002,
+          "minimum": 151.944,
+          "maximum": 183.1305
+        },
+        "physical": {
+          "median": 28.903750000000002,
+          "minimum": 27.0062,
+          "maximum": 32.0357
+        },
+        "publish": {
+          "median": 350.85285,
+          "minimum": 267.7972,
+          "maximum": 359.2628
+        },
+        "recordCandidate": {
+          "median": 5.93915,
+          "minimum": 2.7146,
+          "maximum": 8.3543
+        },
+        "route": {
+          "median": 45.553749999999994,
+          "minimum": 43.7923,
+          "maximum": 58.5542
+        },
+        "run": {
+          "median": 646.2989,
+          "minimum": 588.1847,
+          "maximum": 738.3502
+        },
+        "write": {
+          "median": 79.36005,
+          "minimum": 75.8199,
+          "maximum": 86.1821
+        }
+      }
+    }
+  },
+  "scaled": {
+    "pairs": 6,
+    "faster": 6,
+    "apiDeltaMs": {
+      "median": -2383.2427499999994,
+      "minimum": -2540.3404,
+      "maximum": -1811.4698000000003
+    },
+    "incremental": {
+      "apiMs": {
+        "median": 2314.52655,
+        "minimum": 2203.3475,
+        "maximum": 2820.9013
+      },
+      "processMs": {
+        "median": 2682.42055,
+        "minimum": 2563.2743,
+        "maximum": 3249.0282
+      },
+      "peakBytes": {
+        "median": 338024448.0,
+        "minimum": 323534848,
+        "maximum": 345890816
+      },
+      "archiveBytes": {
+        "median": 80615.5,
+        "minimum": 80604,
+        "maximum": 80619
+      },
+      "reopenMs": {
+        "median": 25.89675,
+        "minimum": 17.1057,
+        "maximum": 28.8902
+      },
+      "checkMs": {
+        "median": 101.58115000000001,
+        "minimum": 94.4397,
+        "maximum": 128.8925
+      },
+      "stagesMs": {
+        "archiveReadback": {
+          "median": 27.5139,
+          "minimum": 25.9579,
+          "maximum": 39.3081
+        },
+        "check": {
+          "median": 26.1023,
+          "minimum": 23.8344,
+          "maximum": 29.2987
+        },
+        "evaluate": {
+          "median": 89.46690000000001,
+          "minimum": 59.9354,
+          "maximum": 108.0451
+        },
+        "layout": {
+          "median": 220.47879999999998,
+          "minimum": 214.753,
+          "maximum": 317.9304
+        },
+        "physical": {
+          "median": 150.8206,
+          "minimum": 137.8965,
+          "maximum": 162.3074
+        },
+        "priorRead": {
+          "median": 53.43745,
+          "minimum": 44.7762,
+          "maximum": 65.6456
+        },
+        "publish": {
+          "median": 487.96975,
+          "minimum": 409.0274,
+          "maximum": 748.7141
+        },
+        "recordCandidate": {
+          "median": 4.53905,
+          "minimum": 3.2036,
+          "maximum": 7.4309
+        },
+        "route": {
+          "median": 84.96385000000001,
+          "minimum": 83.702,
+          "maximum": 97.5066
+        },
+        "run": {
+          "median": 929.0907500000001,
+          "minimum": 885.5716,
+          "maximum": 1056.368
+        },
+        "write": {
+          "median": 137.61115,
+          "minimum": 132.1199,
+          "maximum": 165.874
+        }
+      }
+    },
+    "cold": {
+      "apiMs": {
+        "median": 4663.46025,
+        "minimum": 4545.866,
+        "maximum": 4798.0046
+      },
+      "processMs": {
+        "median": 5038.42215,
+        "minimum": 4915.775,
+        "maximum": 5172.1604
+      },
+      "peakBytes": {
+        "median": 394708992.0,
+        "minimum": 388403200,
+        "maximum": 425709568
+      },
+      "archiveBytes": {
+        "median": 78284.5,
+        "minimum": 78279,
+        "maximum": 78292
+      },
+      "reopenMs": {
+        "median": 23.46095,
+        "minimum": 21.1085,
+        "maximum": 27.2929
+      },
+      "checkMs": {
+        "median": 108.3888,
+        "minimum": 97.9146,
+        "maximum": 117.004
+      },
+      "stagesMs": {
+        "archiveReadback": {
+          "median": 44.9707,
+          "minimum": 42.6813,
+          "maximum": 48.0422
+        },
+        "check": {
+          "median": 33.1984,
+          "minimum": 28.424,
+          "maximum": 34.7277
+        },
+        "layout": {
+          "median": 2806.4515499999998,
+          "minimum": 2768.1302,
+          "maximum": 2880.2223
+        },
+        "physical": {
+          "median": 62.70935,
+          "minimum": 57.0502,
+          "maximum": 65.6514
+        },
+        "publish": {
+          "median": 494.31255,
+          "minimum": 386.4992,
+          "maximum": 583.7189
+        },
+        "recordCandidate": {
+          "median": 6.3223,
+          "minimum": 2.7716,
+          "maximum": 7.5283
+        },
+        "route": {
+          "median": 2687.2449500000002,
+          "minimum": 2652.9711,
+          "maximum": 2756.9667
+        },
+        "run": {
+          "median": 3392.5331,
+          "minimum": 3334.3201,
+          "maximum": 3495.5729
+        },
+        "write": {
+          "median": 128.3675,
+          "minimum": 100.6557,
+          "maximum": 144.0228
+        }
+      }
+    }
+  }
+}

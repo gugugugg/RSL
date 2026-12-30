@@ -10,6 +10,7 @@ public final class Semantics {
     public static final String FAMILY = "1.0";
     public static final String V2 = "rsl-1.0-draft.2";
     public static final String V3 = "rsl-1.0-draft.3";
+    public static final String V4 = "rsl-1.0-draft.4";
     /** Default for source-only clients which predate explicit project revisions. */
     public static final String REVISION = V2;
     public static final String COMPILER = "0.1.0";
@@ -19,7 +20,10 @@ public final class Semantics {
 
     public static String current() { return Objects.requireNonNullElse(ACTIVE.get(), V2); }
     public static boolean isV3() { return isV3(current()); }
-    public static boolean isV3(String revision) { return V3.equals(revision); }
+    /** Includes later revisions that retain the draft.3 behavior. Bindings still require exact equality. */
+    public static boolean isV3(String revision) { return V3.equals(revision) || isV4(revision); }
+    public static boolean isV4() { return isV4(current()); }
+    public static boolean isV4(String revision) { return V4.equals(revision); }
     public static boolean supported(String revision) { return V2.equals(revision) || isV3(revision); }
 
     /** Bind at the execution boundary, including inside workers. Close restores a nested caller. */
@@ -48,7 +52,7 @@ public final class Semantics {
         description.addProperty("language",FAMILY);
         description.addProperty("semanticRevision",current());
         description.addProperty("compiler",COMPILER);
-        description.addProperty("compilerBuild",BUILD);
+        description.addProperty("compilerBuild",isV4()?"v1.4-preview.1":BUILD);
     }
 
     public static String revision(JsonObject description) {

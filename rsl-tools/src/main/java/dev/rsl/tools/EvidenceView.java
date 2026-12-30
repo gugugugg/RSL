@@ -14,7 +14,7 @@ public final class EvidenceView {
     private static final List<String> ID=List.of("runId","candidateId","fixtureId","designId","specId","planId",
         "test","role","profileId","semanticRevision","groupRunId","member","rootJobId","specRevision");
     private static final Set<String> EXPLAIN=Set.of("project","report","role","candidateId","blueprint","view",
-            "problemRef","section","offset","limit","pageRef");
+            "problemRef","section","trial","planCheckIndex","offset","limit","pageRef");
     private static final Set<String> EVIDENCE=Set.of("project","report","view","evidenceRef","from","to","offset","limit","pageRef");
 
     private record Selection(Path root,Path dir,JsonObject report,String version,String binding) {
@@ -55,9 +55,46 @@ public final class EvidenceView {
             return result;
         }
         void check()throws IOException {
-            if(!version.equals(selection(root,dir,Json.read(dir.resolve("report.json"))).version))
+            var prior=lastReport;
+            var actual=readReport(dir.resolve("report.json"),prior!=null&&prior.data==report);
+            if(!version.equals(selection(root,dir,actual).version))
                 throw new IOException("STALE_REFERENCE 查询期间记录已变更");
         }
+    }
+
+    // Only the active comparison member is reused. Check every byte before reusing its parsed report.
+    private record PageReport(Path file,byte[] bytes,JsonObject data,String inputs,String binding) {
+        boolean unchanged()throws IOException {
+            if(Files.size(file)!=bytes.length)return false;
+            try(var input=Files.newInputStream(file)) {
+                var buffer=new byte[65536];
+                int offset=0;
+                for(int n;(n=input.read(buffer))!=-1;offset+=n)
+                    if(n>bytes.length-offset||!Arrays.equals(bytes,offset,offset+n,buffer,0,n))return false;
+                return offset==bytes.length;
+            }
+        }
+    }
+    private static volatile PageReport lastReport;
+    private static JsonObject readReport(Path file,boolean compare)throws IOException {
+        if(!compare)return Json.read(file);
+        var prior=lastReport;
+        if(prior!=null&&prior.file.equals(file)&&prior.unchanged())return prior.data;
+        var bytes=Files.readAllBytes(file);
+        try(var reader=new InputStreamReader(new ByteArrayInputStream(bytes),java.nio.charset.StandardCharsets.UTF_8.newDecoder())) {
+            var data=Json.GSON.fromJson(reader,JsonObject.class);
+            lastReport=new PageReport(file,bytes,data,null,null);
+            return data;
+        }
+    }
+    private static String binding(Path dir,JsonObject report)throws IOException {
+        var prior=lastReport;
+        if(prior==null||prior.data!=report)return RunIndex.binding(dir,report);
+        String inputs=RunIndex.inputStamp(dir,report);
+        if(inputs.equals(prior.inputs))return prior.binding;
+        String binding=RunIndex.binding(inputs,report);
+        lastReport=new PageReport(prior.file,prior.bytes,report,inputs,binding);
+        return binding;
     }
 
     private static int count(JsonElement v) {
@@ -72,7 +109,7 @@ public final class EvidenceView {
     }
     private static Selection selection(Path root,Path dir,JsonObject report)throws IOException {
         dir=dir.toRealPath();
-        String binding=RunIndex.binding(dir,report);
+        String binding=binding(dir,report);
         String version=RunIndex.id("member",root.toRealPath()+"\n"+dir+"\n"+str(report,"runId",""))+"~"+
                 RunIndex.id("v","evidence/1.3.4\n"+binding+"\n"+RunIndex.stamp(dir.resolve("report.json")));
         return new Selection(root,dir,report,version,binding);
@@ -138,7 +175,8 @@ public final class EvidenceView {
         var root=Acceptance.root(obj("project",require(args,"project")),null).toRealPath();
         var requested=require(args,"report");
         Path dir=runDir(args).toRealPath();
-        var report=reportAt(root,dir);
+        boolean compare=evidence?str(args,"evidenceRef","").startsWith("c."):"comparison".equals(str(args,"section",""));
+        var report=reportAt(root,dir,compare);
         if(requested.matches("[a-zA-Z0-9_-]+")&&!requested.equals(str(report,"runId",""))&&
                 !requested.equals(str(report,"groupRunId","")))throw new IOException("REFERENCE_MISMATCH "+requested);
         if(report.has("members")) {
@@ -156,7 +194,7 @@ public final class EvidenceView {
             Path child=dir.resolveSibling(id);
             if(!Files.isDirectory(child))child=runDir(obj("project",root.toString(),"report",id));
             dir=child.toRealPath();
-            var actual=reportAt(root,dir);
+            var actual=reportAt(root,dir,compare);
             for(String key:ID)if(row.has(key)&&!row.get(key).equals(actual.get(key)))
                 throw new IOException("GROUP_RUN_MISMATCH "+key);
             if(!Objects.equals(actual.get("groupRunId"),report.get("groupRunId"))||
@@ -182,9 +220,12 @@ public final class EvidenceView {
     }
 
     static JsonObject reportAt(Path root,Path dir)throws IOException {
+        return reportAt(root,dir,false);
+    }
+    private static JsonObject reportAt(Path root,Path dir,boolean compare)throws IOException {
         Path file=dir.resolve("report.json");
         if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS))throw new IOException("MISSING_REPORT "+file);
-        var report=Json.read(file);
+        var report=readReport(file,compare);
         Path project=dir;
         while(project!=null&&!Files.isRegularFile(project.resolve("rsl.toml")))project=project.getParent();
         if(project!=null&&!project.equals(root))
@@ -200,6 +241,8 @@ public final class EvidenceView {
     }
 
     private record Page(int offset,int limit,int end) {}
+    /** One directly recorded event or sample. Synthetic references never enter this list. */
+    record Fact(int trialIndex,String trial,String recordKind,JsonObject record) {}
     private static Page page(JsonObject args,JsonObject result,Selection s,String filter,int total) {
         int offset=integer(args,"offset",0),limit=integer(args,"limit",20);
         if(limit<=0||offset<0||offset>total)throw new IllegalArgumentException("INVALID_PAGE 请核对 offset 与 limit");
@@ -281,6 +324,11 @@ public final class EvidenceView {
             case "metrics" -> row.has("reportMetricIndex")?"report.json#/metrics/"+integer(row,"reportMetricIndex",ordinal):
                     str(row,"reportPosition",str(row,"basis","observations.json#/trials"));
             case "gaps" -> "observations.json#/trials/"+integer(row,"trialIndex",0)+"/history/gaps";
+            case "requirements" -> "report.json#/unverifiedRequirements/"+ordinal;
+            case "comparison" -> "subscription".equals(str(row,"kind",""))?
+                    "scenario.json#/dependencies/logicObservationPlan/subscriptions/"+str(row,"channel",""):
+                    "observations.json#/trials/"+integer(row,"trialIndex",0);
+            case "flow" -> "observations.json#/trials/"+integer(row,"trialIndex",0);
             default -> str(row,"basis","report.json#/environment");
         };
         row.add("preview",obj("source",path,"ranges",cuts));
@@ -312,7 +360,7 @@ public final class EvidenceView {
     }
 
     private static JsonObject unavailable(JsonObject args,Selection s,JsonObject result,String section,JsonArray missing) {
-        if(args.has("pageRef"))throw new IllegalArgumentException("STALE_REFERENCE 原件缺失 "+missing);
+        if(args.has("pageRef")&&!"requirements".equals(section))throw new IllegalArgumentException("STALE_REFERENCE 原件缺失 "+missing);
         result.addProperty("historicalOnly",true);
         result.add("historicalStatus",result.remove("verdict"));
         result.add("missing",missing);
@@ -329,6 +377,10 @@ public final class EvidenceView {
             var out=item.getAsJsonObject();
             if(out.has("_evidenceIndex"))
                 out.addProperty("evidenceRef",s.ref("e",out.remove("_evidenceIndex").getAsInt()));
+            if(out.has("_comparisonIndex"))
+                out.addProperty("evidenceRef",s.ref("c",out.remove("_comparisonIndex").getAsInt()));
+            if(out.has("_flowIndex"))
+                out.addProperty("evidenceRef",s.ref("f",out.remove("_flowIndex").getAsInt()));
             for(var entry:out.entrySet())render(entry.getValue(),s);
         }
     }
@@ -336,8 +388,10 @@ public final class EvidenceView {
     static JsonObject explain(JsonObject args)throws IOException {
         var s=select(args,false);
         String section=str(args,"section","problems");
-        if(!Set.of("problems","metrics","conditions","gaps").contains(section))
+        if(!Set.of("problems","metrics","conditions","gaps","requirements","comparison","flow").contains(section))
             throw new IllegalArgumentException("INVALID_SECTION "+section);
+        if((args.has("trial")||args.has("planCheckIndex"))&&!"flow".equals(section))
+            throw new IllegalArgumentException("SELECTOR_CONFLICT trial 和 planCheckIndex 只用于 flow");
         if(args.has("problemRef")&&!"problems".equals(section))
             throw new IllegalArgumentException("SELECTOR_CONFLICT problemRef 只用于 problems");
         var result=header(s,"explain");
@@ -348,22 +402,37 @@ public final class EvidenceView {
             if(!Files.isRegularFile(s.dir.resolve(file)))missing.add(file);
         if(!Files.isRegularFile(BlueprintIO.forEvidence(s.dir)))missing.add("candidate.rsbp");
         if(!Semantics.supported(str(s.report,"semanticRevision",null)))missing.add("semanticRevision");
-        if(!missing.isEmpty())return unavailable(args,s,result,section,missing);
-        RunIndex.Open opened;
-        try { opened=RunIndex.open(s.root,s.dir,s.report,s.binding); }
+        if("comparison".equals(section)||"flow".equals(section))return referencePage(args,s,result,section,missing);
+        RunIndex.Open opened=null;
+        if(missing.isEmpty())try { opened=RunIndex.open(s.root,s.dir,s.report,s.binding); }
         catch(IOException ex) {
             String message=Objects.toString(ex.getMessage(),"");
             if(!message.startsWith("HISTORICAL_ONLY")&&!message.startsWith("UNSUPPORTED_REQUIRED_EVENT")&&
                     !message.startsWith("MISSING_REQUIRED_EVENT"))throw ex;
             missing.add(message);
-            return unavailable(args,s,result,section,missing);
         }
-        result.addProperty("verified",true);
-        var sections=opened.data().sections();
         var counts=new JsonObject();
-        for(var e:sections.entrySet())counts.addProperty(e.getKey(),e.getValue().getAsJsonArray().size());
+        if(opened==null) {
+            unavailable(args,s,result,section,missing);
+            if(!"requirements".equals(section))return result;
+            for(String name:List.of("problems","metrics","conditions","gaps"))counts.add(name,JsonNull.INSTANCE);
+        } else {
+            result.addProperty("verified",true);
+            for(var e:opened.data().sections().entrySet())counts.addProperty(e.getKey(),e.getValue().getAsJsonArray().size());
+        }
         result.add("counts",counts);
-        var all=sections.getAsJsonArray(section);
+        String selection=section+"|"+selected+"|"+str(args,"role","")+"|"+str(args,"candidateId","")+"|"+
+                str(args,"blueprint","")+"|"+require(args,"report");
+        if(opened!=null)result.add("access",access(opened,0));
+        if("requirements".equals(section)) {
+            var range=page(args,result,s,"explain/v2|"+selection,RequirementReview.size(s.report));
+            var items=RequirementReview.explain(result,s.report,opened==null?null:opened.data().requirements(),range.offset,range.end);
+            for(int i=0;i<items.size();i++)preview(items.get(i).getAsJsonObject(),section,range.offset+i);
+            result.add(section,items);
+            s.check();
+            return result;
+        }
+        var all=opened.data().sections().getAsJsonArray(section);
         if(selected>=0) {
             var found=new JsonArray();
             for(var row:all)if(integer(row.getAsJsonObject(),"diagnosticIndex",-1)==selected)found.add(row);
@@ -376,8 +445,6 @@ public final class EvidenceView {
             case "conditions" -> "NO_RECORDED_CONDITIONS";
             default -> "NO_DIAGNOSTICS";
         });
-        String selection=section+"|"+selected+"|"+str(args,"role","")+"|"+str(args,"candidateId","")+"|"+
-                str(args,"blueprint","")+"|"+require(args,"report");
         var range=page(args,result,s,selection,all.size());
         var items=new JsonArray();
         for(int i=range.offset;i<range.end;i++) {
@@ -389,13 +456,92 @@ public final class EvidenceView {
             items.add(row);
         }
         result.add(section,items);
-        result.add("access",access(opened,0));
+        s.check();
+        return result;
+    }
+
+    private static JsonObject referencePage(JsonObject args,Selection s,JsonObject result,String section,JsonArray missing)throws IOException {
+        result.addProperty("viewVersion",2);
+        JsonObject summary=null;
+        JsonArray rows=null;
+        String trial=args.has("trial")?require(args,"trial"):null;
+        Integer planCheckIndex=args.has("planCheckIndex")?integer(args,"planCheckIndex",-1):null;
+        if(planCheckIndex!=null&&trial==null)throw new IllegalArgumentException("SELECTOR_CONFLICT planCheckIndex 需要 trial");
+        if(planCheckIndex!=null&&planCheckIndex<0)throw new IllegalArgumentException("UNKNOWN_CHECK "+planCheckIndex);
+        if(missing.isEmpty())try {
+            if("flow".equals(section)) {
+                var flow=FlowView.open(s.dir,s.report,s.binding);
+                summary=flow.summary(trial,planCheckIndex);
+                rows=flow.rows(trial,planCheckIndex);
+            } else {
+                var comparison=ComparisonView.open(s.dir,s.report,s.binding);
+                summary=comparison.summary();
+                rows=comparison.rows();
+            }
+        } catch(IOException ex) {
+            String message=Objects.toString(ex.getMessage(),"");
+            if(!message.startsWith("HISTORICAL_ONLY")&&!message.startsWith("UNSUPPORTED_REQUIRED_EVENT")&&
+                    !message.startsWith("MISSING_REQUIRED_EVENT"))throw ex;
+            missing.add(message);
+        }
+        if(rows==null) {
+            unavailable(args,s,result,section,missing);
+            result.add(section+"Summary",obj("status","UNAVAILABLE","missing",missing));
+            return result;
+        }
+        result.addProperty("verified",true);
+        result.add(section+"Summary",summary.deepCopy());
+        String filter="explain/v2|"+section+"|"+str(args,"role","")+"|"+str(args,"candidateId","")+"|"+
+                str(args,"blueprint","")+"|"+require(args,"report")+"|"+obj("trial",trial,"planCheckIndex",planCheckIndex);
+        var range=page(args,result,s,filter,rows.size());
+        var items=new JsonArray();
+        for(int i=range.offset;i<range.end;i++) {
+            var row=rows.get(i).getAsJsonObject().deepCopy();
+            preview(row,section,i);
+            items.add(row);
+        }
+        result.add(section,items);
+        render(result,s);
+        s.check();
+        return result;
+    }
+
+    private static JsonObject factPage(JsonObject args,Selection s,String type)throws IOException {
+        int index=s.parse(require(args,"evidenceRef"),type);
+        int from=integer(args,"from",Integer.MIN_VALUE),to=integer(args,"to",Integer.MAX_VALUE);
+        if(from>to)throw new IllegalArgumentException("INVALID_WINDOW 起点晚于终点");
+        var facts="f".equals(type)?FlowView.open(s.dir,s.report,s.binding).facts():
+                ComparisonView.open(s.dir,s.report,s.binding).facts();
+        if(index>=facts.size())throw new IllegalArgumentException("REFERENCE_MISMATCH 证据引用无效");
+        var fact=facts.get(index);
+        var raw=fact.record();
+        var result=header(s,"evidence");
+        result.addProperty("verified",true);
+        result.add("evidenceRef",args.get("evidenceRef"));
+        result.addProperty("trialIndex",fact.trialIndex());
+        result.addProperty("trial",fact.trial());
+        result.addProperty("recordKind",fact.recordKind());
+        result.addProperty("sourceCount",1);
+        result.addProperty("coverage","REFERENCED_RECORD");
+        result.addProperty("order",raw.has("seq")?"NATIVE_SEQUENCE":raw.has("gt")&&raw.has("phase")?
+                "ORIGINAL_BOUNDARIES":"RECORDED_POSITION");
+        if(args.has("from"))result.addProperty("from",from);
+        if(args.has("to"))result.addProperty("to",to);
+        boolean match=(!args.has("from")&&!args.has("to"))||
+                raw.has("gt")&&integer(raw,"throughGt",raw.get("gt").getAsInt())>=from&&raw.get("gt").getAsInt()<=to;
+        if(!match)result.addProperty("emptyReason",raw.has("gt")?"EMPTY_FILTER":"NO_TIME_COORDINATE");
+        var range=page(args,result,s,type+"|"+index+"|"+from+"|"+to,match?1:0);
+        var records=new JsonArray();
+        if(range.offset<range.end)records.add(raw.deepCopy());
+        result.add("records",records);
         s.check();
         return result;
     }
 
     static JsonObject evidence(JsonObject args)throws IOException {
         var s=select(args,true);
+        if(require(args,"evidenceRef").startsWith("c."))return factPage(args,s,"c");
+        if(require(args,"evidenceRef").startsWith("f."))return factPage(args,s,"f");
         int selected=s.parse(require(args,"evidenceRef"),"e");
         if(!Files.isRegularFile(s.dir.resolve("observations.json")))throw new IOException("STALE_REFERENCE 原始观测不可用");
         int from=integer(args,"from",Integer.MIN_VALUE),to=integer(args,"to",Integer.MAX_VALUE);

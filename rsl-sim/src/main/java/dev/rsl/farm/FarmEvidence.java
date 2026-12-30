@@ -47,8 +47,8 @@ final class FarmEvidence {
             q.remove("batches");
             q.add("batch",plan.get("batch"));
         }
-        var request=obj("semanticRevision",Semantics.V3,"gt",end,"queries",List.of(q));
-        copy(request,history,"observed","capabilities","trial");
+        var request=obj("gt",end,"queries",List.of(q));
+        copy(request,history,"semanticRevision","observed","capabilities","trial");
         for(String key:List.of("events","samples","facts","gaps")) {
             if(!history.has(key))continue;
             var included=new JsonArray();
@@ -96,7 +96,7 @@ final class FarmEvidence {
         var env=scenario.conditions();
         String name=str(trial,"id","");
         row.addProperty("source","VERIFIED_NATIVE");
-        row.addProperty("semanticRevision",Semantics.V3);
+        row.addProperty("semanticRevision",Semantics.revision(scenario.dependencies()));
         row.addProperty("executionPlanId",scenario.planId());
         copy(row,raw,"designId");
         if(raw.has("profileCheck"))row.add("runtimeProfileId",raw.getAsJsonObject("profileCheck").get("running"));

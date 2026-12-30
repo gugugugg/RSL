@@ -1,0 +1,133 @@
+{
+  "scope": "pre-installation RSBP v2",
+  "sameNonSlotBlocksAndStates": true,
+  "sameRoutingTimingAndPins": true,
+  "common": {
+    "compilerBuild": "v1.4-preview.1",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "source": "src/R16.rsl",
+    "sourceRevision": "unit-9622d627-e548-384b-a0a4-d069562d7e41",
+    "origin": [
+      367,
+      88,
+      6
+    ],
+    "ports": 135,
+    "fixedRomCells": 99024,
+    "nonSlotCells": 1405780,
+    "checkedSlots": 4096,
+    "contractAddresses": 256,
+    "romPins": 24,
+    "clockDelayGt": 128,
+    "clockSkewGt": 0,
+    "warmupGt": 1870,
+    "timingGt": {
+      "setup": 2000,
+      "hold": 1000,
+      "validAfter": 2000,
+      "minPeriod": 6000,
+      "minHigh": 1000,
+      "minLow": 1000
+    },
+    "estimatedRequiredGt": {
+      "setup": 1868,
+      "minPeriod": 1868,
+      "validAfter": 550,
+      "minLow": 5,
+      "hold": 138,
+      "minHigh": 5
+    }
+  },
+  "grid": {
+    "timingModelMatches": {
+      "ACCEPTANCE": true,
+      "PUBLIC": true,
+      "IMPLEMENTATION": true
+    },
+    "gridConductors": 615831,
+    "gates": 5917,
+    "gateInputs": 11105,
+    "outputs": 115,
+    "feedback": 348,
+    "weakestHigh": 1,
+    "romConductors": 19713,
+    "romWeakestHigh": 5,
+    "pcArrivalGt": [
+      272,
+      284,
+      268,
+      220,
+      268,
+      206,
+      284,
+      210
+    ],
+    "accessGt": 84,
+    "estimatedDataReadyGt": 368
+  },
+  "fullROM": {
+    "paths": 32768,
+    "lowMaxGt": 72,
+    "highMaxGt": 76,
+    "budgetGt": 84,
+    "marginGt": 8
+  },
+  "cases": {
+    "sample": {
+      "candidateId": "candidate-545b00be-7bfb-4205-8260-059c6b8af00d",
+      "designId": "design-747896e4-b382-3e43-8382-856ee72b7a9a",
+      "cells": 1405797,
+      "ones": 17,
+      "zeroes": 4079,
+      "supportContacts": 701772,
+      "changedFromSample": 0
+    },
+    "handshake": {
+      "candidateId": "candidate-1df4b178-8f19-44a8-b75a-fcbebd1db566",
+      "designId": "design-cbc7a601-fe56-3cb3-8400-5532b67f17c4",
+      "cells": 1405815,
+      "ones": 35,
+      "zeroes": 4061,
+      "supportContacts": 701790,
+      "changedFromSample": 38
+    },
+    "fib": {
+      "candidateId": "candidate-69b64c73-a36c-4f54-8f91-64f219b03542",
+      "designId": "design-c5c8fd14-037d-32b3-b3e8-e7518c3309eb",
+      "cells": 1405861,
+      "ones": 81,
+      "zeroes": 4015,
+      "supportContacts": 701836,
+      "changedFromSample": 84
+    },
+    "blind": {
+      "candidateId": "candidate-093adfa6-bcce-432e-9465-7299586f8872",
+      "designId": "design-16ceb2ca-7b9a-3885-b007-a1585c53962c",
+      "cells": 1405811,
+      "ones": 31,
+      "zeroes": 4065,
+      "supportContacts": 701786,
+      "changedFromSample": 36,
+      "parent": "fib",
+      "added": 16,
+      "removed": 66,
+      "changedFromParent": 82,
+      "cellsReused": 0
+    },
+    "incremental": {
+      "candidateId": "candidate-b1cd49ac-afe1-4b2b-8653-a9e32359c981",
+      "designId": "design-c5c8fd14-037d-32b3-b3e8-e7518c3309eb",
+      "cells": 1405861,
+      "ones": 81,
+      "zeroes": 4015,
+      "supportContacts": 701836,
+      "changedFromSample": 84,
+      "parent": "handshake",
+      "added": 66,
+      "removed": 20,
+      "changedFromParent": 86,
+      "cellsReused": 0
+    }
+  },
+  "identicalFibCells": 1405861
+}

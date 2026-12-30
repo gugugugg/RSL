@@ -101,7 +101,7 @@ final class NativeWorlds {
             var ids=new LinkedHashSet<String>();
             for(var p:group.getValue())ids.add(p.id());
             var section=new Blueprint(bp.candidateId(),bp.designId(),bp.profileId(),bp.name(),group.getValue(),
-                    bp.cells().stream().filter(c->ids.contains(c.part())).toList(),
+                    groups.size()==1?bp.cells():bp.cells().stream().filter(c->ids.contains(c.part())).toList(),
                     bp.ports().stream().filter(c->ids.contains(c.part())).toList(),
                     bp.entities().stream().filter(c->ids.contains(c.get("part").getAsString())).toList(),
                     bp.blockEntities().stream().filter(c->ids.contains(c.get("part").getAsString())).toList(),bp.metadata());

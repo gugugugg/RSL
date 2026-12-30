@@ -1,0 +1,149 @@
+module workshop.iron
+
+// 水流把掉落物送出熔岩区，三只漏斗汇入下方木桶。
+structure Foundry {
+    self[8, 0, 10] = block(mc.barrel, facing = "down")
+    self[7, 1, 10] = block(mc.hopper, facing = "east")
+    self[9, 1, 10] = block(mc.hopper, facing = "west")
+    self[8, 1, 10] = block(mc.hopper, facing = "down")
+    self[7..=9, 1, 7..=9] = mc.stone
+    self[6, 2..=6, 6..=10] = mc.glass
+    self[10, 2..=6, 6..=10] = mc.glass
+    self[7..=9, 2..=6, 6] = mc.glass
+    self[7..=9, 3..=6, 10] = mc.glass
+    self[7..=9, 2, 11] = mc.glass
+    self[7..=9, 2, 7] = mc.water
+    self[7..=9, 3, 7..=9] = block(mc.warped_fence_gate, open = true)
+    self[7..=9, 4, 7..=9] = mc.lava
+}
+
+// 先让傀儡从干井降到村民感知范围外，再用下层纵向水道送入熔岩。
+structure Chute {
+    self[6, 7..=10, 2..=13] = mc.glass
+    self[10, 7..=10, 2..=13] = mc.glass
+    self[7..=9, 7..=10, 1] = mc.glass
+    self[7..=9, 7..=10, 14] = mc.glass
+    self[6, 11..=22, 2] = mc.polished_deepslate
+    self[10, 11..=22, 2] = mc.polished_deepslate
+    self[6, 11..=22, 13] = mc.polished_deepslate
+    self[10, 11..=22, 13] = mc.polished_deepslate
+    self[6, 22, 3..=12] = mc.polished_deepslate
+    self[10, 22, 3..=12] = mc.polished_deepslate
+    self[7..=9, 7, 2..=6] = mc.stone
+    self[7..=9, 7, 10..=13] = mc.stone
+    self[7..=9, 8, 2] = mc.water
+    self[7..=9, 8, 13] = mc.water
+    self[7..=9, 8, 7] = block(mc.warped_fence_gate, open = true)
+    self[7..=9, 8, 9] = block(mc.warped_fence_gate, open = true)
+}
+
+structure Deck {
+    // 南北边缘的玻璃条阻止贴墙生成。东西两侧各留三列石质生成面。
+    self[3, 23..=25, 1..=14] = mc.glass
+    self[13, 23..=25, 1..=14] = mc.glass
+    self[4..=12, 23..=25, 1] = mc.glass
+    self[4..=12, 23..=25, 14] = mc.glass
+    self[4..=6, 23, 3..=12] = mc.stone
+    self[10..=12, 23, 3..=12] = mc.stone
+    self[4..=6, 23, 2] = mc.glass
+    self[10..=12, 23, 2] = mc.glass
+    self[4..=6, 23, 13] = mc.glass
+    self[10..=12, 23, 13] = mc.glass
+    self[4, 24, 2..=13] = mc.water
+    self[12, 24, 2..=13] = mc.water
+    self[7, 24, 2..=13] = block(mc.warped_fence_gate, open = true)
+    self[9, 24, 2..=13] = block(mc.warped_fence_gate, open = true)
+}
+
+structure Bunkhouse {
+    self[7..=9, 28, 7..=9] = mc.glass
+    self[7..=9, 29, 7] = block(mc.red_bed, part = "head", facing = "north")
+    self[7..=9, 29, 8] = block(mc.red_bed, part = "foot", facing = "north")
+    self[7..=9, 29, 9] = mc.glass
+    self[6, 29..=31, 6..=10] = mc.glass
+    self[10, 29..=31, 6..=10] = mc.glass
+    self[7..=9, 29..=31, 6] = mc.glass
+    self[7, 29..=31, 11..=12] = mc.glass
+    self[9, 29..=31, 11..=12] = mc.glass
+    self[7..=9, 32, 7..=10] = mc.glass
+    self[7..=9, 29, 10] = mc.glass
+    self[7..=9, 30, 10] = block(mc.stone_slab, type = "bottom")
+    self[8, 29..=30, 11] = mc.glass
+    self[8, 29, 12] = mc.glass
+    self[8, 32, 12] = mc.stone
+    self[8, 29..=31, 13] = mc.glass
+    entity west = spawn(mc.villager, at = Point(7.5, 30.0, 9.5))
+    entity middle = spawn(mc.villager, at = Point(8.5, 30.0, 9.5))
+    entity east = spawn(mc.villager, at = Point(9.5, 30.0, 9.5))
+    entity guard = spawn(mc.zombie, at = Point(8.5, 30.0, 12.5), PersistenceRequired = true)
+}
+
+// 日光强度为 1 时合上玻璃挡板。屋顶拉杆可常闭挡板，单独停机。
+component Screen {
+    self[8, 32, 11] = mc.glass
+    input bearing: Mechanical at self[8, 32, 11] face +Y
+}
+
+component Motor {
+    self[8, 33, 11] = block(mc.sticky_piston, facing = "down")
+    output arm: Mechanical at self[8, 33, 11] face -Y
+    self[8, 34, 11] = mc.stone
+    self[8, 35, 11] = block(mc.lever, face = "floor", facing = "north", powered = false)
+    self[8..=10, 33, 12..=13] = mc.glass
+    self[8..=9, 34, 13] = mc.daylight_detector
+    self[8, 34, 12] = block(mc.comparator, facing = "south", mode = "subtract")
+    self[9, 34, 12] = block(mc.repeater, facing = "east")
+    self[10, 34, 13] = mc.redstone_wire
+    self[10, 34, 12] = mc.redstone_wire
+}
+
+component Shutter {
+    place Motor() as motor at (0, 0, 0) fixed
+    place Screen() as screen at (0, 0, 0) fixed
+    connect motor.arm -> screen.bearing auto
+}
+
+component Cell {
+    place Foundry() as furnace at (0, 0, 0)
+    place Chute() as shaft at (0, 0, 0)
+    place Deck() as deck at (0, 0, 0)
+    place Bunkhouse() as beds at (0, 0, 0)
+    place Shutter() as clock at (0, 0, 0)
+}
+
+machine Ironworks(columns: PositiveInt = 8, rows: PositiveInt = 8, pitch: PositiveInt = 32) {
+    let cells = array(columns * rows, Cell())
+    generate {
+        for i in 0..<(columns * rows) {
+            place cells[i] at ((i % columns) * pitch, 0, (i div columns) * pitch)
+        }
+    }
+}
+
+environment Yard {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(1024, 128, 1024)
+    difficulty = "normal"
+    time = 0
+    daylightCycle = true
+    naturalSpawning = true
+    weather = "clear"
+    weatherCycle = false
+    randomTickSpeed = 3
+}
+
+testbench FirstDelivery for Ironworks(columns = 1, rows = 1) in Yard() {
+    timeline {
+        expect quantity(dut[8, 0, 10], mc.iron_ingot) == 0
+        wait 6000gt
+        report stateAt(dut[8, 34, 13], "power")
+        report quantity(dut[8, 0, 10], mc.iron_ingot)
+        wait 9000gt
+        report stateAt(dut[8, 34, 13], "power")
+        report quantity(dut[8, 0, 10], mc.iron_ingot)
+        wait 9000gt
+        report quantity(dut[8, 0, 10], mc.iron_ingot)
+        expect quantity(dut[8, 0, 10], mc.iron_ingot) > 0
+    }
+}

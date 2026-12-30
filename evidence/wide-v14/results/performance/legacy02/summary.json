@@ -1,0 +1,228 @@
+{
+  "workload": "legacy",
+  "armsRecorded": 16,
+  "interrupted": [],
+  "groups": [
+    {
+      "temperature": "cold",
+      "valid": {
+        "noise": 2,
+        "comparison": 2
+      },
+      "pairs": [
+        {
+          "pair": "cold-1",
+          "kind": "noise",
+          "delta": {
+            "readyMs": -2409.9259999999995,
+            "totalMs": -2402.3379999999997,
+            "compileMs": -362.21759999999995,
+            "sessionMs": -2324.0662999999986
+          }
+        },
+        {
+          "pair": "cold-2",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": 453.3094999999994,
+            "totalMs": 454.84029999999984,
+            "compileMs": 107.68259999999987,
+            "sessionMs": 463.8373999999985
+          }
+        },
+        {
+          "pair": "cold-3",
+          "kind": "noise",
+          "delta": {
+            "readyMs": -96.26380000000063,
+            "totalMs": -96.34369999999944,
+            "compileMs": 16.94510000000014,
+            "sessionMs": -99.13110000000052
+          }
+        },
+        {
+          "pair": "cold-4",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": 667.7937000000002,
+            "totalMs": 665.9297999999999,
+            "compileMs": -66.15060000000017,
+            "sessionMs": 687.6121000000003
+          }
+        }
+      ],
+      "invalid": [],
+      "slowest": {
+        "readyMs": {
+          "value": 15439.8946,
+          "id": "cold-1-2"
+        },
+        "totalMs": {
+          "value": 15449.0839,
+          "id": "cold-1-2"
+        },
+        "compileMs": {
+          "value": 1303.3199,
+          "id": "cold-1-2"
+        },
+        "sessionMs": {
+          "value": 15591.231099999999,
+          "id": "cold-1-2"
+        },
+        "processTreePeakRss": {
+          "value": 1847627776,
+          "id": "cold-4-1"
+        },
+        "combinedPeakRss": {
+          "value": 1879494656,
+          "id": "cold-4-1"
+        },
+        "requestBytes": {
+          "value": 36387,
+          "id": "cold-1-2"
+        },
+        "responseBytes": {
+          "value": 486871,
+          "id": "cold-1-2"
+        },
+        "observationBytes": {
+          "value": 30670,
+          "id": "cold-4-2"
+        },
+        "retainedBytes": {
+          "value": 26364366,
+          "id": "cold-4-1"
+        }
+      },
+      "decision": "D_GE_NEG_B",
+      "readyMs": {
+        "B": 2409.9259999999995,
+        "D": 560.5515999999998
+      },
+      "totalMs": {
+        "B": 2402.3379999999997,
+        "D": 560.3850499999999
+      },
+      "compileMs": {
+        "B": 362.21759999999995,
+        "D": 20.76599999999985
+      },
+      "sessionMs": {
+        "B": 2324.0662999999986,
+        "D": 575.7247499999994
+      }
+    },
+    {
+      "temperature": "warm",
+      "valid": {
+        "noise": 2,
+        "comparison": 2
+      },
+      "pairs": [
+        {
+          "pair": "warm-1",
+          "kind": "noise",
+          "delta": {
+            "readyMs": -1221.3307999999997,
+            "totalMs": -1226.9301999999989,
+            "compileMs": 67.55169999999998,
+            "sessionMs": -975.2518999999993
+          }
+        },
+        {
+          "pair": "warm-2",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": 1853.3544000000002,
+            "totalMs": 1851.0084000000006,
+            "compileMs": 196.68239999999997,
+            "sessionMs": 1858.9791999999998
+          }
+        },
+        {
+          "pair": "warm-3",
+          "kind": "noise",
+          "delta": {
+            "readyMs": 18.242699999998877,
+            "totalMs": 21.194000000001324,
+            "compileMs": 116.48140000000001,
+            "sessionMs": -0.8654999999980646
+          }
+        },
+        {
+          "pair": "warm-4",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": 1948.070600000001,
+            "totalMs": 1946.1394,
+            "compileMs": 288.48799999999994,
+            "sessionMs": 2164.023800000001
+          }
+        }
+      ],
+      "invalid": [],
+      "slowest": {
+        "readyMs": {
+          "value": 13588.56,
+          "id": "warm-1-1"
+        },
+        "totalMs": {
+          "value": 13602.0083,
+          "id": "warm-1-1"
+        },
+        "compileMs": {
+          "value": 576.2187,
+          "id": "warm-3-1"
+        },
+        "sessionMs": {
+          "value": 14986.100199999999,
+          "id": "warm-3-2"
+        },
+        "processTreePeakRss": {
+          "value": 1866760192,
+          "id": "warm-4-1"
+        },
+        "combinedPeakRss": {
+          "value": 1900638208,
+          "id": "warm-4-1"
+        },
+        "requestBytes": {
+          "value": 33889,
+          "id": "warm-3-2"
+        },
+        "responseBytes": {
+          "value": 462037,
+          "id": "warm-3-2"
+        },
+        "observationBytes": {
+          "value": 30670,
+          "id": "warm-4-2"
+        },
+        "retainedBytes": {
+          "value": 34921456,
+          "id": "warm-3-2"
+        }
+      },
+      "decision": "D_GE_NEG_B",
+      "readyMs": {
+        "B": 1221.3307999999997,
+        "D": 1900.7125000000005
+      },
+      "totalMs": {
+        "B": 1226.9301999999989,
+        "D": 1898.5739000000003
+      },
+      "compileMs": {
+        "B": 116.48140000000001,
+        "D": 242.58519999999996
+      },
+      "sessionMs": {
+        "B": 975.2518999999993,
+        "D": 2011.5015000000003
+      }
+    }
+  ],
+  "sampledVolumeFreeDropBytes": 495976448,
+  "retainedBytes": 494449421,
+  "disturbances": {}
+}

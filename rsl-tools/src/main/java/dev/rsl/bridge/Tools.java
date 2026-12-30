@@ -35,7 +35,7 @@ final class Tools {
             properties.add(f.name,f.schema);
             if (f.required) required.add(f.name);
         }
-        if (List.of("design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview","history_restore","design_ir","spec_freeze","sim_run",
+        if (List.of("logic_preview","design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview","history_restore","design_ir","spec_freeze","sim_run",
                 "sim_batch","sim_branch","design_repair","design_route_repair","design_impl_repair").contains(name)) {
             properties.add("rootJobId",text("rootJobId","Continue the existing root task with its remaining limits").schema);
             properties.add("budget",data("budget","Initial shared limits, immutable on continuation").schema);
@@ -45,7 +45,7 @@ final class Tools {
             properties.add("checkpoints",items("checkpoints","integer","Requested pre-action snapshot boundaries").schema);
             properties.add("trial",text("trial","Capture checkpoints only for this trial").schema);
         }
-        if (List.of("design_check","design_compile","design_optimize").contains(name)) {
+        if (List.of("logic_preview","design_check","design_compile","design_optimize").contains(name)) {
             properties.add("revision",text("revision","Expected source revision").schema);
             properties.add("profileId",text("profileId","Expected target profile identity").schema);
         }
@@ -67,11 +67,13 @@ final class Tools {
             properties.add("candidateId",text("candidateId","Expected server candidate ID. With no local blueprint, supply the server name when planning.").schema);
         }
         if (name.equals("job_result") || name.equals("design_diagnose"))
-            properties.getAsJsonObject("view").add("enum",obj("v",List.of(name.equals("job_result")?"summary":"explain")).get("v"));
+            properties.getAsJsonObject("view").add("enum",obj("v",name.equals("job_result")?List.of("summary","logic"):List.of("explain")).get("v"));
+        if(name.equals("design_diff"))properties.getAsJsonObject("view").add("enum",obj("v",List.of("impact")).get("v"));
+        if(name.equals("source_locate"))properties.getAsJsonObject("view").add("enum",obj("v",List.of("logic")).get("v"));
         if(name.equals("trace_read"))properties.getAsJsonObject("view").add("enum",
                 obj("v",List.of("summary","waveform","events","stats","scene","instances","breakpoints","evidence")).get("v"));
         if(name.equals("design_diagnose"))properties.getAsJsonObject("section").add("enum",
-                obj("v",List.of("problems","metrics","conditions","gaps")).get("v"));
+                obj("v",List.of("problems","metrics","conditions","gaps","requirements","comparison","flow")).get("v"));
         JsonObject schema = obj("type","object","properties",properties,"required",required,"additionalProperties",false);
         var alternatives=new JsonArray();
         for (var pair:List.of(List.of("blueprint","candidateId"),List.of("placementId","deploymentId"))) {
@@ -151,6 +153,8 @@ final class Tools {
                 items("names*","string","Component names to compare"));
         tool("profile_compare","Compare two target catalogs against the supplied physical candidate and scenario.",true,
                 blueprint,spec,project,text("profile*","Target catalog path"),text("compiledProfile","Catalog used to compile this candidate"));
+        tool("logic_preview","Evaluate deterministic testbench values on the logical model before layout. Returns a job, never a native verdict.",false,
+                text("project*","Local RSL project directory"),text("test*","Qualified testbench name"),testParameters);
         tool("design_check","Check RSL source and return diagnostics with source locations.",false,
                 project,text("source","Local .rsl source path"),entry,test,parameters,testParameters,
                 new Field("ast","boolean","Include the syntax tree with original source positions"));
@@ -177,7 +181,9 @@ final class Tools {
         tool("blueprint_read","Read a manifest, one independent section, or the full blueprint.",true,blueprint,section,
                 text("part","Partition name"),new Field("full","boolean","Expand the complete blueprint"));
         tool("design_diff","Compare blueprints including inventory, intent and provenance.",true,
-                project,text("parent*","First blueprint"),text("child*","Second blueprint"),section,text("part","Partition name"));
+                project,text("parent*","First blueprint"),text("child*","Second blueprint"),section,text("part","Partition name"),
+                text("view","impact for physical changes, build receipts and affected tests"),spec,
+                text("role","Inspect this role of the frozen specification"),pageRef,pageStart,pageSize);
         tool("reuse_check","Assess static, physical and evidence reuse separately.",true,blueprint,project,spec,
                 text("parent","Other blueprint"),text("parentSpec","Other specification"),text("profile","Target catalog"),
                 text("compiledProfile","Original catalog"),report,text("runId","Run reference"),
@@ -231,7 +237,9 @@ final class Tools {
                 new Field("cursor",false,obj("oneOf",List.of(obj("type","object"),obj("type","string")))),
                 text("view","summary, waveform, events, stats, scene, instances, breakpoints or evidence"),
                 text("evidenceRef","Observed samples or events from a member explanation"),pageRef,text("phase","pre, action, tick or post"),out,new Field("min",false,position.schema),new Field("max",false,position.schema));
-        tool("source_locate","Trace a blueprint cell or port back to instance and source locations.",true,
+        tool("source_locate","Trace a cell or port to source, or a logical symbol to the archived implementation.",true,
+                text("view","logic for bidirectional symbol lookup"),text("symbol","Declaration name in the specified instance"),
+                text("symbolRef","Candidate-bound declaration reference"),number("word","Array row"),number("bit","Bit index"),pageRef,
                 blueprint,instance,position,port,part,network,text("state","Block state field"),number("entity","Entity index"),
                 number("slot","Inventory slot"),report,text("trial","Trial identifier"),event,number("from","First tick"),number("to","Last tick"),
                 number("offset","Start index"),number("limit","Page size"));
@@ -259,7 +267,9 @@ final class Tools {
         tool("design_diagnose","Read a verified failure, its upstream source and the relevant trace window.",true,
                 workspace,evidence,selected,targetRole,text("view","explain for observed values and evidence references"),
                 text("problemRef","Select one problem from job_result or an explanation"),
-                text("section","problems, metrics, conditions or gaps"),pageRef,pageStart,pageSize);
+                text("section","problems, metrics, conditions, gaps, requirements, comparison or flow"),
+                text("trial","Trial identifier for a flow check"),number("planCheckIndex","Zero-based flow check index in the plan"),
+                pageRef,pageStart,pageSize);
         tool("design_repair_preview","Preview a permitted single-site correction against the selected report. Does not save a candidate.",false,
                 workspace,evidence,selected,targetRole,principal,authorization);
         tool("design_repair","Reproduce a failure, apply a permitted single-site change and rerun the original acceptance group. Returns a job.",false,
@@ -306,8 +316,9 @@ final class Tools {
         tool("job_pause","Request a cooperative pause at the next safe search boundary.",false,job);
         tool("job_resume","Continue a paused job with its existing budget.",false,job);
         tool("job_cancel","Request cancellation while preserving completed results.",false,job);
-        tool("job_result","Read the full result or a compact summary of one simulation submission.",true,job,
-                text("view","summary"),number("attempt","One-based submission number, latest if omitted"),pageRef,pageStart,pageSize);
+        tool("job_result","Read the full job result, one native summary or logical checkpoints.",true,job,
+                new Field("includeRequirements","boolean","Include pending requirements for view=summary"),
+                text("view","summary or logic"),number("attempt","One-based submission. Required with pageRef for summary and logic. Omit on the first page to select the latest."),pageRef,pageStart,pageSize);
     }
 
     static boolean known(String name) { return TOOLS.containsKey(name); }

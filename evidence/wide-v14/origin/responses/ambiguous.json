@@ -1,0 +1,102 @@
+{
+  "request": {
+    "project": "work\\origin\\integrated\\fixture",
+    "candidateId": "candidate-f901427a-539a-46ef-9da0-471f58acb371",
+    "partId": "main",
+    "view": "logic",
+    "limit": 4,
+    "instance": "",
+    "symbol": "selected"
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-f901427a-539a-46ef-9da0-471f58acb371",
+    "designId": "design-a216a767-bc15-3733-a648-961aa07f0fbd",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "AMBIGUOUS",
+    "pageRef": "page-deeb1380-19ac-35ec-b313-f48e247cf690",
+    "instance": "",
+    "reason": "同名声明请用 symbolRef 唯一选择",
+    "total": 2,
+    "offset": 0,
+    "limit": 4,
+    "returned": 2,
+    "next": null,
+    "items": [
+      {
+        "candidateId": "candidate-f901427a-539a-46ef-9da0-471f58acb371",
+        "partId": "main",
+        "instance": "",
+        "symbol": "selected",
+        "symbolRef": "symbol-e48a0bc3-4d8b-3030-ad23-aa841e77b2f9",
+        "kind": "let",
+        "type": "Bool",
+        "source": {
+          "file": "src/Probe.rsl",
+          "start": 874,
+          "end": 923,
+          "line": 28,
+          "column": 17,
+          "endLine": 28,
+          "endColumn": 66
+        },
+        "indices": [
+          {
+            "variable": "i",
+            "ordinal": 0,
+            "value": "0"
+          }
+        ],
+        "definition": "bench.origin.Probe",
+        "definitionSource": {
+          "file": "src/Probe.rsl",
+          "start": 23,
+          "end": 1042,
+          "line": 3,
+          "column": 1,
+          "endLine": 34,
+          "endColumn": 2
+        }
+      },
+      {
+        "candidateId": "candidate-f901427a-539a-46ef-9da0-471f58acb371",
+        "partId": "main",
+        "instance": "",
+        "symbol": "selected",
+        "symbolRef": "symbol-2492e6c5-0ba8-3d17-8445-0a1170cbd891",
+        "kind": "let",
+        "type": "Bool",
+        "source": {
+          "file": "src/Probe.rsl",
+          "start": 874,
+          "end": 923,
+          "line": 28,
+          "column": 17,
+          "endLine": 28,
+          "endColumn": 66
+        },
+        "indices": [
+          {
+            "variable": "i",
+            "ordinal": 1,
+            "value": "1"
+          }
+        ],
+        "definition": "bench.origin.Probe",
+        "definitionSource": {
+          "file": "src/Probe.rsl",
+          "start": 23,
+          "end": 1042,
+          "line": 3,
+          "column": 1,
+          "endLine": 34,
+          "endColumn": 2
+        }
+      }
+    ]
+  }
+}

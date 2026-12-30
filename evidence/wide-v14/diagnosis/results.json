@@ -1,0 +1,1470 @@
+{
+  "transport": "MCP",
+  "kit": "rsl-tools/build/install/rsl",
+  "overlay": false,
+  "checks": {
+    "workshop.iron.FirstDelivery": {
+      "runId": "run-0c66dd96-90b1-42d5-b71e-c9615d146e66",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 13,
+        "conditions": 15,
+        "gaps": 0,
+        "requirements": 4
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "PENDING_SET_BLOCKS_PASS",
+      "total": 4,
+      "replayedRequirements": {
+        "count": 4,
+        "matchesOriginal": true,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 2,
+        "returned": 2,
+        "otherCheckCount": 2,
+        "status": "RECORDED",
+        "items": [
+          {
+            "reportCheckIndex": 0,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 0,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 0,
+              "basis": "scenario.json#/trials/0/checks/0/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": 8,
+                  "y": 0,
+                  "z": 10
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 1,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 24000,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 6,
+              "basis": "scenario.json#/trials/0/checks/6/expression",
+              "op": ">",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": 8,
+                  "y": 0,
+                  "z": 10
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-166d7073-f3ac-3394-991c-eb5ec75c8944",
+          "entityName": "cells[0].beds.west",
+          "review": "MATCH",
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 1,
+          "id": "requirement-31763636-b514-3ffe-8287-f437c165dc21",
+          "entityName": "cells[0].beds.middle",
+          "review": "MATCH",
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 2,
+          "id": "requirement-25f41495-6907-3f0a-a4c2-eb9109e029de",
+          "entityName": "cells[0].beds.east",
+          "review": "MATCH",
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 3,
+          "id": "requirement-34284982-796b-337b-b775-6f834bbc4fbb",
+          "entityName": "cells[0].beds.guard",
+          "review": "MATCH",
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        }
+      ],
+      "sourceArchive": "U2-超高速刷铁机/evidence/FirstDelivery.zip",
+      "sourceLines": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "entityTypes": [
+        "minecraft:villager",
+        "minecraft:villager",
+        "minecraft:villager",
+        "minecraft:zombie"
+      ]
+    },
+    "u1.orders.OneForm": {
+      "runId": "run-61f87aa5-7757-494c-a19e-2cf6612b5d3e",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 13,
+        "gaps": 2,
+        "requirements": 1
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "BLOCKS_PASS",
+      "total": 1,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": true,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 15,
+        "returned": 15,
+        "otherCheckCount": 0,
+        "status": "RECORDED",
+        "items": [
+          {
+            "reportCheckIndex": 0,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 24,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 0,
+              "basis": "scenario.json#/trials/0/checks/0/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": -31,
+                  "y": 23,
+                  "z": 2
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "7"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 1,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 1,
+              "basis": "scenario.json#/trials/0/checks/1/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": -31,
+                  "y": 23,
+                  "z": 2
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 2,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 2,
+              "basis": "scenario.json#/trials/0/checks/2/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": -1,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "3"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 3,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 3,
+              "basis": "scenario.json#/trials/0/checks/3/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 7,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 4,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 4,
+              "basis": "scenario.json#/trials/0/checks/4/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 15,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 5,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 5,
+              "basis": "scenario.json#/trials/0/checks/5/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 55,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 6,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 6,
+              "basis": "scenario.json#/trials/0/checks/6/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 16,
+                  "y": 4,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 7,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 7,
+              "basis": "scenario.json#/trials/0/checks/7/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": -16,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "3"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 8,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 8,
+              "basis": "scenario.json#/trials/0/checks/8/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:snowball",
+                "part": "main",
+                "pos": {
+                  "x": -16,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 9,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 2325,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 9,
+              "basis": "scenario.json#/trials/0/checks/9/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_sword",
+                "part": "main",
+                "pos": {
+                  "x": -13,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 10,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 3626,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 10,
+              "basis": "scenario.json#/trials/0/checks/10/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 15,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 11,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 3626,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 11,
+              "basis": "scenario.json#/trials/0/checks/11/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 16,
+                  "y": 4,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 12,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 3626,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 12,
+              "basis": "scenario.json#/trials/0/checks/12/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": -16,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "4"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 13,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 3626,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 13,
+              "basis": "scenario.json#/trials/0/checks/13/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": 16,
+                  "y": 4,
+                  "z": -1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 14,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 3626,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 14,
+              "basis": "scenario.json#/trials/0/checks/14/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": -7,
+                  "y": -1,
+                  "z": 14
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "0"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-0bd0e3a1-fd22-3232-b6bf-a3a913093287",
+          "entityName": "clerk.worker",
+          "review": "MATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ],
+      "sourceArchive": "U1-全物品智能仓储/evidence/rsl-OrderCourt.zip",
+      "sourceLines": [
+        9
+      ],
+      "entityTypes": [
+        "minecraft:copper_golem"
+      ]
+    },
+    "u1.depot.QuickOrder": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 1
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "BLOCKS_PASS",
+      "total": 1,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": true,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED",
+        "items": [
+          {
+            "reportCheckIndex": 0,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 0,
+              "basis": "scenario.json#/trials/0/checks/0/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": -1,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "3"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 1,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 1,
+              "basis": "scenario.json#/trials/0/checks/1/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 7,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 2,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 2,
+              "basis": "scenario.json#/trials/0/checks/2/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 15,
+                  "y": 3,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "3"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 3,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 3,
+              "basis": "scenario.json#/trials/0/checks/3/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:paper",
+                "part": "main",
+                "pos": {
+                  "x": 16,
+                  "y": 4,
+                  "z": 1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 4,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 4,
+              "basis": "scenario.json#/trials/0/checks/4/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": 0,
+                  "y": 4,
+                  "z": -1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "5"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 5,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 5,
+              "basis": "scenario.json#/trials/0/checks/5/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:snowball",
+                "part": "main",
+                "pos": {
+                  "x": 8,
+                  "y": 4,
+                  "z": -1
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 6,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 6,
+              "basis": "scenario.json#/trials/0/checks/6/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": -16,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "6"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 7,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 7,
+              "basis": "scenario.json#/trials/0/checks/7/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:snowball",
+                "part": "main",
+                "pos": {
+                  "x": -16,
+                  "y": -1,
+                  "z": 4
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "2"
+                }
+              }
+            }
+          },
+          {
+            "reportCheckIndex": 8,
+            "trial": "default",
+            "status": "PASS",
+            "evaluatedGt": 1540,
+            "frozenCheck": {
+              "trialIndex": 0,
+              "planCheckIndex": 8,
+              "basis": "scenario.json#/trials/0/checks/8/expression",
+              "op": "==",
+              "left": {
+                "op": "quantity",
+                "item": "minecraft:iron_ingot",
+                "part": "main",
+                "pos": {
+                  "x": 44,
+                  "y": 6,
+                  "z": 0
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": {
+                  "type": "IntLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "MATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ],
+      "sourceArchive": "U1-全物品智能仓储/evidence/rsl-Courtyard.zip",
+      "sourceLines": [
+        9
+      ],
+      "entityTypes": [
+        "minecraft:copper_golem"
+      ]
+    },
+    "fixtureSummary": {
+      "report": "run-0c66dd96-90b1-42d5-b71e-c9615d146e66",
+      "measurementOnly": false,
+      "runId": "run-0c66dd96-90b1-42d5-b71e-c9615d146e66",
+      "candidateId": "candidate-2cf432fd-cbae-4011-9490-597fefb2f95d",
+      "designId": "design-c4e70f22-a1f0-3d15-a909-99b17eea4ec9",
+      "specId": "spec-5ce9eae5-9652-3194-b7bd-56d16a5b2004",
+      "planId": "plan-72fede87-f2b8-32c8-a66e-ed66e7c334b4",
+      "test": "workshop.iron.FirstDelivery",
+      "role": "dut",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.3",
+      "member": 0,
+      "rootJobId": "job-6eac323b-ace0-4b75-b32b-1fef10bc9145",
+      "complete": true,
+      "advancedGt": 24000,
+      "assertions": 4,
+      "reservedGt": 24000,
+      "uncovered": 0,
+      "unexecuted": 0,
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "requirementsStatus": "REPORTED",
+      "unverifiedRequirementCount": 4,
+      "firstRequirement": {
+        "id": "requirement-166d7073-f3ac-3394-991c-eb5ec75c8944",
+        "operation": "entityShape",
+        "instance": "cells[0].beds",
+        "entityName": "cells[0].beds.west",
+        "part": "main",
+        "path": "cells[0].beds",
+        "source": {
+          "file": "src/iron.rsl",
+          "line": 75,
+          "column": 5,
+          "start": 2800,
+          "end": 2860,
+          "path": "cells[0].beds",
+          "reason": "entityShape",
+          "chain": [
+            "cells[0].beds"
+          ]
+        },
+        "reportRequirementIndex": 0
+      }
+    },
+    "summaryScope": "REFERENCE_MISMATCH",
+    "wrongView": "INVALID_VIEW",
+    "cancelledGroupFixture": {
+      "attempt": 2,
+      "members": [],
+      "unfinishedMembers": [
+        {
+          "specId": "spec-fixture",
+          "member": 0,
+          "role": "left",
+          "groupRunId": "group-fixture"
+        },
+        {
+          "specId": "spec-fixture",
+          "member": 1,
+          "role": "right",
+          "groupRunId": "group-fixture"
+        }
+      ],
+      "verdict": null
+    },
+    "pagination": {
+      "total": 4,
+      "first": 2,
+      "second": 2,
+      "secondAccess": {
+        "source": "INDEX",
+        "cacheHit": true,
+        "fullDecodes": 0,
+        "observationBytes": 0,
+        "indexReadBytes": 0,
+        "indexVerificationBytes": 0,
+        "indexBytes": 7205117
+      }
+    },
+    "wrongSection": "STALE_PAGE",
+    "wrongMember": "ROLE_MISMATCH",
+    "conflictingProblem": "SELECTOR_CONFLICT",
+    "reordered": {
+      "runId": "run-0c66dd96-90b1-42d5-b71e-c9615d146e66",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 13,
+        "conditions": 15,
+        "gaps": 0,
+        "requirements": 4
+      },
+      "requirementsStatus": "MISMATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 4,
+      "replayedRequirements": {
+        "count": 4,
+        "matchesOriginal": false,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 2,
+        "returned": 2,
+        "otherCheckCount": 2,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-34284982-796b-337b-b775-6f834bbc4fbb",
+          "entityName": "cells[0].beds.guard",
+          "review": "OUT_OF_ORDER",
+          "replayIndex": 3,
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 1,
+          "id": "requirement-25f41495-6907-3f0a-a4c2-eb9109e029de",
+          "entityName": "cells[0].beds.east",
+          "review": "OUT_OF_ORDER",
+          "replayIndex": 2,
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 2,
+          "id": "requirement-31763636-b514-3ffe-8287-f437c165dc21",
+          "entityName": "cells[0].beds.middle",
+          "review": "OUT_OF_ORDER",
+          "replayIndex": 1,
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 3,
+          "id": "requirement-166d7073-f3ac-3394-991c-eb5ec75c8944",
+          "entityName": "cells[0].beds.west",
+          "review": "OUT_OF_ORDER",
+          "replayIndex": 0,
+          "instance": "cells[0].beds",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "staleReport": "STALE_PAGE",
+    "removed": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": null
+      },
+      "requirementsStatus": "NOT_RECORDED",
+      "assertionStatusReview": "MATCH",
+      "total": null,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": false,
+        "assertionStatus": "PASS",
+        "unmatchedCount": 1,
+        "unmatched": [
+          {
+            "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+            "operation": "entityShape",
+            "instance": "clerk",
+            "source": {
+              "file": "src/Clerk.rsl",
+              "line": 9,
+              "column": 5,
+              "start": 422,
+              "end": 508,
+              "path": "clerk",
+              "reason": "entityShape",
+              "chain": [
+                "clerk"
+              ]
+            },
+            "replayIndex": 0
+          }
+        ]
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": []
+    },
+    "empty": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 0
+      },
+      "requirementsStatus": "MISMATCH",
+      "assertionStatusReview": "MATCH",
+      "total": 0,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": false,
+        "assertionStatus": "PASS",
+        "unmatchedCount": 1,
+        "unmatched": [
+          {
+            "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+            "operation": "entityShape",
+            "instance": "clerk",
+            "source": {
+              "file": "src/Clerk.rsl",
+              "line": 9,
+              "column": 5,
+              "start": 422,
+              "end": 508,
+              "path": "clerk",
+              "reason": "entityShape",
+              "chain": [
+                "clerk"
+              ]
+            },
+            "replayIndex": 0
+          }
+        ]
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": []
+    },
+    "duplicate": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 2
+      },
+      "requirementsStatus": "MISMATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 2,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": false,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "MATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        },
+        {
+          "reportRequirementIndex": 1,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "EXTRA",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "altered": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 1
+      },
+      "requirementsStatus": "MISMATCH",
+      "assertionStatusReview": "MATCH",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 1,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": false,
+        "assertionStatus": "PASS",
+        "unmatchedCount": 1,
+        "unmatched": [
+          {
+            "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+            "operation": "entityShape",
+            "instance": "clerk",
+            "source": {
+              "file": "src/Clerk.rsl",
+              "line": 9,
+              "column": 5,
+              "start": 422,
+              "end": 508,
+              "path": "clerk",
+              "reason": "entityShape",
+              "chain": [
+                "clerk"
+              ]
+            },
+            "replayIndex": 0
+          }
+        ]
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "CONTENT_MISMATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "assertionMissing": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": null,
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 1
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "MISSING",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 1,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": true,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "MATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "assertionChanged": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "verdict": "INCONCLUSIVE",
+      "assertionStatus": "FAIL",
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0,
+        "requirements": 1
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "MISMATCH",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 1,
+      "replayedRequirements": {
+        "count": 1,
+        "matchesOriginal": true,
+        "assertionStatus": "PASS"
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "MATCH",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "reportOnly": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "historicalStatus": "INCONCLUSIVE",
+      "assertionStatus": "PASS",
+      "verified": false,
+      "counts": {
+        "problems": null,
+        "metrics": null,
+        "conditions": null,
+        "gaps": null,
+        "requirements": 1
+      },
+      "requirementsStatus": "HISTORICAL_ONLY",
+      "assertionStatusReview": "HISTORICAL_ONLY",
+      "requirementsImpact": "UNVERIFIED",
+      "total": 1,
+      "historicalOnly": true,
+      "missing": [
+        "scenario.json",
+        "observations.json",
+        "candidate.rsbp"
+      ],
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 9,
+        "returned": 9,
+        "otherCheckCount": 0,
+        "status": "RECORDED"
+      },
+      "rows": [
+        {
+          "reportRequirementIndex": 0,
+          "id": "requirement-59e6728e-ce2c-33b7-b168-7d73905604ea",
+          "entityName": "clerk.worker",
+          "review": "HISTORICAL_ONLY",
+          "instance": "clerk",
+          "operation": "entityShape"
+        }
+      ]
+    },
+    "oldMeasurement": {
+      "runId": "run-a443e712-17ca-4456-ba5e-70e0a9220089",
+      "verdict": null,
+      "assertionStatus": null,
+      "verified": false,
+      "counts": {
+        "problems": 0,
+        "metrics": 1,
+        "conditions": 7,
+        "gaps": 0,
+        "requirements": null
+      },
+      "requirementsStatus": "NOT_RECORDED",
+      "assertionStatusReview": "NOT_APPLICABLE",
+      "total": null,
+      "replayedRequirements": {
+        "count": 0,
+        "matchesOriginal": false,
+        "assertionStatus": null
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 0,
+        "returned": 0,
+        "otherCheckCount": 0,
+        "status": "NOT_APPLICABLE"
+      },
+      "rows": []
+    },
+    "explicitEmptyCopy": {
+      "runId": "run-a443e712-17ca-4456-ba5e-70e0a9220089",
+      "verdict": null,
+      "assertionStatus": null,
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 1,
+        "conditions": 7,
+        "gaps": 0,
+        "requirements": 0
+      },
+      "requirementsStatus": "MATCH",
+      "assertionStatusReview": "NOT_APPLICABLE",
+      "total": 0,
+      "replayedRequirements": {
+        "count": 0,
+        "matchesOriginal": true,
+        "assertionStatus": null
+      },
+      "valueAssertions": {
+        "basis": "report.json#/checks",
+        "count": 0,
+        "returned": 0,
+        "otherCheckCount": 0,
+        "status": "NOT_APPLICABLE"
+      },
+      "rows": []
+    }
+  }
+}

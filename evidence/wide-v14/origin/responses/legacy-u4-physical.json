@@ -1,0 +1,799 @@
+{
+  "request": {
+    "project": "repository\\六台机器\\U4-16位可编程红石CPU\\RSL",
+    "blueprint": "repository\\六台机器\\U4-16位可编程红石CPU\\RSL\\blueprints\\U4_P0017.rsbp",
+    "partId": "main",
+    "pos": [
+      210,
+      57,
+      30
+    ]
+  },
+  "result": {
+    "candidateId": "candidate-a4786619-d9bc-442a-bb80-2e40a447039e",
+    "designId": "design-ae25eb91-a286-33ef-ad67-2a65271dbc77",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "language": "1.0",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "compiler": "0.1.0",
+    "compilerBuild": "v1.3",
+    "parameters": {},
+    "parameterOrigins": {},
+    "parameterDeclarations": {},
+    "typeArguments": [],
+    "partId": "main",
+    "machinePos": {
+      "x": 210,
+      "y": 57,
+      "z": 30
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 210,
+        "y": 57,
+        "z": 30
+      },
+      "block": "minecraft:repeater",
+      "state": {
+        "delay": "1",
+        "facing": "west",
+        "powered": "false",
+        "locked": "false"
+      },
+      "owner": "",
+      "sources": {
+        "block": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 37,
+          "start": 85769,
+          "end": 85789,
+          "path": "",
+          "reason": "block",
+          "chain": [
+            ""
+          ]
+        },
+        "facing": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 68,
+          "start": 85800,
+          "end": 85806,
+          "path": "",
+          "reason": "facing",
+          "chain": [
+            ""
+          ]
+        },
+        "delay": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 84,
+          "start": 85816,
+          "end": 85819,
+          "path": "",
+          "reason": "delay",
+          "chain": [
+            ""
+          ]
+        }
+      }
+    },
+    "sources": {
+      "block": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 37,
+        "start": 85769,
+        "end": 85789,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "facing": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 68,
+        "start": 85800,
+        "end": 85806,
+        "path": "",
+        "reason": "facing",
+        "chain": [
+          ""
+        ]
+      },
+      "delay": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 84,
+        "start": 85816,
+        "end": 85819,
+        "path": "",
+        "reason": "delay",
+        "chain": [
+          ""
+        ]
+      }
+    },
+    "owner": "",
+    "field": "block",
+    "effectiveValue": "minecraft:repeater",
+    "source": {
+      "file": "src/layout.rsl",
+      "line": 1140,
+      "column": 37,
+      "start": 85769,
+      "end": 85789,
+      "path": "",
+      "reason": "block",
+      "chain": [
+        ""
+      ]
+    },
+    "sourceStatus": "KNOWN",
+    "provenance": {
+      "expansionStack": [
+        {
+          "path": "",
+          "definition": "six.m_u4.p0017.P0017",
+          "kind": "machine",
+          "part": "main",
+          "parameters": {},
+          "origins": {},
+          "definitionSpan": {
+            "file": "src/layout.rsl",
+            "start": 23,
+            "end": 417129,
+            "line": 3,
+            "column": 1,
+            "endLine": 8475,
+            "endColumn": 2
+          },
+          "parameterDeclarations": {},
+          "indices": [],
+          "stack": [
+            "six.m_u4.p0017.P0017"
+          ]
+        }
+      ],
+      "transforms": [],
+      "argumentChain": [
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 1140,
+            "column": 37,
+            "start": 85769,
+            "end": 85789,
+            "path": "",
+            "reason": "block",
+            "chain": [
+              ""
+            ]
+          },
+          "use": {
+            "file": "src/layout.rsl",
+            "line": 1140,
+            "column": 37,
+            "start": 85769,
+            "end": 85789,
+            "path": "",
+            "reason": "block",
+            "chain": [
+              ""
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 1136
+        }
+      ],
+      "indices": [],
+      "lastUse": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 37,
+        "start": 85769,
+        "end": 85789,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "operation": 1136,
+      "statement": {
+        "path": "",
+        "kind": "assign",
+        "policy": "strict",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 5,
+          "start": 85737,
+          "end": 85820,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        },
+        "text": "self[209..=210, 57, 30] = block(\"minecraft:repeater\", facing = \"west\", delay = \"1\")",
+        "indices": [],
+        "owner": "",
+        "intent": "write"
+      },
+      "networks": [],
+      "ports": []
+    },
+    "upstreamStatus": "TOPOLOGY",
+    "upstreamPath": [
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 210,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:repeater",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 84,
+          "start": 85816,
+          "end": 85819,
+          "path": "",
+          "reason": "delay",
+          "chain": [
+            ""
+          ]
+        },
+        "effectiveValue": "1rt"
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 209,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:repeater",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 84,
+          "start": 85816,
+          "end": 85819,
+          "path": "",
+          "reason": "delay",
+          "chain": [
+            ""
+          ]
+        },
+        "effectiveValue": "1rt"
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 208,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6609,
+          "column": 31,
+          "start": 338200,
+          "end": 338216,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 207,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6609,
+          "column": 31,
+          "start": 338200,
+          "end": 338216,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 206,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6609,
+          "column": 31,
+          "start": 338200,
+          "end": 338216,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 205,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6609,
+          "column": 31,
+          "start": 338200,
+          "end": 338216,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 30
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6609,
+          "column": 31,
+          "start": 338200,
+          "end": 338216,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 29
+        },
+        "owner": "",
+        "block": "minecraft:repeater",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 786,
+          "column": 79,
+          "start": 59245,
+          "end": 59248,
+          "path": "",
+          "reason": "delay",
+          "chain": [
+            ""
+          ]
+        },
+        "effectiveValue": "1rt"
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 28
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6606,
+          "column": 30,
+          "start": 338065,
+          "end": 338081,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 27
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6606,
+          "column": 30,
+          "start": 338065,
+          "end": 338081,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 26
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6606,
+          "column": 30,
+          "start": 338065,
+          "end": 338081,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 25
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6606,
+          "column": 30,
+          "start": 338065,
+          "end": 338081,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 204,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 203,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 202,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 201,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 200,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 199,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 198,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:redstone_wire",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 6605,
+          "column": 31,
+          "start": 338019,
+          "end": 338035,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        }
+      },
+      {
+        "partId": "main",
+        "machinePos": {
+          "x": 197,
+          "y": 57,
+          "z": 24
+        },
+        "owner": "",
+        "block": "minecraft:repeater",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1139,
+          "column": 78,
+          "start": 85728,
+          "end": 85731,
+          "path": "",
+          "reason": "delay",
+          "chain": [
+            ""
+          ]
+        },
+        "effectiveValue": "1rt"
+      }
+    ],
+    "upstream": "",
+    "upstreamMachinePos": {
+      "x": 210,
+      "y": 57,
+      "z": 30
+    },
+    "upstreamProvenance": {
+      "expansionStack": [
+        {
+          "path": "",
+          "definition": "six.m_u4.p0017.P0017",
+          "kind": "machine",
+          "part": "main",
+          "parameters": {},
+          "origins": {},
+          "definitionSpan": {
+            "file": "src/layout.rsl",
+            "start": 23,
+            "end": 417129,
+            "line": 3,
+            "column": 1,
+            "endLine": 8475,
+            "endColumn": 2
+          },
+          "parameterDeclarations": {},
+          "indices": [],
+          "stack": [
+            "six.m_u4.p0017.P0017"
+          ]
+        }
+      ],
+      "transforms": [],
+      "argumentChain": [
+        {
+          "path": "",
+          "part": "main",
+          "source": {
+            "file": "src/layout.rsl",
+            "line": 1140,
+            "column": 84,
+            "start": 85816,
+            "end": 85819,
+            "path": "",
+            "reason": "delay",
+            "chain": [
+              ""
+            ]
+          },
+          "use": {
+            "file": "src/layout.rsl",
+            "line": 1140,
+            "column": 84,
+            "start": 85816,
+            "end": 85819,
+            "path": "",
+            "reason": "delay",
+            "chain": [
+              ""
+            ]
+          },
+          "inputs": [],
+          "indices": [],
+          "ordinal": 1136
+        }
+      ],
+      "indices": [],
+      "lastUse": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 84,
+        "start": 85816,
+        "end": 85819,
+        "path": "",
+        "reason": "delay",
+        "chain": [
+          ""
+        ]
+      },
+      "operation": 1136,
+      "statement": {
+        "path": "",
+        "kind": "assign",
+        "policy": "strict",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 5,
+          "start": 85737,
+          "end": 85820,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        },
+        "text": "self[209..=210, 57, 30] = block(\"minecraft:repeater\", facing = \"west\", delay = \"1\")",
+        "indices": [],
+        "owner": "",
+        "intent": "write"
+      },
+      "networks": [],
+      "ports": []
+    },
+    "upstreamSource": {
+      "file": "src/layout.rsl",
+      "line": 1140,
+      "column": 84,
+      "start": 85816,
+      "end": 85819,
+      "path": "",
+      "reason": "delay",
+      "chain": [
+        ""
+      ]
+    },
+    "upstreamValue": "1rt"
+  }
+}

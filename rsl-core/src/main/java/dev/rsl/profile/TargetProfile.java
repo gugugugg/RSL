@@ -86,13 +86,15 @@ public final class TargetProfile {
     public void write(Path path) throws IOException { write(path,data); }
 
     public static TargetProfile read(Path path) throws IOException {
-        try (var in = Files.newBufferedReader(path)) {
-            JsonObject root = JsonParser.parseReader(in).getAsJsonObject();
-            if (root.get("format").getAsInt() != FORMAT) throw new IllegalArgumentException("Unsupported target profile format");
-            String id = root.remove("profileId").getAsString();
-            if (!profileId(root).equals(id)) throw new IllegalArgumentException("Target profile ID mismatch: " + path);
-            return new TargetProfile(id, JSON.fromJson(root.get("catalog"), Catalog.class));
-        }
+        try (var in = Files.newBufferedReader(path)) { return parse(path,in); }
+    }
+
+    public static TargetProfile parse(Path path,java.io.Reader input) {
+        JsonObject root = JsonParser.parseReader(input).getAsJsonObject();
+        if (root.get("format").getAsInt() != FORMAT) throw new IllegalArgumentException("Unsupported target profile format");
+        String id = root.remove("profileId").getAsString();
+        if (!profileId(root).equals(id)) throw new IllegalArgumentException("Target profile ID mismatch: " + path);
+        return new TargetProfile(id, JSON.fromJson(root.get("catalog"), Catalog.class));
     }
 
     // Registry and component maps have no meaningful iteration order. Pack priority and value indices do.
@@ -133,6 +135,12 @@ public final class TargetProfile {
 
     Catalog catalog() { return data; }
     public JsonObject snapshot() { return encode(data); }
+    /** IR embeds the catalog only. The profile ID has already been verified. */
+    public JsonElement catalogSnapshot() {
+        var catalog=JSON.toJsonTree(data);
+        canonicalize(catalog);
+        return catalog;
+    }
     public String id() { return id; }
     public String minecraft() { return data.minecraft(); }
     public String loader() { return data.loader(); }

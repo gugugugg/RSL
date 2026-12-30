@@ -1,0 +1,64 @@
+module bench.meter
+
+environment Yard {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(16, 80, -16)
+}
+
+component Meter {
+    input beat: Clock
+    input clear: Signal<Bool>
+    input commit: Signal<Bool>
+    input amount: Signal<Bits<5>>
+    output tally: Signal<Bits<5>>
+    output prior: Signal<Bits<5>>
+    logic {
+        state total: Bits<5> = 0
+        state last: Bits<5> = 0
+        timing on rising(beat) {
+            setup = 900gt
+            hold = 200gt
+            validAfter = 400gt
+            minPeriod = 1600gt
+            minHigh = 200gt
+            minLow = 200gt
+        }
+        on rising(beat) {
+            total = clear ? 0 : (commit ? addWrap(total, amount) : total)
+            last = clear ? 0 : (commit ? total : last)
+        }
+        tally = total
+        prior = last
+    }
+}
+
+testbench Parcels for Meter() in Yard() {
+    setup {
+        drive dut.beat = false
+        drive dut.clear = false
+        drive dut.commit = true
+        drive dut.amount = 3
+        wait 1000gt
+    }
+    timeline {
+        let parcels: Array<Bits<5>, 8> = [3, 3, 17, 5, 28, 17, 9, 4]
+        let after: Array<Bits<5>, 8> = [3, 6, 6, 11, 7, 0, 9, 13]
+        let before: Array<Bits<5>, 8> = [0, 3, 3, 6, 11, 0, 0, 9]
+        for t in 0..<8 {
+            drive dut.beat = true
+            wait 240gt
+            drive dut.beat = false
+            wait 160gt
+            expect dut.tally.value == after[t]
+            expect dut.prior.value == before[t]
+            wait 200gt
+            if t < 7 {
+                drive dut.amount = parcels[t + 1]
+                drive dut.commit = (t != 1)
+                drive dut.clear = (t == 4)
+            }
+            wait 1000gt
+        }
+    }
+}

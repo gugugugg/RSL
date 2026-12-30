@@ -1,0 +1,13 @@
+[
+  "--- evidence\\R16.before.rsl",
+  "+++ kit\\examples\\r16\\src\\R16.rsl",
+  "@@ -107,7 +107,7 @@",
+  "         let readRam = (op == 3) | (op == 5) | (op == 9) | (op == 10) | (op == 12) | (op == 13) | (op == 14)",
+  "         let store = (op == 4) | (op == 6)",
+  "         let send = op == 27",
+  "-        let accept = (op == 26) & request & !busy",
+  "+        let accept = (op == 26) & request & !busy & !seen",
+  "         let ready = (op == 26) ? accept : !(send & busy)",
+  "         let fire = !reset & !stopped & ready & (op <= 28)",
+  " "
+]

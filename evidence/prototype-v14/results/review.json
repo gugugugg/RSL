@@ -1,0 +1,133 @@
+{
+  "explicitWidth": {
+    "match": 12,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 0
+  },
+  "deadidx2": {
+    "status": "ERROR",
+    "message": "src/Tables.rsl:11:64: LOGIC_INDEX 99 超出合法范围 0..<3"
+  },
+  "deadParamFallback": {
+    "status": "ERROR",
+    "message": "src/Tables.rsl:40:71: LOGIC_WIDTH: readWord 后备值需要 Bits<4>，实际 Bits<3>"
+  },
+  "deadParamLit": {
+    "status": "ERROR",
+    "message": "src/Tables.rsl:40:71: VALUE_RANGE: 值 17 不能进入 Bits<4>，17 does not fit Bits<4>"
+  },
+  "nodrive": {
+    "match": 5,
+    "mismatch": 0,
+    "unresolved": 1,
+    "unreached": 0
+  },
+  "teardown": {
+    "match": 6,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 0
+  },
+  "shorttrue": {
+    "match": 6,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 0
+  },
+  "shortfalse2": {
+    "match": 5,
+    "mismatch": 1,
+    "unresolved": 0,
+    "unreached": 0
+  },
+  "parallelwait": {
+    "match": 0,
+    "mismatch": 1,
+    "unresolved": 0,
+    "unreached": 5
+  },
+  "parallelwaitrev": {
+    "match": 0,
+    "mismatch": 1,
+    "unresolved": 0,
+    "unreached": 5
+  },
+  "parallelwait0": {
+    "match": 0,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 6
+  },
+  "unknownRead": {
+    "test": "bench.words.ReadTable",
+    "trial": "default",
+    "trialIndex": 0,
+    "stage": "timeline",
+    "source": {
+      "file": "src/Tables.rsl",
+      "line": 66,
+      "column": 9,
+      "start": 1938,
+      "end": 1968,
+      "path": "ReadTable",
+      "reason": "timeline",
+      "chain": [
+        "ReadTable"
+      ]
+    },
+    "generatedIndices": [],
+    "requestedGt": 202,
+    "phase": "post",
+    "edgeIndex": null,
+    "planCheckIndex": 2,
+    "mode": "instant",
+    "expected": 9,
+    "ideal": null,
+    "operator": "==",
+    "object": "dut.selected",
+    "status": "unresolved",
+    "reason": "LOGIC_UNDRIVEN dut.other[0]",
+    "reads": {
+      "dut.selected": null
+    }
+  },
+  "revisionChecks": [
+    "PASS rsl-1.0-draft.2 standalone old archived rejudge status and checks",
+    "PASS rsl-1.0-draft.2 archived raw equals compressed history",
+    "PASS rejected semanticRevision given Mismatched",
+    "PASS rsl-1.0-draft.3 standalone old archived rejudge status and checks",
+    "PASS rsl-1.0-draft.3 archived raw equals compressed history",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rejected semanticRevision given Mismatched",
+    "PASS rsl-1.0-draft.4 compressed roundtrip",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rsl-1.0-draft.4 compare across different revisions",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rsl-1.0-draft.4 show",
+    "PASS rsl-1.0-draft.4 direct flow readback takes revision from history",
+    "PASS rsl-1.0-draft.4 logistics readback takes revision from history",
+    "PASS rsl-1.0-draft.3 compressed roundtrip",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rsl-1.0-draft.3 compare across different revisions",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rsl-1.0-draft.3 show",
+    "PASS rsl-1.0-draft.3 direct flow readback takes revision from history",
+    "PASS rsl-1.0-draft.3 logistics readback takes revision from history",
+    "PASS draft.4 preview readWord, old lock unchanged",
+    "PASS project copy revision and format-2 lock",
+    "PASS rejected MISSING_LOCK given MISSING_LOCK",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS new draft.4 candidate + frozen scenario",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS draft.4 project export and extract",
+    "PASS rejected SEMANTIC_REVISION given SEMANTIC_REVISION",
+    "PASS rejected FARM_PLAN_REVISION given FARM_PLAN_REVISION",
+    "PASS draft.4 farm plan",
+    "PASS farm mixed archive revisions rejected",
+    "PASS untagged farm plan still rejects mixed verified archives",
+    "PASS unselected row remains outside study"
+  ]
+}

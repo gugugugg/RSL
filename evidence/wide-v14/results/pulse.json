@@ -1,0 +1,556 @@
+{
+  "1": {
+    "cells": 845,
+    "grid": null,
+    "timing": {
+      "setup": 90,
+      "minPeriod": 90,
+      "validAfter": 10,
+      "minLow": 5,
+      "hold": 12,
+      "minHigh": 5
+    },
+    "bounds": {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": -11
+      },
+      "max": {
+        "x": 84,
+        "y": 7,
+        "z": 38
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": -11
+      },
+      "runMax": {
+        "x": 84,
+        "y": 7,
+        "z": 38
+      }
+    },
+    "clockDelayGt": null,
+    "status": "PASS",
+    "runId": "run-3766ae08-2fe3-4b7e-888a-59de8d368e7a",
+    "checks": [
+      {
+        "trial": "default",
+        "gt": 260,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/Clock.rsl",
+          "line": 39,
+          "column": 9,
+          "start": 856,
+          "end": 895,
+          "path": "Edge",
+          "reason": "timeline",
+          "chain": [
+            "Edge"
+          ]
+        },
+        "evaluatedGt": 260,
+        "mode": "instant",
+        "ports": [
+          "q[0]"
+        ],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "trial": "default",
+        "gt": 1060,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/Clock.rsl",
+          "line": 49,
+          "column": 9,
+          "start": 1110,
+          "end": 1133,
+          "path": "Edge",
+          "reason": "timeline",
+          "chain": [
+            "Edge"
+          ]
+        },
+        "evaluatedGt": 1060,
+        "mode": "instant",
+        "ports": [
+          "q[0]"
+        ],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "id": "acceptance/requirement-d575e22e-7868-3ca4-b5d8-8edda6b49562",
+        "operation": "initialState",
+        "status": "PASS",
+        "trials": [
+          {
+            "trial": "default",
+            "status": "PASS",
+            "coldStart": "NOT_RUN",
+            "observations": [
+              {
+                "at": {
+                  "gt": 0,
+                  "phase": "pre"
+                },
+                "initial": {
+                  "q[0]": false
+                },
+                "observed": {
+                  "q[0]": false
+                },
+                "unassisted": false,
+                "firstRise": {
+                  "gt": 0,
+                  "phase": "post"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "requirement-d575e22e-7868-3ca4-b5d8-8edda6b49562",
+        "operation": "initialState",
+        "status": "PASS",
+        "trials": [
+          {
+            "trial": "default",
+            "status": "PASS",
+            "coldStart": "NOT_RUN",
+            "observations": [
+              {
+                "at": {
+                  "gt": 0,
+                  "phase": "pre"
+                },
+                "initial": {
+                  "q[0]": false
+                },
+                "observed": {
+                  "q[0]": false
+                },
+                "unassisted": false,
+                "firstRise": {
+                  "gt": 0,
+                  "phase": "post"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "40": {
+    "cells": 34626,
+    "grid": [
+      23,
+      24,
+      17
+    ],
+    "timing": {
+      "minLow": 5,
+      "hold": 56,
+      "minHigh": 5,
+      "setup": 136,
+      "minPeriod": 136,
+      "validAfter": 78
+    },
+    "bounds": {
+      "id": "main",
+      "dimension": "minecraft:overworld",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": -86
+      },
+      "max": {
+        "x": 132,
+        "y": 67,
+        "z": 96
+      },
+      "runMin": {
+        "x": 0,
+        "y": 0,
+        "z": -86
+      },
+      "runMax": {
+        "x": 132,
+        "y": 67,
+        "z": 96
+      }
+    },
+    "clockDelayGt": 46,
+    "status": "PASS",
+    "runId": "run-d12927cb-ce3b-4b00-b667-693e18ad018f",
+    "checks": [
+      {
+        "trial": "default",
+        "gt": 260,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/Clock.rsl",
+          "line": 39,
+          "column": 9,
+          "start": 856,
+          "end": 895,
+          "path": "Edge",
+          "reason": "timeline",
+          "chain": [
+            "Edge"
+          ]
+        },
+        "evaluatedGt": 260,
+        "mode": "instant",
+        "ports": [
+          "q[0]",
+          "q[1]",
+          "q[2]",
+          "q[3]",
+          "q[4]",
+          "q[5]",
+          "q[6]",
+          "q[7]",
+          "q[8]",
+          "q[9]",
+          "q[10]",
+          "q[11]",
+          "q[12]",
+          "q[13]",
+          "q[14]",
+          "q[15]",
+          "q[16]",
+          "q[17]",
+          "q[18]",
+          "q[19]",
+          "q[20]",
+          "q[21]",
+          "q[22]",
+          "q[23]",
+          "q[24]",
+          "q[25]",
+          "q[26]",
+          "q[27]",
+          "q[28]",
+          "q[29]",
+          "q[30]",
+          "q[31]",
+          "q[32]",
+          "q[33]",
+          "q[34]",
+          "q[35]",
+          "q[36]",
+          "q[37]",
+          "q[38]",
+          "q[39]"
+        ],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "trial": "default",
+        "gt": 1060,
+        "phase": "post",
+        "stage": "timeline",
+        "source": {
+          "file": "src/Clock.rsl",
+          "line": 49,
+          "column": 9,
+          "start": 1110,
+          "end": 1133,
+          "path": "Edge",
+          "reason": "timeline",
+          "chain": [
+            "Edge"
+          ]
+        },
+        "evaluatedGt": 1060,
+        "mode": "instant",
+        "ports": [
+          "q[0]",
+          "q[1]",
+          "q[2]",
+          "q[3]",
+          "q[4]",
+          "q[5]",
+          "q[6]",
+          "q[7]",
+          "q[8]",
+          "q[9]",
+          "q[10]",
+          "q[11]",
+          "q[12]",
+          "q[13]",
+          "q[14]",
+          "q[15]",
+          "q[16]",
+          "q[17]",
+          "q[18]",
+          "q[19]",
+          "q[20]",
+          "q[21]",
+          "q[22]",
+          "q[23]",
+          "q[24]",
+          "q[25]",
+          "q[26]",
+          "q[27]",
+          "q[28]",
+          "q[29]",
+          "q[30]",
+          "q[31]",
+          "q[32]",
+          "q[33]",
+          "q[34]",
+          "q[35]",
+          "q[36]",
+          "q[37]",
+          "q[38]",
+          "q[39]"
+        ],
+        "status": "PASS",
+        "window": 0
+      },
+      {
+        "id": "acceptance/requirement-d575e22e-7868-3ca4-b5d8-8edda6b49562",
+        "operation": "initialState",
+        "status": "PASS",
+        "trials": [
+          {
+            "trial": "default",
+            "status": "PASS",
+            "coldStart": "NOT_RUN",
+            "observations": [
+              {
+                "at": {
+                  "gt": 0,
+                  "phase": "pre"
+                },
+                "initial": {
+                  "q[0]": false,
+                  "q[1]": false,
+                  "q[2]": false,
+                  "q[3]": false,
+                  "q[4]": false,
+                  "q[5]": false,
+                  "q[6]": false,
+                  "q[7]": false,
+                  "q[8]": false,
+                  "q[9]": false,
+                  "q[10]": false,
+                  "q[11]": false,
+                  "q[12]": false,
+                  "q[13]": false,
+                  "q[14]": false,
+                  "q[15]": false,
+                  "q[16]": false,
+                  "q[17]": false,
+                  "q[18]": false,
+                  "q[19]": false,
+                  "q[20]": false,
+                  "q[21]": false,
+                  "q[22]": false,
+                  "q[23]": false,
+                  "q[24]": false,
+                  "q[25]": false,
+                  "q[26]": false,
+                  "q[27]": false,
+                  "q[28]": false,
+                  "q[29]": false,
+                  "q[30]": false,
+                  "q[31]": false,
+                  "q[32]": false,
+                  "q[33]": false,
+                  "q[34]": false,
+                  "q[35]": false,
+                  "q[36]": false,
+                  "q[37]": false,
+                  "q[38]": false,
+                  "q[39]": false
+                },
+                "observed": {
+                  "q[0]": false,
+                  "q[1]": false,
+                  "q[2]": false,
+                  "q[3]": false,
+                  "q[4]": false,
+                  "q[5]": false,
+                  "q[6]": false,
+                  "q[7]": false,
+                  "q[8]": false,
+                  "q[9]": false,
+                  "q[10]": false,
+                  "q[11]": false,
+                  "q[12]": false,
+                  "q[13]": false,
+                  "q[14]": false,
+                  "q[15]": false,
+                  "q[16]": false,
+                  "q[17]": false,
+                  "q[18]": false,
+                  "q[19]": false,
+                  "q[20]": false,
+                  "q[21]": false,
+                  "q[22]": false,
+                  "q[23]": false,
+                  "q[24]": false,
+                  "q[25]": false,
+                  "q[26]": false,
+                  "q[27]": false,
+                  "q[28]": false,
+                  "q[29]": false,
+                  "q[30]": false,
+                  "q[31]": false,
+                  "q[32]": false,
+                  "q[33]": false,
+                  "q[34]": false,
+                  "q[35]": false,
+                  "q[36]": false,
+                  "q[37]": false,
+                  "q[38]": false,
+                  "q[39]": false
+                },
+                "unassisted": false,
+                "firstRise": {
+                  "gt": 0,
+                  "phase": "post"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "requirement-d575e22e-7868-3ca4-b5d8-8edda6b49562",
+        "operation": "initialState",
+        "status": "PASS",
+        "trials": [
+          {
+            "trial": "default",
+            "status": "PASS",
+            "coldStart": "NOT_RUN",
+            "observations": [
+              {
+                "at": {
+                  "gt": 0,
+                  "phase": "pre"
+                },
+                "initial": {
+                  "q[0]": false,
+                  "q[1]": false,
+                  "q[2]": false,
+                  "q[3]": false,
+                  "q[4]": false,
+                  "q[5]": false,
+                  "q[6]": false,
+                  "q[7]": false,
+                  "q[8]": false,
+                  "q[9]": false,
+                  "q[10]": false,
+                  "q[11]": false,
+                  "q[12]": false,
+                  "q[13]": false,
+                  "q[14]": false,
+                  "q[15]": false,
+                  "q[16]": false,
+                  "q[17]": false,
+                  "q[18]": false,
+                  "q[19]": false,
+                  "q[20]": false,
+                  "q[21]": false,
+                  "q[22]": false,
+                  "q[23]": false,
+                  "q[24]": false,
+                  "q[25]": false,
+                  "q[26]": false,
+                  "q[27]": false,
+                  "q[28]": false,
+                  "q[29]": false,
+                  "q[30]": false,
+                  "q[31]": false,
+                  "q[32]": false,
+                  "q[33]": false,
+                  "q[34]": false,
+                  "q[35]": false,
+                  "q[36]": false,
+                  "q[37]": false,
+                  "q[38]": false,
+                  "q[39]": false
+                },
+                "observed": {
+                  "q[0]": false,
+                  "q[1]": false,
+                  "q[2]": false,
+                  "q[3]": false,
+                  "q[4]": false,
+                  "q[5]": false,
+                  "q[6]": false,
+                  "q[7]": false,
+                  "q[8]": false,
+                  "q[9]": false,
+                  "q[10]": false,
+                  "q[11]": false,
+                  "q[12]": false,
+                  "q[13]": false,
+                  "q[14]": false,
+                  "q[15]": false,
+                  "q[16]": false,
+                  "q[17]": false,
+                  "q[18]": false,
+                  "q[19]": false,
+                  "q[20]": false,
+                  "q[21]": false,
+                  "q[22]": false,
+                  "q[23]": false,
+                  "q[24]": false,
+                  "q[25]": false,
+                  "q[26]": false,
+                  "q[27]": false,
+                  "q[28]": false,
+                  "q[29]": false,
+                  "q[30]": false,
+                  "q[31]": false,
+                  "q[32]": false,
+                  "q[33]": false,
+                  "q[34]": false,
+                  "q[35]": false,
+                  "q[36]": false,
+                  "q[37]": false,
+                  "q[38]": false,
+                  "q[39]": false
+                },
+                "unassisted": false,
+                "firstRise": {
+                  "gt": 0,
+                  "phase": "post"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

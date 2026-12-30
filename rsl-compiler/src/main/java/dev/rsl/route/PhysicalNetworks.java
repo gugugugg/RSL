@@ -72,6 +72,7 @@ public final class PhysicalNetworks {
             }
         }
         if(wires.isEmpty() && automatic.isEmpty())return result;
+        boolean checkPower=Semantics.isV4(metadata.has("semanticRevision")?Semantics.revision(metadata):Semantics.current());
         var parts=new HashMap<String,Map<Pos,Cell>>();
         for(var cell:cells)if(wires.containsKey(cell.part()) || automatic.containsKey(cell.part()))
             parts.computeIfAbsent(cell.part(),k->new HashMap<>()).put(cell.pos(),cell);
@@ -86,6 +87,10 @@ public final class PhysicalNetworks {
                 if(budget!=null)budget.spend(WorkBudget.Kind.VERIFY,"check assembled route "+route.name());
                 counts.merge(route.name(),1,Integer::sum);
                 Pos p=cell.pos();
+                if(checkPower) {
+                    String source=SignalAudit.foreignPower(grid,cell);
+                    if(source!=null)throw error("WIRE_POWER",route,p,part,"from "+source);
+                }
                 for(var step:HORIZONTAL)for(int dy=-1;dy<=1;dy++) {
                     Pos q=p.add(step).add(0,dy,0);
                     var other=grid.get(q);
@@ -111,6 +116,10 @@ public final class PhysicalNetworks {
                     Cell current=grid.get(p),support=grid.get(p.add(DOWN));
                     if(current==null || !DUST.equals(current.block()))throw error("WIRE_OPEN",wire,p,part,"missing dust");
                     if(support==null || !support.material() || signal(support))throw error("SUPPORT",wire,p,part,"missing support");
+                    if(checkPower) {
+                        String source=SignalAudit.foreignPower(grid,current);
+                        if(source!=null)throw error("WIRE_POWER",wire,p,part,"from "+source);
+                    }
                     if(last!=null) {
                         Pos step=p.sub(last);
                         if(!HORIZONTAL.contains(step))throw error("WIRE_OPEN",wire,p,part,"previous "+last.key());

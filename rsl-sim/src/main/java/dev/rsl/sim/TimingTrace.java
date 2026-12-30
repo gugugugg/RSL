@@ -51,7 +51,15 @@ final class TimingTrace {
     static JsonObject coordinate(long at) { return obj("gt",tick(at),"phase",phase(at)); }
     static long shift(long at,int gt) { return at+2L*gt; }
 
-    private final Map<Long,JsonObject> samples=new HashMap<>();
+    private static final class Span {
+        final JsonObject row;
+        long through;
+        Span(JsonObject row,long at) { this.row=row; through=at; }
+        boolean sameLevels(JsonObject other) {
+            return row.get("values")==other.get("values") && row.get("contacts")==other.get("contacts");
+        }
+    }
+    private final NavigableMap<Long,Span> samples=new TreeMap<>();
     private final Map<String,Pos> positions=new HashMap<>();
     private final Map<String,String> parts=new HashMap<>();
     private final Map<String,String> types=new HashMap<>();
@@ -81,7 +89,14 @@ final class TimingTrace {
         }
         for (var sample:rows(actual,"samples")) {
             var row=sample.getAsJsonObject();
-            if (samples.put(time(row),row)!=null) throw new Contradiction("重复边界 "+time(row));
+            long at=time(row);
+            var previous=samples.floorEntry(at);
+            if(previous!=null && previous.getValue().through>=at)throw new Contradiction("重复边界 "+at);
+            // Never bridge a missing boundary. Event coverage and order are
+            // checked separately even when both surrounding snapshots agree.
+            if(previous!=null && previous.getValue().through==at-1 && previous.getValue().sameLevels(row))
+                previous.getValue().through=at;
+            else samples.put(at,new Span(row,at));
         }
         var source=rows(actual,"events");
         var counts=raw.getAsJsonObject("eventCounts");
@@ -140,9 +155,14 @@ final class TimingTrace {
         }
         return signal(name,rawLevel(name,at));
     }
+    long unchangedThrough(long at) {
+        var entry=samples.floorEntry(at);
+        return entry==null?at:Math.max(at,entry.getValue().through);
+    }
     int rawLevel(String name,long at) {
-        var row=samples.get(at);
-        if(row!=null) {
+        var entry=samples.floorEntry(at);
+        if(entry!=null && at<=entry.getValue().through) {
+            var row=entry.getValue().row;
             int actual=read(row.getAsJsonObject("values"),name);
             if(actual<0)actual=read(row.getAsJsonObject("contacts"),name);
             if(actual>=0)return actual;

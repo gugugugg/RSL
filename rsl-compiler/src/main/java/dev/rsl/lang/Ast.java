@@ -22,6 +22,10 @@ public final class Ast {
 
     public sealed interface Stmt extends Node {}
     public record Assign(Expr target, Expr value, Span span) implements Stmt {}
+    /** A checked run of literal cell assignments in a physical declaration. Reparse only on demand. */
+    public record CellBatch(String text, Span span) implements Stmt {
+        public List<Assign> assignments() { return Parser.cellAssignments(text,span); }
+    }
     public record Anchor(String name, boolean isDefault, Expr value, Span span) implements Stmt {}
     public record Place(Expr instance, String alias, Expr at, String mode, Map<String,Expr> options, Span span) implements Stmt {}
     public record Port(String direction, String name, String type, Expr at, Expr face, Span span) implements Stmt {}

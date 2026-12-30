@@ -1,0 +1,1881 @@
+[
+  {
+    "runId": "run-d067afb1-6060-4b05-b871-09393c491dfd",
+    "verdict": "PASS",
+    "test": "bench.word.Issue",
+    "total": 256,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "setupSamples",
+        "gt": -1200,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -1200,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -1200,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 800,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 26,
+        "actionSeq": 23,
+        "port": "clk"
+      }
+    ],
+    "status": "MATCH",
+    "counts": {
+      "drive": 213,
+      "edge": 10,
+      "checkpoint": 31,
+      "timing": 0,
+      "gap": 0,
+      "different": 0,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "sameModel": true,
+    "receivedReferenceEdges": 10,
+    "frozenReferenceEdges": 10
+  },
+  {
+    "runId": "run-cd87cc6e-474d-486e-89ff-828b414fa582",
+    "verdict": "FAIL",
+    "test": "bench.word.Issue",
+    "total": 277,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 5600,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 4800,
+        "phase": "action",
+        "seq": 96,
+        "actionSeq": 65,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 3200,
+        "phase": "post"
+      },
+      {
+        "kind": "setupSamples",
+        "gt": -1200,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -1200,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -1200,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 800,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 26,
+        "actionSeq": 23,
+        "port": "clk"
+      }
+    ],
+    "status": "DIFFERENT",
+    "counts": {
+      "drive": 213,
+      "edge": 10,
+      "checkpoint": 31,
+      "timing": 21,
+      "gap": 0,
+      "different": 39,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2,
+      "failedChecks": 10,
+      "frozenMismatchedChecks": 10
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-d83f153e-51b5-3d83-bdb9-acf80bbad55c",
+    "frozenModelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "sameModel": false,
+    "firstDifference": {
+      "kind": "checkpoint",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 5600,
+      "port": "cursor",
+      "planCheckIndex": 6,
+      "stage": "timeline",
+      "phase": "post",
+      "source": {
+        "file": "src/WordStep.rsl",
+        "line": 75,
+        "column": 13,
+        "start": 2511,
+        "end": 2544,
+        "path": "Issue",
+        "reason": "timeline",
+        "chain": [
+          "Issue",
+          "i=2"
+        ]
+      },
+      "edgeIndex": 2,
+      "expected": 1,
+      "ideal": 2,
+      "operator": "==",
+      "requestedGt": 5600,
+      "logicStatus": "mismatch",
+      "paired": true,
+      "nativeStatus": "FAIL",
+      "observed": 2,
+      "requestMatches": true,
+      "edge": {
+        "gt": 4800,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 96,
+        "actionSeq": 65,
+        "part": "main",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "port": "clk",
+        "before": 0,
+        "after": 15
+      },
+      "receivedEdgeIndex": 2,
+      "candidateOnReceived": 2,
+      "candidateMatches": true,
+      "frozenOnReceived": 1,
+      "frozenMatches": false,
+      "status": "DIFFERENT",
+      "previousMatch": {
+        "gt": 3200,
+        "phase": "post",
+        "port": "cursor",
+        "planCheckIndex": 3,
+        "observed": 1
+      },
+      "interval": {
+        "fromExclusive": 3200,
+        "toInclusive": 5600
+      },
+      "influence": [
+        {
+          "pin": "cursor[0]",
+          "lane": 0,
+          "observed": false,
+          "differsFrom": [
+            "frozenOnReceived",
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 24,
+          "node": {
+            "name": "pc[0]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 426,
+              "end": 447,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 30
+            }
+          },
+          "register": {
+            "next": 570,
+            "storage": [
+              12,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1219,
+              "end": 1264,
+              "line": 36,
+              "column": 13,
+              "endLine": 36,
+              "endColumn": 58
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 6,
+              "y": 97,
+              "z": 204
+            },
+            "world": {
+              "x": 6,
+              "y": 177,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        },
+        {
+          "pin": "cursor[1]",
+          "lane": 1,
+          "observed": true,
+          "differsFrom": [
+            "frozenOnReceived",
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 25,
+          "node": {
+            "name": "pc[1]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 426,
+              "end": 447,
+              "line": 15,
+              "column": 9,
+              "endLine": 15,
+              "endColumn": 30
+            }
+          },
+          "register": {
+            "next": 572,
+            "storage": [
+              24,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1219,
+              "end": 1264,
+              "line": 36,
+              "column": 13,
+              "endLine": 36,
+              "endColumn": 58
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 18,
+              "y": 97,
+              "z": 204
+            },
+            "world": {
+              "x": 18,
+              "y": 177,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        }
+      ],
+      "rowIndex": 76
+    },
+    "receivedReferenceEdges": 10,
+    "frozenReferenceEdges": 10
+  },
+  {
+    "runId": "run-75233309-0f58-45da-9abc-1a046cdbf7fa",
+    "verdict": "FAIL",
+    "test": "bench.word.Issue",
+    "total": 256,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 17600,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 16800,
+        "phase": "action",
+        "seq": 295,
+        "actionSeq": 170,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 15200,
+        "phase": "post"
+      },
+      {
+        "kind": "setupSamples",
+        "gt": -1200,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -1200,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -1200,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 800,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 26,
+        "actionSeq": 23,
+        "port": "clk"
+      }
+    ],
+    "status": "DIFFERENT",
+    "counts": {
+      "drive": 213,
+      "edge": 10,
+      "checkpoint": 31,
+      "timing": 0,
+      "gap": 0,
+      "different": 2,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2,
+      "failedChecks": 2
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+    "frozenModelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+    "sameModel": true,
+    "firstDifference": {
+      "kind": "checkpoint",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 17600,
+      "port": "result",
+      "planCheckIndex": 22,
+      "stage": "timeline",
+      "phase": "post",
+      "source": {
+        "file": "src/WordStep.rsl",
+        "line": 76,
+        "column": 13,
+        "start": 2558,
+        "end": 2595,
+        "path": "Issue",
+        "reason": "timeline",
+        "chain": [
+          "Issue",
+          "i=7"
+        ]
+      },
+      "edgeIndex": 7,
+      "expected": 2,
+      "ideal": 28,
+      "operator": "==",
+      "requestedGt": 17600,
+      "logicStatus": "mismatch",
+      "paired": true,
+      "nativeStatus": "FAIL",
+      "observed": 28,
+      "requestMatches": true,
+      "edge": {
+        "gt": 16800,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 295,
+        "actionSeq": 170,
+        "part": "main",
+        "world": {
+          "x": 3,
+          "y": 114,
+          "z": -57
+        },
+        "dimension": "minecraft:overworld",
+        "port": "clk",
+        "before": 0,
+        "after": 15
+      },
+      "receivedEdgeIndex": 7,
+      "candidateOnReceived": 28,
+      "candidateMatches": true,
+      "frozenOnReceived": 28,
+      "frozenMatches": true,
+      "status": "DIFFERENT",
+      "previousMatch": {
+        "gt": 15200,
+        "phase": "post",
+        "port": "result",
+        "planCheckIndex": 19,
+        "observed": 13
+      },
+      "interval": {
+        "fromExclusive": 15200,
+        "toInclusive": 17600
+      },
+      "influence": [
+        {
+          "pin": "result[1]",
+          "lane": 1,
+          "observed": false,
+          "differsFrom": [
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 27,
+          "node": {
+            "name": "acc[1]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 457,
+              "end": 483,
+              "line": 16,
+              "column": 9,
+              "endLine": 16,
+              "endColumn": 35
+            }
+          },
+          "register": {
+            "next": 636,
+            "storage": [
+              48,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1286,
+              "end": 1326,
+              "line": 37,
+              "column": 13,
+              "endLine": 37,
+              "endColumn": 53
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 54,
+              "y": 58,
+              "z": 204
+            },
+            "world": {
+              "x": 54,
+              "y": 138,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        },
+        {
+          "pin": "result[2]",
+          "lane": 2,
+          "observed": true,
+          "differsFrom": [
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 28,
+          "node": {
+            "name": "acc[2]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 457,
+              "end": 483,
+              "line": 16,
+              "column": 9,
+              "endLine": 16,
+              "endColumn": 35
+            }
+          },
+          "register": {
+            "next": 638,
+            "storage": [
+              60,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1286,
+              "end": 1326,
+              "line": 37,
+              "column": 13,
+              "endLine": 37,
+              "endColumn": 53
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 66,
+              "y": 58,
+              "z": 204
+            },
+            "world": {
+              "x": 66,
+              "y": 138,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        },
+        {
+          "pin": "result[3]",
+          "lane": 3,
+          "observed": true,
+          "differsFrom": [
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 29,
+          "node": {
+            "name": "acc[3]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 457,
+              "end": 483,
+              "line": 16,
+              "column": 9,
+              "endLine": 16,
+              "endColumn": 35
+            }
+          },
+          "register": {
+            "next": 640,
+            "storage": [
+              72,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1286,
+              "end": 1326,
+              "line": 37,
+              "column": 13,
+              "endLine": 37,
+              "endColumn": 53
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 78,
+              "y": 58,
+              "z": 204
+            },
+            "world": {
+              "x": 78,
+              "y": 138,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        },
+        {
+          "pin": "result[4]",
+          "lane": 4,
+          "observed": true,
+          "differsFrom": [
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 30,
+          "node": {
+            "name": "acc[4]",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 457,
+              "end": 483,
+              "line": 16,
+              "column": 9,
+              "endLine": 16,
+              "endColumn": 35
+            }
+          },
+          "register": {
+            "next": 642,
+            "storage": [
+              84,
+              34,
+              -2
+            ],
+            "source": {
+              "file": "src/WordStep.rsl",
+              "start": 1286,
+              "end": 1326,
+              "line": 37,
+              "column": 13,
+              "endLine": 37,
+              "endColumn": 53
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 90,
+              "y": 58,
+              "z": 204
+            },
+            "world": {
+              "x": 90,
+              "y": 138,
+              "z": 204
+            },
+            "dimension": "minecraft:overworld"
+          }
+        }
+      ],
+      "rowIndex": 203
+    },
+    "receivedReferenceEdges": 10,
+    "frozenReferenceEdges": 10
+  },
+  {
+    "runId": "run-f72e3016-638f-439d-995e-1d09443033b8",
+    "verdict": "FAIL",
+    "test": "bench.delay.Boundary",
+    "total": 3,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 34,
+        "phase": "pre"
+      },
+      {
+        "kind": "events",
+        "gt": 353,
+        "phase": "tick",
+        "seq": 7453,
+        "actionSeq": 0,
+        "port": "take.beat"
+      }
+    ],
+    "status": "PARTIAL",
+    "counts": {
+      "drive": 0,
+      "edge": 0,
+      "checkpoint": 0,
+      "timing": 2,
+      "gap": 1,
+      "different": 2,
+      "unresolved": 1,
+      "unpaired": 0
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "firstDifference": {
+      "id": "acceptance/requirement-d961e7ce-b0ed-3fc0-b8bc-373f8a321e05",
+      "scope": "ACCEPTANCE",
+      "clock": "take.beat",
+      "windowGt": {
+        "setup": 320,
+        "hold": 16,
+        "validAfter": 28,
+        "minPeriod": 338,
+        "minHigh": 8,
+        "minLow": 8
+      },
+      "observation": "boundary",
+      "source": {
+        "file": "src/Receiver.rsl",
+        "line": 29,
+        "column": 9,
+        "start": 616,
+        "end": 818,
+        "path": "take",
+        "reason": "timing",
+        "chain": [
+          "take"
+        ]
+      },
+      "instance": "take",
+      "kind": "timing",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 34,
+      "phase": "pre",
+      "finding": {
+        "status": "FAIL",
+        "code": "SETUP",
+        "port": "take.x",
+        "firstViolationGt": 34,
+        "firstViolationPhase": "pre",
+        "expected": 0,
+        "actual": 1,
+        "responsibility": "candidate",
+        "edge": {
+          "gt": 353,
+          "phase": "pre",
+          "seq": 7453,
+          "nativePhase": "tick",
+          "world": {
+            "x": 38,
+            "y": 75,
+            "z": 9
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 0
+        }
+      },
+      "status": "DIFFERENT",
+      "observedEdge": {
+        "gt": 353,
+        "phase": "tick",
+        "stage": "timeline",
+        "seq": 7453,
+        "actionSeq": 0,
+        "part": "main",
+        "world": {
+          "x": 38,
+          "y": 75,
+          "z": 9
+        },
+        "dimension": "minecraft:overworld",
+        "port": "take.beat",
+        "before": 0,
+        "after": 6
+      },
+      "rowIndex": 1
+    },
+    "firstUnresolved": {
+      "trialIndex": -1,
+      "trial": "",
+      "kind": "gap",
+      "reason": "REQUIRES_SINGLE_ROOT_CLOCK",
+      "status": "UNRESOLVED",
+      "rowIndex": 0
+    }
+  },
+  {
+    "runId": "run-8d44e086-87da-479f-a8f6-d4b6e03344a0",
+    "verdict": "FAIL",
+    "test": "bench.slot.Issue",
+    "total": 90,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 1488,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 1440,
+        "phase": "action",
+        "seq": 44,
+        "actionSeq": 24,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 1504,
+        "phase": "post"
+      },
+      {
+        "kind": "samples",
+        "gt": 1024,
+        "phase": "post"
+      },
+      {
+        "kind": "setupSamples",
+        "gt": -384,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -384,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -384,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 48,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 8,
+        "actionSeq": 6,
+        "port": "clk"
+      }
+    ],
+    "status": "DIFFERENT",
+    "counts": {
+      "drive": 49,
+      "edge": 8,
+      "checkpoint": 24,
+      "timing": 7,
+      "gap": 0,
+      "different": 19,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2,
+      "failedChecks": 7,
+      "frozenMismatchedChecks": 7
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-1ec1958a-7c96-34b2-800d-76a9de7b4aa9",
+    "frozenModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+    "sameModel": false,
+    "firstDifference": {
+      "kind": "edge",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 1488,
+      "edge": {
+        "gt": 1440,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 44,
+        "actionSeq": 24,
+        "part": "main",
+        "world": {
+          "x": 75,
+          "y": 97,
+          "z": -27
+        },
+        "dimension": "minecraft:overworld",
+        "port": "clk",
+        "before": 0,
+        "after": 15
+      },
+      "boundary": {
+        "gt": 1440,
+        "phase": "post"
+      },
+      "receivedEdgeIndex": 3,
+      "paired": true,
+      "edgeIndex": 3,
+      "actionIndex": 23,
+      "requestedGt": 1440,
+      "requestedInputs": {
+        "clk": true,
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "datum": false
+      },
+      "ideal": {
+        "ack": true,
+        "marker": false,
+        "held": false
+      },
+      "window": {
+        "setupFrom": {
+          "gt": 1072,
+          "phase": "post"
+        },
+        "holdThrough": {
+          "gt": 1472,
+          "phase": "post"
+        },
+        "validFrom": {
+          "gt": 1488,
+          "phase": "post"
+        },
+        "untilExclusive": {
+          "gt": 1920,
+          "phase": "post",
+          "seq": 71,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 30
+        },
+        "periodThrough": {
+          "gt": 1920,
+          "phase": "post"
+        }
+      },
+      "frozenWindow": {
+        "setupFrom": {
+          "gt": 1072,
+          "phase": "post"
+        },
+        "holdThrough": {
+          "gt": 1472,
+          "phase": "post"
+        },
+        "validFrom": {
+          "gt": 1488,
+          "phase": "post"
+        },
+        "untilExclusive": {
+          "gt": 1920,
+          "phase": "post",
+          "seq": 71,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 30
+        },
+        "periodThrough": {
+          "gt": 1920,
+          "phase": "post"
+        }
+      },
+      "receivedInputs": {
+        "reset": false,
+        "request": true,
+        "busy": false,
+        "datum": false
+      },
+      "inputSample": {
+        "gt": 1440,
+        "phase": "post"
+      },
+      "candidateOnReceived": {
+        "ack": true,
+        "marker": false,
+        "held": false
+      },
+      "frozenOnReceived": {
+        "ack": true,
+        "marker": true,
+        "held": true
+      },
+      "observed": {
+        "ack": true,
+        "marker": false,
+        "held": false
+      },
+      "outputSample": {
+        "gt": 1488,
+        "phase": "post"
+      },
+      "candidateMatches": true,
+      "frozenMatches": false,
+      "requestMatches": true,
+      "edgeOnTime": true,
+      "changedInputs": [],
+      "differences": [
+        {
+          "port": "marker",
+          "gt": 1488,
+          "phase": "post",
+          "observed": false,
+          "candidateOnReceived": false,
+          "frozenOnReceived": true,
+          "previousMatch": {
+            "port": "marker",
+            "gt": 1008,
+            "phase": "post",
+            "observed": true,
+            "candidateOnReceived": true,
+            "frozenOnReceived": true
+          },
+          "interval": {
+            "fromExclusive": 1008,
+            "toInclusive": 1488
+          },
+          "influence": [
+            {
+              "pin": "marker",
+              "lane": 0,
+              "observed": false,
+              "differsFrom": [
+                "frozenOnReceived"
+              ],
+              "basis": "STATIC_DEPENDENCY",
+              "gate": 8,
+              "node": {
+                "name": "toggle",
+                "op": "register",
+                "in": [],
+                "source": {
+                  "file": "src/Mailbox.rsl",
+                  "start": 424,
+                  "end": 450,
+                  "line": 20,
+                  "column": 9,
+                  "endLine": 20,
+                  "endColumn": 35
+                }
+              },
+              "register": {
+                "next": 34,
+                "storage": [
+                  84,
+                  11,
+                  -2
+                ],
+                "source": {
+                  "file": "src/Mailbox.rsl",
+                  "start": 832,
+                  "end": 882,
+                  "line": 33,
+                  "column": 13,
+                  "endLine": 33,
+                  "endColumn": 63
+                }
+              },
+              "terminal": {
+                "part": "main",
+                "local": {
+                  "x": 84,
+                  "y": 11,
+                  "z": 0
+                },
+                "world": {
+                  "x": 84,
+                  "y": 107,
+                  "z": 0
+                },
+                "dimension": "minecraft:overworld"
+              }
+            }
+          ]
+        },
+        {
+          "port": "held",
+          "gt": 1488,
+          "phase": "post",
+          "observed": false,
+          "candidateOnReceived": false,
+          "frozenOnReceived": true,
+          "previousMatch": {
+            "port": "held",
+            "gt": 1008,
+            "phase": "post",
+            "observed": true,
+            "candidateOnReceived": true,
+            "frozenOnReceived": true
+          },
+          "interval": {
+            "fromExclusive": 1008,
+            "toInclusive": 1488
+          },
+          "influence": [
+            {
+              "pin": "held",
+              "lane": 0,
+              "observed": false,
+              "differsFrom": [
+                "frozenOnReceived"
+              ],
+              "basis": "STATIC_DEPENDENCY",
+              "gate": 9,
+              "node": {
+                "name": "last",
+                "op": "register",
+                "in": [],
+                "source": {
+                  "file": "src/Mailbox.rsl",
+                  "start": 459,
+                  "end": 483,
+                  "line": 21,
+                  "column": 9,
+                  "endLine": 21,
+                  "endColumn": 33
+                }
+              },
+              "register": {
+                "next": 44,
+                "storage": [
+                  84,
+                  21,
+                  -2
+                ],
+                "source": {
+                  "file": "src/Mailbox.rsl",
+                  "start": 895,
+                  "end": 939,
+                  "line": 34,
+                  "column": 13,
+                  "endLine": 34,
+                  "endColumn": 57
+                }
+              },
+              "terminal": {
+                "part": "main",
+                "local": {
+                  "x": 84,
+                  "y": 21,
+                  "z": 0
+                },
+                "world": {
+                  "x": 84,
+                  "y": 117,
+                  "z": 0
+                },
+                "dimension": "minecraft:overworld"
+              }
+            }
+          ]
+        }
+      ],
+      "phase": "post",
+      "status": "DIFFERENT",
+      "rowIndex": 39
+    },
+    "firstCheckpointDifference": {
+      "kind": "checkpoint",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 1504,
+      "port": "marker",
+      "planCheckIndex": 10,
+      "stage": "timeline",
+      "phase": "post",
+      "source": {
+        "file": "src/Mailbox.rsl",
+        "line": 63,
+        "column": 13,
+        "start": 1835,
+        "end": 1870,
+        "path": "Issue",
+        "reason": "timeline",
+        "chain": [
+          "Issue",
+          "i=3"
+        ]
+      },
+      "edgeIndex": 3,
+      "expected": true,
+      "ideal": false,
+      "operator": "==",
+      "requestedGt": 1504,
+      "logicStatus": "mismatch",
+      "paired": true,
+      "nativeStatus": "FAIL",
+      "observed": false,
+      "requestMatches": true,
+      "edge": {
+        "gt": 1440,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 44,
+        "actionSeq": 24,
+        "part": "main",
+        "world": {
+          "x": 75,
+          "y": 97,
+          "z": -27
+        },
+        "dimension": "minecraft:overworld",
+        "port": "clk",
+        "before": 0,
+        "after": 15
+      },
+      "receivedEdgeIndex": 3,
+      "candidateOnReceived": false,
+      "candidateMatches": true,
+      "frozenOnReceived": true,
+      "frozenMatches": false,
+      "status": "DIFFERENT",
+      "previousMatch": {
+        "gt": 1024,
+        "phase": "post",
+        "port": "marker",
+        "planCheckIndex": 7,
+        "observed": true
+      },
+      "interval": {
+        "fromExclusive": 1024,
+        "toInclusive": 1504
+      },
+      "influence": [
+        {
+          "pin": "marker",
+          "lane": 0,
+          "observed": false,
+          "differsFrom": [
+            "frozenOnReceived",
+            "expected"
+          ],
+          "basis": "STATIC_DEPENDENCY",
+          "gate": 8,
+          "node": {
+            "name": "toggle",
+            "op": "register",
+            "in": [],
+            "source": {
+              "file": "src/Mailbox.rsl",
+              "start": 424,
+              "end": 450,
+              "line": 20,
+              "column": 9,
+              "endLine": 20,
+              "endColumn": 35
+            }
+          },
+          "register": {
+            "next": 34,
+            "storage": [
+              84,
+              11,
+              -2
+            ],
+            "source": {
+              "file": "src/Mailbox.rsl",
+              "start": 832,
+              "end": 882,
+              "line": 33,
+              "column": 13,
+              "endLine": 33,
+              "endColumn": 63
+            }
+          },
+          "terminal": {
+            "part": "main",
+            "local": {
+              "x": 84,
+              "y": 11,
+              "z": 0
+            },
+            "world": {
+              "x": 84,
+              "y": 107,
+              "z": 0
+            },
+            "dimension": "minecraft:overworld"
+          }
+        }
+      ],
+      "rowIndex": 43
+    },
+    "receivedReferenceEdges": 8,
+    "frozenReferenceEdges": 8
+  },
+  {
+    "runId": "run-c7275aef-5284-4b60-936f-1c0cfee21cb9",
+    "verdict": "PASS",
+    "test": "bench.slot.Issue",
+    "total": 83,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "setupSamples",
+        "gt": -384,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -384,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -384,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "clk"
+      },
+      {
+        "kind": "samples",
+        "gt": 48,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 8,
+        "actionSeq": 6,
+        "port": "clk"
+      }
+    ],
+    "status": "MATCH",
+    "counts": {
+      "drive": 49,
+      "edge": 8,
+      "checkpoint": 24,
+      "timing": 0,
+      "gap": 0,
+      "different": 0,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+    "frozenModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+    "sameModel": true,
+    "receivedReferenceEdges": 8,
+    "frozenReferenceEdges": 8
+  },
+  {
+    "runId": "run-835bd30a-9bd1-4aca-990a-6e78ecb2618c",
+    "verdict": "ERROR",
+    "test": "bench.bank.ReadWrite",
+    "total": 82,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 111,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 576,
+        "phase": "action",
+        "seq": 32,
+        "actionSeq": 16,
+        "port": "tick"
+      },
+      {
+        "kind": "setupSamples",
+        "gt": -466,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -466,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "tick"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -466,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "tick"
+      },
+      {
+        "kind": "samples",
+        "gt": 56,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 14,
+        "actionSeq": 10,
+        "port": "tick"
+      }
+    ],
+    "status": "PARTIAL",
+    "counts": {
+      "drive": 59,
+      "edge": 9,
+      "checkpoint": 10,
+      "timing": 2,
+      "gap": 0,
+      "different": 2,
+      "unresolved": 16,
+      "unpaired": 0,
+      "initial": 2
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+    "frozenModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+    "sameModel": true,
+    "firstDifference": {
+      "id": "acceptance/requirement-2ad98320-4766-3a47-b1a3-ce515ff5ca73",
+      "scope": "ACCEPTANCE",
+      "clock": "tick",
+      "windowGt": {
+        "setup": 466,
+        "hold": 48,
+        "validAfter": 56,
+        "minPeriod": 576,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "observation": "boundary",
+      "source": {
+        "file": "src/Bank.rsl",
+        "line": 20,
+        "column": 9,
+        "start": 477,
+        "end": 674,
+        "path": "",
+        "reason": "timing",
+        "chain": [
+          ""
+        ]
+      },
+      "instance": "bench.bank.Bank",
+      "kind": "timing",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 111,
+      "phase": "post",
+      "finding": {
+        "status": "ERROR",
+        "code": "SETUP",
+        "port": "write",
+        "firstViolationGt": 111,
+        "firstViolationPhase": "post",
+        "expected": 1,
+        "actual": 0,
+        "responsibility": "input",
+        "edge": {
+          "gt": 576,
+          "phase": "post",
+          "seq": 32,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 16
+        }
+      },
+      "status": "DIFFERENT",
+      "observedEdge": {
+        "gt": 576,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 32,
+        "actionSeq": 16,
+        "part": "main",
+        "world": {
+          "x": 131,
+          "y": 97,
+          "z": -30
+        },
+        "dimension": "minecraft:overworld",
+        "port": "tick",
+        "before": 0,
+        "after": 15
+      },
+      "rowIndex": 20
+    },
+    "firstUnresolved": {
+      "kind": "edge",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 576,
+      "edge": {
+        "gt": 576,
+        "phase": "action",
+        "stage": "timeline",
+        "seq": 32,
+        "actionSeq": 16,
+        "part": "main",
+        "world": {
+          "x": 131,
+          "y": 97,
+          "z": -30
+        },
+        "dimension": "minecraft:overworld",
+        "port": "tick",
+        "before": 0,
+        "after": 15
+      },
+      "boundary": {
+        "gt": 576,
+        "phase": "post"
+      },
+      "receivedEdgeIndex": 1,
+      "paired": true,
+      "edgeIndex": 1,
+      "actionIndex": 15,
+      "requestedGt": 576,
+      "requestedInputs": {
+        "tick": true,
+        "reset": false,
+        "write": false,
+        "addr": 0,
+        "data": 9
+      },
+      "ideal": {
+        "captured": 9
+      },
+      "window": {
+        "setupFrom": {
+          "gt": 110,
+          "phase": "post"
+        },
+        "holdThrough": {
+          "gt": 624,
+          "phase": "post"
+        },
+        "validFrom": {
+          "gt": 632,
+          "phase": "post"
+        },
+        "untilExclusive": {
+          "gt": 1152,
+          "phase": "post",
+          "seq": 61,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 22
+        },
+        "periodThrough": {
+          "gt": 1152,
+          "phase": "post"
+        }
+      },
+      "frozenWindow": {
+        "setupFrom": {
+          "gt": 110,
+          "phase": "post"
+        },
+        "holdThrough": {
+          "gt": 624,
+          "phase": "post"
+        },
+        "validFrom": {
+          "gt": 632,
+          "phase": "post"
+        },
+        "untilExclusive": {
+          "gt": 1152,
+          "phase": "post",
+          "seq": 61,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 22
+        },
+        "periodThrough": {
+          "gt": 1152,
+          "phase": "post"
+        }
+      },
+      "receivedInputs": {
+        "reset": false,
+        "write": false,
+        "addr": 0,
+        "data": 9
+      },
+      "inputSample": {
+        "gt": 576,
+        "phase": "post"
+      },
+      "candidateStop": "UNCONFIRMED_SAMPLING_WINDOW",
+      "frozenStop": "UNCONFIRMED_SAMPLING_WINDOW",
+      "observed": {
+        "captured": 9
+      },
+      "outputSample": {
+        "gt": 632,
+        "phase": "post"
+      },
+      "requestMatches": true,
+      "edgeOnTime": true,
+      "changedInputs": [],
+      "status": "UNRESOLVED",
+      "gap": "UNCONFIRMED_SAMPLING_WINDOW",
+      "rowIndex": 23
+    },
+    "receivedReferenceEdges": 1,
+    "frozenReferenceEdges": 1
+  },
+  {
+    "runId": "run-db4b38b3-c0c0-4a3a-920f-976de0c1fed3",
+    "verdict": "PASS",
+    "test": "bench.bank.ReadWrite",
+    "total": 80,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "setupSamples",
+        "gt": -466,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": -466,
+        "phase": "action",
+        "seq": 1,
+        "actionSeq": 1,
+        "port": "tick"
+      },
+      {
+        "kind": "driveReadbacks",
+        "gt": -466,
+        "phase": "action",
+        "requestSeq": 1,
+        "actionSeq": 1,
+        "port": "tick"
+      },
+      {
+        "kind": "samples",
+        "gt": 56,
+        "phase": "post"
+      },
+      {
+        "kind": "events",
+        "gt": 0,
+        "phase": "action",
+        "seq": 14,
+        "actionSeq": 10,
+        "port": "tick"
+      }
+    ],
+    "status": "MATCH",
+    "counts": {
+      "drive": 59,
+      "edge": 9,
+      "checkpoint": 10,
+      "timing": 0,
+      "gap": 0,
+      "different": 0,
+      "unresolved": 0,
+      "unpaired": 0,
+      "initial": 2
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "candidateModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+    "frozenModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+    "sameModel": true,
+    "receivedReferenceEdges": 9,
+    "frozenReferenceEdges": 9
+  },
+  {
+    "runId": "run-f73fbae1-a731-4b99-9089-5809c3c56b0f",
+    "verdict": "FAIL",
+    "test": "bench.delay.Boundary",
+    "total": 3,
+    "viewVersion": 2,
+    "verified": true,
+    "traces": [
+      {
+        "kind": "samples",
+        "gt": 34,
+        "phase": "pre"
+      },
+      {
+        "kind": "events",
+        "gt": 353,
+        "phase": "tick",
+        "seq": 7453,
+        "actionSeq": 0,
+        "port": "take.beat"
+      }
+    ],
+    "status": "PARTIAL",
+    "counts": {
+      "drive": 0,
+      "edge": 0,
+      "checkpoint": 0,
+      "timing": 2,
+      "gap": 1,
+      "different": 2,
+      "unresolved": 1,
+      "unpaired": 0
+    },
+    "observationPlan": {
+      "status": "NOT_RECORDED",
+      "source": "ARCHIVED_EVENTS_AND_SAMPLES"
+    },
+    "firstDifference": {
+      "id": "acceptance/requirement-d961e7ce-b0ed-3fc0-b8bc-373f8a321e05",
+      "scope": "ACCEPTANCE",
+      "clock": "take.beat",
+      "windowGt": {
+        "setup": 320,
+        "hold": 16,
+        "validAfter": 28,
+        "minPeriod": 338,
+        "minHigh": 8,
+        "minLow": 8
+      },
+      "observation": "boundary",
+      "source": {
+        "file": "src/Receiver.rsl",
+        "line": 29,
+        "column": 9,
+        "start": 616,
+        "end": 818,
+        "path": "take",
+        "reason": "timing",
+        "chain": [
+          "take"
+        ]
+      },
+      "instance": "take",
+      "kind": "timing",
+      "trial": "default",
+      "trialIndex": 0,
+      "gt": 34,
+      "phase": "pre",
+      "finding": {
+        "status": "FAIL",
+        "code": "SETUP",
+        "port": "take.x",
+        "firstViolationGt": 34,
+        "firstViolationPhase": "pre",
+        "expected": 0,
+        "actual": 1,
+        "responsibility": "candidate",
+        "edge": {
+          "gt": 353,
+          "phase": "pre",
+          "seq": 7453,
+          "nativePhase": "tick",
+          "world": {
+            "x": 38,
+            "y": 75,
+            "z": 9
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 0
+        }
+      },
+      "status": "DIFFERENT",
+      "observedEdge": {
+        "gt": 353,
+        "phase": "tick",
+        "stage": "timeline",
+        "seq": 7453,
+        "actionSeq": 0,
+        "part": "main",
+        "world": {
+          "x": 38,
+          "y": 75,
+          "z": 9
+        },
+        "dimension": "minecraft:overworld",
+        "port": "take.beat",
+        "before": 0,
+        "after": 6
+      },
+      "rowIndex": 1
+    },
+    "firstUnresolved": {
+      "trialIndex": -1,
+      "trial": "",
+      "kind": "gap",
+      "reason": "REQUIRES_SINGLE_ROOT_CLOCK",
+      "status": "UNRESOLVED",
+      "rowIndex": 0
+    }
+  }
+]

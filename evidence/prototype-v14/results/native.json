@@ -1,0 +1,4916 @@
+{
+  "slotBase": {
+    "runId": "run-134f7eb8-d11c-4800-962b-957d10cfcc24",
+    "designId": "design-63e373f1-7f33-3195-a391-6b591f9a0e33",
+    "candidateId": "candidate-f37aafbf-4b20-4f8b-ac4d-fb82ac73f555",
+    "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+    "status": "PASS",
+    "advancedGt": 4224,
+    "cells": 25807,
+    "split": false,
+    "counts": {
+      "trials": 1,
+      "drives": 49,
+      "driveDifferences": 0,
+      "edges": 8,
+      "edgeInputDifferences": 0,
+      "candidateEdgesCompared": 8,
+      "candidateOutputDifferences": 0,
+      "checks": 24,
+      "unresolved": 0,
+      "logicMismatches": 0,
+      "nativeMismatches": 0,
+      "valueDifferences": 0,
+      "inputWindowViolations": 0,
+      "candidateFindings": 0,
+      "frozenFindings": 0
+    },
+    "writes": [
+      [
+        2,
+        true,
+        true
+      ],
+      [
+        5,
+        true,
+        true
+      ],
+      [
+        7,
+        false,
+        false
+      ]
+    ],
+    "binding": {
+      "status": "verified",
+      "missing": [],
+      "mismatched": [],
+      "test": "bench.slot.Issue",
+      "designId": "design-63e373f1-7f33-3195-a391-6b591f9a0e33",
+      "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+      "candidateId": "candidate-f37aafbf-4b20-4f8b-ac4d-fb82ac73f555",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "candidateRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "specRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "planId": "plan-264ff558-cf38-37dc-bee6-3017313be2ef",
+      "logicJobId": "job-3c2284e4-1849-474f-a870-202de3160d4c",
+      "previewModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+      "candidateModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+      "frozenModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d"
+    },
+    "classification": [
+      "checkedValuesAgree"
+    ],
+    "firstLogicMismatch": null,
+    "firstNativeMismatch": null,
+    "firstFrozenFinding": null,
+    "firstWindowViolation": null,
+    "initial": {
+      "at": {
+        "gt": 0,
+        "phase": "pre"
+      },
+      "declaredOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "observedOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "matches": true,
+      "coldStart": "NOT_RUN",
+      "unassisted": false,
+      "storage": {
+        "status": "notRecorded"
+      }
+    },
+    "outputTransitions": {
+      "ack": [
+        {
+          "seq": 124687,
+          "gt": 970,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 163399,
+          "gt": 1930,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 180853,
+          "gt": 2410,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 220370,
+          "gt": 2890,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 241734,
+          "gt": 3370,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "marker": [
+        {
+          "seq": 124751,
+          "gt": 972,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 180949,
+          "gt": 2412,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 241798,
+          "gt": 3372,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "held": [
+        {
+          "seq": 124829,
+          "gt": 974,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 241911,
+          "gt": 3374,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "edge": {
+          "gt": 0,
+          "phase": "post",
+          "seq": 75418,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 6
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 48,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 480,
+        "edge": {
+          "gt": 480,
+          "phase": "post",
+          "seq": 106652,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 12
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 528,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 960,
+        "edge": {
+          "gt": 960,
+          "phase": "post",
+          "seq": 124571,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 18
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 1008,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 1440,
+        "edge": {
+          "gt": 1440,
+          "phase": "post",
+          "seq": 156380,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 24
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1488,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 1920,
+        "edge": {
+          "gt": 1920,
+          "phase": "post",
+          "seq": 163251,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 30
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1968,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 2400,
+        "edge": {
+          "gt": 2400,
+          "phase": "post",
+          "seq": 180737,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 36
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 2448,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 2880,
+        "edge": {
+          "gt": 2880,
+          "phase": "post",
+          "seq": 220222,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 42
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 2928,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 3360,
+        "edge": {
+          "gt": 3360,
+          "phase": "post",
+          "seq": 241618,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 48
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 3408,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        }
+      }
+    ],
+    "referenceStop": null,
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      }
+    ]
+  },
+  "slotBad": {
+    "runId": "run-8d44e086-87da-479f-a8f6-d4b6e03344a0",
+    "designId": "design-59fe6a04-0344-32b3-bcfb-edf5c2e93b4e",
+    "candidateId": "candidate-ffc4616f-15fb-4c49-8af1-6b147ba75ab6",
+    "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+    "status": "FAIL",
+    "advancedGt": 4224,
+    "cells": 15982,
+    "split": true,
+    "counts": {
+      "trials": 1,
+      "drives": 49,
+      "driveDifferences": 0,
+      "edges": 8,
+      "edgeInputDifferences": 0,
+      "candidateEdgesCompared": 8,
+      "candidateOutputDifferences": 0,
+      "checks": 24,
+      "unresolved": 0,
+      "logicMismatches": 7,
+      "nativeMismatches": 7,
+      "valueDifferences": 0,
+      "inputWindowViolations": 0,
+      "candidateFindings": 0,
+      "frozenFindings": 7
+    },
+    "writes": [
+      [
+        2,
+        true,
+        true
+      ],
+      [
+        3,
+        false,
+        false
+      ],
+      [
+        5,
+        true,
+        true
+      ],
+      [
+        7,
+        false,
+        false
+      ]
+    ],
+    "binding": {
+      "status": "verified",
+      "missing": [],
+      "mismatched": [],
+      "test": "bench.slot.Issue",
+      "designId": "design-59fe6a04-0344-32b3-bcfb-edf5c2e93b4e",
+      "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+      "candidateId": "candidate-ffc4616f-15fb-4c49-8af1-6b147ba75ab6",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "candidateRevision": "rev-ec05d138-0044-32e9-ac1b-a66a346dbeee",
+      "specRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "planId": "plan-264ff558-cf38-37dc-bee6-3017313be2ef",
+      "logicJobId": "job-42e31f0c-86e0-4592-8f93-41a8732fcef5",
+      "previewModelId": "logic-model-1ec1958a-7c96-34b2-800d-76a9de7b4aa9",
+      "candidateModelId": "logic-model-1ec1958a-7c96-34b2-800d-76a9de7b4aa9",
+      "frozenModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d"
+    },
+    "classification": [
+      "sharedValueMismatch",
+      "frozenContractFinding"
+    ],
+    "firstLogicMismatch": {
+      "trial": "default",
+      "planCheckIndex": 10,
+      "stage": "timeline",
+      "gt": 1504,
+      "phase": "post",
+      "edgeIndex": 3,
+      "port": "marker",
+      "expected": true,
+      "ideal": false,
+      "observed": false,
+      "logicStatus": "mismatch",
+      "nativeStatus": "FAIL",
+      "paired": true,
+      "comparison": "same"
+    },
+    "firstNativeMismatch": {
+      "trial": "default",
+      "planCheckIndex": 10,
+      "stage": "timeline",
+      "gt": 1504,
+      "phase": "post",
+      "edgeIndex": 3,
+      "port": "marker",
+      "expected": true,
+      "ideal": false,
+      "observed": false,
+      "logicStatus": "mismatch",
+      "nativeStatus": "FAIL",
+      "paired": true,
+      "comparison": "same"
+    },
+    "firstFrozenFinding": {
+      "trial": "default",
+      "status": "FAIL",
+      "code": "OUTPUT_VALID",
+      "port": "marker",
+      "firstViolationGt": 1488,
+      "firstViolationPhase": "post",
+      "expected": true,
+      "actual": false,
+      "responsibility": "candidate",
+      "edge": {
+        "gt": 1440,
+        "phase": "post",
+        "seq": 44,
+        "nativePhase": "action",
+        "world": {
+          "x": 75,
+          "y": 97,
+          "z": -27
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 24
+      }
+    },
+    "firstWindowViolation": null,
+    "initial": {
+      "at": {
+        "gt": 0,
+        "phase": "pre"
+      },
+      "declaredOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "observedOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "matches": true,
+      "coldStart": "NOT_RUN",
+      "unassisted": false,
+      "storage": {
+        "status": "recorded",
+        "bits": 3,
+        "declared": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "installed": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "timelineStart": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "matches": true
+      }
+    },
+    "outputTransitions": {
+      "ack": [
+        {
+          "seq": 35,
+          "gt": 986,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 82,
+          "gt": 1946,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 96,
+          "gt": 2426,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 117,
+          "gt": 2906,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 130,
+          "gt": 3386,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "marker": [
+        {
+          "seq": 36,
+          "gt": 986,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 56,
+          "gt": 1466,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 97,
+          "gt": 2426,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 138,
+          "gt": 3386,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "held": [
+        {
+          "seq": 37,
+          "gt": 986,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 64,
+          "gt": 1466,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 98,
+          "gt": 2426,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 146,
+          "gt": 3386,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "edge": {
+          "gt": 0,
+          "phase": "post",
+          "seq": 8,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 6
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 48,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 480,
+        "edge": {
+          "gt": 480,
+          "phase": "post",
+          "seq": 20,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 12
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 528,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 960,
+        "edge": {
+          "gt": 960,
+          "phase": "post",
+          "seq": 29,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 18
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 1008,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 1440,
+        "edge": {
+          "gt": 1440,
+          "phase": "post",
+          "seq": 44,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 24
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1488,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 1920,
+        "edge": {
+          "gt": 1920,
+          "phase": "post",
+          "seq": 71,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 30
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1968,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 2400,
+        "edge": {
+          "gt": 2400,
+          "phase": "post",
+          "seq": 90,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 36
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 2448,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 2880,
+        "edge": {
+          "gt": 2880,
+          "phase": "post",
+          "seq": 106,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 42
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 2928,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 3360,
+        "edge": {
+          "gt": 3360,
+          "phase": "post",
+          "seq": 124,
+          "nativePhase": "action",
+          "world": {
+            "x": 75,
+            "y": 97,
+            "z": -27
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 48
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 3408,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      }
+    ],
+    "referenceStop": null,
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "FAIL",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      }
+    ]
+  },
+  "slotFixed": {
+    "runId": "run-c7275aef-5284-4b60-936f-1c0cfee21cb9",
+    "designId": "design-63e373f1-7f33-3195-a391-6b591f9a0e33",
+    "candidateId": "candidate-8dae5188-1080-4b20-bcf9-58b1c7a43f5c",
+    "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+    "status": "PASS",
+    "advancedGt": 4224,
+    "cells": 25807,
+    "split": true,
+    "counts": {
+      "trials": 1,
+      "drives": 49,
+      "driveDifferences": 0,
+      "edges": 8,
+      "edgeInputDifferences": 0,
+      "candidateEdgesCompared": 8,
+      "candidateOutputDifferences": 0,
+      "checks": 24,
+      "unresolved": 0,
+      "logicMismatches": 0,
+      "nativeMismatches": 0,
+      "valueDifferences": 0,
+      "inputWindowViolations": 0,
+      "candidateFindings": 0,
+      "frozenFindings": 0
+    },
+    "writes": [
+      [
+        2,
+        true,
+        true
+      ],
+      [
+        5,
+        true,
+        true
+      ],
+      [
+        7,
+        false,
+        false
+      ]
+    ],
+    "binding": {
+      "status": "verified",
+      "missing": [],
+      "mismatched": [],
+      "test": "bench.slot.Issue",
+      "designId": "design-63e373f1-7f33-3195-a391-6b591f9a0e33",
+      "specId": "spec-8a6ca04d-7427-39bc-8c93-cbd43407b1db",
+      "candidateId": "candidate-8dae5188-1080-4b20-bcf9-58b1c7a43f5c",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "candidateRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "specRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "planId": "plan-264ff558-cf38-37dc-bee6-3017313be2ef",
+      "logicJobId": "job-89d926c3-c43e-4b81-ab09-f61d04e2f4e1",
+      "previewModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+      "candidateModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d",
+      "frozenModelId": "logic-model-37f0ff45-5237-31b7-a36a-99d15608a08d"
+    },
+    "classification": [
+      "checkedValuesAgree"
+    ],
+    "firstLogicMismatch": null,
+    "firstNativeMismatch": null,
+    "firstFrozenFinding": null,
+    "firstWindowViolation": null,
+    "initial": {
+      "at": {
+        "gt": 0,
+        "phase": "pre"
+      },
+      "declaredOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "observedOutputs": {
+        "ack": false,
+        "marker": false,
+        "held": false
+      },
+      "matches": true,
+      "coldStart": "NOT_RUN",
+      "unassisted": false,
+      "storage": {
+        "status": "recorded",
+        "bits": 3,
+        "declared": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "installed": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "timelineStart": {
+          "seen": false,
+          "toggle": false,
+          "last": false
+        },
+        "matches": true
+      }
+    },
+    "outputTransitions": {
+      "ack": [
+        {
+          "seq": 60,
+          "gt": 970,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 118,
+          "gt": 1930,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 138,
+          "gt": 2410,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 186,
+          "gt": 2890,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 205,
+          "gt": 3370,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "marker": [
+        {
+          "seq": 62,
+          "gt": 972,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 146,
+          "gt": 2412,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 207,
+          "gt": 3372,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        }
+      ],
+      "held": [
+        {
+          "seq": 63,
+          "gt": 974,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 215,
+          "gt": 3374,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "edge": {
+          "gt": 0,
+          "phase": "post",
+          "seq": 8,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 6
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 48,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 480,
+        "edge": {
+          "gt": 480,
+          "phase": "post",
+          "seq": 34,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 12
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": true,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 528,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 960,
+        "edge": {
+          "gt": 960,
+          "phase": "post",
+          "seq": 57,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 18
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 1008,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 1440,
+        "edge": {
+          "gt": 1440,
+          "phase": "post",
+          "seq": 86,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 24
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1488,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 1920,
+        "edge": {
+          "gt": 1920,
+          "phase": "post",
+          "seq": 109,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 30
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 1968,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "observed": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": true,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": true,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 2400,
+        "edge": {
+          "gt": 2400,
+          "phase": "post",
+          "seq": 135,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 36
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": true
+        },
+        "validFrom": {
+          "gt": 2448,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "observed": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": false,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": false,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 2880,
+        "edge": {
+          "gt": 2880,
+          "phase": "post",
+          "seq": 177,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 42
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 2928,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "observed": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "candidateOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "frozenOnReceived": {
+          "ack": false,
+          "marker": false,
+          "held": true
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": false,
+            "toggle": false,
+            "last": true
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 3360,
+        "edge": {
+          "gt": 3360,
+          "phase": "post",
+          "seq": 202,
+          "nativePhase": "action",
+          "world": {
+            "x": 64,
+            "y": 97,
+            "z": -11
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 48
+        },
+        "requestedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "receivedInputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "datum": false
+        },
+        "validFrom": {
+          "gt": 3408,
+          "phase": "post"
+        },
+        "ideal": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "observed": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "candidateOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "frozenOnReceived": {
+          "ack": true,
+          "marker": true,
+          "held": false
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "seen": true,
+            "toggle": true,
+            "last": false
+          },
+          "sameAtValidFrom": true
+        }
+      }
+    ],
+    "referenceStop": null,
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 544,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1024,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1504,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 1984,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2464,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "ack"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "marker"
+        ]
+      },
+      {
+        "gt": 3424,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "held"
+        ]
+      }
+    ]
+  },
+  "bankGood": {
+    "runId": "run-db4b38b3-c0c0-4a3a-920f-976de0c1fed3",
+    "designId": "design-deff0f23-444d-300c-a667-2e6028e9d583",
+    "candidateId": "candidate-ebc3ca5c-cdba-42ac-bec9-ee1a5ac8dcab",
+    "specId": "spec-9fed4fe5-f125-3998-9309-bfa46c1148f4",
+    "status": "PASS",
+    "advancedGt": 5650,
+    "cells": 251742,
+    "split": true,
+    "counts": {
+      "trials": 1,
+      "drives": 59,
+      "driveDifferences": 0,
+      "edges": 9,
+      "edgeInputDifferences": 0,
+      "candidateEdgesCompared": 9,
+      "candidateOutputDifferences": 0,
+      "checks": 10,
+      "unresolved": 0,
+      "logicMismatches": 0,
+      "nativeMismatches": 0,
+      "valueDifferences": 0,
+      "inputWindowViolations": 0,
+      "candidateFindings": 0,
+      "frozenFindings": 0
+    },
+    "binding": {
+      "status": "verified",
+      "missing": [],
+      "mismatched": [],
+      "test": "bench.bank.ReadWrite",
+      "designId": "design-deff0f23-444d-300c-a667-2e6028e9d583",
+      "specId": "spec-9fed4fe5-f125-3998-9309-bfa46c1148f4",
+      "candidateId": "candidate-ebc3ca5c-cdba-42ac-bec9-ee1a5ac8dcab",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "candidateRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "specRevision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+      "planId": "plan-f1186a04-5e26-3671-a00d-06d5f09daa77",
+      "logicJobId": "job-af791030-f70b-4a0d-b6d4-e72b29e9c32c",
+      "previewModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+      "candidateModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+      "frozenModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f"
+    },
+    "classification": [
+      "checkedValuesAgree"
+    ],
+    "firstLogicMismatch": null,
+    "firstNativeMismatch": null,
+    "firstFrozenFinding": null,
+    "firstWindowViolation": null,
+    "initial": {
+      "at": {
+        "gt": 0,
+        "phase": "pre"
+      },
+      "declaredOutputs": {
+        "captured": 0
+      },
+      "observedOutputs": {
+        "captured": 0
+      },
+      "matches": true,
+      "coldStart": "NOT_RUN",
+      "unassisted": false,
+      "storage": {
+        "status": "recorded",
+        "bits": 16,
+        "declared": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "installed": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "timelineStart": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "matches": true
+      }
+    },
+    "outputTransitions": {
+      "captured[0]": [
+        {
+          "seq": 23,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 147,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[1]": [
+        {
+          "seq": 24,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 45,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 65,
+          "gt": 1188,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 85,
+          "gt": 1764,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[2]": [
+        {
+          "seq": 25,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 53,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 86,
+          "gt": 1764,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 155,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[3]": [
+        {
+          "seq": 54,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 105,
+          "gt": 2340,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 125,
+          "gt": 2916,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 163,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "edge": {
+          "gt": 0,
+          "phase": "post",
+          "seq": 14,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 10
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 56,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 7
+        },
+        "observed": {
+          "captured": 7
+        },
+        "candidateOnReceived": {
+          "captured": 7
+        },
+        "frozenOnReceived": {
+          "captured": 7
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 7
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 576,
+        "edge": {
+          "gt": 576,
+          "phase": "post",
+          "seq": 32,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 16
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 632,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 9
+        },
+        "observed": {
+          "captured": 9
+        },
+        "candidateOnReceived": {
+          "captured": 9
+        },
+        "frozenOnReceived": {
+          "captured": 9
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 9
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 1152,
+        "edge": {
+          "gt": 1152,
+          "phase": "post",
+          "seq": 61,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 22
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 1208,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 11
+        },
+        "observed": {
+          "captured": 11
+        },
+        "candidateOnReceived": {
+          "captured": 11
+        },
+        "frozenOnReceived": {
+          "captured": 11
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 11
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 1728,
+        "edge": {
+          "gt": 1728,
+          "phase": "post",
+          "seq": 73,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 28
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 1784,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 13
+        },
+        "observed": {
+          "captured": 13
+        },
+        "candidateOnReceived": {
+          "captured": 13
+        },
+        "frozenOnReceived": {
+          "captured": 13
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 13
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 2304,
+        "edge": {
+          "gt": 2304,
+          "phase": "post",
+          "seq": 94,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 34
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 3,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 3,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 2360,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 5
+        },
+        "observed": {
+          "captured": 5
+        },
+        "candidateOnReceived": {
+          "captured": 5
+        },
+        "frozenOnReceived": {
+          "captured": 5
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 5
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 2880,
+        "edge": {
+          "gt": 2880,
+          "phase": "post",
+          "seq": 113,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 40
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": true,
+          "write": true,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": true,
+          "write": true,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 2936,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 13
+        },
+        "observed": {
+          "captured": 13
+        },
+        "candidateOnReceived": {
+          "captured": 13
+        },
+        "frozenOnReceived": {
+          "captured": 13
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 13
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 3456,
+        "edge": {
+          "gt": 3456,
+          "phase": "post",
+          "seq": 134,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 46
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 3512,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": {
+          "captured": 0
+        },
+        "frozenOnReceived": {
+          "captured": 0
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 4032,
+        "edge": {
+          "gt": 4032,
+          "phase": "post",
+          "seq": 170,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 52
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 4088,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": {
+          "captured": 0
+        },
+        "frozenOnReceived": {
+          "captured": 0
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 4608,
+        "edge": {
+          "gt": 4608,
+          "phase": "post",
+          "seq": 180,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 58
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 4664,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": {
+          "captured": 0
+        },
+        "frozenOnReceived": {
+          "captured": 0
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": true
+        }
+      }
+    ],
+    "referenceStop": null,
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 0,
+        "phase": "post",
+        "stage": "setup",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 640,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 1216,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 1792,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 2368,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 3520,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 4096,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 4672,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      }
+    ]
+  },
+  "bankLate": {
+    "runId": "run-835bd30a-9bd1-4aca-990a-6e78ecb2618c",
+    "designId": "design-deff0f23-444d-300c-a667-2e6028e9d583",
+    "candidateId": "candidate-b9e167ff-0d26-4f33-90bb-fec7e638e405",
+    "specId": "spec-58838414-948e-33e8-b36a-937f058fd0c6",
+    "status": "ERROR",
+    "advancedGt": 5650,
+    "cells": 251742,
+    "split": true,
+    "counts": {
+      "trials": 1,
+      "drives": 59,
+      "driveDifferences": 0,
+      "edges": 9,
+      "edgeInputDifferences": 0,
+      "candidateEdgesCompared": 1,
+      "candidateOutputDifferences": 0,
+      "checks": 10,
+      "unresolved": 0,
+      "logicMismatches": 0,
+      "nativeMismatches": 0,
+      "valueDifferences": 0,
+      "inputWindowViolations": 1,
+      "candidateFindings": 1,
+      "frozenFindings": 1
+    },
+    "binding": {
+      "status": "verified",
+      "missing": [],
+      "mismatched": [],
+      "test": "bench.bank.ReadWrite",
+      "designId": "design-deff0f23-444d-300c-a667-2e6028e9d583",
+      "specId": "spec-58838414-948e-33e8-b36a-937f058fd0c6",
+      "candidateId": "candidate-b9e167ff-0d26-4f33-90bb-fec7e638e405",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "candidateRevision": "rev-fae34c7a-0cbd-334f-94c6-89439944f8ec",
+      "specRevision": "rev-fae34c7a-0cbd-334f-94c6-89439944f8ec",
+      "planId": "plan-0103c959-2991-3f8a-9d7c-0ecbad0f37e0",
+      "logicJobId": "job-c34a7e79-683d-442e-a149-cbd094efb6bc",
+      "previewModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+      "candidateModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f",
+      "frozenModelId": "logic-model-f7811d51-c823-377f-9c1a-da5ec937415f"
+    },
+    "classification": [
+      "inputTimingViolation",
+      "frozenContractFinding"
+    ],
+    "firstLogicMismatch": null,
+    "firstNativeMismatch": null,
+    "firstFrozenFinding": {
+      "trial": "default",
+      "status": "ERROR",
+      "code": "SETUP",
+      "port": "write",
+      "firstViolationGt": 111,
+      "firstViolationPhase": "post",
+      "expected": 1,
+      "actual": 0,
+      "responsibility": "input",
+      "edge": {
+        "gt": 576,
+        "phase": "post",
+        "seq": 32,
+        "nativePhase": "action",
+        "world": {
+          "x": 131,
+          "y": 97,
+          "z": -30
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 16
+      }
+    },
+    "firstWindowViolation": {
+      "trial": "default",
+      "edgeIndex": 1,
+      "edge": {
+        "gt": 576,
+        "phase": "post",
+        "seq": 32,
+        "nativePhase": "action",
+        "world": {
+          "x": 131,
+          "y": 97,
+          "z": -30
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 16
+      },
+      "code": "SETUP",
+      "port": "write",
+      "gt": 111,
+      "phase": "post",
+      "before": true,
+      "after": false,
+      "requiredGt": 466,
+      "availableAfterChangeGt": 465.0,
+      "lateByGt": 1.0
+    },
+    "initial": {
+      "at": {
+        "gt": 0,
+        "phase": "pre"
+      },
+      "declaredOutputs": {
+        "captured": 0
+      },
+      "observedOutputs": {
+        "captured": 0
+      },
+      "matches": true,
+      "coldStart": "NOT_RUN",
+      "unassisted": false,
+      "storage": {
+        "status": "recorded",
+        "bits": 16,
+        "declared": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "installed": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "timelineStart": {
+          "rows[0]": 7,
+          "rows[1]": 11,
+          "rows[2]": 13,
+          "sample": 0
+        },
+        "matches": true
+      }
+    },
+    "outputTransitions": {
+      "captured[0]": [
+        {
+          "seq": 23,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 147,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[1]": [
+        {
+          "seq": 24,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 45,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 65,
+          "gt": 1188,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 85,
+          "gt": 1764,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[2]": [
+        {
+          "seq": 25,
+          "gt": 36,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 53,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 86,
+          "gt": 1764,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 155,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "captured[3]": [
+        {
+          "seq": 54,
+          "gt": 612,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 105,
+          "gt": 2340,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "seq": 125,
+          "gt": 2916,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 0,
+          "after": 15
+        },
+        {
+          "seq": 163,
+          "gt": 3492,
+          "phase": "tick",
+          "stage": "timeline",
+          "actionSeq": 0,
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "edge": {
+          "gt": 0,
+          "phase": "post",
+          "seq": 14,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 10
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 56,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 7
+        },
+        "observed": {
+          "captured": 7
+        },
+        "candidateOnReceived": {
+          "captured": 7
+        },
+        "frozenOnReceived": {
+          "captured": 7
+        },
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 7
+          },
+          "sameAtValidFrom": true
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 576,
+        "edge": {
+          "gt": 576,
+          "phase": "post",
+          "seq": 32,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 16
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 632,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 9
+        },
+        "observed": {
+          "captured": 9
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 9
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 1152,
+        "edge": {
+          "gt": 1152,
+          "phase": "post",
+          "seq": 61,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 22
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 1208,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 11
+        },
+        "observed": {
+          "captured": 11
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 11
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 1728,
+        "edge": {
+          "gt": 1728,
+          "phase": "post",
+          "seq": 73,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 28
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 1784,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 13
+        },
+        "observed": {
+          "captured": 13
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 13
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 2304,
+        "edge": {
+          "gt": 2304,
+          "phase": "post",
+          "seq": 94,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 34
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 3,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": true,
+          "addr": 3,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 2360,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 5
+        },
+        "observed": {
+          "captured": 5
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 9,
+            "rows[1]": 11,
+            "rows[2]": 13,
+            "sample": 5
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 2880,
+        "edge": {
+          "gt": 2880,
+          "phase": "post",
+          "seq": 113,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 40
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": true,
+          "write": true,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": true,
+          "write": true,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 2936,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 13
+        },
+        "observed": {
+          "captured": 13
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 13
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 3456,
+        "edge": {
+          "gt": 3456,
+          "phase": "post",
+          "seq": 134,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 46
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 0,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 3512,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 4032,
+        "edge": {
+          "gt": 4032,
+          "phase": "post",
+          "seq": 170,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 52
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 1,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 4088,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": null
+        }
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 4608,
+        "edge": {
+          "gt": 4608,
+          "phase": "post",
+          "seq": 180,
+          "nativePhase": "action",
+          "world": {
+            "x": 131,
+            "y": 97,
+            "z": -30
+          },
+          "dimension": "minecraft:overworld",
+          "part": "main",
+          "actionSeq": 58
+        },
+        "requestedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "receivedInputs": {
+          "tick": true,
+          "reset": false,
+          "write": false,
+          "addr": 2,
+          "data": 9
+        },
+        "validFrom": {
+          "gt": 4664,
+          "phase": "post"
+        },
+        "ideal": {
+          "captured": 0
+        },
+        "observed": {
+          "captured": 0
+        },
+        "candidateOnReceived": null,
+        "frozenOnReceived": null,
+        "storage": {
+          "fromRecordedTransitions": {
+            "rows[0]": 0,
+            "rows[1]": 0,
+            "rows[2]": 0,
+            "sample": 0
+          },
+          "sameAtValidFrom": null
+        }
+      }
+    ],
+    "referenceStop": {
+      "edgeIndex": 1,
+      "at": {
+        "gt": 576,
+        "phase": "post"
+      },
+      "reason": [
+        {
+          "code": "SETUP",
+          "port": "write",
+          "gt": 111,
+          "phase": "post",
+          "before": true,
+          "after": false,
+          "requiredGt": 466,
+          "availableAfterChangeGt": 465.0,
+          "lateByGt": 1.0
+        }
+      ]
+    },
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 0,
+        "phase": "post",
+        "stage": "setup",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 64,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 640,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 1216,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 1792,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 2368,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 2944,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 3520,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 4096,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      },
+      {
+        "gt": 4672,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "captured[0]",
+          "captured[1]",
+          "captured[2]",
+          "captured[3]"
+        ]
+      }
+    ]
+  },
+  "edgeFull": {
+    "runId": "run-05b9e692-d8ee-4e7b-99df-4ba714c49ce7",
+    "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+    "candidateId": "candidate-0cd1a8f6-8271-413c-bd82-8926317f59ab",
+    "specId": "spec-c69e6ac0-3b13-3cd8-82fd-674efe29b79d",
+    "status": "PASS",
+    "advancedGt": 1042,
+    "cells": 2124,
+    "split": false,
+    "availableGt": 320,
+    "requiredGt": 320,
+    "receiver": {
+      "edge": {
+        "gt": 354,
+        "phase": "pre",
+        "seq": 7453,
+        "nativePhase": "tick",
+        "world": {
+          "x": 38,
+          "y": 75,
+          "z": 9
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 0
+      },
+      "requiredGt": 320,
+      "setupFrom": {
+        "gt": 34,
+        "phase": "pre"
+      },
+      "actualInput": {
+        "seq": 4584,
+        "gt": 34,
+        "phase": "tick",
+        "stage": "timeline",
+        "kind": "power",
+        "dimension": "minecraft:overworld",
+        "nativeTime": 6361,
+        "actionSeq": 0,
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -2
+        },
+        "part": "main",
+        "block": "minecraft:redstone_wire",
+        "port": "take.x",
+        "before": 0,
+        "after": 15,
+        "beforeValues": {
+          "send.beat": 0,
+          "send.x": 15,
+          "send.y": 15,
+          "take.beat": 0,
+          "take.x": 0,
+          "take.y": 0,
+          "pulse.pin": 0,
+          "pulse.line": 0,
+          "beat": 0,
+          "inputBit": 15,
+          "result": 0
+        },
+        "afterValues": {
+          "send.beat": 0,
+          "send.x": 15,
+          "send.y": 15,
+          "take.beat": 0,
+          "take.x": 15,
+          "take.y": 0,
+          "pulse.pin": 0,
+          "pulse.line": 0,
+          "beat": 0,
+          "inputBit": 15,
+          "result": 0
+        }
+      },
+      "availableGt": 320,
+      "outputs": [
+        {
+          "trial": "default",
+          "gt": 80,
+          "phase": "post",
+          "stage": "timeline",
+          "source": {
+            "file": "src/Receiver.rsl",
+            "line": 82,
+            "column": 9,
+            "start": 1967,
+            "end": 1991,
+            "path": "Boundary",
+            "reason": "timeline",
+            "chain": [
+              "Boundary"
+            ]
+          },
+          "evaluatedGt": 80,
+          "mode": "instant",
+          "ports": [
+            "result"
+          ],
+          "status": "PASS",
+          "window": 0
+        },
+        {
+          "trial": "default",
+          "gt": 422,
+          "phase": "post",
+          "stage": "timeline",
+          "source": {
+            "file": "src/Receiver.rsl",
+            "line": 89,
+            "column": 9,
+            "start": 2190,
+            "end": 2213,
+            "path": "Boundary",
+            "reason": "timeline",
+            "chain": [
+              "Boundary"
+            ]
+          },
+          "evaluatedGt": 422,
+          "mode": "instant",
+          "ports": [
+            "result"
+          ],
+          "status": "PASS",
+          "window": 0
+        }
+      ]
+    },
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 80,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "result"
+        ]
+      },
+      {
+        "gt": 422,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "result"
+        ]
+      }
+    ]
+  },
+  "edgeLate": {
+    "runId": "run-f73fbae1-a731-4b99-9089-5809c3c56b0f",
+    "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+    "candidateId": "candidate-c7465637-0ae2-4b93-b376-64286760c0b9",
+    "specId": "spec-b684aea9-8578-3d5f-8470-8c2626ab1f70",
+    "status": "FAIL",
+    "advancedGt": 1041,
+    "cells": 2124,
+    "split": false,
+    "availableGt": 319,
+    "requiredGt": 320,
+    "receiver": {
+      "edge": {
+        "gt": 353,
+        "phase": "pre",
+        "seq": 7453,
+        "nativePhase": "tick",
+        "world": {
+          "x": 38,
+          "y": 75,
+          "z": 9
+        },
+        "dimension": "minecraft:overworld",
+        "part": "main",
+        "actionSeq": 0
+      },
+      "requiredGt": 320,
+      "setupFrom": {
+        "gt": 33,
+        "phase": "pre"
+      },
+      "actualInput": {
+        "seq": 4584,
+        "gt": 34,
+        "phase": "tick",
+        "stage": "timeline",
+        "kind": "power",
+        "dimension": "minecraft:overworld",
+        "nativeTime": 15856,
+        "actionSeq": 0,
+        "world": {
+          "x": 46,
+          "y": 75,
+          "z": -2
+        },
+        "part": "main",
+        "block": "minecraft:redstone_wire",
+        "port": "take.x",
+        "before": 0,
+        "after": 15,
+        "beforeValues": {
+          "send.beat": 0,
+          "send.x": 15,
+          "send.y": 15,
+          "take.beat": 0,
+          "take.x": 0,
+          "take.y": 0,
+          "pulse.pin": 0,
+          "pulse.line": 0,
+          "beat": 0,
+          "inputBit": 15,
+          "result": 0
+        },
+        "afterValues": {
+          "send.beat": 0,
+          "send.x": 15,
+          "send.y": 15,
+          "take.beat": 0,
+          "take.x": 15,
+          "take.y": 0,
+          "pulse.pin": 0,
+          "pulse.line": 0,
+          "beat": 0,
+          "inputBit": 15,
+          "result": 0
+        }
+      },
+      "availableGt": 319,
+      "outputs": [
+        {
+          "trial": "default",
+          "gt": 80,
+          "phase": "post",
+          "stage": "timeline",
+          "source": {
+            "file": "src/Receiver.rsl",
+            "line": 82,
+            "column": 9,
+            "start": 1967,
+            "end": 1991,
+            "path": "Boundary",
+            "reason": "timeline",
+            "chain": [
+              "Boundary"
+            ]
+          },
+          "evaluatedGt": 80,
+          "mode": "instant",
+          "ports": [
+            "result"
+          ],
+          "status": "PASS",
+          "window": 0
+        },
+        {
+          "trial": "default",
+          "gt": 421,
+          "phase": "post",
+          "stage": "timeline",
+          "source": {
+            "file": "src/Receiver.rsl",
+            "line": 89,
+            "column": 9,
+            "start": 2190,
+            "end": 2213,
+            "path": "Boundary",
+            "reason": "timeline",
+            "chain": [
+              "Boundary"
+            ]
+          },
+          "evaluatedGt": 421,
+          "mode": "instant",
+          "ports": [
+            "result"
+          ],
+          "status": "PASS",
+          "window": 0
+        }
+      ]
+    },
+    "gameVersion": "26.4.1",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "values": [
+      {
+        "gt": 80,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "result"
+        ]
+      },
+      {
+        "gt": 421,
+        "phase": "post",
+        "stage": "timeline",
+        "status": "PASS",
+        "ports": [
+          "result"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1376 @@
+{
+  "base": {
+    "preview": {
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "modelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "match": 31,
+      "mismatch": 0,
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 1,
+      "image": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "differences": [],
+      "final": 13,
+      "folder": "base/0001"
+    },
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030/candidate.rsbp",
+      "cells": 215104,
+      "candidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 2,
+      "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "folder": "base/0001"
+    },
+    "run": {
+      "runId": "run-c72ae0bf-92fe-4d4e-badd-416f1232b585",
+      "status": "PASS",
+      "candidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "report": "work/word21/trials/run-c72ae0bf-92fe-4d4e-badd-416f1232b585/report.json",
+      "advancedGt": 25200,
+      "directory": "trials/run-c72ae0bf-92fe-4d4e-badd-416f1232b585",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030/candidate.rsbp",
+        "cells": 215104,
+        "candidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+        "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+        "attempt": 2,
+        "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "folder": "base/0001"
+      },
+      "folder": "base/0002"
+    },
+    "verify": {
+      "runId": "run-c72ae0bf-92fe-4d4e-badd-416f1232b585",
+      "status": "PASS",
+      "counts": {
+        "trials": 1,
+        "drives": 213,
+        "driveDifferences": 0,
+        "edges": 10,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 10,
+        "candidateOutputDifferences": 0,
+        "checks": 31,
+        "unresolved": 0,
+        "logicMismatches": 0,
+        "nativeMismatches": 0,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 0
+      },
+      "firstNativeMismatch": null,
+      "final": {
+        "planCheckIndex": 30,
+        "stage": "timeline",
+        "gt": 24000,
+        "phase": "post",
+        "edgeIndex": 9,
+        "port": "result",
+        "expected": 13,
+        "ideal": 13,
+        "observed": 13,
+        "logicStatus": "match",
+        "nativeStatus": "PASS",
+        "paired": true,
+        "comparison": "same"
+      },
+      "folder": "base/0002"
+    },
+    "layout": {
+      "entry": "bench.word.WordStep",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "candidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 215104,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 233,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 2859,
+        "layoutReferences": 215104,
+        "reusedCells": 0,
+        "newCells": 215104,
+        "assembledCells": 215104
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 2974658,
+        "counts": {
+          "VERIFY": 42571,
+          "PHYSICAL": 215104,
+          "PLACEMENT": 2185920,
+          "REGION": 215104,
+          "PREPARATION": 215111,
+          "EXPANSION": 100848,
+          "CANDIDATE": 1
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "WordStep",
+          "fabric": "latticeNand",
+          "grid": [
+            41,
+            39,
+            35
+          ],
+          "planes": 5,
+          "clockDelayGt": 70,
+          "clockSkewGt": 0,
+          "wireSegments": 17653,
+          "routingPasses": 8,
+          "routingVisits": 100848,
+          "estimatedSettleGt": 150,
+          "warmupGt": 764,
+          "clock": "clk",
+          "timingGt": {
+            "setup": 1200,
+            "hold": 400,
+            "validAfter": 800,
+            "minPeriod": 2400,
+            "minHigh": 600,
+            "minLow": 600
+          },
+          "estimatedRequiredGt": {
+            "minHigh": 5,
+            "hold": 80,
+            "minLow": 5,
+            "validAfter": 150,
+            "minPeriod": 762,
+            "setup": 762
+          },
+          "nodeKinds": {
+            "constant": 1,
+            "input": 21,
+            "register": 83,
+            "nand": 1311
+          },
+          "registerCount": 83
+        }
+      ]
+    }
+  },
+  "bad": {
+    "preview": {
+      "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+      "modelId": "logic-model-d83f153e-51b5-3d83-bdb9-acf80bbad55c",
+      "match": 21,
+      "mismatch": 10,
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 3,
+      "image": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "differences": [
+        {
+          "edgeIndex": 2,
+          "requestedGt": 5600,
+          "object": "dut.cursor",
+          "expected": 1,
+          "ideal": 2
+        },
+        {
+          "edgeIndex": 3,
+          "requestedGt": 8000,
+          "object": "dut.cursor",
+          "expected": 1,
+          "ideal": 2
+        },
+        {
+          "edgeIndex": 4,
+          "requestedGt": 10400,
+          "object": "dut.cursor",
+          "expected": 1,
+          "ideal": 2
+        },
+        {
+          "edgeIndex": 5,
+          "requestedGt": 12800,
+          "object": "dut.cursor",
+          "expected": 2,
+          "ideal": 3
+        },
+        {
+          "edgeIndex": 6,
+          "requestedGt": 15200,
+          "object": "dut.cursor",
+          "expected": 2,
+          "ideal": 3
+        },
+        {
+          "edgeIndex": 7,
+          "requestedGt": 17600,
+          "object": "dut.cursor",
+          "expected": 3,
+          "ideal": 0
+        },
+        {
+          "edgeIndex": 7,
+          "requestedGt": 17600,
+          "object": "dut.result",
+          "expected": 2,
+          "ideal": 13
+        },
+        {
+          "edgeIndex": 8,
+          "requestedGt": 20000,
+          "object": "dut.cursor",
+          "expected": 3,
+          "ideal": 0
+        },
+        {
+          "edgeIndex": 8,
+          "requestedGt": 20000,
+          "object": "dut.result",
+          "expected": 2,
+          "ideal": 13
+        },
+        {
+          "edgeIndex": 9,
+          "requestedGt": 22400,
+          "object": "dut.cursor",
+          "expected": 0,
+          "ideal": 1
+        }
+      ],
+      "final": 13,
+      "folder": "bad/0001"
+    },
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc/candidate.rsbp",
+      "cells": 219648,
+      "candidateId": "candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc",
+      "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 4,
+      "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "folder": "bad/0001"
+    },
+    "run": {
+      "runId": "run-f23825d4-2c2d-49dd-a3d7-b0a7f3c05335",
+      "status": "FAIL",
+      "candidateId": "candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "report": "work/word21/trials/run-f23825d4-2c2d-49dd-a3d7-b0a7f3c05335/report.json",
+      "advancedGt": 25200,
+      "directory": "trials/run-f23825d4-2c2d-49dd-a3d7-b0a7f3c05335",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc/candidate.rsbp",
+        "cells": 219648,
+        "candidateId": "candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc",
+        "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+        "attempt": 4,
+        "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "folder": "bad/0001"
+      },
+      "folder": "bad/0002"
+    },
+    "verify": {
+      "runId": "run-f23825d4-2c2d-49dd-a3d7-b0a7f3c05335",
+      "status": "FAIL",
+      "counts": {
+        "trials": 1,
+        "drives": 213,
+        "driveDifferences": 0,
+        "edges": 10,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 10,
+        "candidateOutputDifferences": 0,
+        "checks": 31,
+        "unresolved": 0,
+        "logicMismatches": 10,
+        "nativeMismatches": 10,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 21
+      },
+      "firstNativeMismatch": {
+        "trial": "default",
+        "planCheckIndex": 6,
+        "stage": "timeline",
+        "gt": 5600,
+        "phase": "post",
+        "edgeIndex": 2,
+        "port": "cursor",
+        "expected": 1,
+        "ideal": 2,
+        "observed": 2,
+        "logicStatus": "mismatch",
+        "nativeStatus": "FAIL",
+        "paired": true,
+        "comparison": "same"
+      },
+      "final": {
+        "planCheckIndex": 30,
+        "stage": "timeline",
+        "gt": 24000,
+        "phase": "post",
+        "edgeIndex": 9,
+        "port": "result",
+        "expected": 13,
+        "ideal": 13,
+        "observed": 13,
+        "logicStatus": "match",
+        "nativeStatus": "PASS",
+        "paired": true,
+        "comparison": "same"
+      },
+      "folder": "bad/0002"
+    },
+    "layout": {
+      "entry": "bench.word.WordStep",
+      "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+      "candidateId": "candidate-4d1cd042-b3fc-45cc-8136-396d6934eabc",
+      "revision": "rev-9cf0e950-1eb2-3fea-950a-c0c6c15c85e0",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 219648,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 237,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 2986,
+        "layoutReferences": 219648,
+        "reusedCells": 568,
+        "newCells": 219080,
+        "assembledCells": 219648
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 5974823,
+        "counts": {
+          "PLACEMENT": 4368960,
+          "REGION": 434752,
+          "CANDIDATE": 2,
+          "EXPANSION": 215530,
+          "PREPARATION": 434766,
+          "VERIFY": 85082,
+          "RECOMPUTE": 1549,
+          "PHYSICAL": 434184
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "WordStep",
+          "fabric": "latticeNand",
+          "grid": [
+            41,
+            39,
+            35
+          ],
+          "planes": 5,
+          "clockDelayGt": 70,
+          "clockSkewGt": 0,
+          "wireSegments": 18031,
+          "routingPasses": 9,
+          "routingVisits": 114682,
+          "estimatedSettleGt": 148,
+          "warmupGt": 786,
+          "clock": "clk",
+          "timingGt": {
+            "setup": 1200,
+            "hold": 400,
+            "validAfter": 800,
+            "minPeriod": 2400,
+            "minHigh": 600,
+            "minLow": 600
+          },
+          "estimatedRequiredGt": {
+            "hold": 80,
+            "minLow": 5,
+            "validAfter": 148,
+            "minPeriod": 784,
+            "setup": 784,
+            "minHigh": 5
+          },
+          "nodeKinds": {
+            "constant": 1,
+            "input": 21,
+            "register": 83,
+            "nand": 1309
+          },
+          "registerCount": 83
+        }
+      ],
+      "incremental": {
+        "parentCandidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+        "scope": "whole-machine",
+        "checks": "fresh logic, assembled geometry, all current receivers, obligations and profile",
+        "reuseBasis": "same profile, part, positions, block states, owner and field origins outside invalidated sections",
+        "reusedCells": 568,
+        "rebuiltCells": 219080
+      }
+    }
+  },
+  "fixed": {
+    "preview": {
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "modelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+      "match": 31,
+      "mismatch": 0,
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 5,
+      "image": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "differences": [],
+      "final": 13,
+      "folder": "fixed/0001"
+    },
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3/candidate.rsbp",
+      "cells": 215104,
+      "candidateId": "candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+      "attempt": 6,
+      "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "folder": "fixed/0001"
+    },
+    "run": {
+      "runId": "run-5d849b93-f339-4491-a908-cc80fb25545d",
+      "status": "PASS",
+      "candidateId": "candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "report": "work/word21/trials/run-5d849b93-f339-4491-a908-cc80fb25545d/report.json",
+      "advancedGt": 25200,
+      "directory": "trials/run-5d849b93-f339-4491-a908-cc80fb25545d",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3/candidate.rsbp",
+        "cells": 215104,
+        "candidateId": "candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3",
+        "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+        "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-ae452dd0-8502-4efe-9390-3065a05858ab",
+        "attempt": 6,
+        "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "folder": "fixed/0001"
+      },
+      "folder": "fixed/0002"
+    },
+    "verify": {
+      "runId": "run-5d849b93-f339-4491-a908-cc80fb25545d",
+      "status": "PASS",
+      "counts": {
+        "trials": 1,
+        "drives": 213,
+        "driveDifferences": 0,
+        "edges": 10,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 10,
+        "candidateOutputDifferences": 0,
+        "checks": 31,
+        "unresolved": 0,
+        "logicMismatches": 0,
+        "nativeMismatches": 0,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 0
+      },
+      "firstNativeMismatch": null,
+      "final": {
+        "planCheckIndex": 30,
+        "stage": "timeline",
+        "gt": 24000,
+        "phase": "post",
+        "edgeIndex": 9,
+        "port": "result",
+        "expected": 13,
+        "ideal": 13,
+        "observed": 13,
+        "logicStatus": "match",
+        "nativeStatus": "PASS",
+        "paired": true,
+        "comparison": "same"
+      },
+      "folder": "fixed/0002"
+    },
+    "layout": {
+      "entry": "bench.word.WordStep",
+      "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+      "candidateId": "candidate-d8423659-17b8-4261-9cb6-0bfb0a0471c3",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f558e95e-310d-33b2-8c03-77244f279ebc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 215104,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 233,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 2859,
+        "layoutReferences": 215104,
+        "reusedCells": 215104,
+        "newCells": 0,
+        "assembledCells": 215104
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 6464409,
+        "counts": {
+          "PLACEMENT": 4368960,
+          "REGION": 649856,
+          "CANDIDATE": 3,
+          "EXPANSION": 215530,
+          "PREPARATION": 649877,
+          "VERIFY": 143006,
+          "RECOMPUTE": 2996,
+          "PHYSICAL": 434184
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "WordStep",
+          "fabric": "latticeNand",
+          "grid": [
+            41,
+            39,
+            35
+          ],
+          "planes": 5,
+          "clockDelayGt": 70,
+          "clockSkewGt": 0,
+          "wireSegments": 17653,
+          "routingPasses": 8,
+          "routingVisits": 100848,
+          "estimatedSettleGt": 150,
+          "warmupGt": 764,
+          "clock": "clk",
+          "timingGt": {
+            "setup": 1200,
+            "hold": 400,
+            "validAfter": 800,
+            "minPeriod": 2400,
+            "minHigh": 600,
+            "minLow": 600
+          },
+          "estimatedRequiredGt": {
+            "minHigh": 5,
+            "hold": 80,
+            "minLow": 5,
+            "validAfter": 150,
+            "minPeriod": 762,
+            "setup": 762
+          },
+          "nodeKinds": {
+            "constant": 1,
+            "input": 21,
+            "register": 83,
+            "nand": 1311
+          },
+          "registerCount": 83
+        }
+      ],
+      "incremental": {
+        "parentCandidateId": "candidate-dbfe9b8b-ac36-4c7e-a950-6856838b7030",
+        "scope": "whole-machine",
+        "checks": "fresh logic, assembled geometry, all current receivers, obligations and profile",
+        "reuseBasis": "same profile, part, positions, block states, owner and field origins outside invalidated sections",
+        "reusedCells": 215104,
+        "rebuiltCells": 0,
+        "grids": [
+          {
+            "instance": "WordStep",
+            "verifiedSites": 1518,
+            "verifiedSegments": 13835,
+            "savedSearchVisits": 100848,
+            "savedPlacementAttempts": 2185920
+          }
+        ]
+      }
+    }
+  },
+  "image": {
+    "preview": {
+      "revision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "modelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+      "match": 29,
+      "mismatch": 2,
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-55484c79-597b-4950-989b-4991b90036e4",
+      "attempt": 1,
+      "image": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "differences": [
+        {
+          "edgeIndex": 7,
+          "requestedGt": 17600,
+          "object": "dut.result",
+          "expected": 2,
+          "ideal": 28
+        },
+        {
+          "edgeIndex": 8,
+          "requestedGt": 20000,
+          "object": "dut.result",
+          "expected": 2,
+          "ideal": 28
+        }
+      ],
+      "final": 13,
+      "folder": "image/0001"
+    },
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-16ab578a-eb0a-411f-bb70-fedc525bba87/candidate.rsbp",
+      "cells": 212578,
+      "candidateId": "candidate-16ab578a-eb0a-411f-bb70-fedc525bba87",
+      "revision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+      "specId": "spec-53d3feb7-70bd-3d8b-90a1-2d3c2bd12aa4",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-55484c79-597b-4950-989b-4991b90036e4",
+      "attempt": 2,
+      "specRevision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+      "folder": "image/0001"
+    },
+    "run": {
+      "runId": "run-e799362a-237f-4f2c-a496-47ee5809b048",
+      "status": "FAIL",
+      "candidateId": "candidate-16ab578a-eb0a-411f-bb70-fedc525bba87",
+      "specId": "spec-53d3feb7-70bd-3d8b-90a1-2d3c2bd12aa4",
+      "report": "work/word21/trials/run-e799362a-237f-4f2c-a496-47ee5809b048/report.json",
+      "advancedGt": 25200,
+      "directory": "trials/run-e799362a-237f-4f2c-a496-47ee5809b048",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-16ab578a-eb0a-411f-bb70-fedc525bba87/candidate.rsbp",
+        "cells": 212578,
+        "candidateId": "candidate-16ab578a-eb0a-411f-bb70-fedc525bba87",
+        "revision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+        "specId": "spec-53d3feb7-70bd-3d8b-90a1-2d3c2bd12aa4",
+        "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-55484c79-597b-4950-989b-4991b90036e4",
+        "attempt": 2,
+        "specRevision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+        "folder": "image/0001"
+      },
+      "folder": "image/0002"
+    },
+    "verify": {
+      "runId": "run-e799362a-237f-4f2c-a496-47ee5809b048",
+      "status": "FAIL",
+      "counts": {
+        "trials": 1,
+        "drives": 213,
+        "driveDifferences": 0,
+        "edges": 10,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 10,
+        "candidateOutputDifferences": 0,
+        "checks": 31,
+        "unresolved": 0,
+        "logicMismatches": 2,
+        "nativeMismatches": 2,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 0
+      },
+      "firstNativeMismatch": {
+        "trial": "default",
+        "planCheckIndex": 22,
+        "stage": "timeline",
+        "gt": 17600,
+        "phase": "post",
+        "edgeIndex": 7,
+        "port": "result",
+        "expected": 2,
+        "ideal": 28,
+        "observed": 28,
+        "logicStatus": "mismatch",
+        "nativeStatus": "FAIL",
+        "paired": true,
+        "comparison": "same"
+      },
+      "final": {
+        "planCheckIndex": 30,
+        "stage": "timeline",
+        "gt": 24000,
+        "phase": "post",
+        "edgeIndex": 9,
+        "port": "result",
+        "expected": 13,
+        "ideal": 13,
+        "observed": 13,
+        "logicStatus": "match",
+        "nativeStatus": "PASS",
+        "paired": true,
+        "comparison": "same"
+      },
+      "folder": "image/0002"
+    },
+    "layout": {
+      "entry": "bench.word.WordStep",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "candidateId": "candidate-16ab578a-eb0a-411f-bb70-fedc525bba87",
+      "revision": "rev-bfc0d945-04f1-38f0-a0b0-b9095014c816",
+      "specId": "spec-53d3feb7-70bd-3d8b-90a1-2d3c2bd12aa4",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 212578,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 234,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 3018,
+        "layoutReferences": 212578,
+        "reusedCells": 0,
+        "newCells": 212578,
+        "assembledCells": 212578
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 2972604,
+        "counts": {
+          "PHYSICAL": 212578,
+          "VERIFY": 42541,
+          "CANDIDATE": 1,
+          "EXPANSION": 107842,
+          "PREPARATION": 212585,
+          "REGION": 212578,
+          "PLACEMENT": 2184480
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "WordStep",
+          "fabric": "latticeNand",
+          "grid": [
+            41,
+            39,
+            35
+          ],
+          "planes": 5,
+          "clockDelayGt": 70,
+          "clockSkewGt": 0,
+          "wireSegments": 17442,
+          "routingPasses": 9,
+          "routingVisits": 107842,
+          "estimatedSettleGt": 150,
+          "warmupGt": 734,
+          "clock": "clk",
+          "timingGt": {
+            "setup": 1200,
+            "hold": 400,
+            "validAfter": 800,
+            "minPeriod": 2400,
+            "minHigh": 600,
+            "minLow": 600
+          },
+          "estimatedRequiredGt": {
+            "hold": 80,
+            "minHigh": 5,
+            "setup": 732,
+            "minPeriod": 732,
+            "validAfter": 150,
+            "minLow": 5
+          },
+          "nodeKinds": {
+            "constant": 1,
+            "input": 21,
+            "register": 83,
+            "nand": 1310
+          },
+          "registerCount": 83
+        }
+      ]
+    }
+  },
+  "updated": {
+    "preview": {
+      "revision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "modelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+      "match": 31,
+      "mismatch": 0,
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-f41672a9-608e-43ba-b62c-5f2201e1a318",
+      "attempt": 1,
+      "image": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "differences": [],
+      "final": 13,
+      "folder": "updated/0001"
+    },
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e/candidate.rsbp",
+      "cells": 212578,
+      "candidateId": "candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e",
+      "revision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+      "specId": "spec-ad6c0d91-4d4f-395c-90d3-1b619d24d365",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-f41672a9-608e-43ba-b62c-5f2201e1a318",
+      "attempt": 2,
+      "specRevision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+      "folder": "updated/0001"
+    },
+    "run": {
+      "runId": "run-465f9e6a-c7f7-4f4c-a007-d86fdd2b7efe",
+      "status": "PASS",
+      "candidateId": "candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e",
+      "specId": "spec-ad6c0d91-4d4f-395c-90d3-1b619d24d365",
+      "report": "work/word21/trials/run-465f9e6a-c7f7-4f4c-a007-d86fdd2b7efe/report.json",
+      "advancedGt": 25200,
+      "directory": "trials/run-465f9e6a-c7f7-4f4c-a007-d86fdd2b7efe",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e/candidate.rsbp",
+        "cells": 212578,
+        "candidateId": "candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e",
+        "revision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+        "specId": "spec-ad6c0d91-4d4f-395c-90d3-1b619d24d365",
+        "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-f41672a9-608e-43ba-b62c-5f2201e1a318",
+        "attempt": 2,
+        "specRevision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+        "folder": "updated/0001"
+      },
+      "folder": "updated/0002"
+    },
+    "verify": {
+      "runId": "run-465f9e6a-c7f7-4f4c-a007-d86fdd2b7efe",
+      "status": "PASS",
+      "counts": {
+        "trials": 1,
+        "drives": 213,
+        "driveDifferences": 0,
+        "edges": 10,
+        "edgeInputDifferences": 0,
+        "candidateEdgesCompared": 10,
+        "candidateOutputDifferences": 0,
+        "checks": 31,
+        "unresolved": 0,
+        "logicMismatches": 0,
+        "nativeMismatches": 0,
+        "valueDifferences": 0,
+        "inputWindowViolations": 0,
+        "candidateFindings": 0,
+        "frozenFindings": 0
+      },
+      "firstNativeMismatch": null,
+      "final": {
+        "planCheckIndex": 30,
+        "stage": "timeline",
+        "gt": 24000,
+        "phase": "post",
+        "edgeIndex": 9,
+        "port": "result",
+        "expected": 13,
+        "ideal": 13,
+        "observed": 13,
+        "logicStatus": "match",
+        "nativeStatus": "PASS",
+        "paired": true,
+        "comparison": "same"
+      },
+      "folder": "updated/0002"
+    },
+    "layout": {
+      "entry": "bench.word.WordStep",
+      "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+      "candidateId": "candidate-b90f0bbf-66ca-451f-bbc0-6c448138f90e",
+      "revision": "rev-7a2da9b4-9a51-37ac-bebd-05b14fd19610",
+      "specId": "spec-ad6c0d91-4d4f-395c-90d3-1b619d24d365",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 212578,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 234,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 3018,
+        "layoutReferences": 212578,
+        "reusedCells": 0,
+        "newCells": 212578,
+        "assembledCells": 212578
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 2972604,
+        "counts": {
+          "CANDIDATE": 1,
+          "VERIFY": 42541,
+          "PHYSICAL": 212578,
+          "PLACEMENT": 2184480,
+          "REGION": 212578,
+          "PREPARATION": 212585,
+          "EXPANSION": 107842
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "WordStep",
+          "fabric": "latticeNand",
+          "grid": [
+            41,
+            39,
+            35
+          ],
+          "planes": 5,
+          "clockDelayGt": 70,
+          "clockSkewGt": 0,
+          "wireSegments": 17442,
+          "routingPasses": 9,
+          "routingVisits": 107842,
+          "estimatedSettleGt": 150,
+          "warmupGt": 734,
+          "clock": "clk",
+          "timingGt": {
+            "setup": 1200,
+            "hold": 400,
+            "validAfter": 800,
+            "minPeriod": 2400,
+            "minHigh": 600,
+            "minLow": 600
+          },
+          "estimatedRequiredGt": {
+            "minHigh": 5,
+            "hold": 80,
+            "minLow": 5,
+            "validAfter": 150,
+            "minPeriod": 732,
+            "setup": 732
+          },
+          "nodeKinds": {
+            "constant": 1,
+            "input": 21,
+            "register": 83,
+            "nand": 1310
+          },
+          "registerCount": 83
+        }
+      ]
+    }
+  },
+  "full": {
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-604e3041-59d9-484e-8d49-c6f30d622439/candidate.rsbp",
+      "cells": 2124,
+      "candidateId": "candidate-604e3041-59d9-484e-8d49-c6f30d622439",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-0f927446-addc-3722-a8ab-7c15ab01d53d",
+      "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-11027e1d-aa71-47bd-9109-3fc59affcda8",
+      "attempt": 1,
+      "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "folder": "full/0001"
+    },
+    "run": {
+      "runId": "run-8315ea21-0346-4591-87ee-ef84bfec9870",
+      "status": "PASS",
+      "candidateId": "candidate-604e3041-59d9-484e-8d49-c6f30d622439",
+      "specId": "spec-0f927446-addc-3722-a8ab-7c15ab01d53d",
+      "report": "work/word21/trials/run-8315ea21-0346-4591-87ee-ef84bfec9870/report.json",
+      "advancedGt": 1042,
+      "directory": "trials/run-8315ea21-0346-4591-87ee-ef84bfec9870",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-604e3041-59d9-484e-8d49-c6f30d622439/candidate.rsbp",
+        "cells": 2124,
+        "candidateId": "candidate-604e3041-59d9-484e-8d49-c6f30d622439",
+        "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "specId": "spec-0f927446-addc-3722-a8ab-7c15ab01d53d",
+        "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-11027e1d-aa71-47bd-9109-3fc59affcda8",
+        "attempt": 1,
+        "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "folder": "full/0001"
+      },
+      "folder": "full/0002"
+    },
+    "verify": {
+      "runId": "run-8315ea21-0346-4591-87ee-ef84bfec9870",
+      "status": "PASS",
+      "availableGt": 320,
+      "requiredGt": 320,
+      "folder": "full/0002"
+    },
+    "layout": {
+      "entry": "bench.delay.Cascade",
+      "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+      "candidateId": "candidate-604e3041-59d9-484e-8d49-c6f30d622439",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-0f927446-addc-3722-a8ab-7c15ab01d53d",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 2124,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 19,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 354,
+        "layoutReferences": 2124,
+        "reusedCells": 0,
+        "newCells": 2124,
+        "assembledCells": 2124
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 185406,
+        "counts": {
+          "ITERATION": 1,
+          "PHYSICAL": 2124,
+          "EXPANSION": 173708,
+          "PLACEMENT": 6,
+          "PREPARATION": 1710,
+          "WIDEN": 4,
+          "VERIFY": 2338,
+          "CANDIDATE": 1,
+          "REGION": 5516
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "send",
+          "estimatedSettleGt": 10,
+          "warmupGt": 92,
+          "clock": "beat",
+          "timingGt": {
+            "setup": 200,
+            "hold": 16,
+            "validAfter": 28,
+            "minPeriod": 250,
+            "minHigh": 8,
+            "minLow": 8
+          },
+          "estimatedRequiredGt": {
+            "setup": 90,
+            "minPeriod": 90,
+            "validAfter": 10,
+            "minLow": 5,
+            "hold": 12,
+            "minHigh": 5
+          },
+          "nodeKinds": {
+            "input": 1,
+            "register": 1,
+            "nand": 5
+          },
+          "registerCount": 1
+        },
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "take",
+          "estimatedSettleGt": 10,
+          "warmupGt": 92,
+          "clock": "beat",
+          "timingGt": {
+            "setup": 320,
+            "hold": 16,
+            "validAfter": 28,
+            "minPeriod": 338,
+            "minHigh": 8,
+            "minLow": 8
+          },
+          "estimatedRequiredGt": {
+            "setup": 90,
+            "minPeriod": 90,
+            "validAfter": 10,
+            "minLow": 5,
+            "hold": 12,
+            "minHigh": 5
+          },
+          "nodeKinds": {
+            "input": 1,
+            "register": 1,
+            "nand": 5
+          },
+          "registerCount": 1
+        }
+      ]
+    }
+  },
+  "late": {
+    "compile": {
+      "blueprint": "work/word21/project/out/candidates/candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71/candidate.rsbp",
+      "cells": 2124,
+      "candidateId": "candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f0801807-78ff-3ba5-867e-5ac1fa865edd",
+      "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "compilerBuild": "v1.4-preview.1",
+      "rootJobId": "job-203120d4-6420-4e8b-84b2-575e55454b69",
+      "attempt": 1,
+      "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "folder": "late/0001"
+    },
+    "run": {
+      "runId": "run-7ab7d7e6-4099-4209-82d5-76b4e8eb5bae",
+      "status": "FAIL",
+      "candidateId": "candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71",
+      "specId": "spec-f0801807-78ff-3ba5-867e-5ac1fa865edd",
+      "report": "work/word21/trials/run-7ab7d7e6-4099-4209-82d5-76b4e8eb5bae/report.json",
+      "advancedGt": 1041,
+      "directory": "trials/run-7ab7d7e6-4099-4209-82d5-76b4e8eb5bae",
+      "compile": {
+        "blueprint": "work/word21/project/out/candidates/candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71/candidate.rsbp",
+        "cells": 2124,
+        "candidateId": "candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71",
+        "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "specId": "spec-f0801807-78ff-3ba5-867e-5ac1fa865edd",
+        "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+        "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+        "compilerBuild": "v1.4-preview.1",
+        "rootJobId": "job-203120d4-6420-4e8b-84b2-575e55454b69",
+        "attempt": 1,
+        "specRevision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+        "folder": "late/0001"
+      },
+      "folder": "late/0002"
+    },
+    "verify": {
+      "runId": "run-7ab7d7e6-4099-4209-82d5-76b4e8eb5bae",
+      "status": "FAIL",
+      "availableGt": 319,
+      "requiredGt": 320,
+      "folder": "late/0002"
+    },
+    "layout": {
+      "entry": "bench.delay.Cascade",
+      "designId": "design-519981c4-53c6-38ec-8fb3-24a2dfb8c6cb",
+      "candidateId": "candidate-c1be56ec-d4c4-4ec9-a338-62574c8b1a71",
+      "revision": "rev-9a549c01-6725-34f0-9110-42d98d2429cf",
+      "specId": "spec-f0801807-78ff-3ba5-867e-5ac1fa865edd",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "status": "STATIC_OK",
+      "semanticRevision": "rsl-1.0-draft.4",
+      "cells": 2124,
+      "compilerBuild": "v1.4-preview.1",
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 19,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 354,
+        "layoutReferences": 2124,
+        "reusedCells": 0,
+        "newCells": 2124,
+        "assembledCells": 2124
+      },
+      "budget": {
+        "limits": {
+          "work": 1000000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 185406,
+        "counts": {
+          "VERIFY": 2338,
+          "CANDIDATE": 1,
+          "ITERATION": 1,
+          "PHYSICAL": 2124,
+          "EXPANSION": 173708,
+          "PLACEMENT": 6,
+          "WIDEN": 4,
+          "PREPARATION": 1710,
+          "REGION": 5516
+        }
+      },
+      "templates": [
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "send",
+          "estimatedSettleGt": 10,
+          "warmupGt": 92,
+          "clock": "beat",
+          "timingGt": {
+            "setup": 200,
+            "hold": 16,
+            "validAfter": 28,
+            "minPeriod": 250,
+            "minHigh": 8,
+            "minLow": 8
+          },
+          "estimatedRequiredGt": {
+            "setup": 90,
+            "minHigh": 5,
+            "hold": 12,
+            "minLow": 5,
+            "validAfter": 10,
+            "minPeriod": 90
+          },
+          "nodeKinds": {
+            "input": 1,
+            "register": 1,
+            "nand": 5
+          },
+          "registerCount": 1
+        },
+        {
+          "kind": "stateMachine",
+          "implementation": "clockedCopperNand",
+          "instance": "take",
+          "estimatedSettleGt": 10,
+          "warmupGt": 92,
+          "clock": "beat",
+          "timingGt": {
+            "setup": 320,
+            "hold": 16,
+            "validAfter": 28,
+            "minPeriod": 338,
+            "minHigh": 8,
+            "minLow": 8
+          },
+          "estimatedRequiredGt": {
+            "setup": 90,
+            "minHigh": 5,
+            "hold": 12,
+            "minLow": 5,
+            "validAfter": 10,
+            "minPeriod": 90
+          },
+          "nodeKinds": {
+            "input": 1,
+            "register": 1,
+            "nand": 5
+          },
+          "registerCount": 1
+        }
+      ]
+    }
+  }
+}

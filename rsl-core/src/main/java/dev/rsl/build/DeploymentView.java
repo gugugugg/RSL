@@ -64,6 +64,10 @@ public final class DeploymentView {
         if (value.isJsonArray()) for (var child:value.getAsJsonArray()) area(child,t);
         if (!value.isJsonObject()) return;
         var o=value.getAsJsonObject();
+        if (o.has("sectionMasks")) {
+            Occupancy.project(o,t);
+            return;
+        }
         if (o.has("boxes")) {
             var next=GSON.fromJson(o,Region.class).transform(t);
             o.add("boxes",GSON.toJsonTree(next).getAsJsonObject().get("boxes"));

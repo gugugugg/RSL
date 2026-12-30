@@ -1,7 +1,10 @@
 package dev.rsl.project;
 
 import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationJson;
 import dev.rsl.core.Semantics;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -20,6 +23,17 @@ final class PortableHistory {
             "players chunkMode chunkActivity site trials advancedGt maxGt tickUsage eventCounts dimensions "+
             "playerParticipation chunkCommands transfers overlays portalLinks semanticRevision trialIndex "+
             "keepExisting initialStateChanges capabilities requiredCapabilities world sitesByTrial worldsByTrial isolation");
+    private static final Set<String> HISTORY_INDEX=words("format runId file trials semanticRevision capabilities requiredCapabilities");
+    private static final Set<String> TRACE_FIELDS=words("format eventScope storage internal");
+    private static final Set<String> STORAGE_FIELDS=words("phase part local world source installedLit block observedLit");
+    private static final Set<String> SOURCE_FIELDS=words("file line column start end path reason chain");
+    private static final Set<String> INTERNAL_FIELDS=words("file count sequence setupGtOffset encoding payload snapshots");
+    private static final Set<String> EVENT_FIELDS=words("gt phase stage kind dimension nativeTime actionSeq world block publicSeq");
+    private static final Set<String> PHASES=Set.of("tick","action");
+    private static final Set<String> STAGES=Set.of("setup","timeline","teardown");
+    private static final Set<String> KINDS=Set.of("dispatch","power","repeater","state");
+    private static final Set<String> XYZ=Set.of("x","y","z");
+    private static final Pattern RESOURCE=Pattern.compile("[a-z0-9_.-]+:[a-z0-9_.-]+(?:/[a-z0-9_.-]+)*");
     private static final Set<String> REPORT=words("schema measurementOnly specId profileId candidateId fixtureId designId "+
             "runId test runs environment assertions ports observedEdges inputs checks diagnostics trace status semanticRevision "+
             "obligations profileCheck planId rootJobId member role advancedGt reservedGt mapping candidateRevision specRevision "+
@@ -59,6 +73,9 @@ final class PortableHistory {
     private final List<String> included,omitted;
     private final JsonArray redactions=new JsonArray(), external=new JsonArray();
     private final LinkedHashSet<String> runs=new LinkedHashSet<>();
+    private String checkedPayload;
+    private Set<String> checkedParts;
+    private long checkedCount;
 
     PortableHistory(JsonObject bundle,List<String> included,List<String> omitted) {
         this.bundle=bundle;this.included=included;this.omitted=omitted;
@@ -91,22 +108,165 @@ final class PortableHistory {
             select(record.getAsJsonObject("branch"),BRANCH,label);
     }
     private void scrub(JsonElement node,String label) {
-        if (node.isJsonObject()) {
-            for (var it=node.getAsJsonObject().entrySet().iterator();it.hasNext();) {
-                var pair=it.next();
-                String key=pair.getKey();
-                if (privateField(key) || LOCAL.matcher(key).find() || local(pair.getValue()) || localLocator(key,pair.getValue())) {
-                    it.remove();
-                    redactions.add(label+"#"+(LOCAL.matcher(key).find()?"local-path":key));
-                } else scrub(pair.getValue(),label);
+        new Scrubber(label).visit(node);
+    }
+
+    /** The observation decoder shares only equal pin maps. Inspect each one
+     * once, accounting for its redactions at every occurrence in the archive. */
+    private final class Scrubber {
+        private final String label;
+        private final Map<String,Boolean> privateNames=new HashMap<>();
+        private final Map<JsonObject,List<JsonElement>> checkedPins=new IdentityHashMap<>();
+
+        Scrubber(String label) { this.label=label; }
+
+        private void pins(JsonObject values) {
+            var prior=checkedPins.get(values);
+            if(prior!=null) {
+                prior.forEach(redactions::add);
+                return;
             }
-        } else if (node.isJsonArray()) {
-            for (var it=node.getAsJsonArray().iterator();it.hasNext();) {
-                var value=it.next();
-                if (local(value)) { it.remove();redactions.add(label+"#local-path"); }
-                else scrub(value,label);
+            int before=redactions.size();
+            visit(values);
+            checkedPins.put(values,before==redactions.size()?List.of():
+                    List.copyOf(redactions.asList().subList(before,redactions.size())));
+        }
+
+        void visit(JsonElement node) {
+            if(node.isJsonObject()) {
+                for(var it=node.getAsJsonObject().entrySet().iterator();it.hasNext();) {
+                    var pair=it.next();
+                    String key=pair.getKey();
+                    var value=pair.getValue();
+                    if(privateNames.computeIfAbsent(key,k->privateField(k) || LOCAL.matcher(k).find()) ||
+                            local(value) || localLocator(key,value)) {
+                        it.remove();
+                        redactions.add(label+"#"+(LOCAL.matcher(key).find()?"local-path":key));
+                    } else if(value.isJsonObject() && switch(key) {
+                        case "values","contacts","drivers","beforeValues","afterValues" -> true;
+                        default -> false;
+                    })pins(value.getAsJsonObject());
+                    else visit(value);
+                }
+            } else if(node.isJsonArray()) {
+                for(var it=node.getAsJsonArray().iterator();it.hasNext();) {
+                    var value=it.next();
+                    if(local(value)) { it.remove();redactions.add(label+"#local-path"); }
+                    else visit(value);
+                }
             }
         }
+    }
+
+    // An embedded payload is an archive of its own. Check every field before
+    // copying it verbatim. The optional spool file is never an attachment.
+    private static boolean traceEvent(String line,Set<String> parts) throws IOException {
+        var in=new JsonReader(new StringReader(line));
+        in.setStrictness(Strictness.STRICT);
+        var fields=new HashSet<String>();
+        in.beginObject();
+        while(in.hasNext()) {
+            var key=in.nextName();
+            if(!fields.add(key))return false;
+            switch(key) {
+                case "gt","actionSeq","publicSeq","before","after","nativeTime" -> {
+                    if(in.peek()!=JsonToken.NUMBER)return false;
+                    in.nextLong();
+                }
+                case "world" -> {
+                    var coordinates=new HashSet<String>();
+                    in.beginObject();
+                    while(in.hasNext()) {
+                        if(!coordinates.add(in.nextName()) || in.peek()!=JsonToken.NUMBER)return false;
+                        in.nextInt();
+                    }
+                    in.endObject();
+                    if(!coordinates.equals(XYZ))return false;
+                }
+                case "phase" -> { if(!PHASES.contains(in.nextString()))return false; }
+                case "stage" -> { if(!STAGES.contains(in.nextString()))return false; }
+                case "kind" -> { if(!KINDS.contains(in.nextString()))return false; }
+                case "dimension","block" -> {
+                    var id=in.nextString();
+                    if(!RESOURCE.matcher(id).matches() || LOCAL.matcher(id).find() || id.contains("/../"))return false;
+                }
+                case "part" -> {
+                    var part=in.nextString();
+                    if(!parts.contains(part) || part.contains("/") || part.contains("\\") || LOCAL.matcher(part).find())return false;
+                }
+                default -> { return false; }
+            }
+        }
+        in.endObject();
+        return fields.containsAll(EVENT_FIELDS) && in.peek()==JsonToken.END_DOCUMENT;
+    }
+
+    private boolean checkedEvents(String encoded,long count,Set<String> parts) throws IOException {
+        if(encoded.equals(checkedPayload) && parts.equals(checkedParts))return count==checkedCount;
+        var bytes=Base64.getDecoder().decode(encoded);
+        // LogicTrace emits one plain gzip member, without a filename or comment.
+        if(bytes.length<18 || bytes[3]!=0)return false;
+        var gzip=new GZIPInputStream(new ByteArrayInputStream(bytes),65536) {
+            boolean complete() { return inf.getBytesRead()+18==bytes.length; }
+        };
+        try(var reader=new BufferedReader(new InputStreamReader(gzip,StandardCharsets.UTF_8.newDecoder()),65536)) {
+            long rows=0;
+            for(String line;(line=reader.readLine())!=null;rows++)if(!traceEvent(line,parts))return false;
+            if(rows!=count || !gzip.complete())return false;
+        }
+        checkedPayload=encoded;
+        checkedParts=Set.copyOf(parts);
+        checkedCount=count;
+        return true;
+    }
+
+    private void observations(JsonObject raw,JsonObject index,String label) throws IOException {
+        if(!Semantics.isV4(Semantics.revision(raw)) || !raw.has("logicTrace")) {
+            select(raw,OBSERVED,label);
+            if(index!=null)select(index,HISTORY_INDEX,label);
+            return;
+        }
+        var trace=raw.remove("logicTrace");
+        select(raw,OBSERVED,label);
+        try {
+            var scope=trace.getAsJsonObject();
+            select(scope,TRACE_FIELDS,label);
+            var inner=scope.getAsJsonObject("internal");
+            select(inner,INTERNAL_FIELDS,label);
+            for(var value:scope.getAsJsonArray("storage")) {
+                var row=value.getAsJsonObject();
+                select(row,STORAGE_FIELDS,label);
+                select(row.getAsJsonObject("local"),XYZ,label);
+                select(row.getAsJsonObject("world"),XYZ,label);
+                if(row.has("source") && row.get("source").isJsonObject()) {
+                    var source=row.getAsJsonObject("source");
+                    select(source,SOURCE_FIELDS,label);
+                    if(source.has("file") && localLocator("path",source.get("file"))) {
+                        source.remove("file");
+                        redactions.add(label+"#file");
+                    }
+                }
+            }
+            if(!"rsl.logicTrace/1".equals(string(scope,"format")) || !"ports+storage".equals(string(scope,"eventScope"))
+                    || !"internal-events.jsonl.gz".equals(string(inner,"file")) || !"gzip+base64".equals(string(inner,"encoding"))
+                    || !"after publicSeq in file order".equals(string(inner,"sequence"))
+                    || !"port events and sampling boundaries only".equals(string(inner,"snapshots"))
+                    || !inner.getAsJsonPrimitive("count").isNumber() || !inner.getAsJsonPrimitive("setupGtOffset").isNumber()
+                    || !inner.getAsJsonPrimitive("payload").isString()
+                    || !checkedEvents(string(inner,"payload"),inner.get("count").getAsBigDecimal().longValueExact(),
+                            raw.getAsJsonObject("dimensions").keySet()))
+                throw new IOException();
+            if(index!=null) {
+                var keys=new HashSet<>(HISTORY_INDEX);
+                keys.addAll(Set.of("eventScope","internalEvents","internalEventsEmbedded"));
+                select(index,keys,label);
+                if(!scope.get("eventScope").equals(index.get("eventScope")) || !inner.get("count").equals(index.get("internalEvents"))
+                        || !new JsonPrimitive(true).equals(index.get("internalEventsEmbedded")))throw new IOException();
+            }
+        } catch(IOException | RuntimeException invalid) {
+            throw new IOException("INVALID_LOGIC_TRACE "+label);
+        }
+        raw.add("logicTrace",trace);
     }
 
     private static List<JsonObject> scenarios(JsonObject document) {
@@ -163,8 +323,9 @@ final class PortableHistory {
             if (source.read()!=0x1f || source.read()!=0x8b) return false;
             source.reset();
             JsonObject record;
-            try (var input=new InputStreamReader(new GZIPInputStream(source),StandardCharsets.UTF_8)) {
-                record=JsonParser.parseReader(input).getAsJsonObject();
+            try (var input=new InputStreamReader(new GZIPInputStream(source,65536),StandardCharsets.UTF_8)) {
+                record=ObservationJson.read(input);
+                if(record==null) { omitted.add(label);return true; }
             } catch (JsonParseException|IllegalStateException|IOException corrupt) {
                 omitted.add(label);return true;
             }
@@ -184,15 +345,18 @@ final class PortableHistory {
             }
             checkCandidate(payload.getAsJsonObject(),id);
             select(record,Set.of("index","observations","branch"),label);
-            select(index,Set.of("format","runId","file","trials","semanticRevision","capabilities","requiredCapabilities"),label);
-            select(payload.getAsJsonObject(),OBSERVED,label);
+            observations(payload.getAsJsonObject(),index,label);
             scrub(record,label);
-            var bytes=new ByteArrayOutputStream();
-            try (var output=new OutputStreamWriter(new GZIPOutputStream(bytes),StandardCharsets.UTF_8)) {
+            zip.putNextEntry(new ZipEntry(path));
+            // Close the gzip member without closing its containing project ZIP.
+            var member=new FilterOutputStream(zip) {
+                @Override public void write(byte[] b,int start,int length) throws IOException { out.write(b,start,length); }
+                @Override public void close() throws IOException { flush(); }
+            };
+            try(var output=new BufferedWriter(new OutputStreamWriter(
+                    new GZIPOutputStream(member,65536),StandardCharsets.UTF_8),65536)) {
                 Json.GSON.toJson(record,output);
             }
-            zip.putNextEntry(new ZipEntry(path));
-            bytes.writeTo(zip);
             zip.closeEntry();
             included.add(path);
             return true;
@@ -251,16 +415,16 @@ final class PortableHistory {
             } catch (JsonParseException|IllegalStateException|java.nio.charset.CharacterCodingException failure) {omitted.add(label);return;}
             content=lines.toString();
         } else {
-            var record=Json.read(input);
+            var record=name.equals("observations.json")?ObservationJson.read(input):Json.read(input);
             if (name.equals("scenario.json") || name.equals("acceptance.json")) {
                 if (!Objects.equals(record.get("specId"),bundle.get("specId"))) throw new IOException("SPEC_ID_MISMATCH "+label);
                 record=portableSpec(record,false);
             } else {
-                select(record,FIELDS.get(name),label);
                 if (name.equals("observations.json")) {
                     checkCandidate(record,id);
                     if (!id.equals(string(record,"runId"))) throw new IOException("RUN_SCOPE_MISMATCH "+label+" runId");
-                }
+                    observations(record,null,label);
+                } else select(record,FIELDS.get(name),label);
                 if (name.equals("report.json") && record.has("snapshotAttempt")) {
                     var retry=record.getAsJsonObject("snapshotAttempt");
                     select(retry,Set.of("runId","report","branch"),label);
@@ -277,6 +441,15 @@ final class PortableHistory {
                     }
                 }
                 scrub(record,label);
+            }
+            if(name.equals("observations.json")) {
+                zip.putNextEntry(new ZipEntry(path));
+                var writer=new BufferedWriter(new OutputStreamWriter(zip,StandardCharsets.UTF_8),65536);
+                (record.has("logicTrace")?Json.GSON:Json.PRETTY).toJson(record,writer);
+                writer.flush();
+                zip.closeEntry();
+                included.add(path);
+                return;
             }
             content=Json.PRETTY.toJson(record);
         }
@@ -295,7 +468,7 @@ final class PortableHistory {
         String id=string(report,"runId");
         if (!id.matches("[a-zA-Z0-9_-]+") || !dir.endsWith(id)) throw new IOException("SNAPSHOT_RUN_MISMATCH "+location);
         checkCandidate(report,id);
-        var observed=Json.read(dir.resolve("observations.json"));
+        var observed=ObservationJson.read(dir.resolve("observations.json"));
         var image=Json.read(file);
         if (!"rsl.pre/2".equals(string(image,"format")) || !"pre".equals(string(image,"phase"))
                 || !id.equals(string(image,"parent")) || !id.equals(string(observed,"runId")))
@@ -344,6 +517,7 @@ final class PortableHistory {
         if (!id.matches("[a-zA-Z0-9_-]+") || !Objects.equals(report.get("specId"),bundle.get("specId")))
             throw new IOException("RUN_SCOPE_MISMATCH "+id);
         if (report.has("members")) {
+            checkRevision(report,id);
             for (var member:report.getAsJsonArray("members")) checkCandidate(member.getAsJsonObject(),id);
         } else checkCandidate(report,id);
         if (directory) {
@@ -357,10 +531,13 @@ final class PortableHistory {
         } else include(zip,item,id);
         bundle.add("runs",Json.GSON.toJsonTree(runs));
     }
-    private void checkCandidate(JsonObject record,String run) throws IOException {
+    private void checkRevision(JsonObject record,String run) throws IOException {
         if (record.has("semanticRevision") && !Objects.equals(record.get("semanticRevision"),bundle.get("semanticRevision"))
                 || Semantics.isV3(Semantics.revision(bundle)) && !record.has("semanticRevision"))
             throw new IOException("SEMANTIC_REVISION "+run+" 与工程修订不一致");
+    }
+    private void checkCandidate(JsonObject record,String run) throws IOException {
+        checkRevision(record,run);
         for (String key:List.of("profileId","designId","specId"))
             if (!Objects.equals(record.get(key),bundle.get(key))) throw new IOException("RUN_SCOPE_MISMATCH "+run+" "+key);
         var candidate=record.has("fixtureId")?record.get("fixtureId"):record.get("candidateId");

@@ -1,0 +1,174 @@
+{
+  "k17": {
+    "base": {
+      "status": "STATIC_OK",
+      "candidateId": "candidate-3eba4c21-672e-4b4e-b577-2e864d6f430c",
+      "cells": 46
+    },
+    "review": {
+      "candidateId": "candidate-3eba4c21-672e-4b4e-b577-2e864d6f430c",
+      "net": "connect[launch.dst]",
+      "wire": {
+        "x": 10,
+        "y": 4,
+        "z": -16
+      },
+      "near": {
+        "x": 10,
+        "y": 4,
+        "z": -15
+      },
+      "far": {
+        "x": 10,
+        "y": 4,
+        "z": -14
+      },
+      "back": {
+        "x": 10,
+        "y": 4,
+        "z": -13
+      },
+      "original": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "gap": {
+        "valid": false,
+        "detail": "Orphan or unpowered segment 9,4,-16 in connect[launch.dst]"
+      },
+      "lineApart": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "lineTouching": {
+        "valid": false,
+        "detail": "src/Bend.rsl:47:5: WIRE_SHORT connect[launch.dst] @ main/10,4,-16 unintended contact with neighbor @ 10,4,-15"
+      },
+      "powerApart": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "powerTouching": {
+        "valid": false,
+        "detail": "src/Bend.rsl:47:5: WIRE_POWER connect[launch.dst] @ main/10,4,-16 from minecraft:redstone_block neighbor @ 10,4,-15"
+      },
+      "strongGap": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "strongAway": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "strongStone": {
+        "valid": false,
+        "detail": "src/Bend.rsl:47:5: WIRE_POWER connect[launch.dst] @ main/10,4,-16 from minecraft:repeater neighbor @ 10,4,-14 through stone @ 10,4,-15"
+      },
+      "motionAway": {
+        "valid": true,
+        "detail": "reconstructed from final cells"
+      },
+      "motionInto": {
+        "valid": false,
+        "detail": "Motion of neighbor blocked at 10,4,-16"
+      }
+    },
+    "short": {
+      "status": "NO_SOLUTION",
+      "message": "src/Bend.rsl:40:1: NO_SOLUTION: start->finish needs at least 8gt in fixed repeaters even with zero-delay links, limit 2gt"
+    },
+    "boundary": {
+      "status": "STATIC_OK",
+      "candidateId": "candidate-4d7b788b-894f-4e51-a11c-12906b567f76",
+      "cells": 46
+    },
+    "stalled": {
+      "status": "SEARCH_STALLED",
+      "message": "src/Crossing.rsl:27:1: SEARCH_STALLED: left[2]->leftOut[2] took 6gt, limit 5gt"
+    },
+    "constant": {
+      "status": "STATIC_OK",
+      "candidateId": "candidate-d9892f1e-772a-4b71-aeda-8f69d3ec4adc",
+      "cells": 47,
+      "nearestDust": 2
+    },
+    "relay": {
+      "status": "STATIC_OK",
+      "candidateId": "candidate-e2e02a6c-fc8a-4fb4-a6f2-0174bcce371f",
+      "cells": 50,
+      "nearestDust": 2
+    }
+  },
+  "k14_vs_k17": {
+    "v2": {
+      "base": {
+        "status": "STATIC_OK",
+        "sameCells": 46,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ]
+      },
+      "constant": {
+        "status": "STATIC_OK",
+        "sameCells": 47,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ],
+        "nearestDust": 1
+      },
+      "relay": {
+        "status": "STATIC_OK",
+        "sameCells": 50,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ],
+        "nearestDust": 1
+      },
+      "short": {
+        "status": "SEARCH_STALLED",
+        "message": "src/Bend.rsl:40:1: SEARCH_STALLED: start->finish took 8gt, limit 2gt"
+      }
+    },
+    "v3": {
+      "base": {
+        "status": "STATIC_OK",
+        "sameCells": 46,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ]
+      },
+      "constant": {
+        "status": "STATIC_OK",
+        "sameCells": 47,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ],
+        "nearestDust": 1
+      },
+      "relay": {
+        "status": "STATIC_OK",
+        "sameCells": 50,
+        "samePorts": 2,
+        "sameTiming": [
+          "land.src",
+          "start->finish"
+        ],
+        "nearestDust": 1
+      },
+      "short": {
+        "status": "SEARCH_STALLED",
+        "message": "src/Bend.rsl:40:1: SEARCH_STALLED: start->finish took 8gt, limit 2gt"
+      }
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "request": {
+    "project": "work\\origin\\integrated\\edits",
+    "partId": "main",
+    "view": "logic",
+    "limit": 12,
+    "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+    "pos": {
+      "x": 280,
+      "y": 13,
+      "z": -46
+    }
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+    "designId": "design-8b651464-022b-3d6a-aa79-166fd2b1720b",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "KNOWN",
+    "pageRef": "page-7ffa1728-cb02-3582-beb5-1741c31da90e",
+    "machinePos": {
+      "x": 280,
+      "y": 13,
+      "z": -46
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 280,
+        "y": 13,
+        "z": -46
+      },
+      "block": "minecraft:redstone_wall_torch",
+      "state": {
+        "lit": "true",
+        "facing": "north"
+      },
+      "owner": "rotated",
+      "sources": {
+        "block": {
+          "file": "src/Variant.rsl",
+          "line": 8,
+          "column": 34,
+          "start": 213,
+          "end": 218,
+          "path": "rotated.g7",
+          "reason": "logic.nand",
+          "chain": [
+            "rotated.g7",
+            "nand"
+          ]
+        },
+        "facing": {
+          "file": "src/Variant.rsl",
+          "line": 8,
+          "column": 34,
+          "start": 213,
+          "end": 218,
+          "path": "rotated.g7",
+          "reason": "logic.nand",
+          "chain": [
+            "rotated.g7",
+            "nand"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "block": {
+        "file": "src/Variant.rsl",
+        "line": 8,
+        "column": 34,
+        "start": 213,
+        "end": 218,
+        "path": "rotated.g7",
+        "reason": "logic.nand",
+        "chain": [
+          "rotated.g7",
+          "nand"
+        ]
+      },
+      "facing": {
+        "file": "src/Variant.rsl",
+        "line": 8,
+        "column": 34,
+        "start": 213,
+        "end": 218,
+        "path": "rotated.g7",
+        "reason": "logic.nand",
+        "chain": [
+          "rotated.g7",
+          "nand"
+        ]
+      }
+    },
+    "source": {
+      "file": "src/Variant.rsl",
+      "line": 8,
+      "column": 34,
+      "start": 213,
+      "end": 218,
+      "path": "rotated.g7",
+      "reason": "logic.nand",
+      "chain": [
+        "rotated.g7",
+        "nand"
+      ]
+    },
+    "total": 2,
+    "offset": 0,
+    "limit": 12,
+    "returned": 2,
+    "next": null,
+    "items": [
+      {
+        "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+        "partId": "main",
+        "instance": "rotated",
+        "symbol": "center",
+        "symbolRef": "symbol-2cddb8da-6661-3ade-af3e-c135d780cb33",
+        "kind": "let",
+        "type": "Bool",
+        "source": {
+          "file": "src/Variant.rsl",
+          "start": 188,
+          "end": 229,
+          "line": 8,
+          "column": 9,
+          "endLine": 8,
+          "endColumn": 50
+        },
+        "definition": "bench.variant.Path",
+        "definitionSource": {
+          "file": "src/Variant.rsl",
+          "start": 24,
+          "end": 276,
+          "line": 3,
+          "column": 1,
+          "endLine": 11,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 7,
+        "role": "combinational",
+        "physical": "gate",
+        "direct": true,
+        "network": "rotated.g7",
+        "stage": "nand",
+        "physicalNode": 7,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 280,
+          "y": 13,
+          "z": -46
+        },
+        "physicalSource": {
+          "file": "src/Variant.rsl",
+          "line": 8,
+          "column": 34,
+          "start": 213,
+          "end": 218,
+          "path": "rotated.g7",
+          "reason": "logic.nand",
+          "chain": [
+            "rotated.g7",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-d7074c0a-e3d3-4d43-8085-46efa6ac86c5",
+        "partId": "main",
+        "instance": "rotated",
+        "symbol": "z",
+        "symbolRef": "symbol-e564048c-85f0-309b-ad45-c018db72d454",
+        "kind": "output",
+        "type": "Signal<Bool>",
+        "source": {
+          "file": "src/Variant.rsl",
+          "start": 143,
+          "end": 165,
+          "line": 6,
+          "column": 5,
+          "endLine": 6,
+          "endColumn": 27
+        },
+        "definition": "bench.variant.Path",
+        "definitionSource": {
+          "file": "src/Variant.rsl",
+          "start": 24,
+          "end": 276,
+          "line": 3,
+          "column": 1,
+          "endLine": 11,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 7,
+        "role": "combinational",
+        "physical": "gate",
+        "direct": true,
+        "network": "rotated.g7",
+        "stage": "nand",
+        "physicalNode": 7,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 280,
+          "y": 13,
+          "z": -46
+        },
+        "physicalSource": {
+          "file": "src/Variant.rsl",
+          "line": 8,
+          "column": 34,
+          "start": 213,
+          "end": 218,
+          "path": "rotated.g7",
+          "reason": "logic.nand",
+          "chain": [
+            "rotated.g7",
+            "nand"
+          ]
+        }
+      }
+    ],
+    "relationCounts": {
+      "gate": 2
+    },
+    "directRelations": 2,
+    "firstByPhysical": {
+      "gate": {
+        "machinePos": {
+          "x": 280,
+          "y": 13,
+          "z": -46
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "rotated.g7",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 7
+      }
+    },
+    "firstByRole": {
+      "combinational": {
+        "machinePos": {
+          "x": 280,
+          "y": 13,
+          "z": -46
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "rotated.g7",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 7
+      }
+    }
+  }
+}

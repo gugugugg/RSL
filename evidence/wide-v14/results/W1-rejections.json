@@ -1,0 +1,265 @@
+{
+  "edge": {
+    "candidateId": "candidate-b00b11a1-c69a-4e45-a7d4-d8d8d450ed9e",
+    "specId": "spec-a9fe0d2a-4311-3bca-9b45-c8b3b5ae3bac",
+    "status": "STATIC_OK",
+    "compilerBuild": "v1.4-preview.1",
+    "revision": "rev-86be256f-6dee-3ce9-8205-f08ad89a3bc9",
+    "cells": 360,
+    "rootJobId": "job-576b842c-ab7b-4bea-b4d8-9d5f86091420",
+    "expansions": 174,
+    "lanes": {
+      "left[0]": {
+        "destination": "leftOut[0]",
+        "driver": "west.pins[2]",
+        "receiver": "westEnd.pins[0]",
+        "x": 3,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[1]": {
+        "destination": "leftOut[1]",
+        "driver": "west.pins[1]",
+        "receiver": "westEnd.pins[1]",
+        "x": 7,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[2]": {
+        "destination": "leftOut[2]",
+        "driver": "west.pins[0]",
+        "receiver": "westEnd.pins[2]",
+        "x": 11,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 6,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[0]": {
+        "destination": "rightOut[2]",
+        "driver": "east.pins[2]",
+        "receiver": "eastEnd.pins[2]",
+        "x": 23,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[1]": {
+        "destination": "rightOut[1]",
+        "driver": "east.pins[1]",
+        "receiver": "eastEnd.pins[1]",
+        "x": 19,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[2]": {
+        "destination": "rightOut[0]",
+        "driver": "east.pins[0]",
+        "receiver": "eastEnd.pins[0]",
+        "x": 15,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      }
+    },
+    "worst": "left[2]",
+    "wallBlocks": 54,
+    "checks": 28
+  },
+  "strict": {
+    "candidateId": "candidate-239d50ca-4785-4cae-9091-81dfb7c712da",
+    "specId": "spec-568dedb9-ef22-3bd7-a7b0-0de9e21aaa5a",
+    "status": "STATIC_OK",
+    "compilerBuild": "v1.4-preview.1",
+    "revision": "rev-47e2a2e6-a09e-324e-a148-9137d01b31a1",
+    "cells": 360,
+    "rootJobId": "job-04354a9d-1d23-45a0-96f4-190858839d41",
+    "expansions": 174,
+    "lanes": {
+      "left[0]": {
+        "destination": "leftOut[0]",
+        "driver": "west.pins[2]",
+        "receiver": "westEnd.pins[0]",
+        "x": 3,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[1]": {
+        "destination": "leftOut[1]",
+        "driver": "west.pins[1]",
+        "receiver": "westEnd.pins[1]",
+        "x": 7,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[2]": {
+        "destination": "leftOut[2]",
+        "driver": "west.pins[0]",
+        "receiver": "westEnd.pins[2]",
+        "x": 11,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 6,
+        "power": 9,
+        "comparison": "<"
+      },
+      "right[0]": {
+        "destination": "rightOut[2]",
+        "driver": "east.pins[2]",
+        "receiver": "eastEnd.pins[2]",
+        "x": 23,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[1]": {
+        "destination": "rightOut[1]",
+        "driver": "east.pins[1]",
+        "receiver": "eastEnd.pins[1]",
+        "x": 19,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[2]": {
+        "destination": "rightOut[0]",
+        "driver": "east.pins[0]",
+        "receiver": "eastEnd.pins[0]",
+        "x": 15,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      }
+    },
+    "worst": "left[2]",
+    "wallBlocks": 54,
+    "checks": 28,
+    "matchesEdgeGrid": true
+  },
+  "quiet": {
+    "candidateId": "candidate-abbdd798-0c68-4827-82cf-045440be2bc4",
+    "specId": "spec-cb04b63a-60bd-33bb-9f5d-3885b19cc955",
+    "status": "STATIC_OK",
+    "compilerBuild": "v1.4-preview.1",
+    "revision": "rev-b714800f-ef7c-396a-99a8-d19834ff43dd",
+    "cells": 360,
+    "rootJobId": "job-cf4969e0-d89d-439b-8003-77624f653510",
+    "expansions": 174,
+    "lanes": {
+      "left[0]": {
+        "destination": "leftOut[0]",
+        "driver": "west.pins[2]",
+        "receiver": "westEnd.pins[0]",
+        "x": 3,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[1]": {
+        "destination": "leftOut[1]",
+        "driver": "west.pins[1]",
+        "receiver": "westEnd.pins[1]",
+        "x": 7,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "left[2]": {
+        "destination": "leftOut[2]",
+        "driver": "west.pins[0]",
+        "receiver": "westEnd.pins[2]",
+        "x": 11,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 6,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[0]": {
+        "destination": "rightOut[2]",
+        "driver": "east.pins[2]",
+        "receiver": "eastEnd.pins[2]",
+        "x": 23,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[1]": {
+        "destination": "rightOut[1]",
+        "driver": "east.pins[1]",
+        "receiver": "eastEnd.pins[1]",
+        "x": 19,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      },
+      "right[2]": {
+        "destination": "rightOut[0]",
+        "driver": "east.pins[0]",
+        "receiver": "eastEnd.pins[0]",
+        "x": 15,
+        "crossingY": 3,
+        "routeGt": 2,
+        "totalGt": 4,
+        "power": 9,
+        "comparison": "<="
+      }
+    },
+    "worst": "left[2]",
+    "wallBlocks": 54,
+    "checks": 28,
+    "matchesEdgeGrid": true
+  },
+  "collision": {
+    "status": "NO_SOLUTION",
+    "rootJobId": "job-172519a8-b9e9-46f1-a03c-fe9518300b4d",
+    "message": "src/Crossing.rsl:27:1: NO_SOLUTION: Collision westEnd and eastEnd at 11,0,25 [eastEnd src/Crossing.rsl:14:30 ↔ westEnd src/Crossing.rsl:14:30]",
+    "expansions": 0
+  },
+  "stalled": {
+    "status": "SEARCH_STALLED",
+    "rootJobId": "job-9e59e925-e820-4e49-aa05-4f171d3602f3",
+    "message": "src/Crossing.rsl:27:1: SEARCH_STALLED: left[2]->leftOut[2] took 6gt, limit 5gt",
+    "expansions": 1062
+  },
+  "budget": {
+    "status": "BUDGET_EXHAUSTED",
+    "rootJobId": "job-61737474-0273-4e22-8e20-c6c18022cb9e",
+    "message": "EXPANSION limit at expand west.pins[2] (requested 1, available 0)",
+    "expansions": 12
+  }
+}

@@ -19,6 +19,9 @@ final class IrPipeline {
     private final Expansion.Frame root;
     private final String design;
     private final JsonObject context;
+    private boolean streaming;
+    private PhysicalSlices.Layout packed;
+    private final Map<String,List<Blueprint.Cell>> localWrites=new HashMap<>();
 
     IrPipeline(Expansion expansion,Expansion.Frame root,String design,JsonObject context) {
         this.expansion=expansion;
@@ -34,7 +37,9 @@ final class IrPipeline {
         return i;
     }
 
-    static String check(JsonObject archive) {
+    static String check(JsonObject archive) { return check(archive,false); }
+
+    static String check(JsonObject archive,boolean streamedLayout) {
         if(!archive.has("format") || !FORMAT.equals(archive.get("format").getAsString()))
             throw new IllegalArgumentException("IR_FORMAT 需要 "+FORMAT+" 独立阶段存档");
         if(!Semantics.current().equals(Semantics.revision(archive)))throw new IllegalArgumentException("IR_SEMANTICS");
@@ -56,7 +61,7 @@ final class IrPipeline {
                 throw new IllegalArgumentException("IR_OPERATION_ORDER "+i);
         }
         if(level==1)checkLogic(archive.getAsJsonObject("frame"),new HashSet<>());
-        if(level==2) {
+        if(level==2 && !streamedLayout) {
             if(!archive.has("stamps") || !archive.has("templates"))throw new IllegalArgumentException("IR_MISSING stamps/templates");
             var templates=archive.getAsJsonArray("templates");
             for(var entry:archive.getAsJsonArray("stamps")) {
@@ -79,6 +84,19 @@ final class IrPipeline {
             String receiver=edge.get("receiverPin").getAsString();
             if(!receivers.add(receiver))throw new IllegalArgumentException("MULTI_DRIVER "+receiver);
         }
+    }
+
+    RslCompiler.Output build() {
+        streaming=true;
+        var results=run("layout");
+        var layout=results.get("layout");
+        if(packed==null)packed=PhysicalSlices.Layout.read(layout);
+        try {
+            var lowered=lowerPhysical(layout,expansion.profile,expansion.budget,packed);
+            results.put("physical",lowered.header());
+            var bp=lowered.blueprint();
+            return new RslCompiler.Output(bp,new IrStages(results,packed,bp.cells(),localWrites));
+        } catch(SyntaxError e) { throw e.atStage("physical"); }
     }
 
     Map<String,JsonObject> run(String until) {
@@ -126,10 +144,11 @@ final class IrPipeline {
     }
 
     private JsonObject layout(JsonObject previous) {
+        IncrementalLayout.prepare(previous);
         var attempt=this;
         try(var search=new ImplementationBacktrack()) {
             while(true) {
-                try {
+                try(var grids=new dev.rsl.logic.GridRoutes(IncrementalLayout.gridRoutes())) {
                     long charged=expansion.budget.count(WorkBudget.Kind.CANDIDATE);
                     var frame=attempt.root;
                     frame.lowerLayout();
@@ -138,16 +157,22 @@ final class IrPipeline {
                     metrics.check(attempt.expansion.metadata,false);
                     search.report(attempt.expansion.metadata);
                     var result=attempt.snapshot("layout",previous);
+                    grids.publish(result);
                     result.addProperty("candidateId",LayoutFrontier.candidateId());
                     result.addProperty("candidateCharged",LayoutFrontier.charged() || expansion.budget.count(WorkBudget.Kind.CANDIDATE)>charged);
                     result.add("parts",Json.GSON.toJsonTree(parts));
                     result.add("entities",Json.GSON.toJsonTree(frame.entities));
                     result.add("blockEntities",Json.GSON.toJsonTree(frame.blockEntities));
-                    stamps(result,frame.cells.values());
-                    return LayoutFrontier.selectLayout(previous,result,metrics,expansion.budget);
+                    var table=PhysicalSlices.Layout.pack(frame.cells.values());
+                    if(!streaming || IncrementalLayout.comparing())table.expand(result);
+                    var selected=LayoutFrontier.selectLayout(previous,result,metrics,expansion.budget);
+                    if(streaming && selected==result)packed=table;
+                    return selected;
                 } catch(SyntaxError failure) {
                     if(LayoutFrontier.replaying())throw failure;
                     search.advance(failure,expansion.budget);
+                    var writes=localWrites.remove("logic");
+                    if(writes!=null)previous.getAsJsonObject("frame").add("localWrites",Json.GSON.toJsonTree(writes));
                     var clean=IrState.restore(previous,expansion.profile,expansion.budget);
                     attempt=new IrPipeline(clean.expansion(),clean.root(),design,context);
                 }
@@ -166,7 +191,10 @@ final class IrPipeline {
         if(previous!=null)link(result,previous);
         if(!stage.equals("layout")) {
             result.add("context",context.deepCopy());
-            result.add("frame",IrState.capture(e,root));
+            boolean defer=streaming && root.pieces.isEmpty() && !root.cells.isEmpty() &&
+                    !root.unresolved && !root.layout && !root.selecting && !root.logic;
+            if(defer)localWrites.put(stage,List.copyOf(root.cells.values()));
+            result.add("frame",IrState.capture(e,root,defer));
         }
         result.addProperty("catalog",IrState.profile(e.profile));
         return result;
@@ -189,18 +217,6 @@ final class IrPipeline {
     /** The layout holds selected templates and ordered placements, not a materialized blueprint. */
     record Template(String part,String block,Map<String,String> state,String owner,Map<String,Blueprint.Source> sources) {}
     record Stamp(int template,Pos at) {}
-
-    private static void stamps(JsonObject layout,Collection<Blueprint.Cell> cells) {
-        var templates=new LinkedHashMap<Template,Integer>();
-        var stamps=new JsonArray();
-        for(var cell:cells) {
-            var template=new Template(cell.part(),cell.block(),cell.state(),cell.owner(),cell.sources());
-            int index=templates.computeIfAbsent(template,ignored->templates.size());
-            stamps.add(Json.GSON.toJsonTree(new Stamp(index,cell.pos())));
-        }
-        layout.add("templates",Json.GSON.toJsonTree(templates.keySet()));
-        layout.add("stamps",stamps);
-    }
 
     private static Set<SpatialRules.ExternalSupport> externalSupports(JsonObject layout,TargetProfile profile,
                                                                            List<Blueprint.Cell> cells) {
@@ -230,20 +246,20 @@ final class IrPipeline {
         return fixtures;
     }
 
+    private record Physical(JsonObject header,Blueprint blueprint) {}
+
     private static JsonObject physical(JsonObject layout,TargetProfile profile,WorkBudget budget) {
-        var templates=Json.GSON.fromJson(layout.get("templates"),Template[].class);
-        var cells=new ArrayList<Blueprint.Cell>();
-        var written=new HashSet<Expansion.Address>();
-        var reuse=IncrementalLayout.plan(layout,templates,budget);
-        budget.spend(WorkBudget.Kind.PHYSICAL,layout.getAsJsonArray("stamps").size()-reuse.count(),"materialize "+layout.get("entry").getAsString());
-        for(var row:layout.getAsJsonArray("stamps")) {
-            Stamp stamp=Json.GSON.fromJson(row,Stamp.class);
-            var t=templates[stamp.template];
-            if(!written.add(new Expansion.Address(t.part,stamp.at)))throw new IllegalArgumentException("IR_DUPLICATE_WRITE "+t.part+"/"+stamp.at.key());
-            var cell=reuse.cell(t.part,stamp.at);
-            if(cell==null)cell=new Blueprint.Cell(t.part,stamp.at,t.block,t.state,t.owner,t.sources);
-            cells.add(cell);
-        }
+        var lowered=lowerPhysical(layout,profile,budget,PhysicalSlices.Layout.read(layout));
+        var result=lowered.header();
+        result.add("cells",Json.GSON.toJsonTree(lowered.blueprint().cells()));
+        return result;
+    }
+
+    private static Physical lowerPhysical(JsonObject layout,TargetProfile profile,WorkBudget budget,
+                                          PhysicalSlices.Layout packed) {
+        var reuse=IncrementalLayout.plan(layout,packed,budget);
+        var product=PhysicalSlices.materialize(packed,reuse,budget,layout.get("entry").getAsString(),Semantics.isV4());
+        var cells=product.cells();
         var installation=layout.getAsJsonObject("metadata").getAsJsonArray("installation");
         if(installation!=null)for(var record:installation) {
             var row=record.getAsJsonObject();
@@ -262,12 +278,12 @@ final class IrPipeline {
                     src.line(),src.column()+src.end()-src.start()),detail).atStage("physical");
         }
         var result=new JsonObject();
-        for(var field:layout.entrySet())if(!Set.of("templates","stamps","metadata").contains(field.getKey()))
+        for(var field:layout.entrySet())if(!Set.of("templates","stamps","metadata","gridRoutes","reusedGrids").contains(field.getKey()))
             result.add(field.getKey(),field.getValue().deepCopy());
         result.addProperty("stage","physical");
         result.addProperty("irId",Json.id("ir"));
         link(result,layout);
-        result.add("cells",Json.GSON.toJsonTree(cells));
+        if(Semantics.isV4())result.add("materialization",product.scheduling());
         var metadata=layout.getAsJsonObject("metadata").deepCopy();
         result.add("metadata",metadata);
         collectUnchecked(profile,cells,metadata);
@@ -285,12 +301,19 @@ final class IrPipeline {
                     metadata.has("logic")?"synthesis":"fixed");
             if(metadata.has("implementations"))generation.add("implementations",metadata.get("implementations"));
         }
-        metadata.add("capabilities",profile.capabilities(materialize(result)));
+        var blueprint=new Blueprint(result.get("candidateId").getAsString(),result.get("designId").getAsString(),
+                result.get("profileId").getAsString(),result.get("name").getAsString(),
+                List.of(Json.GSON.fromJson(result.get("parts"),Blueprint.Part[].class)),cells,
+                List.of(Json.GSON.fromJson(result.get("ports"),Blueprint.Port[].class)),
+                List.of(Json.GSON.fromJson(result.get("entities"),JsonObject[].class)),
+                List.of(Json.GSON.fromJson(result.get("blockEntities"),JsonObject[].class)),metadata);
+        Semantics.requireCurrent(blueprint,null);
+        metadata.add("capabilities",profile.capabilities(blueprint));
         if(!layout.get("candidateCharged").getAsBoolean())
             budget.spend(WorkBudget.Kind.CANDIDATE,"physical "+layout.get("entry").getAsString());
         result.addProperty("candidateCharged",true);
         result.add("budget",Json.GSON.toJsonTree(budget.progress()));
-        return result;
+        return new Physical(result,blueprint);
     }
 
     static Blueprint materialize(JsonObject archive) {

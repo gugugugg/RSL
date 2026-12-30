@@ -1,0 +1,91 @@
+{
+  "equal": [
+    "designId",
+    "profileId",
+    "cells",
+    "ports",
+    "parts",
+    "entities",
+    "blockEntities",
+    "metadata",
+    "instances",
+    "placements",
+    "networks",
+    "operations",
+    "unchecked"
+  ],
+  "results": {
+    "1": {
+      "candidateId": "candidate-c8e09833-422b-45c4-9d91-b3e353b1e886",
+      "schedule": {
+        "sectionsPerAxis": 1,
+        "slices": 20,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 3,
+        "layoutReferences": 30,
+        "reusedCells": 0,
+        "newCells": 30,
+        "assembledCells": 30
+      },
+      "cells": 30,
+      "shared": [
+        "yard.a",
+        "yard.b"
+      ],
+      "work": {
+        "PREPARATION": 43,
+        "PHYSICAL": 30,
+        "CANDIDATE": 1,
+        "REGION": 46
+      }
+    },
+    "2": {
+      "candidateId": "candidate-959e0b2a-a82f-4ee7-b385-f77b0ca9fecd",
+      "schedule": {
+        "sectionsPerAxis": 2,
+        "slices": 11,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 7,
+        "layoutReferences": 30,
+        "reusedCells": 0,
+        "newCells": 30,
+        "assembledCells": 30
+      },
+      "cells": 30,
+      "shared": [
+        "yard.a",
+        "yard.b"
+      ],
+      "work": {
+        "PHYSICAL": 30,
+        "CANDIDATE": 1,
+        "REGION": 46,
+        "PREPARATION": 43
+      }
+    },
+    "8": {
+      "candidateId": "candidate-e0d43208-5a8e-4676-8a7e-a103eca3f4f5",
+      "schedule": {
+        "sectionsPerAxis": 8,
+        "slices": 10,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 9,
+        "layoutReferences": 30,
+        "reusedCells": 0,
+        "newCells": 30,
+        "assembledCells": 30
+      },
+      "cells": 30,
+      "shared": [
+        "yard.a",
+        "yard.b"
+      ],
+      "work": {
+        "CANDIDATE": 1,
+        "PHYSICAL": 30,
+        "PREPARATION": 43,
+        "REGION": 46
+      }
+    }
+  }
+}

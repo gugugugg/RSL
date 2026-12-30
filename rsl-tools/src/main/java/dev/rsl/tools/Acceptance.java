@@ -188,11 +188,12 @@ final class Acceptance {
     static Path candidate(JsonObject a,String ref) throws IOException {
         if (ref.matches("[a-zA-Z0-9_-]+") && !Files.exists(Path.of(ref))) {
             var file=lookup(root(a,null),"candidates",ref);
-            if (file==null || !Files.isRegularFile(file)) throw new IOException("MISSING_CANDIDATE "+ref);
+            if (file==null) throw new IOException("MISSING_CANDIDATE "+ref);
+            CandidatePublication.published(file);
             if (!BlueprintIO.readManifest(file).candidateId().equals(ref)) throw new IOException("CANDIDATE_MISMATCH "+ref);
             return file;
         }
-        return Path.of(ref).toAbsolutePath().normalize();
+        return CandidatePublication.published(Path.of(ref).toAbsolutePath().normalize());
     }
     static Group readGroup(Path source) throws IOException {
         if (!Files.isRegularFile(source)) throw new IOException("MISSING_SPEC "+source);

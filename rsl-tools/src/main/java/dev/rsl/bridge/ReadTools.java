@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import dev.rsl.core.Blueprint;
 import dev.rsl.core.BlueprintIO;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationJson;
 import dev.rsl.core.Pos;
 import dev.rsl.core.Semantics;
 import dev.rsl.history.TrialArchive;
@@ -14,6 +15,12 @@ import dev.rsl.sim.SourceIndex;
 import dev.rsl.space.Transform;
 
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.lang.ref.SoftReference;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.zip.CheckedInputStream;
+import java.util.zip.CRC32C;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -27,6 +34,11 @@ public final class ReadTools {
     public static JsonObject call(String op, JsonObject args) throws IOException {
         if (op.equals("trace_read")) return trace(args);
         if (!op.equals("design_query") && !op.equals("source_locate")) throw new UnsupportedOperationException(op);
+        if(op.equals("source_locate")) {
+            if(args.has("view"))return dev.rsl.tools.LogicLocation.read(args);
+            for(String key:List.of("symbol","symbolRef","word","bit","pageRef"))if(args.has(key))
+                throw new IllegalArgumentException("INVALID_VIEW "+key+" 需要 view=logic");
+        }
         Path file = Path.of(required(args,"blueprint"));
         Blueprint bp = BlueprintIO.read(file);
         var index=new SourceIndex(bp);
@@ -235,7 +247,7 @@ public final class ReadTools {
         return new Frame(part,total,chain.get(instance).getAsJsonObject("source"));
     }
 
-    private static Pos position(JsonElement value) {
+    public static Pos position(JsonElement value) {
         if (value.isJsonObject()) {
             var p=value.getAsJsonObject();
             if (p.has("x") && p.has("y") && p.has("z"))
@@ -253,12 +265,60 @@ public final class ReadTools {
 
     private static int integer(JsonElement value) { return value.getAsBigDecimal().intValueExact(); }
 
+    // Keep only the last read-only source index and observation. Recheck content when paging:
+    // an imported archive can be replaced in place with the same size and modification time.
+    private record FileState(Path path,Object key,long length,java.nio.file.attribute.FileTime modified) {
+        static FileState of(Path file)throws IOException {
+            var real=file.toRealPath();
+            var attrs=Files.readAttributes(real,BasicFileAttributes.class);
+            return new FileState(real,attrs.fileKey(),attrs.size(),attrs.lastModifiedTime());
+        }
+        long checksum()throws IOException {
+            var crc=new CRC32C();
+            var buffer=new byte[262144];
+            try(var input=Files.newInputStream(path)) {
+                for(int n;(n=input.read(buffer))!=-1;)crc.update(buffer,0,n);
+            }
+            return crc.getValue();
+        }
+    }
+    private record Decoded<T>(FileState state,long checksum,T data) {
+        boolean matches(FileState before,Path file)throws IOException {
+            return state.equals(before) && checksum==before.checksum() && state.equals(FileState.of(file));
+        }
+    }
+    private static volatile SoftReference<Decoded<JsonObject>> recent=new SoftReference<>(null);
+    private static volatile SoftReference<Decoded<SourceIndex>> recentIndex=new SoftReference<>(null);
+
+    private static SourceIndex traceIndex(Path file)throws IOException {
+        var before=FileState.of(file);
+        var cached=recentIndex.get();
+        if(cached!=null && cached.matches(before,file))return cached.data;
+        var index=new SourceIndex(BlueprintIO.read(file));
+        var checksum=before.checksum();
+        if(!before.equals(FileState.of(file)))throw new IOException("STALE_REFERENCE 读取期间蓝图已变化");
+        recentIndex=new SoftReference<>(new Decoded<>(before,checksum,index));
+        return index;
+    }
+    private static JsonObject observations(Path file)throws IOException {
+        var before=FileState.of(file);
+        var cached=recent.get();
+        if(cached!=null && cached.matches(before,file))return cached.data;
+        try(var input=new CheckedInputStream(Files.newInputStream(file),new CRC32C());
+                var reader=new InputStreamReader(input,StandardCharsets.UTF_8.newDecoder())) {
+            var raw=ObservationJson.read(reader);
+            if(!before.equals(FileState.of(file)))throw new IOException("STALE_REFERENCE 读取期间原始观测已变化");
+            recent=new SoftReference<>(new Decoded<>(before,input.getChecksum().getValue(),raw));
+            return raw;
+        }
+    }
+
     private record Evidence(JsonObject report,JsonObject raw) {
         static Evidence load(Path reportFile,SourceIndex index) throws IOException {
             var report=Json.read(reportFile);
             if (report.has("members") && report.has("groupRunId"))
                 throw new IllegalArgumentException("AMBIGUOUS_RUN 请选择验收组内一个具体运行的报告 "+report.get("groupRunId"));
-            var raw=Json.read(reportFile.resolveSibling("observations.json"));
+            var raw=observations(reportFile.resolveSibling("observations.json"));
             requireSame(report,raw,"candidateId","designId","profileId","specId","runId");
             if (report.has("planId") && raw.has("planId")) requireSame(report,raw,"planId");
             if (index!=null) {
@@ -454,7 +514,7 @@ public final class ReadTools {
     private static JsonObject trace(JsonObject args) throws IOException {
         Path reportFile = Path.of(required(args,"report"));
         Path candidate=args.has("blueprint")?Path.of(required(args,"blueprint")):BlueprintIO.forEvidence(reportFile.toAbsolutePath().getParent());
-        SourceIndex index=Files.isRegularFile(candidate)?new SourceIndex(BlueprintIO.read(candidate)):null;
+        SourceIndex index=Files.isRegularFile(candidate)?traceIndex(candidate):null;
         if (index==null && (args.has("blueprint") || args.has("network") || args.has("pos") ||
                 args.has("partId") || args.has("min") || args.has("max") || args.has("instance")))
             throw new IllegalArgumentException("MISSING_BLUEPRINT Missing blueprint for trace "+candidate);

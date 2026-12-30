@@ -1,0 +1,67 @@
+module bench.bank
+
+environment Field {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 96, 0)
+}
+
+component Bank {
+    input tick: Clock
+    input reset: Signal<Bool>
+    input write: Signal<Bool>
+    input addr: Signal<Bits<2>>
+    input data: Signal<Bits<4>>
+    output captured: Signal<Bits<4>>
+    logic {
+        state rows: Array<Bits<4>, 3> = [7, 11, 13]
+        state sample: Bits<4> = 0
+        const codes: Array<Bits<2>, 3> = [0, 1, 2]
+        timing on rising(tick) {
+            setup = 466gt
+            hold = 48gt
+            validAfter = 56gt
+            minPeriod = 576gt
+            minHigh = 12gt
+            minLow = 12gt
+        }
+        on rising(tick) {
+            sample = readWord(rows, addr, 5)
+            for k in 0..<3 {
+                rows[k] = reset ? 0 : ((write & (addr == codes[k])) ? data : rows[k])
+            }
+        }
+        captured = sample
+    }
+}
+
+testbench ReadWrite for Bank() in Field() {
+    setup {
+        drive dut.tick = false
+        drive dut.reset = false
+        drive dut.write = true
+        drive dut.addr = 0
+        drive dut.data = 9
+        wait 466gt
+        expect dut.captured.value == 0
+    }
+    timeline {
+        let address: Array<Bits<2>, 9> = [0, 0, 1, 2, 3, 2, 0, 1, 2]
+        let want: Array<Bits<4>, 9> = [7, 9, 11, 13, 5, 13, 0, 0, 0]
+        for i in 0..<9 {
+            drive dut.tick = true
+            wait 16gt
+            drive dut.tick = false
+            wait 48gt
+            expect dut.captured.value == want[i]
+            if i < 8 {
+                wait 46gt
+                drive dut.addr = address[i + 1]
+                drive dut.write = (i == 3 || i == 4)
+                drive dut.reset = (i == 4)
+                wait 466gt
+            }
+        }
+        wait 512gt
+    }
+}

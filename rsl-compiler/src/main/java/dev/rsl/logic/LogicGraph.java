@@ -50,6 +50,11 @@ final class LogicGraph {
         }
     }
     record Sink(String name, int id, Ast.Node origin) {}
+    record Rom(String name,Ast.Span source,List<Integer> address,List<Integer> data,List<BigInteger> words) {
+        Rom remap(int[] ids) {
+            return new Rom(name,source,address.stream().map(i->ids[i]).toList(),data.stream().map(i->ids[i]).toList(),words);
+        }
+    }
     record Selector(int condition,int whenTrue,int whenFalse,int result,Ast.Span source) {}
     private record Def(Ast.Expr expr, Width type, Ast.Node origin,boolean mapped) {}
     private record Driver(String key,int offset) {}
@@ -59,6 +64,9 @@ final class LogicGraph {
     final List<Node> nodes=new ArrayList<>();
     final List<Sink> outputs=new ArrayList<>();
     final List<Selector> selectors=new ArrayList<>();
+    final List<Rom> roms=new ArrayList<>();
+    private BitSet privateGates=new BitSet();
+    List<LogicOrigins.Symbol> symbols;
     final Map<String,Ast.Port> ports;
     final Map<String,PortContracts.Channel> channels;
     final Map<String,Object> params;
@@ -66,6 +74,7 @@ final class LogicGraph {
     private final Map<String,Def> defs=new LinkedHashMap<>();
     private final Map<String,Driver[]> drivers=new LinkedHashMap<>();
     private final Map<String,Word> values=new LinkedHashMap<>();
+    private final Map<String,List<Ast.Binding>> stateTables=new LinkedHashMap<>();
     private final LinkedHashSet<String> visiting=new LinkedHashSet<>();
     private final Map<Driver,Integer> references=new LinkedHashMap<>();
     private final BitSet unresolved=new BitSet();
@@ -79,6 +88,8 @@ final class LogicGraph {
         for(var n:checked.nodes())nodes.add(new Node(n.kind(),n.name(),n.a(),n.b(),new Ast.Name(n.name(),n.source())));
         for(var o:checked.outputs())outputs.add(new Sink(o.name(),o.id(),new Ast.Name(o.name(),o.source())));
         selectors.addAll(checked.selectors());
+        if(checked.roms()!=null)roms.addAll(checked.roms());
+        symbols=checked.symbols();
         bound=true;
     }
 
@@ -101,7 +112,15 @@ final class LogicGraph {
             } else if(stmt instanceof Ast.Binding b) {
                 if(b.kind().equals("state")) {
                     if(b.type()==null)throw error(b,"REGISTER_TYPE 显式状态需要声明位宽");
-                    root(b.name(),width(b.type(),b),b,"register");
+                    if (Eval.base(b.type()).equals("Array")) {
+                        var rows=new ArrayList<Ast.Binding>();
+                        String type=Eval.typeArgs(b.type()).getFirst();
+                        var items=((Ast.ArrayLiteral)b.value()).items();
+                        for (int i=0;i<items.size();i++)
+                            rows.add(new Ast.Binding("state",b.name()+"["+i+"]",type,items.get(i),b.span()));
+                        stateTables.put(b.name(),List.copyOf(rows));
+                    }
+                    for (var row:registers(b)) root(row.name(),width(row.type(),row),row,"register");
                 } else if(Set.of("let","const").contains(b.kind())) {
                     define(b.name(),b.value(),b.type()==null?null:width(b.type(),b),b,false);
                 } else throw error(b,"LOGIC_BINDING "+b.kind());
@@ -163,6 +182,34 @@ final class LogicGraph {
         throw error(e,"LOGIC_TARGET 需要端口名或静态位索引");
     }
 
+    List<Ast.Binding> registers(Ast.Binding state) {
+        return stateTables.getOrDefault(state.name(),List.of(state));
+    }
+
+    /** Read the resolved lanes only after output references have been rebound. */
+    List<Word> resolvedWords(String name) {
+        var table=stateTables.get(name);
+        if(table!=null)return table.stream().map(row->values.get(row.name())).toList();
+        return List.of(values.get(name));
+    }
+
+    private Ast.Binding row(String name,Ast.Expr index) {
+        var rows=stateTables.get(name);
+        int position=constant(index);
+        if (position<0 || position>=rows.size())
+            throw error(index,"LOGIC_INDEX "+name+"["+position+"] 超出 0..<"+rows.size());
+        return rows.get(position);
+    }
+
+    /** Keep ownership on the whole declaration, then check the expanded word as a scalar register. */
+    Ast.Assign registerWrite(String name,Ast.Assign update) {
+        if (!stateTables.containsKey(name)) return update;
+        if (!(update.target() instanceof Ast.Index i) || !(i.target() instanceof Ast.Name) || i.indices().size()!=1)
+            throw error(update.target(),"REGISTER_WORD "+name+" 仅可按生成期下标写入整字");
+        Ast.Binding selected=row(name,i.indices().getFirst());
+        return new Ast.Assign(new Ast.Name(selected.name(),i.span()),update.value(),update.span());
+    }
+
     Target target(Ast.Expr e,Width type) {
         var name=targetName(e);
         if(e instanceof Ast.Index i)return new Target(name,indices(type,i.indices().getFirst(),i),true);
@@ -219,6 +266,8 @@ final class LogicGraph {
         Arrays.fill(ids,-1);
         int[] targets=new int[original.size()];
         references.forEach((driver,id)->targets[id]=values.get(driver.key).bit(driver.offset));
+        var unshared=privateGates;
+        privateGates=new BitSet();
         nodes.clear();
         common.clear();
         unresolved.clear();
@@ -236,7 +285,8 @@ final class LogicGraph {
                         path.remove(node.name);
                         yield source;
                     }
-                    case "nand" -> gate(visit(node.a),visit(node.b),node.origin);
+                    case "nand" -> unshared.get(id)?decoder(visit(node.a),visit(node.b),node.origin)
+                            :gate(visit(node.a),visit(node.b),node.origin);
                     default -> {
                         nodes.add(node);
                         yield nodes.size()-1;
@@ -250,6 +300,7 @@ final class LogicGraph {
         var order=new Order();
         for(int i=0;i<ids.length;i++)order.visit(i);
         values.replaceAll((key,word)->order.word(word));
+        roms.replaceAll(rom->rom.remap(ids));
         outputs.replaceAll(o->new Sink(o.name,ids[o.id],o.origin));
         selectors.replaceAll(s->new Selector(ids[s.condition],ids[s.whenTrue],ids[s.whenFalse],ids[s.result],s.source));
     }
@@ -385,6 +436,102 @@ final class LogicGraph {
         throw error(name,"LOGIC_NAME "+name.name());
     }
 
+    private Word readWord(Ast.Call call) {
+        Ast.Expr source=call.args().getFirst().value(), address=call.args().get(1).value();
+        Ast.Expr fallback=call.args().getLast().value();
+        if (!(source instanceof Ast.Name name)) throw error(source,"WORD_TABLE 需要只读表或状态字阵列");
+        var rows=new ArrayList<Word>();
+        if (stateTables.containsKey(name.name())) {
+            for (var row:stateTables.get(name.name())) rows.add(named(row.name(),name));
+        } else {
+            for (Object value:LogicExpansion.words(params.get(name.name()),name))
+                rows.add(constantWord(value,null,name));
+        }
+        Word index=expr(address,null);
+        if (index.type.bool || index.type.tuple() || index.type.bus)
+            throw error(address,"WORD_ADDRESS 需要 Bits<A>，得到 "+index.type);
+        Width type=rows.getFirst().type;
+        Word other=expr(fallback,type);
+        require(other,type,fallback);
+        // A complete physical bank may change every word without changing its interface.
+        // Keep its reference gates separate from surrounding logic even for a blank image.
+        if(!stateTables.containsKey(name.name()) && rows.size()==GridRom.WORDS &&
+                index.type.bits==GridRom.ADDRESS && type.bits==GridRom.BITS &&
+                nodes.stream().anyMatch(n->n.kind().equals("register")))
+            return fixedBank(name,index,rows,type,call);
+        // A low-to-high mux tree has no padded bank. An absent sibling selects the fallback.
+        int reachable=BigInteger.ONE.shiftLeft(index.type.bits).min(BigInteger.valueOf(rows.size())).intValueExact();
+        rows.subList(reachable,rows.size()).clear();
+        int level=0;
+        while (rows.size()>1) {
+            var next=new ArrayList<Word>();
+            for (int i=0;i<rows.size();i+=2) {
+                Word lo=rows.get(i), hi=i+1<rows.size()?rows.get(i+1):other;
+                next.add(choose(index.bit(level),hi,lo,call));
+            }
+            rows=next;
+            level++;
+        }
+        // A single shared high-bit test handles arbitrarily wide addresses without truncation.
+        if (level==index.type.bits) return rows.getFirst();
+        return choose(anyHigh(index,level,index.type.bits,call),other,rows.getFirst(),call);
+    }
+
+    private int decoder(int a,int b,Ast.Node source) {
+        int id=nodes.size();
+        privateGates.set(id);
+        if(unresolved.get(a)||unresolved.get(b))unresolved.set(id);
+        nodes.add(new Node("nand","g"+id,a,b,source));
+        return id;
+    }
+
+    private Word fixedBank(Ast.Name table,Word index,List<Word> rows,Width type,Ast.Call call) {
+        var words=rows.stream().map(row->{
+            BigInteger value=BigInteger.ZERO;
+            for(int i=0;i<type.bits;i++)if(row.bit(i)==1)value=value.setBit(i);
+            return value;
+        }).toList();
+        for(int bit=0;bit<index.type.bits;bit++) {
+            int select=index.bit(bit),negated=decoder(select,select,call);
+            var next=new ArrayList<Word>();
+            for(int i=0;i<rows.size();i+=2) {
+                var code=new ArrayList<Integer>();
+                for(int j=0;j<type.bits;j++) {
+                    int low=decoder(negated,rows.get(i).bit(j),call);
+                    int high=decoder(select,rows.get(i+1).bit(j),call);
+                    code.add(decoder(low,high,call));
+                }
+                next.add(new Word(type,code));
+            }
+            rows=next;
+        }
+        var result=rows.getFirst();
+        roms.add(new Rom(table.name(),table.span(),index.bits(),result.bits(),words));
+        return result;
+    }
+
+    private int anyHigh(Word index,int lo,int hi,Ast.Node where) {
+        if (hi-lo==1) return index.bit(lo);
+        int mid=lo+(hi-lo)/2;
+        return or(anyHigh(index,lo,mid,where),anyHigh(index,mid,hi,where),where);
+    }
+
+    private Word choose(int control,Word hi,Word lo,Ast.Node where) {
+        var selected=new ArrayList<Integer>();
+        for (int bit=0;bit<lo.type.bits;bit++) {
+            int t=hi.bit(bit), f=lo.bit(bit);
+            int result;
+            if (unresolved.get(control) || unresolved.get(t) || unresolved.get(f)) result=select(control,t,f,where);
+            else if (control==0 || t==f) result=f;
+            else if (control==1) result=t;
+            else if (t==1 && f==0) result=control;
+            else if (t==0 && f==1) result=not(control,where);
+            else result=select(control,t,f,where);
+            selected.add(result);
+        }
+        return new Word(lo.type,selected);
+    }
+
     Word expr(Ast.Expr e,Width hint) {
         return switch(e) {
             case Ast.Name name -> {
@@ -422,6 +569,8 @@ final class LogicGraph {
             }
             case Ast.Index index when index.indices().size()==1 -> {
                 Ast.Expr bit=index.indices().getFirst();
+                if (index.target() instanceof Ast.Name n && stateTables.containsKey(n.name()))
+                    yield named(row(n.name(),bit).name(),index);
                 if(index.target() instanceof Ast.Name n && drivers.containsKey(n.name())) {
                     Width type=width(ports.get(n.name()).type(),n);
                     yield readOutput(n.name(),indices(type,bit,index),index);
@@ -432,6 +581,7 @@ final class LogicGraph {
                 yield new Word(new Width(positions.size(),false),positions.stream().map(value::bit).toList());
             }
             case Ast.Cast c -> convert(expr(c.value(),null),c.type(),c);
+            case Ast.Call c when c.callee() instanceof Ast.Name n && n.name().equals("readWord") -> readWord(c);
             case Ast.Call c when c.callee() instanceof Ast.Name n && Set.of("Bit","Bool").contains(n.name())
                     && c.args().size()==1 -> convert(expr(c.args().getFirst().value(),null),n.name(),c);
             case Ast.Call c when c.callee() instanceof Ast.Name n && n.name().equals("slice") && c.args().size()==3 ->

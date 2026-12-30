@@ -27,6 +27,7 @@ public final class MountMigration {
                     if (solver!=null && solver.has("transforms")) poses.add(solver.get("transforms").deepCopy());
                 }
             }
+            if (origins.isEmpty())literalOrigins(bp,part.id(),origins,null);
             if (origins.isEmpty()) bp.cells().stream().filter(c->c.part().equals(part.id())).map(Blueprint.Cell::origin)
                     .filter(Objects::nonNull).distinct().forEach(s->origins.add(obj("file",s.file(),"line",s.line(),
                             "column",s.column(),"start",s.start(),"end",s.end())));
@@ -35,6 +36,25 @@ public final class MountMigration {
                     "anchor",part.anchor(),"source",origins,"transform",poses));
         }
         bp.metadata().add("partTable",table);
+    }
+
+    // A whole literal run is one independently located construction operation.
+    // Per-property and per-cell spans remain in the blueprint section tables.
+    private static void literalOrigins(Blueprint bp,String id,JsonArray spans,JsonArray handles) {
+        var rows=bp.metadata().getAsJsonArray("operations");
+        if(rows==null || rows.isEmpty())return;
+        for(var item:rows) {
+            var row=item.getAsJsonObject();
+            if(!row.has("kind") || !"cellbatch".equals(row.get("kind").getAsString()) ||
+                    !row.has("part") || !id.equals(row.get("part").getAsString()) || !row.has("source"))return;
+        }
+        for(var item:rows) {
+            var row=item.getAsJsonObject();
+            var source=row.getAsJsonObject("source");
+            spans.add(source.deepCopy());
+            if(handles!=null)handles.add(obj("file",source.get("file"),"path",row.get("path"),
+                    "reason","cellbatch","ordinal",row.get("ordinal")));
+        }
     }
 
     private static List<JsonObject> rows(Blueprint bp,boolean historical,List<String> gaps) {
@@ -86,6 +106,7 @@ public final class MountMigration {
             handles.add(obj("file",span.get("file"),"parent",placement.get("parent"),
                     "instance",placement.get("instance"),"indices",placement.get("indices")));
         }
+        if (spans.isEmpty())literalOrigins(bp,id,spans,handles);
         if (spans.isEmpty()) bp.cells().stream().filter(c->id.equals(c.part())).map(Blueprint.Cell::origin)
                 .filter(Objects::nonNull).distinct().forEach(s->{
                     spans.add(obj("file",s.file(),"line",s.line(),"column",s.column(),"start",s.start(),"end",s.end()));

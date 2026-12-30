@@ -111,7 +111,8 @@ public final class Judge {
     }
 
     public static JsonObject verify(Path candidate,Path spec,Path folder) throws IOException {
-        var judge=new Judge(BlueprintIO.read(candidate),Json.read(spec,Scenario.class),Json.read(folder.resolve("observations.json")));
+        var judge=new Judge(BlueprintIO.read(candidate),Json.read(spec,Scenario.class),
+                dev.rsl.history.ObservationReader.read(folder.resolve("observations.json")));
         var report=judge.evaluate();
         Json.write(folder.resolve("report.json"),report);
         return report;
@@ -209,6 +210,8 @@ public final class Judge {
     }
     private JsonObject evaluate(Scenario recorded) {
         spec.requireCompatible(bp);
+        String revision=Semantics.revision(spec.dependencies());
+        if(raw.has("semanticRevision") || Semantics.isV4(revision))identity("semanticRevision",revision);
         identity("candidateId",bp.candidateId());
         identity("designId",bp.designId());
         identity("profileId",bp.profileId());
@@ -227,6 +230,11 @@ public final class Judge {
         var trials=raw.getAsJsonArray("trials");
         boolean modern=spec.timingSemantics();
         var obligations=spec.obligations(bp);
+        LogicWorldEvidence logicWorld=null;
+        try {
+            logicWorld=LogicWorldEvidence.inspect(bp,spec,raw,obligations);
+        } catch(TimingTrace.Gap gap) { record(Status.INCONCLUSIVE,"MISSING_DATA",gap.getMessage()); }
+          catch(TimingTrace.Contradiction bad) { record(Status.ERROR,"EVIDENCE_CONTRADICTION",bad.getMessage()); }
         var timing=modern?new TimingReview(bp,spec,raw,obligations):null;
         var siteStatus=prerequisite;
         var completed=new HashSet<String>();
@@ -255,8 +263,11 @@ public final class Judge {
             var actual=modern?trialRows.get(trial):trials.get(i).getAsJsonObject();
             if(actual==null)continue;
             if(!str(actual,"id").equals(trial)) {record(Status.ERROR,"TRIAL_ID",trial);continue;}
-            if(Semantics.isV3() && actual.has("history")) {
-                var observed=LogisticsWait.transport(actual.getAsJsonObject("history"));
+            if(Semantics.isV3(revision) && actual.has("history")) {
+                var history=actual.getAsJsonObject("history");
+                if((history.has("semanticRevision") || Semantics.isV4(revision)) && !revision.equals(Semantics.revision(history)))
+                    throw new IllegalArgumentException("SEMANTIC_REVISION trial history "+trial);
+                var observed=LogisticsWait.transport(history);
                 observed.addProperty("trial",trial);
                 transport.add(observed);
             }
@@ -311,7 +322,12 @@ public final class Judge {
             var valid=new JsonObject();
             valid.add("trials",measured);
             if(raw.has("injections"))valid.add("injections",raw.get("injections"));
-            mergeReview(ProtocolReview.evaluate(bp,spec,valid,obligations));
+            var protocol=ProtocolReview.evaluate(bp,spec,valid,obligations);
+            if(logicWorld!=null)try {
+                if(!logicWorld.finish(protocol))record(Status.FAIL,"LOGIC_WORLD_STATE","结束时的实物存储与采样输入不符");
+            } catch(TimingTrace.Gap gap) { record(Status.INCONCLUSIVE,"MISSING_DATA",gap.getMessage()); }
+              catch(TimingTrace.Contradiction bad) { record(Status.ERROR,"EVIDENCE_CONTRADICTION",bad.getMessage()); }
+            mergeReview(protocol);
             for(var group:coverageTotals)if(!group.getAsJsonObject().get("met").getAsBoolean())uncovered.add(group);
             if(!uncovered.isEmpty() || !unexecuted.isEmpty())overall=overall.merge(Status.INCONCLUSIVE);
         }
@@ -349,7 +365,8 @@ public final class Judge {
             "assertions",assertionCount,"ports",byPort,"observedEdges",edgeTimes,
             "inputs",inputs,"checks",checks,"diagnostics",diagnostics,"trace","observations.json");
         if (!metricOnly || overall != Status.PASS) result.addProperty("status", overall.name());
-        result.addProperty("semanticRevision",Semantics.current());
+        result.addProperty("semanticRevision",revision);
+        if(logicWorld!=null)result.add("logicWorld",logicWorld.summary());
         if(!transport.isEmpty())result.add("transport",transport);
         if (extended) result.add("obligations",obligations);
         if(modern) {
@@ -486,11 +503,10 @@ public final class Judge {
                 int origin=preparation?plan.warmup():0;
                 if(loadedSetup==null || loadedSetup!=preparation) {
                     actionValues.beginTimeline();
+                    var snapshots=new SampleLevels();
                     for(var sample:TimingTrace.rows(actual,preparation?"setupSamples":"samples")) {
                         var row=sample.getAsJsonObject();
-                        var map=new LinkedHashMap<String,Integer>();
-                        if(row.has("values"))row.getAsJsonObject("values").entrySet().forEach(e->map.put(e.getKey(),e.getValue().getAsInt()));
-                        actionValues.sample(n(row,"gt")+origin,str(row,"phase"),map);
+                        actionValues.sample(n(row,"gt")+origin,str(row,"phase"),snapshots.read(row,false));
                     }
                     loadedSetup=preparation;
                 }
@@ -549,6 +565,11 @@ public final class Judge {
         var contactMismatches=new LinkedHashMap<String,String>();
         Map<String,Status> inputStatus=spec.timingSemantics()?new TreeMap<>():byPort;
         var requiredInputs=new HashSet<String>();
+        JsonObject previousPins=null;
+        Map<String,Integer> measurement=Map.of();
+        var drivesByTick=new HashMap<Integer,List<Action>>();
+        for(var action:issued)if(action.kind().equals("drive"))
+            drivesByTick.computeIfAbsent(action.gt(),ignored->new ArrayList<>()).add(action);
         for(var element:actual.getAsJsonArray("samples")) {
             JsonObject row=element.getAsJsonObject();
             int t=n(row,"gt"); String phase=str(row,"phase");
@@ -556,17 +577,21 @@ public final class Judge {
             if (t<first || t>plan.duration() || !(phase.equals("pre")||phase.equals("post")) || order<=previous)
                 throw new Gap("边界顺序不合法 "+t+" "+phase);
             previous=order;
-            var measurement=new LinkedHashMap<String,Integer>();
             var data=row.getAsJsonObject("values");
-            for(var p:bp.ports()) {
-                if (data==null || !data.has(p.name()))continue;
-                int v=n(data,p.name());
-                if (v>=0 && v<=15) measurement.put(p.name(),v);
+            if(data!=previousPins) {
+                var current=new LinkedHashMap<String,Integer>();
+                for(var p:bp.ports()) {
+                    if(data==null || !data.has(p.name()))continue;
+                    int v=n(data,p.name());
+                    if(v>=0 && v<=15)current.put(p.name(),v);
+                }
+                if(!current.equals(measurement))measurement=Map.copyOf(current);
+                previousPins=data;
             }
             levels.put(t+"/"+phase,measurement);
             if(phase.equals("post")) {
                 var drivers=row.getAsJsonObject("drivers");
-                for(var action:issued)if(action.gt()==t && action.kind().equals("drive")) {
+                for(var action:drivesByTick.getOrDefault(t,List.of())) {
                     signals.put(action.port(),n(action.data(),"value"));
                     requiredInputs.add(t+"/"+action.port());
                 }

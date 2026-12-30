@@ -1,6 +1,10 @@
 package dev.rsl.core;
 
 import com.google.gson.*;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import com.google.gson.stream.JsonWriter;
 import dev.rsl.core.Blueprint.*;
 import java.io.*;
 import java.nio.ByteBuffer;
@@ -33,7 +37,7 @@ public final class BlueprintIO {
                           Map<String,Table> traceTables) {}
     public record Manifest(int formatVersion, String compilerVersion, String semanticRevision, String candidateId,
                            String designId, String profileId, String name, List<Part> parts,
-                           List<Section> sections, int cellCount, JsonObject metadata,
+                           List<Section> sections, int cellCount, @JsonAdapter(MetadataJson.class) JsonObject metadata,
                            Integer portCount, Integer entityCount, Integer blockEntityCount,
                            Table unlocatedEntities, Table unlocatedBlockEntities, Map<String,Integer> traceCounts) {}
     public record SectionData(String part, Pos section, List<Cell> cells, List<Port> ports,
@@ -42,6 +46,79 @@ public final class BlueprintIO {
     private record Key(String part, Pos section) {}
     private static final Key UNLOCATED = new Key(null, null);
     static final List<String> SPATIAL_TRACES = List.of("ports", "entities", "slots");
+
+    /** Per-reader bounded cache for immutable values. Unique source spans
+     * must not accumulate in a second index while a parent archive is open. */
+    private static final class Shared<T> {
+        private final Object[] entries=new Object[4096];
+        @SuppressWarnings("unchecked")
+        T value(T item) {
+            int i=item.hashCode() & (entries.length-1);
+            var previous=entries[i];
+            if(item.equals(previous))return (T)previous;
+            entries[i]=item;
+            return item;
+        }
+    }
+
+    private static final class ArchiveInput extends JsonReader {
+        private final Shared<String> names,values;
+        ArchiveInput(InputStream input,Shared<String> names,Shared<String> values) {
+            super(new InputStreamReader(input,StandardCharsets.UTF_8));
+            this.names=names;
+            this.values=values;
+        }
+        @Override public String nextName() throws IOException { return names.value(super.nextName()); }
+        @Override public String nextString() throws IOException { return values.value(super.nextString()); }
+    }
+
+    /** Preserve the mutable metadata tree. Only identical primitive tokens
+     * share storage, so JSON numbers such as 1, 1.0 and 1e0 remain distinct. */
+    private static final class MetadataJson extends TypeAdapter<JsonObject> {
+        private static final TypeAdapter<JsonElement> ELEMENT=Json.GSON.getAdapter(JsonElement.class);
+
+        @Override public void write(JsonWriter output,JsonObject metadata) throws IOException {
+            ELEMENT.write(output,metadata);
+        }
+        @Override public JsonObject read(JsonReader input) throws IOException {
+            if(!(input instanceof ArchiveInput))return ELEMENT.read(input).getAsJsonObject();
+            return new Tree().read(input).getAsJsonObject();
+        }
+
+        private static final class Tree {
+            private final Shared<JsonElement> strings=new Shared<>();
+            private final JsonElement[] numbers=new JsonElement[4096];
+            JsonElement read(JsonReader in) throws IOException {
+                return switch(in.peek()) {
+                    case BEGIN_OBJECT -> {
+                        var row=new JsonObject();
+                        in.beginObject();
+                        while(in.hasNext())row.add(in.nextName(),read(in));
+                        in.endObject();
+                        yield row;
+                    }
+                    case BEGIN_ARRAY -> {
+                        var rows=new JsonArray();
+                        in.beginArray();
+                        while(in.hasNext())rows.add(read(in));
+                        in.endArray();
+                        yield rows;
+                    }
+                    case STRING -> strings.value(ELEMENT.read(in));
+                    case NUMBER -> {
+                        var value=ELEMENT.read(in);
+                        var text=value.getAsString();
+                        int slot=text.hashCode() & (numbers.length-1);
+                        var cached=numbers[slot];
+                        if(cached!=null && cached.getAsString().equals(text))yield cached;
+                        numbers[slot]=value;
+                        yield value;
+                    }
+                    default -> ELEMENT.read(in);
+                };
+            }
+        }
+    }
 
     public static Pos sectionOf(Pos position) { return ArchiveSection.section(position); }
 
@@ -89,6 +166,7 @@ public final class BlueprintIO {
 
     private static final class Group {
         final Rows<Cell> cells = new Rows<>();
+        Section retained;
         final Rows<Port> ports = new Rows<>();
         final Rows<JsonObject> entities = new Rows<>(), tiles = new Rows<>();
         final Map<String,Rows<JsonObject>> traces = new LinkedHashMap<>();
@@ -149,19 +227,42 @@ public final class BlueprintIO {
         write(path, bp, null);
     }
 
+    /** The validated cells and section order belong to a single read of the parent. */
+    public record Parent(Path path, Blueprint blueprint, List<Section> sections) {}
+
+    public static Parent readParent(Path path,String revision) throws IOException {
+        try(var reader=open(path)) {
+            var manifest=reader.header;
+            if(!revision.equals(manifest.semanticRevision()))
+                throw new IllegalArgumentException("SEMANTIC_REVISION 增量候选与工程的语义修订不一致，请另建候选");
+            return new Parent(path,reader.read(),manifest.formatVersion()==FORMAT &&
+                    Semantics.COMPILER.equals(manifest.compilerVersion())?manifest.sections():List.of());
+        }
+    }
+
     /** Start a distinct candidate from an existing archive. ZipFS copies untouched compressed entries. */
     public static void write(Path path, Blueprint bp, Path previous) throws IOException {
+        write(path,bp,previous,null);
+    }
+
+    public static int writeDerived(Path path, Blueprint bp, Parent prior) throws IOException {
+        return write(path,bp,prior==null?null:prior.path(),prior);
+    }
+
+    private static int write(Path path, Blueprint bp, Path previous, Parent prior) throws IOException {
         if (previous != null && Files.exists(path) && Files.isSameFile(path, previous))
             throw new IOException("增量输出须另存新候选 " + path);
         Path parent = Files.createDirectories(path.toAbsolutePath().getParent());
         Path temp = Files.createTempDirectory(parent, ".rsbp-");
         Path output = temp.resolve("candidate.rsbp");
+        int retained;
         try {
             if (previous != null) Files.copy(previous, output);
             try (var fs = FileSystems.newFileSystem(output, Map.of("create", "true", "forceZIP64End", "true"))) {
-                new Writer(fs.getPath("/")).store(bp);
+                retained=new Writer(fs.getPath("/")).store(bp,prior);
             }
             Files.move(output, path, StandardCopyOption.REPLACE_EXISTING);
+            return retained;
         } finally {
             Files.deleteIfExists(output);
             Files.deleteIfExists(temp);
@@ -194,7 +295,15 @@ public final class BlueprintIO {
         }
 
         private String json(String name, Object value) throws IOException {
-            return replaceChanged(name, GSON.toJson(value).getBytes(StandardCharsets.UTF_8));
+            var file=root.resolve(name);
+            if(Files.notExists(file) || value instanceof Manifest) {
+                obsolete.remove(file);
+                try(var out=new BufferedWriter(new OutputStreamWriter(Files.newOutputStream(file),StandardCharsets.UTF_8),65536)) {
+                    GSON.toJson(value,out);
+                }
+                return name;
+            }
+            return replaceChanged(name,GSON.toJson(value).getBytes(StandardCharsets.UTF_8));
         }
 
         private Table table(String dir, String id, Rows<?> rows) throws IOException {
@@ -214,7 +323,38 @@ public final class BlueprintIO {
             return replaceChanged(name, bytes);
         }
 
-        void store(Blueprint bp) throws IOException {
+        private boolean sameCells(Section section,List<Cell> old,List<Cell> current) {
+            int n=0;
+            for(var range:section.cellOrder())for(int j=0;j<range.count();j++) {
+                if(n==current.size() || !current.get(n++).equals(old.get(range.start()+j)))return false;
+            }
+            return n==current.size();
+        }
+
+        // Reserve all surviving block names before encoding any new section.
+        // A changed section can have the same hash as a different retained one.
+        private int retain(Parent prior,Map<Key,Group> groups,Map<String,Integer> parts) throws IOException {
+            int count=0;
+            for(var section:prior.sections()) {
+                if(section.blocks()==null || section.origins()==null || section.compression()==null)continue;
+                var group=groups.get(new Key(section.partId(),section.section()));
+                if(group==null || group.cells.values.isEmpty())continue;
+                var id=parts.get(section.partId())+"_"+section.section().key();
+                if(!section.origins().equals("origins/"+id+".json") ||
+                        !sameCells(section,prior.blueprint().cells(),group.cells.values))continue;
+                if(names.add(section.blocks())) {
+                    var file=root.resolve(section.blocks());
+                    templates.put(ByteBuffer.wrap(Files.readAllBytes(file)),section.blocks());
+                    obsolete.remove(file);
+                }
+                obsolete.remove(root.resolve(section.origins()));
+                group.retained=section;
+                count++;
+            }
+            return count;
+        }
+
+        int store(Blueprint bp,Parent prior) throws IOException {
             var groups = new LinkedHashMap<Key,Group>();
             for (int i = 0; i < bp.cells().size(); i++) {
                 var c = bp.cells().get(i);
@@ -227,6 +367,7 @@ public final class BlueprintIO {
             Group extra = groups.remove(UNLOCATED);
             var traceCounts = new LinkedHashMap<String,Integer>();
             var metadata = splitTraces(bp.metadata(), parts.keySet(), groups, traceCounts);
+            int retained=prior==null?0:retain(prior,groups,parts);
             for (var entry : groups.entrySet()) {
                 Key key = entry.getKey();
                 Group group = entry.getValue();
@@ -235,7 +376,11 @@ public final class BlueprintIO {
                 String id = part + "_" + key.section().key();
                 String blocks = null, origins = null;
                 Compression compression = null;
-                if (!group.cells.values.isEmpty()) {
+                if(group.retained!=null) {
+                    blocks=group.retained.blocks();
+                    origins=group.retained.origins();
+                    compression=group.retained.compression();
+                } else if (!group.cells.values.isEmpty()) {
                     var section = new ArchiveSection();
                     for (var cell : group.cells.values) section.add(cell);
                     var encoding = section.encode();
@@ -257,6 +402,7 @@ public final class BlueprintIO {
                     extra == null ? null : table("block_entities", "unlocated", extra.tiles), traceCounts);
             for (Path stale : obsolete) Files.delete(stale);
             json("manifest.json", manifest);
+            return retained;
         }
     }
 
@@ -286,9 +432,9 @@ public final class BlueprintIO {
         try (var archive = open(path)) {
             Section entry = archive.index.get(new Key(partId, section));
             if (entry == null) return List.of();
-            var cells = new TreeMap<Integer,Cell>();
+            var cells = new OrderedCells();
             archive.cells(entry, cells);
-            return List.copyOf(cells.values());
+            return cells.values();
         }
     }
 
@@ -296,8 +442,38 @@ public final class BlueprintIO {
         try (var archive = open(path)) { return archive.readSection(partId, section); }
     }
 
+    /** Full reads know the final size. A section-only read has sparse global
+     * ordinals and must not allocate storage proportional to the entire machine. */
+    private static final class OrderedCells {
+        private final TreeMap<Integer,Cell> sparse;
+        private final Cell[] dense;
+        private int count;
+        OrderedCells() { sparse=new TreeMap<>(); dense=null; }
+        OrderedCells(int size,int sections) throws IOException {
+            if(size<0 || size>4096L*sections)throw new IOException("Inconsistent blueprint cell count "+size);
+            dense=new Cell[size]; sparse=null;
+        }
+        void put(int i,Cell cell) {
+            if(dense==null) {
+                if(sparse.put(i,cell)==null)count++;
+            } else {
+                if(dense[i]==null)count++;
+                dense[i]=cell;
+            }
+        }
+        List<Cell> values() throws IOException {
+            if(dense==null)return List.copyOf(sparse.values());
+            if(count!=dense.length)throw new IOException("Inconsistent blueprint ordinals for cells");
+            return List.of(dense);
+        }
+    }
+
     public static final class Reader implements Closeable {
         private final ZipFile zip;
+        private final Shared<String> names=new Shared<>(),strings=new Shared<>();
+        private final Shared<List<String>> chains=new Shared<>();
+        private final Shared<Map<String,String>> properties=new Shared<>();
+        private final Shared<Map<String,Source>> sources=new Shared<>();
         private final Map<Key,Section> index = new LinkedHashMap<>();
         private Manifest header;
         private List<Port> oldPorts;
@@ -362,7 +538,7 @@ public final class BlueprintIO {
         }
 
         private SectionData contents(String partId, Pos section, List<Section> selected) throws IOException {
-            var cells = new TreeMap<Integer,Cell>();
+            var cells=section==null?new OrderedCells(header.cellCount(),selected.size()):new OrderedCells();
             var ports = new TreeMap<Integer,Port>();
             var entities = new TreeMap<Integer,JsonObject>();
             var tiles = new TreeMap<Integer,JsonObject>();
@@ -379,7 +555,6 @@ public final class BlueprintIO {
             if (section == null) {
                 table(header.unlocatedEntities(), oldEntities, JsonObject[].class, entities);
                 table(header.unlocatedBlockEntities(), oldTiles, JsonObject[].class, tiles);
-                checkCount("cells", cells, header.cellCount());
                 checkCount("ports", ports, header.portCount());
                 checkCount("entities", entities, header.entityCount());
                 checkCount("blockEntities", tiles, header.blockEntityCount());
@@ -391,7 +566,7 @@ public final class BlueprintIO {
                 rows.values().forEach(array::add);
                 sources.add(name, array);
             });
-            return new SectionData(partId, section, List.copyOf(cells.values()), List.copyOf(ports.values()),
+            return new SectionData(partId, section, cells.values(), List.copyOf(ports.values()),
                     List.copyOf(entities.values()), List.copyOf(tiles.values()), sources);
         }
 
@@ -413,10 +588,15 @@ public final class BlueprintIO {
             if (legacy == null && n != rows.size()) throw new IOException("Table size mismatch " + ref.file());
         }
 
-        private void cells(Section s, Map<Integer,Cell> output) throws IOException {
+        private void cells(Section s, OrderedCells output) throws IOException {
             if (s.blocks() == null && s.origins() == null) return;
             try (InputStream input = entry(s.blocks())) {
                 var origins = json(s.origins(), ArchiveSection.Origins.class);
+                origins.dictionary().replaceAll(source->{
+                    var chain=chains.value(source.chain());
+                    return chain==source.chain()?source:new Source(source.file(),source.line(),source.column(),
+                            source.start(),source.end(),source.path(),source.reason(),chain);
+                });
                 int[] order = new int[origins.cells().size()];
                 if (header.formatVersion() == FORMAT) {
                     int i = 0;
@@ -424,10 +604,15 @@ public final class BlueprintIO {
                         order[i++] = span.start() + j;
                     if (i != order.length) throw new IOException("Cell order mismatch " + s.origins());
                 }
-                int before = output.size();
-                ArchiveSection.restore(s.partId(), s.section(), ArchiveSection.decode(input), origins,
-                        (i, c) -> output.put(header.formatVersion() == 1 ? i : order[i], c));
-                if (output.size() - before != order.length) throw new IOException("Repeated cell ordinal " + s.origins());
+                int before=output.count;
+                ArchiveSection.restore(s.partId(),s.section(),ArchiveSection.decode(input),origins,(i,cell)->{
+                    var state=properties.value(cell.state());
+                    var refs=sources.value(cell.sources());
+                    if(state!=cell.state() || refs!=cell.sources())
+                        cell=new Cell(cell.part(),cell.pos(),cell.block(),state,cell.owner(),refs);
+                    output.put(header.formatVersion()==1?i:order[i],cell);
+                });
+                if(output.count-before!=order.length)throw new IOException("Repeated cell ordinal "+s.origins());
             } catch (IndexOutOfBoundsException | NullPointerException e) {
                 throw new IOException("Invalid blueprint section " + s.partId() + "/" + s.section().key(), e);
             }
@@ -440,8 +625,10 @@ public final class BlueprintIO {
         }
 
         private <T> T json(String name, Class<T> type) throws IOException {
-            try (var reader = new InputStreamReader(entry(name), StandardCharsets.UTF_8)) {
-                return GSON.fromJson(reader, type);
+            try(var reader=new ArchiveInput(entry(name),names,strings)) {
+                T value=GSON.fromJson(reader,type);
+                if(reader.peek()!=JsonToken.END_DOCUMENT)throw new IOException("Trailing blueprint data "+name);
+                return value;
             } catch (JsonParseException e) {
                 throw new IOException("Invalid blueprint entry " + name, e);
             }

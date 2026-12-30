@@ -433,7 +433,6 @@ final class FlowEvidence {
             } else if(queries.isEmpty() && missing.isEmpty() && !affected.containsKey(i))
                 gap.addProperty("independentProof","NO_DEPENDENT_READ");
         }
-        result.addProperty("semanticRevision",Semantics.V3);
         result.addProperty("jointHistory",joint);
         if(!opening || !closing) {
             if(!opening)result.remove("initial");

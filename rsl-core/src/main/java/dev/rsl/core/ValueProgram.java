@@ -111,6 +111,9 @@ public abstract class ValueProgram {
     }
 
     private Object eval(JsonObject e,Map<String,Object> scope,int t,String phase) {
+        // A preview may represent a world read without physical coordinates.
+        // Resolve that placeholder only if evaluation actually needs this branch.
+        if(e.has("nativeOnly") && e.get("nativeOnly").getAsBoolean())return observed(e,t,phase);
         String op=text(e,"op");
         return switch(op) {
             case "const" -> Aggregates.decode(e.get("value"));

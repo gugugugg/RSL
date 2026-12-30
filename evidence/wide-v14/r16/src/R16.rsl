@@ -1,0 +1,226 @@
+module bench.r16
+
+fn program(words: List<Int>) -> Array<Bits<16>, 256> {
+    var image = array(256, Bits<16>(0))
+    for i in 0..<len(words) {
+        image[i] = Bits<16>(words[i])
+    }
+    return image
+}
+
+// IN, ST r5, SHL, XOR r5, OUT 0, HALT
+fn sample() -> Array<Bits<16>, 256> {
+    return program([53248, 8197, 34816, 28677, 55296, 0])
+}
+
+component Core(image: Array<Bits<16>, 256> = sample(), unitTime: Duration = 1000gt,
+              setupTime: Duration = unitTime * 2, holdTime: Duration = unitTime,
+              validTime: Duration = unitTime * 2, period: Duration = unitTime * 6,
+              highTime: Duration = unitTime, lowTime: Duration = unitTime) {
+    input clk: Clock
+    input reset: Signal<Bool>
+    input request: Signal<Bool>
+    input busy: Signal<Bool>
+    input dataIn: Signal<Bits<16>>
+    output pc: Signal<Bits<8>>
+    output a: Signal<Bits<16>>
+    output c: Signal<Bool>
+    output x: Signal<Bits<4>>
+    output halted: Signal<Bool>
+    output waiting: Signal<Bool>
+    output ack: Signal<Bool>
+    output commit: Signal<Bool>
+    output commitPc: Signal<Bits<8>>
+    output commitWord: Signal<Bits<16>>
+    output memRead: Signal<Bool>
+    output memWrite: Signal<Bool>
+    output memAddr: Signal<Bits<4>>
+    output memData: Signal<Bits<16>>
+    output portWrite: Signal<Bool>
+    output port: Signal<Bits<3>>
+    output portData: Signal<Bits<16>>
+    output lamps: Signal<Bits<16>>
+
+    timing on rising(clk) {
+        setup = setupTime
+        hold = holdTime
+        validAfter = validTime
+        minPeriod = period
+        minHigh = highTime
+        minLow = lowTime
+    }
+}
+
+component FixedStoreCore(image: Array<Bits<16>, 256> = sample(), unitTime: Duration = 1000gt,
+              setupTime: Duration = unitTime * 2, holdTime: Duration = unitTime,
+              validTime: Duration = unitTime * 2, period: Duration = unitTime * 6,
+              highTime: Duration = unitTime, lowTime: Duration = unitTime) {
+    input clk: Clock
+    input reset: Signal<Bool>
+    input request: Signal<Bool>
+    input busy: Signal<Bool>
+    input dataIn: Signal<Bits<16>>
+    output pc: Signal<Bits<8>>
+    output a: Signal<Bits<16>>
+    output c: Signal<Bool>
+    output x: Signal<Bits<4>>
+    output halted: Signal<Bool>
+    output waiting: Signal<Bool>
+    output ack: Signal<Bool>
+    output commit: Signal<Bool>
+    output commitPc: Signal<Bits<8>>
+    output commitWord: Signal<Bits<16>>
+    output memRead: Signal<Bool>
+    output memWrite: Signal<Bool>
+    output memAddr: Signal<Bits<4>>
+    output memData: Signal<Bits<16>>
+    output portWrite: Signal<Bool>
+    output port: Signal<Bits<3>>
+    output portData: Signal<Bits<16>>
+    output lamps: Signal<Bits<16>>
+
+    logic {
+        state pcState: Bits<8> = 0
+        state acc: Bits<16> = 0
+        state carry: Bool = false
+        state index: Bits<4> = 0
+        state stopped: Bool = false
+        state seen: Bool = false
+        state ram: Array<Bits<16>, 16> = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        const row: Array<Bits<4>, 16> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+        // 已提交的指令与总线数据同沿锁存，连续写相同的字也有独立的使能。
+        state did: Bool = false
+        state fromPc: Bits<8> = 0
+        state lastWord: Bits<16> = 0
+        state lastAddr: Bits<4> = 0
+        state lastData: Bits<16> = 0
+        state panel: Bits<16> = 0
+
+        let instr = readWord(image, pcState, 0)
+        let op = instr[11..<16]
+        let target = instr[0..<8]
+        let addr = ((op == 5) | (op == 6)) ? index : instr[0..<4]
+        let operand = readWord(ram, addr, 0)
+        let sign = (instr[10] == 1) ? Bits<16>(63488) : Bits<16>(0)
+        let imm = sign | Bits<16>(instr[0..<11])
+        let readRam = (op == 3) | (op == 5) | (op == 9) | (op == 10) | (op == 12) | (op == 13) | (op == 14)
+        let store = (op == 4) | (op == 6)
+        let send = op == 27
+        let accept = (op == 26) & request & !seen & !busy
+        let ready = (op == 26) ? accept : !(send & busy)
+        let fire = !reset & !stopped & ready & (op <= 28)
+
+        // 减法按 A + ~B + 1 回绕，借位按无符号 A < B 判断。
+        let rhs = (op == 11) ? imm : ((op == 10) ? (~operand) : operand)
+        let sum = addCarry(acc, rhs)
+        let arithmetic = (op == 10) ? addWrap(sum[0], 1) : sum[0]
+        let mathCarry = (op == 10) ? (acc < operand) : Bool(sum[1])
+        let shiftCarry = (op == 17) ? Bool(acc[15]) : Bool(acc[0])
+        let shifting = (op == 17) | (op == 18)
+        let adding = (op == 9) | (op == 10) | (op == 11)
+        let nextCarry = adding ? mathCarry : (shifting ? shiftCarry : carry)
+
+        let highByte = (acc & 255) | (Bits<16>(target) << 8)
+        let load = (op == 1) ? imm : ((op == 2) ? highByte : operand)
+        let loading = (op == 1) | (op == 2) | (op == 3) | (op == 5)
+        let booleanLow = (op == 12) ? (acc & operand) : (acc | operand)
+        let booleanHigh = (op == 14) ? (acc ^ operand) : (acc & imm)
+        let bitwise = (op < 14) ? booleanLow : booleanHigh
+        let shifted = (op == 17) ? (acc << 1) : (acc >> 1)
+        let unary = (op == 16) ? (~acc) : shifted
+        let alu = adding ? arithmetic : ((op < 16) ? bitwise : unary)
+        let transfer = (op == 8) ? Bits<16>(index) : ((op == 26) ? dataIn : acc)
+        let nextAcc = loading ? load : (((op >= 9) & (op <= 18)) ? alu : transfer)
+
+        let zero = acc == 0
+        let negative = Bool(acc[15])
+        let byZero = ((op == 20) & zero) | ((op == 21) & !zero)
+        let bySign = ((op == 22) & negative) | ((op == 23) & !negative)
+        let byCarry = ((op == 24) & carry) | ((op == 25) & !carry)
+        let taken = (op == 19) | byZero | bySign | byCarry
+        let nextPc = taken ? target : ((op == 0) ? pcState : addWrap(pcState, 1))
+
+        timing on rising(clk) {
+            setup = setupTime
+            hold = holdTime
+            validAfter = validTime
+            minPeriod = period
+            minHigh = highTime
+            minLow = lowTime
+        }
+        on rising(clk) {
+            pcState = reset ? 0 : (fire ? nextPc : pcState)
+            acc = reset ? 0 : (fire ? nextAcc : acc)
+            carry = reset ? false : (fire ? nextCarry : carry)
+            index = reset ? 0 : ((fire & (op == 7)) ? acc[0..<4] : index)
+            stopped = reset ? false : (stopped | (op == 0) | (op > 28))
+            seen = reset ? false : (request & (seen | (fire & accept)))
+            for i in 0..<16 {
+                ram[i] = reset ? 0 : ((fire & store & (addr == row[i])) ? acc : ram[i])
+            }
+            panel = reset ? 0 : ((fire & send & (instr[0..<3] == 0)) ? acc : panel)
+            did = fire
+            fromPc = fire ? pcState : 0
+            lastWord = fire ? instr : 0
+            lastAddr = fire ? addr : 0
+            lastData = fire ? (readRam ? operand : acc) : 0
+        }
+
+        pc = pcState
+        a = acc
+        c = carry
+        x = index
+        halted = stopped
+        waiting = !stopped & (op == 26)
+        let retiredOp = lastWord[11..<16]
+        ack = did & (retiredOp == 26)
+        commit = did
+        commitPc = fromPc
+        commitWord = lastWord
+        memRead = did & ((retiredOp == 3) | (retiredOp == 5) | (retiredOp == 9) | (retiredOp == 10) | (retiredOp == 12) | (retiredOp == 13) | (retiredOp == 14))
+        memWrite = did & ((retiredOp == 4) | (retiredOp == 6))
+        memAddr = lastAddr
+        memData = lastData
+        portWrite = did & (retiredOp == 27)
+        port = lastWord[0..<3]
+        portData = lastData
+        lamps = panel
+    }
+}
+
+impl FixedStoreCore for Core
+
+machine R16(image: Array<Bits<16>, 256> = sample(), unitTime: Duration = 1000gt,
+              setupTime: Duration = unitTime * 2, holdTime: Duration = unitTime,
+              validTime: Duration = unitTime * 2, period: Duration = unitTime * 6,
+              highTime: Duration = unitTime, lowTime: Duration = unitTime) {
+    place Core(image=image, unitTime=unitTime,
+               setupTime=setupTime, holdTime=holdTime,
+               validTime=validTime, period=period,
+               highTime=highTime, lowTime=lowTime)
+        as processor using FixedStoreCore at (0,0,0) fixed
+    expose processor.clk as clk
+    expose processor.reset as reset
+    expose processor.request as request
+    expose processor.busy as busy
+    expose processor.dataIn as dataIn
+    expose processor.pc as pc
+    expose processor.a as a
+    expose processor.c as c
+    expose processor.x as x
+    expose processor.halted as halted
+    expose processor.waiting as waiting
+    expose processor.ack as ack
+    expose processor.commit as commit
+    expose processor.commitPc as commitPc
+    expose processor.commitWord as commitWord
+    expose processor.memRead as memRead
+    expose processor.memWrite as memWrite
+    expose processor.memAddr as memAddr
+    expose processor.memData as memData
+    expose processor.portWrite as portWrite
+    expose processor.port as port
+    expose processor.portData as portData
+    expose processor.lamps as lamps
+}

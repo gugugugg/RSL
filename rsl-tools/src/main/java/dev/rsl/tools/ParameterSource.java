@@ -2,6 +2,8 @@ package dev.rsl.tools;
 
 import com.google.gson.*;
 import dev.rsl.core.Blueprint.Source;
+import dev.rsl.core.Semantics;
+import java.nio.file.Path;
 import java.util.*;
 
 /** Attach locations in the user's raw parameter object before Gson normalizes whitespace. */
@@ -54,6 +56,23 @@ final class ParameterSource {
         if (args.has(key(name))) args.getAsJsonObject(key(name)).entrySet()
                 .forEach(e->origins.put(e.getKey(),dev.rsl.core.Json.GSON.fromJson(e.getValue(),Source.class)));
         else if (args.has(name)) origins.putAll(locate(name,args.get(name).toString()));
+        if(Semantics.isV4() && args.has(key(name))) {
+            var root=Path.of(args.has("project")?args.get("project").getAsString():".").toAbsolutePath().normalize();
+            origins.replaceAll((parameter,source)->portable(source,root,name));
+        }
         return origins;
+    }
+
+    /** Retain line and argument identity without embedding the invoking machine's directory. */
+    private static Source portable(Source original,Path root,String name) {
+        var file=original.file();
+        if(file==null || file.startsWith("--"))return original;
+        var path=Path.of(file);
+        if(!path.isAbsolute() && !path.normalize().startsWith(".."))return original;
+        path=path.toAbsolutePath().normalize();
+        String location=path.startsWith(root)?root.relativize(path).toString().replace('\\','/'):
+                "@"+name+"/"+path.getFileName();
+        return new Source(location,original.line(),original.column(),original.start(),original.end(),
+                original.path(),original.reason(),original.chain());
     }
 }

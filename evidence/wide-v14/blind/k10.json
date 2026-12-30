@@ -1,0 +1,799 @@
+{
+  "W3": {
+    "full": {
+      "jobId": "job-4c36f11a-81b2-48ab-9e28-1139c06d835e",
+      "revision": "rev-b831a306-cb21-3f96-849e-bf38ed96d967",
+      "candidateId": "candidate-e49dbb3b-1041-41fd-8285-d79b9f57e351",
+      "status": "STATIC_OK",
+      "budget": {
+        "limits": {
+          "work": 2000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 313,
+        "counts": {
+          "EXPANSION": 68,
+          "PHYSICAL": 46,
+          "REGION": 102,
+          "WIDEN": 2,
+          "VERIFY": 55,
+          "PLACEMENT": 4,
+          "ITERATION": 1,
+          "BACKTRACK": 3,
+          "CANDIDATE": 1,
+          "PREPARATION": 33
+        },
+        "action": "publish candidate proof.bend.Bend",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 1999687,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      },
+      "counts": {
+        "minecraft:redstone_wire": 13,
+        "minecraft:repeater": 4,
+        "minecraft:stone": 29
+      },
+      "cells": 46,
+      "unchecked": [
+        "minecraft:redstone_wire",
+        "minecraft:repeater"
+      ],
+      "dustPath": [
+        [
+          12,
+          4,
+          -14
+        ],
+        [
+          12,
+          4,
+          -15
+        ],
+        [
+          12,
+          4,
+          -16
+        ],
+        [
+          11,
+          4,
+          -16
+        ],
+        [
+          10,
+          4,
+          -16
+        ],
+        [
+          9,
+          4,
+          -16
+        ],
+        [
+          9,
+          4,
+          -17
+        ],
+        [
+          9,
+          4,
+          -18
+        ],
+        [
+          9,
+          5,
+          -19
+        ],
+        [
+          9,
+          6,
+          -20
+        ],
+        [
+          8,
+          6,
+          -20
+        ]
+      ],
+      "receiverPower": 5,
+      "estimatedGt": 8
+    },
+    "short": {
+      "jobId": "job-f1306441-542e-43e5-a664-96c76b3a9d1e",
+      "status": "SEARCH_STALLED",
+      "message": "src/Bend.rsl:40:1: SEARCH_STALLED: start->finish took 8gt, limit 2gt",
+      "budget": {
+        "limits": {
+          "work": 2000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 213,
+        "counts": {
+          "BACKTRACK": 3,
+          "PREPARATION": 33,
+          "RIPUP": 1,
+          "REGION": 56,
+          "VERIFY": 46,
+          "PLACEMENT": 4,
+          "ITERATION": 1,
+          "WIDEN": 2,
+          "EXPANSION": 68
+        },
+        "action": "backtrack launch",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 1999787,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    },
+    "collide": {
+      "jobId": "job-f33dd8a0-4886-4981-bf4c-6818b9733b85",
+      "status": "NO_SOLUTION",
+      "message": "src/Bend.rsl:40:1: NO_SOLUTION: Collision launch and cap at 12,3,-14 [cap src/Bend.rsl:37:21 \u2194 launch src/Bend.rsl:4:25]",
+      "budget": {
+        "limits": {
+          "work": 2000000,
+          "deadlineEpochMs": 0,
+          "expansions": 0,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 105,
+        "counts": {
+          "PREPARATION": 39,
+          "WIDEN": 1,
+          "REGION": 57,
+          "PLACEMENT": 4,
+          "BACKTRACK": 4
+        },
+        "action": "backtrack launch",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 1999895,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    },
+    "cut": {
+      "jobId": "job-46f33bc1-44c6-4a82-8255-992d4744b8d8",
+      "status": "BUDGET_EXHAUSTED",
+      "message": "EXPANSION limit at expand launch.dst (requested 1, available 0)",
+      "unfinished": [
+        {
+          "operation": "design_compile",
+          "action": "expand launch.dst"
+        }
+      ],
+      "budget": {
+        "limits": {
+          "work": 2000000,
+          "deadlineEpochMs": 0,
+          "expansions": 1,
+          "candidates": 0,
+          "iterations": 0,
+          "simulationTicks": 0
+        },
+        "used": 96,
+        "counts": {
+          "WIDEN": 2,
+          "ITERATION": 1,
+          "EXPANSION": 1,
+          "PREPARATION": 33,
+          "REGION": 56,
+          "PLACEMENT": 4
+        },
+        "action": "expand launch.dst",
+        "cancelled": false,
+        "allocated": 0,
+        "remaining": 1999904,
+        "reservations": {},
+        "meteringVersion": "rsl-work-1.2.1"
+      }
+    }
+  },
+  "H4": {
+    "jobId": "job-55c913fd-b977-4c63-816e-be4301cf5cae",
+    "revision": "rev-02670469-776a-3f16-904c-17ff11d0e2a3",
+    "modelId": "logic-model-88c0f6ba-88b0-3fe0-bfaa-b40a32131fea",
+    "test": "bench.r16.DoublePress",
+    "complete": true,
+    "match": 229,
+    "mismatch": 0,
+    "unresolved": 0,
+    "unreached": 0,
+    "trialSummary": [
+      {
+        "trial": "default",
+        "trialIndex": 0,
+        "warmupGt": 1800,
+        "durationGt": 64800,
+        "plannedActions": 362,
+        "plannedChecks": 355,
+        "drives": 362,
+        "checkpoints": 355,
+        "edges": 18,
+        "stopped": false
+      }
+    ],
+    "coverage": {
+      "applicable": true,
+      "checks": 229,
+      "compared": 229,
+      "unresolved": 0,
+      "reports": 126,
+      "missingReports": 0
+    },
+    "edges": [
+      {
+        "edgeIndex": 0,
+        "requestedGt": 0,
+        "inputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 0,
+          "a": 0,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 1,
+        "requestedGt": 3600,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 0,
+          "a": 0,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 2,
+        "requestedGt": 7200,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 42269
+        },
+        "outputs": {
+          "pc": 1,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": true,
+          "commit": true,
+          "commitPc": 0,
+          "commitWord": 53248,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 10800,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 42269
+        },
+        "outputs": {
+          "pc": 1,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 14400,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 42269
+        },
+        "outputs": {
+          "pc": 1,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 18000,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 42269
+        },
+        "outputs": {
+          "pc": 1,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 21600,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 42269
+        },
+        "outputs": {
+          "pc": 2,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": true,
+          "commit": true,
+          "commitPc": 1,
+          "commitWord": 53248,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 42269,
+          "portWrite": false,
+          "port": 0,
+          "portData": 42269,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 25200,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 3,
+          "a": 42269,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 2,
+          "commitWord": 8203,
+          "memRead": false,
+          "memWrite": true,
+          "memAddr": 11,
+          "memData": 42269,
+          "portWrite": false,
+          "port": 3,
+          "portData": 42269,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 28800,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 4,
+          "a": 21134,
+          "c": true,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 3,
+          "commitWord": 36864,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 42269,
+          "portWrite": false,
+          "port": 0,
+          "portData": 42269,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 9,
+        "requestedGt": 32400,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 5,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 4,
+          "commitWord": 18443,
+          "memRead": true,
+          "memWrite": false,
+          "memAddr": 11,
+          "memData": 42269,
+          "portWrite": false,
+          "port": 3,
+          "portData": 42269,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 10,
+        "requestedGt": 36000,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 6,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 5,
+          "commitWord": 55299,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 3,
+          "memData": 63403,
+          "portWrite": true,
+          "port": 3,
+          "portData": 63403,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 11,
+        "requestedGt": 39600,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 7,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 6,
+          "commitWord": 55296,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 63403,
+          "portWrite": true,
+          "port": 0,
+          "portData": 63403,
+          "lamps": 63403
+        }
+      },
+      {
+        "edgeIndex": 12,
+        "requestedGt": 43200,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 8,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 7,
+          "commitWord": 55296,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 63403,
+          "portWrite": true,
+          "port": 0,
+          "portData": 63403,
+          "lamps": 63403
+        }
+      },
+      {
+        "edgeIndex": 13,
+        "requestedGt": 46800,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 8,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": true,
+          "waiting": false,
+          "ack": false,
+          "commit": true,
+          "commitPc": 8,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 63403,
+          "portWrite": false,
+          "port": 0,
+          "portData": 63403,
+          "lamps": 63403
+        }
+      },
+      {
+        "edgeIndex": 14,
+        "requestedGt": 50400,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 59
+        },
+        "outputs": {
+          "pc": 8,
+          "a": 63403,
+          "c": false,
+          "x": 0,
+          "halted": true,
+          "waiting": false,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 63403
+        }
+      },
+      {
+        "edgeIndex": 15,
+        "requestedGt": 54000,
+        "inputs": {
+          "clk": true,
+          "reset": true,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 0,
+          "a": 0,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 16,
+        "requestedGt": 57600,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": false,
+          "busy": false,
+          "dataIn": 0
+        },
+        "outputs": {
+          "pc": 0,
+          "a": 0,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": false,
+          "commit": false,
+          "commitPc": 0,
+          "commitWord": 0,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      },
+      {
+        "edgeIndex": 17,
+        "requestedGt": 61200,
+        "inputs": {
+          "clk": true,
+          "reset": false,
+          "request": true,
+          "busy": false,
+          "dataIn": 59
+        },
+        "outputs": {
+          "pc": 1,
+          "a": 59,
+          "c": false,
+          "x": 0,
+          "halted": false,
+          "waiting": true,
+          "ack": true,
+          "commit": true,
+          "commitPc": 0,
+          "commitWord": 53248,
+          "memRead": false,
+          "memWrite": false,
+          "memAddr": 0,
+          "memData": 0,
+          "portWrite": false,
+          "port": 0,
+          "portData": 0,
+          "lamps": 0
+        }
+      }
+    ]
+  }
+}

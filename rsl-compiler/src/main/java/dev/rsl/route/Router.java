@@ -19,7 +19,9 @@ import static dev.rsl.route.Circuit.*;
 final class Router {
     /** External placement state for one branch of a shared tree. Directions describe signal travel. */
     record Channel(java.util.function.Predicate<Pos> open, java.util.function.ToIntFunction<Pos> congestion,
-                   Dir launch, Dir approach, int startPower, int minimumPower, boolean threshold, Runnable clipped) {}
+                   java.util.function.ToLongFunction<Pos> guidance,
+                   Dir launch, Dir approach, int startPower, int minimumPower, boolean threshold,
+                   java.util.function.Consumer<Pos> clipped) {}
     private final Channel channel;
     private final Job job;
     private final Box box;
@@ -178,7 +180,7 @@ final class Router {
     // A signal owns support and headroom. At a crossing, signal levels must differ by at least 3.
     private boolean free(Pos p, int id) {
         if (!box.contains(p) || p.y() < 1 || p.y() == box.yMax()) {
-            if (channel!=null) channel.clipped().run();
+            if (channel!=null) channel.clipped().accept(p);
             return false;
         }
         if (channel != null) return channel.open().test(p);
@@ -228,10 +230,11 @@ final class Router {
         final Node parent;
         final Pos p;
         final Dir dir;
-        final int power, rt, delay, cost, score, serial;
+        final int power, rt, delay, cost, serial;
+        final long score;
         final int minX, maxX, minZ, maxZ;
 
-        Node(Node parent, Pos p, Dir dir, int power, int rt, int delay, int cost, Pos goal, int serial) {
+        Node(Channel channel, Node parent, Pos p, Dir dir, int power, int rt, int delay, int cost, Pos goal, int serial) {
             this.parent = parent;
             this.p = p;
             this.dir = dir;
@@ -245,7 +248,8 @@ final class Router {
             minZ = parent == null ? p.z() : Math.min(parent.minZ, p.z());
             maxZ = parent == null ? p.z() : Math.max(parent.maxZ, p.z());
             int distance = p.horizontal(goal);
-            score = cost + 110 * distance + 4 * Math.abs(p.y() - goal.y()) + 40 * restorers(distance, power);
+            long hint=channel==null || channel.guidance()==null ? 0 : channel.guidance().applyAsLong(p);
+            score = hint + cost + 110L * distance + 4L * Math.abs(p.y() - goal.y()) + 40L * restorers(distance, power);
         }
 
         // The parent is the sole intentional contact. Skip older prefixes outside the contact box.
@@ -332,9 +336,9 @@ final class Router {
                 for (Dir d : DIRECTIONS) if (start.p.step(d, 0).equals(p)) dir = d;
             }
             int power = start == null ? (channel == null ? 15 : channel.startPower()) : start.power - 1;
-            start = new Node(start, p, dir, power, 0, 0, 0, goal, serial++);
+            start = new Node(channel, start, p, dir, power, 0, 0, 0, goal, serial++);
         }
-        PriorityQueue<Node> open = new PriorityQueue<>(Comparator.comparingInt((Node n) -> n.score)
+        PriorityQueue<Node> open = new PriorityQueue<>(Comparator.comparingLong((Node n) -> n.score)
                 .thenComparingInt(n -> n.serial));
         Map<State,Node> visited=new HashMap<>();
         Map<State,List<Node>> paths=histories?new HashMap<>():null;
@@ -385,7 +389,7 @@ final class Router {
                         int need = restorers(p.horizontal(goal), here.power - minimum);
                         if (2 * (here.rt + need) > net.latestGt()) continue;
                         int cost = here.cost + 100 + bend + 4 * Math.abs(dy) + penalty(p);
-                        open.add(new Node(here, p, d, here.power - 1, here.rt, 0, cost, goal, serial++));
+                        open.add(new Node(channel, here, p, d, here.power - 1, here.rt, 0, cost, goal, serial++));
                     }
                 }
                 boolean canWait=channel==null || (here.rt*2>=net.earliestGt()
@@ -399,9 +403,9 @@ final class Router {
                 if(convert)maxDelay=Math.min(1,maxDelay);
                 for (int delay = 1; delay <= maxDelay; delay++) {
                     int cost = here.cost + 200 + 40 + bend + 12 * (here.power - 1) + penalty(flat) + penalty(after);
-                    Node repeater = new Node(here, flat, d, 15, here.rt + delay, delay, cost, goal, serial++);
+                    Node repeater = new Node(channel, here, flat, d, 15, here.rt + delay, delay, cost, goal, serial++);
                     if (repeater.touchesTrail(after)) continue;
-                    open.add(new Node(repeater, after, d, 15, here.rt + delay, 0, cost, goal, serial++));
+                    open.add(new Node(channel, repeater, after, d, 15, here.rt + delay, 0, cost, goal, serial++));
                 }
             }
         }

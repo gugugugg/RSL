@@ -95,7 +95,7 @@ public final class Project {
         String declared = manifest.get("project.semanticRevision",null);
         String selected = requested == null ? declared : requested;
         if (selected != null && !Semantics.supported(selected))
-            throw new IOException("SEMANTIC_REVISION 不支持 "+selected+"，请在 [project] 使用完整的 "+Semantics.V2+" 或 "+Semantics.V3);
+            throw new IOException("SEMANTIC_REVISION 不支持 "+selected+"，请在 [project] 使用完整的 "+Semantics.V2+"、"+Semantics.V3+" 或 "+Semantics.V4);
         Path file = root.resolve("rsl.lock");
         boolean locked = Files.isRegularFile(file);
         if (!locked && !updating && Semantics.isV3(selected))
@@ -354,11 +354,12 @@ public final class Project {
         if (Semantics.isV3(next.semanticRevision)) {
             var names=new JsonArray();
             var unchecked=new JsonArray();
+            var builtins=Semantics.isV4(next.semanticRevision)?Set.of("portOffset","readWord"):Set.of("portOffset");
             for (var file:next.revisionSources(localSources(next.root)).entrySet()) {
-                if (!file.getValue().contains("portOffset")) continue;
+                if (builtins.stream().noneMatch(file.getValue()::contains)) continue;
                 try {
                     var program=Parser.parse(file.getKey(),file.getValue());
-                    for (var declaration:program.declarations()) if (declaration.name().equals("portOffset"))
+                    for (var declaration:program.declarations()) if (builtins.contains(declaration.name()))
                         names.add(Json.obj("name",declaration.name(),"module",program.module(),"kind",declaration.kind(),
                                 "source",declaration.span(),"resolution","USER_DECLARATION"));
                 } catch (SyntaxError error) {
@@ -511,10 +512,17 @@ public final class Project {
 
     /** Only module and import paths are needed to select the standard library's transitive sources. */
     private static List<String> header(String file, String source) {
-        var tokens = Lexer.lex(file,source).stream().filter(t -> switch (t.kind()) {
-            case SPACE, COMMENT, NEWLINE -> false;
-            default -> true;
-        }).toList();
+        var tokens = new ArrayList<Lexer.Token>();
+        boolean start=true;
+        for(var token:Lexer.tokens(file,source)) {
+            switch(token.kind()) {
+                case SPACE, COMMENT -> { continue; }
+                case NEWLINE -> { start=true; continue; }
+            }
+            if(start && !token.text().equals(tokens.isEmpty()?"module":"import"))break;
+            tokens.add(token);
+            start=false;
+        }
         var names = new ArrayList<String>();
         int i = 0;
         while (i + 1 < tokens.size() && tokens.get(i).text().equals(names.isEmpty() ? "module" : "import")) {

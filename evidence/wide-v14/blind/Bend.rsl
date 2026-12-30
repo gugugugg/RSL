@@ -1,0 +1,76 @@
+module proof.bend
+
+redstone North {
+    self[0, 0, 0..=3] = mc.stone
+    self[0, 1, 3] = mc.redstone_wire
+    self[0, 1, 2] = repeater(output = -Z, delay = 1rt)
+    self[0, 1, 1] = repeater(output = -Z, delay = 1rt)
+    self[0, 1, 0] = mc.redstone_wire
+    input src: Signal<Bool> at self[0, 1, 3] face +Z
+    output dst: Signal<Bool> at self[0, 1, 0] face -Z
+}
+
+redstone West {
+    self[0..=3, 0, 0] = mc.stone
+    self[3, 1, 0] = mc.redstone_wire
+    self[2, 1, 0] = repeater(output = -X, delay = 1rt)
+    self[1, 1, 0] = repeater(output = -X, delay = 1rt)
+    self[0, 1, 0] = mc.redstone_wire
+    input src: Signal<Bool> at self[3, 1, 0] face +X
+    output dst: Signal<Bool> at self[0, 1, 0] face -X
+}
+
+structure Stagger {
+    size = Size(2, 6, 2)
+    up = +Y
+    origin = Pos(0, 0, 0)
+    default anchor base = Pos(0, 0, 0)
+    self[1, 0..=5, 1] = mc.stone
+    self[0, 0..=5, 0] = mc.stone
+}
+
+structure Pane {
+    size = Size(1, 1, 1)
+    up = +Y
+    origin = Pos(0, 0, 0)
+    default anchor base = Pos(0, 0, 0)
+    self[0, 0, 0] = mc.glass
+}
+
+machine Bend(limit: Duration = 12gt, collide: Bool = false) {
+    place North() as launch at (12, 3, -14) fixed
+    place West() as land at (5, 5, -20) fixed
+    place Stagger() as posts at (11, 3, -18) fixed
+    if collide {
+        place Pane() as cap at (12, 3, -14) fixed
+    }
+    connect launch.dst -> land.src auto
+    expose launch.src as start
+    expose land.dst as finish
+    require latency(start, finish, from = rising, to = rising) <= limit
+    prefer minimize materials()
+    prefer minimize volume()
+}
+
+environment BendLab {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+testbench Crossing for Bend() in BendLab() {
+    setup {
+        drive dut.start = false
+        wait 20gt
+        expect !dut.finish.value
+    }
+    timeline {
+        drive dut.start = true
+        wait 12gt
+        expect dut.finish.value
+        wait 8gt
+        drive dut.start = false
+        wait 16gt
+        expect !dut.finish.value
+    }
+}

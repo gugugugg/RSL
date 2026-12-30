@@ -26,8 +26,11 @@ public final class Main {
                 rsl read <file.rsbp> [--full | --section x,y,z --part <id>]
                 rsl reuse <file.rsbp> [--parent <file>] [--report <file>] [--fresh]
                 rsl job <status|events|result|pause|resume|cancel> <jobId> [--after n --limit n]
-                rsl job result <jobId> --project <dir> --view summary [--attempt n]
-                rsl diagnose --project <dir> --report <run> --view explain [--section gaps | --problem-ref id]
+                rsl logic-preview <test> --project <dir> [--test-parameters @file] [--json]
+                rsl job result <jobId> --project <dir> --view summary|logic [--attempt n] [--include-requirements]
+                rsl locate <blueprint> --project <dir> --view logic --part-id <part> --instance <path|.> --symbol <name> [--word n] [--bit n]
+                rsl diagnose --project <dir> --report <run> --view explain [--section gaps|requirements|comparison|flow | --problem-ref id]
+                rsl diagnose --project <dir> --report <run> --view explain --section flow --trial <id> --plan-check-index <n>
                 rsl trace <run> --project <dir> --view evidence --evidence-ref <id> [--from 0 --to 20]
                 rsl lock <preview|update> --project <dir> [--semantic-revision rev] [--out new-dir]
                 rsl deployment-view <candidate> --world <stopped-world> --deployment-id <id> --plan-revision <n> --out <new.rsbp>
@@ -44,7 +47,7 @@ public final class Main {
                 rsl query <file.rsbp> [--report <file>] [--network <name> | --min x,y,z --max x,y,z] [--offset n --limit n]
                 rsl trace <runId|report.json> [--port outB --from 0gt --to 12gt] [--view waveform|events|scene --out path]
                 rsl locate <file.rsbp> [--instance b.path.bed --pos 2,1,0 | --port outB | --entity n] [--slot n | --state key | --report <run> --event n]
-                rsl diff <parent.rsbp> <child.rsbp>
+                rsl diff <parent.rsbp> <child.rsbp> [--view impact [--spec <id> [--role <name>]]]
                 rsl search [query] | compare <name> <name> | inspect | optimize [entry]
                 rsl pack <file.rsproj> --blueprint <file.rsbp> --spec <file>
                 rsl unpack <file.rsproj> --out <dir>
@@ -92,6 +95,9 @@ public final class Main {
                 case "problem-ref" -> "problemRef";
                 case "evidence-ref" -> "evidenceRef";
                 case "page-ref" -> "pageRef";
+                case "plan-check-index" -> "planCheckIndex";
+                case "symbol-ref" -> "symbolRef";
+                case "include-requirements" -> "includeRequirements";
                 case "semantic-revision" -> "semanticRevision";
                 case "farm-plan" -> "farmPlan";
                 case "farm-slots" -> "farmSlots";
@@ -115,7 +121,7 @@ public final class Main {
                 default -> arg.substring(2);
             };
             if (args.has(key)) throw new IllegalArgumentException("SELECTOR_CONFLICT 重复选项 "+arg);
-            if(Set.of("ast","offline","candidates","includeCandidates","point","full","fresh","newTask","compareFull").contains(key)) {args.addProperty(key,true);continue;}
+            if(Set.of("ast","offline","candidates","includeCandidates","point","full","fresh","newTask","compareFull","includeRequirements").contains(key)) {args.addProperty(key,true);continue;}
             if(key.equals("online")) { args.addProperty("offline",false);continue; }
             if(++i==argv.length)throw new IllegalArgumentException("选项缺值 "+arg);
             String value=argv[i];
@@ -125,7 +131,7 @@ public final class Main {
                 if (value.startsWith("@") || value.startsWith("[") || value.startsWith("{")) args.add(key,read(value));
                 else args.add(key,Json.GSON.toJsonTree(pos(new JsonPrimitive(value))));
             }
-            else if(Set.of("from","to","at","attempt","limit","offset","count","page","after","slot","entity","event","maxVolume","maxWidth","maxHeight","maxDepth","maxDelayGt").contains(key))
+            else if(Set.of("from","to","at","attempt","limit","offset","planCheckIndex","count","page","after","slot","word","bit","entity","event","maxVolume","maxWidth","maxHeight","maxDepth","maxDelayGt").contains(key))
                 args.addProperty(key,Integer.parseInt(value.replaceFirst("gt$","")));
             else if (key.equals("parameters") || key.equals("testParameters")) {
                 boolean file=value.startsWith("@");
@@ -135,11 +141,14 @@ public final class Main {
             }
             else if(Set.of("group","tests","bindings","reports","changes","budget","inputs","objectives","tags","interfaces","extras","cases","variants","debug","conditions","authorizedNetworks","implementations","mounts","mount","scales","weights","sites","interference","authorization","pairedSites","directions","aggregates","constraints","filters","site","runs","checkpoints","samples","events","queries","checks","plan","gaps","facts","operations","farmPlan","farmSlots").contains(key))
                 args.add(key,read(value));
+            // Some Windows shells discard an empty argument when launching a batch file.
+            else if(cmd.equals("locate") && key.equals("instance") && value.equals("."))args.addProperty(key,"");
             else args.addProperty(key,value);
         }
         String operation=switch(cmd) {
             case "check" -> {take(args,pos,"source");yield "design_check";}
             case "inspect" -> "project_inspect";
+            case "logic-preview" -> {take(args,pos,"test");yield "logic_preview";}
             case "compile" -> {take(args,pos,"entry");yield "design_compile";}
             case "optimize" -> {take(args,pos,"entry");yield "design_optimize";}
             case "freeze" -> {take(args,pos,"test");yield "spec_freeze";}

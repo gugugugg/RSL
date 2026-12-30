@@ -1,6 +1,7 @@
 package dev.rsl.compiler;
 
 import dev.rsl.core.Blueprint.Source;
+import dev.rsl.core.Semantics;
 import dev.rsl.lang.Ast.*;
 import dev.rsl.lang.Parser;
 import dev.rsl.lang.ModuleScope;
@@ -35,10 +36,20 @@ final class Sources {
         graph = new PackageGraph(lock);
         connectors = new ConnectorCatalog(lock);
         this.files = new TreeMap<>(files);
-        this.files.forEach((path,source) -> {
-            var p = parsed==null?Parser.parse(path,source):parsed.get(path);
+        boolean compact=parsed==null && Semantics.isV4();
+        var customNames=new HashSet<PackageGraph.Module>();
+        if(compact)this.files.forEach((path,source) -> {
+            var p=Parser.parseForBuild(path,source);
             programs.put(path,p);
+            if(p.declarations().stream().anyMatch(d->cellName(d.name())))
+                customNames.add(new PackageGraph.Module(graph.owner(path),p.module()));
+        });
+        // A module can declare block in a later file. Resolve that before freezing any node identities.
+        this.files.forEach((path,source) -> {
+            var p = parsed!=null?parsed.get(path):compact?programs.get(path):Parser.parse(path,source);
             var module = new PackageGraph.Module(graph.owner(path),p.module());
+            if(compact && shadowedCells(p,module,customNames))p=Parser.parse(path,source);
+            programs.put(path,p);
             owners.put(path,module);
             var declarations = modules.computeIfAbsent(module,k -> new TreeMap<>());
             for (var d : p.declarations()) {
@@ -63,6 +74,34 @@ final class Sources {
             }
         });
         programs.forEach(this::bind);
+    }
+
+    private static boolean cellName(String name) {
+        return "block".equals(name) || "mc".equals(name) || "self".equals(name);
+    }
+    private static boolean cellBinding(Stmt statement) {
+        return switch(statement) {
+            case Binding b -> cellName(b.name());
+            case Anchor a -> cellName(a.name());
+            case Port p -> cellName(p.name());
+            case Expose e -> cellName(e.alias());
+            case Place p -> cellName(p.alias());
+            case Part p -> cellName(p.name());
+            case Command c -> cellName(c.name());
+            case Block b -> Set.of("readonly","pub","private").contains(b.kind()) && b.body().stream().anyMatch(Sources::cellBinding);
+            default -> false;
+        };
+    }
+    private boolean shadowedCells(Program p,PackageGraph.Module module,Set<PackageGraph.Module> customNames) {
+        for(Decl d:p.declarations()) {
+            if(d.body().stream().noneMatch(CellBatch.class::isInstance))continue;
+            if(customNames.contains(module) || customNames.contains(graph.imported(module.owner(),"std.prelude")))return true;
+            for(var imp:p.imports())
+                if(cellName(imp.alias()==null?imp.path().substring(imp.path().lastIndexOf('.')+1):imp.alias()))return true;
+            if(d.params().stream().anyMatch(a->cellName(a.name())) || d.generics().stream().anyMatch(a->cellName(a.name()))
+                    || d.body().stream().anyMatch(Sources::cellBinding))return true;
+        }
+        return false;
     }
 
     private void bind(String file,Program program) {
@@ -192,17 +231,19 @@ final class Sources {
                 continue;
             }
             // An implementation supplied only by the catalog can be selected before a separate check of its body.
-            var tokens=Lexer.lex(owner.span().file(),text(owner)).stream()
-                    .filter(t->switch(t.kind()){case SPACE,COMMENT,NEWLINE->false;default->true;}).toList();
-            for(int i=0;i<tokens.size();i++) {
-                if(tokens.get(i).kind()!=Lexer.Kind.ID || i>0 && tokens.get(i-1).text().equals("."))continue;
-                String reference=tokens.get(i).text();
-                for(int j=i;;j+=2) {
-                    Decl bound=names.get(reference);
-                    if(bound!=null && allowed.contains(bound.kind()) && !result.containsKey(canonicalName(bound)))work.add(bound);
-                    if(j+2>=tokens.size()||!tokens.get(j+1).text().equals("."))break;
-                    reference+="."+tokens.get(j+2).text();
-                }
+            String reference=null;
+            boolean dot=false;
+            for(var token:Lexer.tokens(owner.span().file(),text(owner))) {
+                if(token.kind()==Lexer.Kind.SPACE || token.kind()==Lexer.Kind.COMMENT || token.kind()==Lexer.Kind.NEWLINE)continue;
+                if(token.kind()==Lexer.Kind.ID) {
+                    if(!dot)reference=token.text();
+                    else if(reference!=null)reference+="."+token.text();
+                    if(reference!=null) {
+                        Decl bound=names.get(reference);
+                        if(bound!=null && allowed.contains(bound.kind()) && !result.containsKey(canonicalName(bound)))work.add(bound);
+                    }
+                } else if(!token.text().equals("."))reference=null;
+                dot=token.text().equals(".");
             }
         }
         if(includeImplementations && allowed.contains("implementation")) {

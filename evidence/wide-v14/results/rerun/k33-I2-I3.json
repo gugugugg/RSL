@@ -1,0 +1,2212 @@
+{
+  "program": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1393.2807,
+      "processMs": 1708.671,
+      "peakBytes": 271286272,
+      "stageCalls": {
+        "alternatives": 2,
+        "archiveReadback": 1,
+        "check": 1,
+        "installCircuit": 2,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "prepare": 2,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "alternatives": 8.4329,
+        "archiveReadback": 44.7599,
+        "check": 15.8673,
+        "installCircuit": 24.5622,
+        "layout": 212.8752,
+        "lowerPhysical": 30.6484,
+        "prepare": 12.8332,
+        "publish": 253.0433,
+        "recordCandidate": 1.2425,
+        "route": 59.4317,
+        "run": 531.5616,
+        "write": 96.9084
+      },
+      "blueprint": "work/audit33/reuse/program/project/out/candidates/candidate-f1169d17-e639-4191-bfdb-2f32341fe318/candidate.rsbp",
+      "candidateId": "candidate-f1169d17-e639-4191-bfdb-2f32341fe318",
+      "designId": "design-27b20ec4-b7a7-3972-a40c-b3ae123afabc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0",
+      "revision": "rev-0bcc31fc-961f-3a53-8a04-433172c64933",
+      "archiveBytes": 62143,
+      "reopenMs": 26.4053,
+      "readyMs": 1424.6905,
+      "auditMs": 80.2713,
+      "cells": 1092,
+      "budget": {
+        "ITERATION": 1,
+        "CANDIDATE": 1,
+        "PLACEMENT": 8,
+        "EXPANSION": 544,
+        "PHYSICAL": 1092,
+        "REGION": 2866,
+        "VERIFY": 1208,
+        "PREPARATION": 863,
+        "WIDEN": 5
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 8,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 292,
+        "layoutReferences": 1092,
+        "reusedCells": 0,
+        "newCells": 1092,
+        "assembledCells": 1092
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 544,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 1092,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "westFeed.lines[0]",
+        "westFeed.lines[1]",
+        "eastFeed.lines[0]",
+        "eastFeed.lines[1]"
+      ],
+      "checkedReceivers": [
+        "west.pc[0]",
+        "west.pc[1]",
+        "east.pc[0]",
+        "east.pc[1]"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1490.4888,
+      "processMs": 1778.197,
+      "peakBytes": 273321984,
+      "stageCalls": {
+        "alternatives": 2,
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "installCircuit": 2,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "prepare": 2,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "alternatives": 23.2857,
+        "archiveReadback": 26.911,
+        "check": 14.5092,
+        "evaluate": 27.2005,
+        "installCircuit": 15.2607,
+        "layout": 279.886,
+        "lowerPhysical": 58.9278,
+        "prepare": 12.0515,
+        "priorRead": 110.0204,
+        "publish": 229.1838,
+        "recordCandidate": 1.0983,
+        "route": 59.8855,
+        "run": 597.2743,
+        "write": 90.1721
+      },
+      "blueprint": "work/audit33/reuse/program/project/out/candidates/candidate-600938d7-ad3f-4e36-909d-209b56e08e45/candidate.rsbp",
+      "candidateId": "candidate-600938d7-ad3f-4e36-909d-209b56e08e45",
+      "designId": "design-e1f796e2-be84-3ad5-85af-5a32b6e91653",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-09208c1c-b40c-3009-983a-b4fc77e95dd1",
+      "revision": "rev-1b1b505d-adba-3437-a106-aad5db72b30f",
+      "archiveBytes": 85673,
+      "reopenMs": 22.0828,
+      "readyMs": 1517.1171,
+      "auditMs": 79.5795,
+      "cells": 2375,
+      "budget": {
+        "VERIFY": 2491,
+        "REGION": 6715,
+        "PREPARATION": 2146,
+        "PHYSICAL": 1951,
+        "ITERATION": 1,
+        "WIDEN": 3,
+        "PLACEMENT": 6,
+        "CANDIDATE": 1,
+        "RECOMPUTE": 44,
+        "EXPANSION": 272
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 14,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 336,
+        "layoutReferences": 2375,
+        "reusedCells": 424,
+        "newCells": 1951,
+        "assembledCells": 2375
+      },
+      "routing": {
+        "searches": 2,
+        "expansions": 272,
+        "reusedSearches": 2,
+        "reusedExpansions": 272,
+        "indexedSlices": 33,
+        "sliceVisits": 7,
+        "prefixCellsExamined": 746,
+        "checkedCells": 2375,
+        "checkedReceivers": 4
+      },
+      "reused": [
+        "eastFeed.lines[0]",
+        "eastFeed.lines[1]"
+      ],
+      "rerouted": [
+        "westFeed.lines[0]",
+        "westFeed.lines[1]"
+      ],
+      "checkedReceivers": [
+        "west.pc[0]",
+        "west.pc[1]",
+        "east.pc[0]",
+        "east.pc[1]"
+      ],
+      "parentCandidateId": "candidate-f1169d17-e639-4191-bfdb-2f32341fe318",
+      "fallback": null
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1622.2752,
+      "processMs": 1929.3974,
+      "peakBytes": 272039936,
+      "stageCalls": {
+        "alternatives": 2,
+        "archiveReadback": 1,
+        "check": 1,
+        "installCircuit": 2,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "prepare": 2,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "alternatives": 22.1317,
+        "archiveReadback": 58.3187,
+        "check": 20.4098,
+        "installCircuit": 15.9836,
+        "layout": 279.7037,
+        "lowerPhysical": 72.0116,
+        "prepare": 12.5871,
+        "publish": 380.0774,
+        "recordCandidate": 1.3658,
+        "route": 62.1233,
+        "run": 605.7391,
+        "write": 120.8657
+      },
+      "blueprint": "work/audit33/reuse/program/fresh/out/candidates/candidate-05dd8c82-9def-4387-809e-f58f46a771ec/candidate.rsbp",
+      "candidateId": "candidate-05dd8c82-9def-4387-809e-f58f46a771ec",
+      "designId": "design-e1f796e2-be84-3ad5-85af-5a32b6e91653",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-09208c1c-b40c-3009-983a-b4fc77e95dd1",
+      "revision": "rev-1b1b505d-adba-3437-a106-aad5db72b30f",
+      "archiveBytes": 84488,
+      "reopenMs": 35.0744,
+      "readyMs": 1665.1373,
+      "auditMs": 95.6637,
+      "cells": 2375,
+      "budget": {
+        "CANDIDATE": 1,
+        "PLACEMENT": 8,
+        "EXPANSION": 544,
+        "PHYSICAL": 2375,
+        "REGION": 6715,
+        "VERIFY": 2491,
+        "PREPARATION": 2146,
+        "WIDEN": 5,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 14,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 336,
+        "layoutReferences": 2375,
+        "reusedCells": 0,
+        "newCells": 2375,
+        "assembledCells": 2375
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 544,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 2375,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "westFeed.lines[0]",
+        "westFeed.lines[1]",
+        "eastFeed.lines[0]",
+        "eastFeed.lines[1]"
+      ],
+      "checkedReceivers": [
+        "west.pc[0]",
+        "west.pc[1]",
+        "east.pc[0]",
+        "east.pc[1]"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "logicContracts": true,
+      "logicTemplates": true,
+      "eastCells": true,
+      "oneWord": true,
+      "nonemptyLocalDelta": true,
+      "unaffectedLines": true,
+      "changedLines": true,
+      "stageReuse": true
+    },
+    "changedBlocks": 1828,
+    "causes": {
+      "westFeed.lines[0]": "changed component west",
+      "westFeed.lines[1]": "changed component west"
+    },
+    "before": {
+      "west": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "after": {
+      "west": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "reusedArchiveSections": 8,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-53ce0807-9950-41e6-80a0-522883dd75de"
+  },
+  "swap": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1458.6547,
+      "processMs": 1730.2144,
+      "peakBytes": 267493376,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 39.2146,
+        "check": 9.2575,
+        "layout": 151.355,
+        "lowerPhysical": 30.4905,
+        "publish": 219.5878,
+        "recordCandidate": 1.1536,
+        "route": 46.9856,
+        "run": 578.4907,
+        "write": 63.2669
+      },
+      "blueprint": "work/audit33/reuse/swap/project/out/candidates/candidate-4b2d4344-a4fe-4482-b924-55d14a6979cf/candidate.rsbp",
+      "candidateId": "candidate-4b2d4344-a4fe-4482-b924-55d14a6979cf",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41686,
+      "reopenMs": 22.221,
+      "readyMs": 1486.8176,
+      "auditMs": 63.3064,
+      "cells": 180,
+      "budget": {
+        "ITERATION": 1,
+        "CANDIDATE": 1,
+        "EXPANSION": 98,
+        "PHYSICAL": 180,
+        "VERIFY": 255,
+        "PREPARATION": 55,
+        "PLACEMENT": 10,
+        "REGION": 240,
+        "WIDEN": 5
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1261.5904,
+      "processMs": 1499.9206,
+      "peakBytes": 268333056,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 19.5023,
+        "check": 7.8706,
+        "evaluate": 16.7099,
+        "layout": 113.9391,
+        "lowerPhysical": 38.3401,
+        "priorRead": 89.4822,
+        "publish": 197.7013,
+        "recordCandidate": 1.0928,
+        "route": 43.8181,
+        "run": 442.9653,
+        "write": 64.6719
+      },
+      "blueprint": "work/audit33/reuse/swap/project/out/candidates/candidate-d8a769bc-a0a9-4f5e-a30c-a05762756ac3/candidate.rsbp",
+      "candidateId": "candidate-d8a769bc-a0a9-4f5e-a30c-a05762756ac3",
+      "designId": "design-3fdb52a5-5a1e-3ac7-adcf-76b58a838779",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-1d0e4f34-6cb7-38cb-af1a-202ba1aa2583",
+      "revision": "rev-e0eea1ca-bc1d-3c97-a456-693e5a2c74a9",
+      "archiveBytes": 44824,
+      "reopenMs": 12.912,
+      "readyMs": 1278.5674,
+      "auditMs": 51.7619,
+      "cells": 164,
+      "budget": {
+        "EXPANSION": 117,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "VERIFY": 229,
+        "PREPARATION": 61,
+        "RECOMPUTE": 17,
+        "WIDEN": 4,
+        "PLACEMENT": 10,
+        "PHYSICAL": 164,
+        "REGION": 232
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 122,
+        "layoutReferences": 164,
+        "reusedCells": 0,
+        "newCells": 164,
+        "assembledCells": 164
+      },
+      "routing": {
+        "searches": 3,
+        "expansions": 117,
+        "reusedSearches": 1,
+        "reusedExpansions": 31,
+        "indexedSlices": 8,
+        "sliceVisits": 6,
+        "prefixCellsExamined": 204,
+        "checkedCells": 164,
+        "checkedReceivers": 4
+      },
+      "reused": [
+        "sources[0].drive"
+      ],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive"
+      ],
+      "checkedReceivers": [
+        "valley.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": "candidate-4b2d4344-a4fe-4482-b924-55d14a6979cf",
+      "fallback": null
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1242.8835,
+      "processMs": 1514.5185,
+      "peakBytes": 267698176,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 35.0433,
+        "check": 7.0801,
+        "layout": 111.7539,
+        "lowerPhysical": 26.7275,
+        "publish": 208.5662,
+        "recordCandidate": 1.0426,
+        "route": 35.5469,
+        "run": 429.115,
+        "write": 58.4557
+      },
+      "blueprint": "work/audit33/reuse/swap/fresh/out/candidates/candidate-3d4c2e07-41a0-4982-a084-a4406c9780bc/candidate.rsbp",
+      "candidateId": "candidate-3d4c2e07-41a0-4982-a084-a4406c9780bc",
+      "designId": "design-3fdb52a5-5a1e-3ac7-adcf-76b58a838779",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-1d0e4f34-6cb7-38cb-af1a-202ba1aa2583",
+      "revision": "rev-e0eea1ca-bc1d-3c97-a456-693e5a2c74a9",
+      "archiveBytes": 43042,
+      "reopenMs": 22.0544,
+      "readyMs": 1269.4038,
+      "auditMs": 57.8601,
+      "cells": 164,
+      "budget": {
+        "CANDIDATE": 1,
+        "EXPANSION": 148,
+        "PHYSICAL": 164,
+        "VERIFY": 229,
+        "PREPARATION": 61,
+        "PLACEMENT": 11,
+        "REGION": 232,
+        "WIDEN": 5,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 122,
+        "layoutReferences": 164,
+        "reusedCells": 0,
+        "newCells": 164,
+        "assembledCells": 164
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 148,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 164,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "valley.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "nonemptyDelta": true,
+      "isolated": true,
+      "bothBranches": true,
+      "downstream": true,
+      "oldDriver": true,
+      "newDriver": true,
+      "fanout": true,
+      "removed": true,
+      "added": true,
+      "stageReuse": true
+    },
+    "changedBlocks": 42,
+    "causes": {
+      "trunk.drive": "receiver set or search order changed",
+      "relay.drive": "timing downstream of trunk.drive"
+    },
+    "trunk": {
+      "before": {
+        "at": {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "fanout": 2,
+        "receivers": {
+          "relay.capture": {
+            "at": {
+              "x": 29,
+              "y": 1,
+              "z": 0
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 1,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          },
+          "upper.capture": {
+            "at": {
+              "x": 17,
+              "y": 1,
+              "z": 4
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 7,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          }
+        }
+      },
+      "after": {
+        "at": {
+          "x": 8,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "fanout": 2,
+        "receivers": {
+          "valley.capture": {
+            "at": {
+              "x": 25,
+              "y": 1,
+              "z": -3
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 11,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          },
+          "upper.capture": {
+            "at": {
+              "x": 17,
+              "y": 1,
+              "z": 4
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 14,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          }
+        }
+      }
+    },
+    "reusedArchiveSections": 0,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-e6671f84-aee8-4830-8cae-93f7a4250296"
+  },
+  "move": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1241.4854,
+      "processMs": 1494.5603,
+      "peakBytes": 271581184,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 38.5896,
+        "check": 6.6608,
+        "layout": 110.3117,
+        "lowerPhysical": 25.0096,
+        "publish": 237.576,
+        "recordCandidate": 1.4999,
+        "route": 35.6032,
+        "run": 433.4288,
+        "write": 59.526
+      },
+      "blueprint": "work/audit33/reuse/move/project/out/candidates/candidate-cd25acc8-59c2-4906-8c92-1784b08b94b5/candidate.rsbp",
+      "candidateId": "candidate-cd25acc8-59c2-4906-8c92-1784b08b94b5",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41683,
+      "reopenMs": 21.4591,
+      "readyMs": 1266.3213,
+      "auditMs": 60.4286,
+      "cells": 180,
+      "budget": {
+        "ITERATION": 1,
+        "CANDIDATE": 1,
+        "EXPANSION": 98,
+        "PHYSICAL": 180,
+        "VERIFY": 255,
+        "PREPARATION": 55,
+        "PLACEMENT": 10,
+        "REGION": 240,
+        "WIDEN": 5
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1609.4602,
+      "processMs": 1921.0211,
+      "peakBytes": 266547200,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 22.7264,
+        "check": 8.9577,
+        "evaluate": 20.9754,
+        "layout": 154.8613,
+        "lowerPhysical": 47.6435,
+        "priorRead": 87.1546,
+        "publish": 270.1531,
+        "recordCandidate": 1.6713,
+        "route": 56.6327,
+        "run": 664.2523,
+        "write": 80.686
+      },
+      "blueprint": "work/audit33/reuse/move/project/out/candidates/candidate-0dcacfc1-2150-4cbb-a454-ce0f8f56fbf6/candidate.rsbp",
+      "candidateId": "candidate-0dcacfc1-2150-4cbb-a454-ce0f8f56fbf6",
+      "designId": "design-9e9a85d3-ac90-3c90-b81f-e4075c4c3b0e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-ccb0d982-c891-3f7d-843c-6892a8f6c2ec",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41217,
+      "reopenMs": 19.8263,
+      "readyMs": 1635.3229,
+      "auditMs": 79.4794,
+      "cells": 152,
+      "budget": {
+        "PLACEMENT": 9,
+        "WIDEN": 4,
+        "RECOMPUTE": 16,
+        "PREPARATION": 55,
+        "VERIFY": 213,
+        "ITERATION": 1,
+        "CANDIDATE": 1,
+        "EXPANSION": 53,
+        "REGION": 212,
+        "PHYSICAL": 56
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 2,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 120,
+        "layoutReferences": 152,
+        "reusedCells": 96,
+        "newCells": 56,
+        "assembledCells": 152
+      },
+      "routing": {
+        "searches": 3,
+        "expansions": 53,
+        "reusedSearches": 1,
+        "reusedExpansions": 31,
+        "indexedSlices": 7,
+        "sliceVisits": 6,
+        "prefixCellsExamined": 204,
+        "checkedCells": 152,
+        "checkedReceivers": 4
+      },
+      "reused": [
+        "sources[0].drive"
+      ],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": "candidate-cd25acc8-59c2-4906-8c92-1784b08b94b5",
+      "fallback": null
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1407.1395,
+      "processMs": 1765.4483,
+      "peakBytes": 263598080,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 40.8121,
+        "check": 7.2207,
+        "layout": 118.0978,
+        "lowerPhysical": 28.1928,
+        "publish": 226.2237,
+        "recordCandidate": 1.425,
+        "route": 38.7033,
+        "run": 459.793,
+        "write": 61.9341
+      },
+      "blueprint": "work/audit33/reuse/move/fresh/out/candidates/candidate-2bfaeba8-1229-4286-8a02-58d6a298fb64/candidate.rsbp",
+      "candidateId": "candidate-2bfaeba8-1229-4286-8a02-58d6a298fb64",
+      "designId": "design-9e9a85d3-ac90-3c90-b81f-e4075c4c3b0e",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-ccb0d982-c891-3f7d-843c-6892a8f6c2ec",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 39784,
+      "reopenMs": 45.7617,
+      "readyMs": 1458.2439,
+      "auditMs": 63.6264,
+      "cells": 152,
+      "budget": {
+        "REGION": 212,
+        "PLACEMENT": 10,
+        "PREPARATION": 55,
+        "VERIFY": 213,
+        "PHYSICAL": 152,
+        "EXPANSION": 84,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "WIDEN": 5
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 2,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 120,
+        "layoutReferences": 152,
+        "reusedCells": 0,
+        "newCells": 152,
+        "assembledCells": 152
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 84,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 152,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "nonemptyDelta": true,
+      "isolated": true,
+      "bothBranches": true,
+      "downstream": true,
+      "oldDriver": true,
+      "newDriver": true,
+      "fanout": true,
+      "delay": true,
+      "strength": true,
+      "stageReuse": true
+    },
+    "changedBlocks": 33,
+    "causes": {
+      "trunk.drive": "terminal changed trunk.drive",
+      "relay.drive": "timing downstream of trunk.drive"
+    },
+    "trunk": {
+      "before": {
+        "at": {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "fanout": 2,
+        "receivers": {
+          "relay.capture": {
+            "at": {
+              "x": 29,
+              "y": 1,
+              "z": 0
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 1,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          },
+          "upper.capture": {
+            "at": {
+              "x": 17,
+              "y": 1,
+              "z": 4
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 7,
+            "skewGt": 0,
+            "minimumPulseGt": 2
+          }
+        }
+      },
+      "after": {
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 0
+        },
+        "face": "+X",
+        "fanout": 2,
+        "receivers": {
+          "relay.capture": {
+            "at": {
+              "x": 29,
+              "y": 1,
+              "z": 0
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 2,
+            "power": 15,
+            "skewGt": 2,
+            "minimumPulseGt": 2
+          },
+          "upper.capture": {
+            "at": {
+              "x": 17,
+              "y": 1,
+              "z": 4
+            },
+            "face": "-X",
+            "window": {
+              "earliestGt": 0,
+              "latestGt": 2147483647,
+              "pulseGt": 2147483647,
+              "minimumPower": 1,
+              "maxSkewGt": 2147483647,
+              "maxFanout": 2147483647
+            },
+            "gt": 0,
+            "power": 5,
+            "skewGt": 2,
+            "minimumPulseGt": 0
+          }
+        }
+      }
+    },
+    "reusedArchiveSections": 4,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-1f608e19-1a7f-4153-9cf5-db198a11d31e"
+  },
+  "share": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1311.2719,
+      "processMs": 1579.2972,
+      "peakBytes": 273182720,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 37.8758,
+        "check": 7.3815,
+        "layout": 115.6821,
+        "lowerPhysical": 24.6033,
+        "publish": 301.9594,
+        "recordCandidate": 1.079,
+        "route": 39.8716,
+        "run": 408.703,
+        "write": 65.8998
+      },
+      "blueprint": "work/audit33/reuse/share/project/out/candidates/candidate-8865bad4-9c88-4e40-b48e-20a9026f9f57/candidate.rsbp",
+      "candidateId": "candidate-8865bad4-9c88-4e40-b48e-20a9026f9f57",
+      "designId": "design-452ca926-519d-3c71-bf13-2a7d4852ab48",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-572b30fd-785a-30ad-8756-771c19fdf546",
+      "revision": "rev-fb0999ce-4892-3734-b30c-0fc7c162cdc0",
+      "archiveBytes": 43253,
+      "reopenMs": 21.9297,
+      "readyMs": 1340.877,
+      "auditMs": 62.7419,
+      "cells": 183,
+      "budget": {
+        "ITERATION": 1,
+        "CANDIDATE": 1,
+        "EXPANSION": 98,
+        "PHYSICAL": 183,
+        "VERIFY": 258,
+        "PREPARATION": 62,
+        "PLACEMENT": 12,
+        "REGION": 250,
+        "WIDEN": 5
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 143,
+        "layoutReferences": 183,
+        "reusedCells": 0,
+        "newCells": 183,
+        "assembledCells": 183
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 183,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1270.0501,
+      "processMs": 1518.3214,
+      "peakBytes": 270262272,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 20.9411,
+        "check": 7.6211,
+        "evaluate": 15.7357,
+        "layout": 107.8306,
+        "lowerPhysical": 40.7439,
+        "priorRead": 88.5971,
+        "publish": 180.9364,
+        "recordCandidate": 1.1461,
+        "route": 29.8849,
+        "run": 441.7191,
+        "write": 66.4957
+      },
+      "blueprint": "work/audit33/reuse/share/project/out/candidates/candidate-84baf1b6-3a68-46a6-95f7-59779dbb721b/candidate.rsbp",
+      "candidateId": "candidate-84baf1b6-3a68-46a6-95f7-59779dbb721b",
+      "designId": "design-076a3a3a-7b4f-36b6-99b7-cd7c247beefc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-ce96dbde-d128-30c9-a7e6-165d4c5414b7",
+      "revision": "rev-21909c86-4591-3c72-88ae-5c1a78161cb7",
+      "archiveBytes": 43340,
+      "reopenMs": 17.1933,
+      "readyMs": 1292.3091,
+      "auditMs": 56.9977,
+      "cells": 182,
+      "budget": {
+        "WIDEN": 1,
+        "REGION": 246,
+        "PLACEMENT": 7,
+        "PREPARATION": 58,
+        "RECOMPUTE": 21,
+        "VERIFY": 257,
+        "PHYSICAL": 72,
+        "CANDIDATE": 1,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 143,
+        "layoutReferences": 182,
+        "reusedCells": 110,
+        "newCells": 72,
+        "assembledCells": 182
+      },
+      "routing": {
+        "searches": 0,
+        "expansions": 0,
+        "reusedSearches": 4,
+        "reusedExpansions": 98,
+        "indexedSlices": 7,
+        "sliceVisits": 11,
+        "prefixCellsExamined": 430,
+        "checkedCells": 182,
+        "checkedReceivers": 4
+      },
+      "reused": [
+        "relay.drive",
+        "sources[0].drive",
+        "trunk.drive"
+      ],
+      "rerouted": [],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": "candidate-8865bad4-9c88-4e40-b48e-20a9026f9f57",
+      "fallback": null
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1259.1555,
+      "processMs": 1540.0654,
+      "peakBytes": 266706944,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 41.8785,
+        "check": 7.4931,
+        "layout": 125.0144,
+        "lowerPhysical": 24.551,
+        "publish": 214.3628,
+        "recordCandidate": 1.3526,
+        "route": 43.5866,
+        "run": 438.1074,
+        "write": 60.4349
+      },
+      "blueprint": "work/audit33/reuse/share/fresh/out/candidates/candidate-5f8b7d52-ab8c-47b7-8ef6-7b9aab024878/candidate.rsbp",
+      "candidateId": "candidate-5f8b7d52-ab8c-47b7-8ef6-7b9aab024878",
+      "designId": "design-076a3a3a-7b4f-36b6-99b7-cd7c247beefc",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-ce96dbde-d128-30c9-a7e6-165d4c5414b7",
+      "revision": "rev-21909c86-4591-3c72-88ae-5c1a78161cb7",
+      "archiveBytes": 42490,
+      "reopenMs": 23.7865,
+      "readyMs": 1287.0615,
+      "auditMs": 71.9661,
+      "cells": 182,
+      "budget": {
+        "CANDIDATE": 1,
+        "EXPANSION": 98,
+        "PHYSICAL": 182,
+        "VERIFY": 257,
+        "PREPARATION": 58,
+        "PLACEMENT": 11,
+        "REGION": 246,
+        "WIDEN": 5,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 143,
+        "layoutReferences": 182,
+        "reusedCells": 0,
+        "newCells": 182,
+        "assembledCells": 182
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 182,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "formerOwners": true,
+      "sameBlock": true,
+      "remainingOwner": true,
+      "noStaleSharedRecord": true,
+      "oneEndRemoved": true
+    },
+    "changedBlocks": 1,
+    "causes": {},
+    "formerOwners": [
+      "capA",
+      "capB"
+    ],
+    "now": {
+      "part": "main",
+      "pos": {
+        "x": 32,
+        "y": 0,
+        "z": 8
+      },
+      "block": "minecraft:stone",
+      "state": {},
+      "owner": "capB",
+      "sources": {
+        "block": {
+          "file": "src/main.rsl",
+          "line": 19,
+          "column": 19,
+          "start": 544,
+          "end": 552,
+          "path": "capB",
+          "reason": "assign",
+          "chain": [
+            "capB",
+            "capB at 32,0,8 up +Y forward +Z"
+          ]
+        }
+      }
+    },
+    "reusedArchiveSections": 6,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-ff5bd4b4-e3ec-4173-a0c8-1c1877317619"
+  },
+  "profile": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1543.8344,
+      "processMs": 1835.4474,
+      "peakBytes": 265814016,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 40.9855,
+        "check": 14.7867,
+        "layout": 188.1966,
+        "lowerPhysical": 31.8387,
+        "publish": 252.8141,
+        "recordCandidate": 1.1448,
+        "route": 68.334,
+        "run": 558.4418,
+        "write": 72.2849
+      },
+      "blueprint": "work/audit33/reuse/profile/project/out/candidates/candidate-d5fa135f-9429-4a14-8359-08aa18c4d6cf/candidate.rsbp",
+      "candidateId": "candidate-d5fa135f-9429-4a14-8359-08aa18c4d6cf",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41683,
+      "reopenMs": 21.2721,
+      "readyMs": 1568.9144,
+      "auditMs": 64.2014,
+      "cells": 180,
+      "budget": {
+        "PREPARATION": 55,
+        "VERIFY": 255,
+        "PHYSICAL": 180,
+        "EXPANSION": 98,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "WIDEN": 5,
+        "REGION": 240,
+        "PLACEMENT": 10
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1272.7295,
+      "processMs": 1575.2278,
+      "peakBytes": 268193792,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 16.9188,
+        "check": 6.491,
+        "evaluate": 0.2559,
+        "layout": 115.328,
+        "lowerPhysical": 23.977,
+        "priorRead": 95.9542,
+        "publish": 212.6529,
+        "recordCandidate": 1.2323,
+        "route": 34.1072,
+        "run": 422.902,
+        "write": 58.2602
+      },
+      "blueprint": "work/audit33/reuse/profile/project/out/candidates/candidate-3edc719f-f10f-4cc2-ba3c-5f5810ea9732/candidate.rsbp",
+      "candidateId": "candidate-3edc719f-f10f-4cc2-ba3c-5f5810ea9732",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+      "specId": "spec-31205e37-42b0-3366-9a1d-7e6aea3ddd8f",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41850,
+      "reopenMs": 39.9164,
+      "readyMs": 1318.8895,
+      "auditMs": 61.3415,
+      "cells": 180,
+      "budget": {
+        "PLACEMENT": 10,
+        "PREPARATION": 55,
+        "VERIFY": 255,
+        "PHYSICAL": 180,
+        "EXPANSION": 98,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "WIDEN": 5,
+        "REGION": 240
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": "candidate-d5fa135f-9429-4a14-8359-08aa18c4d6cf",
+      "fallback": "target profile changed"
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1331.8223,
+      "processMs": 1638.8249,
+      "peakBytes": 266903552,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 35.9184,
+        "check": 7.2522,
+        "layout": 117.6561,
+        "lowerPhysical": 23.3774,
+        "publish": 278.3216,
+        "recordCandidate": 1.2028,
+        "route": 39.9162,
+        "run": 440.4411,
+        "write": 68.7887
+      },
+      "blueprint": "work/audit33/reuse/profile/fresh/out/candidates/candidate-6c0a1fd9-1c09-4bcf-8fdc-587bf8ff4e23/candidate.rsbp",
+      "candidateId": "candidate-6c0a1fd9-1c09-4bcf-8fdc-587bf8ff4e23",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-e5603aa1-3379-35ed-878c-2d8afa90b799",
+      "specId": "spec-31205e37-42b0-3366-9a1d-7e6aea3ddd8f",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41698,
+      "reopenMs": 42.0596,
+      "readyMs": 1383.3568,
+      "auditMs": 65.1416,
+      "cells": 180,
+      "budget": {
+        "WIDEN": 5,
+        "REGION": 240,
+        "PLACEMENT": 10,
+        "PREPARATION": 55,
+        "VERIFY": 255,
+        "PHYSICAL": 180,
+        "EXPANSION": 98,
+        "CANDIDATE": 1,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "newProfile": true,
+      "reported": true,
+      "fullRebuild": true
+    },
+    "changedBlocks": 0,
+    "causes": {},
+    "reusedArchiveSections": 7,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-90a89a88-cc94-4102-a2ad-277ebcd250a5"
+  },
+  "support": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1707.8809,
+      "processMs": 2002.4093,
+      "peakBytes": 269508608,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 47.6327,
+        "check": 7.9724,
+        "layout": 437.8033,
+        "lowerPhysical": 37.9547,
+        "publish": 325.1259,
+        "recordCandidate": 1.785,
+        "route": 329.5956,
+        "run": 760.4306,
+        "write": 94.7114
+      },
+      "blueprint": "work/audit33/reuse/support/project/out/candidates/candidate-6d2293c9-0596-4c78-a453-5efbff9b642c/candidate.rsbp",
+      "candidateId": "candidate-6d2293c9-0596-4c78-a453-5efbff9b642c",
+      "designId": "design-bbb4115c-1df8-3d08-bbfc-812ab47271c9",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-1f95a03c-77e3-3fb8-863b-06663e24640a",
+      "archiveBytes": 42289,
+      "reopenMs": 26.5107,
+      "readyMs": 1743.1459,
+      "auditMs": 66.3571,
+      "cells": 190,
+      "budget": {
+        "VERIFY": 267,
+        "PHYSICAL": 190,
+        "EXPANSION": 21322,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "WIDEN": 5,
+        "REGION": 256,
+        "PLACEMENT": 16,
+        "PREPARATION": 56
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 150,
+        "layoutReferences": 190,
+        "reusedCells": 0,
+        "newCells": 190,
+        "assembledCells": 190
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 21322,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 190,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "STATIC_OK",
+      "apiMs": 1483.2874,
+      "processMs": 1755.0193,
+      "peakBytes": 269443072,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "evaluate": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "priorRead": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 20.3674,
+        "check": 8.3889,
+        "evaluate": 18.9856,
+        "layout": 150.1943,
+        "lowerPhysical": 48.3306,
+        "priorRead": 107.1262,
+        "publish": 227.4886,
+        "recordCandidate": 1.3257,
+        "route": 49.7871,
+        "run": 503.0617,
+        "write": 77.3577
+      },
+      "blueprint": "work/audit33/reuse/support/project/out/candidates/candidate-337ef3a8-f4f6-472b-8595-56276bcdbac0/candidate.rsbp",
+      "candidateId": "candidate-337ef3a8-f4f6-472b-8595-56276bcdbac0",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 42618,
+      "reopenMs": 17.7311,
+      "readyMs": 1505.2327,
+      "auditMs": 67.0623,
+      "cells": 180,
+      "budget": {
+        "REGION": 240,
+        "EXPANSION": 31,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "VERIFY": 255,
+        "PREPARATION": 55,
+        "RECOMPUTE": 19,
+        "WIDEN": 2,
+        "PLACEMENT": 7,
+        "PHYSICAL": 72
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 108,
+        "newCells": 72,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 1,
+        "expansions": 31,
+        "reusedSearches": 3,
+        "reusedExpansions": 67,
+        "indexedSlices": 7,
+        "sliceVisits": 9,
+        "prefixCellsExamined": 347,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [
+        "relay.drive",
+        "trunk.drive"
+      ],
+      "rerouted": [
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": "candidate-6d2293c9-0596-4c78-a453-5efbff9b642c",
+      "fallback": null
+    },
+    "cold": {
+      "status": "STATIC_OK",
+      "apiMs": 1606.8727,
+      "processMs": 1924.3111,
+      "peakBytes": 268001280,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 49.2691,
+        "check": 9.2699,
+        "layout": 147.3099,
+        "lowerPhysical": 30.5328,
+        "publish": 317.5044,
+        "recordCandidate": 1.5939,
+        "route": 49.1558,
+        "run": 546.7895,
+        "write": 86.1687
+      },
+      "blueprint": "work/audit33/reuse/support/fresh/out/candidates/candidate-5f54df2d-46e0-4a2a-8a24-466da0b638e2/candidate.rsbp",
+      "candidateId": "candidate-5f54df2d-46e0-4a2a-8a24-466da0b638e2",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41682,
+      "reopenMs": 28.0338,
+      "readyMs": 1644.044,
+      "auditMs": 76.4393,
+      "cells": 180,
+      "budget": {
+        "PREPARATION": 55,
+        "VERIFY": 255,
+        "PHYSICAL": 180,
+        "EXPANSION": 98,
+        "CANDIDATE": 1,
+        "ITERATION": 1,
+        "WIDEN": 5,
+        "REGION": 240,
+        "PLACEMENT": 10
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "parentUnchanged": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "changed": true,
+      "affected": true,
+      "freed": true,
+      "otherDrivers": true,
+      "stageReuse": true
+    },
+    "changedBlocks": 33,
+    "causes": {
+      "sources[0].drive": "prior occupancy changed 27,0,16"
+    },
+    "reusedArchiveSections": 4,
+    "comparedWith": "audit32b/reuse",
+    "equalIncrementalDecisions": true,
+    "earlierCandidate": "candidate-0b371b50-3873-4408-b171-5e309822b150"
+  },
+  "wrong": {
+    "parent": {
+      "status": "STATIC_OK",
+      "apiMs": 1532.6893,
+      "processMs": 1887.8323,
+      "peakBytes": 263622656,
+      "stageCalls": {
+        "archiveReadback": 1,
+        "check": 1,
+        "layout": 1,
+        "lowerPhysical": 1,
+        "publish": 1,
+        "recordCandidate": 1,
+        "route": 1,
+        "run": 1,
+        "write": 1
+      },
+      "stagesMs": {
+        "archiveReadback": 53.5228,
+        "check": 11.4591,
+        "layout": 156.283,
+        "lowerPhysical": 32.268,
+        "publish": 290.4578,
+        "recordCandidate": 1.7559,
+        "route": 52.2818,
+        "run": 553.9619,
+        "write": 78.1845
+      },
+      "blueprint": "work/audit33/reuse/wrong/project/out/candidates/candidate-f434d584-fc0f-472d-aea4-8c603259a075/candidate.rsbp",
+      "candidateId": "candidate-f434d584-fc0f-472d-aea4-8c603259a075",
+      "designId": "design-ff84f0b8-aea2-39b9-b385-3215a08073b5",
+      "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+      "specId": "spec-a70847bd-d217-3df5-8ca4-097e00e14bd0",
+      "revision": "rev-f361e5ce-8de2-384e-9d4a-fa2c82f3b5b9",
+      "archiveBytes": 41684,
+      "reopenMs": 25.8972,
+      "readyMs": 1562.9503,
+      "auditMs": 102.1472,
+      "cells": 180,
+      "budget": {
+        "CANDIDATE": 1,
+        "EXPANSION": 98,
+        "PHYSICAL": 180,
+        "VERIFY": 255,
+        "PREPARATION": 55,
+        "PLACEMENT": 10,
+        "REGION": 240,
+        "WIDEN": 5,
+        "ITERATION": 1
+      },
+      "materialization": {
+        "sectionsPerAxis": 2,
+        "slices": 3,
+        "peakActiveSlices": 1,
+        "peakActiveCells": 142,
+        "layoutReferences": 180,
+        "reusedCells": 0,
+        "newCells": 180,
+        "assembledCells": 180
+      },
+      "routing": {
+        "searches": 4,
+        "expansions": 98,
+        "reusedSearches": 0,
+        "reusedExpansions": 0,
+        "indexedSlices": 0,
+        "sliceVisits": 0,
+        "prefixCellsExamined": 0,
+        "checkedCells": 180,
+        "checkedReceivers": 4
+      },
+      "reused": [],
+      "rerouted": [
+        "trunk.drive",
+        "relay.drive",
+        "sources[0].drive"
+      ],
+      "checkedReceivers": [
+        "relay.capture",
+        "upper.capture",
+        "lower.capture",
+        "receivers[0].capture"
+      ],
+      "parentCandidateId": null,
+      "fallback": null
+    },
+    "incremental": {
+      "status": "ERROR",
+      "apiMs": 1139.7049,
+      "processMs": 1374.7897,
+      "peakBytes": 252387328,
+      "stageCalls": {
+        "priorRead": 1
+      },
+      "stagesMs": {
+        "priorRead": 127.1678
+      },
+      "message": "CANDIDATE_MISMATCH \"ridge.channel.Ridge\" / \"ridge.channel.Plateau\""
+    },
+    "parentUnchanged": true,
+    "checks": {
+      "wrongEntryRejected": true,
+      "parentUnchanged": true
+    }
+  }
+}

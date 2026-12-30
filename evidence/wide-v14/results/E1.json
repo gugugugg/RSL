@@ -1,0 +1,229 @@
+{
+  "migrations": {
+    "custom": {
+      "before": "rsl-1.0-draft.2",
+      "after": "rsl-1.0-draft.4",
+      "oldSpec": "spec-93f8a57d-6a00-3048-8d81-ba3fbf1f7972",
+      "newSpec": "spec-9c5647a2-1549-3b10-a99a-051cbaa35a8f",
+      "cells": 50,
+      "names": [
+        {
+          "name": "portOffset",
+          "module": "works.archive",
+          "kind": "fn",
+          "source": {
+            "file": "src/Interlock.rsl",
+            "start": 22,
+            "end": 77,
+            "line": 3,
+            "column": 1,
+            "endLine": 5,
+            "endColumn": 2
+          },
+          "resolution": "USER_DECLARATION"
+        },
+        {
+          "name": "readWord",
+          "module": "works.archive",
+          "kind": "fn",
+          "source": {
+            "file": "src/Interlock.rsl",
+            "start": 79,
+            "end": 140,
+            "line": 7,
+            "column": 1,
+            "endLine": 9,
+            "endColumn": 2
+          },
+          "resolution": "USER_DECLARATION"
+        }
+      ],
+      "pulseFilters": [
+        {
+          "pos": {
+            "x": 11,
+            "y": 1,
+            "z": 2
+          },
+          "part": "main",
+          "owner": "Interlock",
+          "previousRt": 1,
+          "currentRt": 3,
+          "source": {
+            "file": "src/Interlock.rsl",
+            "line": 16,
+            "column": 27,
+            "start": 328,
+            "end": 335,
+            "path": "Interlock.g3",
+            "reason": "logic.nand",
+            "chain": [
+              "Interlock.g3",
+              "nand"
+            ]
+          }
+        }
+      ]
+    },
+    "twin": {
+      "before": "rsl-1.0-draft.2",
+      "after": "rsl-1.0-draft.4",
+      "oldSpec": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "newSpec": "spec-bbf51db8-a6ba-3998-ac96-378f599ba9a6",
+      "cells": 16,
+      "names": [],
+      "pulseFilters": []
+    },
+    "berth": {
+      "before": "rsl-1.0-draft.3",
+      "after": "rsl-1.0-draft.4",
+      "oldSpec": "spec-522e8eee-5285-3926-affd-9a2c782dd055",
+      "newSpec": "spec-ca65d6c6-dcab-3c32-9a35-aae6f8ab9ca4",
+      "cells": 18,
+      "names": [],
+      "pulseFilters": [],
+      "offsets": {
+        "+Y": [
+          0,
+          "==",
+          0
+        ],
+        "+Z": [
+          0,
+          "==",
+          0
+        ],
+        "+X": [
+          4,
+          ">=",
+          4
+        ]
+      }
+    },
+    "routes": {
+      "before": "rsl-1.0-draft.3",
+      "after": "rsl-1.0-draft.4",
+      "oldSpec": "spec-b01668dd-5745-32a6-abef-080816dc076f",
+      "newSpec": "spec-b24f8748-459b-3ddb-9c7c-81a795ace004",
+      "cells": 220,
+      "names": [],
+      "pulseFilters": []
+    }
+  },
+  "rejected": {
+    "overrideParameters": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Unknown argument parameters"
+    },
+    "physicalPreview": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Unknown argument blueprint"
+    },
+    "oldCandidate": {
+      "code": "SEMANTIC_REVISION",
+      "message": "SEMANTIC_REVISION 增量候选与工程的语义修订不一致，请另建候选"
+    },
+    "oldSpec": {
+      "code": "SEMANTIC_REVISION",
+      "message": "SEMANTIC_REVISION rsl-1.0-draft.3 与本次操作 rsl-1.0-draft.4 不一致"
+    },
+    "oldSpecId": {
+      "code": "MISSING_SPEC",
+      "message": "MISSING_SPEC work/audit21\\reg\\compat2\\current-state\\project-e2cc99ff-cb52-315c-ac83-7b40cf083a13\\specs\\spec-522e8eee-5285-3926-affd-9a2c782dd055.json"
+    },
+    "staleSource": {
+      "code": "STALE_REVISION",
+      "message": "STALE_REVISION rev-fde445df-5bf8-32d9-8657-a4e548872c97 / rev-e7440192-c1ae-3f68-bc47-7dc4c11ae897"
+    },
+    "wrongProfile": {
+      "code": "PROFILE_MISMATCH",
+      "message": "PROFILE_MISMATCH other / rsl-71a06255-2532-3066-8d08-f4e0813805ac"
+    },
+    "testAndSpec": {
+      "code": "SELECTOR_CONFLICT",
+      "message": "SELECTOR_CONFLICT [test, spec]"
+    },
+    "specAndRevision": {
+      "code": "SELECTOR_CONFLICT",
+      "message": "SELECTOR_CONFLICT revision 只能与新建验收一起使用"
+    },
+    "twoSpecs": {
+      "code": "SELECTOR_CONFLICT",
+      "message": "SELECTOR_CONFLICT specId spec"
+    },
+    "unboundParameters": {
+      "code": "TEST_PARAMETERS",
+      "message": "TEST_PARAMETERS 须随测试名传入，组内参数写在对应成员"
+    },
+    "missing": {
+      "code": "MISSING_LOCK",
+      "message": "MISSING_LOCK rsl-1.0-draft.4 要求格式 2 的 work/audit21\\reg\\compat2\\missing\\rsl.lock，请先用 lock_preview 核对，再用 lock_update 创建匹配锁"
+    },
+    "missingDependency": {
+      "code": "MISSING_LOCK",
+      "message": "MISSING_LOCK 缺少 work/audit21\\reg\\compat2\\missingDependency\\rsl.lock，work/audit21\\reg\\compat2\\missingDependency\\rsl.toml:13 声明了 rsl/std@0.1.0，请先预览 lock_preview，再用 lock_update 写入依赖锁"
+    },
+    "conflict": {
+      "code": "SEMANTIC_REVISION",
+      "message": "SEMANTIC_REVISION work/audit21\\reg\\compat2\\conflict\\rsl.lock 的 semanticRevision 为 rsl-1.0-draft.3，工程要求 rsl-1.0-draft.4 和格式 2，请用 lock_preview 查看后显式更新"
+    },
+    "undeclared": {
+      "code": "SEMANTIC_REVISION",
+      "message": "SEMANTIC_REVISION 请在 rsl.toml 的 [project] 补明 semanticRevision = \"rsl-1.0-draft.4\"，再核对 work/audit21\\reg\\compat2\\undeclared\\rsl.lock"
+    },
+    "oldBuiltin": {
+      "code": "UNKNOWN_OR_PRIVATE",
+      "message": "src/Tables.rsl:10:37: UNKNOWN_OR_PRIVATE: 未定义或不可见的调用 readWord"
+    }
+  },
+  "table": 6,
+  "split": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE"
+  ],
+  "flow": {
+    "inbound": {
+      "pulled": 1,
+      "pushed": 0,
+      "queued": 1,
+      "locked": 3,
+      "queues": 1,
+      "afterUnlock": {
+        "bin": 0,
+        "entity:cart": 1
+      }
+    },
+    "routing": {
+      "routes": {
+        "runId": "run-faca7ada-5064-406b-939f-a2d96f6079b6",
+        "original": "FAIL",
+        "linked": {
+          "hopper": 8,
+          "hopperPull": 4,
+          "hopperPickup": 3
+        },
+        "ending": 11,
+        "emptyBucketFirst": 0,
+        "inTransit": 1
+      },
+      "pulse": {
+        "runId": "run-b208b815-a178-43ef-9156-fff14a917e8d",
+        "original": "PASS",
+        "linked": {
+          "hopper": 9,
+          "hopperPull": 5,
+          "hopperPickup": 3
+        },
+        "ending": 11,
+        "emptyBucketFirst": 1,
+        "inTransit": 0,
+        "bucketSeq": [
+          47,
+          49,
+          71
+        ]
+      }
+    }
+  }
+}

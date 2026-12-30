@@ -1,0 +1,171 @@
+{
+  "id": "parent",
+  "arm": "parent",
+  "temperature": "cold",
+  "state": "OK",
+  "utc": "2026-12-30T15:19:37.049+00:00",
+  "kit": "work/unpackedfinal/RSL-0.1.0-v1.4-preview.1",
+  "probe": false,
+  "startup": {
+    "ms": 97.601,
+    "requestBytes": 217,
+    "responseBytes": 160,
+    "serverInfo": {
+      "name": "rsl",
+      "version": "0.1.0"
+    }
+  },
+  "pid": 30288,
+  "stages": {
+    "compile": {
+      "ms": 1175.6095,
+      "requestBytes": 285,
+      "responseBytes": 279273,
+      "returned": true
+    },
+    "reopen": {
+      "ms": 88.0962,
+      "requestBytes": 273,
+      "responseBytes": 1631839,
+      "returned": true
+    },
+    "spec": {
+      "ms": 14.7907,
+      "requestBytes": 248,
+      "responseBytes": 87521,
+      "returned": true
+    }
+  },
+  "candidateId": "candidate-6c0d2511-b544-406b-b426-72a25335c60b",
+  "budget": {
+    "limits": {
+      "work": 50000000,
+      "deadlineEpochMs": 0,
+      "expansions": 0,
+      "candidates": 0,
+      "iterations": 0,
+      "simulationTicks": 0
+    },
+    "used": 6586,
+    "counts": {
+      "EXPANSION": 544,
+      "REGION": 2866,
+      "CANDIDATE": 1,
+      "PREPARATION": 863,
+      "PLACEMENT": 8,
+      "PHYSICAL": 1092,
+      "VERIFY": 1208,
+      "WIDEN": 5,
+      "ITERATION": 1
+    },
+    "action": "publish candidate bench.program.Twin",
+    "cancelled": false,
+    "allocated": 0,
+    "remaining": 49993414,
+    "reservations": {},
+    "meteringVersion": "rsl-work-1.2.1"
+  },
+  "compileMs": 1175.6095,
+  "fact": {
+    "cells": 1092,
+    "ports": 8,
+    "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0"
+  },
+  "readyMs": 1278.5262,
+  "totalMs": 1278.5274,
+  "archiveBytes": 62194,
+  "observedWallMs": 1278.5974,
+  "processTreePeakRss": 445591552,
+  "sdkPeakRss": 32759808,
+  "samples": 6,
+  "processSamples": [
+    {
+      "pid": 30288,
+      "name": "java.exe",
+      "tool": true,
+      "flags": [
+        "-Xmx6g",
+        "-XX:ActiveProcessorCount=4"
+      ],
+      "armPeakRss": 445591552,
+      "processLifetimePeakWorkingSet": 454909952
+    }
+  ],
+  "samplingErrors": [],
+  "volumeFreeBefore": 291150270464,
+  "volumeFreeMinimum": 291143397376,
+  "volumeFreeDropBytes": 6873088,
+  "combinedPeakRss": 478351360,
+  "requestBytes": 806,
+  "responseBytes": 1998633,
+  "signature": {
+    "revision": "rev-892f14e2-1703-360e-adea-221fc5db6777",
+    "designId": "design-27b20ec4-b7a7-3972-a40c-b3ae123afabc",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0",
+    "cells": 1092,
+    "fact": {
+      "cells": 1092,
+      "ports": 8,
+      "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0"
+    }
+  },
+  "work": {
+    "blueprint": "work/performance/program01/parent/project/out/candidates/candidate-6c0d2511-b544-406b-b426-72a25335c60b/candidate.rsbp",
+    "candidateId": "candidate-6c0d2511-b544-406b-b426-72a25335c60b",
+    "revision": "rev-892f14e2-1703-360e-adea-221fc5db6777",
+    "designId": "design-27b20ec4-b7a7-3972-a40c-b3ae123afabc",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "specId": "spec-8fbaca3a-01da-3686-a14f-02b458dffdf0",
+    "cells": 1092,
+    "parentCandidateId": null,
+    "budget": {
+      "EXPANSION": 544,
+      "REGION": 2866,
+      "CANDIDATE": 1,
+      "PREPARATION": 863,
+      "PLACEMENT": 8,
+      "PHYSICAL": 1092,
+      "VERIFY": 1208,
+      "WIDEN": 5,
+      "ITERATION": 1
+    },
+    "materialization": {
+      "sectionsPerAxis": 2,
+      "slices": 8,
+      "peakActiveSlices": 1,
+      "peakActiveCells": 292,
+      "layoutReferences": 1092,
+      "reusedCells": 0,
+      "newCells": 1092,
+      "assembledCells": 1092
+    },
+    "routing": {
+      "searches": 4,
+      "expansions": 544,
+      "reusedSearches": 0,
+      "reusedExpansions": 0,
+      "indexedSlices": 0,
+      "sliceVisits": 0,
+      "prefixCellsExamined": 0,
+      "checkedCells": 1092,
+      "checkedReceivers": 4
+    },
+    "reused": [],
+    "rerouted": [
+      "westFeed.lines[0]",
+      "westFeed.lines[1]",
+      "eastFeed.lines[0]",
+      "eastFeed.lines[1]"
+    ],
+    "checkedReceivers": [
+      "west.pc[0]",
+      "west.pc[1]",
+      "east.pc[0]",
+      "east.pc[1]"
+    ]
+  },
+  "sessionMs": 1376.1284,
+  "finished": "2026-12-30T15:19:38.536+00:00",
+  "retainedBytes": 11756490
+}

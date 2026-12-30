@@ -1,0 +1,76 @@
+{
+  "binding": {
+    "target": "bench.r16.R16",
+    "test": "bench.r16.Trace",
+    "specId": "spec-9dfe50da-d335-34ec-bdac-a805c3137081",
+    "candidateId": "candidate-909a896f-99df-4de4-86ed-4546580794de",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "planId": "plan-d91b727f-b1a4-3d61-a1d3-ea69ea95ee08",
+    "inputPolicy": {
+      "version": 1,
+      "timebase": "T0",
+      "unit": "gt",
+      "sampling": "pre,actions,post,tick"
+    }
+  },
+  "sources": {
+    "ideal": "candidate.rsbp#metadata.logicContracts + scenario.json#trials",
+    "candidateOnReceived": "candidate.rsbp#metadata.logicContracts + observed clock inputs",
+    "frozenOnReceived": "scenario.json#dependencies.obligations + observed clock inputs",
+    "expected": "scenario.json#trials.checks",
+    "observed": "observations.json#trials"
+  },
+  "observationPlan": {
+    "format": "rsl.logicObservation/1",
+    "id": "logic-observation-bdc56e28-f744-3812-a3a3-df65f3ef9d28",
+    "sampling": "pre,actions,post,tick",
+    "inputPolicyId": "input-policy-d3e7e12c-9681-3668-8511-5aebfa2110cf",
+    "order": [
+      "actionIndex",
+      "actionSeq",
+      "seq"
+    ],
+    "status": "VERIFIED"
+  },
+  "receiverBinding": {
+    "instance": "processor",
+    "receiverClock": "processor.clk",
+    "publicRequirement": "requirement-b852d41d-38d6-30aa-84eb-28c8586e2fa1",
+    "definition": "bench.r16.Core",
+    "behaviorProvider": "bench.r16.FixedStoreCore",
+    "implementationRequirement": "requirement-b16b9018-f355-3869-9c51-de8121aceec1",
+    "separateAcceptanceModel": true,
+    "acceptanceOrigin": "requirement-5f1d87fa-6fb9-3148-981f-cdd12e636880",
+    "acceptanceRequirement": "acceptance/requirement-5f1d87fa-6fb9-3148-981f-cdd12e636880",
+    "publicClock": "clk",
+    "verifiedPins": 135,
+    "basis": "traceData.ports.target + frozen port obligations + physical contacts",
+    "status": "VERIFIED"
+  },
+  "clock": "clk",
+  "candidateModelId": "logic-model-0d2722c5-1bc4-3f25-ab5f-bc87763adec5",
+  "windowGt": {
+    "setup": 2000,
+    "hold": 1000,
+    "validAfter": 2000,
+    "minPeriod": 6000,
+    "minHigh": 1000,
+    "minLow": 1000
+  },
+  "frozenModelId": "logic-model-a6401ac3-e5ed-32d4-b113-ac2c7e09d34f",
+  "sameModel": false,
+  "counts": {
+    "drive": 610,
+    "edge": 29,
+    "checkpoint": 425,
+    "timing": 0,
+    "gap": 0,
+    "different": 0,
+    "unresolved": 0,
+    "unpaired": 0,
+    "subscription": 7,
+    "initial": 2,
+    "receiverEdge": 29
+  },
+  "status": "MATCH"
+}

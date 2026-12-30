@@ -2,6 +2,7 @@ package dev.rsl.tools;
 
 import com.google.gson.*;
 import dev.rsl.core.*;
+import dev.rsl.project.ProjectArchive;
 
 import java.io.*;
 import java.lang.ref.SoftReference;
@@ -37,7 +38,7 @@ final class RunIndex {
         boolean inRange(int from,int to) { return gt!=Integer.MIN_VALUE&&gt<=to&&throughGt>=from; }
     }
     record Snapshot(String binding, String indexStamp, JsonObject sections, List<Series> table,
-                    String source, long bytes) {}
+                    String source, long bytes, RequirementReview.Replay requirements) {}
     record Open(Snapshot data, boolean hit, long verificationBytes, long verifiedIndexBytes) {}
 
     // The fields below are populated only while materializing a single member.
@@ -45,6 +46,7 @@ final class RunIndex {
         private final List<Selection> selected=new ArrayList<>();
         private final Map<Integer,String> trials=new HashMap<>();
         private long inspected;
+        private RequirementReview.Replay requirements;
         void trial(int index,String id) { trials.put(index,id); }
         private final JsonObject sections=obj("problems",List.of(),"metrics",List.of(),
             "conditions",List.of(),"gaps",List.of());
@@ -100,7 +102,7 @@ final class RunIndex {
                     if(!publish && next(input)!=-1)return inline(binding,stamp(index),"INDEX_MISMATCH");
                 }
                 if(publish)Files.move(tmp,index,StandardCopyOption.REPLACE_EXISTING);
-                return new Snapshot(binding,stamp(index),sections,table,"INDEX",offset);
+                return new Snapshot(binding,stamp(index),sections,table,"INDEX",offset,requirements);
             } catch(IOException failure) {
                 // Cache availability cannot change a native verdict.
                 return inline(binding,stamp(index),"INDEX_UNAVAILABLE");
@@ -134,7 +136,7 @@ final class RunIndex {
                 for(var raw:s.rows)rows.add(new Row(tick(raw,"gt","fromGt"),tick(raw,"throughGt","toGt","gt","fromGt"),0,0,0,raw));
                 table.add(new Series(s.trial,trials.get(s.trial),s.name,s.coverage,s.detail,rows));
             }
-            return new Snapshot(binding,stamp,sections,table,source,0);
+            return new Snapshot(binding,stamp,sections,table,source,0,requirements);
         }
     }
 
@@ -181,17 +183,25 @@ final class RunIndex {
         return files;
     }
 
-    static String binding(Path dir,JsonObject report)throws IOException {
+    static String inputStamp(Path dir,JsonObject report)throws IOException {
         var s=new StringBuilder(dir.toRealPath().toString()).append('\n');
         for(Path file:inputs(dir,report))s.append(file).append('=').append(stamp(file)).append('\n');
-        s.append(Json.GSON.toJson(report));
-        return id("record",s.toString());
+        return s.toString();
+    }
+
+    static String binding(Path dir,JsonObject report)throws IOException {
+        return binding(inputStamp(dir,report),report);
+    }
+
+    static String binding(String stamp,JsonObject report) {
+        return id("record",stamp+Json.GSON.toJson(report));
     }
 
     static void create(Path dir,Blueprint bp,Scenario spec,JsonObject observed,JsonObject report,JsonObject facts)throws IOException {
         dir=dir.toRealPath();
-        var snapshot=EvidenceData.build(bp,spec,observed,report,facts)
-                .finish(dir,binding(dir,report),true);
+        var derived=EvidenceData.build(bp,spec,observed,report,facts);
+        derived.requirements=RequirementReview.freeze(bp,spec,report);
+        var snapshot=derived.finish(dir,binding(dir,report),true);
         CACHE.put(dir,new SoftReference<>(snapshot));
     }
 
@@ -208,11 +218,11 @@ final class RunIndex {
         var args=obj("report",dir.resolve("report.json").toString());
         var result=Simulations.verify(args,(folder,bp,spec,observed,report,facts)->{
             if(!folder.toRealPath().equals(selected))throw new IOException("REFERENCE_MISMATCH 运行目录发生变化");
-            for(String key:List.of("test","planId","semanticRevision","checks","diagnostics","metrics","complete","uncovered","unexecuted",
-                                    "measurementOnly","sampleCoverage","transport","farmSamples","environment","assertions","obligations"))
-                if((archived.has(key)||report.has(key))&&!equivalent(archived.get(key),report.get(key)))
-                    throw new IOException("EVIDENCE_MISMATCH 复判与原报告不同 "+key);
+            requireFields(selected,archived,report,"test","planId","semanticRevision","checks","diagnostics",
+                    "metrics","complete","uncovered","unexecuted","measurementOnly","sampleCoverage",
+                    "transport","farmSamples","environment","assertions","obligations");
             var derived=EvidenceData.build(bp,spec,observed,report,facts);
+            derived.requirements=RequirementReview.freeze(bp,spec,report);
             verified[0]=derived.finish(selected,binding,false);
             inspected[0]=derived.inspected;
         });
@@ -224,8 +234,16 @@ final class RunIndex {
         return new Open(verified[0],false,Files.size(dir.resolve("observations.json")),inspected[0]);
     }
 
-    private static boolean equivalent(JsonElement a,JsonElement b) {
-        return Objects.equals(a,b)||b!=null&&Objects.equals(a,JsonParser.parseString(Json.GSON.toJson(b)));
+    /** Every evidence view compares the same sealed representation, including portable source redactions. */
+    static void requireFields(Path member,JsonObject archived,JsonObject report,String... keys) throws IOException {
+        for(String key:keys) {
+            var stored=archived.get(key);
+            var derived=report.get(key);
+            if(Objects.equals(stored,derived))continue;
+            if(derived!=null && Objects.equals(stored,JsonParser.parseString(Json.GSON.toJson(derived))))continue;
+            if("obligations".equals(key) && ProjectArchive.matchesPortableOrigins(member,archived,report))continue;
+            throw new IOException("EVIDENCE_MISMATCH 复判与原报告不同 "+key);
+        }
     }
 
     static long read(Path dir,Snapshot snapshot,List<Row> rows,JsonArray records)throws IOException {

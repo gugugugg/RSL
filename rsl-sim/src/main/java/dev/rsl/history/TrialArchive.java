@@ -42,7 +42,7 @@ public final class TrialArchive {
         }
     }
     public static JsonObject write(Path run) throws IOException {
-        return write(run,Json.read(run.resolve("observations.json")),
+        return write(run,ObservationReader.read(run.resolve("observations.json")),
                 Files.isRegularFile(run.resolve("branch.json"))?Json.read(run.resolve("branch.json")):null);
     }
     /** Receipt for the exact JSON stream decoded during execution. */
@@ -50,7 +50,7 @@ public final class TrialArchive {
         public static Original read(Path file)throws IOException {
             try(var bytes=new CheckedInputStream(Files.newInputStream(file),new CRC32C());
                 var input=new BufferedReader(new InputStreamReader(bytes,StandardCharsets.UTF_8),65536)) {
-                var data=Json.GSON.fromJson(input,JsonObject.class);
+                var data=ObservationReader.read(input);
                 if(data==null)throw new IOException("MISSING_TICK_ACCOUNTING observations.json");
                 return new Original(file,data,bytes.getChecksum().getValue());
             }
@@ -76,13 +76,15 @@ public final class TrialArchive {
             index.add(obj("trial",t.get("id"),"samples",array(t,"samples").size(),"events",array(t,"events").size(),
                     "duration",t.get("duration"),"snapshots",array(history,"snapshots")));
         }
-        boolean modern=Semantics.isV3(text(raw,"semanticRevision",null));
+        String revision=text(raw,"semanticRevision",null);
+        boolean modern=Semantics.isV3(revision);
         var summary=obj("format",modern?OPERATIONS:FORMAT,"runId",raw.get("runId"),"file",FILE,"trials",index);
         if(modern) {
-            summary.addProperty("semanticRevision",Semantics.V3);
+            summary.addProperty("semanticRevision",revision);
             summary.add("capabilities",Json.GSON.toJsonTree(CAPABILITIES));
             summary.add("requiredCapabilities",Json.GSON.toJsonTree(CAPABILITIES));
         }
+        describeScope(summary,raw);
         validate(raw,summary);
         Path staging=run.resolve(FILE+".partial");
         try(var compressed=new GZIPOutputStream(Files.newOutputStream(staging),65536) {
@@ -110,7 +112,7 @@ public final class TrialArchive {
     }
     public static JsonObject read(Path run) throws IOException {
         if(Files.isRegularFile(run.resolve("observations.json"))) {
-            var raw=Json.read(run.resolve("observations.json"));
+            var raw=ObservationReader.read(run.resolve("observations.json"));
             validate(raw,null);
             return raw;
         }
@@ -132,8 +134,9 @@ public final class TrialArchive {
         if(index!=null) {
             if(!(modern?OPERATIONS:FORMAT).equals(text(index,"format","")))throw new IOException("HISTORY_FORMAT");
             if(!Objects.equals(index.get("runId"),raw.get("runId")))throw new IOException("HISTORY_RUN_MISMATCH");
-            if(modern && (!Semantics.isV3(text(index,"semanticRevision",null)) ||
-                    !supportsOperations(index,"capabilities") || !supportsOperations(index,"requiredCapabilities")))
+            if(!revision.equals(text(index,"semanticRevision",Semantics.V2)))
+                throw new IOException("SEMANTIC_REVISION history index");
+            if(modern && (!supportsOperations(index,"capabilities") || !supportsOperations(index,"requiredCapabilities")))
                 throw new IOException("HISTORY_CAPABILITIES");
         }
         for(var item:array(raw,"trials")) {
@@ -151,12 +154,21 @@ public final class TrialArchive {
         return CAPABILITIES.stream().allMatch(name->capabilities.contains(new JsonPrimitive(name)));
     }
     private static JsonObject compressed(Path run) throws IOException {
-        try(var input=new InputStreamReader(new GZIPInputStream(Files.newInputStream(archiveFile(run))),StandardCharsets.UTF_8)) {
-            var data=Json.GSON.fromJson(input,JsonObject.class);
+        try(var input=new InputStreamReader(new GZIPInputStream(Files.newInputStream(archiveFile(run)),65536),StandardCharsets.UTF_8)) {
+            var data=ObservationReader.read(input);
             if(!data.has("index") || !data.has("observations"))throw new IOException("HISTORY_FORMAT");
             validate(data.getAsJsonObject("observations"),data.getAsJsonObject("index"));
             return data;
         }
+    }
+
+    private static void describeScope(JsonObject target,JsonObject raw) {
+        if(!raw.has("logicTrace"))return;
+        var scope=raw.getAsJsonObject("logicTrace");
+        var internal=scope.getAsJsonObject("internal");
+        target.add("eventScope",scope.get("eventScope"));
+        target.add("internalEvents",internal.get("count"));
+        target.addProperty("internalEventsEmbedded",internal.has("payload"));
     }
 
     public static JsonObject show(Path run,int gt,String phase) throws IOException {
@@ -172,19 +184,22 @@ public final class TrialArchive {
         if(Files.isRegularFile(folder.resolve("report.json"))&&
                 (Files.isDirectory(run)||run.getFileName().toString().equals(FILE))) {
             var manifest=Json.read(folder.resolve("report.json"));
+            if(!text(manifest,"semanticRevision",Semantics.V2).equals(text(raw,"semanticRevision",Semantics.V2)))
+                throw new IOException("SEMANTIC_REVISION report.json");
             for(String name:List.of("runId","candidateId","fixtureId","profileId","specId","planId"))
                 if(manifest.has(name)&&!Objects.equals(manifest.get(name),raw.get("fixtureId".equals(name)?"candidateId":name)))
                     throw new IOException("HISTORY_RUN_MISMATCH "+name);
         }
         var result=obj("level","L1","runId",raw.get("runId"),"candidateId",raw.get("candidateId"),
                 "specId",raw.get("specId"),"gt",gt,"phase",phase);
-        for(String k:List.of("profileId","minecraft","seed","dimensions","mounts","planId"))
+        for(String k:List.of("profileId","minecraft","seed","dimensions","mounts","planId","semanticRevision"))
             if(raw.has(k))result.add(k,raw.get(k));
         var installed=new JsonObject();
         for(String k:List.of("cells","ports","dimension","dimensions","mounts"))
             if(raw.has(k))installed.add(k,raw.get(k));
         if(!installed.isEmpty())result.add("installation",installed);
         result.addProperty("evidenceSource",original?"observations.json":FILE);
+        describeScope(result,raw);
         if(archive!=null && archive.has("branch"))result.add("branch",archive.get("branch"));
         else if(original&&Files.isRegularFile(folder.resolve("branch.json")))
             result.add("branch",Json.read(folder.resolve("branch.json")));
@@ -454,7 +469,16 @@ public final class TrialArchive {
         var result=obj("reference",reference.get("runId"),"runId",child.get("runId"),
                 "range",boundary==null?"complete":"through pre("+boundary+")");
         JsonObject first=null;
-        for(String field:List.of("candidateId","profileId","minecraft","seed","dimensions","mounts","cells","ports")) {
+        String revision=text(reference,"semanticRevision",Semantics.V2);
+        String observed=text(child,"semanticRevision",Semantics.V2);
+        if(!revision.equals(observed))first=obj("path","semanticRevision","expected",revision,"observed",observed);
+        if(reference.has("logicTrace") || child.has("logicTrace")) {
+            result.addProperty("eventScope","ports+storage");
+            result.addProperty("internalEventsCompared",false);
+            if(first==null && reference.has("logicTrace")!=child.has("logicTrace"))
+                first=obj("path","logicTrace/eventScope","reason","DIFFERENT_EVENT_SCOPE");
+        }
+        if(first==null)for(String field:List.of("candidateId","profileId","minecraft","seed","dimensions","mounts","cells","ports")) {
             if(!Objects.equals(reference.get(field),child.get(field))) {
                 first=obj("path",field,"expected",reference.get(field),"observed",child.get(field));
                 break;

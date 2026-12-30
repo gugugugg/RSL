@@ -236,7 +236,7 @@ public final class FlowLedger {
             observe(new Cut(seq,gt,"event"));
         }
         while(k<samples.size())observe(samples.get(k++));
-        return report();
+        return report(revision);
     }
 
     private static boolean unresolved(JsonObject e) {
@@ -648,7 +648,7 @@ public final class FlowLedger {
         return !check.any;
     }
 
-    private JsonObject report() {
+    private JsonObject report(String revision) {
         var rows=new JsonArray();
         var results=new JsonArray();
         int severity=evidence!=null || gaps.isEmpty()?0:1;
@@ -801,6 +801,7 @@ public final class FlowLedger {
             if(evidence.contradicted())inventoryChecked=false;
             if(inventoryChecked)output.addProperty("externalReceipts",external);
             boolean pre=!samples.isEmpty() && lastGt==samples.getLast().gt && samples.getLast().phase.equals("pre");
+            output.addProperty("semanticRevision",revision);
             evidence.finish(output,lastGt,pre,inventoryChecked);
             output.add("gaps",gaps);
             output.addProperty("inventoryEvaluated",inventoryChecked);

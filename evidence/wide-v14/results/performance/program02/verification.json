@@ -1,0 +1,362 @@
+{
+  "cold-1": {
+    "candidates": [
+      "candidate-e0ae943f-edde-4874-bfee-7264f1e0b419",
+      "candidate-9714a49a-2afc-48a3-8b79-abd3a29076e7"
+    ],
+    "checks": {
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "acceptance.json": true,
+      "scenario.json": true,
+      "localPhysicalChange": true
+    },
+    "changedBlocks": 1828,
+    "equal": true
+  },
+  "cold-2": {
+    "candidates": [
+      "candidate-04278713-2e67-4951-8129-f6cf73261853",
+      "candidate-f933c358-edc8-466e-992b-858d07026ae1"
+    ],
+    "changedBlocks": 1828,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "logicContracts": true,
+      "logicTemplates": true,
+      "eastCells": true,
+      "oneWord": true,
+      "nonemptyLocalDelta": true,
+      "unaffectedLines": true,
+      "changedLines": true,
+      "stageReuse": true
+    },
+    "before": {
+      "west": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "after": {
+      "west": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "causes": {
+      "westFeed.lines[0]": "changed component west",
+      "westFeed.lines[1]": "changed component west"
+    },
+    "equal": true
+  },
+  "cold-3": {
+    "candidates": [
+      "candidate-92cf8ec9-a044-4597-86aa-16cb723567dd",
+      "candidate-68b3527a-bd53-46a1-9095-54dd07c053e7"
+    ],
+    "checks": {
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "acceptance.json": true,
+      "scenario.json": true,
+      "localPhysicalChange": true
+    },
+    "changedBlocks": 1828,
+    "equal": true
+  },
+  "cold-4": {
+    "candidates": [
+      "candidate-70a1b1ce-ada1-4844-b4d8-079aaa5e03ec",
+      "candidate-f1ffd31b-4423-4cb0-b294-4978d3fa1a3b"
+    ],
+    "changedBlocks": 1828,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "logicContracts": true,
+      "logicTemplates": true,
+      "eastCells": true,
+      "oneWord": true,
+      "nonemptyLocalDelta": true,
+      "unaffectedLines": true,
+      "changedLines": true,
+      "stageReuse": true
+    },
+    "before": {
+      "west": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "after": {
+      "west": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "causes": {
+      "westFeed.lines[0]": "changed component west",
+      "westFeed.lines[1]": "changed component west"
+    },
+    "equal": true
+  },
+  "warm-1": {
+    "candidates": [
+      "candidate-7e4b1c47-fa20-4481-9ffa-9dd17c69596d",
+      "candidate-bf67c485-ccb3-4fa0-9d89-957b09e71195"
+    ],
+    "checks": {
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "acceptance.json": true,
+      "scenario.json": true,
+      "localPhysicalChange": true
+    },
+    "changedBlocks": 1828,
+    "equal": true
+  },
+  "warm-2": {
+    "candidates": [
+      "candidate-bfcc84c4-4638-4378-b622-cb42cc49a576",
+      "candidate-8510e05a-b844-42e8-a68b-55b074aa531f"
+    ],
+    "changedBlocks": 1828,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "logicContracts": true,
+      "logicTemplates": true,
+      "eastCells": true,
+      "oneWord": true,
+      "nonemptyLocalDelta": true,
+      "unaffectedLines": true,
+      "changedLines": true,
+      "stageReuse": true
+    },
+    "before": {
+      "west": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "after": {
+      "west": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "causes": {
+      "westFeed.lines[0]": "changed component west",
+      "westFeed.lines[1]": "changed component west"
+    },
+    "equal": true
+  },
+  "warm-3": {
+    "candidates": [
+      "candidate-140a7a8e-1bae-494a-8ff7-9129d8fe05dd",
+      "candidate-bf15fa0d-0f4a-461a-bb8f-c7627e481c0b"
+    ],
+    "checks": {
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "acceptance.json": true,
+      "scenario.json": true,
+      "localPhysicalChange": true
+    },
+    "changedBlocks": 1828,
+    "equal": true
+  },
+  "warm-4": {
+    "candidates": [
+      "candidate-933c3bd2-037c-4398-9c94-c43d805f4c3d",
+      "candidate-a255396f-1c2f-4435-b786-293da89d7f28"
+    ],
+    "changedBlocks": 1828,
+    "checks": {
+      "parentId": true,
+      "sameRevision": true,
+      "sameDesign": true,
+      "sameProfile": true,
+      "sameSpec": true,
+      "ir/structure.json": true,
+      "ir/logic.json": true,
+      "ir/layout.json": true,
+      "ir/physical.json": true,
+      "compile.json": true,
+      "archiveSections": true,
+      "scenario.json": true,
+      "acceptance.json": true,
+      "searches": true,
+      "expansions": true,
+      "newCells": true,
+      "reusedCells": true,
+      "cold": true,
+      "sameRoutes": true,
+      "allDrivers": true,
+      "allRechecked": true,
+      "placementWork": true,
+      "logicContracts": true,
+      "logicTemplates": true,
+      "eastCells": true,
+      "oneWord": true,
+      "nonemptyLocalDelta": true,
+      "unaffectedLines": true,
+      "changedLines": true,
+      "stageReuse": true
+    },
+    "before": {
+      "west": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "after": {
+      "west": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "east": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "causes": {
+      "westFeed.lines[0]": "changed component west",
+      "westFeed.lines[1]": "changed component west"
+    },
+    "equal": true
+  }
+}

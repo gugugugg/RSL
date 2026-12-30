@@ -79,7 +79,8 @@ public final class TrialHistory {
         this.primary=level;
         this.bp=bp;
         this.spec=spec;
-        detailed=Semantics.isV3(Semantics.revision(spec.dependencies()));
+        String revision=Semantics.revision(spec.dependencies());
+        detailed=Semantics.isV3(revision);
         this.plan=plan;
         farm=detailed?FarmObservation.plan(spec,plan.id()):null;
         this.out=out;
@@ -111,7 +112,7 @@ public final class TrialHistory {
                 || plan.actions().stream().anyMatch(a->LogisticsWait.contains(a.data()))
                 || plan.checks().stream().anyMatch(c->LogisticsWait.contains(c.expression()));
         if(detailed) {
-            journal.addProperty("semanticRevision",Semantics.V3);
+            journal.addProperty("semanticRevision",revision);
             journal.add("operations",operations);
             journal.add("capabilities",Json.GSON.toJsonTree(List.of("inventory.operations/1","inventory.flows/1")));
         }

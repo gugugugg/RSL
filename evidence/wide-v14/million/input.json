@@ -1,0 +1,566 @@
+{
+  "entry": "bench.physical.Unified",
+  "source": "src/layout.rsl",
+  "sourceBytes": 88869610,
+  "semanticRevision": "rsl-1.0-draft.4",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "originalProjects": 74,
+  "originalStatements": 537587,
+  "cells": 1365811,
+  "checkedReferenceRows": 1365811,
+  "negativeCoordinates": 8820,
+  "bounds": [
+    -45,
+    -1,
+    -4,
+    723,
+    265,
+    593
+  ],
+  "sections": 5592,
+  "largestSection": 601,
+  "states": 70,
+  "unchecked": [
+    "minecraft:comparator",
+    "minecraft:dark_oak_wall_sign",
+    "minecraft:lever",
+    "minecraft:oxidized_cut_copper",
+    "minecraft:polished_basalt",
+    "minecraft:redstone_torch",
+    "minecraft:redstone_wall_torch",
+    "minecraft:redstone_wire",
+    "minecraft:repeater",
+    "minecraft:stone_button"
+  ],
+  "edit": {
+    "pos": [
+      182,
+      92,
+      12
+    ],
+    "line": 682909,
+    "offset": 42402090,
+    "before": "minecraft:light_gray_concrete",
+    "after": "minecraft:light_blue_concrete",
+    "original": "parts/P0037/src/layout.rsl",
+    "originalLine": 4394
+  },
+  "counts": {
+    "minecraft:comparator[facing=east,mode=subtract]": 590,
+    "minecraft:comparator[facing=north,mode=subtract]": 592,
+    "minecraft:comparator[facing=south,mode=subtract]": 414,
+    "minecraft:comparator[facing=west,mode=subtract]": 778,
+    "minecraft:redstone_wall_torch[facing=east]": 174,
+    "minecraft:repeater[facing=east,delay=1]": 12461,
+    "minecraft:repeater[facing=north,delay=1]": 12341,
+    "minecraft:repeater[facing=south,delay=1]": 12451,
+    "minecraft:repeater[facing=west,delay=1]": 12248,
+    "minecraft:blue_concrete": 2432,
+    "minecraft:cyan_concrete": 3477,
+    "minecraft:gray_concrete": 92979,
+    "minecraft:light_gray_concrete": 538245,
+    "minecraft:orange_concrete": 1763,
+    "minecraft:polished_deepslate": 4824,
+    "minecraft:redstone_wire": 514430,
+    "minecraft:sea_lantern": 4425,
+    "minecraft:redstone_wall_torch[facing=south]": 438,
+    "minecraft:dark_oak_wall_sign[facing=west]": 22,
+    "minecraft:lever[face=wall,facing=west,powered=false]": 18,
+    "minecraft:black_concrete": 20417,
+    "minecraft:light_blue_concrete": 2020,
+    "minecraft:polished_basalt": 90,
+    "minecraft:purple_concrete": 948,
+    "minecraft:redstone_lamp": 40,
+    "minecraft:redstone_wall_torch[facing=north]": 179,
+    "minecraft:redstone_wall_torch[facing=west]": 62,
+    "minecraft:lever[face=wall,facing=west,powered=true]": 1,
+    "minecraft:repeater[facing=east,delay=2]": 4,
+    "minecraft:repeater[facing=east,delay=3]": 46,
+    "minecraft:repeater[facing=east,delay=4]": 30,
+    "minecraft:repeater[facing=north,delay=2]": 5,
+    "minecraft:repeater[facing=north,delay=3]": 8,
+    "minecraft:repeater[facing=north,delay=4]": 14,
+    "minecraft:repeater[facing=south,delay=2]": 8,
+    "minecraft:repeater[facing=south,delay=3]": 5,
+    "minecraft:repeater[facing=south,delay=4]": 17,
+    "minecraft:repeater[facing=west,delay=2]": 4,
+    "minecraft:repeater[facing=west,delay=3]": 32,
+    "minecraft:repeater[facing=west,delay=4]": 18,
+    "minecraft:stone_button[face=wall,facing=west]": 1,
+    "minecraft:copper_bulb": 2,
+    "minecraft:lime_concrete": 640,
+    "minecraft:oxidized_cut_copper": 84,
+    "minecraft:yellow_concrete": 1032,
+    "minecraft:repeater[facing=east]": 1184,
+    "minecraft:repeater[facing=north]": 1984,
+    "minecraft:repeater[facing=south]": 112,
+    "minecraft:repeater[facing=west]": 304,
+    "minecraft:green_concrete": 328,
+    "minecraft:white_concrete": 1028,
+    "minecraft:red_concrete": 1028,
+    "minecraft:redstone_torch[lit=false]": 11550,
+    "minecraft:redstone_torch[lit=true]": 3559,
+    "minecraft:redstone_wire[north=side,south=side,east=side,west=side]": 58683,
+    "minecraft:repeater[facing=north,delay=1,powered=true,locked=false]": 2806,
+    "minecraft:repeater[facing=west,delay=1,powered=false,locked=false]": 1380,
+    "minecraft:redstone_wall_torch[facing=south,lit=true]": 11,
+    "minecraft:repeater[facing=north,delay=1,powered=false,locked=false]": 1373,
+    "minecraft:redstone_wall_torch[facing=east,lit=true]": 10,
+    "minecraft:redstone_wall_torch[facing=south,lit=false]": 32,
+    "minecraft:repeater[facing=south,delay=1,powered=false,locked=false]": 60,
+    "minecraft:repeater[facing=south,delay=1,powered=true,locked=false]": 1024,
+    "minecraft:repeater[facing=west,delay=1,powered=false,locked=true]": 2048,
+    "minecraft:repeater[facing=west,delay=1,powered=true,locked=false]": 512,
+    "minecraft:redstone_lamp[lit=false]": 25600,
+    "minecraft:repeater[facing=east,delay=1,powered=false,locked=false]": 120,
+    "minecraft:target": 10240,
+    "minecraft:glass": 25,
+    "minecraft:comparator[facing=south,mode=compare]": 1
+  },
+  "parts": [
+    {
+      "id": "P0001",
+      "startLine": 4,
+      "endLine": 19837,
+      "cells": 19834
+    },
+    {
+      "id": "P0002",
+      "startLine": 19838,
+      "endLine": 39743,
+      "cells": 19906
+    },
+    {
+      "id": "P0003",
+      "startLine": 39744,
+      "endLine": 59651,
+      "cells": 19908
+    },
+    {
+      "id": "P0004",
+      "startLine": 59652,
+      "endLine": 79261,
+      "cells": 19610
+    },
+    {
+      "id": "P0005",
+      "startLine": 79262,
+      "endLine": 99040,
+      "cells": 19779
+    },
+    {
+      "id": "P0006",
+      "startLine": 99041,
+      "endLine": 118884,
+      "cells": 19844
+    },
+    {
+      "id": "P0007",
+      "startLine": 118885,
+      "endLine": 138457,
+      "cells": 19573
+    },
+    {
+      "id": "P0008",
+      "startLine": 138458,
+      "endLine": 158345,
+      "cells": 19888
+    },
+    {
+      "id": "P0009",
+      "startLine": 158346,
+      "endLine": 168367,
+      "cells": 10022
+    },
+    {
+      "id": "P0010",
+      "startLine": 168368,
+      "endLine": 178377,
+      "cells": 10010
+    },
+    {
+      "id": "P0011",
+      "startLine": 178378,
+      "endLine": 198131,
+      "cells": 19754
+    },
+    {
+      "id": "P0012",
+      "startLine": 198132,
+      "endLine": 217805,
+      "cells": 19674
+    },
+    {
+      "id": "P0013",
+      "startLine": 217806,
+      "endLine": 237585,
+      "cells": 19780
+    },
+    {
+      "id": "P0014",
+      "startLine": 237586,
+      "endLine": 257253,
+      "cells": 19668
+    },
+    {
+      "id": "P0015",
+      "startLine": 257254,
+      "endLine": 277215,
+      "cells": 19962
+    },
+    {
+      "id": "P0016",
+      "startLine": 277216,
+      "endLine": 296969,
+      "cells": 19754
+    },
+    {
+      "id": "P0017",
+      "startLine": 296970,
+      "endLine": 316627,
+      "cells": 19658
+    },
+    {
+      "id": "P0018",
+      "startLine": 316628,
+      "endLine": 336531,
+      "cells": 19904
+    },
+    {
+      "id": "P0019",
+      "startLine": 336532,
+      "endLine": 356211,
+      "cells": 19680
+    },
+    {
+      "id": "P0020",
+      "startLine": 356212,
+      "endLine": 376021,
+      "cells": 19810
+    },
+    {
+      "id": "P0021",
+      "startLine": 376022,
+      "endLine": 395926,
+      "cells": 19905
+    },
+    {
+      "id": "P0022",
+      "startLine": 395927,
+      "endLine": 415738,
+      "cells": 19812
+    },
+    {
+      "id": "P0023",
+      "startLine": 415739,
+      "endLine": 435534,
+      "cells": 19796
+    },
+    {
+      "id": "P0024",
+      "startLine": 435535,
+      "endLine": 455298,
+      "cells": 19764
+    },
+    {
+      "id": "P0025",
+      "startLine": 455299,
+      "endLine": 475052,
+      "cells": 19754
+    },
+    {
+      "id": "P0026",
+      "startLine": 475053,
+      "endLine": 494644,
+      "cells": 19592
+    },
+    {
+      "id": "P0027",
+      "startLine": 494645,
+      "endLine": 514300,
+      "cells": 19656
+    },
+    {
+      "id": "P0028",
+      "startLine": 514301,
+      "endLine": 534208,
+      "cells": 19908
+    },
+    {
+      "id": "P0029",
+      "startLine": 534209,
+      "endLine": 554092,
+      "cells": 19884
+    },
+    {
+      "id": "P0030",
+      "startLine": 554093,
+      "endLine": 573766,
+      "cells": 19674
+    },
+    {
+      "id": "P0031",
+      "startLine": 573767,
+      "endLine": 593502,
+      "cells": 19736
+    },
+    {
+      "id": "P0032",
+      "startLine": 593503,
+      "endLine": 613310,
+      "cells": 19808
+    },
+    {
+      "id": "P0033",
+      "startLine": 613311,
+      "endLine": 633090,
+      "cells": 19780
+    },
+    {
+      "id": "P0034",
+      "startLine": 633091,
+      "endLine": 642988,
+      "cells": 9898
+    },
+    {
+      "id": "P0035",
+      "startLine": 642989,
+      "endLine": 653142,
+      "cells": 10154
+    },
+    {
+      "id": "P0036",
+      "startLine": 653143,
+      "endLine": 672968,
+      "cells": 19826
+    },
+    {
+      "id": "P0037",
+      "startLine": 672969,
+      "endLine": 692878,
+      "cells": 19910
+    },
+    {
+      "id": "P0038",
+      "startLine": 692879,
+      "endLine": 712508,
+      "cells": 19630
+    },
+    {
+      "id": "P0039",
+      "startLine": 712509,
+      "endLine": 732300,
+      "cells": 19792
+    },
+    {
+      "id": "P0040",
+      "startLine": 732301,
+      "endLine": 751980,
+      "cells": 19680
+    },
+    {
+      "id": "P0041",
+      "startLine": 751981,
+      "endLine": 771836,
+      "cells": 19856
+    },
+    {
+      "id": "P0042",
+      "startLine": 771837,
+      "endLine": 791656,
+      "cells": 19820
+    },
+    {
+      "id": "P0043",
+      "startLine": 791657,
+      "endLine": 801606,
+      "cells": 9950
+    },
+    {
+      "id": "P0044",
+      "startLine": 801607,
+      "endLine": 811694,
+      "cells": 10088
+    },
+    {
+      "id": "P0045",
+      "startLine": 811695,
+      "endLine": 831342,
+      "cells": 19648
+    },
+    {
+      "id": "P0046",
+      "startLine": 831343,
+      "endLine": 851126,
+      "cells": 19784
+    },
+    {
+      "id": "P0047",
+      "startLine": 851127,
+      "endLine": 871070,
+      "cells": 19944
+    },
+    {
+      "id": "P0048",
+      "startLine": 871071,
+      "endLine": 890826,
+      "cells": 19756
+    },
+    {
+      "id": "P0049",
+      "startLine": 890827,
+      "endLine": 910628,
+      "cells": 19802
+    },
+    {
+      "id": "P0050",
+      "startLine": 910629,
+      "endLine": 930302,
+      "cells": 19674
+    },
+    {
+      "id": "P0051",
+      "startLine": 930303,
+      "endLine": 950176,
+      "cells": 19874
+    },
+    {
+      "id": "P0052",
+      "startLine": 950177,
+      "endLine": 969896,
+      "cells": 19720
+    },
+    {
+      "id": "P0053",
+      "startLine": 969897,
+      "endLine": 989598,
+      "cells": 19702
+    },
+    {
+      "id": "P0054",
+      "startLine": 989599,
+      "endLine": 1009425,
+      "cells": 19827
+    },
+    {
+      "id": "P0055",
+      "startLine": 1009426,
+      "endLine": 1029315,
+      "cells": 19890
+    },
+    {
+      "id": "P0056",
+      "startLine": 1029316,
+      "endLine": 1048873,
+      "cells": 19558
+    },
+    {
+      "id": "P0057",
+      "startLine": 1048874,
+      "endLine": 1068567,
+      "cells": 19694
+    },
+    {
+      "id": "P0058",
+      "startLine": 1068568,
+      "endLine": 1088465,
+      "cells": 19898
+    },
+    {
+      "id": "P0059",
+      "startLine": 1088466,
+      "endLine": 1108223,
+      "cells": 19758
+    },
+    {
+      "id": "P0060",
+      "startLine": 1108224,
+      "endLine": 1128011,
+      "cells": 19788
+    },
+    {
+      "id": "P0061",
+      "startLine": 1128012,
+      "endLine": 1147755,
+      "cells": 19744
+    },
+    {
+      "id": "P0062",
+      "startLine": 1147756,
+      "endLine": 1167626,
+      "cells": 19871
+    },
+    {
+      "id": "P0063",
+      "startLine": 1167627,
+      "endLine": 1187531,
+      "cells": 19905
+    },
+    {
+      "id": "P0064",
+      "startLine": 1187532,
+      "endLine": 1207253,
+      "cells": 19722
+    },
+    {
+      "id": "P0065",
+      "startLine": 1207254,
+      "endLine": 1227137,
+      "cells": 19884
+    },
+    {
+      "id": "P0066",
+      "startLine": 1227138,
+      "endLine": 1237116,
+      "cells": 9979
+    },
+    {
+      "id": "P0067",
+      "startLine": 1237117,
+      "endLine": 1247197,
+      "cells": 10081
+    },
+    {
+      "id": "P0068",
+      "startLine": 1247198,
+      "endLine": 1266907,
+      "cells": 19710
+    },
+    {
+      "id": "P0069",
+      "startLine": 1266908,
+      "endLine": 1286902,
+      "cells": 19995
+    },
+    {
+      "id": "P0070",
+      "startLine": 1286903,
+      "endLine": 1306569,
+      "cells": 19667
+    },
+    {
+      "id": "P0071",
+      "startLine": 1306570,
+      "endLine": 1326232,
+      "cells": 19663
+    },
+    {
+      "id": "P0072",
+      "startLine": 1326233,
+      "endLine": 1345955,
+      "cells": 19723
+    },
+    {
+      "id": "P0073",
+      "startLine": 1345956,
+      "endLine": 1365665,
+      "cells": 19710
+    },
+    {
+      "id": "InputLock",
+      "startLine": 1365666,
+      "endLine": 1365814,
+      "cells": 149
+    }
+  ]
+}

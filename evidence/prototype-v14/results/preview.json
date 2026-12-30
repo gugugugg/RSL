@@ -1,0 +1,198 @@
+{
+  "base": {
+    "revision": "rev-0c45b293-091f-3c0d-aece-7ac19f144917",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "modelId": "logic-model-5704f4ae-3e05-33d5-a320-bbf79f115d95",
+    "match": 31,
+    "mismatch": 0,
+    "metrics": {
+      "trials": 1,
+      "edges": 10,
+      "checkpoints": 31,
+      "verify": 42571,
+      "simulationTicks": 0,
+      "candidates": 0,
+      "nativeTrials": 0,
+      "independentSamples": 0,
+      "sampledPeakHeapBytes": 103025840,
+      "elapsedMs": 495.1384
+    },
+    "semanticRevision": "rsl-1.0-draft.4",
+    "differences": [],
+    "last": 13
+  },
+  "noSeen": {
+    "revision": "rev-e769c401-7bba-3996-a892-0905d2f6a374",
+    "designId": "design-963a8a2a-3f29-3628-a1ae-35a85f96efe3",
+    "modelId": "logic-model-d83f153e-51b5-3d83-bdb9-acf80bbad55c",
+    "match": 21,
+    "mismatch": 10,
+    "metrics": {
+      "trials": 1,
+      "edges": 10,
+      "checkpoints": 31,
+      "verify": 42511,
+      "simulationTicks": 0,
+      "candidates": 0,
+      "nativeTrials": 0,
+      "independentSamples": 0,
+      "sampledPeakHeapBytes": 76785376,
+      "elapsedMs": 445.5405
+    },
+    "semanticRevision": "rsl-1.0-draft.4",
+    "differences": [
+      {
+        "edgeIndex": 2,
+        "requestedGt": 5600,
+        "object": "dut.cursor",
+        "expected": 1,
+        "ideal": 2
+      },
+      {
+        "edgeIndex": 3,
+        "requestedGt": 8000,
+        "object": "dut.cursor",
+        "expected": 1,
+        "ideal": 2
+      },
+      {
+        "edgeIndex": 4,
+        "requestedGt": 10400,
+        "object": "dut.cursor",
+        "expected": 1,
+        "ideal": 2
+      },
+      {
+        "edgeIndex": 5,
+        "requestedGt": 12800,
+        "object": "dut.cursor",
+        "expected": 2,
+        "ideal": 3
+      },
+      {
+        "edgeIndex": 6,
+        "requestedGt": 15200,
+        "object": "dut.cursor",
+        "expected": 2,
+        "ideal": 3
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 17600,
+        "object": "dut.cursor",
+        "expected": 3,
+        "ideal": 0
+      },
+      {
+        "edgeIndex": 7,
+        "requestedGt": 17600,
+        "object": "dut.result",
+        "expected": 2,
+        "ideal": 13
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 20000,
+        "object": "dut.cursor",
+        "expected": 3,
+        "ideal": 0
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 20000,
+        "object": "dut.result",
+        "expected": 2,
+        "ideal": 13
+      },
+      {
+        "edgeIndex": 9,
+        "requestedGt": 22400,
+        "object": "dut.cursor",
+        "expected": 0,
+        "ideal": 1
+      }
+    ],
+    "last": 13
+  },
+  "otherImage": {
+    "revision": "rev-db594da3-195b-3127-bfcd-6fd8270bd15b",
+    "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+    "modelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+    "match": 29,
+    "mismatch": 2,
+    "metrics": {
+      "trials": 1,
+      "edges": 10,
+      "checkpoints": 31,
+      "verify": 42541,
+      "simulationTicks": 0,
+      "candidates": 0,
+      "nativeTrials": 0,
+      "independentSamples": 0,
+      "sampledPeakHeapBytes": 261998280,
+      "elapsedMs": 430.0278
+    },
+    "semanticRevision": "rsl-1.0-draft.4",
+    "differences": [
+      {
+        "edgeIndex": 7,
+        "requestedGt": 17600,
+        "object": "dut.result",
+        "expected": 2,
+        "ideal": 28
+      },
+      {
+        "edgeIndex": 8,
+        "requestedGt": 20000,
+        "object": "dut.result",
+        "expected": 2,
+        "ideal": 28
+      }
+    ],
+    "last": 13
+  },
+  "newExpectation": {
+    "revision": "rev-b651c811-4719-3aa6-a5c0-6fef6fc846bf",
+    "designId": "design-7ab25d88-049f-3c96-80aa-588162447990",
+    "modelId": "logic-model-3c8bc27e-4404-39c6-8d4e-b3fd534757c3",
+    "match": 31,
+    "mismatch": 0,
+    "metrics": {
+      "trials": 1,
+      "edges": 10,
+      "checkpoints": 31,
+      "verify": 42541,
+      "simulationTicks": 0,
+      "candidates": 0,
+      "nativeTrials": 0,
+      "independentSamples": 0,
+      "sampledPeakHeapBytes": 190333408,
+      "elapsedMs": 441.3693
+    },
+    "semanticRevision": "rsl-1.0-draft.4",
+    "differences": [],
+    "last": 13
+  },
+  "physical": {
+    "status": "ERROR",
+    "cells": null,
+    "message": "src/WordStep.rsl:39:17: TIMING_UNSAT setup 允许 1200gt，实现需要 8362gt clockedCopperNand words[3][15] feedback=8360gt",
+    "candidateId": null
+  },
+  "pageControl": {
+    "status": "ERROR",
+    "code": "REFERENCE_MISMATCH",
+    "message": "REFERENCE_MISMATCH 请使用原工程、任务、提交序号和分页条件",
+    "stage": "request",
+    "responsibility": "evidence",
+    "basis": "REFERENCE_MISMATCH 请使用原工程、任务、提交序号和分页条件"
+  },
+  "unifiedFields": [
+    "revision",
+    "profileId",
+    "modelId",
+    "drives",
+    "edges",
+    "checkpoints"
+  ]
+}

@@ -30,13 +30,11 @@ final class TrialChecks {
     }
     private int populate(AssertionRead read,JsonArray samples,JsonArray probes) {
         int count=0;
+        var levels=new SampleLevels();
         for(var e:samples) {
             var row=e.getAsJsonObject();
             int gt=number(row,"gt");
-            var map=new LinkedHashMap<String,Integer>();
-            if(row.has("values")) for(var value:row.getAsJsonObject("values").entrySet())
-                if(!value.getValue().isJsonNull())map.put(value.getKey(),value.getValue().getAsInt());
-            read.sample(gt,text(row,"phase"),map);
+            read.sample(gt,text(row,"phase"),levels.read(row,true));
             if(gt>=0)count++;
         }
         for(var e:probes) {

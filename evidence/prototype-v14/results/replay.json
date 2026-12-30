@@ -1,0 +1,700 @@
+{
+  "slotBase": {
+    "status": "PASS",
+    "originalGt": 4224,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "layout": {
+      "implementation": "clockedCopperNand",
+      "estimatedRequiredGt": {
+        "setup": 368,
+        "minPeriod": 368,
+        "validAfter": 14,
+        "minLow": 5,
+        "hold": 16,
+        "minHigh": 5
+      },
+      "timingGt": {
+        "setup": 368,
+        "hold": 32,
+        "validAfter": 48,
+        "minPeriod": 480,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "planes": 1,
+      "inputDelayGt": 0,
+      "receivers": [
+        {
+          "name": "seen",
+          "feedbackGt": 248,
+          "readGt": 10,
+          "at": [
+            70,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "toggle",
+          "feedbackGt": 328,
+          "readGt": 12,
+          "at": [
+            84,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "last",
+          "feedbackGt": 366,
+          "readGt": 14,
+          "at": [
+            98,
+            1,
+            -2
+          ]
+        }
+      ],
+      "slowestFeedbackGt": 366
+    },
+    "comparisonReproduced": true
+  },
+  "slotBad": {
+    "status": "FAIL",
+    "originalGt": 4224,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "electrical": {
+      "publicEvents": 146,
+      "internalEvents": 159364,
+      "byKind": {
+        "dispatch": 6457,
+        "repeater": 5786,
+        "power": 146450,
+        "state": 671
+      },
+      "compressedBytes": 920512,
+      "setupGtOffset": -384,
+      "orderedWithinPublicEvents": true,
+      "nativeTimeMatches": true
+    },
+    "layout": {
+      "implementation": "clockedCopperNand",
+      "estimatedRequiredGt": {
+        "hold": 12,
+        "minHigh": 5,
+        "setup": 212,
+        "minPeriod": 212,
+        "validAfter": 26,
+        "minLow": 5
+      },
+      "timingGt": {
+        "setup": 368,
+        "hold": 32,
+        "validAfter": 48,
+        "minPeriod": 480,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "planes": 3,
+      "inputDelayGt": 16,
+      "receivers": [
+        {
+          "name": "seen",
+          "feedbackGt": 156,
+          "readGt": 26,
+          "at": [
+            84,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "toggle",
+          "feedbackGt": 210,
+          "readGt": 26,
+          "at": [
+            84,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "last",
+          "feedbackGt": 202,
+          "readGt": 26,
+          "at": [
+            84,
+            21,
+            -2
+          ]
+        }
+      ],
+      "slowestFeedbackGt": 210
+    },
+    "comparisonReproduced": true
+  },
+  "slotFixed": {
+    "status": "PASS",
+    "originalGt": 4224,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "electrical": {
+      "publicEvents": 224,
+      "internalEvents": 268730,
+      "byKind": {
+        "power": 250528,
+        "dispatch": 9101,
+        "repeater": 8458,
+        "state": 643
+      },
+      "compressedBytes": 1540590,
+      "setupGtOffset": -384,
+      "orderedWithinPublicEvents": true,
+      "nativeTimeMatches": true
+    },
+    "layout": {
+      "implementation": "clockedCopperNand",
+      "estimatedRequiredGt": {
+        "minHigh": 5,
+        "setup": 368,
+        "minPeriod": 368,
+        "validAfter": 14,
+        "minLow": 5,
+        "hold": 16
+      },
+      "timingGt": {
+        "setup": 368,
+        "hold": 32,
+        "validAfter": 48,
+        "minPeriod": 480,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "planes": 1,
+      "inputDelayGt": 0,
+      "receivers": [
+        {
+          "name": "seen",
+          "feedbackGt": 248,
+          "readGt": 10,
+          "at": [
+            70,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "toggle",
+          "feedbackGt": 328,
+          "readGt": 12,
+          "at": [
+            84,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "last",
+          "feedbackGt": 366,
+          "readGt": 14,
+          "at": [
+            98,
+            1,
+            -2
+          ]
+        }
+      ],
+      "slowestFeedbackGt": 366
+    },
+    "comparisonReproduced": true
+  },
+  "bankGood": {
+    "status": "PASS",
+    "originalGt": 5650,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "electrical": {
+      "publicEvents": 182,
+      "internalEvents": 1555051,
+      "byKind": {
+        "dispatch": 49683,
+        "repeater": 47389,
+        "power": 1455685,
+        "state": 2294
+      },
+      "compressedBytes": 8057052,
+      "setupGtOffset": -466,
+      "orderedWithinPublicEvents": true,
+      "nativeTimeMatches": true
+    },
+    "layout": {
+      "implementation": "clockedCopperNand",
+      "estimatedRequiredGt": {
+        "minHigh": 5,
+        "hold": 18,
+        "minLow": 5,
+        "validAfter": 36,
+        "minPeriod": 466,
+        "setup": 466
+      },
+      "timingGt": {
+        "setup": 466,
+        "hold": 48,
+        "validAfter": 56,
+        "minPeriod": 576,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "planes": 4,
+      "inputDelayGt": 20,
+      "receivers": [
+        {
+          "name": "rows[0][0]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][0]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][0]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "sample[0]",
+          "feedbackGt": 462,
+          "readGt": 36,
+          "at": [
+            182,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][1]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][1]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][1]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "sample[1]",
+          "feedbackGt": 464,
+          "readGt": 36,
+          "at": [
+            182,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][2]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][2]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][2]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "sample[2]",
+          "feedbackGt": 462,
+          "readGt": 36,
+          "at": [
+            182,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][3]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][3]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][3]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "sample[3]",
+          "feedbackGt": 464,
+          "readGt": 36,
+          "at": [
+            182,
+            31,
+            -2
+          ]
+        }
+      ],
+      "slowestFeedbackGt": 464
+    },
+    "comparisonReproduced": true
+  },
+  "bankLate": {
+    "status": "ERROR",
+    "originalGt": 5650,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "electrical": {
+      "publicEvents": 182,
+      "internalEvents": 1555051,
+      "byKind": {
+        "dispatch": 49683,
+        "repeater": 47389,
+        "power": 1455685,
+        "state": 2294
+      },
+      "compressedBytes": 8066716,
+      "setupGtOffset": -466,
+      "orderedWithinPublicEvents": true,
+      "nativeTimeMatches": true
+    },
+    "layout": {
+      "implementation": "clockedCopperNand",
+      "estimatedRequiredGt": {
+        "minLow": 5,
+        "hold": 18,
+        "minHigh": 5,
+        "setup": 466,
+        "minPeriod": 466,
+        "validAfter": 36
+      },
+      "timingGt": {
+        "setup": 466,
+        "hold": 48,
+        "validAfter": 56,
+        "minPeriod": 576,
+        "minHigh": 12,
+        "minLow": 12
+      },
+      "planes": 4,
+      "inputDelayGt": 20,
+      "receivers": [
+        {
+          "name": "rows[0][0]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][0]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][0]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "sample[0]",
+          "feedbackGt": 462,
+          "readGt": 36,
+          "at": [
+            182,
+            1,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][1]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][1]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][1]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "sample[1]",
+          "feedbackGt": 464,
+          "readGt": 36,
+          "at": [
+            182,
+            11,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][2]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][2]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][2]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "sample[2]",
+          "feedbackGt": 462,
+          "readGt": 36,
+          "at": [
+            182,
+            21,
+            -2
+          ]
+        },
+        {
+          "name": "rows[0][3]",
+          "feedbackGt": 318,
+          "readGt": 30,
+          "at": [
+            140,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "rows[1][3]",
+          "feedbackGt": 374,
+          "readGt": 32,
+          "at": [
+            154,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "rows[2][3]",
+          "feedbackGt": 438,
+          "readGt": 34,
+          "at": [
+            168,
+            31,
+            -2
+          ]
+        },
+        {
+          "name": "sample[3]",
+          "feedbackGt": 464,
+          "readGt": 36,
+          "at": [
+            182,
+            31,
+            -2
+          ]
+        }
+      ],
+      "slowestFeedbackGt": 464
+    },
+    "comparisonReproduced": true
+  },
+  "edgeFull": {
+    "status": "PASS",
+    "originalGt": 1042,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "receiverReproduced": true
+  },
+  "edgeLate": {
+    "status": "FAIL",
+    "originalGt": 1041,
+    "replayEqual": [
+      "runId",
+      "specId",
+      "profileId",
+      "candidateId",
+      "status",
+      "checks",
+      "diagnostics",
+      "obligations"
+    ],
+    "identicalArchivedObservations": true,
+    "receiverReproduced": true
+  }
+}

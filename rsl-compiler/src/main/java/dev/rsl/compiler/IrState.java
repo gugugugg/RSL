@@ -42,7 +42,7 @@ final class IrState {
     private static final Map<TargetProfile,String> catalogs=Collections.synchronizedMap(new WeakHashMap<>());
 
     static String profile(TargetProfile profile) {
-        return catalogs.computeIfAbsent(profile,p->pack(p.snapshot().get("catalog")));
+        return catalogs.computeIfAbsent(profile,p->pack(p.catalogSnapshot()));
     }
 
     static TargetProfile.Catalog catalog(JsonObject archive) {
@@ -58,7 +58,7 @@ final class IrState {
         return profile;
     }
 
-    private static String pack(Object value) {
+    static String pack(Object value) {
         try {
             var buffer=new ByteArrayOutputStream();
             try(var writer=new OutputStreamWriter(new GZIPOutputStream(buffer),StandardCharsets.UTF_8)) {
@@ -115,7 +115,11 @@ final class IrState {
                  ImplSelector.Site site,Crossbar crossbar,Assembly assembly) {}
 
     static JsonObject capture(Expansion e,Frame root) {
-        return CODEC.toJsonTree(capture(e,root,new IrValues(e))).getAsJsonObject();
+        return capture(e,root,false);
+    }
+
+    static JsonObject capture(Expansion e,Frame root,boolean streamWrites) {
+        return CODEC.toJsonTree(capture(e,root,new IrValues(e),streamWrites)).getAsJsonObject();
     }
 
     private static List<Integer> indices(Frame f,List<JsonObject> objects) {
@@ -123,13 +127,13 @@ final class IrState {
         for(int i=0;i<objects.size();i++)if(f.inheritedObjects.contains(objects.get(i)))positions.add(i);
         return positions;
     }
-    private static Local capture(Expansion e,Frame f,IrValues values) {
+    private static Local capture(Expansion e,Frame f,IrValues values,boolean streamWrites) {
         var children=new LinkedHashMap<String,Child>();
-        f.pieces.forEach((name,p)->children.put(name,new Child(p.transform(),p.part(),p.placement(),p.mapping(),capture(e,p.frame(),values))));
+        f.pieces.forEach((name,p)->children.put(name,new Child(p.transform(),p.part(),p.placement(),p.mapping(),capture(e,p.frame(),values,false))));
         return new Local(e.definitions.canonicalName(f.decl),f.path,f.part,
                 values.freeze(f.vars,f.selecting || f.logic),f.circuitArgs==null?null:values.freeze(f.circuitArgs,true),
                 f.argSources,children,f.arrangements,f.orientations,f.inheritedCells,indices(f,f.entities),indices(f,f.blockEntities),
-                List.copyOf(f.cells.values()),f.entities,f.blockEntities,f.ports,f.contactSites,f.internal,f.expose,f.exportedAreas,
+                streamWrites?List.of():List.copyOf(f.cells.values()),f.entities,f.blockEntities,f.ports,f.contactSites,f.internal,f.expose,f.exportedAreas,
                 f.named,f.occupied,f.structural,f.running,f.connect,f.edges,f.goals,f.rankings,f.latencies,f.probes,f.portDetails,
                 f.size,f.origin,f.anchor,f.explicitOrigin,f.up,f.forward,f.writePolicy,f.layout,f.unresolved,f.logic,f.selecting,
                 e.definitions.canonicalName(f.implementation),e.definitions.canonicalName(f.implementationScope),

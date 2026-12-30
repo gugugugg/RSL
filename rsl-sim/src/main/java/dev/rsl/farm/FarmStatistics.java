@@ -129,7 +129,7 @@ public final class FarmStatistics {
                 if(plan.has("targets") && (!plan.get("targets").isJsonArray() || rows(plan,"targets").isEmpty()))
                     throw new Invalid("FARM_TARGETS 收集目标不能为空");
                 if(plan.has("semanticRevision") && !Semantics.isV3(Semantics.revision(plan)))
-                    throw new Invalid("正式统计计划和原生试次须同属 draft.3");
+                    throw new Invalid("正式统计计划和原生试次须使用相同的 draft.3 或 draft.4 修订");
                 if(plan.has("deadlineGt") && plan.get("deadlineGt").getAsBigDecimal().intValueExact()<0)
                     throw new Invalid("掉落送达期限不能为负数");
                 if(plan.has("threshold")) {
@@ -291,6 +291,7 @@ public final class FarmStatistics {
             return new Interval(lo,hi);
         }
         JsonObject run(JsonArray samples,Map<String,Archive> archives,Map<String,String> rejected) {
+            String revision=Semantics.revision(plan);
             var byId=new HashMap<String,JsonObject>();
             var duplicates=new HashSet<String>();
             var runs=new HashMap<String,String>();
@@ -305,7 +306,15 @@ public final class FarmStatistics {
                 String ref=text(point,"report","");
                 JsonObject row;
                 if(rejected.containsKey(ref))row=obj("id",point.get("id"),"report",ref,"missing",rejected.get(ref));
-                else if(archives.containsKey(ref))row=FarmSample.resolve(point,plan,archives.get(ref));
+                else if(archives.containsKey(ref)) {
+                    var archive=archives.get(ref);
+                    if(roster.containsKey(text(point,"id",""))) {
+                        String recorded=Semantics.revision(archive.scenario().dependencies());
+                        if(revision==null)revision=recorded;
+                        else if(!revision.equals(recorded))throw new Invalid("MIXED_SEMANTIC_REVISION 统计计划和试次的语义修订不一致");
+                    }
+                    row=FarmSample.resolve(point,plan,archive);
+                }
                 else if(formal)row=obj("id",point.get("id"),"missing",ref.isEmpty()?"SELF_REPORTED_SAMPLE":"UNVERIFIED_REPORT");
                 else {
                     row=FarmSample.resolve(point,plan).deepCopy();

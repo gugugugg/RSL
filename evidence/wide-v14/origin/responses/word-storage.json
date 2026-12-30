@@ -1,0 +1,714 @@
+{
+  "request": {
+    "project": "work\\t02\\project",
+    "candidate_id": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "view": "logic",
+    "part_id": "main",
+    "pos": {
+      "x": 12,
+      "y": 34,
+      "z": -2
+    },
+    "limit": 8
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "KNOWN",
+    "pageRef": "page-59516b89-0754-3d93-9ef3-06ba8110c5bd",
+    "machinePos": {
+      "x": 12,
+      "y": 34,
+      "z": -2
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 12,
+        "y": 34,
+        "z": -2
+      },
+      "block": "minecraft:waxed_copper_bulb",
+      "state": {
+        "powered": "false",
+        "lit": "false"
+      },
+      "owner": "WordStep",
+      "sources": {
+        "powered": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        },
+        "block": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        },
+        "lit": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "powered": {
+        "file": "src/WordStep.rsl",
+        "line": 15,
+        "column": 9,
+        "start": 426,
+        "end": 447,
+        "path": "WordStep.pc[0]",
+        "reason": "logic.register",
+        "chain": [
+          "WordStep.pc[0]",
+          "register"
+        ]
+      },
+      "block": {
+        "file": "src/WordStep.rsl",
+        "line": 15,
+        "column": 9,
+        "start": 426,
+        "end": 447,
+        "path": "WordStep.pc[0]",
+        "reason": "logic.register",
+        "chain": [
+          "WordStep.pc[0]",
+          "register"
+        ]
+      },
+      "lit": {
+        "file": "src/WordStep.rsl",
+        "line": 15,
+        "column": 9,
+        "start": 426,
+        "end": 447,
+        "path": "WordStep.pc[0]",
+        "reason": "logic.register",
+        "chain": [
+          "WordStep.pc[0]",
+          "register"
+        ]
+      }
+    },
+    "source": {
+      "file": "src/WordStep.rsl",
+      "line": 15,
+      "column": 9,
+      "start": 426,
+      "end": 447,
+      "path": "WordStep.pc[0]",
+      "reason": "logic.register",
+      "chain": [
+        "WordStep.pc[0]",
+        "register"
+      ]
+    },
+    "total": 116,
+    "offset": 0,
+    "limit": 8,
+    "returned": 8,
+    "next": 8,
+    "items": [
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "pc",
+        "symbolRef": "symbol-d14213df-93b4-3ea5-b4d8-3fb829a38620",
+        "kind": "state",
+        "type": "Bits<2>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 426,
+          "end": 447,
+          "line": 15,
+          "column": 9,
+          "endLine": 15,
+          "endColumn": 30
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 24,
+        "nextNode": 573,
+        "inhibitNode": 580,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1227,
+          "end": 1272,
+          "line": 36,
+          "column": 13,
+          "endLine": 36,
+          "endColumn": 58
+        },
+        "role": "read",
+        "physical": "storage",
+        "direct": true,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "cursor",
+        "symbolRef": "symbol-4715c4c0-5c6a-3b4f-b962-4cffad648cc1",
+        "kind": "output",
+        "type": "Signal<Bits<2>>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 371,
+          "end": 401,
+          "line": 12,
+          "column": 5,
+          "endLine": 12,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 24,
+        "role": "read",
+        "physical": "storage",
+        "direct": true,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "pc",
+        "symbolRef": "symbol-d14213df-93b4-3ea5-b4d8-3fb829a38620",
+        "kind": "state",
+        "type": "Bits<2>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 426,
+          "end": 447,
+          "line": 15,
+          "column": 9,
+          "endLine": 15,
+          "endColumn": 30
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 1,
+        "node": 25,
+        "nextNode": 575,
+        "inhibitNode": 585,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1227,
+          "end": 1272,
+          "line": 36,
+          "column": 13,
+          "endLine": 36,
+          "endColumn": 58
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "type": "Bits<16>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 457,
+          "end": 483,
+          "line": 16,
+          "column": 9,
+          "endLine": 16,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 0,
+        "node": 26,
+        "nextNode": 635,
+        "inhibitNode": 670,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1286,
+          "end": 1326,
+          "line": 37,
+          "column": 13,
+          "endLine": 37,
+          "endColumn": 53
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "type": "Bits<16>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 457,
+          "end": 483,
+          "line": 16,
+          "column": 9,
+          "endLine": 16,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 1,
+        "node": 27,
+        "nextNode": 637,
+        "inhibitNode": 675,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1286,
+          "end": 1326,
+          "line": 37,
+          "column": 13,
+          "endLine": 37,
+          "endColumn": 53
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "type": "Bits<16>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 457,
+          "end": 483,
+          "line": 16,
+          "column": 9,
+          "endLine": 16,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 2,
+        "node": 28,
+        "nextNode": 639,
+        "inhibitNode": 680,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1286,
+          "end": 1326,
+          "line": 37,
+          "column": 13,
+          "endLine": 37,
+          "endColumn": 53
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "type": "Bits<16>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 457,
+          "end": 483,
+          "line": 16,
+          "column": 9,
+          "endLine": 16,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 3,
+        "node": 29,
+        "nextNode": 641,
+        "inhibitNode": 685,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1286,
+          "end": 1326,
+          "line": 37,
+          "column": 13,
+          "endLine": 37,
+          "endColumn": 53
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "acc",
+        "symbolRef": "symbol-58902944-b1a3-3338-b13b-ec3a87670ea3",
+        "kind": "state",
+        "type": "Bits<16>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 457,
+          "end": 483,
+          "line": 16,
+          "column": 9,
+          "endLine": 16,
+          "endColumn": 35
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "bit": 4,
+        "node": 30,
+        "nextNode": 643,
+        "inhibitNode": 690,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1286,
+          "end": 1326,
+          "line": 37,
+          "column": 13,
+          "endLine": 37,
+          "endColumn": 53
+        },
+        "role": "write",
+        "physical": "storage",
+        "direct": false,
+        "network": "WordStep.pc[0]",
+        "stage": "register",
+        "physicalNode": 24,
+        "block": "minecraft:waxed_copper_bulb",
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 15,
+          "column": 9,
+          "start": 426,
+          "end": 447,
+          "path": "WordStep.pc[0]",
+          "reason": "logic.register",
+          "chain": [
+            "WordStep.pc[0]",
+            "register"
+          ]
+        }
+      }
+    ],
+    "relationCounts": {
+      "storage": 116
+    },
+    "directRelations": 2,
+    "firstByPhysical": {
+      "storage": {
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "block": "minecraft:waxed_copper_bulb",
+        "network": "WordStep.pc[0]",
+        "physical": "storage",
+        "role": "read",
+        "stage": "register",
+        "direct": true,
+        "physicalNode": 24
+      }
+    },
+    "firstByRole": {
+      "read": {
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "block": "minecraft:waxed_copper_bulb",
+        "network": "WordStep.pc[0]",
+        "physical": "storage",
+        "role": "read",
+        "stage": "register",
+        "direct": true,
+        "physicalNode": 24
+      },
+      "write": {
+        "machinePos": {
+          "x": 12,
+          "y": 34,
+          "z": -2
+        },
+        "block": "minecraft:waxed_copper_bulb",
+        "network": "WordStep.pc[0]",
+        "physical": "storage",
+        "role": "write",
+        "stage": "register",
+        "direct": false,
+        "physicalNode": 24
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import dev.rsl.lang.Lexer.Token;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,11 +18,29 @@ public final class Parser {
     private static final Set<String> RESERVED = Set.of("true", "false", "let", "var", "const", "if",
             "else", "for", "return", "match", "fn", "type", "record", "enum", "module", "import", "pub");
     private static final Pattern NUMBER = Pattern.compile("([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)(.*)");
-    private final List<Token> tokens = new ArrayList<>();
+    private final Tokens tokens;
+    private final String source;
+    private final boolean compact;
     private int cursor, angleDepth;
 
     public static Program parse(String file, String source) {
         return new Parser(file, source).program();
+    }
+
+    /** Internal build representation. Sources checks module and local shadowing before using batches. */
+    public static Program parseForBuild(String file, String source) {
+        var parser=new Parser(file,source,null,true);
+        try { return parser.program(); }
+        catch (SyntaxError e) {
+            // The public parser lexes to EOF first. Preserve the same diagnostic priority on invalid source.
+            parser.tokens.finishLexing();
+            throw e;
+        }
+    }
+
+    static List<Assign> cellAssignments(String text, Span span) {
+        var parser = new Parser(span.file(),text,span,false);
+        return parser.statements(false).stream().map(Assign.class::cast).toList();
     }
 
     public static List<Stmt> parseStatements(String file, String source) {
@@ -37,26 +56,62 @@ public final class Parser {
     }
 
     private Parser(String file, String source) {
-        int depth = 0;
-        for (Token t : Lexer.lex(file, source)) {
-            if (t.kind() == Kind.SPACE) continue;
+        this(file,source,null,false);
+    }
+
+    private Parser(String file,String source,Span origin,boolean compact) {
+        this.source=source;
+        this.compact=compact;
+        tokens = new Tokens(Lexer.tokens(file,source,origin));
+        if (!compact) while (tokens.input.hasNext()) tokens.read();
+    }
+
+    /** Parser lookahead uses absolute token positions. Drop consumed prefixes only between statements. */
+    private static final class Tokens {
+        final Iterator<Token> input;
+        private final ArrayList<Token> window=new ArrayList<>();
+        private int base,depth;
+        private SyntaxError lexicalError;
+        Tokens(Iterator<Token> input) { this.input=input; }
+        Token get(int index) {
+            while (index>=base+window.size()) read();
+            return window.get(index-base);
+        }
+        void discardBefore(int index) {
+            if(index-base<4096)return;
+            // last() can walk back over physical newlines.
+            while(index>base && get(index).kind()==Kind.NEWLINE)index--;
+            window.subList(0,index-base).clear();
+            base=index;
+        }
+        void finishLexing() {
+            if(lexicalError!=null)throw lexicalError;
+            while(input.hasNext())input.next();
+        }
+        void read() {
+            // Speculative syntax lookahead may catch SyntaxError and retry at an earlier token.
+            if(lexicalError!=null)throw lexicalError;
+            Token t;
+            try { t=input.next(); }
+            catch (SyntaxError e) { lexicalError=e; throw e; }
+            if (t.kind() == Kind.SPACE) return;
             Span s = t.span();
             if (t.kind() == Kind.COMMENT) {
-                if (s.line() == s.endLine()) continue;
+                if (s.line() == s.endLine()) return;
                 t = new Token(Kind.NEWLINE, "\n", s);
             }
-            if (t.kind() == Kind.NEWLINE && depth > 0) continue;
+            if (t.kind() == Kind.NEWLINE && depth > 0) return;
             if (t.text().equals("(") || t.text().equals("[")) depth++;
             if (t.text().equals(")") || t.text().equals("]")) depth--;
             // Keep each potential type closer addressable. Expressions rejoin adjacent shift/comparison
             // tokens, so trying a generic call never mutates the stream on a failed lookahead.
             if (t.text().equals(">>") || t.text().equals(">=")) {
-                tokens.add(new Token(Kind.SYMBOL, ">", new Span(file, s.start(), s.start()+1,
+                window.add(new Token(Kind.SYMBOL, ">", new Span(s.file(), s.start(), s.start()+1,
                         s.line(), s.column(), s.line(), s.column()+1)));
-                t = new Token(Kind.SYMBOL, t.text().substring(1), new Span(file, s.start()+1, s.end(),
+                t = new Token(Kind.SYMBOL, t.text().substring(1), new Span(s.file(), s.start()+1, s.end(),
                         s.line(), s.column()+1, s.endLine(), s.endColumn()));
             }
-            tokens.add(t);
+            window.add(t);
         }
     }
 
@@ -189,7 +244,7 @@ public final class Parser {
                 need("for");
                 result = path();
                 // Earlier projects define a physical implementation inline; a registration has no body.
-                if (follows("{")) body = body();
+                if (follows("{")) body = body(compact);
                 else kind = "implementation";
             }
             default -> {
@@ -204,7 +259,7 @@ public final class Parser {
                     lines();
                     if (accept("in")) environment = postfix();
                     body = testBlock();
-                } else body = body();
+                } else body = body(compact && Set.of("machine","structure","redstone","component").contains(kind));
             }
         }
         return new Decl(kind, name, exported, generics, params, result, target, environment, body, since(start));
@@ -357,8 +412,12 @@ public final class Parser {
     }
 
     private List<Stmt> body() {
+        return body(false);
+    }
+
+    private List<Stmt> body(boolean cells) {
         need("{");
-        List<Stmt> result = statements(true);
+        List<Stmt> result = statements(true,false,cells);
         need("}");
         return result;
     }
@@ -368,7 +427,12 @@ public final class Parser {
     }
 
     private List<Stmt> statements(boolean braced,boolean blockProperties) {
+        return statements(braced,blockProperties,false);
+    }
+
+    private List<Stmt> statements(boolean braced,boolean blockProperties,boolean cells) {
         List<Stmt> result = new ArrayList<>();
+        CellRuns runs = cells ? new CellRuns(source,result) : null;
         lines();
         while (!eof() && !(braced && at("}"))) {
             Stmt stmt;
@@ -377,12 +441,15 @@ public final class Parser {
                 need("=");
                 stmt=new Assign(new Name(key.text(),key.span()),expr(),since(key));
             } else stmt = statement(!braced);
-            result.add(stmt);
+            if (runs==null) result.add(stmt);
+            else runs.add(stmt);
             if (stmt instanceof If || stmt instanceof For || stmt instanceof Cases || stmt instanceof Part ||
                     stmt instanceof Place p && p.mode().equals("parts") ||
                     stmt instanceof Block b && !Set.of("player", "readonly", "policy", "weighted", "pareto").contains(b.kind())) lines();
             else endStatement();
+            if (compact) tokens.discardBefore(cursor-1);
         }
+        if (runs!=null) runs.finish();
         return List.copyOf(result);
     }
 

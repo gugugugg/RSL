@@ -1,0 +1,257 @@
+{
+  "workload": "program",
+  "armsRecorded": 16,
+  "interrupted": [],
+  "groups": [
+    {
+      "temperature": "cold",
+      "valid": {
+        "noise": 2,
+        "comparison": 2
+      },
+      "pairs": [
+        {
+          "pair": "cold-1",
+          "kind": "noise",
+          "delta": {
+            "readyMs": 205.9976999999999,
+            "totalMs": 205.99749999999972,
+            "compileMs": 233.95859999999993,
+            "sessionMs": 214.93039999999974
+          }
+        },
+        {
+          "pair": "cold-2",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": -434.4769000000001,
+            "totalMs": -434.4771999999998,
+            "compileMs": -426.5695000000003,
+            "sessionMs": -431.8081999999997
+          }
+        },
+        {
+          "pair": "cold-3",
+          "kind": "noise",
+          "delta": {
+            "readyMs": -429.9076,
+            "totalMs": -429.9076,
+            "compileMs": -376.55849999999987,
+            "sessionMs": -428.4899999999998
+          }
+        },
+        {
+          "pair": "cold-4",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": -407.0444,
+            "totalMs": -407.0446000000002,
+            "compileMs": -383.4369999999999,
+            "sessionMs": -404.8846000000001
+          }
+        }
+      ],
+      "invalid": [],
+      "slowest": {
+        "readyMs": {
+          "value": 2446.9418,
+          "id": "cold-3-1"
+        },
+        "totalMs": {
+          "value": 2446.9431,
+          "id": "cold-3-1"
+        },
+        "compileMs": {
+          "value": 2230.314,
+          "id": "cold-3-1"
+        },
+        "sessionMs": {
+          "value": 2583.8242999999998,
+          "id": "cold-3-1"
+        },
+        "processTreePeakRss": {
+          "value": 455467008,
+          "id": "cold-4-2"
+        },
+        "combinedPeakRss": {
+          "value": 496087040,
+          "id": "cold-4-2"
+        },
+        "requestBytes": {
+          "value": 1004,
+          "id": "cold-4-1"
+        },
+        "responseBytes": {
+          "value": 3024905,
+          "id": "cold-4-1"
+        },
+        "retainedBytes": {
+          "value": 13303737,
+          "id": "cold-4-1"
+        }
+      },
+      "decision": "D_LE_B",
+      "readyMs": {
+        "B": 429.9076,
+        "D": -420.76065000000006
+      },
+      "totalMs": {
+        "B": 429.9076,
+        "D": -420.7609
+      },
+      "compileMs": {
+        "B": 376.55849999999987,
+        "D": -405.0032500000001
+      },
+      "sessionMs": {
+        "B": 428.4899999999998,
+        "D": -418.3463999999999
+      }
+    },
+    {
+      "temperature": "warm",
+      "valid": {
+        "noise": 2,
+        "comparison": 2
+      },
+      "pairs": [
+        {
+          "pair": "warm-1",
+          "kind": "noise",
+          "delta": {
+            "readyMs": -83.87510000000009,
+            "totalMs": -83.87490000000003,
+            "compileMs": -81.90949999999998,
+            "sessionMs": -277.9085
+          }
+        },
+        {
+          "pair": "warm-2",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": -325.22749999999996,
+            "totalMs": -325.2279,
+            "compileMs": -323.92600000000004,
+            "sessionMs": -501.25350000000026
+          }
+        },
+        {
+          "pair": "warm-3",
+          "kind": "noise",
+          "delta": {
+            "readyMs": 73.19789999999989,
+            "totalMs": 73.19849999999997,
+            "compileMs": 37.6699000000001,
+            "sessionMs": -351.0015000000003
+          }
+        },
+        {
+          "pair": "warm-4",
+          "kind": "comparison",
+          "delta": {
+            "readyMs": -74.54899999999998,
+            "totalMs": -74.54970000000003,
+            "compileMs": -65.44709999999998,
+            "sessionMs": -121.56249999999955
+          }
+        }
+      ],
+      "invalid": [],
+      "slowest": {
+        "readyMs": {
+          "value": 953.0244,
+          "id": "warm-2-1"
+        },
+        "totalMs": {
+          "value": 953.0254,
+          "id": "warm-2-1"
+        },
+        "compileMs": {
+          "value": 825.7499,
+          "id": "warm-2-1"
+        },
+        "sessionMs": {
+          "value": 3734.2753000000002,
+          "id": "warm-3-2"
+        },
+        "processTreePeakRss": {
+          "value": 460509184,
+          "id": "warm-3-2"
+        },
+        "combinedPeakRss": {
+          "value": 500039680,
+          "id": "warm-3-2"
+        },
+        "requestBytes": {
+          "value": 1004,
+          "id": "warm-4-2"
+        },
+        "responseBytes": {
+          "value": 3024905,
+          "id": "warm-4-2"
+        },
+        "retainedBytes": {
+          "value": 22040555,
+          "id": "warm-2-1"
+        }
+      },
+      "decision": "D_LE_B",
+      "readyMs": {
+        "B": 83.87510000000009,
+        "D": -199.88824999999997
+      },
+      "totalMs": {
+        "B": 83.87490000000003,
+        "D": -199.8888
+      },
+      "compileMs": {
+        "B": 81.90949999999998,
+        "D": -194.68655
+      },
+      "sessionMs": {
+        "B": 351.0015000000003,
+        "D": -311.4079999999999
+      }
+    }
+  ],
+  "sampledVolumeFreeDropBytes": 293801984,
+  "retainedBytes": 296971684,
+  "disturbances": {},
+  "parent": {
+    "state": "OK",
+    "candidateId": "candidate-71241661-5548-4abe-b90b-11b56af5197c",
+    "compileMs": 1564.0101,
+    "readyMs": 1707.2481,
+    "sessionMs": 1832.6413,
+    "processTreePeakRss": 396087296,
+    "retainedBytes": 11756672,
+    "budget": {
+      "limits": {
+        "work": 50000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "used": 6586,
+      "counts": {
+        "ITERATION": 1,
+        "WIDEN": 5,
+        "VERIFY": 1208,
+        "PHYSICAL": 1092,
+        "PLACEMENT": 8,
+        "PREPARATION": 863,
+        "CANDIDATE": 1,
+        "REGION": 2866,
+        "EXPANSION": 544
+      },
+      "action": "publish candidate bench.program.Twin",
+      "cancelled": false,
+      "allocated": 0,
+      "remaining": 49993414,
+      "reservations": {},
+      "meteringVersion": "rsl-work-1.2.1"
+    }
+  }
+}

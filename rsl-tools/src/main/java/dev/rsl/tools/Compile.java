@@ -34,8 +34,23 @@ public final class Compile {
             throw new IllegalArgumentException("PROFILE_MISMATCH "+Arguments.require(options,"profileId")+" / "+profileId);
     }
 
+    // The compiler reads the same registry during inspection, preview and build.
+    // Compare the actual file bytes, including for same-size edits within one clock tick.
+    private record ProfileData(byte[] content,TargetProfile profile) {}
+    private static volatile java.lang.ref.SoftReference<ProfileData> recentProfile=new java.lang.ref.SoftReference<>(null);
+
     static TargetProfile targetProfile(Project project) throws IOException {
-        var profile=TargetProfile.read(project.profilePath());
+        var file=project.profilePath();
+        var bytes=Files.readAllBytes(file);
+        var known=recentProfile.get();
+        TargetProfile profile;
+        if(known!=null && Arrays.equals(bytes,known.content()))profile=known.profile();
+        else {
+            try(var input=new java.io.InputStreamReader(new java.io.ByteArrayInputStream(bytes),StandardCharsets.UTF_8.newDecoder())) {
+                profile=TargetProfile.parse(file,input);
+            }
+            recentProfile=new java.lang.ref.SoftReference<>(new ProfileData(bytes,profile));
+        }
         if (!profile.minecraft().equals(project.minecraft()))
             throw new IllegalArgumentException("TARGET_MINECRAFT "+project.minecraft()+" / "+profile.minecraft());
         String loader=project.loader();
@@ -71,16 +86,22 @@ public final class Compile {
                          Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                          Map<String,Blueprint.Source> testOrigins,JsonObject options,PatchPlan patch) throws IOException {
         try (var scope=Semantics.bind(project.semanticRevision())) {
-            return compile(project,entry,test,parameters,out,edits,old,frozen,budget,origins,testParameters,testOrigins,options,patch);
+            if(Semantics.isV4())budget.sampleProgress();
+            budget.spend(WorkBudget.Kind.PREPARATION,"read project and profile");
+            if(old==null && options.has("incrementalFrom"))old=Arguments.path(options,"incrementalFrom");
+            if(old!=null)CandidatePublication.published(old);
+            Path former=old==null?null:Arguments.sidecars(old).resolve("ir/layout.json");
+            try(var input=new IncrementalLayout.Pending(old,former)) {
+                return compile(project,entry,test,parameters,out,edits,input,frozen,budget,origins,testParameters,testOrigins,options,patch);
+            }
         }
     }
 
     private static Product compile(Project project,String entry,String test,Map<String,Object> parameters,Path out,
-                         Map<String,String> edits,Path old,Path frozen,WorkBudget budget,
+                         Map<String,String> edits,IncrementalLayout.Pending input,Path frozen,WorkBudget budget,
                          Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                          Map<String,Blueprint.Source> testOrigins,JsonObject options,PatchPlan patch) throws IOException {
         long charged=budget.count(WorkBudget.Kind.CANDIDATE);
-        budget.spend(WorkBudget.Kind.PREPARATION,"read project and profile");
         var profile=targetProfile(project);
         var selected=patch!=null?patch.group():frozen==null?null:Acceptance.frozen(obj("spec",frozen.toAbsolutePath().toString()),project.root(),null);
         Scenario scenario=selected==null?null:selected.plan(patch==null?0:patch.pivot());
@@ -94,14 +115,9 @@ public final class Compile {
         var compiler=new RslCompiler(units,profile,project.lock(),project.writePolicy(),project.editableParameters());
         String target=entry==null||entry.isBlank()?(scenario==null?project.entry():scenario.target()):entry;
         RslCompiler.Output compiled;
-        if(old==null && options.has("incrementalFrom"))old=Arguments.path(options,"incrementalFrom");
-        if (old!=null && !project.semanticRevision().equals(BlueprintIO.readManifest(old).semanticRevision()))
-            throw new IllegalArgumentException("SEMANTIC_REVISION 增量候选与工程的语义修订不一致，请另建候选");
-        Path former=old==null?null:Arguments.sidecars(old).resolve("ir/layout.json");
         Layout.Site site=site(options);
         try(var frontier=new LayoutFrontier(patch==null);
-            var reuse=new IncrementalLayout(old==null?null:BlueprintIO.read(old),
-                former!=null && Files.isRegularFile(former)?Json.read(former):null,site)) {
+            var reuse=input.open(site)) {
         if (patch!=null) {
             compiled=compiler.compile(target,parameters,budget,origins,patch.types());
         } else if (scenario!=null) {
@@ -113,7 +129,7 @@ public final class Compile {
                 String name=item.getKey();
                 if (merged.containsKey(name)) continue;
                 merged.put(name,item.getValue());
-                locations.put(name,new Blueprint.Source(frozen.toString(),1,1,0,0,name,"frozen",
+                locations.put(name,new Blueprint.Source(Semantics.isV4()?"@spec/"+scenario.specId():frozen.toString(),1,1,0,0,name,"frozen",
                         List.of(scenario.specId(),"fixedParameters",name)));
             }
             compiled=compiler.compile(target,merged,budget,locations,Arguments.strings(scenario.dependencies(),"fixedTypeArguments"));
@@ -127,7 +143,7 @@ public final class Compile {
             compiled=compiler.compile(target,parameters,budget,origins);
         }
         var products=new LayoutProducts(compiled,frontier,budget);
-        var first=publish(project,out,edits,old,budget,options,patch,profile,selected,scenario,units,
+        var first=publish(project,out,edits,reuse.archive(),budget,options,patch,profile,selected,scenario,units,
                 compiler,products.first(),site,charged);
         if(first.path()==null)return first;
         var alternatives=new JsonArray();
@@ -137,7 +153,7 @@ public final class Compile {
             for(var next=products.next();next!=null;next=products.next()) {
                 Path destination=out==null?null:Arguments.sidecars(first.path()).resolve("alternatives")
                         .resolve(next.blueprint().candidateId());
-                var product=publish(project,destination,edits,old,budget,options,patch,profile,selected,scenario,
+                var product=publish(project,destination,edits,reuse.archive(),budget,options,patch,profile,selected,scenario,
                         units,compiler,next,site,charged);
                 alternatives.add(Arguments.result(product));
             }
@@ -162,7 +178,7 @@ public final class Compile {
         }
     }
 
-    private static Product publish(Project project,Path out,Map<String,String> edits,Path old,WorkBudget budget,
+    private static Product publish(Project project,Path out,Map<String,String> edits,BlueprintIO.Parent parent,WorkBudget budget,
                                    JsonObject options,PatchPlan patch,TargetProfile profile,Acceptance.Group selected,
                                    Scenario scenario,Map<String,String> units,RslCompiler compiler,
                                    RslCompiler.Output compiled,Layout.Site site,long charged) throws IOException {
@@ -179,7 +195,7 @@ public final class Compile {
         bp.metadata().add("generation",generation);
         CompatibilityTools.stamp(bp,profile,project);
         if(!edits.isEmpty())bp.metadata().addProperty("sourceRevision",revision(project,project.sources()));
-        if (old!=null)bp.metadata().addProperty("parentCandidateId",BlueprintIO.readManifest(old).candidateId());
+        if(parent!=null)bp.metadata().addProperty("parentCandidateId",parent.blueprint().candidateId());
         if (scenario!=null) {
             if (selected==null) selected=Acceptance.single(scenario,revision);
             for (int i=0;i<selected.members().size();i++)
@@ -190,51 +206,48 @@ public final class Compile {
         Path file;
         if(dir.getFileName().toString().endsWith(".rsbp")) { file=dir;dir=dir.resolveSibling(dir.getFileName()+".files"); }
         else file=dir.resolve("candidate.rsbp");
-        Files.createDirectories(dir);
         if(Files.exists(file))throw new FileAlreadyExistsException("候选已存在，请提供新输出路径 "+file);
+        Files.createDirectories(file.getParent());
         if (budget.count(WorkBudget.Kind.CANDIDATE)==charged)
             budget.spend(WorkBudget.Kind.CANDIDATE,"materialize "+target);
-        BlueprintIO.write(file,bp,old);
-        Blueprint read=BlueprintIO.read(file);
-        if(!bp.equals(read))throw new IOException("蓝图回读与编译结果不符 "+file);
-        if(!dir.resolve("profile.json").equals(project.profilePath()))
-            Files.copy(project.profilePath(),dir.resolve("profile.json"),StandardCopyOption.REPLACE_EXISTING);
-        Acceptance.recordCandidate(project.root(),bp,file);
-        if (scenario!=null) {
-            Json.write(dir.resolve("scenario.json"),scenario);
-            Json.write(dir.resolve("acceptance.json"),selected);
-            Acceptance.register(project.root(),selected);
-        }
-        for (var stage:compiled.ir().entrySet()) {
-            var checkpoint=stage.getValue();
-            checkpoint.addProperty("revision",revision);
-            if (dev.rsl.bridge.Jobs.current()!=null) checkpoint.addProperty("rootJobId",dev.rsl.bridge.Jobs.current().jobId());
-            if ("physical".equals(stage.getKey())) checkpoint.add("metadata",bp.metadata().deepCopy());
-            else if (checkpoint.has("metadata")) {
-                var meta=checkpoint.getAsJsonObject("metadata");
-                meta.addProperty("revision",revision);
-                meta.add("editPolicy",bp.metadata().get("editPolicy").deepCopy());
+        try (var publication=new CandidatePublication(file)) {
+            int retained=BlueprintIO.writeDerived(publication.archive,bp,parent);
+            Blueprint read=BlueprintIO.read(publication.archive);
+            if(!bp.equals(read))throw new IOException("蓝图回读与编译结果不符 "+file);
+            budget.checkpoint("prepare candidate files "+target);
+            var files=publication.files;
+            if(!dir.resolve("profile.json").equals(project.profilePath()))
+                Files.copy(project.profilePath(),files.resolve("profile.json"));
+            if (scenario!=null) {
+                Json.write(files.resolve("scenario.json"),scenario);
+                Json.write(files.resolve("acceptance.json"),selected);
             }
-            Json.write(dir.resolve("ir").resolve(stage.getKey()+".json"),checkpoint);
+            var job=dev.rsl.bridge.Jobs.current();
+            compiled.bindExpansion(publication.archive);
+            compiled.writeStages(files.resolve("ir"),revision,job==null?null:job.jobId());
+            Map<String,Integer> counts=new TreeMap<>();
+            for(var cell:bp.cells())if(cell.material())counts.merge(cell.block(),1,Integer::sum);
+            JsonObject summary=obj("status","STATIC_OK","entry",target,"revision",revision,"designId",bp.designId(),"candidateId",bp.candidateId(),
+                    "profileId",bp.profileId(),"specId",scenario==null?null:scenario.specId(),"blueprint",file.getFileName().toString(),
+                    "parts",bp.parts(),"cells",bp.cells().size(),"counts",counts,"ports",bp.ports(),
+                    "tests",compiler.entries("testbench"),"unchecked",bp.metadata().get("unchecked"));
+            if(compiled.materialization()!=null)summary.add("materialization",compiled.materialization());
+            if(parent!=null && Semantics.isV4())summary.addProperty("reusedArchiveSections",retained);
+            for (String k:List.of("language","semanticRevision","compiler","compilerBuild","minecraft","loader",
+                    "parameters","parameterOrigins","parameterDeclarations","typeArguments","pendingChecks","capabilities","obligations","generation",
+                    "incremental","implementationBacktracks","site"))
+                if(bp.metadata().has(k))summary.add(k,bp.metadata().get(k));
+            if (scenario!=null) {
+                summary.add("effectiveObligations",scenario.obligations(bp));
+                summary.add("missing",Json.GSON.toJsonTree(WorldCopy.gaps(scenario)));
+            }
+            summary.add("warnings",Json.GSON.toJsonTree(project.lockWarnings()));
+            Json.write(files.resolve("compile.json"),summary);
+            if(!edits.isEmpty())Json.write(files.resolve("edits.json"),edits);
+            budget.checkpoint("publish candidate "+target);
+            publication.commit(project.root(),dir,bp,selected);
+            return new Product(read,scenario,file,summary);
         }
-        Map<String,Integer> counts=new TreeMap<>();
-        for(var cell:bp.cells())if(cell.material())counts.merge(cell.block(),1,Integer::sum);
-        JsonObject summary=obj("status","STATIC_OK","entry",target,"revision",revision,"designId",bp.designId(),"candidateId",bp.candidateId(),
-                "profileId",bp.profileId(),"specId",scenario==null?null:scenario.specId(),"blueprint",file.getFileName().toString(),
-                "parts",bp.parts(),"cells",bp.cells().size(),"counts",counts,"ports",bp.ports(),
-                "tests",compiler.entries("testbench"),"unchecked",bp.metadata().get("unchecked"));
-        for (String k:List.of("language","semanticRevision","compiler","compilerBuild","minecraft","loader",
-                "parameters","parameterOrigins","parameterDeclarations","typeArguments","pendingChecks","capabilities","obligations","generation",
-                "incremental","implementationBacktracks","site"))
-            if(bp.metadata().has(k))summary.add(k,bp.metadata().get(k));
-        if (scenario!=null) {
-            summary.add("effectiveObligations",scenario.obligations(bp));
-            summary.add("missing",Json.GSON.toJsonTree(WorldCopy.gaps(scenario)));
-        }
-        summary.add("warnings",Json.GSON.toJsonTree(project.lockWarnings()));
-        Json.write(dir.resolve("compile.json"),summary);
-        if(!edits.isEmpty())Json.write(dir.resolve("edits.json"),edits);
-        return new Product(read,scenario,file,summary);
     }
 
     static Layout.Site site(JsonObject options) {

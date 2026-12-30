@@ -1,0 +1,1513 @@
+{
+  "request": {
+    "project": "work\\t02\\project",
+    "candidate_id": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "view": "logic",
+    "part_id": "main",
+    "pos": {
+      "x": 137,
+      "y": 49,
+      "z": 138
+    },
+    "limit": 20,
+    "offset": 40,
+    "page_ref": "page-dd02f1e7-01ee-35af-b987-1d77b01a594c"
+  },
+  "result": {
+    "view": "logic",
+    "viewVersion": 1,
+    "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+    "designId": "design-12dd19a1-51f3-3df8-aa00-e61fa2beb83b",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "semanticRevision": "rsl-1.0-draft.4",
+    "partId": "main",
+    "coordinateSpace": "machine",
+    "sourceStatus": "KNOWN",
+    "pageRef": "page-dd02f1e7-01ee-35af-b987-1d77b01a594c",
+    "machinePos": {
+      "x": 137,
+      "y": 49,
+      "z": 138
+    },
+    "cell": {
+      "part": "main",
+      "pos": {
+        "x": 137,
+        "y": 49,
+        "z": 138
+      },
+      "block": "minecraft:redstone_wall_torch",
+      "state": {
+        "lit": "true",
+        "facing": "east"
+      },
+      "owner": "WordStep",
+      "sources": {
+        "block": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        },
+        "facing": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "block": {
+        "file": "src/WordStep.rsl",
+        "line": 22,
+        "column": 20,
+        "start": 737,
+        "end": 769,
+        "path": "WordStep.g266",
+        "reason": "logic.nand",
+        "chain": [
+          "WordStep.g266",
+          "nand"
+        ]
+      },
+      "facing": {
+        "file": "src/WordStep.rsl",
+        "line": 22,
+        "column": 20,
+        "start": 737,
+        "end": 769,
+        "path": "WordStep.g266",
+        "reason": "logic.nand",
+        "chain": [
+          "WordStep.g266",
+          "nand"
+        ]
+      }
+    },
+    "source": {
+      "file": "src/WordStep.rsl",
+      "line": 22,
+      "column": 20,
+      "start": 737,
+      "end": 769,
+      "path": "WordStep.g266",
+      "reason": "logic.nand",
+      "chain": [
+        "WordStep.g266",
+        "nand"
+      ]
+    },
+    "total": 83,
+    "offset": 40,
+    "limit": 20,
+    "returned": 20,
+    "next": 60,
+    "items": [
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 5,
+        "node": 64,
+        "nextNode": 987,
+        "inhibitNode": 1037,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 6,
+        "node": 65,
+        "nextNode": 989,
+        "inhibitNode": 1042,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 7,
+        "node": 66,
+        "nextNode": 991,
+        "inhibitNode": 1047,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 8,
+        "node": 67,
+        "nextNode": 993,
+        "inhibitNode": 1052,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 9,
+        "node": 68,
+        "nextNode": 995,
+        "inhibitNode": 1057,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 10,
+        "node": 69,
+        "nextNode": 997,
+        "inhibitNode": 1062,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 11,
+        "node": 70,
+        "nextNode": 999,
+        "inhibitNode": 1067,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 12,
+        "node": 71,
+        "nextNode": 1001,
+        "inhibitNode": 1072,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 13,
+        "node": 72,
+        "nextNode": 1003,
+        "inhibitNode": 1077,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 14,
+        "node": 73,
+        "nextNode": 1005,
+        "inhibitNode": 1082,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 1,
+        "bit": 15,
+        "node": 74,
+        "nextNode": 1007,
+        "inhibitNode": 1087,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 0,
+        "node": 75,
+        "nextNode": 1142,
+        "inhibitNode": 1177,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 1,
+        "node": 76,
+        "nextNode": 1144,
+        "inhibitNode": 1182,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 2,
+        "node": 77,
+        "nextNode": 1146,
+        "inhibitNode": 1187,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 3,
+        "node": 78,
+        "nextNode": 1148,
+        "inhibitNode": 1192,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 4,
+        "node": 79,
+        "nextNode": 1150,
+        "inhibitNode": 1197,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 5,
+        "node": 80,
+        "nextNode": 1152,
+        "inhibitNode": 1202,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 6,
+        "node": 81,
+        "nextNode": 1154,
+        "inhibitNode": 1207,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 7,
+        "node": 82,
+        "nextNode": 1156,
+        "inhibitNode": 1212,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      },
+      {
+        "candidateId": "candidate-b5e77ba6-927b-4773-9841-0cafabaf53c3",
+        "partId": "main",
+        "instance": "",
+        "symbol": "words",
+        "symbolRef": "symbol-81b63c8b-1fce-3527-b6da-68540f43fd4b",
+        "kind": "state",
+        "type": "Array<Bits<16>, 4>",
+        "source": {
+          "file": "src/WordStep.rsl",
+          "start": 527,
+          "end": 576,
+          "line": 18,
+          "column": 9,
+          "endLine": 18,
+          "endColumn": 58
+        },
+        "definition": "bench.word.WordStep",
+        "definitionSource": {
+          "file": "src/WordStep.rsl",
+          "start": 21,
+          "end": 1554,
+          "line": 3,
+          "column": 1,
+          "endLine": 46,
+          "endColumn": 2
+        },
+        "word": 2,
+        "bit": 8,
+        "node": 83,
+        "nextNode": 1158,
+        "inhibitNode": 1217,
+        "updateSource": {
+          "file": "src/WordStep.rsl",
+          "start": 1374,
+          "end": 1455,
+          "line": 39,
+          "column": 17,
+          "endLine": 39,
+          "endColumn": 98
+        },
+        "role": "write",
+        "physical": "gate",
+        "direct": false,
+        "network": "WordStep.g266",
+        "stage": "nand",
+        "physicalNode": 266,
+        "block": "minecraft:redstone_wall_torch",
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "physicalSource": {
+          "file": "src/WordStep.rsl",
+          "line": 22,
+          "column": 20,
+          "start": 737,
+          "end": 769,
+          "path": "WordStep.g266",
+          "reason": "logic.nand",
+          "chain": [
+            "WordStep.g266",
+            "nand"
+          ]
+        }
+      }
+    ],
+    "relationCounts": {
+      "gate": 83
+    },
+    "directRelations": 1,
+    "firstByPhysical": {
+      "gate": {
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "WordStep.g266",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 266
+      }
+    },
+    "firstByRole": {
+      "combinational": {
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "WordStep.g266",
+        "physical": "gate",
+        "role": "combinational",
+        "stage": "nand",
+        "direct": true,
+        "physicalNode": 266
+      },
+      "write": {
+        "machinePos": {
+          "x": 137,
+          "y": 49,
+          "z": 138
+        },
+        "block": "minecraft:redstone_wall_torch",
+        "network": "WordStep.g266",
+        "physical": "gate",
+        "role": "write",
+        "stage": "nand",
+        "direct": false,
+        "physicalNode": 266
+      }
+    }
+  }
+}

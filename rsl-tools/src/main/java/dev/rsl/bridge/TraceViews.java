@@ -100,12 +100,17 @@ final class TraceViews {
         } else if(detail)row.add("location",trace.drive(point.data()));
         return row;
     }
+    private boolean includeSample(Point p) {
+        if(p.event()||!timeline.includes(p))return false;
+        var focus=timeline.focus();
+        return !args.has("event")||focus!=null&&p.boundary()==focus.boundary()&&p.stage().equals(focus.stage());
+    }
     private JsonArray samples() {
         var result=new JsonArray();
-        var focus=timeline.focus();
-        for(var p:timeline.points())if(timeline.includes(p)&&!p.event()) {
-            if(args.has("event") && (focus==null || p.boundary()!=focus.boundary() || !p.stage().equals(focus.stage()))) continue;
-            result.add(sample(p));
+        for(var p:timeline.points())if(includeSample(p)) {
+            // Preserve the page count without copying a full pin map for every off-page tick.
+            int i=result.size();
+            result.add(i<timeline.offset || i>=(long)timeline.offset+timeline.limit?JsonNull.INSTANCE:sample(p));
         }
         return result;
     }
@@ -127,23 +132,21 @@ final class TraceViews {
         long last=Long.MIN_VALUE;
         final JsonArray spans=new JsonArray();
         JsonObject active;
-        void observe(JsonObject sample,String port,int stride) {
-            int gt=number(sample,"gt",0);
-            String phase=text(sample,"phase"),which=text(sample,"stage");
+        void observe(JsonElement part,int gt,String phase,String which,int stride,boolean waveform) {
             long time=2L*gt+(phase.equals("post")?1:0);
-            var values=sample.getAsJsonObject("values");
-            var part=values.get(port);
             if(part==null || part.isJsonNull()) {prior=null;return;}
             int value=part.getAsInt();
             boolean contiguous=which.equals(stage) && time==last+stride && prior!=null;
-            var mark=obj("gt",gt,"phase",phase);
+            var mark=waveform?obj("gt",gt,"phase",phase):null;
             if(!contiguous || prior!=value) {
-                active=obj("stage",which,"from",mark,"value",value);
-                spans.add(active);
+                if(waveform) {
+                    active=obj("stage",which,"from",mark,"value",value);
+                    spans.add(active);
+                }
                 if(contiguous && prior==0 && value!=0)rises++;
                 if(contiguous && prior!=0 && value==0)falls++;
             }
-            active.add("to",mark);
+            if(waveform)active.add("to",mark);
             min=Math.min(min,value);max=Math.max(max,value);
             if(value!=0)high++;
             present++;prior=value;last=time;stage=which;
@@ -155,14 +158,40 @@ final class TraceViews {
             return row;
         }
     }
-    private JsonArray stats(JsonArray samples,boolean waveform) {
+    private JsonArray waveforms(JsonArray samples) {
         var result=new JsonArray();
+        int stride=timeline.phase.isBlank()?1:2;
         for(String channel:channels) {
             var stat=new Stats();
-            for(var row:samples)stat.observe(row.getAsJsonObject(),channel,timeline.phase.isBlank()?1:2);
+            for(var item:samples) {
+                var row=item.getAsJsonObject();
+                stat.observe(row.getAsJsonObject("values").get(channel),number(row,"gt",0),
+                        text(row,"phase"),text(row,"stage"),stride,true);
+            }
             var pin=stat.report(channel,samples.size());
-            if(waveform)pin.add("segments",stat.spans);
+            pin.add("segments",stat.spans);
             result.add(pin);
+        }
+        return result;
+    }
+    /** A stats page counts every selected boundary, but only for the requested channels. */
+    private JsonArray stats() {
+        int stride=timeline.phase.isBlank()?1:2;
+        var result=new JsonArray();
+        for(String channel:channels) {
+            int i=result.size();
+            if(i<timeline.offset || i>=(long)timeline.offset+timeline.limit) {
+                result.add(JsonNull.INSTANCE);
+                continue;
+            }
+            var stat=new Stats();
+            int count=0;
+            for(var p:timeline.points())if(includeSample(p)) {
+                var values=p.data().getAsJsonObject("values");
+                stat.observe(values==null?null:values.get(channel),p.gt(),p.phase(),p.stage(),stride,false);
+                count++;
+            }
+            result.add(stat.report(channel,count));
         }
         return result;
     }
@@ -307,7 +336,7 @@ final class TraceViews {
             case "waveform" -> {
                 var samples=samples();
                 timeline.page(answer,"samples",samples);
-                answer.add("waveforms",stats(answer.getAsJsonArray("samples"),true));
+                answer.add("waveforms",waveforms(answer.getAsJsonArray("samples")));
                 var visible=new HashSet<String>();
                 for(var e:answer.getAsJsonArray("samples")) {
                     var s=e.getAsJsonObject();
@@ -320,7 +349,7 @@ final class TraceViews {
             }
             case "events" -> timeline.page(answer,"events",events(true));
             case "stats" -> {
-                timeline.page(answer,"stats",stats(samples(),false));
+                timeline.page(answer,"stats",stats());
                 answer.add("metrics",findings("metrics"));
                 answer.add("protocols",findings("protocols"));
             }

@@ -7,6 +7,7 @@ import dev.rsl.core.Blueprint.Cell;
 import dev.rsl.core.Blueprint.Port;
 import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
+import dev.rsl.core.Semantics;
 import dev.rsl.logic.PortContracts;
 import java.util.*;
 
@@ -16,6 +17,8 @@ import static dev.rsl.route.PlacementSearch.*;
 
 /** Reconstruct connections using final block states. The A* trace never enters this audit. */
 final class SignalAudit {
+    private static final List<Pos> FACES=java.util.stream.Stream.concat(
+            HORIZONTAL.stream(),java.util.stream.Stream.of(UP,DOWN)).toList();
     private record Arrival(int gt,int power,int longestStage) {}
     private record Visit(Pos pos,Arrival arrival) {}
     private record Edge(Pos a,Pos b) {
@@ -227,11 +230,82 @@ final class SignalAudit {
             Arrival arrival=propagate(world,src.pos(),15).get(dst.pos());
             String path=latency.from()+"->"+latency.to();
             if (arrival==null) throw stalled("No proven arrival on " + path);
-            if (arrival.gt>latency.limitGt()) throw stalled(path + " took " + arrival.gt + "gt, limit " + latency.limitGt() + "gt");
+            if (arrival.gt>latency.limitGt()) {
+                if(Semantics.isV4()) {
+                    long bound=fixedDelay(src.pos(),dst.pos());
+                    if(bound>latency.limitGt())throw hard(path+" needs at least "+bound+
+                            "gt in fixed repeaters even with zero-delay links, limit "+latency.limitGt()+"gt");
+                }
+                throw stalled(path + " took " + arrival.gt + "gt, limit " + latency.limitGt() + "gt");
+            }
             evidence.add(path,Json.obj("gt",arrival.gt,"latestGt",latency.limitGt(),"power",arrival.power));
             maxGt=Math.max(maxGt,arrival.gt);
         }
         return new Routed(world,evidence,maxGt);
+    }
+
+    // Relax every auto tree to bidirectional links. Ignore strength, direction and
+    // headroom, so the bound cannot depend on a detour chosen by the router.
+    private long fixedDelay(Pos src,Pos dst) {
+        if(!world.media.isEmpty() || !world.entities.isEmpty() || !world.motion.isEmpty()
+                || !world.unknown.isEmpty() || !world.site.occupied().isEmpty())return 0;
+        work.spend(WorkBudget.Kind.VERIFY,world.cells.size(),"bound fixed repeater delay");
+        for(Cell c:world.cells.values()) {
+            if(c.material() && !signal(c) && !STONE.equals(c.block()) && !"minecraft:glass".equals(c.block()))return 0;
+            if(DIODE.equals(c.block())) {
+                // Exclude circuits using a repeater to read or drive a solid block.
+                Pos d=Pos.dir(c.state().get("facing"));
+                if(!signal(world.cells.get(c.pos().add(d))) || !signal(world.cells.get(c.pos().sub(d))))return 0;
+            }
+        }
+        var jumps=new HashMap<Pos,List<Pos>>();
+        for(Link l:layout.links) {
+            Pos a=world.port(l.from()).pos(), b=world.port(l.to()).pos();
+            jumps.computeIfAbsent(a,k->new ArrayList<>()).add(b);
+            jumps.computeIfAbsent(b,k->new ArrayList<>()).add(a);
+        }
+        record Step(Pos p,long gt) {}
+        var open=new PriorityQueue<>(Comparator.comparingLong(Step::gt));
+        var seen=new HashSet<Pos>();
+        open.add(new Step(src,0));
+        while(!open.isEmpty()) {
+            Step here=open.remove();
+            if(!seen.add(here.p()))continue;
+            if(here.p().equals(dst))return here.gt();
+            var neighbors=new ArrayList<>(jumps.getOrDefault(here.p(),List.of()));
+            for(Pos d:HORIZONTAL)for(int y=-1;y<=1;y++)neighbors.add(here.p().add(d).add(0,y,0));
+            for(Pos next:neighbors) {
+                Cell cell=world.cells.get(next);
+                if(!signal(cell) || seen.contains(next) || world.root.get(next).startsWith("connect["))continue;
+                int delay=DIODE.equals(cell.block())?2*Integer.parseInt(cell.state().getOrDefault("delay","1")):0;
+                open.add(new Step(next,here.gt()+delay));
+            }
+        }
+        return 0;
+    }
+
+    // A redstone block directly powers adjacent dust. Stone can relay a signal
+    // from a repeater whose output points into it, including from another net.
+    static Cell powerSource(Map<Pos,Cell> grid,Cell neighbor,String owner) {
+        if(neighbor==null)return null;
+        if("minecraft:redstone_block".equals(neighbor.block()) && !neighbor.owner().equals(owner))return neighbor;
+        if(STONE.equals(neighbor.block()))for(Pos d:HORIZONTAL) {
+            Cell driver=grid.get(neighbor.pos().add(d));
+            if(driver!=null && DIODE.equals(driver.block()) && !driver.owner().equals(owner)
+                    && driver.state().containsKey("facing") && d.equals(Pos.dir(driver.state().get("facing"))))return driver;
+        }
+        return null;
+    }
+
+    static String foreignPower(Map<Pos,Cell> grid,Cell wire) {
+        for(Pos d:FACES) {
+            if(DIODE.equals(wire.block()) && !d.equals(Pos.dir(wire.state().get("facing"))))continue;
+            Pos q=wire.pos().add(d);
+            Cell driver=powerSource(grid,grid.get(q),wire.owner());
+            if(driver!=null)return driver.block()+" "+driver.owner()+" @ "+driver.pos().key()+
+                    (q.equals(driver.pos())?"":" through stone @ "+q.key());
+        }
+        return null;
     }
 
     private static Map<String,Integer> materials(List<Cell> installed) {
@@ -265,6 +339,10 @@ final class SignalAudit {
             if (world.root.get(p).startsWith("connect[")) {
                 Cell above=world.cells.get(p.add(UP));
                 if (above!=null && !Blueprint.AIR.equals(above.block())) throw stalled("Wire clearance at " + p.key());
+                if(Semantics.isV4()) {
+                    String power=foreignPower(world.cells,c);
+                    if(power!=null)throw stalled("WIRE_POWER "+c.owner()+" @ "+p.key()+" from "+power);
+                }
             }
             for (Pos horizontal:HORIZONTAL) {
                 for (int y=-1;y<=1;y++) {

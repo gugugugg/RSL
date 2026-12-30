@@ -6,6 +6,7 @@ import dev.rsl.lang.ModuleScope;
 import dev.rsl.lang.Parser;
 import dev.rsl.lang.SyntaxError;
 import dev.rsl.lang.Values;
+import dev.rsl.core.Semantics;
 import dev.rsl.logic.PortContracts;
 import java.util.*;
 
@@ -24,6 +25,7 @@ final class SemanticChecks {
     private final Map<SemanticType,Scope> parts=new IdentityHashMap<>();
     private final SemanticBuiltins builtins=new SemanticBuiltins(this);
     private final StaticArguments staticArguments=new StaticArguments();
+    private Expr transientMaterial;
     private final Expr supplementedTarget;
     private final Set<String> supplied;
 
@@ -112,6 +114,18 @@ final class SemanticChecks {
                 if (s.locals.containsKey(name)) return s.constants.get(name);
             return null;
         }
+        /** Add proven integer arguments to this lexical scope without shadowing loop variables. */
+        Scope withArguments(Map<String,SemanticType> bindings) {
+            Scope result=nested();
+            bindings.forEach((name,value)->{
+                Symbol symbol=lookup(name);
+                if (symbol!=null && symbol.site instanceof Param && symbol.type.integer() && value.name.matches("#-?[0-9]+")) {
+                    result.locals.put(name,symbol);
+                    result.constants.put(name,new Values.IntLiteral(new java.math.BigInteger(value.name.substring(1))));
+                }
+            });
+            return result;
+        }
         boolean positive(String name) {
             Symbol symbol=lookup(name);
             if (symbol==null || !symbol.type.integer()) return false;
@@ -149,9 +163,23 @@ final class SemanticChecks {
         final Map<String,SemanticType> params=new LinkedHashMap<>();
         final Map<String,SemanticType> defaults=new LinkedHashMap<>();
         final Map<String,Symbol> members=new LinkedHashMap<>();
+        final List<WordRead> wordReads=new ArrayList<>();
+        final List<WordIndex> wordIndices=new ArrayList<>();
         SemanticType result;
         boolean complete;
         Signature(Decl d) { scope=new Scope(d); }
+        void checkWords(Map<String,SemanticType> bindings) {
+            for (var read:wordReads) read.specialize(bindings);
+            for (var index:wordIndices) index.specialize(bindings);
+        }
+        void actualWords(Map<String,Object> arguments) {
+            var bindings=new LinkedHashMap<String,SemanticType>();
+            scope.locals.forEach((name,symbol)->{
+                if (symbol.type.integer() && arguments.get(name) instanceof Number value)
+                    bindings.put(name,length(Values.whole(value).toString()));
+            });
+            checkWords(bindings);
+        }
     }
 
     private Signature visit(Decl d, Node site) {
@@ -228,6 +256,9 @@ final class SemanticChecks {
                 s.bind("self",named("Instance",d,List.of()),d,"self");
         }
         boolean returns=statements(s,d.body());
+        if (!sig.wordReads.isEmpty() || !sig.wordIndices.isEmpty()) for (Stmt stmt:d.body())
+            if (stmt instanceof Block b && b.kind().equals("logic"))
+                ModuleScope.logic(sources.visible(d),b,sig::actualWords);
         if (d.kind().equals("fn") && !returns) throw error(d,"MISSING_RETURN",d.name()+" 有可达路径未返回 "+sig.result);
     }
 
@@ -430,6 +461,15 @@ final class SemanticChecks {
             case Binding b -> binding(s,b,false);
             case Block block -> { return block(s,block); }
             case Assign a -> assignment(s,a);
+            case CellBatch batch -> {
+                for(Assign a:batch.assignments()) {
+                    transientMaterial=a.value();
+                    try { assignment(s,a); }
+                    catch(SyntaxError err) { throw err; }
+                    catch(IllegalArgumentException err) { throw error(a,"TYPE",err.getMessage()); }
+                    finally { transientMaterial=null; }
+                }
+            }
             case Cases cases -> {
                 s.need(cases,Phase.TEST);
                 SemanticType row=expression(s,cases.rows()).element(cases.rows());
@@ -510,7 +550,13 @@ final class SemanticChecks {
             }
             case "state" -> {
                 s.need(b,Phase.LOGIC);
+                if (target!=null && target.is("Array")) {
+                    if (!Semantics.isV4()) throw error(b,"REGISTER_TYPE","状态字阵列需要 "+Semantics.V4);
+                    wordType(b,target);
+                }
                 SemanticType init=expect(s,b.value(),target);
+                if (init.dynamic() && b.value() instanceof ArrayLiteral a) for (Expr item:a.items())
+                    if (expression(s,item).dynamic()) throw error(item,"STATE_INIT",b.name()+" 的字初值不能依赖线路");
                 if (target==null || init.dynamic()) throw error(b,"STATE_INIT","状态需要显式类型和生成期初值");
                 value=target.stage(LINE);
             }
@@ -586,7 +632,10 @@ final class SemanticChecks {
                 phase=Phase.LOGIC;
             }
             case "on","timing" -> {
-                s.need(block,Phase.LOGIC);
+                boolean contract=Semantics.isV4() && block.kind().equals("timing") && s.phase==Phase.BUILD
+                        && s.owner.kind().equals("component") && s.owner.body().contains(block)
+                        && s.owner.body().stream().noneMatch(t->t instanceof Block b && b.kind().equals("logic"));
+                if(!contract)s.need(block,Phase.LOGIC);
                 if (!(block.subject() instanceof Call c) || !path(c.callee()).equals("rising") || c.args().size()!=1)
                     throw error(block,"CLOCK","需要 rising(clock)");
                 SemanticType clock=endpoint(s,c.args().getFirst().value());
@@ -790,6 +839,9 @@ final class SemanticChecks {
             StaticValues.validate(s,a.value(),location.payload());
         } else if (base!=null && base.kind.equals("state")) {
             s.need(a,Phase.EDGE);
+            if (base.type.is("Array") && (!(target instanceof Index i) || !(i.target() instanceof Name)
+                    || i.indices().size()!=1 || !location.bits()))
+                throw error(target,"REGISTER_WORD","状态字阵列仅允许以生成期整数下标写入完整的 "+base.type.arg(0));
             expect(s,a.value(),location);
         } else if (location.oneOf("Cell","Region") && target instanceof Index && s.phase==Phase.BUILD) {
             if (location.readonly) throw error(target,"READONLY","只读视图不能写入格位");
@@ -861,6 +913,7 @@ final class SemanticChecks {
                 case "mount" -> POS;
                 case "chunks" -> type("Chunks");
                 case "difficulty","weather","gamemode" -> STRING;
+                case "logicWorld" -> Semantics.isV4()?STRING:null;
                 case "time","simulationDistance","viewDistance","randomTickSpeed","seed","trialSeed" -> INT;
                 case "naturalSpawning","mobSpawning","daylightCycle","weatherCycle" -> BOOL;
                 case "dimension" -> type("Dimension");
@@ -1002,6 +1055,8 @@ final class SemanticChecks {
         if (type!=null) ModuleScope.type(visible,e,type);
     }
     void callType(Scope s, Call c, List<SemanticType> generics, List<SemanticType> params, SemanticType result) {
+        // Literal block calls have no generic inference to recover by AST identity on expansion.
+        if(c==transientMaterial)return;
         ModuleScope.call(sources.visible(s.owner),c,callSignature(s,generics,params,result));
     }
     private ModuleScope.CallType callSignature(Scope s,List<SemanticType> generics,List<SemanticType> params,SemanticType result) {
@@ -1243,6 +1298,10 @@ final class SemanticChecks {
             } else if (t.is("String")) {
                 t=(range?STRING:type("Char")).inherit(t).depend(key);
             } else if (t.oneOf("List","Array","Range","Set","Map")) {
+                if (Semantics.isV4() && s.phase.logic() && t.is("Array") && t.arg(0).bits() && !range) {
+                    var access=new WordIndex(s,t.arg(1),expr);
+                    if (!access.check(s,t.arg(1))) signatures.get(s.owner).wordIndices.add(access);
+                }
                 SemanticType element=t.is("Map")?t.arg(0):t.indexed(range?null:slot(expr));
                 t=(range ? type("List",element) : element).inherit(t).depend(key);
             } else if (t.is("Tuple") && expr instanceof Literal lit && lit.text().matches("[0-9]+")) {
@@ -1416,6 +1475,51 @@ final class SemanticChecks {
         return result.depend(subject);
     }
 
+    private static SemanticType wordType(Node where,SemanticType type) {
+        if (!type.is("Array") || !type.arg(0).bits() || type.arg(1).is("#0"))
+            throw error(where,"WORD_TABLE","需要正长度的 Array<Bits<W>, D>，得到 "+type);
+        return type.arg(0);
+    }
+
+    /** Revisit symbolic widths before generation can discard an unselected arm. Never evaluate that arm. */
+    private record WordIndex(Scope scope,SemanticType depth,Expr index) {
+        boolean check(Scope values,SemanticType length) {
+            int count=length.concreteLength()?Integer.parseInt(length.name.substring(1)):-1;
+            return PortContracts.checkStaticIndex(count,index,e->StaticValues.integer(values,e))>=0 && count>=0;
+        }
+        void specialize(Map<String,SemanticType> bindings) {
+            check(scope.withArguments(bindings),depth.specialize(bindings));
+        }
+    }
+
+    private record WordRead(Scope scope,Call call,SemanticType table,SemanticType index,SemanticType fallback) {
+        void specialize(Map<String,SemanticType> bindings) {
+            Expr source=call.args().getFirst().value(), address=call.args().get(1).value(), other=call.args().getLast().value();
+            SemanticType word=wordType(source,table.specialize(bindings).checkedShape(source));
+            index.specialize(bindings).checkedShape(address);
+            SemanticType actual=fallback.specialize(bindings).checkedShape(other);
+            if (actual.bits() && !word.same(actual))
+                throw error(other,"LOGIC_WIDTH","readWord 后备值需要 "+word+"，实际 "+actual);
+            StaticValues.validate(scope.withArguments(bindings),other,word);
+        }
+    }
+
+    private SemanticType readWord(Scope s,Call c,List<String> types) {
+        s.need(c,Phase.LOGIC,Phase.EDGE);
+        arity(c,"readWord 类型参数",types.size(),0);
+        arity(c,"readWord",c.args().size(),3);
+        for (Arg arg:c.args()) if (arg.name()!=null)
+            throw error(arg,"ARGUMENT","readWord 依次接受字表、地址、后备值");
+        Expr xs=c.args().getFirst().value(), address=c.args().get(1).value(), fallback=c.args().getLast().value();
+        SemanticType table=expression(s,xs);
+        SemanticType word=wordType(xs,table);
+        SemanticType index=expression(s,address);
+        if (!index.bits()) throw error(address,"WORD_ADDRESS","readWord 地址须为已定宽的 Bits<A>，得到 "+index);
+        SemanticType other=expect(s,fallback,word);
+        signatures.get(s.owner).wordReads.add(new WordRead(s,c,table,index,other));
+        return word.depend(table).depend(index).depend(other);
+    }
+
     private SemanticType call(Scope s, Call c) {
         List<String> types=List.of();
         Expr callee=c.callee();
@@ -1425,6 +1529,7 @@ final class SemanticChecks {
         boolean shadowed=local(s,key);
         Decl d=shadowed?null:declarationAt(s,key,callee);
         if (d!=null) return invoke(s,c,d,types);
+        if (!shadowed && Semantics.isV4() && key.equals("readWord")) return readWord(s,c,types);
         if(!shadowed && dev.rsl.core.Semantics.isV3() && key.equals("portOffset"))
             throw error(c,"PHASE",sources.text(c)+" 只用于机器体 require，须与展开期整数直接比较");
         String standard=shadowed?null:ModuleScope.builtin(visible,key);
@@ -1543,6 +1648,7 @@ final class SemanticChecks {
             else if (e instanceof Name n) vars.put(p.name(),length(n.name()));
         }
         if (body) {
+            sig.checkWords(vars);
             var shape=InstanceTypes.publicParameters(sources,d).stream().map(n -> vars.getOrDefault(n,length(n))).toList();
             if (!shape.isEmpty()) for (Symbol member:sig.members.values())
                 if (member.type.port()) member.type.specialize(vars).checkedShape(c);

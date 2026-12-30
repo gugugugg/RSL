@@ -1,0 +1,52 @@
+module bench.pulse
+
+environment Court {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+component Register(width: PositiveInt) {
+    input clk: Clock
+    input data: Signal<Bits<width>>
+    output q: Signal<Bits<width>>
+    logic {
+        state old: Bits<width> = 0
+        timing on rising(clk) {
+            setup = 320gt
+            hold = 160gt
+            validAfter = 260gt
+            minPeriod = 800gt
+            minHigh = 5gt
+            minLow = 5gt
+        }
+        on rising(clk) {
+            old = data
+        }
+        q = old
+    }
+}
+
+testbench Edge(width: PositiveInt = 1, word: Int = 1) for Register(width) in Court() {
+    setup {
+        drive dut.clk = false
+        drive dut.data = Bits<width>(word)
+        wait 480gt
+    }
+    timeline {
+        drive dut.clk = true
+        wait 260gt
+        expect dut.q.value == Bits<width>(word)
+        wait 35gt
+        drive dut.data = 0
+        wait 500gt
+        drive dut.clk = false
+        wait 5gt
+        drive dut.clk = true
+        wait 5gt
+        drive dut.clk = false
+        wait 255gt
+        expect dut.q.value == 0
+        wait 540gt
+    }
+}

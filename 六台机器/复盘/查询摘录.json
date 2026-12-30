@@ -1,0 +1,353 @@
+{
+  "发行版": "RSL 0.1.0 v1.3",
+  "目标": "Minecraft Java 26.4.1",
+  "方式": "发行包的 Python SDK 通过本机 MCP 查询。保留返回值中与复盘相关的字段。",
+  "U2改成三列两行": {
+    "status": "STATIC_OK",
+    "entry": "workshop.iron.Ironworks",
+    "candidateId": "candidate-42f339f3-ed33-405e-8f6e-d3cb3be6ca32",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "parameters": {
+      "columns": {
+        "type": "Int",
+        "value": "3"
+      },
+      "rows": {
+        "type": "Int",
+        "value": "2"
+      },
+      "pitch": {
+        "type": "Int",
+        "value": "32"
+      }
+    },
+    "cells": 4260,
+    "barrels": 6
+  },
+  "格位回查": {
+    "U2 首单元": {
+      "candidateId": "candidate-42f339f3-ed33-405e-8f6e-d3cb3be6ca32",
+      "partId": "main",
+      "machinePos": {
+        "x": 8,
+        "y": 0,
+        "z": 10
+      },
+      "owner": "cells[0].furnace",
+      "field": "block",
+      "source": {
+        "file": "src/iron.rsl",
+        "line": 5,
+        "column": 28,
+        "start": 96,
+        "end": 105,
+        "path": "cells[0].furnace",
+        "reason": "block",
+        "chain": [
+          "cells[0].furnace",
+          "[i=0] #0"
+        ]
+      },
+      "sourceStatus": "KNOWN",
+      "statement": {
+        "path": "cells[0].furnace",
+        "kind": "assign",
+        "policy": "strict",
+        "source": {
+          "file": "src/iron.rsl",
+          "line": 5,
+          "column": 5,
+          "start": 73,
+          "end": 123,
+          "path": "cells[0].furnace",
+          "reason": "assign",
+          "chain": [
+            "cells[0].furnace"
+          ]
+        },
+        "text": "self[8, 0, 10] = block(mc.barrel, facing = \"down\")",
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 0,
+            "value": {
+              "type": "Int",
+              "value": "0"
+            },
+            "source": {
+              "file": "src/iron.rsl",
+              "line": 117,
+              "column": 9,
+              "start": 4350,
+              "end": 4473,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "owner": "cells[0].furnace",
+        "intent": "write"
+      }
+    },
+    "U2 末单元": {
+      "candidateId": "candidate-42f339f3-ed33-405e-8f6e-d3cb3be6ca32",
+      "partId": "main",
+      "machinePos": {
+        "x": 72,
+        "y": 0,
+        "z": 42
+      },
+      "owner": "cells[5].furnace",
+      "field": "block",
+      "source": {
+        "file": "src/iron.rsl",
+        "line": 5,
+        "column": 28,
+        "start": 96,
+        "end": 105,
+        "path": "cells[5].furnace",
+        "reason": "block",
+        "chain": [
+          "cells[5].furnace",
+          "[i=5] #5"
+        ]
+      },
+      "sourceStatus": "KNOWN",
+      "statement": {
+        "path": "cells[5].furnace",
+        "kind": "assign",
+        "policy": "strict",
+        "source": {
+          "file": "src/iron.rsl",
+          "line": 5,
+          "column": 5,
+          "start": 73,
+          "end": 123,
+          "path": "cells[5].furnace",
+          "reason": "assign",
+          "chain": [
+            "cells[5].furnace"
+          ]
+        },
+        "text": "self[8, 0, 10] = block(mc.barrel, facing = \"down\")",
+        "indices": [
+          {
+            "path": "",
+            "name": "i",
+            "ordinal": 5,
+            "value": {
+              "type": "Int",
+              "value": "5"
+            },
+            "source": {
+              "file": "src/iron.rsl",
+              "line": 117,
+              "column": 9,
+              "start": 4350,
+              "end": 4473,
+              "path": "",
+              "reason": "iteration",
+              "chain": [
+                ""
+              ]
+            }
+          }
+        ],
+        "owner": "cells[5].furnace",
+        "intent": "write"
+      }
+    },
+    "U4 程序计数器最低位": {
+      "candidateId": "candidate-a4786619-d9bc-442a-bb80-2e40a447039e",
+      "partId": "main",
+      "machinePos": {
+        "x": 210,
+        "y": 57,
+        "z": 30
+      },
+      "owner": "",
+      "field": "block",
+      "source": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 37,
+        "start": 85769,
+        "end": 85789,
+        "path": "",
+        "reason": "block",
+        "chain": [
+          ""
+        ]
+      },
+      "sourceStatus": "KNOWN",
+      "upstreamSource": {
+        "file": "src/layout.rsl",
+        "line": 1140,
+        "column": 84,
+        "start": 85816,
+        "end": 85819,
+        "path": "",
+        "reason": "delay",
+        "chain": [
+          ""
+        ]
+      },
+      "upstreamValue": "1rt",
+      "statement": {
+        "path": "",
+        "kind": "assign",
+        "policy": "strict",
+        "source": {
+          "file": "src/layout.rsl",
+          "line": 1140,
+          "column": 5,
+          "start": 85737,
+          "end": 85820,
+          "path": "",
+          "reason": "assign",
+          "chain": [
+            ""
+          ]
+        },
+        "text": "self[209..=210, 57, 30] = block(\"minecraft:repeater\", facing = \"west\", delay = \"1\")",
+        "indices": [],
+        "owner": "",
+        "intent": "write"
+      }
+    }
+  },
+  "报告复核": {
+    "workshop.iron.FirstDelivery": {
+      "runId": "run-0c66dd96-90b1-42d5-b71e-c9615d146e66",
+      "candidateId": "candidate-2cf432fd-cbae-4011-9490-597fefb2f95d",
+      "test": "workshop.iron.FirstDelivery",
+      "advancedGt": 24000,
+      "verdict": "INCONCLUSIVE",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 13,
+        "conditions": 15,
+        "gaps": 0
+      },
+      "assertions": 4,
+      "emptyReason": "NO_DIAGNOSTICS",
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "path": "cells[0].beds",
+          "source": {
+            "file": "src/iron.rsl",
+            "line": 75,
+            "reason": "entityShape"
+          }
+        },
+        {
+          "path": "cells[0].beds",
+          "source": {
+            "file": "src/iron.rsl",
+            "line": 76,
+            "reason": "entityShape"
+          }
+        },
+        {
+          "path": "cells[0].beds",
+          "source": {
+            "file": "src/iron.rsl",
+            "line": 77,
+            "reason": "entityShape"
+          }
+        },
+        {
+          "path": "cells[0].beds",
+          "source": {
+            "file": "src/iron.rsl",
+            "line": 78,
+            "reason": "entityShape"
+          }
+        }
+      ],
+      "原始证据": "U2-超高速刷铁机/evidence/FirstDelivery.zip",
+      "解释页含entityShape的分区": []
+    },
+    "u1.orders.OneForm": {
+      "runId": "run-61f87aa5-7757-494c-a19e-2cf6612b5d3e",
+      "candidateId": "candidate-8701a7ac-11e2-4541-9f2f-f0b6313576b5",
+      "test": "u1.orders.OneForm",
+      "advancedGt": 3626,
+      "verdict": "INCONCLUSIVE",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 13,
+        "gaps": 2
+      },
+      "assertions": 15,
+      "emptyReason": "NO_DIAGNOSTICS",
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "path": "clerk",
+          "source": {
+            "file": "src/Clerk.rsl",
+            "line": 9,
+            "reason": "entityShape"
+          }
+        }
+      ],
+      "原始证据": "U1-全物品智能仓储/evidence/rsl-OrderCourt.zip",
+      "解释页含entityShape的分区": []
+    },
+    "u1.depot.QuickOrder": {
+      "runId": "run-5f1ced2c-6879-4e2b-a79a-32b41d25452b",
+      "candidateId": "candidate-c32fd3be-ca4a-49c4-8440-334e0149b3de",
+      "test": "u1.depot.QuickOrder",
+      "advancedGt": 1540,
+      "verdict": "INCONCLUSIVE",
+      "verified": true,
+      "counts": {
+        "problems": 0,
+        "metrics": 2,
+        "conditions": 8,
+        "gaps": 0
+      },
+      "assertions": 9,
+      "emptyReason": "NO_DIAGNOSTICS",
+      "assertionStatus": "PASS",
+      "unverifiedRequirements": [
+        {
+          "path": "clerk",
+          "source": {
+            "file": "src/Clerk.rsl",
+            "line": 9,
+            "reason": "entityShape"
+          }
+        }
+      ],
+      "原始证据": "U1-全物品智能仓储/evidence/rsl-Courtyard.zip",
+      "解释页含entityShape的分区": []
+    }
+  },
+  "计算机分区": {
+    "U4": {
+      "RSL 源文件数": 28,
+      "源文件总行数含空行和注释": 219359,
+      "蓝图格数": 524353
+    },
+    "U5": {
+      "RSL 源文件数": 41,
+      "源文件总行数含空行和注释": 280932,
+      "蓝图格数": 744191
+    },
+    "U6": {
+      "RSL 源文件数": 74,
+      "源文件总行数含空行和注释": 537883,
+      "蓝图格数": 1365811
+    }
+  }
+}

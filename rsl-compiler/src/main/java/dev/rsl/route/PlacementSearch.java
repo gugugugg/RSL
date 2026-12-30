@@ -588,10 +588,14 @@ final class PlacementSearch {
         var selected=new JsonObject();
         w.poses.forEach((name,pose)->selected.add(name,
                 CandidateReuse.conditions(layout.instance(name).choices.get(pose.implementation()))));
-        Signature signature=new Signature(w.site,part,Map.copyOf(w.ports),Map.copyOf(w.transforms),cells.stream()
-                .map(c->new Physical(c.pos(),c.block(),c.state(),c.owner())).sorted(Comparator.comparing(Physical::pos)).toList(),
-                Map.copyOf(w.media),CandidateReuse.records(w.entities),CandidateReuse.records(w.tiles),CandidateReuse.key(selected));
-        if (!seen.add(signature)) return;
+        // With one site, first-feasible search unwinds at its first accepted
+        // layout. Only multi-solution and repair searches can revisit it.
+        if (layout.allPlacements || !layout.objectives.isEmpty() || layout.sites.size()>1 || parent!=null) {
+            Signature signature=new Signature(w.site,part,Map.copyOf(w.ports),Map.copyOf(w.transforms),cells.stream()
+                    .map(c->new Physical(c.pos(),c.block(),c.state(),c.owner())).sorted(Comparator.comparing(Physical::pos)).toList(),
+                    Map.copyOf(w.media),CandidateReuse.records(w.entities),CandidateReuse.records(w.tiles),CandidateReuse.key(selected));
+            if (!seen.add(signature)) return;
+        }
         JsonObject info=Json.obj("placements",w.poses,"ports",w.ports,"site",w.site.id(),"facts",w.site.facts(),
                 "bounds",layout.bounds,"exposed",layout.exposed,"latencies",layout.latencies,"reserved",layout.reserved,
                 "links",layout.links,"timing",routed.evidence(),"estimates",scores,"measurements",Map.of(),"unknown",w.unknown,

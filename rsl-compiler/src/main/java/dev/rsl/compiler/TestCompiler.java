@@ -29,6 +29,12 @@ final class TestCompiler {
     JsonObject sceneParameters() { return sceneParameters; }
     JsonObject sceneOrigins() { return sceneOrigins; }
     private final Blueprint machine;
+    private Map<String,Blueprint.Port> logicPorts;
+    private final JsonArray pendingTeardown=new JsonArray();
+    JsonArray pendingTeardown() { return pendingTeardown; }
+    private final Map<Integer,Map<Integer,Integer>> waitGroupEnds=new LinkedHashMap<>();
+    Map<Integer,Map<Integer,Integer>> waitGroupEnds() { return waitGroupEnds; }
+    private final Deque<String> iterations=new ArrayDeque<>();
     private final TargetProfile profile;
     private final JsonObject deps = new JsonObject();
     private final JsonObject conditions = new JsonObject();
@@ -89,7 +95,14 @@ final class TestCompiler {
         return dimension;
     }
 
-    Scenario compile(Decl test,EntryBinding binding) {
+    List<Trial> logicTrials(Decl test,EntryBinding binding,Map<String,Blueprint.Port> ports) {
+        logicPorts=ports;
+        bindTest(test,binding);
+        expandTrials(test,binding);
+        return List.copyOf(trials);
+    }
+
+    private Decl bindTest(Decl test,EntryBinding binding) {
         if(!test.kind().equals("testbench"))throw error(test,"TEST",test.name());
         bench=test;
         eval=interpreter(test);
@@ -101,7 +114,7 @@ final class TestCompiler {
         if (machine!=null && (machine.metadata().has("entry") ?
                 !machine.metadata().get("entry").getAsString().equals(defs.name(design)) : !machine.name().equals(design.name())))
             throw error(test.target(),"WRONG_TARGET",machine.name());
-        if (machine==null && !design.kind().equals("environment")) throw error(test,"TARGET",design.name());
+        if (machine==null && logicPorts==null && !design.kind().equals("environment")) throw error(test,"TARGET",design.name());
         if (design.kind().equals("environment") && test.environment()!=null)
             throw error(test.environment(),"ENVIRONMENT","单测环境时不再指定第二个环境");
         Expr env=test.environment();
@@ -111,11 +124,30 @@ final class TestCompiler {
         if (env==null) prepareScene(binding);
         else environment(envDecl,env instanceof Call c?c.args():List.of(),eval,vars,new LinkedHashSet<>(),
                 EntryBinding.generics(env),env);
+        if(conditions.has("logicWorld")) {
+            var mode=conditions.get("logicWorld").getAsString();
+            var world=conditions.getAsJsonObject("world");
+            String kind=world==null?"":world.get("kind").getAsString();
+            if(!Semantics.isV4() || !(mode.equals("save") && kind.equals("empty")
+                    || mode.equals("reopen") && kind.equals("copy")))
+                throw error(envDecl,"LOGIC_WORLD","logicWorld 需要 save + empty 或 reopen + copy");
+            if(logicPorts!=null)
+                throw error(envDecl,"LOGIC_UNSUPPORTED","保存与重开需要原版世界");
+            if(machine==null || !machine.metadata().has("logic") ||
+                    !machine.metadata().getAsJsonObject("logic").has("clock"))
+                throw error(envDecl,"LOGIC_WORLD","保存与重开需要有时钟的逻辑工程");
+        }
         for(var e:conditions.entrySet())if(e.getKey().startsWith("player.")) {
             var player=e.getValue().getAsJsonObject();
             if(!player.has("pos") || !player.has("mode"))throw error(envDecl,"PLAYER_BINDING",
                     e.getKey()+" 合并后仍缺 "+(!player.has("pos")?"at 位置":"mode 模式"));
         }
+        return envDecl;
+    }
+
+    Scenario compile(Decl test,EntryBinding binding) {
+        var envDecl=bindTest(test,binding);
+        var design=binding.target();
         deps.add("environmentParameters",sceneParameters);
         deps.add("environmentOrigins",sceneOrigins);
         deps.add("environmentLayers",layers);
@@ -171,6 +203,17 @@ final class TestCompiler {
             }
             conditions.add("dimensions",actualDimensions);
         }
+        expandTrials(test,binding);
+        if(!probes.isEmpty())conditions.add("probes",Json.GSON.toJsonTree(probes));
+        var playerOrder=Scenario.playerKeys(conditions);
+        if(!playerOrder.isEmpty())conditions.add("playerOrder",Json.GSON.toJsonTree(playerOrder));
+        deps.add("inputPolicy",obj("version",InputPolicy.VERSION,"timebase","T0","unit","gt",
+                "sampling","pre,actions,post,tick","waitPhase","post","resume","nextOpenAction","trials",policies));
+        var frozen=new Scenario(null,defs.name(test),defs.name(design),defs.name(envDecl),mounts,conditions,trials,deps).freeze(machine);
+        return LogicObservationPlan.freeze(frozen,machine);
+    }
+
+    private void expandTrials(Decl test,EntryBinding binding) {
         eval=eval.projections((expr,scope)->worldQuery(expr)
                 ?worldPosition(((Call)expr).args().getFirst().value(),scope):null);
         List<Cases> suites=test.body().stream().filter(Cases.class::isInstance).map(Cases.class::cast).toList();
@@ -190,12 +233,6 @@ final class TestCompiler {
             }
         }
         if(trials.isEmpty()) throw error(test,"EMPTY_CASES","用例为空");
-        if(!probes.isEmpty())conditions.add("probes",Json.GSON.toJsonTree(probes));
-        var playerOrder=Scenario.playerKeys(conditions);
-        if(!playerOrder.isEmpty())conditions.add("playerOrder",Json.GSON.toJsonTree(playerOrder));
-        deps.add("inputPolicy",obj("version",InputPolicy.VERSION,"timebase","T0","unit","gt",
-                "sampling","pre,actions,post,tick","waitPhase","post","resume","nextOpenAction","trials",policies));
-        return new Scenario(null,defs.name(test),defs.name(design),defs.name(envDecl),mounts,conditions,trials,deps).freeze(machine);
     }
 
     private Map<String,Object> environment(Decl d,List<Arg> params,Eval caller,Map<String,Object> vars,
@@ -231,6 +268,8 @@ final class TestCompiler {
         boolean selected=false;
         for(var s:d.body()) {
             if (s instanceof Command cmd && cmd.kind().equals("use")) continue;
+            if(logicPorts!=null && !(s instanceof Binding || s instanceof Assign))
+                throw error(s,"LOGIC_UNSUPPORTED","环境动作需要原版执行");
             if(s instanceof Assign a) {
                 if(a.target() instanceof Index i && key(i.target()).equals("mount")) {
                     var index=i.indices().getFirst();
@@ -460,6 +499,19 @@ final class TestCompiler {
         return query;
     }
     private List<Blueprint.Port> channels(Expr target,String name) {
+        if(logicPorts!=null) {
+            // The expansion frame already contains the resolved public lanes, still without positions.
+            var scalar=logicPorts.get(name);
+            if(scalar!=null)return List.of(scalar);
+            var lanes=new ArrayList<Blueprint.Port>();
+            for(int i=0;;i++) {
+                var pin=logicPorts.get(name+"["+i+"]");
+                if(pin==null)break;
+                lanes.add(pin);
+            }
+            if(lanes.isEmpty())throw error(target,"PORT",name);
+            return lanes;
+        }
         if (machine==null) throw error(target,"PORT",name);
         try { return Signals.channels(machine,name); }
         catch (IllegalArgumentException e) { throw error(target,"PORT",e.getMessage()); }
@@ -503,6 +555,13 @@ final class TestCompiler {
         t=0;
         actions.clear();
         for(var s:body)if(s instanceof Block b && b.kind().equals("teardown")) {
+            if(logicPorts!=null) {
+                // Cleanup is outside the trial timeline. Preserve its declaration without issuing its actions.
+                if(!b.body().isEmpty())pendingTeardown.add(obj("test",defs.name(bench),"trial",id,
+                        "trialIndex",trials.size()-1,"stage",phase,"source",testSource(b),"reference",defs.text(b),
+                        "status","pending","reason","NATIVE_REQUIRED teardown"));
+                continue;
+            }
             if(!conditions.has("teardown"))conditions.add("teardown",obj());
             block(b.body(),null,null);
             conditions.getAsJsonObject("teardown").add(id,obj("duration",t,"actions",actions));
@@ -510,6 +569,7 @@ final class TestCompiler {
     }
 
     private int time(Expr e) {
+        if(logicPorts!=null && live(e))throw error(e,"LOGIC_UNSUPPORTED","等待时长依赖运行时读数");
         int gt=ticks(value(e));
         if(gt<0)throw error(e,"NEGATIVE_DURATION",defs.text(e));
         return gt;
@@ -524,6 +584,7 @@ final class TestCompiler {
             observations.remove(index);
             variables.remove(index);
             vars.put(index,value);
+            if(Semantics.isV4())iterations.addLast(index+"="+value);
         }
         for (var s:body) {
             if (s instanceof Binding b) remember(restore,b.name());
@@ -531,6 +592,15 @@ final class TestCompiler {
             emit(List.of(s));
         }
         while(!restore.isEmpty())restore.removeLast().run();
+        if(index!=null && Semantics.isV4())iterations.removeLast();
+    }
+
+    private Blueprint.Source testSource(Stmt statement) {
+        var site=source(statement,bench.name(),phase);
+        if(iterations.isEmpty())return site;
+        var chain=new ArrayList<>(site.chain());
+        chain.addAll(iterations);
+        return new Blueprint.Source(site.file(),site.line(),site.column(),site.start(),site.end(),site.path(),site.reason(),chain);
     }
 
     private void remember(Deque<Runnable> restore,String name) {
@@ -566,6 +636,7 @@ final class TestCompiler {
     }
 
     private Pos worldPosition(Expr address,Map<String,Object> scope) {
+        if(logicPorts!=null)throw error(address,"LOGIC_UNSUPPORTED","求世界坐标需要安装后的布局");
         Cell where;
         if(dutPosition(address)) {
             if(address instanceof Call c && c.callee() instanceof Member m && m.name().equals("at"))
@@ -638,6 +709,10 @@ final class TestCompiler {
             var declaration=expression(c);
             observations.put(b.name(),declaration);
             vars.remove(b.name());
+            if(logicPorts!=null) {
+                action(new Action(t,"settlement",b.name(),declaration,src),false);
+                return;
+            }
             instruction(obj("settlement",declaration,"source",src));
             return;
         }
@@ -741,6 +816,8 @@ final class TestCompiler {
         script.add(step);
     }
     private void action(Action action,boolean needsOpen) {
+        // Evaluation and observation can follow a post check without opening a new tick.
+        if(logicPorts!=null && !needsOpen)action.data().addProperty("checksBefore",checks.size());
         instruction(obj("action",actions.size(),"needsOpen",needsOpen));
         actions.add(action);
     }
@@ -775,9 +852,12 @@ final class TestCompiler {
                 term=expression(((Command)statement).args().getFirst());
             }
             indices.add(checks.size());
-            checks.add(new Check(t,mode,window,term,source(statement,bench.name(),phase)));
+            checks.add(new Check(t,mode,window,term,testSource(statement)));
             longest=Math.max(longest,window);
         }
+        if(logicPorts!=null && indices.size()>1)for(int index:indices)
+            if(checks.get(index).mode().equals("eventually"))
+                waitGroupEnds.computeIfAbsent(trials.size(),k->new LinkedHashMap<>()).put(index,indices.getLast());
         instruction(obj("checks",indices));
         t=Math.addExact(t,longest);
         feedbackClosed=true;
@@ -785,7 +865,7 @@ final class TestCompiler {
 
     private void emit(List<Stmt> items) {
         for(var s:items) {
-            var location=source(s,bench.name(),phase);
+            var location=testSource(s);
             try {
                 switch(s) {
                     case Drive d -> drive(d,location);
@@ -1198,6 +1278,9 @@ final class TestCompiler {
             if (!(call.callee() instanceof Name method)) return null;
             String fn=method.name();
             if (defs.visible(bench).containsKey(fn)) return null;
+            if(logicPorts!=null && Set.of("world","blockAt","stateAt","quantity","entityCount","loaded","blockTicking",
+                    "entityTicking","entered","killedIn","deathDrops","deliveredOnce","naturalSpawns","newDeliveries","rate").contains(fn))
+                return obj("op",fn,"nativeOnly",true,"reference",defs.text(call));
             if(fn.equals("world"))return worldExpression(call.args().getFirst().value());
             if(fn.equals("rise") || fn.equals("fall"))return contact(call.args().getFirst().value(),obj("op",fn));
             if(fn.equals("singleRise")) {

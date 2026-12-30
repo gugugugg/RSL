@@ -11,7 +11,20 @@ import static dev.rsl.compiler.Sources.*;
 
 /** Compile offline. Nothing here requires a Minecraft or Fabric class. */
 public final class RslCompiler {
-    public record Output(Blueprint blueprint, Map<String,JsonObject> ir) {}
+    public record Output(Blueprint blueprint, Map<String,JsonObject> ir) {
+        public JsonObject materialization() {
+            var physical=ir instanceof IrStages output?output.header("physical"):ir.get("physical");
+            return physical==null?null:physical.getAsJsonObject("materialization");
+        }
+        public void bindExpansion(java.nio.file.Path archive) throws java.io.IOException {
+            if(!Semantics.isV4() || !LiteralLayout.flat(blueprint))return;
+            var layout=ir instanceof IrStages output?output.header("layout"):ir.get("layout");
+            if(layout!=null)layout.addProperty("literalBlueprintCrc32c",LiteralLayout.checksum(archive));
+        }
+        public void writeStages(java.nio.file.Path directory,String revision,String jobId) throws java.io.IOException {
+            IrStages.write(ir,blueprint,directory,revision,jobId);
+        }
+    }
     public record Tested(Output output, Scenario scenario) {}
     static final Set<String> BUILD_KINDS=Set.of("structure","redstone","component","machine","fn","type","record","enum","impl","implementation","const");
     private final Sources sources;
@@ -146,6 +159,39 @@ public final class RslCompiler {
                               Map<String,Blueprint.Source> origins,Map<String,Object> testParameters) {
         return compileTest(test,entry,parameters,budget,origins,testParameters,Map.of());
     }
+
+    /** Use the test header and the same pre-selection equations as a build, without entering layout. */
+    public LogicPlan logicPlan(String test,Map<String,Object> testParameters,WorkBudget budget) {
+        return logicPlan(test,testParameters,budget,Map.of());
+    }
+
+    public LogicPlan logicPlan(String test,Map<String,Object> testParameters,WorkBudget budget,
+                               Map<String,Blueprint.Source> testOrigins) {
+        try (var scope=Semantics.bind(semanticRevision); var meter=budget.bind()) {
+            var bench=sources.find(test);
+            var d=testTarget(bench);
+            check(bench);
+            check(d);
+            var binding=EntryBinding.create(sources,d,bench,Map.of(),Map.of(),testParameters,testOrigins);
+            var design=expand(binding,budget);
+            var root=design.frame();
+            try {
+                root.checkLogic(new LinkedHashMap<>());
+            } catch (dev.rsl.lang.SyntaxError failure) { throw failure.atStage("logic"); }
+            root.previewProviders();
+            var metadata=design.expansion().metadata;
+            var model=LogicComposition.compose(root,metadata.getAsJsonArray("logicContracts"),bench.target());
+            var portTypes=new JsonObject();
+            if(root.program!=null)root.program.ports().forEach((name,port)->portTypes.addProperty(name,port.type()));
+            else root.ports.forEach((name,port)->portTypes.addProperty(name,port.type()));
+            var testCompiler=planner(null);
+            var trials=testCompiler.logicTrials(bench,binding,root.ports);
+            return new LogicPlan(design.id(),sources.name(bench),model,trials,metadata.getAsJsonObject("parameters"),
+                    EntryBinding.values(binding.testValues(),bench.params(),null),portTypes,
+                    testCompiler.pendingTeardown(),testCompiler.waitGroupEnds());
+        }
+    }
+
     public Tested compileTest(String test,String entry,Map<String,Object> parameters,WorkBudget budget,
                               Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                               Map<String,Blueprint.Source> testLocations) {
@@ -221,11 +267,19 @@ public final class RslCompiler {
     public static JsonObject affected(JsonObject before,JsonObject after) { return IrDiff.compare(before,after); }
 
     private Output build(EntryBinding binding,WorkBudget budget) {
+        if(Semantics.isV4())return pipeline(binding,budget).build();
         var ir=pipeline(binding,budget).run("physical");
         return new Output(materialize(ir.get("physical")),ir);
     }
 
+    private record Expanded(Expansion expansion,Expansion.Frame frame,String id,JsonObject context) {}
+
     private IrPipeline pipeline(EntryBinding binding,WorkBudget budget) {
+        var design=expand(binding,budget);
+        return new IrPipeline(design.expansion(),design.frame(),design.id(),design.context());
+    }
+
+    private Expanded expand(EntryBinding binding,WorkBudget budget) {
         Decl d=binding.target();
         if (!Set.of("machine","component","redstone","structure").contains(d.kind()))
             throw error(d,"NOT_BUILDABLE",d.kind());
@@ -234,6 +288,8 @@ public final class RslCompiler {
         var used=sources.dependencies(d,BUILD_KINDS);
         for (var decl:used.values()) defs.append('\n').append(sources.canonicalName(decl)).append('\n').append(sources.text(decl));
         var expansion=new Expansion(sources,profile,id("definitions",defs.toString()),budget,policy);
+        describe(expansion.metadata);
+        expansion.literals=IncrementalLayout.literals(expansion,d,policy);
         Expansion.Frame frame;
         try {
             frame=expansion.expand(d,binding.caller(),binding.arguments(),binding.scope(),binding.origins(),binding.types(),binding.testOrigins());
@@ -244,7 +300,6 @@ public final class RslCompiler {
         var values=EntryBinding.values(expansion.rootArguments,d.params(),args);
         String design=id("design",defs.append('\n').append(identity(args)).append('\n').append(identity(values)).toString());
         var meta=expansion.metadata;
-        describe(meta);
         meta.add("parameters",values);
         meta.add("parameterOrigins",root.get("origins"));
         meta.add("parameterDeclarations",EntryBinding.declarations(d));
@@ -254,7 +309,7 @@ public final class RslCompiler {
                 "writePolicy",policy,"deterministic",true,"seeded",false));
         var context=Json.obj("symbols",IrState.symbols(sources,used.values()),"lock",dependencies,
                 "definitions",expansion.design,"writePolicy",policy);
-        return new IrPipeline(expansion,frame,design,context);
+        return new Expanded(expansion,frame,design,context);
     }
 
     /** Locations are evidence. Moving a test earlier in its file cannot change a construction argument. */
