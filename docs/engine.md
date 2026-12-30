@@ -53,6 +53,16 @@ $env:RSL_ENGINE_MODS = 'F:\RSL-local\components.jar;F:\RSL-local\workshop.jar'
 
 该配置只从本地进程读取。工程包不能替你选择可执行的 JAR。设置为空时只加载工具和清单规定的基础模组。仅识别方块名和状态域的扩展可能缺少行为适配，静态检查会列出待核对项。如果服务器实际档案和编译时使用的堆叠上限等规则不同，按 `profile_compare` 的差异重编并另存候选，再用新候选实测。
 
+## Windows 发行包的启动方式
+
+在发行包根目录用 `rsl.bat` 执行仿真或启动 MCP。使用 `java` 直接启动 MCP 时，游戏子进程沿用相同的启动策略，协调进程沿用调用方的 JVM 参数。协调进程检查本机引擎依赖，在同一批中复用已经核对的类路径和模组清单。每个试次仍启动独立 JVM，在自己的工作目录装入独立世界。版本或文件变化会重新核对。没有导出引擎目录时，Windows 仍需 PowerShell 7.2 从本机 Gradle 缓存解析依赖。
+
+- 使用已验证的 HotSpot Java 25 配置时，Windows 启动器优先使用一级即时编译和并行垃圾回收。游戏进程仍按 6 个逻辑处理器和 2500 MiB 最大 Java 堆配置。已有 `JAVA_TOOL_OPTIONS`、`JDK_JAVA_OPTIONS` 或 `_JAVA_OPTIONS` 时保留调用方的 JVM 调优设置。
+- 需要对照时，在启动工具的终端设置 `$env:RSL_ENGINE_TIER1 = '0'` 关闭这组 JVM 参数，或设置 `$env:RSL_DIRECT_ENGINE = '0'` 回到 PowerShell 启动流程。重新启动 MCP 后生效。用新的终端即可恢复默认设置。
+- 从源码树启动时仍可通过 Gradle 使用开发环境。以上 Windows 实测用时只适用于对应的 JDK、机器和负载。
+
+查看成员目录的 `timing.json`。每个试次的 `runner` 标明实际启动路径，`tier1` 标明工具是否主动应用该配置，`preparedReuse` 标明同一批中是否复用了准备结果。子进程的原生时刻见 `native-timing.json`。更多读法见[诊断与迁移指南](v13.md#归档与计量)。
+
 ## 在 Linux 上复验
 
 在本机已有可用的同版引擎目录和 Java 25 环境时，用包根目录的 `rsl` 入口。源代码和档案由工程包携带，游戏依赖由运行机器自行提供。可先做静态检查和旧报告复判，再启动新世界。若解压工具未保留脚本执行权限，可直接交给 shell。

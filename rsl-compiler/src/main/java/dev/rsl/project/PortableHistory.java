@@ -2,6 +2,7 @@ package dev.rsl.project;
 
 import com.google.gson.*;
 import dev.rsl.core.Json;
+import dev.rsl.core.Semantics;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -13,25 +14,31 @@ import java.util.zip.*;
 final class PortableHistory {
     private static final Set<String> RUN_FILES=Set.of("acceptance.json","scenario.json","report.json","observations.json",
             "profile-check.json","tick-usage.json","reservation.json","execution.json","site.json","history.rsev",
-            "installation.json","native-started.json");
-    private static final Set<String> OBSERVED=words("runId designId candidateId profileId profileCheck specId planId receipt "+
+            "installation.json","native-started.json","branch.json");
+    private static final Set<String> OBSERVED=words("runId designId candidateId fixtureId profileId profileCheck specId planId receipt "+
             "minecraft dimension seed mounts ports powerDrivers cells initialContentsByTrial spatialSamples injections teardown "+
             "players chunkMode chunkActivity site trials advancedGt maxGt tickUsage eventCounts dimensions "+
-            "playerParticipation chunkCommands transfers overlays portalLinks");
+            "playerParticipation chunkCommands transfers overlays portalLinks semanticRevision trialIndex "+
+            "keepExisting initialStateChanges capabilities requiredCapabilities world sitesByTrial worldsByTrial isolation");
     private static final Set<String> REPORT=words("schema measurementOnly specId profileId candidateId fixtureId designId "+
             "runId test runs environment assertions ports observedEdges inputs checks diagnostics trace status semanticRevision "+
             "obligations profileCheck planId rootJobId member role advancedGt reservedGt mapping candidateRevision specRevision "+
             "worldRevision groupRunId members rule revision bindings report unfinished kind metrics unappliedActions "+
-            "warnings assertionStatus unverifiedRequirements timingSemantics sampleCoverage unexecuted uncovered complete history branch teardown");
+            "warnings assertionStatus unverifiedRequirements timingSemantics sampleCoverage unexecuted uncovered complete history branch teardown "+
+            "attempt caseIndex baseSpecId level snapshotAttempt transport initialStateChanges protocols truthCoverage coverage coverageTotals");
     private static final Set<String> SCENARIO=words("specId name target environment mounts conditions trials dependencies");
-    private static final Set<String> GROUP=words("specId revision rule members");
-    private static final Set<String> ALLOCATION=words("allocation reservedGt rootJobId runId candidateId specId member role specRevision planId");
+    private static final Set<String> GROUP=words("specId revision rule members semanticRevision");
+    private static final Set<String> ALLOCATION=words("allocation allocations reservedGt rootJobId groupRunId parentRunId runId candidateId specId "+
+            "member role specRevision planId attempt semanticRevision trialIndex caseIndex baseSpecId");
+    private static final Set<String> BRANCH=words("parentRunId baseSpecId at phase trial exploratory mode comparison baseSpecRevision "+
+            "baseGroupRunId baseMember baseRole identities observeHistory inputs snapshot attemptedLevel recoveryStatus evidence "+
+            "checkpoint reason firstDifference inheritVerdict prefixVerified caseIndex case");
     private static final Map<String,Set<String>> FIELDS=Map.ofEntries(
             Map.entry("report.json",REPORT),Map.entry("observations.json",OBSERVED),
-            Map.entry("reservation.json",ALLOCATION),Map.entry("native-started.json",ALLOCATION),
-            Map.entry("tick-usage.json",words("advancedGt maxGt tickUsage")),
-            Map.entry("installation.json",words("candidateId profileId specId planId parts ports fixtures environment inputPolicy trials")),
-            Map.entry("execution.json",words("mode serverEndTicks levelTicks observedTicksPerSecond seed elapsedMs minecraft peakSampledHeapBytes runId")),
+            Map.entry("reservation.json",ALLOCATION),Map.entry("native-started.json",ALLOCATION),Map.entry("branch.json",BRANCH),
+            Map.entry("tick-usage.json",words("advancedGt maxGt tickUsage receipt trialIndex")),
+            Map.entry("installation.json",words("candidateId profileId specId planId parts ports fixtures environment inputPolicy trials semanticRevision")),
+            Map.entry("execution.json",words("mode serverEndTicks levelTicks observedTicksPerSecond seed elapsedMs minecraft peakSampledHeapBytes runId trials")),
             Map.entry("site.json",words("status seed minY maxY rules chunks conflicts unknown assumptions dimensions")),
             Map.entry("profile-check.json",words("compiled running identical status references referencesByRegistry changedMods changedSettings "+
                     "packsChanged compiledPacks runningPacks conflicts usedChanges unusedChanges semanticGaps")));
@@ -40,6 +47,14 @@ final class PortableHistory {
     private static final Pattern LOCAL=Pattern.compile("(?i)(?:^|[\\s\"'=])(?:[a-z]:[\\\\/]|\\\\\\\\|/(?:home|tmp|mnt|users|"+
             "var|opt|root|private|srv|media|volumes)/|file:/+)|(?:bearer\\s+|sk-[a-z0-9_-]{8,}|https?://[^\\s/]+:[^\\s@]+@)");
     private static Set<String> words(String names) { return Set.of(names.split(" ")); }
+
+    static boolean attachment(String name) {
+        String[] path=name.split("/");
+        if (path.length<4 || !path[2].matches("[a-zA-Z0-9_-]+")) return false;
+        if (path.length==4) return RUN_FILES.contains(path[3]);
+        return path.length==6 && path[3].equals("history") && path[4].matches("[0-9]+")
+                && path[5].matches("pre--?[0-9]+[.]rssp");
+    }
     private final JsonObject bundle;
     private final List<String> included,omitted;
     private final JsonArray redactions=new JsonArray(), external=new JsonArray();
@@ -58,18 +73,29 @@ final class PortableHistory {
         return node!=null && node.isJsonPrimitive() && node.getAsJsonPrimitive().isString()
                 && LOCAL.matcher(node.getAsString()).find();
     }
+    // WorldCopy puts absolute plan, directory and source names into each world's receipt.
+    // Keep bundle-relative references such as trials/0/run-... and history/0/pre-0.rssp.
+    private static boolean localLocator(String key,JsonElement value) {
+        if (!key.equals("plan") && !key.equals("directory") && !key.equals("source")
+                && !key.equals("path") && !key.equals("snapshot")) return false;
+        if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) return false;
+        String path=value.getAsString().replace('\\','/');
+        return path.startsWith("/") || path.startsWith("../") || path.contains("/../");
+    }
     private void select(JsonObject record,Set<String> fields,String label) {
         for (String field:List.copyOf(record.keySet())) if (!fields.contains(field)) {
             record.remove(field);
             redactions.add(label+"#"+(LOCAL.matcher(field).find()?"local-path":field));
         }
+        if (record.has("branch") && record.get("branch").isJsonObject())
+            select(record.getAsJsonObject("branch"),BRANCH,label);
     }
     private void scrub(JsonElement node,String label) {
         if (node.isJsonObject()) {
             for (var it=node.getAsJsonObject().entrySet().iterator();it.hasNext();) {
                 var pair=it.next();
                 String key=pair.getKey();
-                if (privateField(key) || LOCAL.matcher(key).find() || local(pair.getValue())) {
+                if (privateField(key) || LOCAL.matcher(key).find() || local(pair.getValue()) || localLocator(key,pair.getValue())) {
                     it.remove();
                     redactions.add(label+"#"+(LOCAL.matcher(key).find()?"local-path":key));
                 } else scrub(pair.getValue(),label);
@@ -145,13 +171,20 @@ final class PortableHistory {
             var header=record.get("index");
             var payload=record.get("observations");
             if (header==null || !header.isJsonObject() || payload==null || !payload.isJsonObject() ||
-                    !"rsl.events/2".equals(string(header.getAsJsonObject(),"format")) ||
                     !id.equals(string(header.getAsJsonObject(),"runId")) || !id.equals(string(payload.getAsJsonObject(),"runId"))) {
                 omitted.add(label);return true;
             }
+            var index=header.getAsJsonObject();
+            String format=string(index,"format");
+            if ("rsl.events/3".equals(format)) {
+                if (!Semantics.isV3(Semantics.revision(index)) || !Objects.equals(index.get("semanticRevision"),bundle.get("semanticRevision")))
+                    throw new IOException("SEMANTIC_REVISION "+label+" "+format);
+            } else if (!"rsl.events/2".equals(format) || Semantics.isV3(Semantics.revision(bundle))) {
+                throw new IOException("HISTORY_FORMAT "+label+" "+format);
+            }
             checkCandidate(payload.getAsJsonObject(),id);
-            select(record,Set.of("index","observations"),label);
-            select(header.getAsJsonObject(),Set.of("format","runId","file","trials"),label);
+            select(record,Set.of("index","observations","branch"),label);
+            select(index,Set.of("format","runId","file","trials","semanticRevision","capabilities","requiredCapabilities"),label);
             select(payload.getAsJsonObject(),OBSERVED,label);
             scrub(record,label);
             var bytes=new ByteArrayOutputStream();
@@ -224,6 +257,17 @@ final class PortableHistory {
                 record=portableSpec(record,false);
             } else {
                 select(record,FIELDS.get(name),label);
+                if (name.equals("observations.json")) {
+                    checkCandidate(record,id);
+                    if (!id.equals(string(record,"runId"))) throw new IOException("RUN_SCOPE_MISMATCH "+label+" runId");
+                }
+                if (name.equals("report.json") && record.has("snapshotAttempt")) {
+                    var retry=record.getAsJsonObject("snapshotAttempt");
+                    select(retry,Set.of("runId","report","branch"),label);
+                    String attempt=string(retry,"runId");
+                    if (attempt.matches("[a-zA-Z0-9_-]+")) retry.addProperty("report","../"+attempt+"/report.json");
+                    else retry.remove("report");
+                }
                 if (name.equals("report.json") && record.has("members")) {
                     record.addProperty("report","report.json");
                     for (var member:record.getAsJsonArray("members")) {
@@ -307,11 +351,19 @@ final class PortableHistory {
             try (var files=Files.list(dir)) {
                 for (var file:files.sorted().toList()) include(zip,file,id);
             }
+            // Preserve the legacy marker when only history.rsev carries the independent branch record.
+            if (report.has("branch") && !Files.exists(dir.resolve("branch.json"))) omitted.add(id+"/branch.json");
+            if (report.has("snapshotAttempt") && !Files.exists(dir.resolve("snapshot-attempt.json"))) omitted.add(id+"/snapshot-attempt.json");
         } else include(zip,item,id);
         bundle.add("runs",Json.GSON.toJsonTree(runs));
     }
     private void checkCandidate(JsonObject record,String run) throws IOException {
-        for (String key:List.of("candidateId","profileId","designId","specId"))
+        if (record.has("semanticRevision") && !Objects.equals(record.get("semanticRevision"),bundle.get("semanticRevision"))
+                || Semantics.isV3(Semantics.revision(bundle)) && !record.has("semanticRevision"))
+            throw new IOException("SEMANTIC_REVISION "+run+" 与工程修订不一致");
+        for (String key:List.of("profileId","designId","specId"))
             if (!Objects.equals(record.get(key),bundle.get(key))) throw new IOException("RUN_SCOPE_MISMATCH "+run+" "+key);
+        var candidate=record.has("fixtureId")?record.get("fixtureId"):record.get("candidateId");
+        if (!Objects.equals(candidate,bundle.get("candidateId"))) throw new IOException("RUN_SCOPE_MISMATCH "+run+" candidateId");
     }
 }

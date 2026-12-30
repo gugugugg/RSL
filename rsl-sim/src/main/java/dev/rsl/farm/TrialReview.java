@@ -75,6 +75,79 @@ public final class TrialReview {
         return missing;
     }
 
+    private static void participation(Blueprint bp,Scenario scenario,JsonObject actual,JsonObject raw,
+                                      JsonArray clauses,JsonObject history,JsonObject result) {
+        if(history==null)return;
+        int start=Integer.MAX_VALUE,through=0;
+        var subjects=new JsonArray();
+        if(result.has("readSet") && history.has("subscriptions")) {
+            var subscriptions=history.getAsJsonObject("subscriptions");
+            for(var value:result.getAsJsonArray("readSet")) {
+                var read=value.getAsJsonObject();
+                if(!read.has("subscription"))continue;
+                var sub=subscriptions.getAsJsonObject(read.get("subscription").getAsString());
+                if(sub==null || !sub.has("expression"))continue;
+                var source=sub.getAsJsonObject("expression");
+                if(!new JsonPrimitive("naturalSpawns").equals(source.get("name")))continue;
+                subjects.add(source);
+                start=Math.min(start,integer(sub,"fromGt",0));
+                through=Math.max(through,integer(read,"toGt",0));
+            }
+        } else for(var e:clauses) {
+            var clause=e.getAsJsonObject();
+            int from=naturalStart(clause.get("expression"),history);
+            if(from==Integer.MAX_VALUE)continue;
+            subjects.add(clause);
+            start=Math.min(start,from);
+            through=Math.max(through,integer(result,"matchedGt",integer(clause,"deadlineGt",0)));
+        }
+        if(start==Integer.MAX_VALUE)return;
+        if(result.has("window") && result.get("window").isJsonObject()) {
+            var window=result.getAsJsonObject("window");
+            start=integer(window,"fromGt",start);
+            through=integer(window,"toGt",through);
+        }
+        var targets=SpawnTarget.requested(Installation.of(bp,scenario),subjects);
+        var plan=FarmObservation.plan(scenario,result.get("trial").getAsString());
+        boolean assigned=plan!=null && (!plan.has("group") || plan.get("group").equals(result.get("group")))
+                && integer(plan,"fromGt",start)==start && integer(plan,"windowGt",through-start)==through-start
+                && subjects.asList().stream().allMatch(s->FarmSample.matchingSpawn(s.getAsJsonObject(),plan));
+        var evidence=Participation.summarize(raw,scenario,actual,targets,start,through,
+                assigned?plan:new JsonObject(),true,subjects);
+        result.addProperty("conditionScope",assigned?"FROZEN_SAMPLE":"OBSERVATION");
+        // The trace remains in the original record. Keep the exact ranges and counts once per check.
+        evidence.remove("participationPeriods");
+        result.add("participation",evidence);
+        result.add("condition",evidence.get("status"));
+        if(!"PASS".equals(evidence.get("status").getAsString()) && !"ERROR".equals(result.get("status").getAsString())) {
+            result.add("observedStatus",result.get("status"));
+            String status=evidence.get("status").getAsString();
+            result.addProperty("status",status.equals("UNKNOWN")?"INCONCLUSIVE":status);
+            if(evidence.has("responsibility"))result.add("responsibility",evidence.get("responsibility"));
+            result.add("reason",evidence.get("reason"));
+            if(evidence.has("missingParticipation"))result.add("missingParticipation",evidence.get("missingParticipation"));
+        }
+    }
+
+    private static boolean emptyDropPath(JsonElement node,JsonObject history) {
+        if(node==null || history==null || !history.has("facts"))return false;
+        if(node.isJsonArray())for(var child:node.getAsJsonArray())if(emptyDropPath(child,history))return true;
+        if(!node.isJsonObject())return false;
+        var expr=node.getAsJsonObject();
+        if(new JsonPrimitive("deliveredOnce").equals(expr.get("name")) && expr.has("source")) {
+            var source=expr.getAsJsonObject("source");
+            if(new JsonPrimitive("deathDrops").equals(source.get("name")) && source.has("source") && source.has("item"))
+                for(var value:history.getAsJsonArray("facts")) {
+                    var fact=value.getAsJsonObject();
+                    if(new JsonPrimitive("settled").equals(fact.get("kind")) && fact.has("drops")
+                            && Objects.equals(fact.get("alias"),source.getAsJsonObject("source").get("name"))
+                            && integer(fact.getAsJsonObject("drops"),source.get("item").getAsString(),0)==0)return true;
+                }
+        }
+        for(var child:expr.entrySet())if(emptyDropPath(child.getValue(),history))return true;
+        return false;
+    }
+
     public static JsonObject evaluate(Blueprint bp,Scenario scenario,Scenario.Trial trial,JsonObject actual) {
         return evaluate(bp,scenario,trial,actual,actual);
     }
@@ -91,6 +164,7 @@ public final class TrialReview {
         var diagnostics=new JsonArray();
         var metrics=new JsonArray();
         var history=actual.getAsJsonObject("history");
+        boolean v3=Semantics.isV3(Semantics.revision(scenario.dependencies()));
         if(actual.has("skipped"))for(var e:actual.getAsJsonArray("skipped")) {
             var row=e.getAsJsonObject();
             if(!row.has("reason") || !Set.of("DEATH_NOT_MATCHED","DEATH_NOT_SETTLED")
@@ -120,6 +194,7 @@ public final class TrialReview {
             var spec=obj("check",index,"mode",c.mode(),"expression",c.expression(),
                     "fromGt",start,"deadlineGt",integer(f,"deadlineGt",start+c.window()),
                     "cursorSeq",integer(f,"cursorSeq",-1),"source",c.source());
+            if(v3)spec.addProperty("resolvedCheckIndex",i);
             groups.computeIfAbsent(integer(c.expression(),"groupIndex",integer(f,"group",index)),k->new JsonArray()).add(spec);
         }
         if(groups.isEmpty() && unexecuted.isEmpty()) return new JsonObject();
@@ -135,11 +210,23 @@ public final class TrialReview {
             result.add("source",first.get("source"));
             result.add("clauses",clauses);
             result.addProperty("mode",clauses.size()==1?first.get("mode").getAsString():"all");
+            if(v3) {
+                result.add("resolvedCheckIndex",first.get("resolvedCheckIndex"));
+                participation(bp,scenario,actual,raw,clauses,history,result);
+            }
             if(result.get("mode").getAsString().equals("report")) {
                 metrics.add(result);
                 continue;
             }
-            var missing=missingParticipation(raw,scenario,trial.id(),clauses,history);
+            if(v3 && emptyDropPath(clauses,history)) {
+                uncovered.add(obj("trial",trial.id(),"group",entry.getKey(),"reason","NO_DROPS",
+                        "resolvedCheckIndex",first.get("resolvedCheckIndex"),"source",first.get("source")));
+                if("PASS".equals(result.get("status").getAsString())) {
+                    result.addProperty("status","INCONCLUSIVE");
+                    result.addProperty("reason","NO_DROPS");
+                }
+            }
+            var missing=v3?new JsonArray():missingParticipation(raw,scenario,trial.id(),clauses,history);
             if(!missing.isEmpty() && !result.get("status").getAsString().equals("ERROR")) {
                 result.add("observedStatus",result.get("status"));
                 result.addProperty("status","INCONCLUSIVE");
@@ -150,10 +237,17 @@ public final class TrialReview {
             checks.add(result);
             String status=result.get("status").getAsString();
             if(!status.equals("PASS")) {
-                diagnostics.add(obj("code",result.has("reason")?result.get("reason").getAsString():"LOGISTICS_"+status,
+                var diagnostic=obj("code",result.has("reason")?result.get("reason").getAsString():"LOGISTICS_"+status,
                         "status",status,"stage","observation","trial",trial.id(),"group",entry.getKey(),
                         "source",first.get("source"),"gt",result.has("firstViolationGt")?result.get("firstViolationGt"):first.get("fromGt"),
-                        "message",result.has("message")?result.get("message").getAsString():"物流联合历史判定 "+status));
+                        "message",result.has("message")?result.get("message").getAsString():"物流联合历史判定 "+status);
+                if(v3) {
+                    diagnostic.add("resolvedCheckIndex",first.get("resolvedCheckIndex"));
+                    if(result.has("responsibility"))diagnostic.add("responsibility",result.get("responsibility"));
+                    else if("INCONCLUSIVE".equals(status))diagnostic.addProperty("responsibility","evidence");
+                    if(result.has("participation"))diagnostic.addProperty("basis","observations.json#playerParticipation");
+                }
+                diagnostics.add(diagnostic);
                 severity=Math.max(severity,SEVERITY.indexOf(status));
             }
             if(result.has("uncovered"))uncovered.addAll(result.getAsJsonArray("uncovered"));

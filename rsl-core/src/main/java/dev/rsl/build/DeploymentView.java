@@ -81,14 +81,53 @@ public final class DeploymentView {
         var names=dict(record,"named");
         for (var key:names.keySet()) position(names,key,t);
     }
+    private void contacts(JsonObject check) {
+        for(String side:List.of("sourceContact","destinationContact","requestKeyContact","responseKeyContact")) {
+            var pin=check.getAsJsonObject(side);
+            if(pin==null || !pin.has("part"))continue;
+            var t=transform(pin);
+            position(pin,"pos",t);
+            direction(pin,"face",t);
+        }
+    }
+    private void installedChecks(JsonObject meta) {
+        for(var item:entries(meta,"obligations")) {
+            var check=item.getAsJsonObject();
+            if(check.has("worldPos"))position(check,"worldPos",transform(check));
+            if(check.has("worldFace"))direction(check,"worldFace",transform(check));
+            contacts(check);
+            for(var value:entries(check,"measurements")) {
+                var reading=value.getAsJsonObject();
+                contacts(reading);
+                if(!PortOffset.isOffset(reading))continue;
+                direction(reading,"installedAxis",transform(check));
+                var distance=PortOffset.read(reading);
+                if(distance==null || !PortOffset.satisfies(check,distance))
+                    throw new IllegalArgumentException("PORT_OFFSET "+check.get("text")+" 部署后未能核实");
+                reading.addProperty("measuredValue",distance);
+            }
+        }
+    }
     private void metadata(JsonObject meta,List<Blueprint.Part> parts) {
+        if(Semantics.isV3(Semantics.revision(meta)))installedChecks(meta);
         for (var p:parts) {
             var t=transform(p.id());
             var binding=dict(dict(meta,"partBindings"),p.id());
             anchors(binding,t);
             if (p.min()!=null) binding.add("origin",GSON.toJsonTree(p.min().scale(-1)));
             for (var item:entries(binding,"mappings")) compose(item.getAsJsonObject(),"transform",t);
-            area(dict(meta,"spaceUsage").get(p.id()),t);
+            var usage=dict(dict(meta,"spaceUsage"),p.id());
+            area(usage,t);
+            if(Semantics.isV3(Semantics.revision(meta)))for(var entry:entries(usage,"mechanical")) {
+                var stroke=entry.getAsJsonObject();
+                position(stroke,"from",t);
+                direction(stroke,"direction",t);
+                for(var load:entries(stroke,"payload")) {
+                    position(load.getAsJsonObject(),"from",t);
+                    position(load.getAsJsonObject(),"to",t);
+                }
+                for(var overlap:entries(stroke,"possibleConflicts"))position(overlap.getAsJsonObject(),"at",t);
+            }
         }
         if (parts.size()==1) anchors(dict(dict(meta,"anchors"),""),transform(parts.getFirst().id()));
         for (var item:entries(meta,"partTable")) {

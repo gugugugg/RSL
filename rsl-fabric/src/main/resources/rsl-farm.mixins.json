@@ -3,8 +3,9 @@
   "package": "dev.rsl.farm.mixin",
   "plugin": "dev.rsl.farm.mixin.FarmSelection",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["SpawnPass", "CapPlayers", "AddedEntity", "DeathLoot", "SlimeSplit",
-             "EntityMotion", "ItemMerge", "HopperTransfer", "FurnaceTransfer"],
+  "mixins": ["SpawnPass", "CapPlayers", "SpawnSelection", "SpawnDecision", "AddedEntity", "DeathLoot", "SlimeSplit",
+             "EntityMotion", "ItemMerge", "HopperTransfer", "FurnaceTransfer", "ChestHalves",
+             "Dispensing", "SelectedSlot", "DispenseAttempts", "EjectedItem"],
   "client": ["FarmSmoke"],
   "injectors": { "defaultRequire": 1 }
 }

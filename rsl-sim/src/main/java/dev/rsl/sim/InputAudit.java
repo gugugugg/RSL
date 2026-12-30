@@ -15,6 +15,9 @@ public final class InputAudit {
 
     @FunctionalInterface interface Findings {
         void record(Status status, String code, String message);
+        default void injection(Status status,String code,String message,Action action,JsonObject reading,int index) {
+            record(status,code,message);
+        }
     }
 
     static boolean required(Scenario spec, JsonObject actual) {
@@ -369,7 +372,7 @@ public final class InputAudit {
             var world = pos.add(spec.mount(part).sub(bp.part(part).anchor()));
             if (!row.has("request") || !row.has("effectiveGt") || !row.has("effectiveNativeTime")
                     || !row.has("uuid") && !(row.has("before") && row.has("after"))) {
-                findings.record(Status.INCONCLUSIVE, "MISSING_READBACK", label);
+                findings.injection(Status.INCONCLUSIVE,"MISSING_READBACK",label,action,row,i);
                 continue;
             }
             int amount = request.has("count") ? request.get("count").getAsInt() : 1;
@@ -383,7 +386,7 @@ public final class InputAudit {
                     || !matches(row, "effectiveGt", action.gt()) || !matches(row, "effectiveNativeTime", origin + action.gt())
                     || row.has("after") && count(array(row, "after"), request.get("id"))
                         - count(array(row, "before"), request.get("id")) != amount)
-                findings.record(Status.ERROR, "INJECTION_READBACK", label + " 数量、目标或生效时刻不符");
+                findings.injection(Status.ERROR,"INJECTION_READBACK",label + " 数量、目标或生效时刻不符",action,row,i);
         }
     }
 

@@ -2,9 +2,7 @@ package dev.rsl.engine;
 
 import com.google.gson.JsonObject;
 import com.mojang.authlib.GameProfile;
-import dev.rsl.core.Json;
-import dev.rsl.core.Pos;
-import dev.rsl.core.Scenario;
+import dev.rsl.core.*;
 import dev.rsl.probe.AfkPlayer;
 import dev.rsl.farm.TrialParticipant;
 import net.minecraft.core.Direction;
@@ -12,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.BlockHitResult;
@@ -36,10 +35,13 @@ final class NativeActors {
     private final Map<ServerPlayer,Set<Long>> selectedChunks=new HashMap<>();
     private ServerLevel examining;
     private ChunkPos query;
+    private final SpawnParticipation decisions;
 
-    NativeActors(ServerLevel level, JsonObject conditions) {
+    NativeActors(ServerLevel level, Scenario scenario, Blueprint candidate, Scenario.Trial plan) {
         this.level = level;
-        this.conditions = conditions;
+        this.conditions = scenario.conditions();
+        decisions=Semantics.isV3(Semantics.revision(scenario.dependencies()))?
+                new SpawnParticipation(scenario,candidate,plan,players,participation):null;
     }
 
     private static Vec3 point(JsonObject p) {
@@ -76,9 +78,29 @@ final class NativeActors {
     ServerLevel dimension(String name) { return players.get(name).level(); }
     ServerPlayer player(String name) { return players.get(name); }
 
-    void pass(ServerLevel world,ChunkPos pos) { examining=world; query=pos; }
+    void selection(ServerLevel world,boolean complete) {
+        if(decisions!=null)decisions.selection(world,complete);
+    }
+    void decision(ChunkPos pos,ServerPlayer player,MobCategory category) {
+        if(decisions!=null && examining!=null && pos.equals(query))decisions.consulted(examining,pos,player,category);
+    }
+    void cap(ChunkPos pos,MobCategory category,boolean accepted) {
+        if(decisions!=null && examining!=null && pos.equals(query))decisions.cap(examining,pos,category,accepted);
+    }
+    void pass(ServerLevel world,ChunkPos pos) {
+        examining=world;
+        query=pos;
+        if(decisions!=null && world!=null)decisions.pass(world,pos);
+    }
+    void birth(ServerLevel world,ChunkPos pos) {
+        if(decisions!=null && examining==world && pos.equals(query))decisions.birth(world,pos);
+    }
     void selected(ChunkPos pos,List<ServerPlayer> near) {
         if(examining==null || !pos.equals(query))return;
+        if(decisions!=null) {
+            decisions.near(near);
+            return;
+        }
         examined.add(examining);
         for(var player:near)if(players.containsValue(player)) {
             participants.add(player);
@@ -86,6 +108,10 @@ final class NativeActors {
         }
     }
     void observe(int gt) {
+        if(decisions!=null) {
+            decisions.finish(gt);
+            return;
+        }
         if(gt>0)players.forEach((name,player)->{
             var world=player.level();
             var actual=selectedChunks.getOrDefault(player,Set.of());

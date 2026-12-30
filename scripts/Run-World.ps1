@@ -9,7 +9,8 @@ param(
     [string]$JavaHome,
     [int]$Window,
     [switch]$Client,
-    [switch]$Offline
+    [switch]$Offline,
+    [Parameter(DontShow)][System.Collections.IDictionary]$TrialPlan
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
@@ -20,14 +21,12 @@ if (!(Test-Path -LiteralPath (Join-Path $root 'gradlew.bat'))) {
 $dest=[IO.Path]::GetFullPath($Results,(Get-Location).Path)
 $inputRef=if (Test-Path -LiteralPath $InputPath) { (Resolve-Path -LiteralPath $InputPath).Path } else { $InputPath }
 . "$PSScriptRoot/World-Trials.ps1"
-if (Invoke-RslTrialWorlds -Root $root -Launcher $PSCommandPath -Dest $dest -InputRef $inputRef -Id $Id -Mode $Mode -JavaHome $JavaHome -World $World -Offline:$Offline -Client:$Client -Window $Window) { return }
+if (!$TrialPlan) { $TrialPlan=Read-RslWorldPlan -InputRef $inputRef -Mode $Mode -Client:$Client }
+if (Invoke-RslTrialWorlds -Root $root -Launcher $PSCommandPath -Dest $dest -InputRef $inputRef -Id $Id -Mode $Mode -JavaHome $JavaHome -World $World -Offline:$Offline -Client:$Client -Window $Window -Plan $TrialPlan) { return }
 if ($World) { $World=(Resolve-Path -LiteralPath $World).Path }
 elseif (!$Client -and $Mode -in 'execute','batch') {
-    $scenario=Join-Path $inputRef 'scenario.json'
-    if (Test-Path -LiteralPath $scenario) {
-        $origin=(Get-Content -LiteralPath $scenario -Raw | ConvertFrom-Json -AsHashtable).conditions.world
-        if ($origin.kind -in 'copy','backup','seed' -or $origin.overlays) { $World=(Resolve-Path -LiteralPath $scenario).Path }
-    }
+    $origin=$TrialPlan.conditions.world
+    if ($origin.kind -in 'copy','backup','seed' -or $origin.overlays) { $World=Join-Path $inputRef 'scenario.json' }
 }
 $oldJava,$oldPath,$oldTmp,$oldTemp=$env:JAVA_HOME,$env:Path,$env:TMP,$env:TEMP
 Push-Location -LiteralPath $root

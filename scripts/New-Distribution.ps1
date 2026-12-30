@@ -9,7 +9,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-if (!$Destination) { $Destination=Join-Path $root "dist/RSL-$Version-v1.2-stage8" }
+if (!$Destination) { $Destination=Join-Path $root "dist/RSL-$Version-v1.3" }
 $target=[IO.Path]::GetFullPath($Destination,(Get-Location).Path)
 if (Test-Path -LiteralPath $target) { throw "输出目录已存在，请指定新目录 $target" }
 foreach($dir in 'tools/lib','mods','library/official','scripts','sdk/python','examples','docs','preview') {
@@ -24,7 +24,7 @@ Copy-Item -LiteralPath "$root/rsl.bat" -Destination $target
 foreach($script in 'Run-World.ps1','World-Trials.ps1','Start-Engine.ps1','Prepare-Engine.ps1','ReadCandidate.java','Test-Portable.ps1','Run-Calibration.ps1','verify_calibration.py') {
    Copy-Item -LiteralPath "$PSScriptRoot/$script" -Destination "$target/scripts"
 }
-Copy-Item -LiteralPath "$root/scripts/rsl-unix.sh" -Destination "$target/rsl"
+[IO.File]::WriteAllText("$target/rsl",[IO.File]::ReadAllText("$root/scripts/rsl-unix.sh").Replace("`r`n","`n"),[Text.UTF8Encoding]::new($false))
 $evidence=Join-Path $root 'evidence/phase8-v12'
 if (!$Portable) { $Portable=Join-Path $evidence "portable" }
 if (!$Development) {
@@ -68,7 +68,7 @@ if (Test-Path -LiteralPath "$root/docs/guide.md") {
     ($guide -replace '\]\(([A-Za-z0-9_-]+\.md)\)','](docs/$1)') |Set-Content -Encoding utf8 -LiteralPath "$target/README.md"
 }
 $files=Get-ChildItem -LiteralPath $target -Recurse -File
-[ordered]@{version=$Version; build='v1.2-stage8'; semanticRevision='rsl-1.0-draft.2'; minecraft='26.4.1'; files=@($files|ForEach-Object {
+[ordered]@{version=$Version; build='v1.3'; semanticRevision='rsl-1.0-draft.3'; supportedSemanticRevisions=@('rsl-1.0-draft.2','rsl-1.0-draft.3'); minecraft='26.4.1'; files=@($files|ForEach-Object {
     [ordered]@{name=[IO.Path]::GetRelativePath($target,$_.FullName).Replace('\','/');bytes=$_.Length}
 })} |ConvertTo-Json -Depth 4|Set-Content -Encoding utf8 -LiteralPath "$target/manifest.json"
 if($Archive) {

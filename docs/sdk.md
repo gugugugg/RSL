@@ -9,6 +9,8 @@ $env:PYTHONPATH = (Resolve-Path 'sdk/python').Path
 
 `Client()` 优先使用环境变量 `RSL_BIN` 指向的启动器。Windows 下接着查找仓库根目录的 `rsl.bat`，然后依次尝试 `rsl-tools/build/install/rsl/lib/` 的 Java 类路径和 PATH 里的启动器。从发行包根目录启动 Java 时，也可以传入 `Client(["java", "-cp", "tools/lib/*", "dev.rsl.tools.Main"])`。从源码工程调用时把类路径换成 `rsl-tools/build/install/rsl/lib/*`。命令末尾的 `serve` 或 `mcp` 由 SDK 添加。若提供 `cwd`，Java 进程以它为工作目录。
 
+查看[分次摘要、失败解释与局部取证](v13.md)，可从一次提交定位到具体试次及原生记录。
+
 ## 传入测试参数并核对蓝图
 
 从解压后的工具包根目录运行。将 `Client()` 改为 `Client(mcp=True)` 可用 MCP 执行相同的查询和编译。

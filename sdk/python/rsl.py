@@ -164,11 +164,11 @@ class Client:
     def library_promote(self, id, version, *, project=None) -> dict:
         return self._invoke("library_promote", id=id, version=version, project=project)
 
-    def lock_preview(self, project=None) -> dict:
-        return self._invoke("lock_preview", project=project)
+    def lock_preview(self, project=None, *, semantic_revision=None) -> dict:
+        return self._invoke("lock_preview", project=project, semanticRevision=semantic_revision)
 
-    def lock_update(self, project=None) -> dict:
-        return self._invoke("lock_update", project=project)
+    def lock_update(self, project=None, *, semantic_revision=None, out=None) -> dict:
+        return self._invoke("lock_update", project=project, semanticRevision=semantic_revision, out=out)
 
     def library_search(self, query=None, *, project=None, tags=None, version=None, interfaces=None,
                        max_volume=None, kind=None, tier=None, conditions=None, shape=None, max_width=None,
@@ -195,10 +195,12 @@ class Client:
 
     def design_compile(self, entry=None, *, project=None, test=None, out=None, parameters=None, revision=None,
                        budget=None, spec=None, spec_id=None, spec_from_run=None, test_parameters=None,
-                       root_job_id=None, incremental_from=None, site=None, profile_id=None) -> dict:
+                       root_job_id=None, incremental_from=None, site=None, profile_id=None,
+                       farm_plan=None, farm_slots=None) -> dict:
         return self._invoke("design_compile", project=project, entry=entry, test=test, out=out, revision=revision,
                             parameters=parameters, budget=budget, spec=spec, testParameters=test_parameters,
-                            specId=spec_id, specFromRun=spec_from_run, rootJobId=root_job_id, incrementalFrom=incremental_from, site=site, profileId=profile_id)
+                            specId=spec_id, specFromRun=spec_from_run, rootJobId=root_job_id, incrementalFrom=incremental_from,
+                            site=site, profileId=profile_id, farmPlan=farm_plan, farmSlots=farm_slots)
 
     def design_optimize(self, *, project=None, entry=None, budget=None, objectives=None, root_job_id=None,
                         parameters=None, variants=None, test=None, spec=None, test_parameters=None,
@@ -266,8 +268,10 @@ class Client:
         return self._invoke("history_restore", runId=run_id, at=at, project=project, trial=trial, environment=environment,
                             snapshot=snapshot, offline=offline, budget=budget, rootJobId=root_job_id)
 
-    def logistics_review(self, events, queries, *, checks=None, samples=None) -> dict:
-        return self._invoke("logistics_review", events=events, queries=queries, checks=checks, samples=samples)
+    def logistics_review(self, events, queries, *, checks=None, samples=None, semantic_revision=None,
+                         gaps=None, operations=None, facts=None) -> dict:
+        return self._invoke("logistics_review", events=events, queries=queries, checks=checks, samples=samples,
+                            semanticRevision=semantic_revision, gaps=gaps, operations=operations, facts=facts)
 
     def farm_statistics(self, plan, samples) -> dict:
         return self._invoke("farm_statistics", plan=plan, samples=samples)
@@ -291,10 +295,12 @@ class Client:
 
     def trace_read(self, report, *, port=None, start=None, end=None, trial=None, project=None, blueprint=None,
                    offset=None, limit=None, part_id=None, pos=None, event=None, network=None, cursor=None,
-                   view=None, phase=None, instance=None, out=None, minimum=None, maximum=None) -> dict:
+                   view=None, phase=None, instance=None, out=None, minimum=None, maximum=None,
+                   evidence_ref=None, page_ref=None) -> dict:
         return self._invoke("trace_read", report=report, port=port, trial=trial, offset=offset, limit=limit,
                             project=project, blueprint=blueprint, partId=part_id, pos=pos, event=event, network=network,
                             cursor=cursor, view=view, phase=phase, instance=instance, out=out, min=minimum, max=maximum,
+                            evidenceRef=evidence_ref, pageRef=page_ref,
                             **{"from": start, "to": end})
 
     def source_locate(self, blueprint, *, instance=None, pos=None, port=None, part_id=None, project=None, state=None,
@@ -341,10 +347,12 @@ class Client:
                             name=name, version=version, spec=spec, test=test, reports=reports, source=source,
                             specId=spec_id, specFromRun=spec_from_run)
 
-    def design_diagnose(self, project, report, *, blueprint=None, candidate_id=None, role=None) -> dict:
-        """Read the selected run and its source and upstream trace without creating a task."""
+    def design_diagnose(self, project, report, *, blueprint=None, candidate_id=None, role=None,
+                        view=None, section=None, problem_ref=None, page_ref=None, offset=None, limit=None) -> dict:
+        """Use view='explain' for problems, metrics, conditions or gaps from a sealed member."""
         return self._invoke("design_diagnose", project=project, report=report, blueprint=blueprint,
-                            candidateId=candidate_id, role=role)
+                            candidateId=candidate_id, role=role, view=view, section=section,
+                            problemRef=problem_ref, pageRef=page_ref, offset=offset, limit=limit)
 
     def design_repair_preview(self, project, report, *, blueprint=None, candidate_id=None, role=None,
                               actor=None, authorization=None, budget=None, root_job_id=None, background=None) -> dict:
@@ -424,8 +432,10 @@ class Client:
     def job_cancel(self, job_id, *, project=None) -> dict:
         return self._invoke("job_cancel", jobId=job_id, project=project)
 
-    def job_result(self, job_id, *, project=None) -> dict:
-        return self._invoke("job_result", jobId=job_id, project=project)
+    def job_result(self, job_id, *, project=None, view=None, attempt=None, page_ref=None, offset=None, limit=None) -> dict:
+        """Request view='summary' and retain attempt and page_ref to page through one submission."""
+        return self._invoke("job_result", jobId=job_id, project=project, view=view, attempt=attempt,
+                            pageRef=page_ref, offset=offset, limit=limit)
 
     def close(self) -> None:
         if not self._process.stdin.closed:

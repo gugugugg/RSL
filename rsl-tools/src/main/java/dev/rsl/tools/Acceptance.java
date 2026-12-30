@@ -17,7 +17,11 @@ final class Acceptance {
     private Acceptance() {}
 
     record Member(String role,Scenario scenario) {}
-    record Group(String specId,String revision,JsonObject rule,List<Member> members) {
+    record Group(String specId,String revision,JsonObject rule,List<Member> members,String semanticRevision) {
+        Group(String specId,String revision,JsonObject rule,List<Member> members) {
+            this(specId,revision,rule,members,members==null || members.isEmpty() || members.getFirst()==null
+                    || members.getFirst().scenario==null?null:Semantics.revision(members.getFirst().scenario.dependencies()));
+        }
         Group {
             if (members==null || members.stream().anyMatch(Objects::isNull))
                 throw new IllegalArgumentException("MISSING_DEPENDENCY acceptance.members");
@@ -52,6 +56,11 @@ final class Acceptance {
     static void validate(Group group) {
         if (group.members==null || group.members.isEmpty() || group.rule==null)
             throw new IllegalArgumentException("MISSING_DEPENDENCY acceptance.members");
+        try (var scope=Semantics.bind(Objects.requireNonNullElse(group.semanticRevision,Semantics.V2))) {
+            validateMembers(group);
+        }
+    }
+    private static void validateMembers(Group group) {
         var order=new ArrayList<Integer>();
         checkRule(group.rule,order);
         if (order.size()!=group.members.size()) throw new IllegalArgumentException("MISSING_DEPENDENCY acceptance.members "+order);
@@ -130,13 +139,16 @@ final class Acceptance {
             if (Files.isRegularFile(p.resolve("rsl.toml"))) return p;
         return candidate!=null?sidecars(candidate):home();
     }
-    private static Path index(Path root,String kind,String id) {
-        if (id==null || !id.matches("[a-zA-Z0-9_-]+")) throw new IllegalArgumentException("INVALID_REFERENCE "+id);
+    static Path indexDirectory(Path root,String kind) {
         var override=System.getenv("RSL_STATE_HOME");
         Path base=(override!=null && !override.isBlank())?
                 Path.of(override).toAbsolutePath().resolve(Scenario.identity("project",new JsonPrimitive(root.toAbsolutePath().normalize().toString()))):
                 root.resolve(".rsl/acceptance");
-        return base.resolve(kind).resolve(id+".json");
+        return base.resolve(kind);
+    }
+    private static Path index(Path root,String kind,String id) {
+        if (id==null || !id.matches("[a-zA-Z0-9_-]+")) throw new IllegalArgumentException("INVALID_REFERENCE "+id);
+        return indexDirectory(root,kind).resolve(id+".json");
     }
     static Path register(Path root,Group group) throws IOException {
         validate(group);
@@ -148,11 +160,12 @@ final class Acceptance {
         return dest;
     }
     static void recordRun(Path root,String id,Path dir,Group group) throws IOException {
-        publish(index(root,"runs",id),obj("runId",id,"specId",group.specId,"path",dir.toAbsolutePath().normalize().toString()));
+        publish(index(root,"runs",id),obj("runId",id,"specId",group.specId,"semanticRevision",Semantics.current(),
+                "path",dir.toAbsolutePath().normalize().toString()));
     }
     static void recordCandidate(Path root,Blueprint bp,Path file) throws IOException {
         publish(index(root,"candidates",bp.candidateId()),obj("candidateId",bp.candidateId(),"designId",bp.designId(),
-                "profileId",bp.profileId(),"path",file.toAbsolutePath().normalize().toString()));
+                "profileId",bp.profileId(),"semanticRevision",Semantics.revision(bp.metadata()),"path",file.toAbsolutePath().normalize().toString()));
     }
     private static void publish(Path file,Object value) throws IOException {
         Files.createDirectories(file.getParent());
@@ -346,6 +359,19 @@ final class Acceptance {
         var a=normalized(request);
         Path initial=a.has("blueprint")?candidate(a,require(a,"blueprint")):null;
         Path base=root(a,initial);
+        String revision;
+        if (Files.isRegularFile(base.resolve("rsl.toml")) && (save || a.has("test") || a.has("group"))) {
+            revision=Project.revisionAt(base);
+        } else if (initial!=null) revision=BlueprintIO.readManifest(initial).semanticRevision();
+        else if (a.has("bindings") && !a.getAsJsonObject("bindings").isEmpty()) {
+            var first=a.getAsJsonObject("bindings").entrySet().iterator().next().getValue().getAsString();
+            revision=BlueprintIO.readManifest(candidate(a,first)).semanticRevision();
+        } else revision=Semantics.current();
+        try (var scope=Semantics.bind(revision)) {
+            return selectBound(a,save,initial,base);
+        }
+    }
+    private static Selection selectBound(JsonObject a,boolean save,Path initial,Path base) throws IOException {
         Group group;
         Map<String,Path> files;
         Map<Path,Blueprint> artifacts;
@@ -447,7 +473,8 @@ final class Acceptance {
         return describe(frozen(a,root,null),root);
     }
     static JsonObject describe(Group group,Path root) {
-        var output=obj("specId",group.specId,"revision",group.revision,"rule",group.rule,"members",group.members);
+        var output=obj("specId",group.specId,"revision",group.revision,"rule",group.rule,"members",group.members,
+                "semanticRevision",Semantics.revision(group.members.getFirst().scenario.dependencies()));
         var path=index(root,"specs",group.specId);
         if (Files.isRegularFile(path)) output.addProperty("spec",path.toString());
         var missing=new JsonArray();

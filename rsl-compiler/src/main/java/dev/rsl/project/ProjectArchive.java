@@ -34,6 +34,13 @@ public final class ProjectArchive {
 
     public static JsonObject export(Project project, Path output, Path blueprint, Path spec, List<Path> extras,
                                     Map<String,String> revised) throws IOException {
+        try (var scope=Semantics.bind(project.semanticRevision())) {
+            return write(project,output,blueprint,spec,extras,revised);
+        }
+    }
+
+    private static JsonObject write(Project project, Path output, Path blueprint, Path spec, List<Path> extras,
+                                    Map<String,String> revised) throws IOException {
         var bp = BlueprintIO.read(blueprint);
         JsonObject scenario = Json.read(spec);
         var plans=members(scenario);
@@ -57,11 +64,10 @@ public final class ProjectArchive {
         if (!bp.metadata().has("semanticRevision") && !project.originalLock().isEmpty()) lock = project.originalLock();
         var locked = JsonParser.parseString(lock).getAsJsonObject();
         summary.addProperty("memberCount",plans.size());
-        for (var plan:plans) {
-            revisionReport(summary,locked,bp.metadata(),plan.getAsJsonObject("dependencies"));
-            if (summary.has("revisionConflict")) throw new IOException("工程锁、蓝图与规格的语义修订不一致：" + summary.get("revisionConflict"));
-            if (summary.has("lockConflict")) throw new IOException("所选产物与工程依赖锁不一致：" + summary.get("lockConflict"));
-        }
+        revisionReport(summary,locked,bp.metadata(),scenario);
+        if (summary.has("revisionConflict") || Semantics.isV3() && !summary.get("currentSemantics").getAsBoolean())
+            throw new IOException("SEMANTIC_REVISION 工程锁、蓝图与规格的语义修订不一致：" + summary.get("revisionConflict"));
+        if (summary.has("lockConflict")) throw new IOException("所选产物与工程依赖锁不一致：" + summary.get("lockConflict"));
         var selected = new ArrayList<String>();
         var omitted = new ArrayList<String>();
         var history=new PortableHistory(summary,selected,omitted);
@@ -116,12 +122,27 @@ public final class ProjectArchive {
 
     // Rebuild portable tables so machine-local paths, provider settings and credentials stay local.
     static String portableManifest(Manifest m, String kind, String entry) {
+        return manifest(m,kind,entry,null);
+    }
+    // Only an explicit local migration keeps the owner's existing edit scope.
+    static String migrationManifest(Manifest m, String entry,String revision) {
+        var text=new StringBuilder(manifest(m,"project",entry,revision));
+        var edit=new StringBuilder();
+        for(String key:List.of("parameters","networks","implementations")) {
+            var value=m.get("edit."+key,null);
+            if(value!=null)edit.append(key).append(" = ").append(Json.GSON.toJson(value)).append('\n');
+        }
+        if(!edit.isEmpty())text.append("\n[edit]\n").append(edit);
+        return text.toString();
+    }
+    private static String manifest(Manifest m, String kind, String entry,String revision) {
         StringBuilder text = new StringBuilder();
         for (String section : List.of(kind, "target")) {
             text.append("[").append(section).append("]\n");
-            var keys = section.equals("target") ? List.of("minecraft", "loader") : List.of("name", "version", "language", "entry", "policy", "writePolicy");
+            var keys = section.equals("target") ? List.of("minecraft", "loader") : List.of("name", "version", "language", "semanticRevision", "entry", "policy", "writePolicy");
             for (String key : keys) {
                 String value = key.equals("entry") && entry != null ? entry : m.get(section + "." + key, null);
+                if (key.equals("semanticRevision") && revision != null) value=revision;
                 if (value != null) text.append(key).append(" = ").append(Json.GSON.toJson(value)).append('\n');
             }
             if (section.equals("target") && kind.equals("project")) text.append("profile = \"").append(PROFILE).append("\"\n");
@@ -138,14 +159,6 @@ public final class ProjectArchive {
             text.append(" }\n");
         }
         m.writeConnectors(text);
-        if (kind.equals("project")) {
-            var edit=new StringBuilder();
-            for(String key:List.of("parameters","networks","implementations")) {
-                var value=m.get("edit."+key,null);
-                if(value!=null)edit.append(key).append(" = ").append(Json.GSON.toJson(value)).append('\n');
-            }
-            if(!edit.isEmpty())text.append("\n[edit]\n").append(edit);
-        }
         return text.toString();
     }
 
@@ -186,17 +199,38 @@ public final class ProjectArchive {
         try (var zip = new ZipFile(archive.toFile())) {
             if (zip.getEntry("bundle.json") == null || zip.getEntry("rsl.toml") == null || zip.getEntry("rsl.lock") == null)
                 throw new IOException("Missing RSL project manifest or dependency lock");
+            var included=new HashSet<String>();
+            try (var input=new java.io.InputStreamReader(zip.getInputStream(zip.getEntry("bundle.json")),StandardCharsets.UTF_8)) {
+                var bundle=JsonParser.parseReader(input).getAsJsonObject();
+                if (bundle.has("included")) for (var item:bundle.getAsJsonArray("included")) included.add(item.getAsString());
+            }
             Files.createDirectories(root);
+            // Older bundles may carry [edit]. Never install those grants, even transiently.
+            try (var files=FileSystems.newFileSystem(archive)) {
+                var manifest=new Manifest(files.getPath("/"));
+                Files.writeString(root.resolve("rsl.toml"),portableManifest(manifest,"project",null),StandardOpenOption.CREATE_NEW);
+            }
             for (var it = zip.entries(); it.hasMoreElements();) {
                 ZipEntry entry = it.nextElement();
                 if (entry.isDirectory()) continue;
                 Path dest = root.resolve(entry.getName()).normalize();
-                if (!dest.startsWith(root)) throw new IOException("Invalid project entry " + entry.getName());
+                if (!dest.startsWith(root) || !Project.relative(root,dest).equals(entry.getName()))
+                    throw new IOException("Invalid project entry " + entry.getName());
+                String name=entry.getName();
+                if (!Set.of("bundle.json","rsl.lock",BLUEPRINT,SPEC,PROFILE).contains(name)
+                        && !(name.matches("(src|tests|lib)/.+[.]rsl") || name.startsWith(".rsl/packages/"))
+                        && !(name.startsWith("out/runs/") && included.contains(name) && PortableHistory.attachment(name))) continue;
                 Files.createDirectories(dest.getParent());
                 try (var stream = zip.getInputStream(entry)) { Files.copy(stream, dest); }
             }
         }
         JsonObject report = Json.read(root.resolve("bundle.json"));
+        var lock = Json.read(root.resolve("rsl.lock"));
+        var declared=new Manifest(root).get("project.semanticRevision",null);
+        String pinned=Semantics.revision(lock);
+        if (Semantics.isV3(pinned) || Semantics.isV3(declared) || declared!=null && Semantics.supported(pinned))
+            Project.revisionAt(root);
+        String original=Semantics.revision(report);
         PortableHistory.bind(root,root.resolve(SPEC));
         if (report.has("runs")) for (var value:report.getAsJsonArray("runs")) {
             String id=value.getAsString();
@@ -208,15 +242,19 @@ public final class ProjectArchive {
             var saved=Json.read(file);
             if (!id.equals(saved.get("runId").getAsString()) || !Objects.equals(saved.get("specId"),report.get("specId")))
                 throw new IOException("BUNDLE_RUN_MISMATCH "+id);
-            if (saved.has("members")) continue;
-            if (!Objects.equals(saved.get("candidateId"),report.get("candidateId")))
+            checkRevision(saved,pinned,"report "+id);
+            if (saved.has("members")) {
+                for (var item:saved.getAsJsonArray("members")) checkRevision(item.getAsJsonObject(),pinned,"member "+id);
+                continue;
+            }
+            var candidate=saved.has("fixtureId")?saved.get("fixtureId"):saved.get("candidateId");
+            if (!Objects.equals(candidate,report.get("candidateId")))
                 throw new IOException("BUNDLE_RUN_MISMATCH "+id+" candidateId");
             for (var entry:Map.of("candidate.rsbp",BLUEPRINT,"profile.json",PROFILE).entrySet())
                 if (!Files.exists(run.resolve(entry.getKey())) && Files.isRegularFile(root.resolve(entry.getValue())))
                     Files.copy(root.resolve(entry.getValue()),run.resolve(entry.getKey()));
         }
         var missing = new JsonArray();
-        var lock = Json.read(root.resolve("rsl.lock"));
         var deps = lock.getAsJsonObject("packages");
         var missingSources = new JsonArray();
         if (report.has("sourceFiles")) for (var name:report.getAsJsonArray("sourceFiles")) {
@@ -260,21 +298,36 @@ public final class ProjectArchive {
             if (!file.startsWith(root.resolve("out/runs")) || !Files.isRegularFile(file)) missingAttachments.add(name);
         }
         report.add("missingAttachments",missingAttachments);
-        if (scenario==null) revisionReport(report,lock,blueprint,null);
-        else for (var member:members(scenario)) {
-            revisionReport(report,lock,blueprint,member.getAsJsonObject("dependencies"));
-            if (!report.get("currentSemantics").getAsBoolean()) break;
-        }
+        revisionReport(report,lock,blueprint,scenario);
+        if (original!=null && Semantics.supported(pinned) && !original.equals(pinned))
+            throw new IOException("SEMANTIC_REVISION bundle.json 与 rsl.lock 不一致");
+        boolean usesV3=Semantics.isV3(pinned) || Semantics.isV3(original) ||
+                report.has("revisionConflict") && report.getAsJsonObject("revisionConflict").asMap()
+                        .containsValue(new JsonPrimitive(Semantics.V3));
+        if (usesV3 && (original==null || report.has("revisionConflict") || report.has("lockConflict")))
+            throw new IOException("SEMANTIC_REVISION 导入包的清单、锁、候选或冻结验收不一致");
         return report;
     }
 
-    private static void revisionReport(JsonObject report, JsonObject lock, JsonObject blueprint, JsonObject scenario) {
+    private static void checkRevision(JsonObject data,String pinned,String subject) throws IOException {
+        String actual=Semantics.revision(data);
+        if (Semantics.supported(pinned) && (actual!=null || Semantics.isV3(pinned)) && !pinned.equals(actual))
+            throw new IOException("SEMANTIC_REVISION "+subject+" 使用 "+actual+"，工程锁为 "+pinned);
+    }
+
+    private static void revisionReport(JsonObject report, JsonObject lock, JsonObject blueprint, JsonObject spec) throws IOException {
         var revisions = new LinkedHashMap<String,String>();
         var missing = new ArrayList<String>();
         var fields = new LinkedHashMap<String,JsonObject>();
         fields.put("rsl.lock",lock);
         fields.put("blueprint.metadata",blueprint);
-        fields.put("spec.dependencies",scenario);
+        var plans=spec==null?List.<JsonObject>of():members(spec);
+        if (plans.isEmpty()) fields.put("spec.dependencies",null);
+        if (spec!=null && spec.has("members") && (spec.has("semanticRevision") || Semantics.isV3(Semantics.revision(lock))))
+            fields.put("acceptance",spec);
+        for (int i=0;i<plans.size();i++)
+            fields.put(plans.size()==1?"spec.dependencies":"members["+i+"].dependencies",
+                    plans.get(i).getAsJsonObject("dependencies"));
         fields.forEach((key, data) -> {
             String value = Semantics.revision(data);
             if (value == null || value.isBlank())
@@ -284,10 +337,13 @@ public final class ProjectArchive {
         var conflicts = new ArrayList<String>();
         if (blueprint != null && blueprint.has("lock") && !lock.equals(blueprint.get("lock")))
             conflicts.add("blueprint.metadata.lock");
-        if (scenario != null && scenario.has("dependencies")) {
+        for (var entry:fields.entrySet()) {
+            if (!entry.getKey().endsWith(".dependencies")) continue;
+            var scenario=entry.getValue();
+            if (scenario==null || !scenario.has("dependencies")) continue;
             JsonElement stored = scenario.get("dependencies");
             if (stored.isJsonPrimitive() && !stored.getAsString().isBlank()) stored = JsonParser.parseString(stored.getAsString());
-            if (stored.isJsonObject() && !lock.equals(stored)) conflicts.add("spec.dependencies.dependencies");
+            if (stored.isJsonObject() && !lock.equals(stored)) conflicts.add(entry.getKey()+".dependencies");
         }
         report.remove("lockConflict");
         if (!conflicts.isEmpty()) report.add("lockConflict",Json.GSON.toJsonTree(conflicts));
@@ -297,6 +353,7 @@ public final class ProjectArchive {
         var distinct = new HashSet<>(revisions.values());
         if (distinct.size() > 1) report.add("revisionConflict",Json.GSON.toJsonTree(revisions));
         else if (missing.isEmpty()) report.addProperty("semanticRevision",distinct.iterator().next());
-        report.addProperty("currentSemantics",missing.isEmpty() && distinct.equals(Set.of(Semantics.REVISION)));
+        report.addProperty("currentSemantics",missing.isEmpty() && conflicts.isEmpty() && distinct.size()==1
+                && Semantics.supported(distinct.iterator().next()));
     }
 }

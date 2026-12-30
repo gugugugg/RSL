@@ -44,8 +44,10 @@ final class SpaceUsage {
             if(sweep.isEmpty())continue;
             var claim=new Claim("motion",cell.owner(),cell.block(),sweep,cell.origin());
             dynamic.add(claim);
-            mechanical.add(obj("owner",cell.owner(),"from",cell.pos(),"direction",cell.state().get("facing"),
-                    "cells",sweep,"source",cell.origin()));
+            var record=obj("owner",cell.owner(),"from",cell.pos(),"direction",cell.state().get("facing"),
+                    "cells",sweep,"source",cell.origin());
+            if(Semantics.isV3())stroke(record,cell,sweep);
+            mechanical.add(record);
         }
         if(!reserved.isEmpty())clearance.add(obj("kind","reserve","cells",Region.of(reserved)));
         for(var entity:root.entities)if(part.equals(entity.get("part").getAsString()))entity(entity);
@@ -62,6 +64,60 @@ final class SpaceUsage {
                         "min",bound.min(),"max",bound.max(),"fixedBounds",Assembly.fixedBounds(root,part)),
                 "entities",entities,"transit",transit,"mechanical",mechanical,"clearance",clearance,
                 "runMin",run.min(),"runMax",run.max());
+    }
+
+    /** Only an explicit mechanical connection authorizes a load in the head's sweep. */
+    private void stroke(JsonObject record,Blueprint.Cell piston,Region head) {
+        Pos axis=Pos.dir(piston.state().get("facing"));
+        Region before=Region.EMPTY;
+        for(var permit:root.assembly.motionSharing) {
+            if(permit.kind().equals("pistonPayload") && permit.part().equals(part) &&
+                    permit.left().equals(piston.owner()) && permit.first().contains(head.min())) {
+                before=permit.second();
+                break;
+            }
+        }
+        var after=before.translate(axis);
+        var extended=head.union(after);
+        var payload=new JsonArray();
+        var effects=new LinkedHashSet<String>();
+        var possible=new JsonArray();
+        for(Pos p:before) {
+            var load=root.cells.get(new Address(part,p));
+            if(load==null || !load.material())
+                throw issue("MOTION_CONFLICT",new Claim("motion",piston.owner(),piston.block(),head,piston.origin()),
+                        p,"缺少声明的负载",load==null?null:load.origin());
+            payload.add(obj("from",p,"to",p.add(axis),"owner",load.owner(),"block",load.block(),"source",load.origin()));
+            if(load.block().endsWith("_concrete_powder") || Set.of("minecraft:sand","minecraft:red_sand",
+                    "minecraft:gravel").contains(load.block()))effects.add("gravity");
+            if(Set.of("minecraft:slime_block","minecraft:honey_block").contains(load.block())) {
+                effects.add("adhesion");
+                for(String side:List.of("+X","-X","+Y","-Y","+Z","-Z")) {
+                    var lateral=Pos.dir(side);
+                    if(lateral.dot(axis)!=0)continue;
+                    var neighbor=root.cells.get(new Address(part,p.add(lateral)));
+                    if(neighbor==null || !neighbor.material())continue;
+                    var at=neighbor.pos().add(axis);
+                    var other=root.cells.get(new Address(part,at));
+                    if(other!=null && !Blueprint.AIR.equals(other.block()))
+                        possible.add(obj("kind","adhesion","at",at,"owner",neighbor.owner(),"source",neighbor.origin(),
+                                "otherOwner",other.owner(),"otherSource",other.origin(),"status","POSSIBLE"));
+                }
+            }
+        }
+        var retract=obj("phase","retract","cells",head);
+        if(piston.block().equals("minecraft:sticky_piston")) {
+            effects.add("pull");
+            retract.add("possibleCells",Json.GSON.toJsonTree(head.union(head.translate(axis))));
+        }
+        record.add("phases",Json.GSON.toJsonTree(List.of(
+                obj("phase","extend","cells",before.union(extended),"payloadBefore",before,"payloadAfter",after),
+                obj("phase","hold","cells",extended),retract)));
+        record.add("payload",payload);
+        record.add("unverifiedEffects",Json.GSON.toJsonTree(effects));
+        if(!possible.isEmpty())record.add("possibleConflicts",possible);
+        record.addProperty("basis","declared geometry");
+        record.addProperty("safety","UNKNOWN");
     }
 
     private void entity(JsonObject entity) {

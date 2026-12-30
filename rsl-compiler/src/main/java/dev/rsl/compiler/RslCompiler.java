@@ -17,6 +17,7 @@ public final class RslCompiler {
     private final Sources sources;
     private final TargetProfile profile;
     private final String dependencies;
+    private final String semanticRevision;
     private final String policy;
     private final Set<String> editable;
     private final Set<Decl> checked = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -32,9 +33,13 @@ public final class RslCompiler {
     }
     public RslCompiler(Map<String,String> sourceFiles,TargetProfile profile,String dependencies,String policy,
                        Set<String> editableParameters) {
-        this.sources = new Sources(sourceFiles,dependencies);
+        this.semanticRevision = dependencies == null || dependencies.isBlank() ? Semantics.current()
+                : Semantics.revision(JsonParser.parseString(dependencies).getAsJsonObject());
+        try (var scope=Semantics.bind(semanticRevision)) {
+            this.sources = new Sources(sourceFiles,dependencies);
+        }
         this.profile = profile;
-        this.dependencies = dependencies;
+        this.dependencies = Objects.requireNonNullElse(dependencies,"");
         this.policy = policy;
         this.editable = Set.copyOf(editableParameters);
     }
@@ -43,31 +48,33 @@ public final class RslCompiler {
 
     /** Resolve each local machine through normal module scopes, including imported aliases. */
     public Map<String,List<String>> affectedMachines(Collection<Span> changes) {
-        var affected=new TreeMap<String,List<String>>();
-        if (changes.isEmpty()) return affected;
-        for (var name:sources.entries("machine")) {
-            var root=sources.find(name);
-            if (!root.span().file().startsWith("src/") && !root.span().file().startsWith("tests/")) continue;
-            Map<String,Decl> dependencies;
-            try {
-                check(root);
-                dependencies=sources.dependencies(root,BUILD_KINDS);
-            } catch (dev.rsl.lang.SyntaxError unavailable) {
-                // Only the selected machine was required to type check when the parent was compiled.
-                // Resolve possible uses conservatively for unfinished neighbours.
-                var all=new Sources(sources.files,this.dependencies);
-                dependencies=all.dependencies(all.find(name),BUILD_KINDS);
+        try (var scope=Semantics.bind(semanticRevision)) {
+            var affected=new TreeMap<String,List<String>>();
+            if (changes.isEmpty()) return affected;
+            for (var name:sources.entries("machine")) {
+                var root=sources.find(name);
+                if (!root.span().file().startsWith("src/") && !root.span().file().startsWith("tests/")) continue;
+                Map<String,Decl> dependencies;
+                try {
+                    check(root);
+                    dependencies=sources.dependencies(root,BUILD_KINDS);
+                } catch (dev.rsl.lang.SyntaxError unavailable) {
+                    // Only the selected machine was required to type check when the parent was compiled.
+                    // Resolve possible uses conservatively for unfinished neighbours.
+                    var all=new Sources(sources.files,this.dependencies);
+                    dependencies=all.dependencies(all.find(name),BUILD_KINDS);
+                }
+                var matches=new TreeSet<String>();
+                for (var decl:dependencies.values()) {
+                    var span=decl.span();
+                    for (var edit:changes) if (span.file().equals(edit.file()) &&
+                            span.start()<=edit.start() && span.end()>=edit.end())
+                        matches.add(decl.name()+" @ "+span.location());
+                }
+                if (!matches.isEmpty()) affected.put(name,List.copyOf(matches));
             }
-            var matches=new TreeSet<String>();
-            for (var decl:dependencies.values()) {
-                var span=decl.span();
-                for (var edit:changes) if (span.file().equals(edit.file()) &&
-                        span.start()<=edit.start() && span.end()>=edit.end())
-                    matches.add(decl.name()+" @ "+span.location());
-            }
-            if (!matches.isEmpty()) affected.put(name,List.copyOf(matches));
+            return affected;
         }
-        return affected;
     }
 
     /** The very same nodes consumed by semantic checking and expansion, keyed by project-relative file. */
@@ -85,12 +92,14 @@ public final class RslCompiler {
         check(file,null,Set.of());
     }
     public void check(String file,String selectedTest,Set<String> supplied) {
-        Decl selected=selectedTest==null?null:sources.find(selectedTest);
-        if (selected!=null) SemanticChecks.checkTest(sources,selected,supplied);
-        var roots = syntax(file).values().stream()
-                .flatMap(program->program.declarations().stream()).filter(d->d!=selected && !checked.contains(d)).toList();
-        SemanticChecks.check(sources,roots);
-        checked.addAll(roots);
+        try (var scope=Semantics.bind(semanticRevision)) {
+            Decl selected=selectedTest==null?null:sources.find(selectedTest);
+            if (selected!=null) SemanticChecks.checkTest(sources,selected,supplied);
+            var roots = syntax(file).values().stream()
+                    .flatMap(program->program.declarations().stream()).filter(d->d!=selected && !checked.contains(d)).toList();
+            SemanticChecks.check(sources,roots);
+            checked.addAll(roots);
+        }
     }
 
     private void check(Decl d) {
@@ -120,15 +129,17 @@ public final class RslCompiler {
     }
     public Output compile(String target,Map<String,Object> parameters,WorkBudget budget,Map<String,Blueprint.Source> origins,
                           List<String> typeArguments) {
-        Decl d=sources.find(target);
-        check(d);
-        var binding=EntryBinding.create(sources,d,null,parameters,origins,Map.of(),Map.of()).withTypes(typeArguments);
-        if (d.kind().equals("environment")) {
-            var planner=planner(null);
-            planner.prepareScene(binding);
-            return fixture(d,planner);
+        try (var scope=Semantics.bind(semanticRevision)) {
+            Decl d=sources.find(target);
+            check(d);
+            var binding=EntryBinding.create(sources,d,null,parameters,origins,Map.of(),Map.of()).withTypes(typeArguments);
+            if (d.kind().equals("environment")) {
+                var planner=planner(null);
+                planner.prepareScene(binding);
+                return fixture(d,planner);
+            }
+            return build(binding,budget);
         }
-        return build(binding,budget);
     }
 
     public Tested compileTest(String test,String entry,Map<String,Object> parameters,WorkBudget budget,
@@ -138,21 +149,23 @@ public final class RslCompiler {
     public Tested compileTest(String test,String entry,Map<String,Object> parameters,WorkBudget budget,
                               Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                               Map<String,Blueprint.Source> testLocations) {
-        Decl bench=sources.find(test);
-        Decl d=testTarget(bench);
-        if (entry!=null && !entry.isBlank() && sources.find(entry)!=d)
-            throw error(bench.target(),"WRONG_TARGET",entry+" 与 "+sources.name(d)+" 不同");
-        if (parameters.isEmpty()) check(bench);
-        else SemanticChecks.checkTest(sources,bench,parameters.keySet());
-        check(d);
-        var binding=EntryBinding.create(sources,d,bench,parameters,origins,testParameters,testLocations);
-        if (d.kind().equals("environment")) {
-            var planner=planner(null);
-            var spec=planner.compile(bench,binding);
-            return new Tested(fixture(d,planner),spec);
+        try (var scope=Semantics.bind(semanticRevision)) {
+            Decl bench=sources.find(test);
+            Decl d=testTarget(bench);
+            if (entry!=null && !entry.isBlank() && sources.find(entry)!=d)
+                throw error(bench.target(),"WRONG_TARGET",entry+" 与 "+sources.name(d)+" 不同");
+            if (parameters.isEmpty()) check(bench);
+            else SemanticChecks.checkTest(sources,bench,parameters.keySet());
+            check(d);
+            var binding=EntryBinding.create(sources,d,bench,parameters,origins,testParameters,testLocations);
+            if (d.kind().equals("environment")) {
+                var planner=planner(null);
+                var spec=planner.compile(bench,binding);
+                return new Tested(fixture(d,planner),spec);
+            }
+            var out=build(binding,budget);
+            return new Tested(out,planner(out.blueprint()).compile(bench,binding));
         }
-        var out=build(binding,budget);
-        return new Tested(out,planner(out.blueprint()).compile(bench,binding));
     }
 
     private void describe(JsonObject metadata) {
@@ -172,28 +185,38 @@ public final class RslCompiler {
     public JsonObject pause(String entry,String test,Map<String,Object> parameters,WorkBudget budget,
                             Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                             Map<String,Blueprint.Source> testOrigins,String stage) {
-        IrPipeline.stage(stage);
-        Decl bench=test==null?null:sources.find(test);
-        Decl d=bench==null?sources.find(entry):testTarget(bench);
-        if(bench!=null) {
-            if(entry!=null && !entry.isBlank() && sources.find(entry)!=d)
-                throw error(bench.target(),"WRONG_TARGET",entry+" 与 "+sources.name(d)+" 不同");
-            if(parameters.isEmpty())check(bench);
-            else SemanticChecks.checkTest(sources,bench,parameters.keySet());
+        try (var scope=Semantics.bind(semanticRevision)) {
+            IrPipeline.stage(stage);
+            Decl bench=test==null?null:sources.find(test);
+            Decl d=bench==null?sources.find(entry):testTarget(bench);
+            if(bench!=null) {
+                if(entry!=null && !entry.isBlank() && sources.find(entry)!=d)
+                    throw error(bench.target(),"WRONG_TARGET",entry+" 与 "+sources.name(d)+" 不同");
+                if(parameters.isEmpty())check(bench);
+                else SemanticChecks.checkTest(sources,bench,parameters.keySet());
+            }
+            check(d);
+            var binding=EntryBinding.create(sources,d,bench,parameters,origins,testParameters,testOrigins);
+            return pipeline(binding,budget).run(stage).get(stage);
         }
-        check(d);
-        var binding=EntryBinding.create(sources,d,bench,parameters,origins,testParameters,testOrigins);
-        return pipeline(binding,budget).run(stage).get(stage);
     }
 
     public static JsonObject resume(JsonObject archive,String stage,WorkBudget budget) {
-        return IrPipeline.resume(archive,stage,budget);
+        try (var scope=Semantics.bind(Semantics.revision(archive))) {
+            return IrPipeline.resume(archive,stage,budget);
+        }
     }
 
-    public static Blueprint materialize(JsonObject physical) { return IrPipeline.materialize(physical); }
+    public static Blueprint materialize(JsonObject physical) {
+        try (var scope=Semantics.bind(Semantics.revision(physical))) {
+            return IrPipeline.materialize(physical);
+        }
+    }
     public static TargetProfile.Catalog archivedCatalog(JsonObject archive) {
-        IrPipeline.check(archive);
-        return IrState.catalog(archive);
+        try (var scope=Semantics.bind(Semantics.revision(archive))) {
+            IrPipeline.check(archive);
+            return IrState.catalog(archive);
+        }
     }
     public static JsonObject affected(JsonObject before,JsonObject after) { return IrDiff.compare(before,after); }
 
@@ -206,7 +229,7 @@ public final class RslCompiler {
         Decl d=binding.target();
         if (!Set.of("machine","component","redstone","structure").contains(d.kind()))
             throw error(d,"NOT_BUILDABLE",d.kind());
-        var defs=new StringBuilder(Semantics.REVISION).append('\n').append(sources.canonicalName(d))
+        var defs=new StringBuilder(semanticRevision).append('\n').append(sources.canonicalName(d))
                 .append('\n').append(dependencies).append('\n').append(policy);
         var used=sources.dependencies(d,BUILD_KINDS);
         for (var decl:used.values()) defs.append('\n').append(sources.canonicalName(decl)).append('\n').append(sources.text(decl));
@@ -262,7 +285,7 @@ public final class RslCompiler {
     private Output fixture(Decl scene,TestCompiler compiler) {
         String dimension=compiler.dimension(scene);
         String name=sources.name(scene);
-        String design=id("environment",Semantics.REVISION+"\n"+name+"\n"+dependencies+"\n"+dimension
+        String design=id("environment",semanticRevision+"\n"+name+"\n"+dependencies+"\n"+dimension
                 +"\n"+sources.text(scene)+"\n"+compiler.sceneTypes()+"\n"+compiler.sceneParameters());
         var part=new Blueprint.Part(Blueprint.MAIN,dimension,Pos.ZERO,Pos.ZERO,Pos.ZERO,Pos.ZERO,Pos.ZERO);
         var metadata=Json.obj("entry",name,"environmentOnly",true,"buildable",false,"unchecked",List.of(),
@@ -282,33 +305,35 @@ public final class RslCompiler {
         return scenario(test,blueprint,testParameters,Map.of());
     }
     public Scenario scenario(String test,Blueprint blueprint,Map<String,Object> testParameters,Map<String,Blueprint.Source> locations) {
-        var bench=sources.find(test);
-        var target=testTarget(bench);
-        var inherited=new LinkedHashMap<String,Object>();
-        var origins=new LinkedHashMap<String,Blueprint.Source>();
-        // Reopening an existing candidate must retain externally supplied required parameters.
-        // A header argument is still an independent constraint on that candidate.
-        if (blueprint!=null && blueprint.metadata().has("parameters")) {
-            var selected=blueprint.metadata().getAsJsonObject("parameters");
-            var sites=blueprint.metadata().getAsJsonObject("parameterOrigins");
-            var args=bench.target() instanceof Call call?call.args():List.<Arg>of();
-            for (int i=0;i<target.params().size();i++) {
-                Param p=target.params().get(i);
-                if (p.defaultValue()!=null || !selected.has(p.name()) ||
-                        i<args.size() && args.get(i).name()==null ||
-                        args.stream().anyMatch(a->p.name().equals(a.name()))) continue;
-                inherited.put(p.name(),new JsonInput(selected.get(p.name())));
-                if (sites!=null && sites.has(p.name()))
-                    origins.put(p.name(),Json.GSON.fromJson(sites.get(p.name()),Blueprint.Source.class));
+        try (var scope=Semantics.bind(semanticRevision)) {
+            var bench=sources.find(test);
+            var target=testTarget(bench);
+            var inherited=new LinkedHashMap<String,Object>();
+            var origins=new LinkedHashMap<String,Blueprint.Source>();
+            // Reopening an existing candidate must retain externally supplied required parameters.
+            // A header argument is still an independent constraint on that candidate.
+            if (blueprint!=null && blueprint.metadata().has("parameters")) {
+                var selected=blueprint.metadata().getAsJsonObject("parameters");
+                var sites=blueprint.metadata().getAsJsonObject("parameterOrigins");
+                var args=bench.target() instanceof Call call?call.args():List.<Arg>of();
+                for (int i=0;i<target.params().size();i++) {
+                    Param p=target.params().get(i);
+                    if (p.defaultValue()!=null || !selected.has(p.name()) ||
+                            i<args.size() && args.get(i).name()==null ||
+                            args.stream().anyMatch(a->p.name().equals(a.name()))) continue;
+                    inherited.put(p.name(),new JsonInput(selected.get(p.name())));
+                    if (sites!=null && sites.has(p.name()))
+                        origins.put(p.name(),Json.GSON.fromJson(sites.get(p.name()),Blueprint.Source.class));
+                }
             }
+            if (inherited.isEmpty()) check(bench);
+            else SemanticChecks.checkTest(sources,bench,inherited.keySet());
+            var binding=EntryBinding.create(sources,target,bench,inherited,origins,testParameters,locations);
+            boolean environment=binding.target().kind().equals("environment");
+            if (!environment) binding.checkSelected(sources,blueprint,editable);
+            var spec=planner(environment?null:blueprint).compile(bench,binding);
+            if (blueprint!=null) spec.requireCompatible(blueprint);
+            return spec;
         }
-        if (inherited.isEmpty()) check(bench);
-        else SemanticChecks.checkTest(sources,bench,inherited.keySet());
-        var binding=EntryBinding.create(sources,target,bench,inherited,origins,testParameters,locations);
-        boolean environment=binding.target().kind().equals("environment");
-        if (!environment) binding.checkSelected(sources,blueprint,editable);
-        var spec=planner(environment?null:blueprint).compile(bench,binding);
-        if (blueprint!=null) spec.requireCompatible(blueprint);
-        return spec;
     }
 }

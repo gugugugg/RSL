@@ -66,6 +66,12 @@ final class Tools {
             properties.add("deploymentId",text("deploymentId","Deployment identity").schema);
             properties.add("candidateId",text("candidateId","Expected server candidate ID. With no local blueprint, supply the server name when planning.").schema);
         }
+        if (name.equals("job_result") || name.equals("design_diagnose"))
+            properties.getAsJsonObject("view").add("enum",obj("v",List.of(name.equals("job_result")?"summary":"explain")).get("v"));
+        if(name.equals("trace_read"))properties.getAsJsonObject("view").add("enum",
+                obj("v",List.of("summary","waveform","events","stats","scene","instances","breakpoints","evidence")).get("v"));
+        if(name.equals("design_diagnose"))properties.getAsJsonObject("section").add("enum",
+                obj("v",List.of("problems","metrics","conditions","gaps")).get("v"));
         JsonObject schema = obj("type","object","properties",properties,"required",required,"additionalProperties",false);
         var alternatives=new JsonArray();
         for (var pair:List.of(List.of("blueprint","candidateId"),List.of("placementId","deploymentId"))) {
@@ -80,6 +86,10 @@ final class Tools {
 
     static {
         Field project = text("project","Local RSL project directory");
+        Field revisionChoice=text("semanticRevision","Exact RSL semantic revision");
+        Field pageRef=text("pageRef","Use with the previous page's next offset and the same selection");
+        Field pageStart=number("offset","Zero-based offset within this selection");
+        Field pageSize=number("limit","Records in one page. The default is 20.");
         Field entry = text("entry","Qualified RSL declaration name");
         Field blueprint = text("blueprint*","Path to the selected .rsbp blueprint");
         Field report = text("report","Local simulation report path");
@@ -118,8 +128,8 @@ final class Tools {
         tool("structure_import","Read physical objects and explicit losses without inferring RSL intent.",false,
                 project,text("source*","Structure, Litematica or exchange manifest file"),text("out*","New blueprint"),
                 text("dimension","Minecraft dimension"),new Field("offset",false,position.schema));
-        tool("lock_preview","Inspect dependency resolution without updating the lock.",true,project);
-        tool("lock_update","Resolve dependencies and update the project lock.",false,project);
+        tool("lock_preview","Inspect dependency resolution or preview a migration without writing.",true,project,revisionChoice);
+        tool("lock_update","Resolve dependencies and update the project lock or create a migrated copy.",false,project,revisionChoice,out);
         tool("library_promote","Promote an explicitly selected candidate package and its recorded dependency closure.",false,
                 project,text("id*","Candidate package ID"),text("version*","Exact candidate package version"));
         tool("project_inspect","Read project entry points, modules and dependency versions.",true,project);
@@ -145,7 +155,8 @@ final class Tools {
                 project,text("source","Local .rsl source path"),entry,test,parameters,testParameters,
                 new Field("ast","boolean","Include the syntax tree with original source positions"));
         tool("design_compile","Compile a selected declaration into a physical candidate and write the blueprint.",false,
-                project,entry,test,spec,out,parameters,testParameters,budget,revision,text("incrementalFrom","Prior candidate for dependency reuse"),data("site","Site facts and occupied cells"));
+                project,entry,test,spec,out,parameters,testParameters,budget,revision,text("incrementalFrom","Prior candidate for dependency reuse"),data("site","Site facts and occupied cells"),
+                data("farmPlan","Freeze a formal sampling and comparison plan"),data("farmSlots","Frozen trial to sample assignments"));
         tool("design_optimize","Start an optimization job with shared search limits and objectives. Use job_events to follow it.",
                 false,project,entry,test,spec,budget,parameters,testParameters,items("variants","object","One set of entry arguments per candidate"),
                 items("objectives","string","Priority ordered objectives"),text("ranking","priority, weighted or pareto"),
@@ -192,7 +203,9 @@ final class Tools {
                 text("trial","Selected trial"),data("environment","Diagnostic overrides"),text("snapshot","Alternative snapshot path"));
         tool("logistics_review","Account for transfers and report attribution intervals for indistinguishable stock.",true,
                 items("events*","object","Ordered inventory mutations"),items("queries*","object","Tracked batches and destinations"),
-                items("checks","object","Checks on intervals"),items("samples","object","Slot observations"));
+                items("checks","object","Checks on intervals"),items("samples","object","Slot observations"),
+                revisionChoice,items("operations","object","Native operation evidence"),items("gaps","object","Unresolved transfers"),
+                items("facts","object","Observed production, entity and settlement records"));
         tool("farm_statistics","Evaluate the predefined trial plan with independent observed samples.",true,
                 data("plan*","Metric, matching rules, required trials and threshold"),items("samples*","object","Samples keyed by trial and run"));
         tool("installation_read","Read placement, initial stock and separate test fixtures from the selected artifacts.",true,
@@ -216,7 +229,8 @@ final class Tools {
                 text("trial","Trial identifier"),number("offset","Sample offset from the previous next field"),
                 number("limit","Maximum number of boundary samples"),selected,event,part,position,network,instance,
                 new Field("cursor",false,obj("oneOf",List.of(obj("type","object"),obj("type","string")))),
-                text("view","summary, waveform, events, stats, scene, instances or breakpoints"),text("phase","pre, action, tick or post"),out,new Field("min",false,position.schema),new Field("max",false,position.schema));
+                text("view","summary, waveform, events, stats, scene, instances, breakpoints or evidence"),
+                text("evidenceRef","Observed samples or events from a member explanation"),pageRef,text("phase","pre, action, tick or post"),out,new Field("min",false,position.schema),new Field("max",false,position.schema));
         tool("source_locate","Trace a blueprint cell or port back to instance and source locations.",true,
                 blueprint,instance,position,port,part,network,text("state","Block state field"),number("entity","Entity index"),
                 number("slot","Inventory slot"),report,text("trial","Trial identifier"),event,number("from","First tick"),number("to","Last tick"),
@@ -243,7 +257,9 @@ final class Tools {
         Field targetRole=text("role","Role to inspect or revise within the original group");
         Field principal=text("actor","Requesting principal");
         tool("design_diagnose","Read a verified failure, its upstream source and the relevant trace window.",true,
-                workspace,evidence,selected,targetRole);
+                workspace,evidence,selected,targetRole,text("view","explain for observed values and evidence references"),
+                text("problemRef","Select one problem from job_result or an explanation"),
+                text("section","problems, metrics, conditions or gaps"),pageRef,pageStart,pageSize);
         tool("design_repair_preview","Preview a permitted single-site correction against the selected report. Does not save a candidate.",false,
                 workspace,evidence,selected,targetRole,principal,authorization);
         tool("design_repair","Reproduce a failure, apply a permitted single-site change and rerun the original acceptance group. Returns a job.",false,
@@ -290,7 +306,8 @@ final class Tools {
         tool("job_pause","Request a cooperative pause at the next safe search boundary.",false,job);
         tool("job_resume","Continue a paused job with its existing budget.",false,job);
         tool("job_cancel","Request cancellation while preserving completed results.",false,job);
-        tool("job_result","Read completed items, final output or the job failure.",true,job);
+        tool("job_result","Read the full result or a compact summary of one simulation submission.",true,job,
+                text("view","summary"),number("attempt","One-based submission number, latest if omitted"),pageRef,pageStart,pageSize);
     }
 
     static boolean known(String name) { return TOOLS.containsKey(name); }
@@ -314,6 +331,7 @@ final class Tools {
     }
 
     private static boolean matches(JsonObject schema, JsonElement value) {
+        if (schema.has("enum") && !schema.getAsJsonArray("enum").contains(value)) return false;
         if (schema.has("oneOf")) {
             for (var choice : schema.getAsJsonArray("oneOf")) if (matches(choice.getAsJsonObject(),value)) return true;
             return false;

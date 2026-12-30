@@ -21,8 +21,9 @@ final class PackageGraph {
         if (standalone) return;
         try {
             var data = JsonParser.parseString(lock).getAsJsonObject();
-            if (!new JsonPrimitive(Semantics.REVISION).equals(data.get("semanticRevision")))
-                throw new IllegalArgumentException("rsl.lock 缺少或不匹配 semanticRevision，请通过 Project.open 解析原依赖后重新编译");
+            if (!new JsonPrimitive(Semantics.current()).equals(data.get("semanticRevision"))
+                    || Semantics.isV3() && !new JsonPrimitive(2).equals(data.get("format")))
+                throw new IllegalArgumentException("SEMANTIC_REVISION rsl.lock 缺少或不匹配 semanticRevision，请通过 Project.open 解析原依赖后重新编译");
             var packages = data.getAsJsonObject("packages");
             if (packages == null || !data.has("roots")) throw new IllegalArgumentException("rsl.lock 缺少 packages 或 roots");
             var items = new HashMap<String,String>();

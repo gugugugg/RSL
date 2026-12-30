@@ -1,0 +1,725 @@
+{
+  "job": "job-dd3052e8-c017-4ffe-8436-3d20a8e98194",
+  "usage": 192,
+  "members": [
+    {
+      "runId": "run-ab37af7f-6385-4495-b443-18a8b2c8a41c",
+      "baseSpecId": null,
+      "specId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "attempt": 2,
+      "caseIndex": null,
+      "status": "PASS",
+      "advancedGt": 24,
+      "diagnostics": []
+    },
+    {
+      "runId": "run-88644788-d67b-4e93-bba1-7356fe47131a",
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+      "attempt": 3,
+      "caseIndex": 0,
+      "status": "PASS",
+      "advancedGt": 24,
+      "diagnostics": []
+    },
+    {
+      "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "specId": "spec-1dbe06a6-82cf-31c2-882f-cb0efd25f232",
+      "attempt": 3,
+      "caseIndex": 1,
+      "status": "ERROR",
+      "advancedGt": 24,
+      "diagnostics": [
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 0
+        },
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 12
+        },
+        {
+          "code": "NO_EDGE",
+          "stage": "evaluation",
+          "responsibility": "candidate",
+          "evaluatedGt": 12
+        }
+      ]
+    },
+    {
+      "runId": "run-6f760955-64ad-440e-b778-6c8a511291e8",
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "specId": "spec-eb1ea700-7e23-3b67-a928-ef77e3b445b2",
+      "attempt": 3,
+      "caseIndex": 2,
+      "status": "ERROR",
+      "advancedGt": 24,
+      "diagnostics": [
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 0
+        },
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 12
+        },
+        {
+          "code": "NO_EDGE",
+          "stage": "evaluation",
+          "responsibility": "candidate",
+          "evaluatedGt": 12
+        }
+      ]
+    },
+    {
+      "runId": "run-43a0d16f-9b18-46f0-86cf-019f39b8961c",
+      "baseSpecId": null,
+      "specId": "spec-2b588554-75ae-3e63-acc6-6a7d9de41e08",
+      "attempt": 4,
+      "caseIndex": null,
+      "status": "ERROR",
+      "advancedGt": 24,
+      "diagnostics": [
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 12
+        }
+      ]
+    },
+    {
+      "runId": "run-a29e15de-c028-4dbc-b5e3-09a16a9c6094",
+      "baseSpecId": null,
+      "specId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "attempt": 5,
+      "caseIndex": null,
+      "status": "PASS",
+      "advancedGt": 24,
+      "diagnostics": []
+    },
+    {
+      "runId": "run-e13ca7bb-91db-4e25-b7d6-160a3c50f783",
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+      "attempt": 6,
+      "caseIndex": 0,
+      "status": "PASS",
+      "advancedGt": 24,
+      "diagnostics": []
+    },
+    {
+      "runId": "run-5d7c4fe8-165f-4456-aa45-723f040fc748",
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "specId": "spec-1dbe06a6-82cf-31c2-882f-cb0efd25f232",
+      "attempt": 6,
+      "caseIndex": 1,
+      "status": "ERROR",
+      "advancedGt": 24,
+      "diagnostics": [
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 0
+        },
+        {
+          "code": "TEST_INPUT",
+          "stage": "evaluation",
+          "responsibility": "test",
+          "evaluatedGt": 12
+        },
+        {
+          "code": "NO_EDGE",
+          "stage": "evaluation",
+          "responsibility": "candidate",
+          "evaluatedGt": 12
+        }
+      ]
+    }
+  ],
+  "active": [
+    0,
+    1
+  ],
+  "afterCancel": 2,
+  "terminalRejected": true,
+  "pages": {
+    "single-summary": {
+      "attempt": 2,
+      "operation": "sim_run",
+      "job": {
+        "status": "SUCCEEDED",
+        "endedEpochMs": 1798577405448,
+        "startedEpochMs": 1798577373282,
+        "asOfEpochMs": 1798577405448,
+        "done": true,
+        "completedCount": 1,
+        "outcome": "PASS",
+        "elapsedMs": 32164.9949,
+        "elapsedClock": "monotonic",
+        "used": 25,
+        "simulationTicks": 24,
+        "outstanding": 0
+      },
+      "plannedCount": 1,
+      "sealedCount": 1,
+      "unfinishedCount": 0,
+      "unexecuted": 0,
+      "complete": true,
+      "verdict": "PASS",
+      "offset": 0,
+      "next": null,
+      "total": 1,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-ab37af7f-6385-4495-b443-18a8b2c8a41c",
+          "specId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {}
+    },
+    "batch-active": {
+      "attempt": 3,
+      "operation": "sim_batch",
+      "job": {
+        "status": "RUNNING",
+        "startedEpochMs": 1798577405918,
+        "asOfEpochMs": 1798577455602,
+        "done": false,
+        "completedCount": 2,
+        "elapsedMs": 49684,
+        "elapsedClock": "epoch",
+        "used": 49,
+        "simulationTicks": 48,
+        "outstanding": 1,
+        "accountingStatus": "RESERVED",
+        "firstReservation": {
+          "id": "38ba553a-15df-470c-a82b-fc51e22d6137",
+          "kind": "SIMULATION",
+          "amount": 24,
+          "attempt": 3,
+          "runId": "run-6f760955-64ad-440e-b778-6c8a511291e8",
+          "trialIndex": 0
+        }
+      },
+      "latestJob": {
+        "status": "RUNNING",
+        "done": false,
+        "completedCount": 2,
+        "attempt": 3,
+        "asOfEpochMs": 1798577455602
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 2,
+      "unfinishedCount": 1,
+      "unexecuted": 1,
+      "complete": false,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "firstUnfinished": {
+        "caseIndex": 2,
+        "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f"
+      },
+      "offset": 0,
+      "next": 1,
+      "total": 2,
+      "limit": 1,
+      "sameActivePage": true,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-88644788-d67b-4e93-bba1-7356fe47131a",
+          "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 0,
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+        "responsibility": "test",
+        "priority": 0
+      }
+    },
+    "during-last": {
+      "attempt": 3,
+      "operation": "sim_batch",
+      "job": {
+        "status": "RUNNING",
+        "startedEpochMs": 1798577405918,
+        "asOfEpochMs": 1798577455602,
+        "done": false,
+        "completedCount": 2,
+        "elapsedMs": 49684,
+        "elapsedClock": "epoch",
+        "used": 49,
+        "simulationTicks": 48,
+        "outstanding": 1,
+        "accountingStatus": "RESERVED",
+        "firstReservation": {
+          "id": "38ba553a-15df-470c-a82b-fc51e22d6137",
+          "kind": "SIMULATION",
+          "amount": 24,
+          "attempt": 3,
+          "runId": "run-6f760955-64ad-440e-b778-6c8a511291e8",
+          "trialIndex": 0
+        }
+      },
+      "latestJob": {
+        "status": "SUCCEEDED",
+        "done": true,
+        "completedCount": 3,
+        "endedEpochMs": 1798577471931,
+        "attempt": 3,
+        "asOfEpochMs": 1798577472004
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 2,
+      "unfinishedCount": 1,
+      "unexecuted": 1,
+      "complete": false,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "firstUnfinished": {
+        "caseIndex": 2,
+        "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f"
+      },
+      "offset": 1,
+      "next": null,
+      "total": 2,
+      "limit": 1,
+      "sameActivePage": true,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+          "specId": "spec-1dbe06a6-82cf-31c2-882f-cb0efd25f232",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 1,
+          "verdict": "ERROR",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+        "responsibility": "test",
+        "priority": 0
+      }
+    },
+    "batch-summary": {
+      "attempt": 3,
+      "operation": "sim_batch",
+      "job": {
+        "status": "SUCCEEDED",
+        "endedEpochMs": 1798577471931,
+        "startedEpochMs": 1798577405918,
+        "asOfEpochMs": 1798577471931,
+        "done": true,
+        "completedCount": 3,
+        "elapsedMs": 66010.7583,
+        "elapsedClock": "monotonic",
+        "used": 73,
+        "simulationTicks": 72,
+        "outstanding": 0
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 3,
+      "unfinishedCount": 0,
+      "unexecuted": 0,
+      "complete": true,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "offset": 0,
+      "next": 1,
+      "total": 3,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-88644788-d67b-4e93-bba1-7356fe47131a",
+          "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 0,
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+        "responsibility": "test",
+        "priority": 0
+      }
+    },
+    "complete-last": {
+      "attempt": 3,
+      "operation": "sim_batch",
+      "job": {
+        "status": "SUCCEEDED",
+        "endedEpochMs": 1798577471931,
+        "startedEpochMs": 1798577405918,
+        "asOfEpochMs": 1798577471931,
+        "done": true,
+        "completedCount": 3,
+        "elapsedMs": 66010.7583,
+        "elapsedClock": "monotonic",
+        "used": 73,
+        "simulationTicks": 72,
+        "outstanding": 0
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 3,
+      "unfinishedCount": 0,
+      "unexecuted": 0,
+      "complete": true,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "offset": 2,
+      "next": null,
+      "total": 3,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-6f760955-64ad-440e-b778-6c8a511291e8",
+          "specId": "spec-eb1ea700-7e23-3b67-a928-ef77e3b445b2",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 2,
+          "verdict": "ERROR",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+        "responsibility": "test",
+        "priority": 0
+      }
+    },
+    "retry-summary": {
+      "attempt": 5,
+      "operation": "sim_run",
+      "job": {
+        "status": "SUCCEEDED",
+        "endedEpochMs": 1798577507107,
+        "startedEpochMs": 1798577489872,
+        "asOfEpochMs": 1798577507107,
+        "done": true,
+        "completedCount": 1,
+        "outcome": "PASS",
+        "elapsedMs": 17235.7167,
+        "elapsedClock": "monotonic",
+        "used": 25,
+        "simulationTicks": 24,
+        "outstanding": 0
+      },
+      "plannedCount": 1,
+      "sealedCount": 1,
+      "unfinishedCount": 0,
+      "unexecuted": 0,
+      "complete": true,
+      "verdict": "PASS",
+      "offset": 0,
+      "next": null,
+      "total": 1,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-a29e15de-c028-4dbc-b5e3-09a16a9c6094",
+          "specId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {}
+    },
+    "stop-active": {
+      "attempt": 6,
+      "operation": "sim_batch",
+      "job": {
+        "status": "RUNNING",
+        "startedEpochMs": 1798577507366,
+        "asOfEpochMs": 1798577527576,
+        "done": false,
+        "completedCount": 1,
+        "elapsedMs": 20210,
+        "elapsedClock": "epoch",
+        "used": 25,
+        "simulationTicks": 24,
+        "outstanding": 1,
+        "accountingStatus": "RESERVED",
+        "firstReservation": {
+          "id": "8238b223-7f75-441b-9c88-bbc82b35f24d",
+          "kind": "SIMULATION",
+          "amount": 24,
+          "attempt": 6,
+          "runId": "run-5d7c4fe8-165f-4456-aa45-723f040fc748",
+          "trialIndex": 0
+        }
+      },
+      "latestJob": {
+        "status": "RUNNING",
+        "done": false,
+        "completedCount": 1,
+        "attempt": 6,
+        "asOfEpochMs": 1798577527576
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 1,
+      "unfinishedCount": 2,
+      "unexecuted": 2,
+      "complete": false,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "firstUnfinished": {
+        "caseIndex": 1,
+        "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f"
+      },
+      "offset": 0,
+      "next": null,
+      "total": 1,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-e13ca7bb-91db-4e25-b7d6-160a3c50f783",
+          "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 0,
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {}
+    },
+    "stop-summary": {
+      "attempt": 6,
+      "operation": "sim_batch",
+      "job": {
+        "status": "CANCELLED",
+        "endedEpochMs": 1798577546351,
+        "stopReason": "cancelled at run run-5d7c4fe8-165f-4456-aa45-723f040fc748 trial 0",
+        "startedEpochMs": 1798577507366,
+        "asOfEpochMs": 1798577546351,
+        "done": true,
+        "completedCount": 2,
+        "outcome": "CANCELLED",
+        "elapsedMs": 38984.619,
+        "elapsedClock": "monotonic",
+        "used": 49,
+        "simulationTicks": 48,
+        "outstanding": 0
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 2,
+      "unfinishedCount": 1,
+      "unexecuted": 1,
+      "complete": false,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "firstUnfinished": {
+        "caseIndex": 2,
+        "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f"
+      },
+      "offset": 0,
+      "next": 1,
+      "total": 2,
+      "limit": 1,
+      "sameActivePage": false,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-e13ca7bb-91db-4e25-b7d6-160a3c50f783",
+          "specId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 0,
+          "verdict": "PASS",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-5d7c4fe8-165f-4456-aa45-723f040fc748",
+        "responsibility": "test",
+        "priority": 0
+      }
+    },
+    "again-last": {
+      "attempt": 3,
+      "operation": "sim_batch",
+      "job": {
+        "status": "RUNNING",
+        "startedEpochMs": 1798577405918,
+        "asOfEpochMs": 1798577455602,
+        "done": false,
+        "completedCount": 2,
+        "elapsedMs": 49684,
+        "elapsedClock": "epoch",
+        "used": 49,
+        "simulationTicks": 48,
+        "outstanding": 1,
+        "accountingStatus": "RESERVED",
+        "firstReservation": {
+          "id": "38ba553a-15df-470c-a82b-fc51e22d6137",
+          "kind": "SIMULATION",
+          "amount": 24,
+          "attempt": 3,
+          "runId": "run-6f760955-64ad-440e-b778-6c8a511291e8",
+          "trialIndex": 0
+        }
+      },
+      "latestJob": {
+        "status": "SUCCEEDED",
+        "done": true,
+        "completedCount": 3,
+        "endedEpochMs": 1798577471931,
+        "attempt": 3,
+        "asOfEpochMs": 1798577546567
+      },
+      "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+      "plannedCount": 3,
+      "sealedCount": 2,
+      "unfinishedCount": 1,
+      "unexecuted": 1,
+      "complete": false,
+      "verdict": null,
+      "verdictReason": "BATCH_CASES_ONLY",
+      "firstUnfinished": {
+        "caseIndex": 2,
+        "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f"
+      },
+      "offset": 1,
+      "next": null,
+      "total": 2,
+      "limit": 1,
+      "sameActivePage": true,
+      "members": [
+        {
+          "candidateId": "candidate-a832a801-46c6-48b0-8ca2-1a712c11cc55",
+          "role": "dut",
+          "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+          "specId": "spec-1dbe06a6-82cf-31c2-882f-cb0efd25f232",
+          "baseSpecId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+          "caseIndex": 1,
+          "verdict": "ERROR",
+          "advancedGt": 24
+        }
+      ],
+      "firstProblem": {
+        "code": "TEST_INPUT",
+        "caseIndex": 1,
+        "runId": "run-fe7d9045-c4f0-4f94-96e1-0b9ac6d3bd99",
+        "responsibility": "test",
+        "priority": 0
+      }
+    }
+  },
+  "branch": {
+    "parentRunId": "run-88644788-d67b-4e93-bba1-7356fe47131a",
+    "baseSpecId": "spec-bbdf6a38-b451-325b-beb2-d2e159304276",
+    "at": 4,
+    "phase": "pre",
+    "trial": "default",
+    "exploratory": true,
+    "mode": "L2",
+    "comparison": "MATCH",
+    "baseMember": 0,
+    "baseRole": "dut",
+    "identities": {},
+    "observeHistory": false,
+    "inputs": [
+      {
+        "port": "inA",
+        "value": false
+      }
+    ],
+    "attemptedLevel": "L2",
+    "recoveryStatus": "PASS",
+    "evidence": {
+      "reference": "run-88644788-d67b-4e93-bba1-7356fe47131a",
+      "runId": "run-43a0d16f-9b18-46f0-86cf-019f39b8961c",
+      "range": "through pre(4)",
+      "identical": true
+    },
+    "reason": "SNAPSHOT_NOT_RECORDED",
+    "inheritVerdict": false,
+    "prefixVerified": true
+  },
+  "root": {
+    "jobId": "job-dd3052e8-c017-4ffe-8436-3d20a8e98194",
+    "attempt": 6,
+    "startedEpochMs": 1798577371107,
+    "endedEpochMs": 1798577546351,
+    "elapsedMs": 175244,
+    "completedCount": 9,
+    "meteringVersion": "rsl-work-1.2.1",
+    "asOfEpochMs": 1798577546565,
+    "budget": {
+      "used": 304,
+      "allocated": 0,
+      "remaining": 4999696,
+      "limits": {
+        "work": 5000000,
+        "deadlineEpochMs": 0,
+        "expansions": 0,
+        "candidates": 0,
+        "iterations": 0,
+        "simulationTicks": 0
+      },
+      "counts": {
+        "CANDIDATE": 1,
+        "PHYSICAL": 16,
+        "SIMULATION": 192,
+        "PREPARATION": 40,
+        "REGION": 56
+      },
+      "outstanding": 0
+    }
+  },
+  "rejection": {
+    "code": "CANCELLED",
+    "message": "Root job cancelled job-dd3052e8-c017-4ffe-8436-3d20a8e98194"
+  }
+}

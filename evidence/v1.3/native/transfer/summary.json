@@ -1,0 +1,42 @@
+{
+  "runId": "run-2517fe87-1fcd-47da-8fcd-e05d23d60363",
+  "specId": "spec-8db028f1-7d9c-3f0d-b949-232998506d19",
+  "candidateId": "candidate-540b38e2-ac85-4215-9db5-d612d32c8cb0",
+  "designId": "design-bc6b7e22-3819-3913-b6a7-db474fe80192",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "planId": "plan-c5226909-25ff-3496-bc39-796891b16f3e",
+  "semanticRevision": "rsl-1.0-draft.3",
+  "test": "relay.sample.Transit",
+  "status": "PASS",
+  "measurementOnly": false,
+  "complete": true,
+  "checks": [
+    {"trial":"default","gt":4,"phase":"post","stage":"timeline","source":{"file":"src/suspension.rsl","line":20,"column":9,"start":502,"end":554,"path":"Transit","reason":"timeline","chain":["Transit"]},"evaluatedGt":4,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":5,"phase":"post","stage":"timeline","source":{"file":"src/suspension.rsl","line":26,"column":9,"start":755,"end":819,"path":"Transit","reason":"timeline","chain":["Transit"]},"evaluatedGt":6,"mode":"eventually","ports":[],"status":"PASS","window":1000,"deadlineGt":1005,"inputEffect":true,"inputAction":4,"requestGt":5,"requestSeq":0,"effectiveGt":6},
+    {"trial":"default","gt":11,"phase":"post","stage":"timeline","source":{"file":"src/suspension.rsl","line":30,"column":9,"start":919,"end":1019,"path":"Transit","reason":"timeline","chain":["Transit"]},"evaluatedGt":12,"mode":"eventually","ports":[],"status":"PASS","window":1000,"deadlineGt":1011,"inputEffect":true,"inputAction":6,"requestGt":11,"requestSeq":0,"effectiveGt":12},
+    {"trial":"default","gt":12,"phase":"post","stage":"timeline","source":{"file":"src/suspension.rsl","line":31,"column":9,"start":1028,"end":1080,"path":"Transit","reason":"timeline","chain":["Transit"]},"evaluatedGt":12,"mode":"instant","ports":[],"status":"PASS","window":0}
+  ],
+  "diagnostics": [],
+  "trial": "default",
+  "trialIndex": 0,
+  "minecraft": "26.4.1",
+  "seed": 0,
+  "duration": 15,
+  "slotRequests": [],
+  "drives": [],
+  "injections": [],
+  "chunkCommands": [
+    {"trial":"default","gt":5,"nativeTime":8448,"dimension":"minecraft:overworld","request":{"x":10,"z":2,"dimension":"minecraft:overworld","loaded":false},"forced":false,"loaded":true,"accepted":true,"stage":"timeline","actionSeq":1,"requestSeq":4,"effectiveGt":6,"effectiveNativeTime":8449,"effectivePhase":"pre","effectiveLoaded":false,"blockTicking":false,"blockTickingGt":6,"blockTickingNativeTime":8449,"blockTickingPhase":"pre","entityTicking":false,"entityTickingGt":6,"entityTickingNativeTime":8449,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":5,"nativeTime":8448,"dimension":"minecraft:overworld","request":{"x":11,"z":2,"dimension":"minecraft:overworld","loaded":false},"forced":false,"loaded":true,"accepted":true,"stage":"timeline","actionSeq":2,"requestSeq":5,"effectiveGt":6,"effectiveNativeTime":8449,"effectivePhase":"pre","effectiveLoaded":false,"blockTicking":false,"blockTickingGt":6,"blockTickingNativeTime":8449,"blockTickingPhase":"pre","entityTicking":false,"entityTickingGt":6,"entityTickingNativeTime":8449,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":5,"nativeTime":8448,"dimension":"minecraft:overworld","request":{"x":7,"z":2,"dimension":"minecraft:overworld","loaded":false},"forced":false,"loaded":true,"accepted":true,"stage":"timeline","actionSeq":3,"requestSeq":6,"entityTicking":false,"entityTickingGt":6,"entityTickingNativeTime":8449,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":5,"nativeTime":8448,"dimension":"minecraft:overworld","request":{"x":8,"z":2,"dimension":"minecraft:overworld","loaded":false},"forced":false,"loaded":true,"accepted":true,"stage":"timeline","actionSeq":4,"requestSeq":7,"blockTicking":false,"blockTickingGt":6,"blockTickingNativeTime":8449,"blockTickingPhase":"pre","entityTicking":false,"entityTickingGt":6,"entityTickingNativeTime":8449,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":5,"nativeTime":8448,"dimension":"minecraft:overworld","request":{"x":9,"z":2,"dimension":"minecraft:overworld","loaded":false},"forced":false,"loaded":true,"accepted":true,"stage":"timeline","actionSeq":5,"requestSeq":8,"effectiveGt":6,"effectiveNativeTime":8449,"effectivePhase":"pre","effectiveLoaded":false,"blockTicking":false,"blockTickingGt":6,"blockTickingNativeTime":8449,"blockTickingPhase":"pre","entityTicking":false,"entityTickingGt":6,"entityTickingNativeTime":8449,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":11,"nativeTime":8454,"dimension":"minecraft:overworld","request":{"x":10,"z":2,"dimension":"minecraft:overworld","loaded":true},"forced":true,"loaded":true,"accepted":true,"effectiveGt":11,"effectiveNativeTime":8454,"effectivePhase":"action","effectiveLoaded":true,"stage":"timeline","actionSeq":6,"requestSeq":10,"blockTicking":true,"blockTickingGt":12,"blockTickingNativeTime":8455,"blockTickingPhase":"pre","entityTicking":true,"entityTickingGt":12,"entityTickingNativeTime":8455,"entityTickingPhase":"pre"},
+    {"trial":"default","gt":11,"nativeTime":8454,"dimension":"minecraft:overworld","request":{"x":11,"z":2,"dimension":"minecraft:overworld","loaded":true},"forced":true,"loaded":true,"accepted":true,"effectiveGt":11,"effectiveNativeTime":8454,"effectivePhase":"action","effectiveLoaded":true,"stage":"timeline","actionSeq":7,"requestSeq":11,"blockTicking":true,"blockTickingGt":12,"blockTickingNativeTime":8455,"blockTickingPhase":"pre","entityTicking":true,"entityTickingGt":12,"entityTickingNativeTime":8455,"entityTickingPhase":"pre"}
+  ],
+  "readbacks": [
+    {"trial":"default","gt":4,"phase":"post","part":"main","pos":{"x":128,"y":1,"z":0},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":175,"y":89,"z":32},"loaded":true,"block":"minecraft:hopper","state":{"enabled":"false","facing":"east"},"quantity":9,"stacks":[{"id":"minecraft:amethyst_shard","count":9,"slot":2}],"entityCounts":{}},
+    {"trial":"default","gt":6,"phase":"post","part":"main","pos":{"x":128,"y":1,"z":0},"dimension":"minecraft:overworld","blockTicking":false,"entityTicking":false,"world":{"x":175,"y":89,"z":32},"loaded":false},
+    {"trial":"default","gt":12,"phase":"post","part":"main","pos":{"x":128,"y":1,"z":0},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":175,"y":89,"z":32},"loaded":true,"block":"minecraft:hopper","state":{"enabled":"false","facing":"east"},"quantity":9,"stacks":[{"id":"minecraft:amethyst_shard","count":9,"slot":2}],"entityCounts":{}}
+  ]
+}

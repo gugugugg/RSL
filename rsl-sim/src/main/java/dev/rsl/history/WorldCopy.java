@@ -169,6 +169,12 @@ public final class WorldCopy {
     public static JsonObject prepare(Path plan, Path to) throws IOException {
         var data = Json.read(plan);
         var w = data.has("conditions") ? data.getAsJsonObject("conditions").getAsJsonObject("world") : data;
+        return prepare(plan,to,w,data.getAsJsonObject("dependencies"));
+    }
+    public static JsonObject prepare(Path plan, Path to, Scenario scenario) throws IOException {
+        return prepare(plan,to,scenario.conditions().getAsJsonObject("world"),scenario.dependencies());
+    }
+    private static JsonObject prepare(Path plan,Path to,JsonObject w,JsonObject dependencies) throws IOException {
         String kind = w.get("kind").getAsString();
         var args = w.getAsJsonArray("args");
         var report = Json.obj("kind", kind, "plan", plan.toAbsolutePath().toString(), "directory", to.toAbsolutePath().toString());
@@ -252,8 +258,8 @@ public final class WorldCopy {
                 }
             }
         }
-        if (data.has("dependencies") && external(w)) {
-            var baseline=data.getAsJsonObject("dependencies").getAsJsonObject("worldBaseline");
+        if (dependencies!=null && external(w)) {
+            var baseline=dependencies.getAsJsonObject("worldBaseline");
             if (baseline==null) throw new IOException("WORLD_BASELINE_MISSING "+plan);
             var issues=new ArrayList<String>();
             var files=new JsonObject();

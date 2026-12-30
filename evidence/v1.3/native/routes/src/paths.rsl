@@ -1,0 +1,71 @@
+module relay.sample
+redstone SignalPad {
+    self[0,1,1] = mc.glass
+    self[0,2,1] = mc.redstone_wire
+    input enable: Signal<Bool> at self[0,2,1] face -X
+}
+machine Station {
+    place SignalPad() as pad at (0,0,0) fixed
+    expose pad.enable as pulse
+    self[1,2,1] = block(mc.dispenser,facing="east")
+    self[1,1,1] = block(mc.hopper,facing="south")
+    self[1,1,2] = mc.barrel
+    self[2,1,1] = mc.stone
+    self[2,2,0] = mc.glass
+    self[2,2,2] = mc.glass
+    self[3,2,1] = mc.glass
+
+    self[6,2,2] = block(mc.chest,facing="north",type="left")
+    self[7,2,2] = block(mc.chest,facing="north",type="right")
+    self[6,1,2] = block(mc.hopper,facing="south")
+    self[6,1,3] = mc.barrel
+    expose self[6,1,3] as outlet
+
+    self[4,1,6] = block(mc.furnace,facing="north")
+    self[5,1,6] = block(mc.hopper,facing="west")
+    self[4,1,9] = block(mc.furnace,facing="north")
+    self[5,1,9] = block(mc.hopper,facing="west")
+
+    self[9..=11,0,7..=9] = mc.barrel
+    self[9..=11,1,7..=9] = block(mc.hopper,facing="down")
+    self[9..=11,2,7..=9] = mc.soul_campfire
+    self[8..=12,2..=12,6] = mc.glass
+    self[8..=12,2..=12,10] = mc.glass
+    self[8,2..=12,7..=9] = mc.glass
+    self[12,2..=12,7..=9] = mc.glass
+    expose self[10,11,8] as inlet
+    expose self[9..=11,2..=3,7..=9] as fire
+}
+environment Works {
+    world = empty(mc.overworld)
+    mount = Pos(29, 77, 64)
+    chunks = loaded
+    difficulty = "normal"
+    naturalSpawning = false
+}
+testbench Paths for Station() in Works() {
+    setup {
+        drive dut.pulse = false
+        wait 2gt
+    }
+    timeline {
+        drive dut.pulse = true
+        wait 3gt
+        inject stack(mc.water_bucket,1) into dut[1,2,1].slot[8] as tank
+        inject stack(mc.gold_ingot,4) into dut[7,2,2].slot[16] as bullion
+        observe newDeliveries(dut.outlet,mc.gold_ingot,source=bullion) as stream
+        inject stack(mc.wet_sponge,1) into dut[4,1,6].slot[0] as sponge
+        inject stack(mc.lava_bucket,1) into dut[5,1,6].slot[0] as lava
+        inject stack(mc.raw_iron,1) into dut[5,1,9].slot[0] as wrong
+        inject entity(mc.slime, size=2) into dut.inlet as guest
+        wait 230gt
+        expect blockAt(dut[2,2,1]) == mc.water
+        expect quantity(dut[1,1,2],mc.bucket) == 1
+        expect quantity(dut[7,2,2],mc.gold_ingot) == 0
+        expect quantity(dut.outlet,mc.gold_ingot) == 4
+        expect quantity(dut[4,1,6],mc.sponge) == 1
+        expect quantity(dut[4,1,6],mc.water_bucket) == 1
+        expect quantity(dut[5,1,9],mc.raw_iron) == 1
+        report rate(stream)
+    }
+}

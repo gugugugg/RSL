@@ -1,0 +1,137 @@
+module relay.sample
+
+redstone Switch {
+    self[0, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    input enable: Signal<Bool> at self[0, 1, 0] face -X
+}
+machine Station {
+    place Switch() as tap at (0,0,2) fixed
+    place Switch() as blocked at (0,0,6) fixed
+    place Switch() as packed at (0,0,10) fixed
+    place Switch() as chute at (0,0,14) fixed
+    expose tap.enable as pour
+    expose blocked.enable as jam
+    expose packed.enable as fill
+    expose chute.enable as send
+
+    self[1..=14,0,0..=16] = mc.stone
+    for z in [2,6,10] {
+        self[1,1,z] = block(mc.dispenser, facing="east")
+        self[2,1,z-1] = mc.glass
+        self[2,1,z+1] = mc.glass
+        self[3,1,z] = mc.glass
+    }
+    self[2,1,6] = mc.stone
+    self[2,1,10] = mc.water
+    inventory self[1,1,2] {
+        slot[3] = stack(mc.water_bucket,1)
+    }
+    inventory self[1,1,6] {
+        slot[5] = stack(mc.water_bucket,1)
+    }
+    inventory self[1,1,10] {
+        slot[0] = stack(mc.bucket,2)
+        slot[1] = stack(mc.bucket,2)
+        slot[2] = stack(mc.bucket,2)
+        slot[3] = stack(mc.bucket,2)
+        slot[4] = stack(mc.bucket,2)
+        slot[5] = stack(mc.bucket,2)
+        slot[6] = stack(mc.bucket,2)
+        slot[7] = stack(mc.bucket,2)
+        slot[8] = stack(mc.bucket,2)
+    }
+    self[1,1,14] = block(mc.dropper,facing="east")
+    self[2,1,14] = mc.barrel
+    inventory self[1,1,14] {
+        slot[7] = stack(mc.copper_ingot,3)
+    }
+    self[6,1,2] = block(mc.furnace,facing="north")
+    inventory self[6,1,2] {
+        slot[0] = stack(mc.wet_sponge,1)
+        slot[1] = stack(mc.lava_bucket,1)
+    }
+    self[9,1,6] = block(mc.hopper,facing="east")
+    self[10,1,6] = mc.barrel
+    inventory self[10,1,6] {
+        slot[0] = stack(mc.paper,6)
+    }
+    self[9,1,9] = block(mc.hopper,facing="east",enabled=false)
+    self[8,1,9] = mc.redstone_block
+    self[10,1,9] = mc.barrel
+    inventory self[9,1,9] {
+        slot[0] = stack(mc.diamond,4)
+    }
+    self[9,1,12] = block(mc.hopper,facing="east")
+    self[10,1,12] = block(mc.hopper,facing="east",enabled=false)
+    self[11,1,12] = mc.redstone_block
+    inventory self[9,1,12] {
+        slot[3] = stack(mc.copper_ingot,2)
+    }
+    inventory self[10,1,12] {
+        slot[0] = stack(mc.stone,64)
+        slot[1] = stack(mc.stone,64)
+        slot[2] = stack(mc.stone,64)
+        slot[3] = stack(mc.stone,64)
+        slot[4] = stack(mc.stone,64)
+    }
+    self[12,1,3] = block(mc.hopper,facing="down")
+    inventory self[12,1,3] {
+        slot[0] = stack(mc.paper,63)
+        slot[1] = stack(mc.stone,64)
+        slot[2] = stack(mc.stone,64)
+        slot[3] = stack(mc.stone,64)
+        slot[4] = stack(mc.stone,64)
+    }
+    self[14,2,16] = mc.glass
+}
+environment Works {
+    world = empty(mc.overworld)
+    mount = Pos(20, 93, 40)
+    chunks = loaded
+    naturalSpawning = false
+}
+testbench Sorting for Station() in Works() {
+    setup {
+        drive dut.pour = false
+        drive dut.fill = false
+        drive dut.jam = false
+        drive dut.send = false
+        wait 3gt
+    }
+    timeline {
+        drive dut.pour = true
+        wait 7gt
+        expect blockAt(dut[2,1,2]) == mc.water
+        expect quantity(dut[1,1,2], mc.bucket) == 1
+        drive dut.pour = false
+        drive dut.jam = true
+        drive dut.fill = true
+        drive dut.send = true
+        for rep in 0..<6 {
+            takeSlot(Pos(30,94,46),0)
+        }
+        expect quantity(dut[10,1,6], mc.paper) == 0
+        inject stack(mc.paper,6) into dut[9,1,6] as bundle
+        inject stack(mc.paper,3) into dut[12,2,3] as loose
+        inject stack(mc.gold_ingot,3) into dut[7,1,15] as one
+        inject stack(mc.gold_ingot,2) into dut[7,1,15] as two
+        inject stack(mc.gold_ingot,4,custom_name="错开") into dut[7,1,15] as named
+        wait 7gt
+        expect blockAt(dut[2,1,6]) == mc.stone
+        expect blockAt(dut[2,1,10]) == mc.air
+        expect quantity(dut[1,1,10], mc.bucket) == 17
+        expect quantity(dut[2,1,14], mc.copper_ingot) == 1
+        drive dut.pour = true
+        wait 8gt
+        expect blockAt(dut[2,1,2]) == mc.air
+        expect quantity(dut[1,1,2],mc.water_bucket) == 1
+        wait 203gt
+        expect quantity(dut[10,1,6], mc.paper) == 6
+        expect quantity(dut[9,1,9], mc.diamond) == 4
+        expect quantity(dut[9,1,12], mc.copper_ingot) == 2
+        expect quantity(dut[12,1,3], mc.paper) == 64
+        expect quantity(dut[6,1,2], mc.sponge) == 1
+        expect quantity(dut[6,1,2], mc.water_bucket) == 1
+    }
+}

@@ -3,6 +3,7 @@ package dev.rsl.bridge;
 import com.google.gson.*;
 import dev.rsl.core.Json;
 import dev.rsl.route.WorkBudget;
+import dev.rsl.tools.JobSummary;
 
 import java.io.*;
 import java.nio.ByteBuffer;
@@ -76,6 +77,17 @@ final class JobLedger {
     }
 
     @FunctionalInterface interface Access<T> { T apply(Entry entry) throws IOException; }
+    <T> T read(Access<T> action) {
+        // The snapshot publishes the committed event/member bounds. A historical copy may
+        // have no lock file, and a query must not create one or repair the snapshot.
+        synchronized (LOCAL_LOCK) {
+            Path lock=dir.resolve("state.lock");
+            try (var file=Files.isRegularFile(lock)?FileChannel.open(lock,READ):null;
+                 var ignored=file==null?null:file.lock(0,Long.MAX_VALUE,true)) {
+                return action.apply(new Entry(Json.read(snapshot)));
+            } catch (IOException ex) { throw new UncheckedIOException("Cannot read job "+id,ex); }
+        }
+    }
     <T> T access(Access<T> action) {
         // Java rejects overlapping locks held by another thread in this JVM.
         synchronized (LOCAL_LOCK) {
@@ -86,6 +98,21 @@ final class JobLedger {
                 return result;
             } catch (IOException ex) { throw new UncheckedIOException("Cannot access "+dir,ex); }
         }
+    }
+
+    /** Use submission-time paths. A shared job directory and the global locator prove no ownership. */
+    private static Path project(JsonObject args,Path cwd) throws IOException {
+        if (args.has("project") && (value(args,"project")==null || value(args,"project").isBlank())) return null;
+        for (String key:List.of("project","blueprint","source","from","runId","")) {
+            String path=key.isEmpty()?"":value(args,key);
+            if (path==null) continue;
+            Path selected=cwd.resolve(path).toAbsolutePath().normalize();
+            if (key.equals("project") && !Files.exists(selected)) return null;
+            for (Path p=selected;p!=null;p=p.getParent())
+                if (Files.isRegularFile(p.resolve("rsl.toml"))) return p.toRealPath();
+            if (key.equals("project")) return Files.isDirectory(selected)?selected.toRealPath():null;
+        }
+        return null;
     }
 
     private void write(String name,JsonObject data) throws IOException {
@@ -144,6 +171,53 @@ final class JobLedger {
         int completed() { return state.get("completedCount").getAsInt(); }
         int eventCount() { return state.get("eventCount").getAsInt(); }
         JsonObject budget() { return state.getAsJsonObject("budget"); }
+        private JsonObject request(int n) {
+            if (n<1 || n>attempt()) throw new IllegalArgumentException("UNKNOWN_ATTEMPT 无此提交");
+            try {
+                var request=Json.read(dir.resolve("request-"+n+".json"));
+                if (request!=null && request.has("args") && request.has("operation") && request.has("startedEpochMs"))
+                    return request;
+            } catch (IOException | JsonParseException ignored) {}
+            throw new IllegalArgumentException("ATTEMPT_UNAVAILABLE 缺少可核实的提交记录，请从成员报告查询");
+        }
+        private Path owner(JsonObject request) throws IOException {
+            if (request.has("projectRoot")) return Path.of(value(request,"projectRoot"));
+            var args=request.getAsJsonObject("args");
+            var cwd=request.has("cwd")?Path.of(value(request,"cwd")):Path.of("");
+            String explicit=value(args,"project");
+            if (!cwd.isAbsolute() && (explicit==null || !Path.of(explicit).isAbsolute())) return null;
+            return project(args,cwd);
+        }
+        private void requireOwner(Path selected,JsonObject request) throws IOException {
+            Path recorded=owner(request);
+            if (selected==null || recorded==null)
+                throw new IllegalArgumentException("JOB_PROJECT_UNVERIFIED 无法核实任务所属工程");
+            if (!selected.equals(recorded))
+                throw new IllegalArgumentException("JOB_PROJECT_MISMATCH 该提交不属于指定工程");
+        }
+        void checkProject(JsonObject args,boolean all) throws IOException {
+            if (!args.has("project")) return;
+            var selected=project(args,Path.of(""));
+            for (int i=all?1:attempt();i<=attempt();i++) requireOwner(selected,request(i));
+        }
+        private JsonObject publicRequest(int n) {
+            var copy=request(n);
+            copy.remove("completedFrom");
+            copy.remove("projectRoot");
+            return copy;
+        }
+        void checkContinuation(JsonObject args) throws IOException {
+            Path selected=project(args,Path.of(""));
+            if (args.has("project") || selected!=null) requireOwner(selected,request(attempt()));
+        }
+        JobSummary select(JsonObject args) throws IOException {
+            int n=JobSummary.number(args,"attempt",attempt(),1);
+            var submitted=request(n);
+            if (args.has("project")) requireOwner(project(args,Path.of("")),submitted);
+            var root=summary();
+            root.addProperty("asOfEpochMs",System.currentTimeMillis());
+            return new JobSummary(dir,owner(submitted),root,n,submitted);
+        }
         boolean active() { return Set.of("QUEUED","RUNNING","PAUSING","PAUSED","CANCELLING","INTERRUPTING").contains(status()); }
         boolean orphan() {
             if (!active()) return false;
@@ -231,7 +305,9 @@ final class JobLedger {
             state.remove("stopReason");
             state.remove("outcome");
             var request=obj("operation",operation,"args",args,"cwd",Path.of("").toAbsolutePath().toString(),
-                    "startedEpochMs",started,"budget",progress);
+                    "startedEpochMs",started,"completedFrom",completed(),"budget",progress);
+            Path owner=project(args,Path.of(""));
+            if (owner!=null) request.addProperty("projectRoot",owner.toString());
             write("request-"+n+".json",request);
             update(progress);
             transition("QUEUED");
@@ -244,13 +320,28 @@ final class JobLedger {
             state.addProperty("completedCount",index+1);
             event("retained",obj("index",index));
         }
-        void pending(JsonArray items) {
+        void pending(JsonArray items) throws IOException {
+            if (!state.has("unfinished") && !items.isEmpty() &&
+                    Set.of("sim_run","sim_batch").contains(value(state,"operation"))) {
+                var members=new JsonArray();
+                for (var item:items) {
+                    var member=new JsonObject();
+                    if (item.isJsonObject()) for (var key:List.of("member","role","test","specId","planId","groupRunId","caseIndex","baseSpecId"))
+                        if (item.getAsJsonObject().has(key)) member.add(key,item.getAsJsonObject().get(key));
+                    members.add(member);
+                }
+                write("plan-"+attempt()+".json",obj("attempt",attempt(),"members",members));
+            }
             state.add("unfinished",items);
             modified=true;
         }
         void finish(String status,JsonObject output,JsonObject error,String reason) throws IOException {
+            finish(status,output,error,reason,-1);
+        }
+        void finish(String status,JsonObject output,JsonObject error,String reason,long elapsedNanos) throws IOException {
             var record=obj("attempt",attempt(),"status",status,"operation",state.get("operation"),
-                    "budget",budget(),"endedEpochMs",System.currentTimeMillis());
+                    "budget",budget(),"endedEpochMs",System.currentTimeMillis(),"completedTo",completed());
+            if (elapsedNanos>=0) record.addProperty("elapsedNanos",elapsedNanos);
             if (output!=null) {
                 record.add("result",output);
                 if (output.has("status")) state.add("outcome",output.get("status"));
@@ -299,13 +390,17 @@ final class JobLedger {
         }
         JsonObject result() throws IOException {
             var result=summary();
-            result.add("commission",Json.read(dir.resolve("request-1.json")));
+            result.add("commission",publicRequest(1));
             var items=new JsonArray();
-            for(int i=0;i<completed();i++) items.add(Json.read(dir.resolve("completed-"+i+".json")));
+            for(int i=0;i<completed();i++) {
+                var row=Json.read(dir.resolve("completed-"+i+".json"));
+                row.remove("reportVersion");
+                items.add(row);
+            }
             result.add("completed",items);
             var attempts=new JsonArray();
             for (int i=1;i<=attempt();i++) {
-                var request=Json.read(dir.resolve("request-"+i+".json"));
+                var request=publicRequest(i);
                 var file=dir.resolve("result-"+i+".json");
                 if (Files.isRegularFile(file)) {
                     var outcome=Json.read(file);

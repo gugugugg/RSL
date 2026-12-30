@@ -927,6 +927,7 @@ final class SemanticChecks {
             }
             case "require","prefer","minimize","maximize" -> {
                 s.need(c,Phase.BUILD,Phase.GOAL);
+                if(c.kind().equals("require") && OffsetConstraint.check(this,s,first,sources))break;
                 Scope goal=new Scope(s,Phase.GOAL);
                 for (Expr arg:args) {
                     if(!c.kind().equals("require") && arg==first && arg instanceof Call aggregate
@@ -1424,6 +1425,8 @@ final class SemanticChecks {
         boolean shadowed=local(s,key);
         Decl d=shadowed?null:declarationAt(s,key,callee);
         if (d!=null) return invoke(s,c,d,types);
+        if(!shadowed && dev.rsl.core.Semantics.isV3() && key.equals("portOffset"))
+            throw error(c,"PHASE",sources.text(c)+" 只用于机器体 require，须与展开期整数直接比较");
         String standard=shadowed?null:ModuleScope.builtin(visible,key);
         if (standard!=null) return builtins.call(s,c,standard.substring(5),types,null);
         if (callee instanceof Name n && !shadowed) return builtins.call(s,c,n.name(),types,null);

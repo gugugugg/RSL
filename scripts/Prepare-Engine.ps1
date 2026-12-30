@@ -4,9 +4,15 @@ Resolve the server installed in the current user's Loom and Gradle caches.
 This only reads local manifests and paths. No game files go into the distribution.
 #>
 [CmdletBinding()]
-param([string]$JavaHome, [string]$GradleHome=$env:GRADLE_USER_HOME, [switch]$PassThru,
+param([string]$JavaHome, [string]$GradleHome=$env:GRADLE_USER_HOME, [switch]$PassThru, [switch]$AsJson,
       [string]$EngineHome=$env:RSL_ENGINE_HOME)
 $ErrorActionPreference='Stop'
+if ($AsJson) {
+    [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+    & $PSCommandPath -JavaHome $JavaHome -GradleHome $GradleHome -EngineHome $EngineHome -PassThru |
+        ConvertTo-Json -Depth 4 -Compress
+    return
+}
 if($EngineHome) {
     $resolved=& "$PSScriptRoot/engine/Resolve-Engine.ps1" -EngineHome $EngineHome -JavaHome $JavaHome
     if ($PassThru) { return $resolved }

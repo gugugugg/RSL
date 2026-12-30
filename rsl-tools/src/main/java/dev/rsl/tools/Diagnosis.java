@@ -84,7 +84,14 @@ final class Diagnosis {
         }
     }
 
+    static boolean diverged(JsonObject verified) {
+        var branch=verified.getAsJsonObject("branch");
+        return branch!=null&&("DIVERGED".equals(str(branch,"comparison",""))||
+                "FAIL".equals(str(branch,"recoveryStatus","")));
+    }
+
     static String blocking(JsonObject verified) {
+        if(diverged(verified))return "EXECUTOR_FAILURE";
         var status=str(verified,"status","MEASURE");
         for (var node:verified.getAsJsonArray("diagnostics")) {
             var d=node.getAsJsonObject();

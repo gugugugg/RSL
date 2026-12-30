@@ -6,6 +6,21 @@ import static dev.rsl.core.Numbers.*;
 
 /** Pure, typed part of a frozen test expression. Observations are supplied by the current run. */
 public abstract class ValueProgram {
+    /** Optional observer of this evaluation, including resolved selectors. It never
+     * supplies a value or executes an expression. Live waits normally have none. */
+    public interface Observer {
+        int mark();
+        void read(JsonObject query,int gt,String phase,Object value,RuntimeException problem);
+        void comparison(JsonObject expression,int leftStart,int rightStart,Object left,Object right,Object result);
+        void branch(JsonObject expression,String chosen,String skipped);
+        void sample(String port,int gt,String phase,Integer value);
+        void probe(String part,Pos pos,JsonObject row);
+        void eventWindow(int fromGt,int afterSeq,boolean complete);
+        void event(JsonObject event);
+    }
+    protected Observer observer;
+    public final void observeWith(Observer observer) { this.observer=observer; }
+
     public record Tag(String tag,List<Object> items) implements Aggregates.Tagged {
         public Tag { items=List.copyOf(items); }
         public Tag(String name,Object... items) { this(name,List.of(items)); }
@@ -105,7 +120,7 @@ public abstract class ValueProgram {
                 yield scope.get(name);
             }
             case "slot","value","held","ordered","rise","fall","singleRise","atEvent","logistics","firstRise","firstFall","blockAt","stateAt","quantity","entityCount","loaded","blockTicking","entityTicking","history","lastChange" ->
-                    observation(request(e,scope,t,phase),t,phase);
+                    observed(request(e,scope,t,phase),t,phase);
             case "evaluationError" -> throw new IllegalArgumentException(text(e,"message"));
             case "update" -> update(eval(e.getAsJsonObject("target"),scope,t,phase),text(e,"type"),
                     e.getAsJsonArray("path"),0,e.getAsJsonObject("value"),scope,t,phase);
@@ -129,6 +144,7 @@ public abstract class ValueProgram {
             }
             case "select" -> {
                 boolean test=bool(eval(e.getAsJsonObject("condition"),scope,t,phase));
+                if(observer!=null)observer.branch(e,test?"then":"else",test?"else":"then");
                 yield typed(eval(e.getAsJsonObject(test?"then":"else"),scope,t,phase),text(e,"type"),false);
             }
             case "match" -> match(e,scope,t,phase);
@@ -176,12 +192,32 @@ public abstract class ValueProgram {
             case "reentry" -> throw new IllegalArgumentException("RECURSION "+text(e,"path"));
             default -> {
                 if (!e.has("left") || !e.has("right")) throw new IllegalArgumentException("ASSERTION_OPERATOR "+op);
+                int left=observer==null?0:observer.mark();
                 Object x=eval(e.getAsJsonObject("left"),scope,t,phase);
-                if (op.equals("&&") && !bool(x)) yield false;
-                if (op.equals("||") && bool(x)) yield true;
-                yield operate(op,x,eval(e.getAsJsonObject("right"),scope,t,phase));
+                if (op.equals("&&") && !bool(x) || op.equals("||") && bool(x)) {
+                    if(observer!=null)observer.branch(e,"left","right");
+                    yield op.equals("||");
+                }
+                int right=observer==null?0:observer.mark();
+                Object y=eval(e.getAsJsonObject("right"),scope,t,phase);
+                if(observer==null || !Set.of("==","!=","<",">","<=",">=").contains(op))yield operate(op,x,y);
+                Object result=null;
+                try { yield result=operate(op,x,y); }
+                finally { observer.comparison(e,left,right,x,y,result); }
             }
         };
+    }
+
+    private Object observed(JsonObject query,int gt,String phase) {
+        if(observer==null)return observation(query,gt,phase);
+        Object value;
+        try { value=observation(query,gt,phase); }
+        catch(RuntimeException problem) {
+            observer.read(query,gt,phase,null,problem);
+            throw problem;
+        }
+        observer.read(query,gt,phase,value,null);
+        return value;
     }
 
     /** Selection, history bounds and expected values are evaluated only after a query is reached. */
@@ -256,6 +292,7 @@ public abstract class ValueProgram {
             var a=arm.getAsJsonObject();
             String tag=text(a,"tag");
             if (!tag.equals(label)) continue;
+            if(observer!=null)observer.branch(e,tag,null);
             var local=new LinkedHashMap<>(scope);
             int i=0;
             if (subject instanceof Aggregates.Tagged v) for (var key:a.getAsJsonArray("names")) {
@@ -354,6 +391,7 @@ public abstract class ValueProgram {
                 }
                 case "if" -> {
                     boolean test=bool(eval(s.getAsJsonObject("condition"),scope,t,phase));
+                    if(observer!=null)observer.branch(s,test?"then":"else",test?"else":"then");
                     var result=block(s.getAsJsonArray(test?"then":"else"),scope,types,t,phase,null,null);
                     if(result!=null)return result;
                 }

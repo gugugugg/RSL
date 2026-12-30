@@ -1,0 +1,376 @@
+{
+  "report": "run-5f2b10b4-75a7-4231-87f7-ea395d9f6d7f",
+  "measurementOnly": false,
+  "runId": "run-5f2b10b4-75a7-4231-87f7-ea395d9f6d7f",
+  "candidateId": "candidate-0fa4932e-ac18-42b6-b0b3-02162b65921f",
+  "designId": "design-eafefeb7-0aa8-34c8-aed6-8a53871cc080",
+  "specId": "spec-95f29561-fd43-3bdf-83c8-e23dfb006977",
+  "planId": "plan-bdb9189f-b41a-3ec5-b87a-14a8ab6149b1",
+  "test": "workshop.smelter.Melt",
+  "role": "dut",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "member": 0,
+  "rootJobId": "job-47fed0c1-84a2-4a97-af9b-ef54ab17b693",
+  "specRevision": "rev-71730301-7bd2-3fb7-ba3c-69cc380d7084",
+  "complete": true,
+  "advancedGt": 641,
+  "assertions": 5,
+  "reservedGt": 641,
+  "uncovered": 0,
+  "unexecuted": 0,
+  "verdict": "FAIL",
+  "view": "explain",
+  "viewVersion": 1,
+  "section": "problems",
+  "verified": true,
+  "counts": {
+    "problems": 1,
+    "metrics": 14,
+    "conditions": 9,
+    "gaps": 0
+  },
+  "pageRef": "page-773792d4-e56c-3069-ac33-098e8c9218c1",
+  "total": 1,
+  "offset": 0,
+  "limit": 1,
+  "returned": 1,
+  "next": null,
+  "problems": [
+    {
+      "diagnosticIndex": 0,
+      "trial": "default",
+      "status": "FAIL",
+      "code": "ASSERTION_FAILED",
+      "responsibility": "candidate",
+      "basis": "checks",
+      "source": {
+        "file": "src/smelter.rsl",
+        "line": 105,
+        "column": 9,
+        "start": 4419,
+        "end": 4468,
+        "path": "Melt",
+        "reason": "timeline",
+        "chain": [
+          "Melt"
+        ]
+      },
+      "ports": [],
+      "diagnosticStage": "evaluation",
+      "trialIndex": 0,
+      "time": {
+        "evaluatedGt": 641,
+        "firstViolationGt": 641,
+        "window": 0,
+        "startGt": 641,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "facts": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "basis": "readSet/0",
+          "op": "quantity",
+          "stage": "timeline",
+          "gt": 641,
+          "phase": "post",
+          "part": "main",
+          "item": "minecraft:iron_ingot",
+          "value": 7,
+          "count": 7,
+          "unit": "item",
+          "formula": "sum(matching inventory counts)",
+          "recordCount": 2,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.0"
+        },
+        {
+          "kind": "OBSERVED_ARRIVALS",
+          "readIndex": 0,
+          "item": "minecraft:raw_iron",
+          "outputItem": "minecraft:iron_ingot",
+          "throughGt": 641,
+          "throughPhase": "post",
+          "byInput": {
+            "main@5,1,2#0": 2,
+            "main@6,1,2#0": 2,
+            "main@8,1,2#0": 1,
+            "main@9,1,2#0": 3
+          },
+          "unit": "item",
+          "basis": "history.events",
+          "scope": "OBSERVED_OUTPUT_PATHS",
+          "limitation": "仅含已有产物沿记录到达目标的输入。尚无产物的支路需要另查。",
+          "recordCount": 8,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.1"
+        },
+        {
+          "kind": "OBSERVED_STOCK",
+          "readIndex": 0,
+          "gt": 181,
+          "phase": "post",
+          "item": "minecraft:raw_iron",
+          "byHolder": {
+            "main@5,1,2": 2,
+            "main@6,1,2": 2,
+            "main@8,1,2": 1,
+            "main@9,1,2": 3
+          },
+          "unit": "item",
+          "basis": "spatialSamples.stacks",
+          "scope": "OBSERVED_OUTPUT_PATHS",
+          "recordCount": 4,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.2"
+        },
+        {
+          "kind": "OBSERVED_STOCK",
+          "readIndex": 0,
+          "gt": 641,
+          "phase": "post",
+          "item": "minecraft:raw_iron",
+          "byHolder": {
+            "main@5,1,2": 0,
+            "main@6,1,2": 0,
+            "main@8,1,2": 0,
+            "main@9,1,2": 1
+          },
+          "unit": "item",
+          "basis": "spatialSamples.stacks",
+          "scope": "OBSERVED_OUTPUT_PATHS",
+          "recordCount": 4,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.3"
+        },
+        {
+          "kind": "OBSERVED_STOCK",
+          "readIndex": 0,
+          "gt": 641,
+          "phase": "post",
+          "item": "minecraft:raw_iron",
+          "byHolder": {
+            "main@5,4,2": 0,
+            "main@6,4,2": 0
+          },
+          "unit": "item",
+          "basis": "spatialSamples.stacks",
+          "scope": "INDEPENDENT_PROBE",
+          "recordCount": 2,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.4"
+        }
+      ],
+      "hypotheses": [
+        {
+          "claim": "已观测到的各路接料量不同，可能影响限时产出",
+          "support": "OBSERVED_ARRIVALS",
+          "readIndex": 0,
+          "item": "minecraft:raw_iron",
+          "alternatives": [
+            "供能或启动时刻不同",
+            "产物滞留在输出路径"
+          ],
+          "verify": "对照各路接料、转换与出料时间，再核查未达件和供能。仅凭接料差异不能确定原因。",
+          "recordCount": 8,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.1"
+        }
+      ],
+      "gaps": [],
+      "readSet": [
+        {
+          "op": "quantity",
+          "stage": "timeline",
+          "gt": 641,
+          "phase": "post",
+          "part": "main",
+          "item": "minecraft:iron_ingot",
+          "dimension": "minecraft:overworld",
+          "local": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ]
+          ],
+          "world": [
+            [
+              6,
+              80,
+              0
+            ],
+            [
+              7,
+              80,
+              0
+            ]
+          ],
+          "definitions": [
+            {
+              "part": "main",
+              "local": [
+                6,
+                0,
+                0
+              ],
+              "owner": "kiln",
+              "blockSource": {
+                "file": "src/smelter.rsl",
+                "line": 55,
+                "column": 27,
+                "start": 2558,
+                "end": 2566,
+                "path": "kiln",
+                "reason": "block",
+                "chain": [
+                  "kiln"
+                ]
+              }
+            },
+            {
+              "part": "main",
+              "local": [
+                7,
+                0,
+                0
+              ],
+              "owner": "kiln",
+              "blockSource": {
+                "file": "src/smelter.rsl",
+                "line": 56,
+                "column": 27,
+                "start": 2623,
+                "end": 2631,
+                "path": "kiln",
+                "reason": "block",
+                "chain": [
+                  "kiln"
+                ]
+              }
+            }
+          ],
+          "value": 7,
+          "valueType": "Int",
+          "recordCount": 2,
+          "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.0"
+        }
+      ],
+      "stage": "timeline",
+      "resolvedCheckIndex": 16,
+      "reportCheckIndex": 4,
+      "planCheckIndex": 16,
+      "expressionRef": "scenario.json#/trials/0/checks/16/expression",
+      "mode": "instant",
+      "value": false,
+      "object": {
+        "part": "main",
+        "item": "minecraft:iron_ingot",
+        "dimension": "minecraft:overworld",
+        "local": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0
+          ]
+        ],
+        "world": [
+          [
+            6,
+            80,
+            0
+          ],
+          [
+            7,
+            80,
+            0
+          ]
+        ],
+        "definitions": [
+          {
+            "part": "main",
+            "local": [
+              6,
+              0,
+              0
+            ],
+            "owner": "kiln",
+            "blockSource": {
+              "file": "src/smelter.rsl",
+              "line": 55,
+              "column": 27,
+              "start": 2558,
+              "end": 2566,
+              "path": "kiln",
+              "reason": "block",
+              "chain": [
+                "kiln"
+              ]
+            }
+          },
+          {
+            "part": "main",
+            "local": [
+              7,
+              0,
+              0
+            ],
+            "owner": "kiln",
+            "blockSource": {
+              "file": "src/smelter.rsl",
+              "line": 56,
+              "column": 27,
+              "start": 2623,
+              "end": 2631,
+              "path": "kiln",
+              "reason": "block",
+              "chain": [
+                "kiln"
+              ]
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": 7,
+        "right": 8,
+        "targetSide": "right",
+        "expected": 8,
+        "unit": "item",
+        "actual": 7,
+        "delta": -1
+      },
+      "operator": "==",
+      "recordCount": 2,
+      "problemRef": "p.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.0",
+      "evidenceRef": "e.member-891af977-0872-357f-9bbf-542e99eccfd0~v-f66f047c-560e-33ee-8a31-5f603a8f3c46.0"
+    }
+  ],
+  "access": {
+    "source": "ORIGINAL",
+    "cacheHit": false,
+    "fullDecodes": 1,
+    "observationBytes": 10860029,
+    "indexReadBytes": 0,
+    "indexVerificationBytes": 0,
+    "indexBytes": 0
+  }
+}

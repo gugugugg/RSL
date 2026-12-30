@@ -2,6 +2,7 @@ package dev.rsl.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.rsl.space.PortOffset;
 import java.util.*;
 
 /** Acceptance retains the caller and the promised interface across implementation choices. */
@@ -28,6 +29,7 @@ public final class Obligations {
         row.remove("requestKeyContact");
         row.remove("responseKeyContact");
         row.remove("measuredValue");
+        if(PortOffset.isOffset(row))row.remove("installedAxis");
     }
 
     /** Internal wire losses belong to the chosen receiver. The caller's explicit threshold is stable. */
@@ -180,11 +182,23 @@ public final class Obligations {
             for (String field : List.of("worldPos","worldFace","regions","transform","installationProof"))
                 if (active.has(field)) original.add(field,active.get(field).deepCopy());
             // The predicate matched including measurement order, names and units, but excludes observations.
+            boolean verified=true;
             if (active.has("measurements")) {
                 var observed = active.getAsJsonArray("measurements");
                 var expected = original.getAsJsonArray("measurements");
                 for (int i=0;i<observed.size();i++) {
-                    var reading=observed.get(i).getAsJsonObject().get("measuredValue");
+                    var liveMeasurement=observed.get(i).getAsJsonObject();
+                    var frozenMeasurement=expected.get(i).getAsJsonObject();
+                    if(PortOffset.isOffset(liveMeasurement)) {
+                        if(liveMeasurement.has("installedAxis"))
+                            frozenMeasurement.add("installedAxis",liveMeasurement.get("installedAxis"));
+                        var offset=PortOffset.read(frozenMeasurement);
+                        if(offset!=null)frozenMeasurement.addProperty("measuredValue",offset);
+                        verified=offset!=null && PortOffset.satisfies(original,offset);
+                        if(offset!=null && !verified)original.addProperty("status","FAIL");
+                        continue;
+                    }
+                    var reading=liveMeasurement.get("measuredValue");
                     if (reading!=null) expected.get(i).getAsJsonObject().add("measuredValue",reading.deepCopy());
                 }
             }
@@ -194,7 +208,7 @@ public final class Obligations {
                 original.add("basis",active.get("basis"));
                 original.addProperty("status","PASS");
             }
-            if (Set.of("STATIC","LAYOUT").contains(text(active,"rule")) && "PASS".equals(text(active,"status")))
+            if (verified && Set.of("STATIC","LAYOUT").contains(text(active,"rule")) && "PASS".equals(text(active,"status")))
                 original.addProperty("status","PASS");
         }
         for (var item : candidate) {

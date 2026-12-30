@@ -4,6 +4,8 @@ import com.google.gson.*;
 import dev.rsl.core.Json;
 import dev.rsl.core.Semantics;
 import dev.rsl.lang.Lexer;
+import dev.rsl.lang.Parser;
+import dev.rsl.lang.SyntaxError;
 import dev.rsl.project.Manifest.Dependency;
 import java.io.IOException;
 import java.nio.file.*;
@@ -27,7 +29,7 @@ public final class Project {
     private final Map<String,String> coordinates = new HashMap<>();
     private final JsonObject graph = new JsonObject();
     private final JsonObject before, pins;
-    private final String lock, originalLock;
+    private final String lock, originalLock, semanticRevision;
     private final boolean updating, legacy;
     private final List<String> warnings = new ArrayList<>();
 
@@ -47,6 +49,16 @@ public final class Project {
     public String minecraft() { return manifest.get("target.minecraft", "26.4.1"); }
     public String loader() { return manifest.get("target.loader", "fabric"); }
     public String language() { return manifest.get("project.language", Semantics.FAMILY); }
+    public String semanticRevision() { return semanticRevision; }
+    public Semantics.Scope scope() { return Semantics.use(semanticRevision); }
+
+    /** A frozen selection can outlive its package sources. Read just the request's revision here. */
+    public static String revisionAt(Path input) throws IOException {
+        Path root = find(input,"rsl.toml");
+        if (root == null) return Semantics.V2;
+        var manifest = new Manifest(root);
+        return select(root,manifest,false,null).revision();
+    }
     public String writePolicy() { return manifest.get("project.writePolicy",manifest.get("project.policy","strict")); }
     public Set<String> editableParameters() {
         return editable("parameters");
@@ -77,7 +89,53 @@ public final class Project {
         return (local == null ? root : local).resolve("library");
     }
 
-    private Project(Path input, boolean updating) throws IOException {
+    private record Selection(String text,JsonObject lock,String revision,boolean legacy) {}
+
+    private static Selection select(Path root,Manifest manifest,boolean updating,String requested) throws IOException {
+        String declared = manifest.get("project.semanticRevision",null);
+        String selected = requested == null ? declared : requested;
+        if (selected != null && !Semantics.supported(selected))
+            throw new IOException("SEMANTIC_REVISION 不支持 "+selected+"，请在 [project] 使用完整的 "+Semantics.V2+" 或 "+Semantics.V3);
+        Path file = root.resolve("rsl.lock");
+        boolean locked = Files.isRegularFile(file);
+        if (!locked && !updating && Semantics.isV3(selected))
+            throw new IOException("MISSING_LOCK "+selected+" 要求格式 2 的 "+file+"，请先用 lock_preview 核对，再用 lock_update 创建匹配锁");
+        if (!locked && !updating && !manifest.dependencies.isEmpty()) {
+            var first = manifest.dependencies.values().iterator().next();
+            throw new IOException("MISSING_LOCK 缺少 " + file + "，" + manifest.location(first) + " 声明了 "
+                    + first.coordinate() + "，请先预览 lock_preview，再用 lock_update 写入依赖锁");
+        }
+        if (!locked) return new Selection("",new JsonObject(),Objects.requireNonNullElse(selected,Semantics.V2),false);
+        String text = Files.readString(file);
+        try {
+            var before = JsonParser.parseString(text).getAsJsonObject();
+            if (!before.has("packages") || !before.get("packages").isJsonObject() ||
+                    !before.has("format") || !before.get("format").isJsonPrimitive())
+                throw new IllegalArgumentException("缺少 format 或 packages");
+            boolean legacy = new JsonPrimitive(1).equals(before.get("format"));
+            if (!legacy && !new JsonPrimitive(2).equals(before.get("format")))
+                throw new IllegalArgumentException("不支持锁格式 " + before.get("format"));
+            if (before.has("semanticRevision") && (!before.get("semanticRevision").isJsonPrimitive()
+                    || !before.getAsJsonPrimitive("semanticRevision").isString()))
+                throw new IllegalArgumentException("semanticRevision 应为完整修订名");
+            String pinned = Semantics.revision(before);
+            if (selected == null && Semantics.isV3(pinned))
+                throw new IOException("SEMANTIC_REVISION 请在 rsl.toml 的 [project] 补明 semanticRevision = \""+pinned+"\"，再核对 "+file);
+            if (selected == null) selected = Objects.requireNonNullElse(pinned,Semantics.V2);
+            if (!Semantics.supported(selected)) throw new IOException("SEMANTIC_REVISION "+file+" 的 semanticRevision 不受支持："+selected);
+            if (!updating && (legacy && Semantics.isV3(selected) ||
+                    !selected.equals(pinned) && !(legacy && pinned == null)))
+                throw new IOException("SEMANTIC_REVISION "+file+" 的 semanticRevision 为 "+pinned+"，工程要求 "+selected+
+                        (Semantics.isV3(selected)?" 和格式 2":"")+"，请用 lock_preview 查看后显式更新");
+            return new Selection(text,before,selected,legacy);
+        } catch (JsonParseException | IllegalStateException | IllegalArgumentException | ClassCastException e) {
+            throw new IOException("INVALID_LOCK " + file + "：" + e.getMessage(), e);
+        }
+    }
+
+    private Project(Path input, boolean updating) throws IOException { this(input,updating,null); }
+
+    private Project(Path input, boolean updating,String requested) throws IOException {
         this.updating = updating;
         root = find(input, "rsl.toml");
         if (root == null) throw new IOException("未在当前目录或上级目录找到 rsl.toml：" + input);
@@ -86,33 +144,22 @@ public final class Project {
         if (!Semantics.FAMILY.equals(language()))
             throw new IOException(root.resolve("rsl.toml") + " 不支持语言 " + language() + "，当前为 " + Semantics.FAMILY);
         Path file = root.resolve("rsl.lock");
-        boolean locked = Files.isRegularFile(file);
-        originalLock = locked ? Files.readString(file) : "";
-        if (!locked && !updating && !manifest.dependencies.isEmpty()) {
-            var first = manifest.dependencies.values().iterator().next();
-            throw new IOException("MISSING_LOCK 缺少 " + file + "，" + manifest.location(first) + " 声明了 "
-                    + first.coordinate() + "，请先预览 lock_preview，再用 lock_update 写入依赖锁");
-        }
+        var selection = select(root,manifest,updating,requested);
+        originalLock = selection.text();
+        before = selection.lock();
+        semanticRevision = selection.revision();
+        legacy = selection.legacy();
+        boolean locked = !originalLock.isEmpty();
+        pins = locked ? before.getAsJsonObject("packages") : new JsonObject();
+        if (legacy && !before.has("semanticRevision"))
+            warnings.add("旧 rsl.lock 缺少 semanticRevision，本次按已锁依赖和 "
+                    + semanticRevision + " 重新编译，无法确认旧语义复测");
         try {
-            before = locked ? JsonParser.parseString(originalLock).getAsJsonObject() : new JsonObject();
-            pins = locked ? before.getAsJsonObject("packages") : new JsonObject();
-            if (locked && (pins == null || !before.has("format") || !before.get("format").isJsonPrimitive()))
-                throw new IllegalArgumentException("缺少 format 或 packages");
-            legacy = locked && new JsonPrimitive(1).equals(before.get("format"));
-            if (locked && !legacy && !new JsonPrimitive(2).equals(before.get("format")))
-                throw new IllegalArgumentException("不支持锁格式 " + before.get("format"));
-            if (legacy && !before.has("semanticRevision"))
-                warnings.add("旧 rsl.lock 缺少 semanticRevision，本次按已锁依赖和 "
-                        + Semantics.REVISION + " 重新编译，无法确认旧语义复测");
-            if (locked && !updating && (!legacy || before.has("semanticRevision"))
-                    && !new JsonPrimitive(Semantics.REVISION).equals(before.get("semanticRevision")))
-                throw new IOException(file + " 的 semanticRevision 缺失或与 " + Semantics.REVISION
-                        + " 不兼容，请用 lock_preview 查看后显式更新");
             for (Dependency dep : manifest.dependencies.values()) resolve(dep,null,manifest,name(),new LinkedHashSet<>(),null);
         } catch (JsonParseException | IllegalStateException | IllegalArgumentException | ClassCastException e) {
             throw new IOException("INVALID_LOCK " + file + "：" + e.getMessage(), e);
         }
-        JsonObject resolved = Json.obj("format",2,"language",language(),"semanticRevision",Semantics.REVISION,
+        JsonObject resolved = Json.obj("format",2,"language",language(),"semanticRevision",semanticRevision,
                 "minecraft",minecraft(),"loader",loader(),"roots",manifest.roots(null),"packages",graph);
         manifest.addConnectors(resolved,manifest.get("project.version","0.1.0"));
         if (locked && !updating) verifyLock(file,legacy ? legacyView() : resolved);
@@ -141,7 +188,7 @@ public final class Project {
             old.add(oldKey,pin);
         }
         JsonObject result = Json.obj("format",1,"language",language(),"minecraft",minecraft(),"loader",loader(),"packages",old);
-        if (before.has("semanticRevision")) result.addProperty("semanticRevision",Semantics.REVISION);
+        if (before.has("semanticRevision")) result.addProperty("semanticRevision",semanticRevision);
         return result;
     }
 
@@ -262,7 +309,11 @@ public final class Project {
 
     /** Include both the previous and proposed reverse edges, including removed dependencies. */
     public static JsonObject previewUpdate(Path input) throws IOException {
-        Project next = new Project(input,true);
+        return previewUpdate(input,null);
+    }
+
+    public static JsonObject previewUpdate(Path input,String requested) throws IOException {
+        Project next = new Project(input,true,requested);
         var old = next.pins;
         var removed = new TreeSet<>(old.keySet());
         var changed = new TreeSet<String>();
@@ -290,6 +341,33 @@ public final class Project {
         var after=JsonParser.parseString(next.lock).getAsJsonObject();
         var result=Json.obj("before",next.before,"after",after,"changed",changed,
                 "affectedPackages",impacted,"routes",next.routes,"entry",next.entry(),"warnings",next.lockWarnings());
+        String previous=Semantics.revision(next.before);
+        String declared=next.manifest.get("project.semanticRevision",null);
+        if (previous == null && next.before.isEmpty() && next.manifest.dependencies.isEmpty()
+                && (declared == null || Semantics.V2.equals(declared)))
+            previous=Semantics.V2;
+        result.addProperty("previousSemanticRevision",previous);
+        result.addProperty("declaredSemanticRevision",declared);
+        result.addProperty("semanticRevision",next.semanticRevision);
+        result.addProperty("revisionChanged",!next.semanticRevision.equals(previous));
+        result.addProperty("requiresManifestUpdate",!next.semanticRevision.equals(Objects.requireNonNullElse(declared,Semantics.V2)));
+        if (Semantics.isV3(next.semanticRevision)) {
+            var names=new JsonArray();
+            var unchecked=new JsonArray();
+            for (var file:next.revisionSources(localSources(next.root)).entrySet()) {
+                if (!file.getValue().contains("portOffset")) continue;
+                try {
+                    var program=Parser.parse(file.getKey(),file.getValue());
+                    for (var declaration:program.declarations()) if (declaration.name().equals("portOffset"))
+                        names.add(Json.obj("name",declaration.name(),"module",program.module(),"kind",declaration.kind(),
+                                "source",declaration.span(),"resolution","USER_DECLARATION"));
+                } catch (SyntaxError error) {
+                    unchecked.add(Json.obj("code",error.code(),"source",error.span(),"message",error.getMessage()));
+                }
+            }
+            result.add("nameConflicts",names);
+            result.add("uncheckedDeclarations",unchecked);
+        }
         if (!Objects.equals(next.before.get("connectors"),after.get("connectors"))) {
             var prior=next.before.has("connectors")?next.before.getAsJsonObject("connectors"):new JsonObject();
             var current=after.has("connectors")?after.getAsJsonObject("connectors"):new JsonObject();
@@ -302,7 +380,13 @@ public final class Project {
     }
 
     public static Project updateLock(Path input) throws IOException {
+        return updateLock(input,null);
+    }
+
+    public static Project updateLock(Path input,String requested) throws IOException {
         Project next = new Project(input,true);
+        if (requested != null && !next.semanticRevision.equals(requested))
+            throw new IOException("SEMANTIC_REVISION 请先修改 rsl.toml 的 [project] semanticRevision，或指定 out 生成迁移副本");
         Path file = next.root.resolve("rsl.lock");
         Path temp = Files.createTempFile(next.root,".rsl-lock-",".tmp");
         try {
@@ -312,6 +396,45 @@ public final class Project {
             Files.deleteIfExists(temp);
         }
         return open(next.root);
+    }
+
+    /** Copy only the selected sources and locked dependency closure. Runtime authority stays local. */
+    public static Project migrate(Path input,String requested,Path destination) throws IOException {
+        Project next=new Project(input,true,requested);
+        Path out=destination.toAbsolutePath().normalize();
+        if (Files.exists(out)) try (var contents=Files.list(out)) {
+            if (contents.findAny().isPresent()) throw new IOException("迁移需要新的工程目录 "+out);
+        }
+        var sources=localSources(next.root);
+        var target=next.profilePath();
+        if (!Files.isRegularFile(target)) throw new IOException("MISSING_TARGET_PROFILE "+target);
+        Files.createDirectories(out);
+        Files.writeString(out.resolve("rsl.toml"),ProjectArchive.migrationManifest(next.manifest,
+                next.entry(),next.semanticRevision),StandardOpenOption.CREATE_NEW);
+        Files.writeString(out.resolve("rsl.lock"),next.lock,StandardOpenOption.CREATE_NEW);
+        Files.copy(target,Files.createDirectories(out.resolve("profiles")).resolve("lab-fabric.json"));
+        copySources(out,sources);
+        var copied=new HashSet<String>();
+        for (var pkg:next.packages.values()) if (copied.add(pkg.prefix())) {
+            var dir=Files.createDirectories(out.resolve(pkg.prefix()));
+            Files.writeString(dir.resolve("rsl.toml"),ProjectArchive.portableManifest(pkg.manifest(),"package",null),
+                    StandardOpenOption.CREATE_NEW);
+            copySources(dir,pkg.files());
+            if (Files.isRegularFile(pkg.directory().resolve("cards.json")))
+                Files.copy(pkg.directory().resolve("cards.json"),dir.resolve("cards.json"));
+        }
+        for (String file:List.of("group.json","placement.json"))
+            if (Files.isRegularFile(next.root.resolve(file),LinkOption.NOFOLLOW_LINKS))
+                Files.copy(next.root.resolve(file),out.resolve(file));
+        return open(out);
+    }
+
+    private static void copySources(Path root,Map<String,String> files) throws IOException {
+        for (var entry:files.entrySet()) {
+            Path dest=root.resolve(entry.getKey());
+            Files.createDirectories(dest.getParent());
+            Files.writeString(dest,entry.getValue(),StandardOpenOption.CREATE_NEW);
+        }
     }
 
     static String relative(Path base, Path file) { return base.relativize(file).toString().replace('\\','/'); }

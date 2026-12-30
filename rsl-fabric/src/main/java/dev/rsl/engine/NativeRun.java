@@ -56,6 +56,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     }
 
     private static NativeRun active;
+    private final NativeTiming timing;
     private final LiveDebug debugger;
     private final ServerLevel level;
     private final Path out;
@@ -88,18 +89,24 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     private final int progressEvery=Integer.getInteger("rsl.progressGt",0);
 
     public static ProbeMod.Step create(ServerLevel level,Path out,Path inputFolder) throws Exception {
-        var run=new NativeRun(level,out,inputFolder);
-        if(run.receipt!=null)Json.write(out.resolve("native-started.json"),run.receipt);
-        return run;
+        var timing=new NativeTiming();
+        var scenario=Json.read(inputFolder.resolve("scenario.json"),Scenario.class);
+        try(var scope=Semantics.use(Semantics.revision(scenario.dependencies()))) {
+            var run=new NativeRun(level,out,inputFolder,scenario,timing);
+            if(run.receipt!=null)Json.write(out.resolve("native-started.json"),run.receipt);
+            timing.mark("prepared");
+            return run;
+        }
     }
 
-    private NativeRun(ServerLevel world,Path out,Path folder) throws IOException {
+    private NativeRun(ServerLevel world,Path out,Path folder,Scenario scenario,NativeTiming timing) throws IOException {
+        this.timing=timing;
+        this.scenario=scenario;
         this.out=out;
         var reservation=folder.resolve("reservation.json");
         receipt=Files.isRegularFile(reservation)?Json.read(reservation):null;
         debugger=LiveDebug.open(out,folder);
         candidate=BlueprintIO.read(folder.resolve("candidate.rsbp"));
-        scenario=Json.read(folder.resolve("scenario.json"),Scenario.class);
         scenario.requireCompatible(candidate);
         if(scenario.trials().isEmpty())throw new IOException("No trials in "+scenario.name());
         String index=System.getenv("RSL_TRIAL_INDEX");
@@ -115,7 +122,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         profileCheck=ProfileCheck.verify(profile,level,candidate,scenario,out);
         worlds=new NativeWorlds(level,candidate,scenario,profile);
         media=new NativeContactEvidence(candidate,worlds);
-        actors=new NativeActors(level,scenario.conditions());
+        actors=new NativeActors(level,scenario,candidate,plan);
         var fixture=folder.resolve("fixture-swap.json");
         fixtureSwap=Files.isRegularFile(fixture)?Json.read(fixture,WiringFault.class):null;
         if(fixtureSwap!=null && (fixtureSwap.ports.size()!=2 || fixtureSwap.ports.getFirst().equals(fixtureSwap.ports.getLast())
@@ -139,6 +146,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     private boolean setup() { return script!=null && script.setup(); }
     private String stage() { return cleaning?"teardown":setup()?"setup":"timeline"; }
     private void begin(long now,List<NativeLayout.Chunk> chunks) throws IOException {
+        timing.mark("chunksReady");
         worlds.overlay();
         site=worlds.inspect();
         Json.write(out.resolve("site.json"),site);
@@ -161,6 +169,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
             throw occupied;
         }
         for(var section:worlds.levels.values())section.recordInitialState(plan.id(),"installed");
+        timing.mark("installed");
         portals=new NativePortals(candidate,worlds,plan.id());
         trial=new Observation();
         trial.id=plan.id();
@@ -178,8 +187,10 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         for(var section:worlds.levels.values())for(var data:section.installedContents.getFirst())
             if(data.has("uuid"))track(section.level,data);
         active=this;
+        timing.mark("setupStart");
     }
     private void startHistory() throws IOException {
+        timing.mark("timelineStart");
         // begin() emits initial stacks immediately. The preceding setup visit left
         // the event clock pointing at its next tick, outside the timeline.
         boundary=0;
@@ -260,7 +271,10 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                 if(!cleaning)event(world,"take",at,null,action.port(),null,null,action.data(),player);
                 var readback=slotFixture.transfer(actor,world,at,action,seq,actionSeq);
                 if(cleaning)cleanups.getLast().add("slotReadback",readback);
-                else trial.slotRequests.add(readback);
+                else {
+                    trial.slotRequests.add(readback);
+                    if(history!=null)history.taken(world,at,actor,readback);
+                }
             }
             case "drive" -> {
                 var row=drive(action);
@@ -306,7 +320,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     }
 
     @Override public boolean advance() throws Exception {
-        try {
+        try(var scope=Semantics.use(Semantics.revision(scenario.dependencies()))) {
             long now=level.getGameTime();
             if(trial==null) {
                 var chunks=worlds.readyChunks(true);
@@ -344,6 +358,7 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
                 Json.write(out.resolve("site.json"),site);
                 trial.complete=true;
                 cleaning=true;
+                timing.mark("teardownStart");
             }
             int t=Math.toIntExact(now-trial.nativeT0-trial.duration);
             if(teardown!=null) {
@@ -362,7 +377,9 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
             }
             actors.clear(trial.duration+t);
             for(var section:worlds.levels.values())section.supports.release(trial.supportFixtures);
+            timing.mark("observationStart");
             writeResults();
+            timing.finish(out);
             return true;
         } catch(Exception failure) {
             active=null;
@@ -405,7 +422,10 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         if(trial!=null)steps.add(obj("trial",trial.id,"startNativeTime",origin,"nativeT0",origin+setup,
                 "endNativeTime",origin+elapsed,"setupGt",setup,"timelineGt",timeline,
                 "teardownGt",elapsed-setup-timeline,"advancedGt",elapsed,"complete",complete));
-        return obj("advancedGt",elapsed,"maxGt",InputPolicy.maxTicks(scenario),"tickUsage",steps);
+        var usage=obj("advancedGt",elapsed,"maxGt",InputPolicy.maxTicks(scenario),"tickUsage",steps,
+                "trialIndex",Integer.parseInt(System.getenv().getOrDefault("RSL_TRIAL_INDEX","0")));
+        if(receipt!=null)usage.add("receipt",receipt);
+        return usage;
     }
 
     private String connectedPort(String trialId,String port) {
@@ -615,6 +635,18 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
     public static void spawnPlayers(ChunkPos pos,List<ServerPlayer> near) {
         if(active!=null)active.actors.selected(pos,near);
     }
+    public static void spawnSelection(ServerLevel level,boolean complete) {
+        if(active!=null)active.actors.selection(level,complete);
+    }
+    public static void spawnDecision(ChunkPos pos,ServerPlayer player,net.minecraft.world.entity.MobCategory category) {
+        if(active!=null)active.actors.decision(pos,player,category);
+    }
+    public static void spawnCap(ChunkPos pos,net.minecraft.world.entity.MobCategory category,boolean accepted) {
+        if(active!=null)active.actors.cap(pos,category,accepted);
+    }
+    public static void spawnBirth(ServerLevel world,ChunkPos pos) {
+        if(active!=null)active.actors.birth(world,pos);
+    }
     static void dispatched(ServerLevel level,BlockPos p,Block block) {
         var run=active;
         var layout=run==null?null:run.worlds.levels.get(level);
@@ -671,6 +703,8 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         report.put("profileCheck",profileCheck);
         report.put("specId",scenario.specId());
         report.put("planId",scenario.planId());
+        if(Semantics.isV3(Semantics.revision(scenario.dependencies())))
+            report.put("semanticRevision",Semantics.V3);
         if(receipt!=null)report.put("receipt",receipt);
         report.put("minecraft",level.getServer().getServerVersion());
         report.put("dimension",level.dimension().identifier().toString());
@@ -705,6 +739,9 @@ public final class NativeRun implements ProbeMod.Step, TrialScript.Effects {
         Json.write(out.resolve("tick-usage.json"),usage);
         usage.entrySet().forEach(e->report.put(e.getKey(),e.getValue()));
         report.put("eventCounts",Map.of(trial.id,trial.events.size()));
-        Json.write(out.resolve("observations.json"),report);
+        try(var output=Files.newBufferedWriter(out.resolve("observations.json"))) {
+            Json.GSON.toJson(report,output);
+            output.write('\n');
+        }
     }
 }

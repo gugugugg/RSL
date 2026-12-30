@@ -12,7 +12,9 @@ public final class FarmSelection implements IMixinConfigPlugin {
             return "farm-client".equals(System.getProperty("rsl.mode")) && System.getProperty("fabric.client.gametest") != null;
         String mode=System.getProperty("rsl.mode","");
         if (mixin.endsWith(".EntityMotion") || mixin.endsWith(".ItemMerge") || mixin.endsWith(".HopperTransfer")
-                || mixin.endsWith(".FurnaceTransfer"))
+                || mixin.endsWith(".FurnaceTransfer") || mixin.endsWith(".ChestHalves")
+                || mixin.endsWith(".Dispensing") || mixin.endsWith(".SelectedSlot")
+                || mixin.endsWith(".DispenseAttempts") || mixin.endsWith(".EjectedItem"))
             return mode.equals("execute") || mode.equals("batch");
         return mode.startsWith("farm") || mode.equals("execute") || mode.equals("batch");
     }

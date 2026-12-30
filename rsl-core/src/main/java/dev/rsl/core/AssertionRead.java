@@ -91,7 +91,10 @@ public final class AssertionRead extends ValueProgram {
             // A conjunction is false as soon as its first failing clause is.
             // Retain that clause's edge and deadline; never read a skipped arm.
             var left=evaluateAt(expression.getAsJsonObject("left"),gt,phase);
-            if(!left.status.equals("PASS"))return left;
+            if(!left.status.equals("PASS")) {
+                if(observer!=null)observer.branch(expression,"left","right");
+                return left;
+            }
             var right=evaluateAt(expression.getAsJsonObject("right"),gt,phase);
             var ports=new LinkedHashSet<>(left.ports);
             ports.addAll(right.ports);
@@ -187,6 +190,7 @@ public final class AssertionRead extends ValueProgram {
     private int level(String port,int gt,String phase) {
         seen.add(port);
         var v=samples.getOrDefault(boundary(gt,phase),Map.of()).get(port);
+        if(observer!=null)observer.sample(port,gt,phase,v);
         if (v==null || v<0 || v>15) throw new Missing(port+" @ "+gt+" "+phase);
         return v;
     }
@@ -304,6 +308,7 @@ public final class AssertionRead extends ValueProgram {
     }
     /** Tick n ends at pre(n). Actions at n belong to the next interval. */
     private boolean singleRise(JsonObject request,int t) {
+        if(observer!=null)observer.eventWindow(baseline,0,eventsComplete());
         if(!eventsComplete())throw new Missing("事件流未封存或顺序不完整");
         String port=text(request,"port");
         int end=Math.addExact(baseline,n(request,"tick"));
@@ -318,6 +323,7 @@ public final class AssertionRead extends ValueProgram {
             long when=boundary(gt,text(event,"phase"));
             if(when<=boundary(baseline,"pre") || when>limit || !onContact(event,port)
                     || text(event,"kind").equals("drive") || text(event,"kind").equals("dispatch"))continue;
+            if(observer!=null)observer.event(event);
             if(!event.has("before") || !event.has("after"))throw new Missing(port+" 缺少事件相邻电平");
             while(checked+1<when) {
                 checked++;
@@ -363,6 +369,7 @@ public final class AssertionRead extends ValueProgram {
     }
 
     private Object eventValue(JsonObject e,int t,String phase) {
+        if(observer!=null)observer.eventWindow(start,consumed,eventsComplete());
         if(!eventsComplete()) throw new Missing("事件流未封存或顺序不完整");
         boolean at=text(e,"op").equals("atEvent");
         var requested=new JsonArray();
@@ -375,7 +382,9 @@ public final class AssertionRead extends ValueProgram {
             if (setup!=null && setup!=(event.has("stage")?text(event,"stage").equals("setup"):gt<0)) continue;
             if (n(event,"seq")<=consumed || gt<start) continue;
             if (boundary(gt,text(event,"phase"))>boundary(t,phase)) break;
-            if (!matches(event,requested.get(next).getAsJsonObject()) || ++next!=requested.size()) continue;
+            if (!matches(event,requested.get(next).getAsJsonObject())) continue;
+            if(observer!=null)observer.event(event);
+            if (++next!=requested.size()) continue;
             matched=n(event,"seq");
             queries.add(obj("kind",text(e,"op"),"matchedSeq",matched,"gt",gt,"phase",event.get("phase")));
             if(!at)return true;
@@ -408,6 +417,7 @@ public final class AssertionRead extends ValueProgram {
         }
         var key=probe(e,t,phase);
         var row=spatial.get(key);
+        if(observer!=null)observer.probe(key.part(),key.pos(),row);
         var fieldName=text(e,"op");
         if(Set.of("loaded","blockTicking","entityTicking").contains(fieldName)) {
             if(row==null || !row.has(fieldName))throw new Missing("缺少区块采样 "+fieldName+" "+key);

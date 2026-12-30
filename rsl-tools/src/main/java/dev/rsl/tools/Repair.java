@@ -75,7 +75,9 @@ final class Repair {
     private JsonObject selected() throws IOException {
         if (!args.has("report")) throw new IllegalArgumentException("MISSING_REPORT 请指定原始报告或运行号");
         Path dir=runDir(args);
-        var report=Json.read(dir.resolve("report.json"));
+        var report=EvidenceView.reportAt(project.root().toRealPath(),dir.toRealPath());
+        if(!report.has("members")&&args.has("role")&&!require(args,"role").equals(str(report,"role","dut")))
+            throw new IllegalArgumentException("ROLE_MISMATCH 原报告成员与选择的角色不同");
         String id=str(report,"candidateId",str(report,"fixtureId",null));
         if (id==null && report.has("bindings")) {
             var roles=report.getAsJsonObject("bindings");

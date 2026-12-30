@@ -4,6 +4,7 @@ import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import dev.rsl.core.Json;
 import dev.rsl.route.WorkBudget;
+import dev.rsl.tools.JobSummary;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
@@ -19,6 +20,7 @@ public final class Jobs implements AutoCloseable {
     @FunctionalInterface public interface Work { JsonObject run(Context context) throws Exception; }
     public interface Context {
         String jobId();
+        default int attempt() { return 1; }
         void checkpoint();
         void event(JsonObject payload);
         void retain(JsonObject completed);
@@ -33,6 +35,7 @@ public final class Jobs implements AutoCloseable {
     }
 
     private final Map<String,Job> jobs=new ConcurrentHashMap<>();
+    private final JobSummary.Cache summaries=new JobSummary.Cache();
     private boolean closed;
 
     private static long number(JsonObject options,String key,long fallback) {
@@ -58,13 +61,15 @@ public final class Jobs implements AutoCloseable {
         return frozen;
     }
     private static String reference(JsonObject args) {
+        if (args.has("jobId") && args.has("rootJobId") && !args.get("jobId").equals(args.get("rootJobId")))
+            throw new IllegalArgumentException("JOB_ID_MISMATCH jobId 与 rootJobId 不一致");
         if (args.has("rootJobId")) return args.get("rootJobId").getAsString();
         return args.has("jobId")?args.get("jobId").getAsString():null;
     }
     private synchronized Job begin(String operation,JsonObject args) {
         if (closed) throw new IllegalStateException("Job manager is closed");
         if (current()!=null) throw new IllegalStateException("Nested asynchronous tasks must use the root context");
-        long started=System.currentTimeMillis();
+        long started=System.currentTimeMillis(),startedNanos=System.nanoTime();
         var options=args.has("budget")?args.getAsJsonObject("budget"):obj();
         String root=reference(args);
         var initial=root==null?new WorkBudget(limits(options,started,null)):null;
@@ -73,16 +78,19 @@ public final class Jobs implements AutoCloseable {
             Job job=ledger.access(e->{
                 WorkBudget budget=initial;
                 if (root!=null) {
+                    e.checkContinuation(args);
                     if (e.active() && !e.orphan()) throw new IllegalStateException("Root job already active "+root);
                     if (Set.of("CANCELLED","CANCELLING").contains(e.status()))
                         throw new WorkBudget.Stop("Root job cancelled "+root,true);
                     var progress=Json.GSON.fromJson(e.budget(),WorkBudget.Progress.class);
+                    if (progress.reservations().values().stream().anyMatch(a->a.kind()==WorkBudget.Kind.SIMULATION))
+                        throw new IllegalArgumentException("PENDING_ACCOUNTING 原任务仍有未核实的仿真预留，不能重复派发");
                     limits(options,e.summary().get("startedEpochMs").getAsLong(),progress.limits());
                     budget=new WorkBudget(progress);
                     if (e.orphan()) e.finish("INTERRUPTED",null,null,"PROCESS_EXITED");
                 }
                 e.begin(operation,args,started,budget.progress());
-                return new Job(ledger,e.summary(),budget);
+                return new Job(ledger,e.summary(),budget,startedNanos);
             });
             jobs.put(job.id,job);
             return job;
@@ -130,14 +138,29 @@ public final class Jobs implements AutoCloseable {
     public JsonObject dispatch(String op,JsonObject args) {
         String id=reference(args);
         if (id==null) throw new IllegalArgumentException("jobId is required");
+        boolean summary=op.equals("job_result") && args.has("view");
+        if (args.has("view") && (!summary || !new JsonPrimitive("summary").equals(args.get("view"))))
+            throw new IllegalArgumentException("INVALID_VIEW job_result 仅支持 summary");
+        if (op.equals("job_result") && !summary &&
+                (args.has("attempt") || args.has("pageRef") || args.has("offset") || args.has("limit")))
+            throw new IllegalArgumentException("INVALID_VIEW 指定提交或分页需使用 job_result(view=summary)");
         try {
-            return JobLedger.find(id,args).access(e->switch (op) {
-                case "job_status" -> e.summary();
-                case "job_events" -> e.events(args.has("after")?args.get("after").getAsBigDecimal().intValueExact():0,
-                        args.has("limit")?args.get("limit").getAsBigDecimal().intValueExact():Integer.MAX_VALUE);
-                case "job_result" -> e.result();
-                case "job_pause","job_resume","job_cancel" -> control(e,op);
-                default -> throw new UnsupportedOperationException(op);
+            JobLedger ledger=JobLedger.find(id,args);
+            if (summary) {
+                JobSummary selected=ledger.read(e->e.select(args));
+                return selected.read(args,summaries);
+            }
+            if (Set.of("job_pause","job_resume","job_cancel").contains(op))
+                return ledger.access(e->{ e.checkProject(args,false); return control(e,op); });
+            return ledger.read(e->{
+                e.checkProject(args,op.equals("job_result") || op.equals("job_events"));
+                return switch (op) {
+                    case "job_status" -> e.summary();
+                    case "job_events" -> e.events(args.has("after")?args.get("after").getAsBigDecimal().intValueExact():0,
+                            args.has("limit")?args.get("limit").getAsBigDecimal().intValueExact():Integer.MAX_VALUE);
+                    case "job_result" -> e.result();
+                    default -> throw new UnsupportedOperationException(op);
+                };
             });
         } catch (IOException ex) { throw new UncheckedIOException(ex); }
     }
@@ -163,12 +186,14 @@ public final class Jobs implements AutoCloseable {
         private final JobLedger ledger;
         private final JsonObject submitted;
         private final WorkBudget budget;
+        private final long startedNanos;
         private JsonArray pending;
         private volatile boolean detached;
 
-        Job(JobLedger ledger,JsonObject submitted,WorkBudget budget) {
+        Job(JobLedger ledger,JsonObject submitted,WorkBudget budget,long startedNanos) {
             this.ledger=ledger;
             this.submitted=submitted;
+            this.startedNanos=startedNanos;
             id=submitted.get("jobId").getAsString();
             this.budget=budget;
             budget.onChange(change->ledger.access(e->{
@@ -183,6 +208,7 @@ public final class Jobs implements AutoCloseable {
             }),this::poll);
         }
         @Override public String jobId() { return id; }
+        @Override public int attempt() { return submitted.get("attempt").getAsInt(); }
         @Override public boolean cancelled() {
             return detached || budget.cancelled() || ledger.access(e->"CANCELLING".equals(e.status()));
         }
@@ -220,7 +246,17 @@ public final class Jobs implements AutoCloseable {
             ledger.access(e->{ e.update(budget.progress()); e.event("progress",payload); return null; });
         }
         @Override public void retain(JsonObject value) {
-            ledger.access(e->{ e.update(budget.progress()); e.retain(value); return null; });
+            ledger.access(e->{
+                e.update(budget.progress());
+                e.retain(value);
+                // Publish the retained member and its removal from the remaining work together.
+                if (pending!=null && !pending.isEmpty() && value.has("report") && value.has("runId") &&
+                        Set.of("sim_run","sim_batch").contains(submitted.get("operation").getAsString())) {
+                    pending.remove(0);
+                    e.pending(pending);
+                }
+                return null;
+            });
         }
         @Override public void unfinished(JsonArray items) {
             pending=items.deepCopy();
@@ -233,6 +269,7 @@ public final class Jobs implements AutoCloseable {
             // A child reports its own remaining trials without dropping later stages in the parent.
             return new Context() {
                 public String jobId() { return id; }
+                public int attempt() { return Job.this.attempt(); }
                 public boolean cancelled() { return Job.this.cancelled(); }
                 public void checkpoint() { Job.this.checkpoint(); }
                 public void event(JsonObject payload) { Job.this.event(payload); }
@@ -311,7 +348,7 @@ public final class Jobs implements AutoCloseable {
                 if (("design_compile".equals(submitted.get("operation").getAsString()) ||
                         "design_patch".equals(submitted.get("operation").getAsString())) && output.has("candidateId") && output.has("blueprint") && !"ERROR".equals(verdict))
                     e.retain(output);
-                e.finish(state,output,error,reason);
+                e.finish(state,output,error,reason,System.nanoTime()-startedNanos);
                 return output;
             });
         }

@@ -1,12 +1,12 @@
-# RSL 红石语言 · v1.2 第八阶段
+# RSL 红石语言 · v1.3
 
 用 RSL 描述红石机器、运行环境和验收条件。编译器把源码变成能追到每一格的蓝图，Minecraft 在独立世界执行测试。外部客户端通过 MCP 查库、编译、读逐刻事件，比较候选，复测修改后的机器。
 
-**[下载工具包](dist/RSL-0.1.0-v1.2-stage8.zip)** · [配套模组](dist/RSL-0.1.0-v1.2-stage8/mods/rsl-fabric-0.1.0.jar) · [从零上手](docs/guide.md) · [接入 MCP](docs/mcp.md) · [语言设计](RSL-总体设计方案-v1.2.md) · [开发任务](RSL-v1.2-开发任务清单.md)
+**[下载工具包](dist/RSL-0.1.0-v1.3.zip)** · [配套模组](dist/RSL-0.1.0-v1.3/mods/rsl-fabric-0.1.0.jar) · [从零上手](docs/guide.md) · [接入 MCP](docs/mcp.md) · [v1.3 使用与迁移](docs/v13.md)
 
-[第三至第八阶段开发与复核](RSL-v1.2-第三至第八阶段开发与复核.md) · [86 项任务](evidence/phase8-v12/任务复核.md) · [253 条设计要求](evidence/phase8-v12/条款对照.md) · [源码快照](evidence/phase8-v12/源码快照.zip) · [复核材料](evidence/phase8-v12/复核材料.zip) · [机器可读结果](evidence/phase8-v12/verification.json)
+[总体设计](RSL-总体设计方案-v1.3.md) · [接口与判例](RSL-v1.3-接口与验收.md) · [验收结果](evidence/v1.3/README.md) · [反例和实测](evidence/v1.3/)
 
-本版支持 Minecraft Java 26.4.1、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1、Java 25。模组版本为 0.1.0，语义修订为 `rsl-1.0-draft.2`。工具包有 14 个工程、54 张标准库卡片、两份带观测的蓝图和一份可以迁移的已修复工程。新仿真使用[本机 Minecraft 引擎](docs/engine.md)，游戏本体需自行准备。
+本版支持 Minecraft Java 26.4.1、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1、Java 25。模组版本为 0.1.0，支持 `rsl-1.0-draft.2` 和 `rsl-1.0-draft.3` 两个语义修订。工具包有 15 个工程、54 张标准库卡片、两份带观测的蓝图和一份可以迁移的已修复工程。新仿真使用[本机 Minecraft 引擎](docs/engine.md)，游戏本体需自行准备。
 
 ## 接入外部客户端
 
@@ -16,6 +16,8 @@
 2. 对 `Timing` 调用 `design_check` 与 `design_compile`。保留返回的 `candidateId` 和 `specId`，后续按编号选择机器和验收。
 3. 用 `sim_run` 启动一次新试验，通过 `job_status` 和 `job_result` 取回结果。读已有记录时直接指定 `report`。
 4. 用 `design_diagnose` 查故障来源，`design_repair_preview` 看具体格子。提交时带回 `rootJobId` 与 `lastPreview.proposalId`。对已有具体改动，可直接用 `design_patch_preview` 与 `design_patch`。
+
+**快速定位**　新运行用 `job_result(view="summary")` 查看一次提交，用 `design_diagnose(view="explain")` 查看指定失败、指标、条件或缺口，用 `trace_read(view="evidence")` 取回当时的原始记录。[直接读随包失败记录](docs/v13.md)只需 Java 25。想试 `portOffset` 的有向距离和自动接线，打开 [隔水传信](examples/berth/README.md)。
 
 ## 先读一次真实修复
 
@@ -52,6 +54,9 @@ $target = ".lab/kit-$([guid]::NewGuid().ToString('N'))"
 ```
 
 ## 原型与设计留档
+
+- [v1.2 第八阶段](dist/RSL-0.1.0-v1.2-stage8.zip) · [v1.2 设计](RSL-总体设计方案-v1.2.md) · [开发任务](RSL-v1.2-开发任务清单.md)
+- [第三至第八阶段开发与复核](RSL-v1.2-第三至第八阶段开发与复核.md) · [86 项任务](evidence/phase8-v12/任务复核.md) · [253 条设计要求](evidence/phase8-v12/条款对照.md) · [源码快照](evidence/phase8-v12/源码快照.zip) · [复核材料](evidence/phase8-v12/复核材料.zip) · [机器可读结果](evidence/phase8-v12/verification.json)
 
 - [第二阶段工具包](dist/RSL-0.1.0-v1.2-stage2.zip) · [第二阶段开发与复核](RSL-v1.2-第二阶段开发与复核.md) · [复测记录](evidence/phase2-v12/复核浏览.html)
 - [第一阶段工具包](dist/RSL-0.1.0-v1.2-stage1.zip) · [参数化阵列](docs/stage1.md) · [前端与校准复核](RSL-v1.2-第一阶段开发与复核.md) · [旧版波形与条款](evidence/phase1-v12/复核浏览.html)

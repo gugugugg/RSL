@@ -216,10 +216,13 @@ final class RouteRepair {
         if(selector.has("report")) {
             if(selector.has("spec-from-run"))return finish("ERROR","SELECTOR_CONFLICT");
             var check=obj("project",root.toString(),"report",selector.remove("report"));
-            Path dir=runDir(check);
-            selector.addProperty("spec-from-run",dir.toString());
+            check.addProperty("blueprint",original.toString());
+            if(request.has("role"))check.add("role",request.get("role"));
             work.spend(WorkBudget.Kind.VERIFY,"verify reported failure");
-            prior=Simulations.verify(check);
+            prior=PatchPlan.original(check,true);
+            Path dir=runDir(prior);
+            selector.addProperty("spec-from-run",dir.toString());
+            if(Diagnosis.diverged(prior))return finish("ERROR","EXECUTOR_FAILURE");
             if(!"FAIL".equals(str(prior,"status","")))return finish("ERROR","NOT_A_FAILED_RUN");
             prior.addProperty("report",dir.resolve("report.json").toString());
             if(prior.has("members"))for(var item:prior.getAsJsonArray("members")) {
@@ -240,8 +243,14 @@ final class RouteRepair {
                 if(!member.physical().candidateId().equals(priorId))return finish("ERROR","PARENT_MISMATCH");
             }
         }
-        if(request.has("role") && selection.members().stream().noneMatch(m->m.role().equals(require(request,"role"))
-                && m.physical().candidateId().equals(parent.candidateId())))return finish("ERROR","ROLE_MISMATCH");
+        var matchingRoles=selection.members().stream()
+                .filter(m->m.physical().candidateId().equals(parent.candidateId()))
+                .map(m->m.role()).distinct().toList();
+        String role=str(request,"role",prior==null?null:str(prior,"selectedRole",null));
+        if(role==null&&matchingRoles.size()>1)return finish("ERROR","ROLE_REQUIRED");
+        String selectedRole=role==null?matchingRoles.getFirst():role;
+        if(!matchingRoles.contains(selectedRole))return finish("ERROR","ROLE_MISMATCH");
+        result.addProperty("role",selectedRole);
         scene=group.members().getFirst().scenario().environment();
         if(request.has("scene") && !scene.equals(require(request,"scene")) && !scene.endsWith("."+require(request,"scene")))
             return finish("ERROR","CHANGED_ENVIRONMENT");
@@ -254,14 +263,14 @@ final class RouteRepair {
         pending("reproduce","local_route","full_fresh_baseline");
         if(prior!=null) {
             recordAttempt(prior,parent,"verify_failure");
-            if(!RouteFeedback.candidateFault(prior,parent.candidateId()))return stopBeforeRepair("NOT_A_CANDIDATE_FAILURE");
+            if(!RouteFeedback.candidateFault(prior,parent.candidateId(),selectedRole))return stopBeforeRepair("NOT_A_CANDIDATE_FAILURE");
             result.add("reportedFailure",RouteFeedback.signature(prior));
         }
         var before=accept(selection,parent,original,"reproduce");
         if("ERROR".equals(str(before,"status","")))return finish("ERROR","DRIVER_OR_ENVIRONMENT_ERROR");
         if("INCONCLUSIVE".equals(str(before,"status","")))return finish("INCONCLUSIVE","UNCONFIRMED_FAILURE");
         if(!"FAIL".equals(str(before,"status","")))return stopBeforeRepair("NOT_REPRODUCED");
-        if(!RouteFeedback.candidateFault(before,parent.candidateId()))return stopBeforeRepair("NOT_A_CANDIDATE_FAILURE");
+        if(!RouteFeedback.candidateFault(before,parent.candidateId(),selectedRole))return stopBeforeRepair("NOT_A_CANDIDATE_FAILURE");
         if(prior!=null) {
             var reproduced=RouteFeedback.signature(before);
             result.add("reproducedFailure",reproduced);
@@ -274,6 +283,7 @@ final class RouteRepair {
             var member=entry.getAsJsonObject();
             if("ERROR".equals(str(member,"status","")))return stopBeforeRepair("DRIVER_OR_ENVIRONMENT_ERROR");
             if(!"FAIL".equals(str(member,"status","")))continue;
+            if(!selectedRole.equals(str(member,"role","dut")))continue;
             finding=RouteFeedback.find(parent,member,group.specId(),permitted);
             break;
         }
@@ -330,7 +340,8 @@ final class RouteRepair {
     private JsonObject accept(Acceptance.Selection selection,Blueprint bp,Path file,String stage) throws Exception {
         var bindings=new JsonObject();
         for(var member:selection.members()) {
-            boolean replace=member.physical().candidateId().equals(require(result,"parentId"));
+            boolean replace=member.role().equals(require(result,"role")) &&
+                    member.physical().candidateId().equals(require(result,"parentId"));
             bindings.addProperty(member.role(),(replace?file:member.blueprint()).toString());
             if(replace)member.plan().requireCompatible(bp);
         }

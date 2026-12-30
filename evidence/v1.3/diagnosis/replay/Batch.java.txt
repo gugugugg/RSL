@@ -1,0 +1,58 @@
+import com.google.gson.*;
+import dev.rsl.core.*;
+import dev.rsl.sim.Judge;
+import java.nio.file.*;
+import java.util.*;
+import static dev.rsl.core.Json.*;
+
+public class Batch {
+    static JsonArray rows(JsonObject data,String key) {
+        return data.has(key)?data.getAsJsonArray(key):new JsonArray();
+    }
+    static JsonObject run(Path dir) throws Exception {
+        var bp=BlueprintIO.read(dir.resolve("candidate.rsbp"));
+        var spec=Json.read(dir.resolve("scenario.json"),Scenario.class);
+        var raw=Json.read(dir.resolve("observations.json"));
+        var saved=Json.read(dir.resolve("report.json"));
+        var plain=new Judge(bp,spec,raw).evaluate();
+        var judge=new Judge(bp,spec,raw).collectExplanations();
+        var result=judge.evaluate();
+        if(!result.equals(plain))throw new AssertionError("observer changed report "+dir);
+        var facts=judge.explanations(saved);
+        var stats=obj("path",dir.toString(),"runId",saved.get("runId"),"timingSemantics",saved.has("timingSemantics"),
+                "identical",true,"checks",rows(result,"checks").size(),"status",result.get("status"),
+                "problems",rows(facts,"problems").size(),"metrics",rows(facts,"metrics").size(),
+                "explanationBytes",GSON.toJson(facts).getBytes(java.nio.charset.StandardCharsets.UTF_8).length);
+        var changed=new JsonArray();
+        for(String key:List.of("diagnostics","checks","metrics","status","unexecuted","uncovered","measurementOnly","complete"))
+            if(!Objects.equals(saved.get(key),result.get(key)))changed.add(key);
+        if(!changed.isEmpty())stats.add("differences",changed);
+        int bound=0,action=0;
+        var gaps=new LinkedHashSet<String>();
+        for(String key:List.of("problems","metrics"))for(var e:rows(facts,key)) {
+            var row=e.getAsJsonObject();
+            if(row.has("planCheckIndex"))bound++;
+            for(var r:rows(row,"readSet"))if(r.getAsJsonObject().has("evaluationIndex"))action++;
+            for(var gap:rows(row,"gaps"))if(gap.isJsonObject() && gap.getAsJsonObject().has("reason"))
+                gaps.add(gap.getAsJsonObject().get("reason").getAsString());
+        }
+        stats.addProperty("bound",bound);
+        stats.addProperty("actionReads",action);
+        stats.add("gaps",GSON.toJsonTree(gaps));
+        return stats;
+    }
+    public static void main(String[] args)throws Exception {
+        int count=0;
+        try(var out=Files.newBufferedWriter(Path.of(args[0]))) {
+            for(var input:Files.readAllLines(Path.of(args[1]))) {
+                Path dir=Path.of(input);
+                JsonObject stats;
+                try { stats=run(dir); }
+                catch(Exception e){ stats=obj("path",input,"error",e.toString());System.err.println(stats); }
+                out.write(GSON.toJson(stats));out.newLine();out.flush();
+                if(++count%20==0)System.out.println("replayed "+count);
+            }
+            System.out.println("total="+count);
+        }
+    }
+}

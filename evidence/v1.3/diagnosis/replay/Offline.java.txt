@@ -1,0 +1,34 @@
+import com.google.gson.*;
+import dev.rsl.core.*;
+import dev.rsl.sim.*;
+import java.nio.file.*;
+import java.util.*;
+import static dev.rsl.core.Json.*;
+
+public class Offline {
+    public static void main(String[] args)throws Exception {
+        var output=Path.of(".lab/v13/diagnosis");
+        for(String arg:args) {
+            Path dir=Path.of(arg);
+            var bp=BlueprintIO.read(dir.resolve("candidate.rsbp"));
+            var spec=Json.read(dir.resolve("scenario.json"),Scenario.class);
+            var raw=Json.read(dir.resolve("observations.json"));
+            var saved=Json.read(dir.resolve("report.json"));
+            var judge=new Judge(bp,spec,raw).collectExplanations();
+            var result=judge.evaluate();
+            var extra=judge.explanations(saved);
+            var plain=new Judge(bp,spec,raw).evaluate();
+            String label=dir.getFileName().toString();
+            if(label.length()>=13) label=label.substring(0,13);
+            else label=dir.getParent().getFileName().toString()+"-"+label;
+            System.out.printf("%s plain=%s status=%s problems=%d metrics=%d%n",label,plain.equals(result),result.get("status"),extra.getAsJsonArray("problems").size(),extra.getAsJsonArray("metrics").size());
+            if(!plain.equals(result))throw new AssertionError("Observer changed report");
+            for(var key:List.of("diagnostics","checks","metrics","status","complete","measurementOnly")) {
+                if(Objects.equals(saved.get(key),result.get(key)))continue;
+                System.out.println("mismatch "+key);
+                if(result.has(key))Json.write(output.resolve(label+"-"+key+".json"),result.get(key));
+            }
+            Json.write(output.resolve(label+".json"),extra);
+        }
+    }
+}

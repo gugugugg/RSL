@@ -1,0 +1,88 @@
+{
+  "protocolVersion": "2025-11-25",
+  "tools": 54,
+  "snippets": 7,
+  "runs": [
+    {
+      "runId": "run-8cdcfd07-70c9-4e9e-82cf-02c5a287dabd",
+      "status": "FAIL",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-5e72c40f-ac31-484d-b6ad-260a211a47ef",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 10
+      },
+      "advancedGt": 24
+    },
+    {
+      "runId": "run-516e3a60-69fa-4071-869c-6b846a23dee7",
+      "status": "FAIL",
+      "stage": "reproduce",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-5e72c40f-ac31-484d-b6ad-260a211a47ef",
+      "advancedGt": 24,
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 10
+      }
+    },
+    {
+      "runId": "run-2f470090-ad36-40ba-9593-03e37cc79cd0",
+      "status": "PASS",
+      "stage": "full_fresh_baseline",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-d18e891a-3388-4516-8c23-e9023172aa4a",
+      "advancedGt": 24,
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 8
+      }
+    },
+    {
+      "runId": "run-5b350f62-163e-4444-bde4-865f43fd7ee4",
+      "status": "PASS",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-d18e891a-3388-4516-8c23-e9023172aa4a",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 8
+      },
+      "advancedGt": 24
+    },
+    {
+      "runId": "run-48b95758-ae8d-4cbb-bd69-54be201038ac",
+      "status": "PASS",
+      "specId": "spec-f8944845-f5e8-3d30-ad3c-b6a6f0113258",
+      "candidateId": "candidate-778e6307-5e9a-4b79-ad23-79b0c954544d",
+      "observedEdges": {
+        "default/outA/firstRise": 8,
+        "default/outB/firstRise": 8
+      },
+      "advancedGt": 24
+    }
+  ],
+  "unchangedSource": true,
+  "physicalChanges": [
+    {
+      "kind": "state",
+      "change": "modified",
+      "before": "3",
+      "after": "2",
+      "part": "main",
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "block": "minecraft:repeater",
+      "property": "delay",
+      "sourcePath": "b.tail"
+    }
+  ],
+  "responseOrder": [
+    1,
+    2,
+    4,
+    3
+  ]
+}

@@ -3,6 +3,7 @@ package dev.rsl.compiler;
 import com.google.gson.*;
 import dev.rsl.core.Blueprint.Source;
 import dev.rsl.core.Json;
+import dev.rsl.core.Semantics;
 import dev.rsl.lang.Ast.*;
 import java.util.*;
 
@@ -32,6 +33,7 @@ final class DeferredPredicate {
     private final JsonArray guards=new JsonArray();
     private Expr threshold,subject;
     private String comparison;
+    private Runnable offsetBinding;
 
     DeferredPredicate(Sources definitions,Expansion.Frame frame,Expr condition) {
         this.definitions=definitions;
@@ -54,6 +56,7 @@ final class DeferredPredicate {
     }
 
     boolean deferred() { return !awaits.isEmpty(); }
+    Runnable offsetBinding() { return offsetBinding; }
     String rule() { return awaits.contains("latency")?"WORLD":"LAYOUT"; }
     boolean directLatency() { return "latency".equals(observations.get(subject)); }
     boolean test() { return bool(values.computeIfAbsent(root,frame::value)); }
@@ -158,8 +161,12 @@ final class DeferredPredicate {
         };
     }
 
+    private boolean metric(Call c,Name name) {
+        return METRICS.contains(name.name()) || Semantics.isV3() && OffsetConstraint.named(c) && !frame.vars.containsKey(name.name());
+    }
+
     private void mark(Expr e) {
-        if(e instanceof Call c && c.callee() instanceof Name n && METRICS.contains(n.name()) ||
+        if(e instanceof Call c && c.callee() instanceof Name n && metric(c,n) ||
                 e instanceof Member m && m.name().equals("size"))potential.add(e);
         for(var child:children(e)) {
             mark(child);
@@ -222,7 +229,7 @@ final class DeferredPredicate {
             return;
         }
         String metric=null;
-        if(e instanceof Call c && c.callee() instanceof Name n && METRICS.contains(n.name()) && resolve(n)==null)
+        if(e instanceof Call c && c.callee() instanceof Name n && metric(c,n) && resolve(n)==null)
             metric=n.name();
         if(e instanceof Member m && m.name().equals("size") && frame.instanceTarget(m.target(),frame.vars)) {
             var piece=frame.resolvePiece(frame.ref(m.target()),m,false,false);
@@ -246,7 +253,9 @@ final class DeferredPredicate {
         measurements.add(item);
         locations.add(Json.GSON.toJsonTree(source(e,frame.path,metric)));
         if(e instanceof Member m)item.addProperty("target",child(frame.path,frame.ref(m.target())));
-        if(e instanceof Call call && metric.equals("latency")) {
+        if(e instanceof Call call && metric.equals("portOffset")) {
+            offsetBinding=OffsetConstraint.capture(frame,call,item,definitions);
+        } else if(e instanceof Call call && metric.equals("latency")) {
             var formals=List.of("source","destination","from","to");
             var arguments=new LinkedHashMap<String,Expr>();
             for(int i=0;i<call.args().size();i++) {
@@ -303,6 +312,10 @@ final class DeferredPredicate {
         check.add("predicate",expression(root));
         check.add("measurements",measurements);
         check.add("measurementSources",locations);
+        if(awaits.contains("portOffset")) {
+            if(!"portOffset".equals(observations.get(subject)) || threshold==null || !values.containsKey(threshold))
+                throw error(original,"PHASE","portOffset 需与展开期整数直接比较");
+        }
         if(threshold!=null && values.containsKey(threshold)) {
             check.addProperty("comparison",comparison);
             check.add("limit",frame.captured(values.get(threshold)));

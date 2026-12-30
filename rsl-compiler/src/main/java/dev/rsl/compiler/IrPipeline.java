@@ -37,13 +37,17 @@ final class IrPipeline {
     static String check(JsonObject archive) {
         if(!archive.has("format") || !FORMAT.equals(archive.get("format").getAsString()))
             throw new IllegalArgumentException("IR_FORMAT 需要 "+FORMAT+" 独立阶段存档");
-        if(!Semantics.REVISION.equals(Semantics.revision(archive)))throw new IllegalArgumentException("IR_SEMANTICS");
+        if(!Semantics.current().equals(Semantics.revision(archive)))throw new IllegalArgumentException("IR_SEMANTICS");
         if(!archive.has("stage"))throw new IllegalArgumentException("IR_MISSING stage");
         String stage=archive.get("stage").getAsString();
         int level=stage(stage);
         for(String field:List.of("irId","metadata","instances","operations","designId","profileId","entry","networks","placements","budget"))
             if(!archive.has(field))throw new IllegalArgumentException("IR_MISSING "+field);
         if(!archive.has("catalog"))throw new IllegalArgumentException("IR_MISSING catalog");
+        var metadata=archive.getAsJsonObject("metadata");
+        if(!Semantics.current().equals(Semantics.revision(metadata)) ||
+                metadata.has("lock") && !Semantics.current().equals(Semantics.revision(metadata.getAsJsonObject("lock"))))
+            throw new IllegalArgumentException("IR_SEMANTICS metadata");
         if(level<2 && (!archive.has("frame") || !archive.has("context")))throw new IllegalArgumentException("IR_MISSING frame/context");
         var operations=archive.getAsJsonArray("operations");
         for(int i=0;i<operations.size();i++) {

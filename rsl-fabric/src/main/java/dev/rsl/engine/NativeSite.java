@@ -7,6 +7,7 @@ import dev.rsl.core.Blueprint;
 import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
 import dev.rsl.core.Scenario;
+import dev.rsl.core.Semantics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.clock.WorldClocks;
@@ -324,11 +325,21 @@ final class NativeSite {
         var missing=new ArrayList<>(unknown);
         for(var w:watches)if(w.result.get("boundaries").getAsInt()==0)missing.add(w.result);
         String status = failed || !conflicts.isEmpty() ? "FAIL" : missing.isEmpty() ? "PASS" : "UNKNOWN";
-        return Json.obj("status", status, "seed", level.getSeed(), "minY", level.getMinY(), "maxY", level.getMaxY(),
+        var result=Json.obj("status", status, "seed", level.getSeed(), "minY", level.getMinY(), "maxY", level.getMaxY(),
                 "rules", Json.obj("spawnMobs", level.getGameRules().get(GameRules.SPAWN_MOBS),
                         "randomTickSpeed", level.getGameRules().get(GameRules.RANDOM_TICK_SPEED),
                         "difficulty", level.getDifficulty().toString()),
                 "chunks", chunks, "conflicts", conflicts, "unknown", missing, "assumptions",
                 plan.conditions().has("assumptions") ? plan.conditions().get("assumptions") : Json.obj());
+        if(Semantics.isV3(Semantics.revision(plan.dependencies()))) {
+            var players=level.getServer().getPlayerList();
+            var facts=result.getAsJsonObject("rules");
+            facts.addProperty("simulationDistance",players.getSimulationDistance());
+            facts.addProperty("viewDistance",players.getViewDistance());
+            facts.addProperty("daylightCycle",level.getGameRules().get(GameRules.ADVANCE_TIME));
+            facts.addProperty("weatherCycle",level.getGameRules().get(GameRules.ADVANCE_WEATHER));
+            facts.addProperty("weather",level.isThundering()?"thunder":level.isRaining()?"rain":"clear");
+        }
+        return result;
     }
 }

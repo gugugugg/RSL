@@ -31,6 +31,16 @@ public final class Judge {
     private final Map<String,Status> byPort=new TreeMap<>();
     private final List<JsonObject> events=new ArrayList<>();
     private final JsonArray metrics=new JsonArray();
+    private final JsonArray transport=new JsonArray();
+    private JudgmentFacts evidence;
+    private JsonObject assessed;
+    private final InputAudit.Findings findings=new InputAudit.Findings() {
+        public void record(Status status,String code,String message) { Judge.this.record(status,code,message); }
+        public void injection(Status status,String code,String message,Action action,JsonObject reading,int index) {
+            var diagnostic=Judge.this.record(status,code,message);
+            if(evidence!=null)evidence.injection(diagnostic,action,reading,index);
+        }
+    };
     private final Map<Probe,JsonObject> spatial=new HashMap<>();
     private record Probe(String trial,int gt,String phase,String part,Pos pos) {
         static Probe key(String trial,int gt,String phase,JsonObject obj) {
@@ -55,6 +65,7 @@ public final class Judge {
     private final JsonArray unapplied=new JsonArray();
     private final Map<Tag,JsonObject> edgeQueries=new IdentityHashMap<>();
     private boolean failedPrerequisite;
+    private ReadTrace legacyCapture;
     private final ValueProgram expressions=new ValueProgram() {
         @Override protected Object observation(JsonObject e,int t,String phase) {
             String op=str(e,"op");
@@ -105,12 +116,13 @@ public final class Judge {
         Json.write(folder.resolve("report.json"),report);
         return report;
     }
-    private void record(Status s,String code,String message) {
+    private JsonObject record(Status s,String code,String message) {
         overall=overall.merge(s);
         prerequisite=prerequisite.merge(s);
         var row=obj("trial",trial,"code",code,"message",message);
         if(spec.timingSemantics())row.addProperty("status",s.name());
         diagnostics.add(row);
+        return row;
     }
     private static void classify(JsonObject diagnostic) {
         String code=str(diagnostic,"code");
@@ -156,7 +168,21 @@ public final class Judge {
         if(!raw.has(key)||!str(raw,key).equals(expected))
             throw new IllegalArgumentException("Mismatched "+key+" in observations");
     }
-    public JsonObject evaluate() { return evaluate(spec); }
+    /** Enable before evaluate(). Derived explanations are independent of the sealed report. */
+    public Judge collectExplanations() {
+        evidence=new JudgmentFacts(bp,spec,(id,gt,phase,part,pos)->spatial.get(new Probe(id,gt,phase,part,pos)));
+        return this;
+    }
+    public JsonObject evaluate() {
+        var result=evaluate(spec);
+        if(evidence!=null)assessed=result;
+        return result;
+    }
+    public JsonObject explanations() { return explanations(assessed); }
+    public JsonObject explanations(JsonObject archivedReport) {
+        if(assessed==null)throw new IllegalStateException("先打开解释采集并完成判定");
+        return evidence.explain(assessed,archivedReport,diagnostics,metrics);
+    }
 
     /** Only return demonstrable violations. The recorded plan stays attached to its observations. */
     public static JsonArray counterexamples(Blueprint candidate,Scenario original,Scenario recorded,JsonObject trace) {
@@ -229,22 +255,34 @@ public final class Judge {
             var actual=modern?trialRows.get(trial):trials.get(i).getAsJsonObject();
             if(actual==null)continue;
             if(!str(actual,"id").equals(trial)) {record(Status.ERROR,"TRIAL_ID",trial);continue;}
+            if(Semantics.isV3() && actual.has("history")) {
+                var observed=LogisticsWait.transport(actual.getAsJsonObject("history"));
+                observed.addProperty("trial",trial);
+                transport.add(observed);
+            }
             try {
                 plan=InputAudit.resolve(bp,spec,plan,actual,raw,this::record);
                 if (plan==null) continue;
                 prepare(plan,actual);
-                if(!modern) { for(var c:plan.checks())check(c);continue; }
+                if(!modern) {
+                    for(int j=0;j<plan.checks().size();j++)legacy(plan.checks().get(j),i,j);
+                    continue;
+                }
                 skipped(spec.trials().get(i),actual,Set.of("DEPENDENCY_GAP"));
                 if(prerequisite!=Status.PASS)continue;
                 completed.add(trial);
                 var reader=new TrialChecks(bp,plan,raw,actual,actionValues,eventCoverage);
                 completeness.add(reader.completeness());
-                for(var c:plan.checks())if(!TrialReview.handles(c)) {
-                    var status=observed(reader,c);
+                for(int j=0;j<plan.checks().size();j++) {
+                    var c=plan.checks().get(j);
+                    if(TrialReview.handles(c))continue;
+                    var status=observed(reader,c,i,j);
                     if(c.expression().has("inputEffect") && c.expression().get("inputEffect").getAsBoolean()
                             && status!=Status.PASS)ineffective.add(trial);
                 }
-                mergeReview(TrialReview.evaluate(bp,spec,plan,actual,raw,reader.timeline()));
+                var review=TrialReview.evaluate(bp,spec,plan,actual,raw,reader.timeline());
+                if(evidence!=null)evidence.grouped(i,plan,review,checks.size(),metrics.size());
+                mergeReview(review);
                 if(ineffective.contains(trial)) {
                     skipped(spec.trials().get(i),actual,Set.of("INPUT_NOT_EFFECTIVE","MISSING_INPUT_EFFECT"));
                     continue;
@@ -311,7 +349,8 @@ public final class Judge {
             "assertions",assertionCount,"ports",byPort,"observedEdges",edgeTimes,
             "inputs",inputs,"checks",checks,"diagnostics",diagnostics,"trace","observations.json");
         if (!metricOnly || overall != Status.PASS) result.addProperty("status", overall.name());
-        result.addProperty("semanticRevision",Semantics.REVISION);
+        result.addProperty("semanticRevision",Semantics.current());
+        if(!transport.isEmpty())result.add("transport",transport);
         if (extended) result.add("obligations",obligations);
         if(modern) {
             if(raw.has("initialStateChanges"))result.add("initialStateChanges",raw.get("initialStateChanges"));
@@ -353,8 +392,11 @@ public final class Judge {
         return result;
     }
 
-    private Status observed(TrialChecks reader, Check check) {
-        var result=reader.evaluate(check);
+    private Status observed(TrialChecks reader,Check check,int trialIndex,int executionIndex) {
+        var capture=evidence==null?null:new ReadTrace();
+        var result=reader.evaluate(check,capture);
+        if(evidence!=null)evidence.bind(trialIndex,executionIndex,check,capture,result.detail(),result.diagnostic(),
+                check.mode().equals("report")?metrics.size():checks.size());
         if(check.mode().equals("report"))metrics.add(result.detail());
         else {
             assertionCount++;
@@ -453,13 +495,22 @@ public final class Judge {
                     loadedSetup=preparation;
                 }
                 var local=preparation?new Action(step.gt()+origin,step.kind(),step.port(),step.data(),step.source()):step;
-                var replay=actionValues.capture(local,p->values==null||!values.has(p)?null:n(values,p),
-                        ()->saved.getAsJsonArray("spatialReads"));
+                var capture=evidence==null?null:new ReadTrace();
+                if(capture!=null) {
+                    capture.begin(step.gt());
+                    actionValues.observeWith(capture);
+                }
+                JsonObject replay;
+                try {
+                    replay=actionValues.capture(local,p->values==null||!values.has(p)?null:n(values,p),
+                            ()->saved.getAsJsonArray("spatialReads"));
+                } finally { if(capture!=null)actionValues.observeWith(null); }
                 if(preparation)for(var row:TimingTrace.rows(replay,"history")) {
                     var read=row.getAsJsonObject();
                     read.addProperty("gt",n(read,"gt")-origin);
                 }
                 String status=str(replay,"status");
+                if(evidence!=null)evidence.action(trial,id,step,index-1,replay,capture);
                 if (status.equals("INCONCLUSIVE")) {
                     record(Status.INCONCLUSIVE,"MISSING_READ",str(replay,"message"));
                     continue;
@@ -547,7 +598,7 @@ public final class Judge {
         }
         for (var action:issued) if (action.kind().equals("drive") && !requiredInputs.contains(action.gt()+"/"+action.port()))
             record(Status.INCONCLUSIVE,"MISSING_INPUT",action.port()+" @ "+action.gt()+"gt");
-        if (InputAudit.required(spec,actual)) InputAudit.verify(bp,spec,plan,actual,raw,issued,this::record,inputStatus,teardownResults);
+        if (InputAudit.required(spec,actual)) InputAudit.verify(bp,spec,plan,actual,raw,issued,findings,inputStatus,teardownResults);
         else if (actual.has("driveReadbacks")) checkReadbacks(issued,actual.getAsJsonArray("driveReadbacks"));
         else if (issued.stream().anyMatch(a->a.kind().equals("drive") && bp.port(a.port()).type().equals("Signal<Power>")))
             record(Status.INCONCLUSIVE,"MISSING_READBACK","缺少模拟量驱动的单次读回");
@@ -592,6 +643,7 @@ public final class Judge {
     private int level(String name,int t,String phase) {
         var values=levels.get(t+"/"+phase);
         seen.add(name);
+        if(legacyCapture!=null)legacyCapture.sample(name,t,phase,values==null?null:values.get(name));
         if(values==null||!values.containsKey(name))throw new Gap(name+" @ "+t+" "+phase);
         return values.get(name);
     }
@@ -652,6 +704,7 @@ public final class Judge {
         }
         Probe key=Probe.key(trial,t,phase,e);
         var row=spatial.get(key);
+        if(legacyCapture!=null)legacyCapture.probe(key.part(),key.pos(),row);
         if(row==null||row.has("loaded")&&!row.get("loaded").getAsBoolean())throw new Gap("缺少空间采样 "+key);
         return switch(str(e,"op")) {
             case "blockAt" -> str(row,"block");
@@ -699,6 +752,19 @@ public final class Judge {
         }
         return false;
     }
+    private void legacy(Check c,int trialIndex,int executionIndex) {
+        if(evidence==null) { check(c);return; }
+        int before=diagnostics.size(),from=checks.size(),metric=metrics.size();
+        var trace=new ReadTrace();
+        legacyCapture=trace;
+        trace.begin(c.gt());
+        expressions.observeWith(trace);
+        try { check(c); }
+        finally { expressions.observeWith(null);legacyCapture=null; }
+        var diag=diagnostics.size()>before?diagnostics.get(before).getAsJsonObject():null;
+        if(metrics.size()>metric)evidence.bind(trialIndex,executionIndex,c,trace,metrics.get(metric).getAsJsonObject(),null,metric);
+        if(checks.size()>from)evidence.bind(trialIndex,executionIndex,c,trace,checks.get(from).getAsJsonObject(),diag,from);
+    }
     private void check(Check c) {
         edge=null;heldViolation=null;seen.clear();edgeQueries.clear();queryGap=null;
         try {
@@ -732,6 +798,7 @@ public final class Judge {
         int end=c.gt()+c.window(), tick=c.gt();
         boolean result=!until;
         for(;tick<=end;tick++) {
+            if(legacyCapture!=null)legacyCapture.begin(tick);
             failedPrerequisite=false;
             edgeQueries.clear();
             edge=null;

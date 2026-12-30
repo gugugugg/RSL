@@ -1,0 +1,16 @@
+[project]
+name = "atelier.quay"
+version = "0.1.0"
+language = "1.0"
+entry = "atelier.quay.Warehouse"
+
+[target]
+minecraft = "26.4.1"
+loader = "fabric"
+profile = "profiles/lab-fabric.json"
+
+[dependencies]
+"rsl/std" = "0.1.0"
+
+[edit]
+parameters = "berth.armed"

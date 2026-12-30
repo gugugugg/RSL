@@ -29,11 +29,13 @@ public final class TrialHistory {
     private final Blueprint bp;
     private final Scenario spec;
     private final Scenario.Trial plan;
+    private final JsonObject farm;
     private final Path out;
     private final JsonObject request;
     private final JsonObject journal=obj("format","rsl.history/2");
     private final JsonArray facts=new JsonArray(),cuts=new JsonArray(),flows=new JsonArray(),gaps=new JsonArray();
     private final JsonArray snapshots=new JsonArray(),motion=new JsonArray();
+    private final JsonArray operations=new JsonArray();
     private final JsonObject subscriptions=new JsonObject(),holders=new JsonObject();
     private final Map<String,Scope> spaces=new LinkedHashMap<>();
     private final Set<Predicate> predicates=new LinkedHashSet<>();
@@ -41,8 +43,10 @@ public final class TrialHistory {
     private final Deque<Settlement> settlements=new ArrayDeque<>();
     private final Deque<UUID> splitting=new ArrayDeque<>();
     private final boolean observe;
-    private final NativeInventory inventory;
+    private final InventoryCapture inventory;
+    private final boolean detailed;
     private ServerLevel spawning;
+    private ChunkPos spawnChunk;
     private long start,t0;
     private int seq,lastGt;
     private boolean running,restoring;
@@ -75,7 +79,9 @@ public final class TrialHistory {
         this.primary=level;
         this.bp=bp;
         this.spec=spec;
+        detailed=Semantics.isV3(Semantics.revision(spec.dependencies()));
         this.plan=plan;
+        farm=detailed?FarmObservation.plan(spec,plan.id()):null;
         this.out=out;
         Path path=out.resolve("history-request.json");
         if(!Files.isRegularFile(path))path=Path.of(System.getProperty("rsl.root","."))
@@ -93,13 +99,22 @@ public final class TrialHistory {
         }
         for(var check:plan.checks())collect(check.expression());
         for(var action:plan.actions())collect(action.data());
+        var entry=FarmObservation.entry(farm);
+        if(entry!=null && spaces.containsKey(entry.getAsJsonObject("region").get("part").getAsString()))collect(entry);
         boolean requested=request.has("checkpoints") && !request.getAsJsonArray("checkpoints").isEmpty()
                 || request.has("observeHistory") && request.get("observeHistory").getAsBoolean();
-        observe=requested || !bp.entities().isEmpty() || !bp.blockEntities().isEmpty()
+        inventory=detailed?new NativeActions(this,bp,spaces):new NativeInventory(this,bp,spaces);
+        observe=requested || farm!=null || !bp.entities().isEmpty() || !bp.blockEntities().isEmpty()
+                || inventory instanceof NativeActions actions && !actions.names.isEmpty()
                 || plan.actions().stream().anyMatch(a->a.kind().equals("inject"))
+                || detailed && plan.actions().stream().anyMatch(a->a.kind().equals("take"))
                 || plan.actions().stream().anyMatch(a->LogisticsWait.contains(a.data()))
                 || plan.checks().stream().anyMatch(c->LogisticsWait.contains(c.expression()));
-        inventory=new NativeInventory(this,bp,spaces);
+        if(detailed) {
+            journal.addProperty("semanticRevision",Semantics.V3);
+            journal.add("operations",operations);
+            journal.add("capabilities",Json.GSON.toJsonTree(List.of("inventory.operations/1","inventory.flows/1")));
+        }
         journal.add("events",flows);
         journal.add("samples",cuts);
         journal.add("facts",facts);
@@ -149,6 +164,21 @@ public final class TrialHistory {
             journal.addProperty("randomSource","level.getRandom()");
         }
         if(observe) {
+            if(detailed) {
+                var entries=new JsonArray();
+                for(var predicate:predicates)if(predicate.name.equals("entered")) {
+                    var entry=obj("region",predicate.region,"by",predicate.by,"fromGt",0,"cursorSeq",seq);
+                    if(predicate.type!=null)entry.addProperty("entity",predicate.type);
+                    entries.add(entry);
+                }
+                if(!entries.isEmpty())journal.add("entryObservers",entries);
+                if(farm!=null && farm.has("targets"))for(var key:farm.getAsJsonArray("targets")) {
+                    var target=FarmObservation.target(key.getAsString());
+                    if(target==null || target.part()==null)continue;
+                    var scope=spaces.get(target.part());
+                    if(scope!=null)inventory.include(scope,Set.of(scope.world(target.local())));
+                }
+            }
             for(var predicate:predicates)inventory.include(predicate.scope,predicate.cells);
             inventory.begin();
         }
@@ -178,9 +208,15 @@ public final class TrialHistory {
         } else {
             var entity=target.level.getEntity(UUID.fromString(row.get("uuid").getAsString()));
             if(entity==null)gap("ENTITY_UNRESOLVED",row);
-            else register(entity,alias,alias,"injected",null);
+            else {
+                register(entity,alias,alias,"injected",null);
+                if(detailed && entity instanceof ItemEntity)inventory.injection(alias,target,p,row);
+            }
         }
         row.addProperty("batch",alias);
+    }
+    public void taken(ServerLevel level,BlockPos pos,net.minecraft.server.level.ServerPlayer player,JsonObject readback) {
+        if(running && inventory instanceof NativeActions actions)actions.taken(level,pos,player,readback);
     }
     public void boundary(int gt,String phase) {
         if(!running)return;
@@ -188,6 +224,7 @@ public final class TrialHistory {
         lastGt=gt;
         if(observe) {
             inventory.record();
+            if(inventory instanceof NativeActions actions)actions.hoppers.boundary(gt,phase);
             for(var id:List.copyOf(tracked.keySet())) {
                 var subject=tracked.get(id);
                 var e=subject.last.level.getEntity(id);
@@ -217,26 +254,45 @@ public final class TrialHistory {
         running=false;
         if(ACTIVE.get()==this)ACTIVE.remove();
         journal.addProperty("completedGt",lastGt);
+        if(journal.has("entryObservers"))for(var observer:journal.getAsJsonArray("entryObservers"))
+            observer.getAsJsonObject().addProperty("throughGt",lastGt);
         journal.addProperty("wallMillis",(System.nanoTime()-start)/1_000_000.0);
         if(observe)journal.add("endingInventory",inventory.snapshot());
         return journal;
     }
 
     int time() { return Math.toIntExact(primary.getGameTime()-t0); }
+    void mark(JsonObject row,String key) {
+        row.addProperty(key+"Gt",time());
+        row.addProperty(key+"Phase",phase);
+        row.addProperty(key+"Seq",seq);
+    }
     private void append(JsonArray rows,ServerLevel level,BlockPos p,JsonObject entry) {
         entry.addProperty("gt",time());
         entry.addProperty("phase",phase);
         entry.addProperty("dimension",level.dimension().identifier().toString());
+        if(detailed) {
+            entry.addProperty("stage","timeline");
+            entry.add("world",Json.GSON.toJsonTree(NativeBlocks.pos(p)));
+        }
         String kind=entry.get("kind").getAsString();
-        int order=NativeRun.external(level,rows==flows?"item."+kind:kind,p,
+        int order=NativeRun.external(level,rows==flows?"item."+kind:rows==operations?"inventory."+kind:kind,p,
                 entry.has("alias")?entry.get("alias").getAsString():null,entry);
         seq=Math.max(seq+1,order);
         entry.addProperty("seq",seq);
         rows.add(entry);
     }
     void flow(ServerLevel level,BlockPos p,JsonObject e) { append(flows,level,p,e); }
-    void gap(String why,JsonElement detail) {
-        gaps.add(obj("gt",time(),"phase",phase,"seq",seq,"reason",why,"detail",detail));
+    void operation(ServerLevel level,BlockPos p,JsonObject e) { append(operations,level,p,e); }
+    JsonObject gap(String why,JsonElement detail) {
+        var gap=obj("gt",time(),"phase",phase,"seq",seq,"reason",why,"detail",detail);
+        gaps.add(gap);
+        return gap;
+    }
+    void extend(JsonObject gap) {
+        gap.addProperty("throughGt",time());
+        gap.addProperty("throughSeq",seq);
+        gap.addProperty("throughPhase",phase);
     }
     void motion(ServerLevel level,Entity e,String place) {
         var v=e.getDeltaMovement();
@@ -253,7 +309,14 @@ public final class TrialHistory {
         tracked.put(e.getUUID(),new Subject(alias,batch,pos));
         var row=obj("kind",kind,"alias",alias,"batch",batch,"uuid",e.getUUID(),"entity",type(e),"point",xyz(pos.at));
         if(parent!=null)row.addProperty("parent",parent.toString());
+        if(kind.equals("born"))birthLocation(e,row);
         append(facts,pos.level,e.blockPosition(),row);
+    }
+    private void birthLocation(Entity e,JsonObject row) {
+        if(!detailed || spawnChunk==null)return;
+        row.addProperty("spawnCategory",e.getType().getCategory().getName());
+        row.add("spawnChunk",Json.GSON.toJsonTree(List.of(spawnChunk.x(),spawnChunk.z())));
+        row.add("birthChunk",Json.GSON.toJsonTree(List.of(e.chunkPosition().x(),e.chunkPosition().z())));
     }
     private void spatial(Entity e,String kind,Subject subject,Point prior,Point now) {
         for(var predicate:predicates) {
@@ -263,6 +326,7 @@ public final class TrialHistory {
             var row=obj("kind",kind.equals("naturalSpawns")?"naturalSpawn":kind,"alias",subject.alias,
                     "batch",subject.batch,"uuid",e.getUUID(),"entity",type(e),"point",xyz(now.at),
                     "region",predicate.region,"by",predicate.by,"bounds",bounds(now.box));
+            if(kind.equals("naturalSpawns"))birthLocation(e,row);
             if(prior!=null) {
                 row.add("before",Json.GSON.toJsonTree(xyz(prior.at)));
                 row.add("priorBounds",Json.GSON.toJsonTree(bounds(prior.box)));
@@ -285,21 +349,28 @@ public final class TrialHistory {
         var active=ACTIVE.get();
         return active!=null && active.running && active.observe && !active.restoring?active:null;
     }
+    public static NativeActions actions() {
+        var h=live();
+        return h!=null && h.inventory instanceof NativeActions actions?actions:null;
+    }
     public static void moved(Entity entity) {
         var h=live();
         if(h!=null && !h.tracked.isEmpty())h.changed(entity);
     }
     public static void transferred() {
         var h=live();
-        if(h!=null)h.inventory.record();
+        if(h!=null && !h.detailed)h.inventory.record();
     }
     public static void furnace(ServerLevel level,BlockPos pos,net.minecraft.world.Container furnace,boolean begin) {
         var h=live();
-        if(h!=null)h.inventory.furnace(level,pos,furnace,begin);
+        if(h!=null && h.inventory instanceof NativeInventory original)original.furnace(level,pos,furnace,begin);
     }
     public static void spawnPass(ServerLevel level,ChunkPos chunk) {
         var h=live();
-        if(h!=null)h.spawning=chunk==null?null:level;
+        if(h!=null) {
+            h.spawning=chunk==null?null:level;
+            h.spawnChunk=chunk;
+        }
     }
     public static void split(Entity e,boolean begin) {
         var h=live();
@@ -315,6 +386,8 @@ public final class TrialHistory {
             var stack=item.getItem();
             death.drops.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),Integer::sum);
             h.inventory.dropped(level,item,death.batch,death.uuid);
+        } else if(e instanceof ItemEntity item && h.inventory instanceof NativeActions actions) {
+            actions.spawned(item);
         } else if(!h.splitting.isEmpty() && e instanceof LivingEntity) {
             var parent=h.splitting.peek();
             var subject=h.tracked.get(parent);
@@ -324,6 +397,7 @@ public final class TrialHistory {
             if(h.predicates.stream().noneMatch(q->q.name.equals("naturalSpawns") && q.matches(p) &&
                     (q.type==null || q.type.equals(type(e)))))return;
             String id=e.getUUID().toString();
+            if(h.detailed && h.spawnChunk!=null)NativeRun.spawnBirth(level,h.spawnChunk);
             h.register(e,id,id,"born",null);
             h.spatial(e,"naturalSpawns",h.tracked.get(e.getUUID()),null,p);
         }
@@ -331,6 +405,12 @@ public final class TrialHistory {
     public static void death(ServerLevel level,LivingEntity e,DamageSource damage,boolean begin) {
         var h=live();
         if(h==null)return;
+        if(begin && h.detailed && !h.tracked.containsKey(e.getUUID()) &&
+                h.spaces.values().stream().anyMatch(s->s.level==level && s.bounds.intersects(e.getBoundingBox()))) {
+            // A resident or an arrival from outside the subscription has no witnessed birth.
+            String id=e.getStringUUID();
+            h.register(e,id,id,"observed",null);
+        }
         var subject=h.tracked.get(e.getUUID());
         if(subject==null)return;
         if(begin) {
@@ -338,15 +418,21 @@ public final class TrialHistory {
             h.spatial(e,"killedIn",subject,null,point(e));
             // Each death owns its own drops. The child fact retains the lineage separately.
             h.settlements.push(new Settlement(e.getUUID(),subject,subject.alias,new TreeMap<>()));
+            if(h.inventory instanceof NativeActions actions)actions.beginDeath(e.getUUID());
         } else {
             if(h.settlements.isEmpty() || !h.settlements.peek().uuid.equals(e.getUUID())) {
                 h.gap("DEATH_SETTLEMENT_ORDER",new JsonPrimitive(e.getUUID().toString()));
                 return;
             }
             var death=h.settlements.pop();
-            h.append(h.facts,level,e.blockPosition(),obj("kind","settled","alias",subject.alias,
+            var row=obj("kind","settled","alias",subject.alias,
                     "uuid",e.getUUID(),"entity",type(e),"point",xyz(e.position()),"batch",death.batch,
-                    "damage",damage.getMsgId(),"drops",death.drops));
+                    "damage",damage.getMsgId(),"drops",death.drops);
+            if(h.inventory instanceof NativeActions actions) {
+                row.addProperty("empty",death.drops.isEmpty());
+                actions.settled(e.getUUID(),row);
+            }
+            h.append(h.facts,level,e.blockPosition(),row);
         }
     }
 }

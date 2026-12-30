@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import dev.rsl.core.Blueprint;
 import dev.rsl.core.Blueprint.*;
 import dev.rsl.core.Pos;
+import dev.rsl.core.Semantics;
 import java.util.*;
 
 import static dev.rsl.route.Layout.*;
@@ -265,8 +266,30 @@ final class LayoutWires {
                 earliestDeadline=Math.min(earliestDeadline,arrival);
                 break;
             }
-            if (!connected) throw stalled("No clear timed route " + network + " -> " + branch.to());
+            if (!connected) {
+                String detail="No clear timed route " + network + " -> " + branch.to();
+                if(Semantics.isV3())for(var at:List.of(source.outside(),sink.outside())) {
+                    if(at.equals(source.pos()) || at.equals(sink.pos()))continue;
+                    var obstacle=obstacle(w,at,routeOwner(network));
+                    if(obstacle!=null) {
+                        detail+=" at "+obstacle.key()+w.conflict(branch.source(),obstacle,w.motion.contains(obstacle));
+                        break;
+                    }
+                }
+                throw stalled(detail);
+            }
         }
+    }
+    /** A fanout tap that already belongs to this tree can itself be the next launch point. */
+    private static Pos obstacle(World w,Pos at,String owner) {
+        for(var p:List.of(at,at.add(DOWN),at.add(UP))) {
+            if(w.motion.contains(p))return p;
+            var cell=w.cells.get(p);
+            if(cell==null || owner.equals(cell.owner()))continue;
+            if(p.y()<at.y() && STONE.equals(cell.block()) || p.y()>at.y() && Blueprint.AIR.equals(cell.block()))continue;
+            return p;
+        }
+        return null;
     }
     private static Circuit.Dir direction(Pos vector) {
         for (Circuit.Dir d:Circuit.DIRECTIONS) if (d.dx==vector.x() && d.dz==vector.z()) return d;

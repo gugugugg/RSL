@@ -13,12 +13,16 @@ final class MediumReview {
     private final JsonObject protocol;
     private final JsonObject trial,raw;
     private final List<Pos> positions;
+    private final Blueprint blueprint;
+    private final boolean spatialEvidence;
 
-    MediumReview(MediumCorridor channel,Installation site,JsonObject trial,JsonObject raw,JsonObject protocol) {
+    MediumReview(MediumCorridor channel,Installation site,JsonObject trial,JsonObject raw,JsonObject protocol,Blueprint blueprint) {
         if(channel==null || trial==null || !trial.has("contactEvidence"))throw gap(0,"缺少介质、端点或接收端观察");
         this.channel=channel;
         this.trial=trial;
         this.raw=raw;
+        this.blueprint=blueprint;
+        spatialEvidence=Semantics.isV3(Semantics.revision(blueprint.metadata()));
         this.protocol=protocol;
         positions=channel.points().stream().map(p->site.world(channel.part(),p)).toList();
         for(var item:trial.getAsJsonArray("contactEvidence")) {
@@ -60,14 +64,17 @@ final class MediumReview {
         };
         if(!Set.of("identity",expected).contains(relation) || "sampled".equals(text(protocol,"path")))
             throw gap(0,"所需传输关系缺少实测判据 "+relation);
-        evidence.add(obj("from",channel.from(),"to",channel.to(),"sites",positions,"intervals",intervals.size(),
-                "observedThroughGt",intervals.getLast().end/2));
+        var coverage=obj("from",channel.from(),"to",channel.to(),"sites",positions,"intervals",intervals.size(),
+                "observedThroughGt",intervals.getLast().end/2);
+        if(spatialEvidence && Set.of("SPACE","ENTITY").contains(channel.medium()))
+            coverage.addProperty("continuousPassage","UNKNOWN");
+        evidence.add(coverage);
         switch(channel.medium()) {
             case "ITEM" -> items(evidence);
             case "ENTITY" -> entities(evidence);
             case "FLUID" -> fluid(evidence);
             case "SPACE" -> clearance(evidence);
-            case "MECHANICAL" -> stroke(evidence);
+            case "MECHANICAL" -> stroke(evidence,coverage);
             default -> throw gap(0,"没有介质实测判据");
         }
     }
@@ -96,43 +103,190 @@ final class MediumReview {
             return failure((int)deadline,"TRANSFER_TIMEOUT",name+" 自 "+at(start)+" 发出，至 "+at((int)deadline)+" 未到达");
         return gap(start,name+" 未观察到完整传输");
     }
+    private JsonObject origin(int index) {
+        var local=channel.points().get(index);
+        var row=obj("part",channel.part(),"local",local,"world",positions.get(index));
+        blueprint.cell(channel.part(),local).ifPresent(c->{
+            row.addProperty("owner",c.owner());
+            row.addProperty("plannedBlock",c.block());
+            if(c.origin()!=null)row.add("source",Json.GSON.toJsonTree(c.origin()));
+        });
+        return row;
+    }
+    private JsonObject occupancy(Interval interval,int index) {
+        int ordinal=intervals.indexOf(interval);
+        var where=origin(index);
+        if(ordinal>0)where.add("previous",intervals.get(ordinal-1).cells.get(index));
+        where.add("observed",interval.cells.get(index));
+        return obj("at",at(interval.start),"from",origin(0),"to",origin(channel.receiver()),
+                "cell",where,"intervalIndex",ordinal,"cellIndex",index);
+    }
+    private Finding blocked(Interval interval,int index,String code,String reason) {
+        var finding=failure(interval.start,code,reason+" "+positions.get(index).key());
+        if(spatialEvidence)finding.obstruction=occupancy(interval,index);
+        return finding;
+    }
     private void clearance(JsonArray out) {
         int cells=channel.receiver()-1;
         if(protocol.has("clearance") && cells<protocol.get("clearance").getAsInt())
             throw failure(0,"CHANNEL_CLEARANCE","承诺至少 "+protocol.get("clearance")+" 个净空格，只有 "+cells+" 个");
         for(var row:intervals)for(int i=1;i<channel.receiver();i++)
             if(!row.cells.get(i).get("air").getAsBoolean())
-                throw failure(row.start,"CHANNEL_BLOCKED","净空被占用 "+positions.get(i).key());
+                throw blocked(row,i,"CHANNEL_BLOCKED","净空被占用");
         if(!channel.connection() && !protocol.has("clearance"))throw gap(0,"手工空间未声明完整净空范围");
         out.add(obj("clearCells",channel.receiver()-1,"through",at(intervals.getLast().end)));
     }
 
-    private void stroke(JsonArray out) {
+    private static String pistonState(JsonObject actuator) {
+        String body=text(actuator,"block");
+        if(!body.equals("minecraft:piston") && !body.equals("minecraft:sticky_piston"))return "";
+        return actuator.has("state")?text(actuator.getAsJsonObject("state"),"extended"):"";
+    }
+
+    /** Boundary samples establish a push. They do not establish continuous clearance between updates. */
+    JsonObject motion() {
+        var stages=new JsonArray();
+        var missing=new LinkedHashSet<>(List.of("extend","hold","retract"));
+        var chunks=new LinkedHashSet<List<Integer>>();
+        for(var p:positions)chunks.add(List.of(Math.floorDiv(p.x(),16),Math.floorDiv(p.z(),16)));
+        int n=channel.receiver();
+        boolean extended=false;
+        String previous="";
+        for(int i=0;i<intervals.size();i++) {
+            var interval=intervals.get(i);
+            var cells=interval.cells;
+            var actuator=cells.getFirst();
+            String body=text(actuator,"block"),head=text(cells.get(1),"block");
+            boolean moving=body.equals("minecraft:moving_piston");
+            String state=pistonState(actuator);
+            boolean deployed=state.equals("true");
+            String stage="";
+            if(deployed && head.equals("minecraft:moving_piston"))stage="extend";
+            else if(deployed && head.equals("minecraft:piston_head"))stage="hold";
+            else if(extended && moving)stage="retract";
+            else if(previous.equals("retract") && state.equals("false") && !head.equals("minecraft:piston_head")) {
+                var row=stages.get(stages.size()-1).getAsJsonObject();
+                row.add("settledAt",at(interval.start));
+                row.addProperty("afterIntervalIndex",i);
+                row.add("after",motionState(cells,n));
+            }
+            if(!stage.isEmpty()) {
+                JsonObject row;
+                if(!stage.equals(previous)) {
+                    missing.remove(stage);
+                    row=obj("phase",stage,"at",at(interval.start),"intervalIndex",i);
+                    if(i>0)row.add("before",motionState(intervals.get(i-1).cells,n));
+                    stages.add(row);
+                } else row=stages.get(stages.size()-1).getAsJsonObject();
+                row.add("through",at(interval.end));
+                row.addProperty("throughIntervalIndex",i);
+                row.add("after",motionState(cells,n));
+            }
+            previous=stage;
+            extended=deployed || extended && moving;
+        }
+        return obj("kind","motion","basis","contactEvidence","axis",channel.direction().axis(),
+                "from",origin(0),"payload",origin(n),"target",origin(n+1),"chunks",chunks,
+                "crossChunk",chunks.size()>1,"phases",stages,"missingPhases",missing,"safety","UNKNOWN");
+    }
+
+    private static JsonObject motionState(List<JsonObject> cells,int n) {
+        return obj("actuator",cells.getFirst(),"head",cells.get(1),"load",cells.get(n),"target",cells.get(n+1));
+    }
+
+    private static boolean air(String block) {
+        return block.equals(Blueprint.AIR) || block.equals("minecraft:cave_air") || block.equals("minecraft:void_air");
+    }
+
+    // On a one-cell push a block may still occupy its original site or have arrived from the
+    // previous one. Moving piston placeholders carry no recoverable payload identity.
+    private int unexpectedOccupant(Interval row) {
+        int n=channel.receiver();
+        var before=intervals.getFirst().cells;
+        for(int i=channel.connection()?1:n+1;i<=n+1;i++) {
+            String block=text(row.cells.get(i),"block");
+            if(block.isEmpty())throw gap(row.start,"缺少行程格读数 "+positions.get(i).key());
+            if(air(block) || block.equals("minecraft:moving_piston") ||
+                    i==1 && block.equals("minecraft:piston_head"))continue;
+            if(i<=n && block.equals(text(before.get(i),"block")))continue;
+            if(i>1 && block.equals(text(before.get(i-1),"block")))continue;
+            return i;
+        }
+        return -1;
+    }
+
+    private void inspectStroke(Interval row,JsonObject coverage,boolean started,boolean delivered) {
+        var body=row.cells.getFirst();
+        String state=pistonState(body);
+        String head=text(row.cells.get(1),"block");
+        boolean headInPlace=head.equals("minecraft:moving_piston") || head.equals("minecraft:piston_head");
+        boolean ready=!started && state.equals("false") && (!channel.connection() || !headInPlace);
+        boolean pushing=state.equals("true") && (!channel.connection() || headInPlace);
+        boolean actuatorKnown=!state.isEmpty() && body.getAsJsonObject("state").has("facing");
+        int obstacle=unexpectedOccupant(row);
+        if(obstacle>=0) {
+            if(!delivered && actuatorKnown && (ready || pushing))
+                throw blocked(row,obstacle,"STROKE_CLEARANCE","行程出现额外占用");
+            if(!coverage.has("unexpectedOccupancy")) {
+                var observation=occupancy(row,obstacle);
+                observation.addProperty("effect","UNKNOWN");
+                coverage.add("unexpectedOccupancy",observation);
+            }
+            if(!delivered)throw gap(row.start,"行程格 "+positions.get(obstacle).key()+" 发生变化，运动阶段不明确");
+        }
+        if(delivered || text(body,"block").equals("minecraft:moving_piston"))return;
+        if(!actuatorKnown || !(state.equals("true") || state.equals("false")))
+            throw gap(row.start,"缺少活塞伸缩状态 "+positions.getFirst().key());
+        if(state.equals("true") && !pushing)throw gap(row.start,"未辨认出活塞头的运动阶段");
+    }
+
+    private void stroke(JsonArray out,JsonObject coverage) {
         int n=channel.receiver();
         var initial=intervals.getFirst().cells;
         var payload=initial.get(n);
         String id=text(payload,"block");
-        if(!text(initial.get(n+1),"block").equals("minecraft:air"))
-            throw failure(0,"STROKE_CLEARANCE","初始行程被占用 "+positions.get(n+1).key());
+        String target=text(initial.get(n+1),"block");
+        boolean clear=spatialEvidence?air(target):target.equals(Blueprint.AIR);
+        if(spatialEvidence) {
+            if(channel.connection())out.add(motion());
+            boolean alreadyAtTarget=!clear && blueprint.cell(channel.part(),channel.points().get(n))
+                    .map(c->target.equals(c.block())).orElse(false);
+            if(!pistonState(initial.getFirst()).equals("false") || alreadyAtTarget || target.isEmpty()
+                    || target.equals("minecraft:moving_piston") || id.equals("minecraft:moving_piston"))
+                throw gap(0,"未观察到伸出前的负载和净空");
+            if(id.isEmpty() || air(id) || !payload.has("state"))throw gap(0,"没有可辨认的机械载荷");
+        }
+        if(!clear)
+            throw blocked(intervals.getFirst(),n+1,"STROKE_CLEARANCE","初始行程被占用");
         if(id.equals("minecraft:air"))throw gap(0,"没有可辨认的机械载荷");
         String facing=switch(channel.direction().axis()) {
             case "+X" -> "east"; case "-X" -> "west"; case "+Y" -> "up"; case "-Y" -> "down";
             case "+Z" -> "south"; case "-Z" -> "north"; default -> throw gap(0,"未识别机械轴向");
         };
         Integer start=null;
+        boolean delivered=false;
         for(var row:intervals) {
-            var actuator=row.cells.getFirst().getAsJsonObject("state");
+            var body=row.cells.getFirst();
+            var actuator=body.getAsJsonObject("state");
+            if(spatialEvidence) {
+                inspectStroke(row,coverage,start!=null,delivered);
+                if(delivered || text(body,"block").equals("minecraft:moving_piston"))continue;
+            }
             if(!facing.equals(text(actuator,"facing")))throw failure(row.start,"STROKE_AXIS","活塞轴向与接收面不符");
             if(!"true".equals(text(actuator,"extended")))continue;
             if(start==null)start=row.start;
             var reached=row.cells.get(n+1);
-            if(!id.equals(text(reached,"block")) || !payload.get("state").equals(reached.get("state")))continue;
+            if(!id.equals(text(reached,"block")))continue;
+            if(spatialEvidence && !reached.has("state"))throw gap(row.start,"未观察到实际到达的负载状态");
+            if(!payload.get("state").equals(reached.get("state")))continue;
             if(channel.connection() && !text(row.cells.get(1),"block").equals("minecraft:piston_head"))continue;
             timing(start,row.start);
             out.add(obj("stroke",1,"payload",id,"actuation",at(start),"arrival",at(row.start),
                     "from",positions.get(n),"to",positions.get(n+1)));
-            return;
+            if(!spatialEvidence)return;
+            delivered=true;
         }
+        if(delivered)return;
         if(start==null)throw gap(0,"未见活塞实际伸出");
         throw missing(start,"机械载荷");
     }

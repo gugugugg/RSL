@@ -52,8 +52,44 @@ public final class RslApi implements AutoCloseable {
             return error(operation,e);
         }
     }
+    /** Enter on the worker thread. Pure historical operations select their own frozen revision. */
+    private static Semantics.Scope requestScope(String operation,JsonObject a) throws IOException {
+        boolean source=switch(operation) {
+            case "project_inspect","design_check","design_compile","design_optimize","design_patch",
+                 "design_patch_preview","design_repair_preview","design_repair","design_route_repair",
+                 "design_impl_repair","spec_freeze","library_promote","library_compare","library_search",
+                 "structure_import","sim_batch","project_export","candidate_save" -> true;
+            case "design_ir" -> !a.has("from") || a.has("project");
+            case "sim_run" -> !a.has("report");
+            default -> false;
+        };
+        if (!source) return null;
+        if (!a.has("project") && a.has("blueprint") && !a.has("source")) {
+            var file=Path.of(require(a,"blueprint"));
+            if (Files.isRegularFile(file)) {
+                var enclosing=file.toAbsolutePath().getParent();
+                while(enclosing!=null&&!Files.isRegularFile(enclosing.resolve("rsl.toml")))enclosing=enclosing.getParent();
+                if(enclosing!=null)return Semantics.use(Project.revisionAt(enclosing));
+                var bp=BlueprintIO.read(file);
+                return Semantics.use(Semantics.revision(bp.metadata()));
+            }
+        }
+        var root=a.has("project")?path(a,"project"):a.has("source")?path(a,"source"):Path.of("");
+        return Semantics.use(Project.revisionAt(root));
+    }
+
     private JsonObject invoke(String operation,JsonObject a,Jobs.Context job) throws Exception {
-        try {
+        try (var scope=requestScope(operation,a)) {
+            if (operation.equals("design_diagnose")) {
+                if ("explain".equals(str(a,"view",""))) return EvidenceView.explain(a);
+                if (a.has("view") || a.has("problemRef") || a.has("section") || a.has("pageRef") || a.has("offset") || a.has("limit"))
+                    throw new IllegalArgumentException("INVALID_VIEW 问题与分页参数需要 view=explain");
+            }
+            if (operation.equals("trace_read")) {
+                if ("evidence".equals(str(a,"view",""))) return EvidenceView.evidence(a);
+                if (a.has("evidenceRef") || a.has("pageRef"))
+                    throw new IllegalArgumentException("INVALID_VIEW 证据引用需要 view=evidence");
+            }
             if (a.has("candidateId") && !a.has("blueprint") && !BuildBridge.OPERATIONS.contains(operation))
                 a.addProperty("blueprint",require(a,"candidateId"));
             if (a.has("blueprint") && !operation.equals("design_ir")) {
@@ -91,7 +127,7 @@ public final class RslApi implements AutoCloseable {
                 case "space_resolve" -> SpaceTools.call(a);
                 case "installation_read" -> Installations.read(a);
                 case "logistics_review" -> dev.rsl.farm.Attribution.review(a);
-                case "farm_statistics" -> dev.rsl.farm.FarmStatistics.evaluate(a);
+                case "farm_statistics" -> FarmReports.evaluate(a);
                 case "candidate_save","library_promote","project_export","project_import","structure_export","structure_import"
                         -> ExchangeTools.call(operation,a);
                 case "design_query","source_locate","trace_read" -> {
@@ -125,8 +161,7 @@ public final class RslApi implements AutoCloseable {
                 case "design_diff","blueprint_read" -> ArchiveTools.call(operation,a);
                 case "library_search" -> search(a);
                 case "library_compare" -> obj("results",new Library(project(a)).compare(strings(a,"names")));
-                case "lock_preview" -> Project.previewUpdate(a.has("project")?path(a,"project"):Path.of(""));
-                case "lock_update" -> JsonParser.parseString(Project.updateLock(a.has("project")?path(a,"project"):Path.of("")).lock()).getAsJsonObject();
+                case "lock_preview","lock_update" -> ExchangeTools.lock(operation,a);
                 default -> throw new UnsupportedOperationException("未知操作 "+operation);
             };
         } catch(SyntaxError e) {
@@ -155,13 +190,14 @@ public final class RslApi implements AutoCloseable {
     public static JsonObject error(String op,Exception e) {
         String message=Objects.toString(e.getMessage(),e.getClass().getSimpleName());
         String first=message.split(" ",2)[0];
-        String code=first.matches("[A-Z][A-Z_0-9]+")?first:e.getClass().getSimpleName();
+        String code=message.startsWith("Unknown jobId ")?"UNKNOWN_JOB":first.matches("[A-Z][A-Z_0-9]+")?first:e.getClass().getSimpleName();
         String stage=Set.of("locate","trace","query","source_locate","trace_read","design_query","design_diagnose").contains(op)?"query":op.startsWith("sim_")?"simulation":op.startsWith("design_")?"compiler":
                 op.startsWith("spec_")||op.equals("acceptance_review")?"acceptance":op.startsWith("build_")?"deployment":"request";
         String owner=code.startsWith("SITE_")?"environment":code.startsWith("MISSING_") || code.contains("MISMATCH") || code.contains("SPEC_CHANGED")?
                 "evidence":code.startsWith("FIXED_") || code.endsWith("_CONTRACT")?"candidate":
                 code.equals("RECOMPILE_REQUIRED")?"profile":code.startsWith("ENGINE_")?"engine":"request";
         var fault=obj("status","ERROR","code",code,"message",message,"stage",stage,"responsibility",owner,"basis",message);
+        if(message.contains("PENDING_ACCOUNTING"))fault.addProperty("accountingStatus","PENDING_ACCOUNTING");
         if(Set.of("design_diagnose","design_repair_preview","design_repair","design_impl_repair","design_route_repair").contains(op)) {
             String stop=switch(owner) {
                 case "engine" -> "EXECUTOR_FAILURE";

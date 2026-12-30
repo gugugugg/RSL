@@ -1,0 +1,122 @@
+{
+  "report": "run-631570ca-e9b8-46f7-a740-4167b7728cb0",
+  "measurementOnly": false,
+  "runId": "run-631570ca-e9b8-46f7-a740-4167b7728cb0",
+  "candidateId": "candidate-ef3f2583-f59e-43de-b404-fb93e68c8cdb",
+  "designId": "design-7e4005af-84ad-3c4c-9eb8-293f02da5ffa",
+  "specId": "spec-c69278f9-a9b0-333c-833a-a88771c8d70f",
+  "planId": "plan-9912a324-391d-3ecc-bad4-ec8e45e2daa4",
+  "test": "demo.twin.Timing",
+  "role": "dut",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "member": 0,
+  "rootJobId": "job-a706263e-aba7-4575-a0c6-abf2435fbb20",
+  "specRevision": "rev-8b6d1fc8-421b-3466-ac56-c157e4c5744a",
+  "complete": true,
+  "advancedGt": 24,
+  "assertions": 7,
+  "reservedGt": 24,
+  "uncovered": 0,
+  "unexecuted": 0,
+  "verdict": "FAIL",
+  "view": "evidence",
+  "viewVersion": 1,
+  "verified": true,
+  "evidenceRef": "e.member-4ed76933-bbec-3d77-bb2a-157492652093~v-705dad4f-873d-31f0-84a1-044d35ca8739.0",
+  "trialIndex": 0,
+  "trial": "default",
+  "from": 8,
+  "to": 10,
+  "recordKind": "samples",
+  "coverage": "COMPLETE",
+  "projection": "REFERENCED_PORTS",
+  "coverageDetail": {
+    "scope": "REFERENCE",
+    "unit": "portBoundaries",
+    "requested": 21,
+    "recorded": 21,
+    "usable": 21,
+    "gapCount": 0,
+    "gaps": []
+  },
+  "sourceCount": 21,
+  "pageRef": "page-b1061eed-d544-3adc-9598-1c26373b7297",
+  "total": 5,
+  "offset": 0,
+  "limit": 5,
+  "returned": 5,
+  "next": null,
+  "order": "ORIGINAL_BOUNDARIES",
+  "records": [
+    {
+      "sourceIndex": 40,
+      "gt": 8,
+      "phase": "pre",
+      "values": {
+        "outB": 0
+      },
+      "drivers": {},
+      "contacts": {
+        "outB": 0
+      }
+    },
+    {
+      "sourceIndex": 41,
+      "gt": 8,
+      "phase": "post",
+      "values": {
+        "outB": 0
+      },
+      "drivers": {},
+      "contacts": {
+        "outB": 0
+      }
+    },
+    {
+      "sourceIndex": 42,
+      "gt": 9,
+      "phase": "pre",
+      "values": {
+        "outB": 0
+      },
+      "drivers": {},
+      "contacts": {
+        "outB": 0
+      }
+    },
+    {
+      "sourceIndex": 43,
+      "gt": 9,
+      "phase": "post",
+      "values": {
+        "outB": 0
+      },
+      "drivers": {},
+      "contacts": {
+        "outB": 0
+      }
+    },
+    {
+      "sourceIndex": 44,
+      "gt": 10,
+      "phase": "pre",
+      "values": {
+        "outB": 15
+      },
+      "drivers": {},
+      "contacts": {
+        "outB": 15
+      }
+    }
+  ],
+  "access": {
+    "source": "INDEX",
+    "cacheHit": true,
+    "fullDecodes": 0,
+    "observationBytes": 0,
+    "indexReadBytes": 475,
+    "indexVerificationBytes": 0,
+    "indexBytes": 3719
+  }
+}

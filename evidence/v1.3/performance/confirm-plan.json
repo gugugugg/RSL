@@ -1,0 +1,19 @@
+{
+  "series": "confirm",
+  "time": "2026-12-29 20:58:02 UTC",
+  "base": "plan.json",
+  "pairs": "Retain all workload counts, admission, exclusions, clocks, ordering, algorithms and thresholds. Use the original stage8 AA series. Do not pool the earlier pair series or exploratory runs. Collect all 5 edit pairs first and check the prespecified criterion. If it is missed, retain this series and address the cause before retrying. Otherwise finish all remaining pairs.",
+  "A": "Same v1.2-stage8 package",
+  "B": "kit07 prepared by New-Distribution. RSL_DIRECT_ENGINE=1 and RSL_ENGINE_TIER1=1 in release launcher. Windows HotSpot options on coordinator and native child. Preserve 6 native CPUs, 2500m max heap, independent processes and worlds, full diagnostics and volumes. No JAVA_TOOL_OPTIONS.",
+  "options": [
+    "-XX:TieredStopAtLevel=1",
+    "-XX:+UseParallelGC",
+    "-XX:CompileThresholdScaling=0.16",
+    "-XX:CICompilerCount=3"
+  ],
+  "differences": [
+    "Transfer the measured single-trial original to compressed history, retaining byte and identity checks.",
+    "Avoid re-sorting already ordered object members while still recursively canonicalizing the target profile.",
+    "In-process launch preparation and direct process dispatch, as in pair. Adjust short-lived HotSpot compilation and garbage collector configuration. Retain all required observations, replays and charges."
+  ]
+}

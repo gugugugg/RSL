@@ -17,6 +17,7 @@ public final class ProtocolReview {
         final Verdict status;
         final String code;
         final int tick;
+        JsonObject obstruction;
         Finding(Verdict status,String code,int tick,String detail) {
             super(detail);this.status=status;this.code=code;this.tick=tick;
         }
@@ -89,7 +90,7 @@ public final class ProtocolReview {
                 try {
                     if(medium) {
                         var channel=MediumCorridor.bind(terminals,check);
-                        new MediumReview(channel,installation,trial,raw,rule).measure(observations);
+                        new MediumReview(channel,installation,trial,raw,rule,bp).measure(observations);
                     } else {
                         var trace=new Trace(trial,aliases);
                         if(initial)trace.initial(check.get("clock").getAsString(),promised,unassisted,observations);
@@ -102,6 +103,7 @@ public final class ProtocolReview {
                     var message=obj("trial",plan.id(),"code",f.code,"gt",Math.floorDiv(f.tick,2),
                             "phase",Math.floorMod(f.tick,2)==0?"pre":"post","message",f.getMessage(),
                             "status",status.name(),"obligation",check.get("id"),"source",check.get("source"));
+                    if(f.obstruction!=null)message.add("obstruction",f.obstruction);
                     String live=check.get(check.has("candidateCheckId")?"candidateCheckId":"id").getAsString();
                     var key=List.of(plan.id(),live,f.code,Integer.toString(f.tick));
                     var existing=diagnosed.putIfAbsent(key,message);

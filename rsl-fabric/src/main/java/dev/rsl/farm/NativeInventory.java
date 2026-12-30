@@ -13,8 +13,17 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 import static dev.rsl.core.Json.obj;
 
-/** Census includes in-flight items and moving holders. Complete hook returns delimit adjacent transfers. */
-final class NativeInventory {
+abstract class InventoryCapture {
+    abstract void include(TrialHistory.Scope scope,Set<BlockPos> cells);
+    abstract void begin();
+    abstract void dropped(ServerLevel level,ItemEntity entity,String batch,UUID source);
+    abstract void injection(String alias,TrialHistory.Scope target,BlockPos p,JsonObject row);
+    abstract void record();
+    abstract JsonArray snapshot();
+}
+
+/** The draft.2 census stays separate from action-level accounting. */
+final class NativeInventory extends InventoryCapture {
     private record Site(ServerLevel level,BlockPos position) {}
     private record Stack(String item,String components) {}
     private record Slot(String name,Stack stack) {}

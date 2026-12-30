@@ -1,0 +1,134 @@
+{
+  "comparison": "Single JVM per list, same observations, independent Judge instances with collection disabled and enabled. Sealed report compared separately.",
+  "archivedFields": [
+    "diagnostics",
+    "checks",
+    "metrics",
+    "status",
+    "unexecuted",
+    "uncovered",
+    "measurementOnly",
+    "complete"
+  ],
+  "identityFields": [
+    "runId",
+    "specId",
+    "planId",
+    "profileId",
+    "candidateId",
+    "fixtureId",
+    "designId",
+    "semanticRevision"
+  ],
+  "manifests": [
+    "archive-paths.txt",
+    "workshop-paths.txt",
+    "workshop-extra-paths.txt"
+  ],
+  "results": [
+    "archive.jsonl",
+    "workshop.jsonl",
+    "workshop-extra.jsonl"
+  ],
+  "stage8": {
+    "archivePaths": 157,
+    "uniqueRunIds": 156,
+    "verdicts": {
+      "PASS": 89,
+      "ERROR": 12,
+      "FAIL": 33,
+      "MEASUREMENT": 13,
+      "INCONCLUSIVE": 10
+    },
+    "observationsBytes": 100312619,
+    "reportsIdenticalWithObserver": 157,
+    "archivedFieldsEqual": 157,
+    "totalsByPath": {
+      "checks": 596,
+      "problems": 54,
+      "metrics": 54,
+      "bound": 89,
+      "actionReads": 6
+    },
+    "differences": []
+  },
+  "workshopPrimary": {
+    "archivePaths": 36,
+    "uniqueRunIds": 36,
+    "verdicts": {
+      "PASS": 25,
+      "FAIL": 10,
+      "INCONCLUSIVE": 1
+    },
+    "observationsBytes": 1119275625,
+    "reportsIdenticalWithObserver": 36,
+    "archivedFieldsEqual": 36,
+    "totalsByPath": {
+      "checks": 1504,
+      "problems": 45,
+      "metrics": 91,
+      "bound": 136,
+      "actionReads": 4
+    },
+    "differences": []
+  },
+  "workshopOther": {
+    "archivePaths": 40,
+    "uniqueRunIds": 32,
+    "verdicts": {
+      "PASS": 32,
+      "FAIL": 8
+    },
+    "observationsBytes": 2004172188,
+    "reportsIdenticalWithObserver": 40,
+    "archivedFieldsEqual": 40,
+    "totalsByPath": {
+      "checks": 3686,
+      "problems": 255,
+      "metrics": 9,
+      "bound": 264,
+      "actionReads": 2
+    },
+    "differences": []
+  },
+  "workshopAll": {
+    "archivePaths": 76,
+    "uniqueRunIds": 57,
+    "verdicts": {
+      "PASS": 57,
+      "FAIL": 18,
+      "INCONCLUSIVE": 1
+    },
+    "observationsBytes": 3123447813,
+    "reportsIdenticalWithObserver": 76,
+    "archivedFieldsEqual": 76,
+    "totalsByPath": {
+      "checks": 5190,
+      "problems": 300,
+      "metrics": 100,
+      "bound": 400,
+      "actionReads": 6
+    },
+    "differences": []
+  },
+  "workshopByDistinctRun": {
+    "archivePaths": 57,
+    "uniqueRunIds": 57,
+    "verdicts": {
+      "PASS": 38,
+      "FAIL": 18,
+      "INCONCLUSIVE": 1
+    },
+    "observationsBytes": 1924139181,
+    "reportsIdenticalWithObserver": 57,
+    "archivedFieldsEqual": 57,
+    "totalsByPath": {
+      "checks": 4092,
+      "problems": 300,
+      "metrics": 92,
+      "bound": 392,
+      "actionReads": 4
+    },
+    "differences": []
+  }
+}

@@ -17,14 +17,16 @@ public final class InputPolicy {
 
     public static long maxTicks(Scenario scenario) {
         long total = 0;
-        var teardown = scenario.conditions().getAsJsonObject("teardown");
-        for (var trial : scenario.trials()) {
-            long ticks = (long) trial.warmup() + trial.duration();
-            if (teardown != null && teardown.has(trial.id()))
-                ticks += teardown.getAsJsonObject(trial.id()).get("duration").getAsInt();
-            total = Math.addExact(total, ticks);
-        }
+        for (var trial : scenario.trials()) total = Math.addExact(total,maxTicks(scenario,trial));
         return total;
+    }
+
+    public static long maxTicks(Scenario scenario, Trial trial) {
+        var teardown = scenario.conditions().getAsJsonObject("teardown");
+        long ticks = (long) trial.warmup() + trial.duration();
+        if (teardown != null && teardown.has(trial.id()))
+            ticks += teardown.getAsJsonObject(trial.id()).get("duration").getAsInt();
+        return ticks;
     }
 
     /** State predicates use the ordinary frozen expression evaluator with live ports

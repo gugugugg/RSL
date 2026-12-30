@@ -93,9 +93,17 @@ def review(kit,output):
         names={tool['name'] for tool in tools}
         assert {'design_impl_repair','design_route_repair','design_repair','sim_branch','sim_batch','job_pause','trace_read'}<=names
         assert len(names)==len(tools)
-        if read(kit/'manifest.json').get('build')=='v1.2-stage8':
+        if read(kit/'manifest.json').get('build') in ('v1.2-stage8','v1.3'):
             assert {'installation_read','spec_freeze','space_resolve','history_restore','design_patch_preview',
                     'design_diagnose','design_repair_preview','farm_statistics','logistics_review','build_status','job_resume'}<=names
+        if read(kit/'manifest.json').get('build')=='v1.3':
+            for name,view in [('job_result','summary'),('design_diagnose','explain'),('trace_read','evidence')]:
+                props=next(t for t in tools if t['name']==name)['inputSchema']['properties']
+                assert view in props['view']['enum'] and {'pageRef','offset','limit'}<=props.keys()
+            run='preview/twin-fail.rsbp.files/report.json'
+            finding=client.design_diagnose('.',run,view='explain',limit=1)['problems'][0]
+            page=client.trace_read(run,project='.',view='evidence',evidence_ref=finding['evidenceRef'],start=10,end=10)
+            assert any(row['gt']==10 and row['values']['outB']>0 for row in page['records'])
         save(output/'tools.json',tools)
         for toml in sorted(kit.glob('examples/*/rsl.toml')):
             project=toml.parent
@@ -108,7 +116,7 @@ def review(kit,output):
             projects.append({k:row[k] for k in ['name','entry','profileId','tests']}|
                             {k:trial[k] for k in ['cells','candidateId','designId','status']})
             print(row['name'],trial['cells'],flush=True)
-    expected_projects = {'v1.2-stage1':11,'v1.2-stage2':13,'v1.2-stage8':len(list((Path(__file__).resolve().parents[1]/'examples').glob('*/rsl.toml')))}.get(read(kit/'manifest.json').get('build'),10)
+    expected_projects = {'v1.2-stage1':11,'v1.2-stage2':13,'v1.2-stage8':14,'v1.3':len(list((Path(__file__).resolve().parents[1]/'examples').glob('*/rsl.toml')))}.get(read(kit/'manifest.json').get('build'),10)
     assert len(projects) == expected_projects
     assert inspect_kit(kit)==before
     save(output/'verification.json',dict(status='PASS',kit=before,projects=projects,samples=records,

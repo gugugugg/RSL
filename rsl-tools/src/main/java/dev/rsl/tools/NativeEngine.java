@@ -2,131 +2,150 @@ package dev.rsl.tools;
 
 import com.google.gson.*;
 import dev.rsl.core.Json;
-import dev.rsl.core.TrialArchive;
+import dev.rsl.core.Scenario;
+import dev.rsl.history.WorldCopy;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.nio.file.attribute.*;
 import java.util.*;
 import java.util.zip.ZipFile;
-import static dev.rsl.core.Json.obj;
 
-/** Run a local, exported engine on Unix without PowerShell or a network connection. */
+/** Only immutable launch inputs are reused. Each dispatch has a fresh JVM, working directory and world. */
 public final class NativeEngine {
-    private final Path home, input, runs, engine;
-    private final String id;
-    private final String javaCommand=Path.of(System.getProperty("java.home"),"bin","java").toString();
-    private final JsonObject files;
-    private final String server, mods, libraries;
-    private List<String> files(String category) throws IOException {
+    private final Path home;
+    private final String javaCommand=Path.of(System.getProperty("java.home"),"bin",
+            File.separatorChar=='\\'?"java.exe":"java").toString();
+    private final String server, mods, libraries, mainClass;
+    private final Map<Path,Stamp> dependencies=new LinkedHashMap<>();
+
+    private record Stamp(Object key,long size,FileTime modified) {
+        static Stamp of(Path file) throws IOException {
+            var attrs=Files.readAttributes(file,BasicFileAttributes.class);
+            return new Stamp(attrs.fileKey(),attrs.size(),attrs.lastModifiedTime());
+        }
+    }
+    private Path dependency(Path file) throws IOException {
+        dependencies.put(file,Stamp.of(file));
+        return file;
+    }
+    boolean current() throws IOException {
+        for (var file:dependencies.entrySet())
+            if (!file.getValue().equals(Stamp.of(file.getKey()))) return false;
+        return true;
+    }
+    private List<String> files(Path engine,JsonObject catalog,String category) throws IOException {
         var paths=new ArrayList<String>();
-        for (var entry:files.getAsJsonArray(category)) {
+        for (var entry:catalog.getAsJsonArray(category)) {
             var data=entry.getAsJsonObject();
             Path archive=engine.resolve(data.get("file").getAsString());
             if (!Files.isRegularFile(archive) || Files.size(archive)!=data.get("bytes").getAsLong())
                 throw new IOException("Missing or incompatible engine dependency: "+archive);
-            paths.add(archive.toString());
+            paths.add(dependency(archive).toString());
         }
         return paths;
     }
-    private NativeEngine(String[] args) throws IOException {
-        home=Path.of(args[0]).toAbsolutePath();
-        runs=Path.of(args[1]).toAbsolutePath();
-        input=Path.of(args[2]).toAbsolutePath();
-        id=args[3];
+    NativeEngine(Path release) throws IOException,InterruptedException {
+        home=release.toAbsolutePath();
+        dependency(Path.of(javaCommand));
+        dependency(home.resolve("mods"));
         String location=System.getenv("RSL_ENGINE_HOME");
-        if (location==null || location.isBlank()) throw new IOException("Set RSL_ENGINE_HOME to the exported engine directory.");
-        engine=Path.of(location).toAbsolutePath();
-        files=Json.read(home.resolve("scripts/engine/engine-26.4.1.json"));
-        var installed=Json.read(engine.resolve("engine.json"));
+        if (location==null || location.isBlank()) {
+            // The Gradle cache has its own discovery rules. Resolve once using the release's resolver.
+            if (File.separatorChar=='/') throw new IOException("Set RSL_ENGINE_HOME to the exported engine directory.");
+            Path script=dependency(home.resolve("scripts/Prepare-Engine.ps1"));
+            var resolver=new ProcessBuilder("pwsh","-NoProfile","-File",script.toString(),"-JavaHome",
+                    System.getProperty("java.home"),"-AsJson").redirectErrorStream(true).start();
+            String json;
+            try (var in=resolver.getInputStream()) { json=new String(in.readAllBytes(),StandardCharsets.UTF_8); }
+            if (resolver.waitFor()!=0) throw new IOException("ENGINE_NOT_STARTED "+json);
+            var settings=JsonParser.parseString(json).getAsJsonObject();
+            mainClass=settings.get("MainClass").getAsString();
+            server=settings.get("Server").getAsString();
+            libraries=settings.get("Classpath").getAsString();
+            for (var file:libraries.split(File.pathSeparator)) dependency(Path.of(file));
+            var modsList=new ArrayList<String>();
+            for (var file:settings.getAsJsonArray("Mods")) modsList.add(dependency(Path.of(file.getAsString())).toString());
+            mods=String.join(File.pathSeparator,modsList);
+            return;
+        }
+        Path engine=Path.of(location).toAbsolutePath();
+        if (File.separatorChar=='\\' && engine.toString().startsWith("\\\\")) throw new IOException("请使用本机目录 "+engine);
+        var catalog=Json.read(dependency(home.resolve("scripts/engine/engine-26.4.1.json")));
+        var installed=Json.read(dependency(engine.resolve("engine.json")));
         for (String key:List.of("minecraft","mainClass"))
-            if (!files.get(key).equals(installed.get(key))) throw new IOException("Engine mismatch: "+key);
+            if (!catalog.get(key).equals(installed.get(key))) throw new IOException("Engine mismatch: "+key);
+        mainClass=catalog.get("mainClass").getAsString();
         var cp=new ArrayList<String>();
-        for (String category:List.of("loader","server","fabricLibraries","gameLibraries")) cp.addAll(files(category));
-        server=files("server").getFirst();
+        for (String category:List.of("loader","server","fabricLibraries","gameLibraries"))
+            cp.addAll(files(engine,catalog,category));
+        server=engine.resolve(catalog.getAsJsonArray("server").get(0).getAsJsonObject().get("file").getAsString()).toString();
         libraries=String.join(File.pathSeparator,cp);
         var modsList=new ArrayList<String>();
         try(var jars=Files.newDirectoryStream(home.resolve("mods"),"*.jar")) {
-            for (var file:jars) try(var zip=new ZipFile(file.toFile())) {
+            for (var file:jars) try(var zip=new ZipFile(dependency(file).toFile())) {
                 var info=zip.getEntry("fabric.mod.json");
                 if (info==null) continue;
-                try(var in=new InputStreamReader(zip.getInputStream(info),java.nio.charset.StandardCharsets.UTF_8)) {
+                try(var in=new InputStreamReader(zip.getInputStream(info),StandardCharsets.UTF_8)) {
                     if ("rsl_probe".equals(JsonParser.parseReader(in).getAsJsonObject().get("id").getAsString()))
                         modsList.add(file.toString());
                 }
             }
         }
         if (modsList.size()!=1) throw new IOException("Expected one rsl_probe mod in "+home.resolve("mods"));
-        modsList.addAll(files("mods"));
+        modsList.addAll(files(engine,catalog,"mods"));
         String extra=System.getenv("RSL_ENGINE_MODS");
         if (extra!=null && !extra.isBlank()) {
-            for (String path:extra.split(java.util.regex.Pattern.quote(File.pathSeparator))) {
+            for (String path:extra.split(File.pathSeparator)) {
                 if (path.isBlank()) continue;
                 var jar=Path.of(path);
                 if (!jar.isAbsolute() || !Files.isRegularFile(jar)) throw new IOException("Missing local Fabric mod: "+path);
-                modsList.add(jar.toString());
+                modsList.add(dependency(jar).toString());
             }
         }
         mods=String.join(File.pathSeparator,modsList);
     }
-    public static void main(String[] args) throws Exception {
-        new NativeEngine(args).execute();
+
+    // Leave the VM policy to callers who supply their own Java options.
+    static boolean tier1() {
+        String option=System.getenv("RSL_ENGINE_TIER1");
+        if (File.separatorChar=='/') return "1".equals(option);
+        if ("0".equals(option)) return false;
+        String vm=System.getProperty("java.vm.name");
+        return (vm.contains("OpenJDK") || vm.contains("HotSpot")) &&
+                System.getenv("JAVA_TOOL_OPTIONS")==null && System.getenv("JDK_JAVA_OPTIONS")==null &&
+                System.getenv("_JAVA_OPTIONS")==null;
     }
-    private void execute() throws Exception {
-        var scenario=Json.read(input.resolve("scenario.json"));
-        JsonObject world=scenario.has("conditions")?scenario.getAsJsonObject("conditions").getAsJsonObject("world"):null;
-        boolean prepare=world!=null && (world.has("overlays") ||
-                world.has("kind") && Set.of("copy","backup","seed").contains(world.get("kind").getAsString()));
-        int count=scenario.getAsJsonArray("trials").size();
-        if (count<2) { run(runs,-1,prepare);return; }
-        Path root=runs.resolve(id);
-        var receipts=new ArrayList<String>();
-        receipts.add(root.toString());
-        var tests=new StringBuilder("<testsuite>\n");
-        var usage=new JsonArray();
-        long advanced=0;
-        for(int i=0;i<count;i++) {
-            var dest=root.resolve("trials/"+i);
-            var child=dest.resolve(id);
-            try { run(dest,i,prepare); }
-            finally {
-                for(var name:List.of("native-started.json","profile-check.json","active-profile.json","world.json","site.json"))
-                    if(Files.exists(child.resolve(name)) && !Files.exists(root.resolve(name))) Files.copy(child.resolve(name),root.resolve(name));
-                if (Files.isRegularFile(child.resolve("tick-usage.json"))) {
-                    var bill=Json.read(child.resolve("tick-usage.json"));
-                    advanced=Math.addExact(advanced,bill.get("advancedGt").getAsLong());
-                    usage.addAll(bill.getAsJsonArray("tickUsage"));
-                    Json.write(root.resolve("tick-usage.json"),obj("advancedGt",advanced,"maxGt",bill.get("maxGt"),"tickUsage",usage));
-                }
-            }
-            receipts.add(child.toString());
-            tests.append(Files.readString(child.resolve("gametest.xml")).replaceFirst("^\\s*<\\?xml.*?\\?>","")).append('\n');
-        }
-        Files.writeString(root.resolve("gametest.xml"),tests.append("</testsuite>\n"));
-        TrialArchive.main(receipts.toArray(String[]::new));
-    }
-    private void run(Path target,int index,boolean world) throws Exception {
+
+    ProcessBuilder command(Path target,Path input,String id,Scenario spec) throws IOException {
         Path out=Files.createDirectories(target.resolve(id));
         if (Files.exists(out.resolve("execution.json"))) throw new FileAlreadyExistsException(out.toString());
         var cwd=Files.createTempDirectory(Files.createDirectories(target.resolve(".engine")),"process-");
         var tmp=Files.createDirectories(cwd.resolve("tmp"));
         Files.writeString(cwd.resolve("server.properties"),"server-ip=127.0.0.1\nserver-port=0\nlevel-name=world\n");
         var args=new ArrayList<>(List.of(javaCommand,"-Dfile.encoding=UTF-8","-Djava.io.tmpdir="+tmp));
-        if (world) {
-            var prepare=new ArrayList<>(args);
-            prepare.addAll(List.of("-cp",home.resolve("tools/lib").toString()+File.separator+"*","dev.rsl.history.WorldCopy",
-                    input.resolve("scenario.json").toString(),cwd.resolve("world").toString(),out.resolve("world.json").toString()));
-            if(new ProcessBuilder(prepare).directory(cwd.toFile()).inheritIO().start().waitFor()!=0)
-                throw new IOException("Cannot prepare world in "+cwd);
+        var world=spec.conditions().getAsJsonObject("world");
+        if (world!=null && (world.has("overlays") || world.has("kind") &&
+                Set.of("copy","backup","seed").contains(world.get("kind").getAsString()))) {
+            Json.write(out.resolve("world.json"),WorldCopy.prepare(input.resolve("scenario.json"),cwd.resolve("world"),spec));
             args.add("-Drsl.world="+out.resolve("world.json"));
+        }
+        if (File.separatorChar=='\\') args.add("-XX:ActiveProcessorCount=6");
+        if (tier1()) {
+            args.add("-XX:TieredStopAtLevel=1");
+            if (File.separatorChar=='\\') args.addAll(List.of("-XX:+UseParallelGC",
+                    "-XX:CompileThresholdScaling=0.16","-XX:CICompilerCount=3"));
         }
         args.addAll(List.of("-Xmx2500m","-Drsl.mode=execute","-Drsl.runId="+id,"-Drsl.input="+input,"-Drsl.root="+target,
                 "-Drsl.rounds=3","-Drsl.window=600","-Dfabric.defaultModDistributionNamespace=official",
                 "-Dfabric.defaultMixinRemapType=static","-Dfabric.gameJarPath="+server,"-Dfabric.addMods="+mods,
                 "-Dfabric-api.gametest","-Dfabric-api.gametest.report-file="+out.resolve("gametest.xml"),
-                "-cp",libraries,files.get("mainClass").getAsString(),"nogui"));
-        var start=new ProcessBuilder(args).directory(cwd.toFile()).inheritIO();
-        if(index<0) start.environment().remove("RSL_TRIAL_INDEX");
-        else start.environment().put("RSL_TRIAL_INDEX",String.valueOf(index));
-        if (start.start().waitFor()!=0 || Files.notExists(out.resolve("execution.json")) || Files.notExists(out.resolve("gametest.xml")))
-            throw new IOException("Native server failed in "+cwd);
+                "-cp",libraries,mainClass,"nogui"));
+        return new ProcessBuilder(args).directory(cwd.toFile());
+    }
+
+    /** Legacy standalone Unix entry point, for prepared inputs outside the job manager. */
+    public static void main(String[] args) throws Exception {
+        TrialRunner.standalone(Path.of(args[0]),Path.of(args[1]),Path.of(args[2]),args[3]);
     }
 }

@@ -8,6 +8,7 @@ import dev.rsl.core.Blueprint.Source;
 import dev.rsl.core.Json;
 import dev.rsl.core.Numbers;
 import dev.rsl.core.Pos;
+import dev.rsl.core.Semantics;
 import dev.rsl.lang.*;
 import dev.rsl.lang.Ast.*;
 import dev.rsl.logic.ClockContracts;
@@ -22,6 +23,7 @@ import dev.rsl.route.*;
 import dev.rsl.space.*;
 import java.math.BigInteger;
 import java.util.*;
+import java.util.function.Supplier;
 import static dev.rsl.compiler.Sources.*;
 import static dev.rsl.lang.Eval.pos;
 import static dev.rsl.lang.Values.*;
@@ -227,6 +229,7 @@ final class Expansion {
         final List<Command> goals = new ArrayList<>();
         record Latency(String source,String destination,int limitGt,String part) {}
         final List<Latency> latencies = new ArrayList<>();
+        final List<Runnable> offsetBindings = new ArrayList<>();
         record Exposure(Expose declaration,String source,String aggregate,Integer lane,boolean readonly) {}
         final Map<String,Exposure> expose = new LinkedHashMap<>();
         final Map<String,Region> occupied = new LinkedHashMap<>();
@@ -556,6 +559,8 @@ final class Expansion {
                     unresolved|=layout;
                     expose.forEach((alias,e)->publish(alias,e,internal.get(e.source)));
                 }
+                offsetBindings.forEach(Runnable::run);
+                offsetBindings.clear();
                 assembly.complete(this);
                 if(!unresolved)verifySharing();
                 if(!exportedInstances.isEmpty()) {
@@ -1217,15 +1222,28 @@ final class Expansion {
 
         String ref(Expr e) { return ref(e,vars,false); }
 
-        String ref(Expr e,Map<String,Object> scope,boolean writing) {
-            if(stored(e,scope) instanceof Handle h) {
-                if(writing && h.readonly)throw error(e,"READONLY",h.toString());
-                var location=locations.get(h.instance);
-                if(location==null)throw error(e,"UNPLACED",h+" 尚未放置");
-                String name=relative(location.path,e);
-                if(resolvePiece(name,e,writing,false)==null)throw error(e,"UNKNOWN_OR_PRIVATE",name);
-                return name;
+        private String placed(Handle h,Expr e,boolean writing) {
+            if(writing && h.readonly)throw error(e,"READONLY",h.toString());
+            var location=locations.get(h.instance);
+            if(location==null)throw error(e,"UNPLACED",h+" 尚未放置");
+            String name=relative(location.path,e);
+            if(resolvePiece(name,e,writing,false)==null)throw error(e,"UNKNOWN_OR_PRIVATE",name);
+            return name;
+        }
+
+        // Resolve an indexed handle in its declaring iteration. Its placement name may come later.
+        Supplier<String> portPath(Expr e) {
+            if(stored(e,vars) instanceof Handle h)return ()->placed(h,e,false);
+            if(e instanceof Member m) {
+                var parent=portPath(m.target());
+                return ()->parent.get()+"."+m.name();
             }
+            String name=ref(e);
+            return ()->name;
+        }
+
+        String ref(Expr e,Map<String,Object> scope,boolean writing) {
+            if(stored(e,scope) instanceof Handle h)return placed(h,e,writing);
             return switch(e) {
                 case Name n -> n.name();
                 case Member m -> ref(m.target(),scope,writing)+"."+m.name();
@@ -3142,7 +3160,14 @@ final class Expansion {
                 check.add("lanes",Json.GSON.toJsonTree(List.of(check.get("destinationPath").getAsString())));
             }
             // A helper body can change the bound without moving the call site or changing any variable.
-            check.addProperty("id",id("requirement",check.toString()));
+            if(predicate.offsetBinding()!=null) {
+                var bind=predicate.offsetBinding();
+                offsetBindings.add(()->{
+                    bind.run();
+                    check.add("part",check.getAsJsonArray("measurements").get(0).getAsJsonObject().get("part"));
+                    check.addProperty("id",id("requirement",check.toString()));
+                });
+            } else check.addProperty("id",id("requirement",check.toString()));
             if(predicate.deferred())records("pendingChecks").add(check);
             else check.addProperty("value",true);
         }
@@ -3460,6 +3485,7 @@ final class Expansion {
                 if(opt.turns!=null)solver.rotations(name,opt.turns);
             }
             var claims=new SharedLayout(this,profile,id,fragments,fixed,bases);
+            if(Semantics.isV3())claims.offsets(records("obligations"));
             solver.cellClaims(claims);
             solver.fixedCells(fixed.stream().filter(c->!claims.omitted("",c.pos())).toList());
             solver.fixedContents(Assembly.attachments(entities,path,id,false),Assembly.attachments(blockEntities,path,id,false));
@@ -3572,8 +3598,13 @@ final class Expansion {
                 var first=cells.get(new Address(id,source.outside()));
                 if(piston==null || first==null || !first.material())throw error(decl,"MOTION_CONFLICT","Missing payload at "+source.outside().key());
                 var point=Region.box(source.outside(),source.outside());
+                var load=point;
+                if(Semantics.isV3()) {
+                    var receiver=Json.GSON.fromJson(layoutInfo.getAsJsonObject("ports").get(evidence.getKey()),Blueprint.Port.class);
+                    load=Region.box(source.outside(),receiver.pos());
+                }
                 assembly.motionSharing.add(new Assembly.Consent("pistonPayload",id,piston.owner(),first.owner(),
-                        point,point,Transform.IDENTITY,Transform.IDENTITY,decl.span(),driver));
+                        point,load,Transform.IDENTITY,Transform.IDENTITY,decl.span(),driver));
             }
             assembly.poses.putAll(retained);
             for(var port:bp.ports()) {

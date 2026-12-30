@@ -9,28 +9,43 @@ param(
     [string]$JavaHome,
     [int]$Window=600,
     [switch]$Client,
-    [switch]$Offline
+    [switch]$Offline,
+    [Parameter(DontShow)][System.Collections.IDictionary]$TrialPlan
 )
 $ErrorActionPreference='Stop'
+$clock=[Diagnostics.Stopwatch]::StartNew()
 if ($Client) { throw '离线引擎用于 GameTest 服务端。图形客户端请使用源码工程的 Run-World.ps1 -Client。' }
 $root=Split-Path -Parent $PSScriptRoot
-$engine=& "$PSScriptRoot/Prepare-Engine.ps1" -JavaHome $JavaHome -PassThru
 $dest=[IO.Path]::GetFullPath($Results,(Get-Location).Path)
 $inputRef=if (Test-Path -LiteralPath $InputPath) { (Resolve-Path -LiteralPath $InputPath).Path } else { $InputPath }
-. "$PSScriptRoot/World-Trials.ps1"
-if (Invoke-RslTrialWorlds -Root $root -Launcher $PSCommandPath -Dest $dest -InputRef $inputRef -Id $Id -Mode $Mode -JavaHome $JavaHome -World $World -Offline:$Offline -Client:$Client -Window $Window) { return }
-if ($World) { $World=(Resolve-Path -LiteralPath $World).Path }
-elseif ($Mode -in 'execute','batch') {
-    $scenario=Join-Path $inputRef 'scenario.json'
-    if (Test-Path -LiteralPath $scenario) {
-        $origin=(Get-Content -LiteralPath $scenario -Raw | ConvertFrom-Json -AsHashtable).conditions.world
-        if ($origin.kind -in 'copy','backup','seed' -or $origin.overlays) { $World=$scenario }
-    }
-}
 if ([IO.Path]::GetFileName($Id) -ne $Id -or $Id -in '.','..') { throw '运行号不能是路径' }
 $out=Join-Path $dest $Id
 if (Test-Path -LiteralPath "$out/execution.json") { throw "已有此运行号 $out" }
 [IO.Directory]::CreateDirectory($out) | Out-Null
+if ($env:RSL_DIRECT_ENGINE -eq '1' -and $null -eq $env:RSL_TRIAL_INDEX -and $Mode -eq 'execute' -and !$World -and $Window -eq 600) {
+    . "$PSScriptRoot/engine/Engine-Files.ps1"
+    $java=Get-RslEngineJava $JavaHome
+    & $java '-Dfile.encoding=UTF-8' -cp "$root/tools/lib/*" dev.rsl.tools.NativeEngine $root $dest $inputRef $Id
+    if ($LASTEXITCODE) { throw "运行失败，详见 $out/server.log" }
+    Write-Host $out
+    return
+}
+. "$PSScriptRoot/World-Trials.ps1"
+if (!$TrialPlan) { $TrialPlan=Read-RslWorldPlan -InputRef $inputRef -Mode $Mode }
+if (Invoke-RslTrialWorlds -Root $root -Launcher $PSCommandPath -Dest $dest -InputRef $inputRef -Id $Id -Mode $Mode -JavaHome $JavaHome -World $World -Offline:$Offline -Client:$Client -Window $Window -Plan $TrialPlan) { return }
+$timing=[ordered]@{origin='Start-Engine.ps1';dispatched=$false}
+try {
+    $engine=& "$PSScriptRoot/Prepare-Engine.ps1" -JavaHome $JavaHome -PassThru
+    $timing.dependenciesReadyMs=$clock.Elapsed.TotalMilliseconds
+} catch {
+    $timing | ConvertTo-Json | Set-Content -LiteralPath "$out/launcher-timing.json" -Encoding utf8NoBOM
+    throw
+}
+if ($World) { $World=(Resolve-Path -LiteralPath $World).Path }
+elseif ($Mode -in 'execute','batch') {
+    $origin=$TrialPlan.conditions.world
+    if ($origin.kind -in 'copy','backup','seed' -or $origin.overlays) { $World=Join-Path $inputRef 'scenario.json' }
+}
 $dir=Join-Path $dest ".engine/$([guid]::NewGuid().ToString('N'))"
 $tmp=[IO.Directory]::CreateDirectory("$dir/tmp").FullName
 Set-Content -LiteralPath "$dir/server.properties" -Encoding ascii -Value @(
@@ -53,7 +68,10 @@ try {
         if ($LASTEXITCODE) { throw "准备世界副本失败 $World" }
         $opts+="-Drsl.world=$out/world.json"
     }
+    $timing.worldPreparedMs=$clock.Elapsed.TotalMilliseconds
+    $timing.dispatched=$true
     & $engine.Java @opts -cp $engine.Classpath $engine.MainClass nogui *> "$dir/launch.log"
+    $timing.processExitedMs=$clock.Elapsed.TotalMilliseconds
     if ($LASTEXITCODE -or !(Test-Path -LiteralPath "$out/execution.json")) {
         Get-Content -LiteralPath "$dir/launch.log" -Tail 35 | Out-Host
         throw "运行失败，详见 $dir/launch.log"
@@ -63,4 +81,5 @@ try {
 } finally {
     if ([Console]::IsOutputRedirected) { [Console]::OutputEncoding=$encoding }
     Pop-Location
+    $timing | ConvertTo-Json | Set-Content -LiteralPath "$out/launcher-timing.json" -Encoding utf8NoBOM
 }

@@ -16,6 +16,65 @@ import static dev.rsl.tools.Arguments.*;
 public final class ExchangeTools {
     private ExchangeTools() {}
 
+    /** Preview never registers an old candidate, spec or run in the destination project. */
+    static JsonObject lock(String operation,JsonObject a) throws IOException {
+        Path input=a.has("project")?path(a,"project"):Path.of("");
+        String requested=str(a,"semanticRevision",null);
+        if (operation.equals("lock_update") && !a.has("out"))
+            return JsonParser.parseString(Project.updateLock(input,requested).lock()).getAsJsonObject();
+        var preview=Project.previewUpdate(input,requested);
+        var root=Acceptance.root(obj("project",input.toAbsolutePath().normalize().toString()),null);
+        var bindings=priorBindings(root);
+        preview.add("previousBindings",bindings);
+        if (operation.equals("lock_preview")) return preview;
+        var next=Project.migrate(input,requested,path(a,"out"));
+        var migration=obj("before",preview.get("previousSemanticRevision"),"after",next.semanticRevision(),
+                "previousBindings",bindings,"revision",Compile.revision(next,next.sources()),"entry",next.entry(),
+                "requiresNewSpec",preview.get("revisionChanged"));
+        Json.write(next.root().resolve("migration.json"),migration);
+        var output=JsonParser.parseString(next.lock()).getAsJsonObject();
+        output.addProperty("project",next.root().toString());
+        output.add("migration",migration);
+        return output;
+    }
+
+    private static JsonObject priorBindings(Path root) throws IOException {
+        var result=new JsonObject();
+        for (String kind:List.of("candidates","specs","runs")) {
+            var rows=new JsonArray();
+            result.add(kind,rows);
+            var folder=Acceptance.indexDirectory(root,kind);
+            if (!Files.isDirectory(folder)) continue;
+            try (var entries=Files.list(folder)) {
+                for (var file:entries.filter(f->Files.isRegularFile(f,LinkOption.NOFOLLOW_LINKS) &&
+                        f.getFileName().toString().endsWith(".json")).sorted().toList()) {
+                    try {
+                        var index=Json.read(file);
+                        var row=new JsonObject();
+                        for (String key:List.of("candidateId","designId","profileId","specId","revision","semanticRevision","runId"))
+                            if (index.has(key)) row.add(key,index.get(key));
+                        if (kind.equals("specs") && index.has("members")) {
+                            var members=new JsonArray();
+                            for (var entry:index.getAsJsonArray("members")) {
+                                var member=entry.getAsJsonObject();
+                                var scenario=member.getAsJsonObject("scenario");
+                                var deps=scenario.getAsJsonObject("dependencies");
+                                members.add(obj("role",member.get("role"),"test",scenario.get("name"),"entry",scenario.get("target"),
+                                        "specId",scenario.get("specId"),"profileId",deps.get("profileId"),
+                                        "semanticRevision",deps.get("semanticRevision")));
+                            }
+                            row.add("members",members);
+                        }
+                        rows.add(row);
+                    } catch (IOException | JsonParseException | IllegalStateException | ClassCastException | NullPointerException failure) {
+                        rows.add(obj("reference",file.getFileName().toString(),"status","UNREADABLE"));
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
     public static JsonObject call(String operation,JsonObject args) throws IOException {
         var a=args.deepCopy();
         if (a.has("blueprint")) a.addProperty("blueprint",Acceptance.candidate(a,require(a,"blueprint")).toString());
@@ -26,7 +85,14 @@ public final class ExchangeTools {
                 yield obj("status","PROMOTED","path",target.toString(),"promotion",Json.read(target.resolve("promotion.json")));
             }
             case "project_export" -> pack(a);
-            case "project_import" -> Acceptance.imported(ProjectArchive.extract(path(a,"archive"),path(a,"out")),path(a,"out"));
+            case "project_import" -> {
+                var destination=path(a,"out");
+                var report=ProjectArchive.extract(path(a,"archive"),destination);
+                String revision=Semantics.revision(report);
+                try (var scope=Semantics.use(Semantics.supported(revision)?revision:null)) {
+                    yield Acceptance.imported(report,destination);
+                }
+            }
             case "structure_export" -> {
                 var bp=BlueprintIO.read(path(a,"blueprint"));
                 var out=path(a,"out");
@@ -122,12 +188,37 @@ public final class ExchangeTools {
 
     private static JsonObject include(Project project,Path file,Acceptance.Group group,String reference,
                                       Map<String,Path> runs,Set<String> exportChain) throws IOException {
+        return include(project,file,group,reference,runs,exportChain,null);
+    }
+
+    // A failed snapshot attempt and its fallback share the same parent, not each other's verdict.
+    static void checkAttempt(JsonObject fallback,JsonObject failed) throws IOException {
+        var link=fallback.getAsJsonObject("snapshotAttempt");
+        var branch=failed.getAsJsonObject("branch");
+        var resume=fallback.getAsJsonObject("branch");
+        String id=require(link,"runId");
+        if (branch==null || resume==null || !id.equals(str(failed,"runId","")) || !branch.equals(link.get("branch"))
+                || !"L3".equals(str(branch,"attemptedLevel","")) || !"DIVERGED".equals(str(branch,"comparison",""))
+                || failed.has("snapshotAttempt") || failed.has("groupRunId"))
+            throw new IOException("RESTORE_ATTEMPT_MISMATCH "+id);
+        for (String key:List.of("candidateId","designId","specId","planId","profileId","member","role","rootJobId","attempt"))
+            if (!Objects.equals(failed.get(key),fallback.get(key))) throw new IOException("RESTORE_ATTEMPT_MISMATCH "+id+" "+key);
+        for (String key:List.of("parentRunId","trial","at","phase","baseSpecRevision","baseMember","baseRole"))
+            if (!Objects.equals(branch.get(key),resume.get(key))) throw new IOException("RESTORE_ATTEMPT_MISMATCH "+id+" "+key);
+    }
+
+    private static JsonObject include(Project project,Path file,Acceptance.Group group,String reference,
+                                      Map<String,Path> runs,Set<String> exportChain,JsonObject fallback) throws IOException {
         var dir=runDir(obj("project",project.root().toString(),"report",reference));
         var archive=Json.read(dir.resolve("report.json"));
         var id=require(archive,"runId");
         if (reference.matches("[a-zA-Z0-9_-]+") && !Files.exists(Path.of(reference)) && !id.equals(reference))
             throw new IOException("RUN_ID_MISMATCH "+reference);
         if (!group.specId().equals(str(archive,"specId",""))) throw new IOException("SPEC_ID_MISMATCH "+id);
+        if (archive.has("members") && archive.has("bindings")) {
+            var ids=new HashSet<JsonElement>(archive.getAsJsonObject("bindings").asMap().values());
+            if (ids.size()>1) throw new IOException("MULTIPLE_CANDIDATES 当前导出只支持所有角色使用同一选定候选的验收组");
+        }
         if (archive.has("candidateId") && !BlueprintIO.readManifest(file).candidateId().equals(str(archive,"candidateId","")))
             throw new IOException("CANDIDATE_ID_MISMATCH "+id+" candidateId "+archive.get("candidateId"));
         if (Files.exists(dir.resolve("fixture-swap.json"))) throw new IOException("DIAGNOSTIC_ONLY "+id);
@@ -138,15 +229,27 @@ public final class ExchangeTools {
             if (exportChain==null || !branch.has("exploratory") || branch.get("exploratory").getAsBoolean()
                     || branch.has("inputs") || !group.specId().equals(str(branch,"baseSpecId","")))
                 throw new IOException("DIAGNOSTIC_ONLY "+id);
-            String parent=require(branch,"parentRunId");
-            if (!parent.matches("[a-zA-Z0-9_-]+")) throw new IOException("INVALID_RUN_ID "+parent);
-            var source=dir.resolveSibling(parent);
-            var prior=Json.read(source.resolve("report.json"));
-            for (String key:List.of("candidateId","specId","profileId","role","member"))
-                if (!Objects.equals(prior.get(key),archive.get(key))) throw new IOException("RESTORE_PARENT_MISMATCH "+id+" "+key);
-            if (!parent.equals(str(prior,"runId",""))) throw new IOException("RESTORE_PARENT_MISMATCH "+id);
-            include(project,file,group,source.toString(),runs,exportChain);
-        } else if (Files.isRegularFile(dir.resolve("branch.json"))) throw new IOException("MISSING_BRANCH_RECORD "+id);
+            if (fallback!=null) checkAttempt(fallback,archive);
+            else {
+                if (!"MATCH".equals(str(branch,"comparison","")) || !yes(branch,"inheritVerdict",true))
+                    throw new IOException("DIAGNOSTIC_ONLY "+id);
+                String parent=require(branch,"parentRunId");
+                if (!parent.matches("[a-zA-Z0-9_-]+")) throw new IOException("INVALID_RUN_ID "+parent);
+                var source=dir.resolveSibling(parent);
+                var prior=Json.read(source.resolve("report.json"));
+                for (String key:List.of("candidateId","specId","profileId","role","member"))
+                    if (!Objects.equals(prior.get(key),archive.get(key))) throw new IOException("RESTORE_PARENT_MISMATCH "+id+" "+key);
+                if (!parent.equals(str(prior,"runId",""))) throw new IOException("RESTORE_PARENT_MISMATCH "+id);
+                include(project,file,group,source.toString(),runs,exportChain);
+                if (archive.has("snapshotAttempt")) {
+                    String failed=require(archive.getAsJsonObject("snapshotAttempt"),"runId");
+                    if (!failed.matches("[a-zA-Z0-9_-]+")) throw new IOException("INVALID_RUN_ID "+failed);
+                    var attempt=dir.resolveSibling(failed);
+                    if (!Files.isRegularFile(attempt.resolve("report.json"))) throw new IOException("MISSING_RESTORE_ATTEMPT "+failed);
+                    include(project,file,group,attempt.toString(),runs,exportChain,archive);
+                }
+            }
+        } else if (fallback!=null || Files.isRegularFile(dir.resolve("branch.json"))) throw new IOException("MISSING_BRANCH_RECORD "+id);
         if (!archive.has("members") && archive.has("groupRunId")) {
             String parent=require(archive,"groupRunId");
             if (parent.equals(id) || !parent.matches("[a-zA-Z0-9_-]+")) throw new IOException("GROUP_ID_MISMATCH "+id);
@@ -179,6 +282,7 @@ public final class ExchangeTools {
         var p=project(a);
         var file=path(a,"blueprint");
         var bp=BlueprintIO.read(file);
+        Semantics.requireCurrent(bp,null);
         if (bp.metadata().has("environmentOnly")) throw new IllegalArgumentException("环境测试夹具不能存为元件");
         var sources=new TreeMap<>(p.sources());
         sources.putAll(Design.edits(file));
@@ -210,7 +314,7 @@ public final class ExchangeTools {
                 "shape",width+"x"+height+"x"+depth,"category","candidate","orientations",List.of("identity"),
                 "interfaceVersion",p.language(),"minecraft",p.minecraft(),"loader",p.loader(),
                 "geometry",bp.parts(),"dependencies",JsonParser.parseString(p.lock()));
-        for (String key:List.of("parameters","revision","parentCandidateId","anchors","requires","obligations"))
+        for (String key:List.of("parameters","semanticRevision","revision","parentCandidateId","anchors","requires","obligations"))
             if (bp.metadata().has(key)) card.add(key,bp.metadata().get(key));
         var refs=new LinkedHashSet<>(strings(a,"reports"));
         if (a.has("report")) refs.add(require(a,"report"));

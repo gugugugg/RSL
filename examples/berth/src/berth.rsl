@@ -1,0 +1,51 @@
+module demo.berth
+
+redstone Relay(ticks: Duration) {
+    self[0..=2, 0, 0] = mc.stone
+    self[0, 1, 0] = mc.redstone_wire
+    self[1, 1, 0] = repeater(output = +X, delay = ticks)
+    self[2, 1, 0] = mc.redstone_wire
+}
+
+component Station(ticks: Duration) {
+    place Relay(ticks) as line at (0, 0, 0)
+    input receive: Signal<Bool> at line[0, 1, 0] face -X
+    output transmit: Signal<Bool> at line[2, 1, 0] face +X
+}
+
+machine Berth(clearance: PositiveInt = 4) {
+    place Station(1rt) as bank at (0, 0, 0) fixed
+    place Station(2rt) as boat at (8, 0, 0) flexible within box((5, 0, 0), (11, 1, 2)) allow rotations [(+Y, +Z)]
+    require portOffset(bank.transmit, boat.receive, +Y) == 0
+    require portOffset(bank.transmit, boat.receive, +Z) == 0
+    require portOffset(bank.transmit, boat.receive, +X) >= clearance
+    connect bank.transmit -> boat.receive auto
+    expose bank.receive as departure
+    expose boat.transmit as arrival
+    prefer minimize materials()
+}
+
+environment River {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(0, 80, 0)
+}
+
+testbench Crossing for Berth() in River() {
+    setup {
+        drive dut.departure = false
+        wait 10gt
+        expect !dut.departure.value && !dut.arrival.value
+    }
+    timeline {
+        drive dut.departure = true
+        wait 10gt
+        expect heldHigh(dut.departure, 0gt..=10gt)
+        expect firstRise(dut.arrival, phase = pre) == 6gt
+        expect dut.arrival.value
+        wait 1gt
+        drive dut.departure = false
+        wait 10gt
+        expect !dut.departure.value && !dut.arrival.value
+    }
+}

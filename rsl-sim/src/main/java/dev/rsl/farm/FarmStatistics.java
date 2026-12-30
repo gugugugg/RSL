@@ -1,7 +1,7 @@
 package dev.rsl.farm;
 
 import com.google.gson.*;
-import dev.rsl.core.Scenario;
+import dev.rsl.core.*;
 import java.util.*;
 import static dev.rsl.core.Json.obj;
 
@@ -11,6 +11,22 @@ public final class FarmStatistics {
     private static final List<String> KEYS=List.of("siteRevision","profileId","dimension","direction","input",
             "inputId","levelSeed","worldSeed","trialSeed","randomSeries","ordinal","windowGt","window","arm");
     private static final List<String> PRIORITY=List.of("PASS","INCONCLUSIVE","FAIL","ERROR");
+    private static final List<String> PAIR_KEYS=List.of("profileId","runtimeProfileId","installationId","siteRevision","dimension",
+            "mounts","direction","inputId","worldSeed","randomSeries","ordinal","windowGt","fromGt",
+            "warmupGt","arm","players","afk","rules","declaredRules","collectionBoundary");
+    public record Archive(Blueprint candidate,Scenario scenario,JsonObject observed,JsonObject report) {}
+    /** Comparable across independent compilations, including the opaque entity and container data. */
+    public static String layoutId(Blueprint candidate) {
+        var cells=candidate.cells().stream().map(c->new CandidateReuse.Grid(c.part(),c.pos(),c.block(),c.state(),c.owner())).toList();
+        return Scenario.identity("layout",obj("parts",candidate.parts(),"cells",cells,"ports",candidate.ports(),
+                "blockEntities",CandidateReuse.records(candidate.blockEntities()),"entities",CandidateReuse.records(candidate.entities())));
+    }
+    private static boolean same(JsonElement a,JsonElement b) {
+        if(a!=null && b!=null && a.isJsonPrimitive() && b.isJsonPrimitive()
+                && a.getAsJsonPrimitive().isNumber() && b.getAsJsonPrimitive().isNumber())
+            return a.getAsBigDecimal().compareTo(b.getAsBigDecimal())==0;
+        return Objects.equals(a,b);
+    }
     private static final class Invalid extends RuntimeException {
         @java.io.Serial private static final long serialVersionUID=1L;
         Invalid(String why) { super(why); }
@@ -60,7 +76,13 @@ public final class FarmStatistics {
     }
 
     public static JsonObject evaluate(JsonObject request) {
-        try { return new Plan(request.getAsJsonObject("plan")).run(rows(request,"samples")); }
+        return evaluate(request,Map.of(),Map.of());
+    }
+    public static void validateFormal(JsonObject plan) {
+        new Plan(plan,true);
+    }
+    public static JsonObject evaluate(JsonObject request,Map<String,Archive> archives,Map<String,String> rejected) {
+        try { return new Plan(request.getAsJsonObject("plan"),!archives.isEmpty()).run(rows(request,"samples"),archives,rejected); }
         catch(RuntimeException ex) {
             return obj("status","ERROR","reason","INVALID_SAMPLING_PLAN","message",
                     ex.getMessage()==null?ex.getClass().getSimpleName():ex.getMessage());
@@ -70,18 +92,22 @@ public final class FarmStatistics {
     private static final class Plan {
         final JsonObject plan;
         final String planId,metric,statistic;
+        final FarmMetric measure;
         final List<Pair> pairs=new ArrayList<>();
         final Map<String,JsonObject> roster=new LinkedHashMap<>();
         final Set<String> varying=new LinkedHashSet<>();
         final int minimum,required;
         final double percentile;
-        final boolean rate;
+        final boolean rate,formal,modern;
         int severity;
 
-        Plan(JsonObject plan) {
+        Plan(JsonObject plan,boolean verifiedV3) {
             if(plan==null)throw new Invalid("缺少预定样本计划");
             this.plan=plan;
+            formal=plan.has("formal") && plan.get("formal").getAsBoolean();
+            modern=formal || verifiedV3 || Semantics.isV3(Semantics.revision(plan)) || Semantics.isV3();
             this.planId=Scenario.identity("sampling",plan);
+            measure=modern?FarmMetric.select(plan):null;
             metric=text(plan,"metric","count");
             rate=Set.of("perGameHour","rate").contains(metric);
             statistic=text(plan,"statistic","mean");
@@ -96,6 +122,25 @@ public final class FarmStatistics {
                 if(roster.putIfAbsent(key,sample)!=null)throw new Invalid("预定样本键重复 "+key);
             }
             boolean declared=!roster.isEmpty();
+            if(formal) {
+                if(!declared || !plan.has("metric"))throw new Invalid("正式统计必须在试验前冻结指标和独立样本");
+                if(FarmObservation.entry(plan)==null && measure==FarmMetric.ENTRIES)
+                    throw new Invalid("FARM_ENTRY_REGION 进入量需要预先指定 entryRegion");
+                if(plan.has("targets") && (!plan.get("targets").isJsonArray() || rows(plan,"targets").isEmpty()))
+                    throw new Invalid("FARM_TARGETS 收集目标不能为空");
+                if(plan.has("semanticRevision") && !Semantics.isV3(Semantics.revision(plan)))
+                    throw new Invalid("正式统计计划和原生试次须同属 draft.3");
+                if(plan.has("deadlineGt") && plan.get("deadlineGt").getAsBigDecimal().intValueExact()<0)
+                    throw new Invalid("掉落送达期限不能为负数");
+                if(plan.has("threshold")) {
+                    var cutoff=plan.getAsJsonObject("threshold");
+                    new Interval(0,0).compare(id(cutoff,"op"),cutoff.get("value").getAsDouble());
+                }
+                if(!Set.of("mean","minimum","maximum","median","p90","percentile").contains(statistic))
+                    throw new Invalid("未知统计量 "+statistic);
+                for(String key:varying)if(!PAIR_KEYS.contains(key) && !Set.of("levelSeed","trialSeed","candidateId","designId").contains(key))
+                    throw new Invalid("未知配对变量 "+key);
+            }
             var pairIds=new HashSet<String>();
             var pairedSamples=new HashSet<String>();
             for(var row:rows(plan,"pairs")) {
@@ -107,7 +152,11 @@ public final class FarmStatistics {
                     if(declared && !roster.containsKey(sample))throw new Invalid("样本未预定 "+sample);
                     roster.putIfAbsent(sample,obj("id",sample));
                 }
-                String conflict=mismatch(roster.get(pair.left),roster.get(pair.right));
+                var a=roster.get(pair.left);
+                var b=roster.get(pair.right);
+                if(modern)for(String key:varying)if(!present(a,key) || !present(b,key))
+                    throw new Invalid("预定配对 "+pair.id+" 未指定变量对应关系 "+key);
+                String conflict=modern?fixedConflict(a,b,false):mismatch(a,b);
                 if(conflict!=null)throw new Invalid("预定配对 "+pair.id+" 条件不同 "+conflict);
                 pairs.add(pair);
             }
@@ -117,6 +166,20 @@ public final class FarmStatistics {
             minimum=plan.has("minimum")?plan.get("minimum").getAsBigDecimal().intValueExact():required;
             if(minimum<1 || minimum>required)throw new Invalid("有效样本数超出预定范围");
         }
+        static boolean present(JsonObject sample,String key) {
+            return sample.has(key) && !sample.get(key).isJsonNull() && (!sample.get(key).isJsonPrimitive() ||
+                    !sample.get(key).getAsString().isBlank());
+        }
+        String fixedConflict(JsonObject a,JsonObject b,boolean observed) {
+            for(String key:PAIR_KEYS) {
+                if(observed && (!present(a,key) || !present(b,key)))return "MISSING_PAIR_KEY_"+key;
+                if(varying.contains(key) || key.equals("randomSeries") && varying.contains("trialSeed")
+                        || key.equals("worldSeed") && varying.contains("levelSeed")
+                        || key.equals("installationId") && (varying.contains("candidateId") || varying.contains("designId")))continue;
+                if(!same(a.get(key),b.get(key)))return "PAIR_MISMATCH_"+key;
+            }
+            return null;
+        }
         String mismatch(JsonObject a,JsonObject b) {
             if(!varying.contains("siteRevision") && !varying.contains("mounts") &&
                     !Objects.equals(a.get("mounts"),b.get("mounts")))return "mounts";
@@ -124,6 +187,17 @@ public final class FarmStatistics {
             return null;
         }
         String participation(JsonObject raw) {
+            if(modern) {
+                var condition=raw.getAsJsonObject("condition");
+                boolean required="natural".equals(text(raw,"arm","")) && (formal || plan.has("threshold")) ||
+                        List.of("requireAfk","requireParticipation","requireEligible").stream()
+                                .anyMatch(k->plan.has(k) && plan.get(k).getAsBoolean());
+                if(!required)return null;
+                String state=text(condition,"status","UNKNOWN");
+                if("PASS".equals(state))return null;
+                if("ERROR".equals(state) || "FAIL".equals(state))severity=Math.max(severity,PRIORITY.indexOf(state));
+                return text(condition,"reason","MISSING_PARTICIPATION_EVIDENCE");
+            }
             boolean afk=plan.has("requireAfk") && plan.get("requireAfk").getAsBoolean();
             boolean full=plan.has("requireParticipation") && plan.get("requireParticipation").getAsBoolean();
             boolean dependent=plan.has("threshold") && "natural".equals(text(raw,"arm",""));
@@ -164,10 +238,11 @@ public final class FarmStatistics {
                     severity=Math.max(severity,PRIORITY.indexOf(status));
             }
             if(raw!=null && raw.has("missing")) {
+                if(modern && raw.has("condition"))participation(raw);
                 return new Round(id,raw,null,text(raw,"missing","INCOMPLETE_EVIDENCE"));
             }
             if(reason==null) {
-                for(var field:frozen.entrySet())if(!field.getValue().equals(raw.get(field.getKey()))) {
+                for(var field:frozen.entrySet())if(!same(field.getValue(),raw.get(field.getKey()))) {
                     reason="FROZEN_MISMATCH_"+field.getKey();
                     break;
                 }
@@ -184,13 +259,14 @@ public final class FarmStatistics {
                 if(raw.has("eligible") && !raw.get("eligible").getAsBoolean())reason="PRECONDITION_NOT_MET";
                 if(raw.has("completedGt") && ticks(raw)!=raw.get("completedGt").getAsInt())reason="INCOMPLETE_WINDOW";
                 if(plan.has("windowGt") && ticks(plan)!=ticks(raw))reason="WINDOW_MISMATCH";
+                if(modern && plan.has("fromGt") && !same(plan.get("fromGt"),raw.get("fromGt")))reason="WINDOW_MISMATCH";
                 if(rate && ticks(raw)<=0)reason="MISSING_ADVANCES";
                 if(reason==null)reason=participation(raw);
             }
             if(reason!=null)return new Round(id,raw,null,reason);
-            JsonElement v=raw.get("value");
-            if(v==null)v=raw.get(rate?"count":metric);
-            if(v==null && rate)v=raw.get("firstDelivery");
+            JsonElement v=formal?measure.value(raw):raw.get("value");
+            if(!formal && v==null)v=raw.get(rate?"count":metric);
+            if(!formal && v==null && rate)v=raw.get("firstDelivery");
             if(v==null || v.isJsonNull())return new Round(id,raw,null,"MISSING_MEASUREMENT");
             var measurement=interval(v);
             if(rate)measurement=measurement.scaled(72000.0/ticks(raw));
@@ -214,27 +290,51 @@ public final class FarmStatistics {
             }
             return new Interval(lo,hi);
         }
-        JsonObject run(JsonArray samples) {
+        JsonObject run(JsonArray samples,Map<String,Archive> archives,Map<String,String> rejected) {
             var byId=new HashMap<String,JsonObject>();
             var duplicates=new HashSet<String>();
             var runs=new HashMap<String,String>();
             var exclusions=new JsonArray();
             var trials=new LinkedHashMap<String,Round>();
-            for(var e:samples) {
-                var row=FarmSample.resolve(e.getAsJsonObject(),plan).deepCopy();
+            var verifiedRows=Collections.newSetFromMap(new IdentityHashMap<JsonObject,Boolean>());
+            boolean manual=false,legacy=false;
+            var ordered=new ArrayList<>(samples.asList());
+            if(!archives.isEmpty())ordered.sort(Comparator.comparing(e->!archives.containsKey(text(e.getAsJsonObject(),"report",""))));
+            for(var e:ordered) {
+                var point=e.getAsJsonObject();
+                String ref=text(point,"report","");
+                JsonObject row;
+                if(rejected.containsKey(ref))row=obj("id",point.get("id"),"report",ref,"missing",rejected.get(ref));
+                else if(archives.containsKey(ref))row=FarmSample.resolve(point,plan,archives.get(ref));
+                else if(formal)row=obj("id",point.get("id"),"missing",ref.isEmpty()?"SELF_REPORTED_SAMPLE":"UNVERIFIED_REPORT");
+                else {
+                    row=FarmSample.resolve(point,plan).deepCopy();
+                    if(ref.isEmpty())manual=true;else legacy=true;
+                }
                 String id=id(row,"id");
                 if(!roster.containsKey(id)) {
                     exclusions.add(obj("sample",row,"reason","NOT_SCHEDULED"));
                     continue;
                 }
+                if(archives.containsKey(ref) && !row.has("missing"))verifiedRows.add(row);
                 if(byId.putIfAbsent(id,row)!=null) {
-                    if(byId.get(id).equals(row))exclusions.add(obj("sample",row,"reason","DUPLICATE_RECORD"));
+                    if(verifiedRows.contains(byId.get(id)) && !verifiedRows.contains(row)) {
+                        exclusions.add(obj("sample",row,"reason",text(row,"missing","UNVERIFIED_SAMPLE")));
+                        continue;
+                    }
+                    if(byId.get(id).equals(row) || modern && row.has("runId") && row.has("trial") &&
+                            row.get("runId").equals(byId.get(id).get("runId")) &&
+                            row.get("trial").equals(byId.get(id).get("trial")))
+                        exclusions.add(obj("sample",row,"reason","DUPLICATE_RECORD"));
                     else duplicates.add(id);
                 }
                 String run=text(row,"runId",null);
-                if(run!=null) {
+                if(run!=null && !(modern && row.has("missing"))) {
                     String prior=runs.putIfAbsent(run+"#"+text(row,"trial",""),id);
-                    if(prior!=null && !prior.equals(id)) { duplicates.add(prior); duplicates.add(id); }
+                    if(prior!=null && !prior.equals(id)) {
+                        if(!modern)duplicates.add(prior);
+                        duplicates.add(id);
+                    }
                 }
             }
             for(String id:roster.keySet()) {
@@ -257,7 +357,8 @@ public final class FarmStatistics {
                 var a=trials.get(pair.left);
                 var b=trials.get(pair.right);
                 var info=obj("id",pair.id,"left",pair.left,"right",pair.right);
-                String mismatch=a.reason!=null?a.reason:b.reason!=null?b.reason:mismatch(a.raw,b.raw);
+                String mismatch=a.reason!=null?a.reason:b.reason!=null?b.reason:
+                        modern?fixedConflict(a.raw,b.raw,true):mismatch(a.raw,b.raw);
                 if(mismatch!=null)info.addProperty("missing",mismatch);
                 else {
                     var d=delta(a,b);
@@ -279,10 +380,25 @@ public final class FarmStatistics {
                 if(bounds==null)throw new Invalid("未知统计量 "+statistic);
                 severity=PRIORITY.indexOf(interval(bounds).compare(id(t,"op"),t.get("value").getAsDouble()));
             }
+            String unit=rate?"items per 72000gt":metric;
+            if(modern)unit=measure.unit+(rate?" per 72000gt":"");
             var result=obj("status",PRIORITY.get(severity),"planId",planId,"plan",plan,
-                    "metric",metric,"unit",rate?"items per 72000gt":metric,"valid",values.size(),"scheduled",required,
+                    "metric",metric,"unit",unit,"valid",values.size(),"scheduled",required,
                     "minimum",minimum,"samples",trials.values(),"excluded",exclusions,
                     "pairs",pairRows,"distribution",distribution);
+            long nativeSamples=trials.values().stream().filter(t->verifiedRows.contains(t.raw) && t.measurement!=null).count();
+            result.addProperty("formalRequested",formal);
+            result.addProperty("formal",formal && !values.isEmpty());
+            result.addProperty("nativeSamples",nativeSamples);
+            result.addProperty("source",formal?nativeSamples>0?"VERIFIED_NATIVE":"UNVERIFIED":
+                    manual?"CALCULATION":legacy?"LEGACY_REPORT":archives.isEmpty()?"NO_VERIFIED_SAMPLE":"NATIVE_MEASUREMENT");
+            if(!formal)result.add("limitations",Json.GSON.toJsonTree(List.of("UNREGISTERED_PLAN","NOT_ACCEPTANCE_EVIDENCE")));
+            else if(values.isEmpty())result.add("limitations",Json.GSON.toJsonTree(List.of(
+                    nativeSamples==0?"NO_ELIGIBLE_NATIVE_SAMPLE":"NO_ELIGIBLE_PAIR")));
+            if(modern && !formal && plan.has("threshold") && severity!=3) {
+                result.add("calculationStatus",result.get("status"));
+                result.addProperty("status","INCONCLUSIVE");
+            }
             if(grouped) {
                 var groups=new JsonObject();
                 worlds.forEach((seed,group)->groups.add(seed,distribution(group)));

@@ -18,6 +18,8 @@ final class AcceptanceReview {
     private final Set<String> seen=new HashSet<>();
     private final JsonArray previous=new JsonArray(),extra=new JsonArray(),ignored=new JsonArray();
     private String attempt;
+    private Path aggregate;
+    private final Set<String> verifiedGroups=new HashSet<>();
 
     private AcceptanceReview(Acceptance.Selection selection) { selected=selection; }
 
@@ -27,9 +29,11 @@ final class AcceptanceReview {
         var review=new AcceptanceReview(Acceptance.select(a,false));
         for (var ref:strings(a,"reports")) {
             var query=obj("project",review.selected.root().toString(),"report",ref);
-            var dir=runDir(query);
+            var dir=runDir(query).toRealPath();
+            EvidenceView.requireOwner(review.selected.root(),dir);
             var result=Simulations.verify(query);
             if(result.has("members")) {
+                if(!yes(result,"historicalOnly",false))review.verifiedGroups.add(require(result,"runId"));
                 for(var row:result.getAsJsonArray("members")) {
                     var member=row.getAsJsonObject();
                     review.add(dir.resolveSibling(require(member,"runId")),member);
@@ -83,6 +87,12 @@ final class AcceptanceReview {
             if(group.members().size()>1 && !result.has("groupRunId")) throw new IOException("MISSING_GROUP "+run);
             if(attempt!=null && !attempt.equals(key) || observed.putIfAbsent(index,excerpt)!=null)
                 throw new IOException("MULTIPLE_ATTEMPTS 请分别复核不同批次 "+run);
+            if(result.has("groupRunId")) {
+                if(!key.matches("[a-zA-Z0-9_-]+"))throw new IOException("INVALID_REFERENCE 验收组运行号");
+                Path manifest=dir.resolveSibling(key);
+                if(aggregate!=null&&!aggregate.equals(manifest))throw new IOException("GROUP_RUN_MISMATCH "+key);
+                aggregate=manifest;
+            }
             attempt=key;
             return;
         }
@@ -99,7 +109,23 @@ final class AcceptanceReview {
         excerpt.add("compared",matches);
         extra.add(excerpt);
     }
-    private JsonObject summary() {
+    private boolean sealed() throws IOException {
+        if(observed.size()!=selected.members().size())return false;
+        if(aggregate==null)return selected.members().size()==1;
+        if(!Files.isRegularFile(aggregate.resolve("report.json")))return false;
+        var group=EvidenceView.reportAt(selected.root().toRealPath(),aggregate.toRealPath());
+        if(!verifiedGroups.contains(attempt))
+            group=Simulations.verify(obj("project",selected.root().toString(),"report",aggregate.toString()));
+        if(yes(group,"historicalOnly",false)||!attempt.equals(str(group,"groupRunId",""))||
+                !selected.group().specId().equals(str(group,"specId",""))||!group.has("members"))return false;
+        var rows=group.getAsJsonArray("members");
+        if(rows.size()!=observed.size())return false;
+        for(int i=0;i<rows.size();i++)
+            if(!Objects.equals(observed.get(i).get("runId"),rows.get(i).getAsJsonObject().get("runId")))
+                throw new IOException("GROUP_RUN_MISMATCH "+attempt);
+        return true;
+    }
+    private JsonObject summary() throws IOException {
         var group=selected.group();
         var members=new JsonArray();
         var verdicts=new ArrayList<String>();
@@ -137,7 +163,13 @@ final class AcceptanceReview {
                 "originalRuns",observed.size(),"freshRuns",0);
         if(attempt!=null)result.addProperty("attempt",attempt);
         Simulations.complete(result,group,verdicts);
-        if(!result.has("complete"))result.addProperty("complete",observed.size()==members.size());
+        boolean sealed=sealed();
+        result.addProperty("sealed",sealed);
+        result.addProperty("complete",sealed&&yes(result,"complete",true));
+        if(!sealed) {
+            result.addProperty("reason",observed.size()<members.size()?"MISSING_MEMBER":"UNSEALED_GROUP");
+            if("PASS".equals(str(result,"status","")))result.addProperty("status","INCONCLUSIVE");
+        }
         result.addProperty("summary",!result.get("complete").getAsBoolean()?"原验收未完成":str(result,"status","MEASURE"));
         return result;
     }

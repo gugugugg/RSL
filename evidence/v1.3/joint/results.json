@@ -1,0 +1,294 @@
+{
+  "build": "A05",
+  "initial": {
+    "status": "FAIL",
+    "attempt": 3,
+    "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+    "runId": "run-d5061e8f-a49e-4ca4-b0b1-f6b21a1daaed",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "complete": true,
+    "measurementOnly": false,
+    "members": [
+      {
+        "runId": "run-f88630f2-1b21-4154-ba64-d2f91d45b98a",
+        "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+        "member": 0,
+        "planId": "plan-7729a2df-d58b-3363-a054-f6d9c5a8661b",
+        "role": "dut",
+        "candidateId": "candidate-050150e8-a6b8-4a67-b117-47ebe0acaa84",
+        "test": "jetty.parcel.EndOfShift",
+        "status": "PASS",
+        "advancedGt": 30
+      },
+      {
+        "runId": "run-34344951-8fd0-49ed-bf35-681306a8ed14",
+        "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+        "member": 1,
+        "planId": "plan-5adafeb2-3df7-3757-a51b-e0a13c573b48",
+        "role": "dut",
+        "candidateId": "candidate-050150e8-a6b8-4a67-b117-47ebe0acaa84",
+        "test": "jetty.parcel.ThreeOrders",
+        "status": "FAIL",
+        "advancedGt": 23
+      }
+    ]
+  },
+  "final": {
+    "status": "PASS",
+    "attempt": 11,
+    "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+    "runId": "run-d7577a80-6a1a-48ec-b623-5a7b2baeec4a",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "complete": true,
+    "measurementOnly": false,
+    "members": [
+      {
+        "runId": "run-57dcaba9-b230-4587-bb8e-3e91ee95c60f",
+        "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+        "member": 0,
+        "planId": "plan-7729a2df-d58b-3363-a054-f6d9c5a8661b",
+        "role": "dut",
+        "candidateId": "candidate-ca9d9adc-ade6-4e3c-9665-633300aa4d76",
+        "test": "jetty.parcel.EndOfShift",
+        "status": "PASS",
+        "advancedGt": 30
+      },
+      {
+        "runId": "run-191b4b51-0fd6-430c-8ae1-5ed32dcfe252",
+        "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+        "member": 1,
+        "planId": "plan-5adafeb2-3df7-3757-a51b-e0a13c573b48",
+        "role": "dut",
+        "candidateId": "candidate-ca9d9adc-ade6-4e3c-9665-633300aa4d76",
+        "test": "jetty.parcel.ThreeOrders",
+        "status": "PASS",
+        "advancedGt": 23
+      }
+    ]
+  },
+  "review": {
+    "complete": true,
+    "status": "PASS",
+    "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6"
+  },
+  "firstPage": {
+    "sealedCount": 2,
+    "verdict": "FAIL",
+    "attempt": 3,
+    "total": 2,
+    "returned": 1,
+    "limit": 1,
+    "next": 1,
+    "reportedMember": 1,
+    "shownMember": 0
+  },
+  "secondPage": {
+    "sealedCount": 2,
+    "verdict": "FAIL",
+    "attempt": 3,
+    "total": 2,
+    "returned": 1,
+    "limit": 1,
+    "next": null,
+    "shownMember": 1
+  },
+  "cases": {
+    "two-copies": "MEMBER_REQUIRED",
+    "wrong-role-in-member": "ROLE_MISMATCH",
+    "deny-neighbor": "OUT_OF_SCOPE",
+    "deny-substitution": "ROLE_MISMATCH",
+    "deny-different-test": "FROZEN_SPEC_CHANGED",
+    "changed-shared": "STALE_REVISION",
+    "changed-test": "STALE_REVISION",
+    "initial-no-budget": "UNKNOWN_JOB",
+    "fixed-no-budget": "UNKNOWN_JOB",
+    "reject-stale-page": "REFERENCE_MISMATCH",
+    "reject-stale-ref": "REFERENCE_MISMATCH",
+    "reject-imported-write": "STALE_REVISION"
+  },
+  "attempts": [
+    {
+      "attempt": 3,
+      "status": "SUCCEEDED",
+      "operation": "sim_run",
+      "outcome": "FAIL"
+    },
+    {
+      "attempt": 11,
+      "status": "SUCCEEDED",
+      "operation": "sim_run",
+      "outcome": "PASS"
+    }
+  ],
+  "transfer": {
+    "initial": "FAIL",
+    "fixed": "PASS"
+  },
+  "repair": {
+    "applicable": true,
+    "changes": [
+      {
+        "path": "center.hold",
+        "before": "3rt",
+        "after": "1rt",
+        "source": {
+          "file": "src/jetty.rsl",
+          "line": 16,
+          "column": 32,
+          "start": 534,
+          "end": 537,
+          "path": "center.hold",
+          "reason": "argument",
+          "chain": [
+            "center.hold",
+            "center.hold @ src/jetty.rsl:16:11"
+          ]
+        },
+        "instance": "center",
+        "effectiveBefore": {
+          "numerator": 6,
+          "denominator": 1,
+          "dimension": {
+            "game": 1,
+            "wall": 0,
+            "length": 0,
+            "angle": 0,
+            "items": 0
+          }
+        }
+      }
+    ],
+    "requiredRuns": [
+      {
+        "member": 0,
+        "role": "dut",
+        "test": "jetty.parcel.EndOfShift",
+        "planId": "plan-7729a2df-d58b-3363-a054-f6d9c5a8661b",
+        "rebind": true
+      },
+      {
+        "member": 1,
+        "role": "dut",
+        "test": "jetty.parcel.ThreeOrders",
+        "planId": "plan-5adafeb2-3df7-3757-a51b-e0a13c573b48",
+        "rebind": true
+      }
+    ],
+    "status": "PREVIEW"
+  },
+  "issues": [
+    {
+      "code": "TIMING_LATE",
+      "status": "FAIL",
+      "time": {
+        "evaluatedGt": 13,
+        "observedGt": 6,
+        "observedPhase": "pre",
+        "expectedGt": 2,
+        "requestedPhase": "pre",
+        "firstViolationGt": 2,
+        "window": 0,
+        "startGt": 13,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "pre"
+      },
+      "reportCheckIndex": 3,
+      "planCheckIndex": 3,
+      "responsibility": "candidate",
+      "comparison": {
+        "operator": "==",
+        "expected": 2,
+        "actual": 6,
+        "delta": 4,
+        "unit": "gt"
+      },
+      "object": {
+        "port": "route",
+        "part": "main",
+        "local": [
+          [
+            -1,
+            1,
+            4
+          ]
+        ],
+        "world": [
+          [
+            -31,
+            98,
+            33
+          ]
+        ]
+      }
+    },
+    {
+      "code": "ASSERTION_FAILED",
+      "status": "FAIL",
+      "time": {
+        "evaluatedGt": 8,
+        "firstViolationGt": 8,
+        "window": 0,
+        "startGt": 8,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "reportCheckIndex": 1,
+      "planCheckIndex": 1,
+      "responsibility": "candidate",
+      "comparison": {
+        "operator": "==",
+        "expected": 1,
+        "actual": 0,
+        "delta": -1,
+        "unit": "item"
+      },
+      "object": {
+        "part": "main",
+        "local": [
+          [
+            -1,
+            1,
+            6
+          ]
+        ],
+        "world": [
+          [
+            -31,
+            98,
+            35
+          ]
+        ]
+      }
+    }
+  ],
+  "partial": {
+    "missing-end": {
+      "originalRuns": 1,
+      "complete": false,
+      "status": "INCONCLUSIVE",
+      "sealed": false,
+      "reason": "MISSING_MEMBER"
+    },
+    "missing-three": {
+      "originalRuns": 1,
+      "complete": false,
+      "status": "INCONCLUSIVE",
+      "sealed": false,
+      "reason": "MISSING_MEMBER"
+    },
+    "known-failure": {
+      "originalRuns": 1,
+      "complete": false,
+      "status": "FAIL",
+      "sealed": false,
+      "reason": "MISSING_MEMBER"
+    },
+    "unpublished": {
+      "originalRuns": 2,
+      "complete": false,
+      "status": "INCONCLUSIVE",
+      "sealed": false,
+      "reason": "UNSEALED_GROUP"
+    }
+  }
+}

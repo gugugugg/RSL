@@ -1,0 +1,406 @@
+{
+  "berth": {
+    "test": "demo.berth.Crossing",
+    "runId": "run-9edb2fbc-01ad-40b8-adb0-c14fd198edcf",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateId": "candidate-67205551-0135-4aa0-8aa5-8da6006e82cf",
+    "status": "PASS",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "assertions": 5,
+    "complete": true,
+    "observedEdges": {
+      "default/arrival/firstRise": 6
+    },
+    "offsets": [
+      {
+        "sourcePath": "bank.transmit",
+        "destinationPath": "boat.receive",
+        "axis": "+Y",
+        "installedAxis": "+Y",
+        "measuredValue": 0,
+        "status": "PASS"
+      },
+      {
+        "sourcePath": "bank.transmit",
+        "destinationPath": "boat.receive",
+        "axis": "+Z",
+        "installedAxis": "+Z",
+        "measuredValue": 0,
+        "status": "PASS"
+      },
+      {
+        "sourcePath": "bank.transmit",
+        "destinationPath": "boat.receive",
+        "axis": "+X",
+        "installedAxis": "+X",
+        "measuredValue": 4,
+        "status": "PASS"
+      }
+    ]
+  },
+  "powder": {
+    "test": "kiln.crossing.Crossing",
+    "runId": "run-11aeb61f-91bb-4c9e-9731-fbb7c212ba0f",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "candidateId": "candidate-40764d40-ab82-4ac7-b66d-f8eb096f3c6a",
+    "status": "PASS",
+    "semanticRevision": "rsl-1.0-draft.3",
+    "assertions": 5,
+    "complete": true,
+    "observedEdges": {},
+    "offsets": [
+      {
+        "sourcePath": "driveUnit.push",
+        "destinationPath": "carriage.driveFace",
+        "axis": "+X",
+        "installedAxis": "+X",
+        "measuredValue": 4,
+        "status": "PASS"
+      }
+    ],
+    "sampleSource": "observations.json#trials/0/contactEvidence/0",
+    "channel": {
+      "from": "driveUnit.push",
+      "to": "carriage.driveFace",
+      "part": "main",
+      "medium": "MECHANICAL",
+      "connection": true,
+      "dimension": "minecraft:overworld",
+      "world": [
+        {
+          "x": 11,
+          "y": 90,
+          "z": -6
+        },
+        {
+          "x": 12,
+          "y": 90,
+          "z": -6
+        },
+        {
+          "x": 13,
+          "y": 90,
+          "z": -6
+        },
+        {
+          "x": 14,
+          "y": 90,
+          "z": -6
+        },
+        {
+          "x": 15,
+          "y": 90,
+          "z": -6
+        },
+        {
+          "x": 16,
+          "y": 90,
+          "z": -6
+        }
+      ],
+      "samples": 54,
+      "intervals": [
+        {
+          "gt": 0,
+          "phase": "pre",
+          "cells": [
+            {
+              "loaded": true,
+              "block": "minecraft:piston",
+              "state": {
+                "extended": "false",
+                "facing": "east"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:magenta_concrete_powder",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:air",
+              "state": {}
+            }
+          ],
+          "throughGt": 1,
+          "throughPhase": "post"
+        },
+        {
+          "gt": 2,
+          "phase": "pre",
+          "cells": [
+            {
+              "loaded": true,
+              "block": "minecraft:piston",
+              "state": {
+                "extended": "true",
+                "facing": "east"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            }
+          ],
+          "throughGt": 3,
+          "throughPhase": "post"
+        },
+        {
+          "gt": 4,
+          "phase": "pre",
+          "cells": [
+            {
+              "loaded": true,
+              "block": "minecraft:piston",
+              "state": {
+                "extended": "true",
+                "facing": "east"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:piston_head",
+              "state": {
+                "facing": "east",
+                "short": "false",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:magenta_concrete_powder",
+              "state": {}
+            }
+          ],
+          "throughGt": 14,
+          "throughPhase": "post"
+        },
+        {
+          "gt": 15,
+          "phase": "pre",
+          "cells": [
+            {
+              "loaded": true,
+              "block": "minecraft:moving_piston",
+              "state": {
+                "facing": "east",
+                "type": "normal"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:air",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:magenta_concrete_powder",
+              "state": {}
+            }
+          ],
+          "throughGt": 16,
+          "throughPhase": "post"
+        },
+        {
+          "gt": 17,
+          "phase": "pre",
+          "cells": [
+            {
+              "loaded": true,
+              "block": "minecraft:piston",
+              "state": {
+                "extended": "false",
+                "facing": "east"
+              }
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:air",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:stone",
+              "state": {}
+            },
+            {
+              "loaded": true,
+              "block": "minecraft:magenta_concrete_powder",
+              "state": {}
+            }
+          ],
+          "throughGt": 26,
+          "throughPhase": "post"
+        }
+      ]
+    },
+    "arrival": {
+      "stroke": 1,
+      "payload": "minecraft:magenta_concrete_powder",
+      "actuation": {
+        "gt": 2,
+        "phase": "pre"
+      },
+      "arrival": {
+        "gt": 4,
+        "phase": "pre"
+      },
+      "from": {
+        "x": 15,
+        "y": 90,
+        "z": -6
+      },
+      "to": {
+        "x": 16,
+        "y": 90,
+        "z": -6
+      }
+    },
+    "boundarySummary": {
+      "axis": "+X",
+      "chunks": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "crossChunk": true,
+      "missingPhases": [],
+      "safety": "UNKNOWN"
+    },
+    "phases": [
+      {
+        "phase": "extend",
+        "at": {
+          "gt": 2,
+          "phase": "pre"
+        },
+        "through": {
+          "gt": 3,
+          "phase": "post"
+        },
+        "intervalIndex": 1
+      },
+      {
+        "phase": "hold",
+        "at": {
+          "gt": 4,
+          "phase": "pre"
+        },
+        "through": {
+          "gt": 14,
+          "phase": "post"
+        },
+        "intervalIndex": 2
+      },
+      {
+        "phase": "retract",
+        "at": {
+          "gt": 15,
+          "phase": "pre"
+        },
+        "through": {
+          "gt": 16,
+          "phase": "post"
+        },
+        "intervalIndex": 3
+      }
+    ]
+  }
+}

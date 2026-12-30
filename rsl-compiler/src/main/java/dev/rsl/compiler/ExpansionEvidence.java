@@ -5,6 +5,8 @@ import dev.rsl.core.Blueprint;
 import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
 import dev.rsl.lang.Ast.Span;
+import dev.rsl.lang.SyntaxError;
+import dev.rsl.space.PortOffset;
 import dev.rsl.space.Transform;
 import java.util.*;
 
@@ -110,8 +112,21 @@ final class ExpansionEvidence {
 
     private void bindEndpoints() {
         for(var check:conditions.values()) {
-            if(check.has("measurements"))for(var observation:check.getAsJsonArray("measurements"))
-                bindContacts(observation.getAsJsonObject());
+            if(check.has("measurements"))for(var observation:check.getAsJsonArray("measurements")) {
+                var measurement=observation.getAsJsonObject();
+                bindContacts(measurement);
+                if(!PortOffset.isOffset(measurement))continue;
+                var frame=index.find(text(measurement,"path"),text(measurement,"part"));
+                if(frame!=null)measurement.addProperty("installedAxis",frame.transform().direction(text(measurement,"axis")));
+                if(frame==null || PortOffset.read(measurement)==null ||
+                        !frame.destinationPart().equals(text(measurement.getAsJsonObject("sourceContact"),"part"))) {
+                    var source=Json.GSON.fromJson(check.get("source"),Blueprint.Source.class);
+                    var site=new Span(source.file(),source.start(),source.end(),source.line(),source.column(),
+                            source.line(),source.column()+source.end()-source.start());
+                    throw new SyntaxError(site,"PORT_CONTACT "+check.get("text").getAsString()+"，"+
+                            text(measurement,"sourcePath")+" 与 "+text(measurement,"destinationPath")+" 缺少同一分区的物理触点");
+                }
+            }
             if(!check.has("sourcePath") || !check.has("destinationPath"))continue;
             bindContacts(check);
             if(text(check,"operation").equals("connection") && check.has("sourceContact") && check.has("destinationContact")) {

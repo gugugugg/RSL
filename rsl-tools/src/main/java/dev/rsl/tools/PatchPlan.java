@@ -107,7 +107,7 @@ final class PatchPlan {
             if ((a.has("spec") || a.has("spec-from-run")) && !equivalent(requested,evidence))
                 throw new IllegalArgumentException("FROZEN_SPEC_CHANGED "+evidence.specId());
             requested=evidence;
-            selectedRole=role(result,prior.candidateId(),selectedRole);
+            selectedRole=role(result,prior.candidateId(),str(result,"selectedRole",selectedRole));
         } else if (recorded!=null && !equivalent(recorded,requested)) {
             throw new IllegalArgumentException("FROZEN_SPEC_CHANGED "+recorded.specId()+" / "+requested.specId());
         }
@@ -174,12 +174,23 @@ final class PatchPlan {
         return original(args,false);
     }
     static JsonObject original(JsonObject args,boolean diagnoseOnly) throws IOException {
-        var dir=runDir(args);
-        var saved=Json.read(dir.resolve("report.json"));
+        var dir=runDir(args).toRealPath();
+        var root=Acceptance.root(args,dir).toRealPath();
+        var saved=EvidenceView.reportAt(root,dir);
+        if (!saved.has("members")) {
+            if (args.has("role") && !require(args,"role").equals(str(saved,"role","dut")))
+                throw new IllegalArgumentException("ROLE_MISMATCH 原报告成员与选择的角色不同");
+            String expected=str(saved,"candidateId",str(saved,"fixtureId",null));
+            if (args.has("candidateId") && !require(args,"candidateId").equals(expected))
+                throw new IllegalArgumentException("CANDIDATE_MISMATCH");
+            if (args.has("blueprint") && !BlueprintIO.readManifest(path(args,"blueprint")).candidateId().equals(expected))
+                throw new IllegalArgumentException("CANDIDATE_MISMATCH 所选蓝图不属于该成员");
+        }
         if (saved.has("groupRunId") && !saved.has("members")) {
             String parent=require(saved,"groupRunId");
-            var aggregate=dir.resolveSibling(parent);
-            var group=Json.read(aggregate.resolve("report.json"));
+            if(!parent.matches("[a-zA-Z0-9_-]+"))throw new IOException("INVALID_REFERENCE 验收组运行号");
+            var aggregate=dir.resolveSibling(parent).toRealPath();
+            var group=EvidenceView.reportAt(root,aggregate);
             if (!require(group,"runId").equals(parent) ||
                     group.getAsJsonArray("members").asList().stream().noneMatch(v->saved.get("runId").equals(v.getAsJsonObject().get("runId"))))
                 throw new IOException("GROUP_RUN_MISMATCH "+parent);
@@ -187,15 +198,14 @@ final class PatchPlan {
         }
         var request=obj("report",dir.toString(),"project",Acceptance.root(args,dir).toString());
         if (args.has("blueprint") && !saved.has("members") && !saved.has("groupRunId")) {
-            String expected=str(saved,"candidateId",str(saved,"fixtureId",null));
-            String selected=BlueprintIO.readManifest(path(args,"blueprint")).candidateId();
-            if (expected!=null && !expected.equals(selected))
-                throw new IllegalArgumentException("CANDIDATE_MISMATCH "+selected+" / "+expected);
             request.add("blueprint",args.get("blueprint"));
         }
         var verified=Simulations.verify(request);
-        if ("HISTORICAL".equals(str(verified,"status","")) || !diagnoseOnly && "ERROR".equals(str(verified,"status","")))
+        if ("HISTORICAL".equals(str(verified,"status","")) ||
+                !diagnoseOnly && ("ERROR".equals(str(verified,"status","")) || Diagnosis.diverged(verified)))
             throw new IOException("UNVERIFIED_REPORT "+dir);
+        if(saved.has("groupRunId")&&!saved.has("members")&&saved.has("role"))
+            verified.add("selectedRole",saved.get("role"));
         verified.addProperty("report",dir.resolve("report.json").toString());
         return verified;
     }

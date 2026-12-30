@@ -1,0 +1,1176 @@
+{
+  "verdict": "FAIL",
+  "runId": "run-dfc32295-8f24-4bc8-ab7b-b678c6725d38",
+  "counts": {
+    "problems": 14,
+    "metrics": 8,
+    "conditions": 12,
+    "gaps": 0
+  },
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "semanticRevision": "rsl-1.0-draft.3",
+  "specId": "spec-a5a8bbd2-ecc5-3bde-b876-adb4eafbd742",
+  "verified": true,
+  "problems": [
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 29,
+        "column": 17,
+        "start": 1010,
+        "end": 1054,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 21,
+        "firstViolationGt": 21,
+        "window": 0,
+        "startGt": 21,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 1,
+      "reportCheckIndex": 1,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "String",
+        "rightType": "String",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": "false",
+        "right": "true",
+        "targetSide": "right",
+        "expected": "true",
+        "actual": "false"
+      },
+      "object": {
+        "local": [
+          [
+            12,
+            5,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -16,
+            72,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": "false"
+        },
+        {
+          "kind": "STATE_INTERVAL",
+          "readIndex": 0,
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 29,
+        "column": 17,
+        "start": 1010,
+        "end": 1054,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 21,
+        "firstViolationGt": 21,
+        "window": 0,
+        "startGt": 21,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 2,
+      "reportCheckIndex": 2,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "String",
+        "rightType": "String",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": "false",
+        "right": "true",
+        "targetSide": "right",
+        "expected": "true",
+        "actual": "false"
+      },
+      "object": {
+        "local": [
+          [
+            13,
+            5,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -15,
+            72,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": "false"
+        },
+        {
+          "kind": "STATE_INTERVAL",
+          "readIndex": 0,
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 32,
+        "column": 13,
+        "start": 1107,
+        "end": 1190,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 3,
+      "reportCheckIndex": 3,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 1,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 2,
+          "count": 0
+        },
+        "result": false,
+        "left": 0,
+        "right": 2,
+        "targetSide": "right",
+        "expected": 2,
+        "unit": "item",
+        "actual": 0,
+        "delta": -2
+      },
+      "object": {
+        "local": [
+          [
+            12,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -16,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 2,
+      "primaryRead": [
+        1
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "READ",
+          "readIndex": 1,
+          "value": 0,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 33,
+        "column": 13,
+        "start": 1204,
+        "end": 1250,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 4,
+      "reportCheckIndex": 4,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": 1,
+        "right": 4,
+        "targetSide": "right",
+        "expected": 4,
+        "unit": "item",
+        "actual": 1,
+        "delta": -3
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ],
+          [
+            12,
+            3,
+            -4
+          ],
+          [
+            13,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ],
+          [
+            -16,
+            70,
+            16
+          ],
+          [
+            -15,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "OBSERVED_ARRIVALS",
+          "readIndex": 0
+        },
+        {
+          "kind": "OBSERVED_STOCK",
+          "readIndex": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 34,
+        "column": 13,
+        "start": 1264,
+        "end": 1303,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 5,
+      "reportCheckIndex": 5,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "<",
+        "leftType": "IntLiteral",
+        "rightType": "Int",
+        "leftReads": {
+          "offset": 0,
+          "count": 0
+        },
+        "rightReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "result": false,
+        "left": 1,
+        "right": 1,
+        "targetSide": "left",
+        "expected": 1,
+        "unit": "item",
+        "actual": 1,
+        "delta": 0
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ],
+          [
+            12,
+            3,
+            -4
+          ],
+          [
+            13,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ],
+          [
+            -16,
+            70,
+            16
+          ],
+          [
+            -15,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 35,
+        "column": 13,
+        "start": 1317,
+        "end": 1390,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 6,
+      "reportCheckIndex": 6,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "Int",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 1
+        },
+        "result": false,
+        "left": 1,
+        "right": 0
+      },
+      "object": {},
+      "readCount": 2,
+      "primaryRead": [],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "READ",
+          "readIndex": 1,
+          "value": 0,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-1",
+      "trialIndex": 0,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 36,
+        "column": 13,
+        "start": 1404,
+        "end": 1490,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 7,
+      "reportCheckIndex": 7,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": 1,
+        "right": 0,
+        "targetSide": "right",
+        "expected": 0,
+        "unit": "item",
+        "actual": 1,
+        "delta": 1
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 29,
+        "column": 17,
+        "start": 1010,
+        "end": 1054,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 21,
+        "firstViolationGt": 21,
+        "window": 0,
+        "startGt": 21,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 1,
+      "reportCheckIndex": 9,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "String",
+        "rightType": "String",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": "false",
+        "right": "true",
+        "targetSide": "right",
+        "expected": "true",
+        "actual": "false"
+      },
+      "object": {
+        "local": [
+          [
+            12,
+            5,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -16,
+            72,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": "false"
+        },
+        {
+          "kind": "STATE_INTERVAL",
+          "readIndex": 0,
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 29,
+        "column": 17,
+        "start": 1010,
+        "end": 1054,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 21,
+        "firstViolationGt": 21,
+        "window": 0,
+        "startGt": 21,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 2,
+      "reportCheckIndex": 10,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "String",
+        "rightType": "String",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": "false",
+        "right": "true",
+        "targetSide": "right",
+        "expected": "true",
+        "actual": "false"
+      },
+      "object": {
+        "local": [
+          [
+            13,
+            5,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -15,
+            72,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": "false"
+        },
+        {
+          "kind": "STATE_INTERVAL",
+          "readIndex": 0,
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 32,
+        "column": 13,
+        "start": 1107,
+        "end": 1190,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 3,
+      "reportCheckIndex": 11,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 1,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 2,
+          "count": 0
+        },
+        "result": false,
+        "left": 0,
+        "right": 3,
+        "targetSide": "right",
+        "expected": 3,
+        "unit": "item",
+        "actual": 0,
+        "delta": -3
+      },
+      "object": {
+        "local": [
+          [
+            12,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -16,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 2,
+      "primaryRead": [
+        1
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "READ",
+          "readIndex": 1,
+          "value": 0,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 33,
+        "column": 13,
+        "start": 1204,
+        "end": 1250,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 4,
+      "reportCheckIndex": 12,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": 1,
+        "right": 5,
+        "targetSide": "right",
+        "expected": 5,
+        "unit": "item",
+        "actual": 1,
+        "delta": -4
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ],
+          [
+            12,
+            3,
+            -4
+          ],
+          [
+            13,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ],
+          [
+            -16,
+            70,
+            16
+          ],
+          [
+            -15,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "OBSERVED_ARRIVALS",
+          "readIndex": 0
+        },
+        {
+          "kind": "OBSERVED_STOCK",
+          "readIndex": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 34,
+        "column": 13,
+        "start": 1264,
+        "end": 1303,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 5,
+      "reportCheckIndex": 13,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "<",
+        "leftType": "IntLiteral",
+        "rightType": "Int",
+        "leftReads": {
+          "offset": 0,
+          "count": 0
+        },
+        "rightReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "result": false,
+        "left": 1,
+        "right": 1,
+        "targetSide": "left",
+        "expected": 1,
+        "unit": "item",
+        "actual": 1,
+        "delta": 0
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ],
+          [
+            12,
+            3,
+            -4
+          ],
+          [
+            13,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ],
+          [
+            -16,
+            70,
+            16
+          ],
+          [
+            -15,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 35,
+        "column": 13,
+        "start": 1317,
+        "end": 1390,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 6,
+      "reportCheckIndex": 14,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "Int",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 1
+        },
+        "result": false,
+        "left": 1,
+        "right": 0
+      },
+      "object": {},
+      "readCount": 2,
+      "primaryRead": [],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "kind": "READ",
+          "readIndex": 1,
+          "value": 0,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "trial": "case-2",
+      "trialIndex": 1,
+      "source": {
+        "file": "src/row.rsl",
+        "line": 36,
+        "column": 13,
+        "start": 1404,
+        "end": 1490,
+        "path": "Inspect",
+        "reason": "timeline",
+        "chain": [
+          "Inspect"
+        ]
+      },
+      "time": {
+        "evaluatedGt": 241,
+        "firstViolationGt": 241,
+        "window": 0,
+        "startGt": 241,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "post"
+      },
+      "planCheckIndex": 7,
+      "reportCheckIndex": 15,
+      "code": "ASSERTION_FAILED",
+      "comparison": {
+        "operator": "==",
+        "leftType": "Int",
+        "rightType": "IntLiteral",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": 1,
+        "right": 0,
+        "targetSide": "right",
+        "expected": 0,
+        "unit": "item",
+        "actual": 1,
+        "delta": 1
+      },
+      "object": {
+        "local": [
+          [
+            11,
+            3,
+            -4
+          ]
+        ],
+        "world": [
+          [
+            -17,
+            70,
+            16
+          ]
+        ],
+        "part": "main"
+      },
+      "readCount": 1,
+      "primaryRead": [
+        0
+      ],
+      "reads": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "value": 1,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -104,12 +104,21 @@ public final class TargetProfile {
     private static void canonicalize(JsonElement element) {
         if (element.isJsonObject()) {
             var obj = element.getAsJsonObject();
-            var sorted = new TreeMap<>(obj.asMap());
-            obj.asMap().clear();
-            sorted.forEach((key, value) -> {
-                canonicalize(value);
-                obj.add(key, value);
-            });
+            // Profiles written by encode already have sorted keys. Check the children
+            // in place and rebuild only objects whose own key order changed.
+            boolean ordered = true;
+            String previous = null;
+            for (var entry : obj.entrySet()) {
+                String key = entry.getKey();
+                if (previous != null && previous.compareTo(key) > 0) ordered = false;
+                previous = key;
+                canonicalize(entry.getValue());
+            }
+            if (!ordered) {
+                var sorted = new TreeMap<>(obj.asMap());
+                obj.asMap().clear();
+                sorted.forEach(obj::add);
+            }
         } else if (element.isJsonArray()) {
             element.getAsJsonArray().forEach(TargetProfile::canonicalize);
         }

@@ -29,11 +29,15 @@ final class RouteFeedback {
         return report.has("members")?report.getAsJsonArray("members").asList():List.of(report);
     }
     static boolean candidateFault(JsonObject report,String candidate) {
+        return candidateFault(report,candidate,null);
+    }
+    static boolean candidateFault(JsonObject report,String candidate,String role) {
         boolean failed=false;
         for(var entry:members(report)) {
             var member=entry.getAsJsonObject();
             String status=value(member,"status");
             if(status.equals("PASS"))continue;
+            if(role!=null&&!role.equals(member.has("role")?value(member,"role"):"dut"))return false;
             if(!status.equals("FAIL") || !candidate.equals(value(member,"candidateId")))return false;
             var diagnostics=member.getAsJsonArray("diagnostics");
             if(diagnostics==null || diagnostics.isEmpty())return false;
@@ -51,7 +55,7 @@ final class RouteFeedback {
         var signature=new JsonArray();
         for(var entry:members(report)) {
             var member=entry.getAsJsonObject();
-            var row=fields(member,"test","specId","candidateId","profileId","status","inputs");
+            var row=fields(member,"test","role","member","specId","candidateId","profileId","status","inputs");
             signature.add(row);
             if(!"FAIL".equals(value(member,"status")))continue;
             var evidence=Json.read(Path.of(require(member,"report")).resolveSibling("observations.json"));

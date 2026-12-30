@@ -70,11 +70,22 @@ public final class Compile {
                          Map<String,String> edits,Path old,Path frozen,WorkBudget budget,
                          Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
                          Map<String,Blueprint.Source> testOrigins,JsonObject options,PatchPlan patch) throws IOException {
+        try (var scope=Semantics.bind(project.semanticRevision())) {
+            return compile(project,entry,test,parameters,out,edits,old,frozen,budget,origins,testParameters,testOrigins,options,patch);
+        }
+    }
+
+    private static Product compile(Project project,String entry,String test,Map<String,Object> parameters,Path out,
+                         Map<String,String> edits,Path old,Path frozen,WorkBudget budget,
+                         Map<String,Blueprint.Source> origins,Map<String,Object> testParameters,
+                         Map<String,Blueprint.Source> testOrigins,JsonObject options,PatchPlan patch) throws IOException {
         long charged=budget.count(WorkBudget.Kind.CANDIDATE);
         budget.spend(WorkBudget.Kind.PREPARATION,"read project and profile");
         var profile=targetProfile(project);
         var selected=patch!=null?patch.group():frozen==null?null:Acceptance.frozen(obj("spec",frozen.toAbsolutePath().toString()),project.root(),null);
         Scenario scenario=selected==null?null:selected.plan(patch==null?0:patch.pivot());
+        if((options.has("farmPlan") || options.has("farmSlots")) && (test==null || selected!=null))
+            throw new IllegalArgumentException("FARM_PLAN_REQUIRES_NEW_TEST 统计计划必须在编译新测试时冻结");
         if (patch==null && selected!=null && selected.members().stream().map(Acceptance.Member::role).distinct().count()>1)
             throw new IllegalArgumentException("MULTIPLE_ROLES 多角色请分别生成候选，再整体复验");
         var units=new TreeMap<>(project.sources(entry,test,scenario==null?null:scenario.target()));
@@ -84,6 +95,8 @@ public final class Compile {
         String target=entry==null||entry.isBlank()?(scenario==null?project.entry():scenario.target()):entry;
         RslCompiler.Output compiled;
         if(old==null && options.has("incrementalFrom"))old=Arguments.path(options,"incrementalFrom");
+        if (old!=null && !project.semanticRevision().equals(BlueprintIO.readManifest(old).semanticRevision()))
+            throw new IllegalArgumentException("SEMANTIC_REVISION 增量候选与工程的语义修订不一致，请另建候选");
         Path former=old==null?null:Arguments.sidecars(old).resolve("ir/layout.json");
         Layout.Site site=site(options);
         try(var frontier=new LayoutFrontier(patch==null);
@@ -108,6 +121,7 @@ public final class Compile {
             var initial=compiler.compileTest(test,entry,parameters,budget,origins,testParameters,testOrigins);
             compiled=initial.output();
             scenario=WorldCopy.freeze(initial.scenario(),project.root());
+            scenario=FarmReports.freeze(scenario,options);
         } else {
             if (!testParameters.isEmpty()) throw new IllegalArgumentException("测试参数需要 --test");
             compiled=compiler.compile(target,parameters,budget,origins);

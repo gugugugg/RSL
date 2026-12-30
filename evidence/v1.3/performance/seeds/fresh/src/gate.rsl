@@ -1,0 +1,43 @@
+module bench.fresh
+
+component Valve(delay: Duration) {
+    self[0..=2,0,0] = mc.smooth_stone
+    self[0,1,0] = mc.redstone_wire
+    self[1,1,0] = repeater(output = +X, delay = delay)
+    self[2,1,0] = mc.redstone_wire
+    input start: Signal<Bool> at self[0,1,0] face -X
+    output finish: Signal<Bool> at self[2,1,0] face +X
+}
+machine Gate {
+    place Valve(3rt) as red at (-2,0,2)
+    place Valve(1rt) as blue at (-2,0,5)
+    place Valve(2rt) as pink at (-2,0,8)
+    expose red.start as pull
+    expose blue.start as lift
+    expose pink.start as turn
+    expose red.finish as stop
+    expose blue.finish as hold
+    expose pink.finish as reset
+}
+environment Ridge {
+    world = empty(mc.overworld)
+    chunks = loaded
+    mount = Pos(-14,109,23)
+}
+testbench Rust for Gate() in Ridge() {
+    setup {
+        drive dut.pull = false
+        drive dut.lift = false
+        drive dut.turn = false
+        wait 8gt
+    }
+    timeline {
+        drive dut.pull = true
+        drive dut.lift = true
+        drive dut.turn = true
+        wait 8gt
+        expect firstRise(dut.stop, phase = pre) == 4gt
+        expect firstRise(dut.hold, phase = pre) == 2gt
+        expect firstRise(dut.reset, phase = pre) == 4gt
+    }
+}

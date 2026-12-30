@@ -83,6 +83,7 @@ public final class ActionValues extends ValueProgram {
                 spatialReads=spatialReader==null?null:spatialReader.get();
                 if(spatialReads==null)throw new Missing("缺少动作位置的空间实读");
                 spatial=new AssertionRead(bp,this);
+                if(observer!=null)spatial.observeWith(observer);
                 for(var point:spatialReads)spatial.spatial(gt,phase,point.getAsJsonObject());
             }
             return spatial.capturedSpatial(e,gt,phase);

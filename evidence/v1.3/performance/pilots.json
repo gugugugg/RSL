@@ -1,0 +1,336 @@
+[
+  {
+    "tag": "speedA",
+    "sample": "client",
+    "options": "-XX:TieredStopAtLevel=1",
+    "runs": [
+      "run-5f1d0e94-fd01-407b-97ba-eab86e253436",
+      "run-dc4bd00a-da83-4f8c-b61b-1e2337c256bf"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 32586.4344,
+    "submitToSealMs": [
+      15349.5432,
+      15284.4476
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "compact",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseCompactObjectHeaders -XX:+UseParallelGC -Xms640m",
+    "runs": [
+      "run-588646d9-f5be-44f3-b18a-d859a4847dff",
+      "run-cc3e8d14-c464-40cd-b5d3-f13a254bf897"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 31328.8939,
+    "submitToSealMs": [
+      14827.0308,
+      14485.7543
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "fast",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms768m -XX:CompileThresholdScaling=0.25 -XX:CICompilerCount=3",
+    "runs": [
+      "run-41ac72e3-e0a5-4da1-82ae-db596e68902c",
+      "run-ba7046f0-4869-4260-b494-0e4258d17869"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 31337.6952,
+    "submitToSealMs": [
+      15094.7457,
+      14635.7396
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "mixed",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseG1GC -Xms768m -XX:CompileThresholdScaling=0.4 -XX:CICompilerCount=3",
+    "runs": [
+      "run-6e644656-8973-4f79-9c73-bbed7044e3ed",
+      "run-b7e72e9e-50a9-4191-b4bd-0f820dddb667"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 33271.5798,
+    "submitToSealMs": [
+      16170.7636,
+      15184.1986
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "parallel",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms640m",
+    "runs": [
+      "run-9540db83-a5e7-4c04-9b9e-bffc20d2252b",
+      "run-5f3c7850-1b47-44c8-8e87-a3c8a810ced1"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 32148.7723,
+    "submitToSealMs": [
+      15141.7745,
+      15230.921
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "ref",
+    "options": "",
+    "runs": [
+      "run-143236e2-ba69-4b03-9f44-3b57f821a944",
+      "run-d617df91-5c5d-496b-a923-2121f5ad89d7"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 34739.4974,
+    "submitToSealMs": [
+      16274.7165,
+      15844.0459
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "serial",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xms640m",
+    "runs": [
+      "run-b939a88f-3300-45d6-a8e9-808f9b1eb016",
+      "run-f68e6d27-ceb6-4ac8-8a02-bb19722ebfae"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 34206.5081,
+    "submitToSealMs": [
+      16308.3441,
+      15954.554
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedA",
+    "sample": "wide",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms768m -XX:CompileThresholdScaling=0.5 -XX:+UseCompactObjectHeaders -XX:CICompilerCount=4",
+    "runs": [
+      "run-8b1e75f6-602e-4391-a6b3-ae39bd3cb4f6",
+      "run-135a41f3-754e-4b96-a5b6-b44070d3ffef"
+    ],
+    "version": "kit05",
+    "workload": "edit",
+    "totalEditToFactsMs": 31684.6296,
+    "submitToSealMs": [
+      15080.6685,
+      14991.3221
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "air",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms896m -XX:CompileThresholdScaling=0.12 -XX:CICompilerCount=2 -XX:+UseCompactObjectHeaders",
+    "runs": [
+      "run-5ea36ff2-9601-4bdb-b358-5692f2b02019",
+      "run-c5312076-5eec-4d7d-b26d-96b00ea539b2"
+    ],
+    "version": "kit06",
+    "workload": "edit",
+    "totalEditToFactsMs": 31418.5486,
+    "submitToSealMs": [
+      14583.5724,
+      15162.7662
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "air.dense",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms896m -XX:CompileThresholdScaling=0.12 -XX:CICompilerCount=2 -XX:+UseCompactObjectHeaders",
+    "runs": [
+      "run-1f77c20a-6570-4285-8b89-5d02d8cfc57f"
+    ],
+    "version": "kit06",
+    "workload": "dense",
+    "totalEditToFactsMs": 34086.6947,
+    "submitToSealMs": [
+      32889.551
+    ],
+    "gt": [
+      5576
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "fast.dense",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms768m -XX:CompileThresholdScaling=0.25 -XX:CICompilerCount=3",
+    "runs": [
+      "run-e9d0326a-32a2-41a5-9a28-3ad2670341e2"
+    ],
+    "version": "kit06",
+    "workload": "dense",
+    "totalEditToFactsMs": 34495.7729,
+    "submitToSealMs": [
+      33343.3931
+    ],
+    "gt": [
+      5576
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "floor",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms896m -XX:CompileThresholdScaling=0.02 -XX:CICompilerCount=3",
+    "runs": [
+      "run-cd5cdbde-44bd-4df8-88a4-1ec9a8dd50d0",
+      "run-ac3160a4-0fdb-4f49-a06c-c710cf6d08a3"
+    ],
+    "version": "kit06",
+    "workload": "edit",
+    "totalEditToFactsMs": 31878.0138,
+    "submitToSealMs": [
+      15397.9671,
+      14903.8565
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "mill",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms1152m -XX:CompileThresholdScaling=0.18 -XX:CICompilerCount=4",
+    "runs": [
+      "run-6d37197b-d0ed-4e7c-880f-cba7b86524bd",
+      "run-4c6a2729-ec1d-443e-8c92-b7f1ecd47b6e"
+    ],
+    "version": "kit06",
+    "workload": "edit",
+    "totalEditToFactsMs": 30885.7446,
+    "submitToSealMs": [
+      14741.6061,
+      14319.3261
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "old",
+    "options": "",
+    "runs": [
+      "run-be8c4e37-0271-4b9e-821b-ca2bceb2fe6e",
+      "run-9844d22c-7305-495d-9267-44c12e5cbddf"
+    ],
+    "version": "stage8",
+    "workload": "edit",
+    "totalEditToFactsMs": 39903.8346,
+    "submitToSealMs": [
+      19199.317,
+      18295.9687
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "old.edit.2",
+    "options": "",
+    "runs": [
+      "run-98680b72-5cbf-43f1-87c6-835a41b067b7",
+      "run-0a00681c-d648-473b-9d6b-a6a5b1cc435d"
+    ],
+    "version": "stage8",
+    "workload": "edit",
+    "totalEditToFactsMs": 39921.8704,
+    "submitToSealMs": [
+      18471.3153,
+      19003.5853
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "small",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -XX:CompileThresholdScaling=0.16 -XX:CICompilerCount=3",
+    "runs": [
+      "run-6ac792c2-576e-4aa1-8f30-b4d3b3413e11",
+      "run-6436f28d-92b4-4d52-bca4-b1b53620347b"
+    ],
+    "version": "kit06",
+    "workload": "edit",
+    "totalEditToFactsMs": 30360.7808,
+    "submitToSealMs": [
+      14690.8726,
+      14058.8165
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  },
+  {
+    "tag": "speedB",
+    "sample": "tiny",
+    "options": "-XX:TieredStopAtLevel=1 -XX:+UseParallelGC -Xms896m -XX:CompileThresholdScaling=0.065 -XX:CICompilerCount=2",
+    "runs": [
+      "run-7fedda4c-6257-4948-8665-c67017249810",
+      "run-a88b3fe5-f49d-4b10-9816-d1c2d3e9b0e3"
+    ],
+    "version": "kit06",
+    "workload": "edit",
+    "totalEditToFactsMs": 30838.9674,
+    "submitToSealMs": [
+      14325.821,
+      14648.6321
+    ],
+    "gt": [
+      24,
+      24
+    ]
+  }
+]

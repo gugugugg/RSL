@@ -1,0 +1,889 @@
+{
+  "previousCases": [
+    "altered",
+    "branch",
+    "changed",
+    "cohort-group",
+    "dual",
+    "empty",
+    "flow-group",
+    "frozen",
+    "imported",
+    "legacy-conflict",
+    "legacy-empty",
+    "legacy-journey",
+    "legacy-median",
+    "legacy-missing",
+    "legacy-missingAndERROR",
+    "legacy-missingAndFAIL",
+    "legacy-paired",
+    "legacy-permuted",
+    "legacy-predefinedMinimum",
+    "legacy-promised-machine",
+    "legacy-promised-script",
+    "legacy-promised-site",
+    "legacy-repeatPair",
+    "legacy-sameRun",
+    "legacy-seeds",
+    "legacy-three",
+    "legacy-unknownParticipation",
+    "manualFirst",
+    "pair",
+    "profile",
+    "self",
+    "twin",
+    "wrong-source",
+    "zero"
+  ],
+  "originalCases": {
+    "altered": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "REPORT_REJUDGE_MISMATCH_metrics",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "MISSING_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "branch": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "BRANCH_MISMATCH",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "MISSING_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "changed": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "OBSERVATION_ARCHIVE_MISMATCH",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "MISSING_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "cohort-group": {
+      "formal": false,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "settledDrops",
+      "planId": "sampling-de854af7-bd2d-3f04-8c2c-9e786c94df7b",
+      "scheduled": 1,
+      "unit": "items",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "cross02": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "naturalSpawns",
+      "planId": "sampling-217b8159-8129-3379-813a-1808c6f0d014",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "cross",
+          "measurement": {
+            "minimum": 18.0,
+            "maximum": 18.0
+          },
+          "values": {
+            "naturalSpawns": 18,
+            "settlements": 12,
+            "settledDrops": 14,
+            "targetEnding": 50,
+            "firstDelivery": {
+              "minimum": 14,
+              "maximum": 14
+            },
+            "onTime": {
+              "minimum": 14,
+              "maximum": 14
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "collectionRate": {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "unit": "ratio"
+            }
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "dual": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-64ed6371-a1dd-3b72-8403-974d39dc0e75",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "dual",
+          "reason": "REPORT_REJUDGE_MISMATCH_metrics",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "dual05-final": {
+      "status": "FAIL",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-64ed6371-a1dd-3b72-8403-974d39dc0e75",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "dual",
+          "reason": "FAIL",
+          "values": {
+            "naturalSpawns": 0,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "empty": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-019e64d0-791e-3c4b-a3b3-8d4b6a189d7a",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "empty",
+          "reason": "MISSING_PARTICIPATION_EVIDENCE",
+          "values": {
+            "naturalSpawns": 0,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "entry05-final": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "entered",
+      "planId": "sampling-dbd01a05-daa1-3173-b9e5-dcd2901e33ac",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "entry",
+          "measurement": {
+            "minimum": 50.0,
+            "maximum": 50.0
+          },
+          "values": {
+            "naturalSpawns": 67,
+            "settlements": 61,
+            "settledDrops": 70,
+            "targetEnding": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "onTime": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTransit": {
+              "minimum": 70,
+              "maximum": 70
+            },
+            "collectionRate": {
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "unit": "ratio"
+            },
+            "entered": 50
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "flow-group": {
+      "formal": false,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "firstDelivery",
+      "planId": "sampling-ac575365-c995-31d9-8f8a-bd32e78ade87",
+      "scheduled": 1,
+      "unit": "items",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "onTime": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "frozen": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-7489ceb4-cef5-3376-bc8d-7b7f76401f2c",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "FROZEN_SAMPLING_PLAN_MISMATCH",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "FROZEN_SAMPLING_PLAN_MISMATCH",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "imported": {
+      "status": "FAIL",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 2,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        },
+        {
+          "id": "right",
+          "measurement": {
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "values": {
+            "naturalSpawns": 2,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": [
+        "DUPLICATE_RECORD"
+      ]
+    },
+    "incomplete": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 1,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        },
+        {
+          "id": "right",
+          "reason": "MISSING_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "manualFirst": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "naturalSpawns",
+      "planId": "sampling-5d457df2-9b2e-3c05-8031-08d9e96ecfc1",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": [
+        "UNVERIFIED_SAMPLE"
+      ]
+    },
+    "misbound": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 1,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        },
+        {
+          "id": "right",
+          "reason": "FROZEN_SAMPLING_PLAN_MISMATCH",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "pair": {
+      "status": "FAIL",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 2,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 1,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        },
+        {
+          "id": "right",
+          "measurement": {
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "values": {
+            "naturalSpawns": 2,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "profile": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "NATIVE_PROFILE_MISMATCH",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "MISSING_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "quay02": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "firstDelivery",
+      "planId": "sampling-460795c3-9dd6-3a25-ad89-2d0afb95f4bb",
+      "scheduled": 1,
+      "unit": "items",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "quay",
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "values": {
+            "targetEnding": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "self": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-271149db-4c69-3e94-9a9f-965c6ed411ae",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "left",
+          "reason": "SELF_REPORTED_SAMPLE",
+          "values": {}
+        },
+        {
+          "id": "right",
+          "reason": "SELF_REPORTED_SAMPLE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "tower": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "collectionRate",
+      "planId": "sampling-d0dbc197-668b-3c29-a4a5-69c080409ae4",
+      "scheduled": 1,
+      "unit": "ratio",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "tower",
+          "reason": "MISSING_TARGET_OBSERVATION",
+          "values": {
+            "naturalSpawns": 74,
+            "settlements": 57,
+            "settledDrops": 65,
+            "firstDelivery": {
+              "minimum": 62,
+              "maximum": 62
+            },
+            "onTime": {
+              "minimum": 65,
+              "maximum": 65
+            },
+            "inTransit": {
+              "minimum": 3,
+              "maximum": 3
+            },
+            "collectionRate": {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "unit": "ratio"
+            }
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "tower05-final": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "collectionRate",
+      "planId": "sampling-d0dbc197-668b-3c29-a4a5-69c080409ae4",
+      "scheduled": 1,
+      "unit": "ratio",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "tower",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 58,
+            "settlements": 55,
+            "settledDrops": 62,
+            "targetEnding": 68,
+            "firstDelivery": {
+              "minimum": 62,
+              "maximum": 62
+            },
+            "onTime": {
+              "minimum": 62,
+              "maximum": 62
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "collectionRate": {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "unit": "ratio"
+            }
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "twin": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "naturalSpawns",
+      "planId": "sampling-14ce7d42-f72b-306e-9dee-a5bd016d6d51",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "twin",
+          "measurement": {
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "values": {
+            "naturalSpawns": 0,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": []
+    },
+    "wrong-source": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "firstDelivery",
+      "planId": "sampling-83d19d65-07be-3980-b6b2-04ba2cd9940a",
+      "scheduled": 1,
+      "unit": "items",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "quay",
+          "reason": "MISSING_NATURAL_SOURCE",
+          "values": {}
+        }
+      ],
+      "excluded": []
+    },
+    "zero": {
+      "status": "INCONCLUSIVE",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "collectionRate",
+      "planId": "sampling-6dbd3902-e8ab-36da-86b0-cf59c7fcbec9",
+      "scheduled": 1,
+      "unit": "ratio",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "zero",
+          "reason": "NO_DROPS",
+          "values": {
+            "naturalSpawns": 0,
+            "settlements": 0,
+            "settledDrops": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "onTime": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          }
+        }
+      ],
+      "excluded": []
+    }
+  },
+  "rechecked": {
+    "dual05": {
+      "status": "FAIL",
+      "formal": false,
+      "valid": 0,
+      "nativeSamples": 0,
+      "metric": "naturalSpawns",
+      "planId": "sampling-64ed6371-a1dd-3b72-8403-974d39dc0e75",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "dual",
+          "reason": "FAIL",
+          "values": {
+            "naturalSpawns": 0,
+            "settlements": 0,
+            "settledDrops": 0
+          }
+        }
+      ],
+      "excluded": [],
+      "condition": {
+        "status": "FAIL",
+        "responsibility": "site",
+        "reason": "NO_SINGLE_OBSERVER"
+      }
+    },
+    "entry05": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "entered",
+      "planId": "sampling-dbd01a05-daa1-3173-b9e5-dcd2901e33ac",
+      "scheduled": 1,
+      "unit": "entities",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "entry",
+          "measurement": {
+            "minimum": 50.0,
+            "maximum": 50.0
+          },
+          "values": {
+            "naturalSpawns": 67,
+            "settlements": 61,
+            "settledDrops": 70,
+            "targetEnding": 0,
+            "firstDelivery": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "onTime": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "inTransit": {
+              "minimum": 70,
+              "maximum": 70
+            },
+            "collectionRate": {
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "unit": "ratio"
+            },
+            "entered": 50
+          }
+        }
+      ],
+      "excluded": [],
+      "condition": {
+        "status": "PASS"
+      }
+    },
+    "tower05": {
+      "status": "PASS",
+      "formal": true,
+      "valid": 1,
+      "nativeSamples": 1,
+      "metric": "collectionRate",
+      "planId": "sampling-d0dbc197-668b-3c29-a4a5-69c080409ae4",
+      "scheduled": 1,
+      "unit": "ratio",
+      "minimum": 1,
+      "samples": [
+        {
+          "id": "tower",
+          "measurement": {
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "values": {
+            "naturalSpawns": 58,
+            "settlements": 55,
+            "settledDrops": 62,
+            "targetEnding": 68,
+            "firstDelivery": {
+              "minimum": 62,
+              "maximum": 62
+            },
+            "onTime": {
+              "minimum": 62,
+              "maximum": 62
+            },
+            "inTransit": {
+              "minimum": 0,
+              "maximum": 0
+            },
+            "collectionRate": {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "unit": "ratio"
+            }
+          }
+        }
+      ],
+      "excluded": [],
+      "condition": {
+        "status": "PASS"
+      }
+    }
+  }
+}

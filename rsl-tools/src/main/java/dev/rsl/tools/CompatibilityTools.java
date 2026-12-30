@@ -99,8 +99,14 @@ final class CompatibilityTools {
             var units=new TreeMap<>(project.sources(str(bp.metadata(),"entry",bp.name())));
             units.putAll(Design.edits(file));
             if (!bp.metadata().has("revision")) issues.add("MISSING_SOURCE_REVISION");
-            else if (!Compile.revision(project,units).equals(require(bp.metadata(),"revision")))
+            else if (!Compile.revision(project,units).equals(require(bp.metadata(),"revision"))) {
                 issues.add("SOURCE_REVISION_CHANGED "+require(bp.metadata(),"revision"));
+                var recorded=bp.metadata().getAsJsonObject("editPolicy");
+                if (recorded!=null && (!project.editableParameters().equals(new TreeSet<>(strings(recorded,"parameters")))
+                        || !project.editableNetworks().equals(new TreeSet<>(strings(recorded,"networks")))
+                        || !project.editableImplementations().equals(new TreeSet<>(strings(recorded,"implementations")))))
+                    issues.add("LOCAL_EDIT_SCOPE_CHANGED 本机 rsl.toml [edit] 与历史候选不同，请按本机授权重新构建或核准原范围");
+            }
             if (target==null) return;
             if (!target.minecraft().equals(project.minecraft())) issues.add("TARGET_MINECRAFT "+project.minecraft());
             if (!project.loader().equals(target.loader()) && !(project.loader().equals("fabric")

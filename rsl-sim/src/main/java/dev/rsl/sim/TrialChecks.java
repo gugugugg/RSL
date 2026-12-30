@@ -58,9 +58,15 @@ final class TrialChecks {
         var channels=Signals.channels(bp,name);
         return !channels.isEmpty() && channels.stream().allMatch(p->p.direction().equals("input"));
     }
-    Result evaluate(Scenario.Check check) {
+    Result evaluate(Scenario.Check check,ReadTrace capture) {
         boolean preparing="setup".equals(check.source().reason());
         var read=preparing?setup:timeline;
+        if(capture==null)return evaluate(check,read,preparing,null);
+        read.observeWith(capture);
+        try { return evaluate(check,read,preparing,capture); }
+        finally { read.observeWith(null); }
+    }
+    private Result evaluate(Scenario.Check check,AssertionRead read,boolean preparing,ReadTrace capture) {
         var expression=check.expression();
         boolean eventually=check.mode().equals("eventually");
         int start=eventually?number(expression,"eventStartGt",check.gt()):preparing?-plan.warmup():0;
@@ -73,7 +79,9 @@ final class TrialChecks {
         AssertionRead.Result chosen=null,missing=null;
         int missedAt=tick;
         while(true) {
+            if(capture!=null)capture.begin(tick);
             var outcome=eventually?read.evaluateEventually(expression,tick,"post"):read.evaluateAt(expression,tick,"post");
+            if(capture!=null)capture.finish(outcome);
             seen.addAll(outcome.ports());
             chosen=outcome;
             if(outcome.status().equals("ERROR") || report)break;
@@ -86,6 +94,7 @@ final class TrialChecks {
             }
             tick++;
         }
+        if(capture!=null)capture.select(tick,chosen.value());
         var status=Judge.Status.valueOf(chosen.status());
         boolean effect=eventually && expression.has("inputEffect") && expression.get("inputEffect").getAsBoolean();
         boolean ineffective=effect && status==Judge.Status.FAIL;

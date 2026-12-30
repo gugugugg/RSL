@@ -1,14 +1,20 @@
+function Read-RslWorldPlan {
+    param([string]$InputRef,[string]$Mode,[switch]$Client)
+    if ($Client -or $Mode -notin 'execute','batch') { return }
+    $file=Join-Path $InputRef 'scenario.json'
+    if (Test-Path -LiteralPath $file -PathType Leaf) {
+        Get-Content -LiteralPath $file -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 100
+    }
+}
+
 # Each row receives the unchanged scenario and candidate in an independent native server.
 function Invoke-RslTrialWorlds {
     [CmdletBinding()]param(
         [string]$Root,[string]$Launcher,[string]$Dest,[string]$InputRef,
         [string]$Id,[string]$Mode,[string]$JavaHome,[string]$World,
-        [switch]$Offline,[switch]$Client,[int]$Window
+        [switch]$Offline,[switch]$Client,[int]$Window,[System.Collections.IDictionary]$Plan
     )
     if ($Client -or $Mode -notin 'execute','batch' -or $null -ne $env:RSL_TRIAL_INDEX) { return $false }
-    $scenario=Join-Path $InputRef 'scenario.json'
-    if (!(Test-Path -LiteralPath $scenario)) { return $false }
-    $plan=Get-Content -LiteralPath $scenario -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 100
     if ($plan.trials.Count -lt 2) { return $false }
     if ([IO.Path]::GetFileName($Id) -ne $Id -or $Id -in '.','..') { throw '运行号不能是路径' }
     $out=Join-Path $Dest $Id
@@ -16,8 +22,6 @@ function Invoke-RslTrialWorlds {
     [IO.Directory]::CreateDirectory($out) | Out-Null
     $folders=[Collections.Generic.List[string]]::new()
     $tests=[xml]'<testsuite/>'
-    $advanced=[long]0
-    $used=[Collections.Generic.List[object]]::new()
     $saved=$env:RSL_TRIAL_INDEX
     try {
         for ($index=0; $index -lt $plan.trials.Count; $index++) {
@@ -25,7 +29,7 @@ function Invoke-RslTrialWorlds {
             $run=Join-Path $out "trials/$index"
             $child=Join-Path $run $Id
             $folders.Add($child)
-            $launch=@{ Results=$run; Mode=$Mode; Id=$Id; InputPath=$InputRef; Offline=$Offline; JavaHome=$JavaHome }
+            $launch=@{ Results=$run; Mode=$Mode; Id=$Id; InputPath=$InputRef; Offline=$Offline; JavaHome=$JavaHome; TrialPlan=$Plan }
             if($Window){$launch.Window=$Window}
             if($World){$launch.World=$World}
             try {
@@ -37,14 +41,8 @@ function Invoke-RslTrialWorlds {
                         Copy-Item -LiteralPath $path -Destination "$out/$file"
                     }
                 }
-                if (Test-Path -LiteralPath "$child/tick-usage.json") {
-                    $account=Get-Content -LiteralPath "$child/tick-usage.json" -Raw | ConvertFrom-Json -AsHashtable
-                    $advanced+=$account.advancedGt
-                    foreach($usage in $account.tickUsage){$used.Add($usage)}
-                    $account.advancedGt=$advanced
-                    $account.tickUsage=$used
-                    $account | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath "$out/tick-usage.json" -Encoding utf8NoBOM
-                }
+                # A partial sum must not stand in for a missing trial receipt.
+                # TrialArchive publishes aggregate usage only after checking every world.
             }
             [xml]$result=Get-Content -LiteralPath "$child/gametest.xml" -Raw
             $null=$tests.DocumentElement.AppendChild($tests.ImportNode($result.DocumentElement,$true))

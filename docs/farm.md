@@ -102,13 +102,100 @@ report rate(collected)
 
 | 目的 | `farm_statistics` 的计划参数和读回字段 |
 | --- | --- |
-| 选择指标 | `metric` 可取 `naturalSpawns`、`generated`、`net`、`intake`、`firstDelivery`。取 `rate` 时用 `sourceMetric` 选分子，默认首次送达。用 `item`、`entity`、`group`、`query` 锁定观测对象。 |
-| 核对条件 | `windowGt` 是完整观察刻数，`observer` 指定玩家。`afkGt`、`participatedGt` 分别记录在指定位置和实际参与生成判定的时间。确认离开时保留完整分母和零产。 |
+| 选择指标 | 用 `metric` 指定测量项，用 `item`、`entity`、`group`、`query` 锁定观测对象。选择 `report rate(group)` 对应的组，也能读同一出生群体的 `settlements` 和 `settledDrops`。 |
+| 核对条件 | `windowGt` 是完整观察刻数，`observer` 指定玩家。`afkGt`、`eligibleGt`、`participatedGt` 分别记录在位、具备资格和实际参与生成判定的时间。确认离开时保留完整分母和零产。 |
 | 对全程承诺归责 | `requireAfk` 要求全程在位，`requireParticipation` 要求全程实际参与。`responsibility` 为 `site`、`script` 或 `machine`。场地条件失败、脚本错误和机器违约分别列出。缺必要参与证据时条件为 `UNKNOWN`。 |
 | 比较两组 | `pairs` 的每项含 `id`、`left`、`right`，引用预定样本号。`compareBy` 声明比较变量。每对取左减右，全部有效对等权计算。用 `minimum` 指定最低有效数，默认要求全部预定配对。 |
 | 判断阈值 | `threshold` 形如 `{"op":">","value":0}`。`statistic` 默认为 `mean`，也可用 `median`、`p90`、`percentile`。最近秩法下 0 和 20 的中位数为 0。归因范围跨越阈值时保留 `INCONCLUSIVE`。 |
 
 没有阈值时结果以测量为主，查看 `valid`、`scheduled`、`samples`、`pairs`、`excluded` 和 `distribution`。更换世界种子时分列统计。接口同样可以用 `rsl.bat api logistics_review @request.json --json`、`rsl.bat api farm_statistics @request.json --json` 或 MCP 调用。
+
+### 正式指标与来源
+
+`metric` 直接选测量项，`sourceMetric` 只用于 `count`、`rate` 和 `perGameHour`，默认 `firstDelivery`。`count` 可选实体数和物品件数。后两项按每 72000 游戏刻折算，只接受在窗口中累计的量。样本序号 `ordinal`、窗口长度和挂机时长只用于核对条件，不能作为产量。
+
+| 计量 | 可用的 `metric` | 允许折算每游戏小时 |
+| --- | --- | --- |
+| 窗内自然出生、进入、分裂、子代和结算的实体数 | `naturalSpawns`、`entered`、`splits`、`children`、`settlements` | 是 |
+| 截止时尚未见结算的实体数 | `unsettled` | 否 |
+| 产物、净增、运送和损失件数 | `settledDrops`、`generated`、`net`、`intake`、`firstDelivery`、`lossBeforeDelivery`、`dropped`、`onTime` | 是 |
+| 开始与截止时的存量、在途和去向 | `initial`、`ending`、`targetEnding`、`inTransit`、`inTarget`、`unknownDestination` | 否 |
+| 每条相容历史内按期送达件数占实际掉落件数的比率 | `collectionRate` | 否 |
+
+`entity`、`region`、`by` 约束自然出生来源。若按史莱姆分组核对首次送达，订阅时给 `newDeliveries` 指定 `source = group`，或按真实出生订阅和冻结的 `targets` 另算。仅有无来源到箱流时，即使确实注入并收到史莱姆球，也缺少自然来源证明。`initial`、`ending`、`net`、`generated`、`intake` 和 `targetEnding` 可用 `item` 过滤，不提供按自然出生来源归属的量。
+
+`entered` 必须冻结 `entryRegion`。进入按实际从区域外到区域内的变动判定，窗口内同一身份多次进入只算一次。下面的入口位于 `main` 分区的本地坐标中。`entryBy` 可选 `point`、`overlap`、`contained`，省略时沿用 `by`，再缺省为 `point`。
+
+```python
+plan = {
+    "formal": True, "metric": "entered", "windowGt": 4000,
+    "entryRegion": {"part": "main", "positions": [
+        {"x": x, "y": 4, "z": z} for x in range(2, 14) for z in range(1, 4)
+    ]},
+    "entryBy": "point",
+    "targets": ["main@7,1,0#26", "main@8,1,0#26"],
+    "frozen": [{"id": "tower"}],
+}
+```
+
+原生记录的 `entryObservers` 给出入口、空间判据和监听时段。监听覆盖窗口且无人进入，`entered` 为 0。没有匹配的入口证据时保留未观测。目标持有者按分区、位置及可选的槽号核对。木桶槽号从 0 开始，`#26` 可以确认为空，`#27` 超出实际槽数，不能据此判定末存为 0。
+
+只查某处末存时，设 `metric="targetEnding"` 并给出 `targets`。无需额外写到箱查询。系统核对指定持有者的实际盘点、槽位变动前后数量和截止时点。同一试次中无关的自然生成订阅不影响独立盘点。显式要求挂机者在位或收集路径覆盖时，仍核对相应承诺。
+
+### 在运行前登记一对站位
+
+正式统计使用 `rsl-1.0-draft.3`。在两个已经锁定的工程中使用相同的实体、场地、安装位置和测试，唯一改动为 `keeper` 的 X 坐标。下例的 `Trace` 在预热后订阅 `naturalSpawns(mc.slime, region = dut.levels)`，等待 720 刻后用 `report rate(group)` 固定窗口。两侧 `trialSeed` 均为 851，世界种子均为 0。把 `projects` 换成自己的两个工程目录。若两个环境在同一个工程中，分别传入对应的测试名即可。
+
+```python
+import sys
+import time
+sys.path.insert(0, "sdk/python")
+from rsl import Client
+
+projects = {"left": "farm-a", "right": "farm-b"}
+plan = {
+    "formal": True, "metric": "naturalSpawns", "entity": "minecraft:slime",
+    "observer": "keeper", "requireAfk": True, "windowGt": 720,
+    "frozen": [
+        {"id": "left", "afk": {"x": 232.0, "y": 11.0, "z": 264.5}},
+        {"id": "right", "afk": {"x": 231.0, "y": 11.0, "z": 264.5}},
+    ],
+    "compareBy": ["afk"],
+    "pairs": [{"id": "station", "left": "left", "right": "right"}],
+    "threshold": {"op": ">", "value": 0},
+}
+samples = []
+with Client(mcp=True) as rsl:
+    for slot, project in projects.items():
+        info = rsl.project_inspect(project)
+        build = rsl.design_compile(
+            project=project, test="Trace", revision=info["revision"],
+            profile_id=info["profileId"], farm_plan=plan, farm_slots={"default": slot},
+        )
+        job = rsl.sim_run(build["blueprint"], project=project, spec_id=build["specId"],
+                          root_job_id=build["rootJobId"], offline=True)
+        while not rsl.job_status(job["jobId"], project=project)["done"]:
+            time.sleep(0.5)
+        result = rsl.job_result(job["jobId"], project=project)
+        report = result.get("result", result)["report"]
+        samples.append({"id": slot, "trial": "default", "report": report})
+    comparison = rsl.farm_statistics(plan, samples)
+    print(comparison["status"], comparison["nativeSamples"], comparison["pairs"])
+```
+
+编译接口的 JSON 参数名为 `farmPlan` 和 `farmSlots`。同一份计划随冻结规格存档。`farmSlots` 把实际试次名映射到预定样本号，多个试次可以在一次编译中登记。运行时使用编译返回的 `specId`。统计时传成员报告，保留同目录中的原始观测、执行回执、蓝图、规格和历史。统计服务重新判读原件，以原始运行和试次去重。重放、分支和同一试次的工程副本不能增加样本。直接提供数字可作计算演示，此时 `formal` 为假，`nativeSamples` 为 0。早期 `draft.2` 报告沿用原有统计口径。
+
+配对时按实际布置核对跨编译的机器，原始 `candidateId` 仍保留在每个样本中。站位、玩家身份、区块和地形、规则、目标档案、随机序列、输入、预热、观察窗和收集边界均参与核对。只有 `compareBy` 列出且在双方 `frozen` 中预先给出对应值的条件可以变化。两边都缺试验随机序列会得到 `MISSING_PAIR_KEY_randomSeries`。在上述例子中，若左侧出生 1 只、右侧 2 只，则有两个有效试次、一对差值 −1，阈值判定为 `FAIL`。少一侧时仍列出已测一侧，配对原因为 `MISSING_SAMPLE`，结论为 `INCONCLUSIVE`。
+
+### 查明低产或漏收发生在哪个阶段
+
+先看 `samples[].raw.condition.byPlayer` 及 `participationPeriods`。逐个时段核对主体、维度、目标区块和原生判定时间。`requireEligible` 要求全程具备资格。`NOT_SELECTED` 表示有资格但本次未被选中，`INELIGIBLE` 表示无资格，`PARTICIPATED` 表示原版局部生物上限查询实际用到了该玩家。未指定玩家时，同一人须贯穿整个要求时段。甲在位、乙参与不能合并。跨区块出生时，`condition.crossChunkBirths` 还列出发起区块和落点区块。发起时刻的主体证据缺失或仅有区块加载记录时，自然生成的必要条件为 `UNKNOWN`。
+
+再看 `raw.stages` 中各项的单位、来源和上下界。分裂子代跟随原始出生批次。未见结算的生物列为 `unsettled`，仅凭此项无法判断逃逸。首次到箱、在途、已确认损失、未知去向和包含旧货的末存分别列出。未观测到的阶段不会计为零。用 `fromGt` 和 `windowGt` 指定窗口时，已冻结的 `rate` 读数须与起点、时长同时相符。普通到箱查询会根据实际目标物品和批次重算截止刻的数量。
+
+按批次核查收集时，选择 `metric="collectionRate"`，用已有送达查询或 `targets=["main@7,1,0", "main@8,1,0"]` 指定持有者。收集率是每条相容历史内按时首达件数除以实际掉落件数，数值范围为 0 到 1。设置 `windowGt=4000`、`deadlineGt=300` 后，在 `timeline` 内预留 300 刻继续观察。第 3799 刻掉落、第 4050 刻到箱的货符合期限，恰在 `post(4099)` 到箱也符合，两者均不计入截至 `pre(4000)` 的首次送达量。查看 `raw.firstDelivery` 与 `raw.inTransit` 核对产量窗，查看 `raw.collection.onTime` 和 `latestDeadlineGt` 核对期限。清理阶段不能补足观察。
+
+完整观测到的零产量会计入 `distribution.zeroSamples`。零掉落时收集率无定义，`coverage` 为 `NO_DROPS`。若计划还要求验证收集路径，设置 `requireCollection=True`，未触发时相应结论为 `INCONCLUSIVE`。
 
 ## 早期专项史莱姆农场
 

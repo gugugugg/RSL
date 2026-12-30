@@ -1,0 +1,456 @@
+{
+  "edit": {
+    "n": 5,
+    "measuredPairCount": 5,
+    "B": 7264.9873,
+    "D": 4845.129,
+    "criterion": "D>B",
+    "numericResult": "NOT_MET",
+    "medianMs": [
+      38590.0675,
+      33631.4054
+    ],
+    "maxMs": [
+      40612.2286,
+      35404.4476
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 42890.5994,
+        "otherMs": 45892.8115,
+        "differenceMs": -3002.2121
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 49209.021,
+        "otherMs": 41944.0337,
+        "differenceMs": 7264.9873
+      },
+      {
+        "pair": 3,
+        "order": "AA",
+        "oldMs": 45429.7406,
+        "otherMs": 42540.0026,
+        "differenceMs": 2889.738
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 38590.0675,
+        "otherMs": 35404.4476,
+        "differenceMs": 3185.6199
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 40612.2286,
+        "otherMs": 34089.9262,
+        "differenceMs": 6522.3024
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 38756.1548,
+        "otherMs": 33559.7029,
+        "differenceMs": 5196.4519
+      },
+      {
+        "pair": 4,
+        "order": "BA",
+        "oldMs": 38476.5344,
+        "otherMs": 33631.4054,
+        "differenceMs": 4845.129
+      },
+      {
+        "pair": 5,
+        "order": "AB",
+        "oldMs": 35366.1217,
+        "otherMs": 31611.3269,
+        "differenceMs": 3754.7948
+      }
+    ]
+  },
+  "dense": {
+    "n": 5,
+    "measuredPairCount": 5,
+    "B": 4834.9597,
+    "D": 7291.1858,
+    "criterion": "D>B",
+    "numericResult": "MET",
+    "medianMs": [
+      43634.8149,
+      37221.7393
+    ],
+    "maxMs": [
+      46169.5687,
+      40311.459
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 52084.0212,
+        "otherMs": 52046.5097,
+        "differenceMs": 37.5115
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 52296.4894,
+        "otherMs": 49952.6123,
+        "differenceMs": 2343.8771
+      },
+      {
+        "pair": 3,
+        "order": "AA",
+        "oldMs": 47587.8479,
+        "otherMs": 52422.8076,
+        "differenceMs": -4834.9597
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 43178.5781,
+        "otherMs": 37738.1643,
+        "differenceMs": 5440.4138
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 46169.5687,
+        "otherMs": 40311.459,
+        "differenceMs": 5858.1097
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 43634.8149,
+        "otherMs": 36056.0397,
+        "differenceMs": 7578.7752
+      },
+      {
+        "pair": 4,
+        "order": "BA",
+        "oldMs": 44919.7813,
+        "otherMs": 37221.7393,
+        "differenceMs": 7698.042
+      },
+      {
+        "pair": 5,
+        "order": "AB",
+        "oldMs": 42057.5703,
+        "otherMs": 34766.3845,
+        "differenceMs": 7291.1858
+      }
+    ]
+  },
+  "silent": {
+    "n": 3,
+    "measuredPairCount": 3,
+    "B": 1557.0471,
+    "D": 2659.6663,
+    "criterion": "D>=-B",
+    "numericResult": "MET",
+    "medianMs": [
+      20502.7948,
+      16913.1404
+    ],
+    "maxMs": [
+      21624.2264,
+      17969.0258
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 22771.8156,
+        "otherMs": 23291.7635,
+        "differenceMs": -519.9479
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 21110.4257,
+        "otherMs": 19553.3786,
+        "differenceMs": 1557.0471
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 19572.8067,
+        "otherMs": 16913.1404,
+        "differenceMs": 2659.6663
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 21624.2264,
+        "otherMs": 15860.007,
+        "differenceMs": 5764.2194
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 20502.7948,
+        "otherMs": 17969.0258,
+        "differenceMs": 2533.769
+      }
+    ]
+  },
+  "door": {
+    "n": 3,
+    "measuredPairCount": 3,
+    "B": 1542.3578,
+    "D": 2529.275,
+    "criterion": "D>=-B",
+    "numericResult": "MET",
+    "medianMs": [
+      74390.5032,
+      69489.7867
+    ],
+    "maxMs": [
+      74640.0232,
+      72110.7482
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 79796.1604,
+        "otherMs": 79327.5651,
+        "differenceMs": 468.5953
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 77042.6242,
+        "otherMs": 75500.2664,
+        "differenceMs": 1542.3578
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 74390.5032,
+        "otherMs": 65317.2986,
+        "differenceMs": 9073.2046
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 71497.1732,
+        "otherMs": 69489.7867,
+        "differenceMs": 2007.3865
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 74640.0232,
+        "otherMs": 72110.7482,
+        "differenceMs": 2529.275
+      }
+    ]
+  },
+  "furnace": {
+    "n": 3,
+    "measuredPairCount": 3,
+    "B": 3944.6793,
+    "D": 2989.4357,
+    "criterion": "D>=-B",
+    "numericResult": "MET",
+    "medianMs": [
+      18566.6205,
+      15521.761
+    ],
+    "maxMs": [
+      18827.0922,
+      16624.2703
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 21394.4517,
+        "otherMs": 25339.131,
+        "differenceMs": -3944.6793
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 26339.8406,
+        "otherMs": 22661.5175,
+        "differenceMs": 3678.3231
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 18827.0922,
+        "otherMs": 16624.2703,
+        "differenceMs": 2202.8219
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 18511.1967,
+        "otherMs": 15521.761,
+        "differenceMs": 2989.4357
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 18566.6205,
+        "otherMs": 15001.0712,
+        "differenceMs": 3565.5493
+      }
+    ]
+  },
+  "fresh": {
+    "n": 3,
+    "measuredPairCount": 3,
+    "B": 543.3694,
+    "D": 2243.9004,
+    "criterion": "D>=-B",
+    "numericResult": "MET",
+    "medianMs": [
+      16757.3751,
+      14992.0465
+    ],
+    "maxMs": [
+      17289.9777,
+      15051.6112
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 19981.3464,
+        "otherMs": 20334.6806,
+        "differenceMs": -353.3342
+      },
+      {
+        "pair": 2,
+        "order": "AA",
+        "oldMs": 18529.8998,
+        "otherMs": 17986.5304,
+        "differenceMs": 543.3694
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 17289.9777,
+        "otherMs": 14992.0465,
+        "differenceMs": 2297.9312
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 16757.3751,
+        "otherMs": 15051.6112,
+        "differenceMs": 1705.7639
+      },
+      {
+        "pair": 3,
+        "order": "AB",
+        "oldMs": 16735.5516,
+        "otherMs": 14491.6512,
+        "differenceMs": 2243.9004
+      }
+    ]
+  },
+  "green": {
+    "n": 2,
+    "measuredPairCount": 2,
+    "B": 4540.3254,
+    "D": 4551.8223,
+    "criterion": "distribution",
+    "numericResult": "DISTRIBUTION",
+    "medianMs": [
+      29594.2887,
+      25042.4664
+    ],
+    "maxMs": [
+      31424.6671,
+      26062.3773
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 31055.234,
+        "otherMs": 26514.9086,
+        "differenceMs": 4540.3254
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 31424.6671,
+        "otherMs": 26062.3773,
+        "differenceMs": 5362.2898
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 27763.9104,
+        "otherMs": 24022.5556,
+        "differenceMs": 3741.3548
+      }
+    ]
+  },
+  "tower": {
+    "n": 2,
+    "measuredPairCount": 2,
+    "B": 588.576,
+    "D": 2943.7948,
+    "criterion": "distribution",
+    "numericResult": "DISTRIBUTION",
+    "medianMs": [
+      30387.4055,
+      27443.6107
+    ],
+    "maxMs": [
+      32576.2371,
+      28375.6192
+    ],
+    "control": [
+      {
+        "pair": 1,
+        "order": "AA",
+        "oldMs": 26990.6392,
+        "otherMs": 27579.2152,
+        "differenceMs": -588.576
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": "AB",
+        "oldMs": 32576.2371,
+        "otherMs": 28375.6192,
+        "differenceMs": 4200.6179
+      },
+      {
+        "pair": 2,
+        "order": "BA",
+        "oldMs": 28198.5739,
+        "otherMs": 26511.6022,
+        "differenceMs": 1686.9717
+      }
+    ]
+  }
+}

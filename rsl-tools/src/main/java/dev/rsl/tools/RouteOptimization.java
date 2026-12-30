@@ -56,8 +56,10 @@ final class RouteOptimization {
     private void measurements() {
         if(!request.has("plan") && !request.has("samples"))return;
         budget.spend(WorkBudget.Kind.VERIFY,rows(request,"samples").size(),"review paired site yields");
-        study=FarmStatistics.evaluate(request);
+        study=Semantics.isV3()?FarmReports.evaluate(request):FarmStatistics.evaluate(request);
         if("ERROR".equals(str(study,"status","")))throw new IllegalArgumentException("YIELD_PLAN "+str(study,"message",""));
+        if(Semantics.isV3() && (!yes(study,"formal",false) || study.has("status") &&
+                !"PASS".equals(str(study,"status",""))))return;
         var pair=strings(request,"pairedSites");
         if(pair.size()!=2 || pair.getFirst().equals(pair.getLast()))throw new IllegalArgumentException("YIELD_PLAN 需要两个场地 ID");
         if(study.has("left") && study.has("right") && study.get("valid").getAsInt()>=study.get("minimum").getAsInt()
@@ -84,7 +86,8 @@ final class RouteOptimization {
         if(!yields.containsKey(id))return;
         for(var sample:samples.getOrDefault(id,List.of())) {
             if(!sample.has("report"))continue;
-            if(!bp.candidateId().equals(str(sample,"candidateId",""))) {
+            if(!bp.candidateId().equals(str(sample,"candidateId","")) &&
+                    !(Semantics.isV3() && FarmStatistics.layoutId(bp).equals(str(sample,"layoutId","")))) {
                 missing.add("yield.candidateId");
                 return;
             }

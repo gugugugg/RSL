@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "trace_read": [
+      "summary",
+      "waveform",
+      "events",
+      "stats",
+      "scene",
+      "instances",
+      "breakpoints",
+      "evidence"
+    ],
+    "design_diagnose": [
+      "explain"
+    ],
+    "job_result": [
+      "summary"
+    ]
+  },
+  "cold": {
+    "source": "ORIGINAL",
+    "cacheHit": false,
+    "fullDecodes": 1,
+    "observationBytes": 68495,
+    "indexReadBytes": 0,
+    "indexVerificationBytes": 0,
+    "indexBytes": 0
+  },
+  "sameOrder": {
+    "records": 21,
+    "final": [
+      10,
+      "pre"
+    ]
+  },
+  "changed-window": "STALE_PAGE",
+  "changed-member": "CANDIDATE_MISMATCH",
+  "changed-role": "ROLE_MISMATCH",
+  "changed-limit": "STALE_PAGE",
+  "bad-range": "INVALID_WINDOW",
+  "out-not-allowed": "SELECTOR_CONFLICT",
+  "no-page-ref": "STALE_PAGE",
+  "no-write": 19,
+  "copied-evidence": "REFERENCE_MISMATCH",
+  "external-report": "PROJECT_MISMATCH",
+  "forged-pass": "EVIDENCE_MISMATCH",
+  "forged-obligation": "EVIDENCE_MISMATCH",
+  "removed-diagnostic": "EVIDENCE_MISMATCH",
+  "bad-index": {
+    "source": "INDEX_MISMATCH",
+    "cacheHit": false,
+    "fullDecodes": 1,
+    "observationBytes": 68495,
+    "indexReadBytes": 0,
+    "indexVerificationBytes": 7,
+    "indexBytes": 0
+  },
+  "replaced-origin": "STALE_REFERENCE",
+  "original-before-history": "run-d90e04ad-76bf-49c1-8891-00e5893fb6df",
+  "history-conflict": "HISTORY_RUN_MISMATCH",
+  "historical-only": [
+    "observations.json"
+  ],
+  "missing": [
+    "candidate.rsbp"
+  ]
+}

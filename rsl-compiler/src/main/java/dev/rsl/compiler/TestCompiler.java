@@ -379,6 +379,18 @@ final class TestCompiler {
             String name=entry.getKey();
             Expr arg=entry.getValue();
             if(name.equals("stack")) {
+                if(Semantics.isV3(Semantics.revision(deps))) {
+                    if(!(interpreter.eval(arg,local) instanceof Eval.Struct stack) || !stack.type().equals("ItemStack"))
+                        throw error(arg,"PLAYER","需要 ItemStack");
+                    // Keep component names and values in the same shape used by initial inventories.
+                    var item=Json.GSON.toJsonTree(stack.fields()).getAsJsonObject();
+                    var components=item.getAsJsonObject("components");
+                    SpatialRules.validateInventory(profile,item.get("id").getAsString(),item.get("count").getAsInt(),components);
+                    if(components.isEmpty())item.remove("components");
+                    item.addProperty("slot",integer(interpreter.eval(args.get("slot"),local)));
+                    data.add("inventory",Json.GSON.toJsonTree(List.of(item)));
+                    continue;
+                }
                 if(!(arg instanceof Call payload) || !key(payload).equals("stack"))
                     throw error(arg,"PLAYER","需要 stack(item,count)");
                 var supplied=payload.args();

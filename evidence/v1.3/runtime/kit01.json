@@ -1,0 +1,789 @@
+{
+  "build": "kit01",
+  "semanticRevision": "rsl-1.0-draft.2",
+  "directEngine": true,
+  "tier1": true,
+  "snapshotRemainingGt": [
+    4,
+    6
+  ],
+  "jobs": [
+    {
+      "jobId": "job-8ca91455-bb81-40fc-a68a-3cd09943b014",
+      "calls": [
+        [
+          1,
+          "design_compile"
+        ],
+        [
+          2,
+          "sim_run"
+        ],
+        [
+          3,
+          "history_restore"
+        ]
+      ],
+      "events": [
+        {
+          "seq": 11,
+          "event": "allocated",
+          "attempt": 2,
+          "runId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "3a95ff0e-a907-4545-9a28-6d4694bab746",
+          "allocated": 24
+        },
+        {
+          "seq": 13,
+          "event": "trial_started",
+          "attempt": 2,
+          "runId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+          "trialIndex": 0,
+          "allocation": "3a95ff0e-a907-4545-9a28-6d4694bab746",
+          "trial": "default"
+        },
+        {
+          "seq": 14,
+          "event": "settled",
+          "attempt": 2,
+          "runId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "3a95ff0e-a907-4545-9a28-6d4694bab746",
+          "actual": 24,
+          "allocated": 0
+        },
+        {
+          "seq": 21,
+          "event": "allocated",
+          "attempt": 3,
+          "runId": "run-65d906d8-428d-4595-97bb-f74d47e3faaf",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "7fd4e26b-e657-4d5c-a773-365403f7bd98",
+          "allocated": 24
+        },
+        {
+          "seq": 23,
+          "event": "trial_started",
+          "attempt": 3,
+          "runId": "run-65d906d8-428d-4595-97bb-f74d47e3faaf",
+          "trialIndex": 0,
+          "allocation": "7fd4e26b-e657-4d5c-a773-365403f7bd98",
+          "trial": "default"
+        },
+        {
+          "seq": 24,
+          "event": "settled",
+          "attempt": 3,
+          "runId": "run-65d906d8-428d-4595-97bb-f74d47e3faaf",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "7fd4e26b-e657-4d5c-a773-365403f7bd98",
+          "actual": 24,
+          "allocated": 0
+        },
+        {
+          "seq": 26,
+          "event": "allocated",
+          "attempt": 3,
+          "runId": "run-c683a9dc-db4c-478c-85f9-7c31e03a70da",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "29e44802-e36a-479d-82f7-cc67d2d4fc11",
+          "allocated": 24
+        },
+        {
+          "seq": 28,
+          "event": "trial_started",
+          "attempt": 3,
+          "runId": "run-c683a9dc-db4c-478c-85f9-7c31e03a70da",
+          "trialIndex": 0,
+          "allocation": "29e44802-e36a-479d-82f7-cc67d2d4fc11",
+          "trial": "default"
+        },
+        {
+          "seq": 29,
+          "event": "settled",
+          "attempt": 3,
+          "runId": "run-c683a9dc-db4c-478c-85f9-7c31e03a70da",
+          "trialIndex": 0,
+          "amount": 24,
+          "allocation": "29e44802-e36a-479d-82f7-cc67d2d4fc11",
+          "actual": 24,
+          "allocated": 0
+        }
+      ],
+      "status": "SUCCEEDED",
+      "simulationGt": 72,
+      "allocated": 0
+    },
+    {
+      "jobId": "job-3d41848d-cefa-4cdb-869b-58c761ff78e3",
+      "calls": [
+        [
+          1,
+          "sim_run"
+        ]
+      ],
+      "events": [
+        {
+          "seq": 4,
+          "event": "allocated",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 0,
+          "amount": 14,
+          "allocation": "c6e21e38-50b2-4e26-911d-de70d5776ce7",
+          "allocated": 14
+        },
+        {
+          "seq": 5,
+          "event": "allocated",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 1,
+          "amount": 13,
+          "allocation": "51470285-fd84-4b9d-91ad-3fd770dd2c0a",
+          "allocated": 27
+        },
+        {
+          "seq": 7,
+          "event": "trial_started",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 0,
+          "allocation": "c6e21e38-50b2-4e26-911d-de70d5776ce7",
+          "trial": "case-1"
+        },
+        {
+          "seq": 8,
+          "event": "settled",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 0,
+          "amount": 14,
+          "allocation": "c6e21e38-50b2-4e26-911d-de70d5776ce7",
+          "actual": 14,
+          "allocated": 13
+        },
+        {
+          "seq": 9,
+          "event": "trial_started",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 1,
+          "allocation": "51470285-fd84-4b9d-91ad-3fd770dd2c0a",
+          "trial": "case-2"
+        },
+        {
+          "seq": 10,
+          "event": "settled",
+          "attempt": 1,
+          "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+          "trialIndex": 1,
+          "amount": 13,
+          "allocation": "51470285-fd84-4b9d-91ad-3fd770dd2c0a",
+          "actual": 13,
+          "allocated": 0
+        }
+      ],
+      "status": "SUCCEEDED",
+      "simulationGt": 27,
+      "allocated": 0
+    },
+    {
+      "jobId": "job-3e12ae75-c6eb-490a-af3a-d389c9af9016",
+      "calls": [
+        [
+          1,
+          "sim_run"
+        ]
+      ],
+      "events": [
+        {
+          "seq": 4,
+          "event": "allocated",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 0,
+          "amount": 14,
+          "allocation": "77ef009f-e5c6-4dee-b1a4-377f439d36c1",
+          "allocated": 14
+        },
+        {
+          "seq": 5,
+          "event": "allocated",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 1,
+          "amount": 13,
+          "allocation": "514e25f1-4b6c-4ab5-bb38-7e3202fbc9d5",
+          "allocated": 27
+        },
+        {
+          "seq": 7,
+          "event": "trial_started",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 0,
+          "allocation": "77ef009f-e5c6-4dee-b1a4-377f439d36c1",
+          "trial": "case-1"
+        },
+        {
+          "seq": 9,
+          "event": "stopping_after_world",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 0
+        },
+        {
+          "seq": 10,
+          "event": "settled",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 0,
+          "amount": 14,
+          "allocation": "77ef009f-e5c6-4dee-b1a4-377f439d36c1",
+          "actual": 14,
+          "allocated": 13
+        },
+        {
+          "seq": 11,
+          "event": "settled",
+          "attempt": 1,
+          "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+          "trialIndex": 1,
+          "amount": 13,
+          "allocation": "514e25f1-4b6c-4ab5-bb38-7e3202fbc9d5",
+          "actual": 0,
+          "allocated": 0
+        }
+      ],
+      "status": "CANCELLED",
+      "simulationGt": 14,
+      "allocated": 0
+    }
+  ],
+  "members": [
+    {
+      "runId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+      "rootJobId": "job-8ca91455-bb81-40fc-a68a-3cd09943b014",
+      "attempt": 2,
+      "specId": "spec-1bdcbb74-9699-3108-867d-655b19524f65",
+      "planId": "plan-6d98e310-c721-3092-bbc1-1666bcc62b0e",
+      "reservedGt": 24,
+      "mode": "fresh",
+      "sealed": true,
+      "offsetNs": {
+        "inputsReady": 213228500,
+        "identityVerified": 67805545100,
+        "judged": 67928873700,
+        "compressionStart": 67929093400,
+        "compressed": 67942247600,
+        "indexed": 67983660600,
+        "reportReady": 67987710200
+      },
+      "observationBytes": 22536,
+      "archiveBytes": 3626,
+      "indexBytes": 220,
+      "trials": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "preparedReuse": false,
+          "fullDecodes": 1,
+          "observationBytes": 22536,
+          "offsetNs": {
+            "prepareStart": 573889300,
+            "dependenciesReady": 645492200,
+            "worldPrepared": 658678900,
+            "processStarted": 775650000,
+            "processExited": 67700405800,
+            "metered": 67735365700,
+            "readStart": 67735397100,
+            "observationsRead": 67758079200
+          },
+          "setupGt": 12,
+          "timelineGt": 12,
+          "teardownGt": 0,
+          "advancedGt": 24,
+          "serverEndTicks": 11814,
+          "levelTicks": 11813,
+          "peakSampledHeapBytes": 703410752,
+          "processId": 59148,
+          "processReadBytes": 77391951,
+          "processWriteBytes": 13205355,
+          "processPeakResidentBytes": 993902592,
+          "nativeOffsetNs": {
+            "prepared": 2009469500,
+            "chunksReady": 2608166800,
+            "installed": 2622378900,
+            "setupStart": 2625349400,
+            "timelineStart": 2636024400,
+            "teardownStart": 2682053900,
+            "observationStart": 2682747000,
+            "observationEnd": 2696524400
+          }
+        }
+      ],
+      "test": "field.delay.Arrival",
+      "status": "PASS",
+      "advancedGt": 24,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "archiveFormat": "rsl.events/2"
+    },
+    {
+      "runId": "run-65d906d8-428d-4595-97bb-f74d47e3faaf",
+      "rootJobId": "job-8ca91455-bb81-40fc-a68a-3cd09943b014",
+      "attempt": 3,
+      "specId": "spec-1bdcbb74-9699-3108-867d-655b19524f65",
+      "planId": "plan-6d98e310-c721-3092-bbc1-1666bcc62b0e",
+      "reservedGt": 24,
+      "mode": "snapshotReplay",
+      "sealed": true,
+      "offsetNs": {
+        "inputsReady": 47998900,
+        "identityVerified": 33551954400,
+        "judged": 33818566600,
+        "recoveryCompared": 33826810600,
+        "compressionStart": 33830122800,
+        "compressed": 33849776500,
+        "indexed": 33965009200,
+        "reportReady": 33975347400
+      },
+      "observationBytes": 21959,
+      "archiveBytes": 4023,
+      "indexBytes": 2584,
+      "trials": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "preparedReuse": false,
+          "fullDecodes": 1,
+          "observationBytes": 21959,
+          "offsetNs": {
+            "prepareStart": 66727500,
+            "dependenciesReady": 75686400,
+            "worldPrepared": 78765500,
+            "processStarted": 96284900,
+            "processExited": 33382912200,
+            "metered": 33436655200,
+            "readStart": 33436715000,
+            "observationsRead": 33460962900
+          },
+          "setupGt": 12,
+          "timelineGt": 12,
+          "teardownGt": 0,
+          "advancedGt": 24,
+          "serverEndTicks": 8416,
+          "levelTicks": 8415,
+          "peakSampledHeapBytes": 528706640,
+          "processId": 46556,
+          "processReadBytes": 77389939,
+          "processWriteBytes": 13030296,
+          "processPeakResidentBytes": 837099520,
+          "nativeOffsetNs": {
+            "prepared": 2476123600,
+            "chunksReady": 3183694000,
+            "installed": 3204478600,
+            "setupStart": 3208569100,
+            "timelineStart": 3222875100,
+            "teardownStart": 3311295500,
+            "observationStart": 3312216300,
+            "observationEnd": 3329540500
+          }
+        }
+      ],
+      "test": "field.delay.Arrival",
+      "status": "FAIL",
+      "advancedGt": 24,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "level": "L1",
+      "archiveFormat": "rsl.events/2",
+      "branch": {
+        "parentRunId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+        "trial": "default",
+        "at": 2,
+        "phase": "pre",
+        "mode": "L1",
+        "attemptedLevel": "L3",
+        "recoveryStatus": "FAIL",
+        "comparison": "DIVERGED",
+        "inheritVerdict": false,
+        "firstDifference": {
+          "trial": "default",
+          "path": "trials/default/events/5",
+          "gt": 6,
+          "phase": "tick",
+          "expected": {
+            "seq": 6,
+            "gt": 6,
+            "phase": "tick",
+            "stage": "timeline",
+            "kind": "dispatch",
+            "dimension": "minecraft:overworld",
+            "actionSeq": 0,
+            "world": {
+              "x": 37,
+              "y": 75,
+              "z": 98
+            },
+            "part": "main",
+            "block": "minecraft:repeater",
+            "beforeValues": {
+              "gate.touch": 15,
+              "gate.tip": 0,
+              "start": 15,
+              "arrival": 0
+            },
+            "afterValues": {
+              "gate.touch": 15,
+              "gate.tip": 0,
+              "start": 15,
+              "arrival": 0
+            },
+            "samplePhase": "pre"
+          },
+          "observed": {
+            "seq": 6,
+            "gt": 8,
+            "phase": "tick",
+            "stage": "timeline",
+            "kind": "dispatch",
+            "dimension": "minecraft:overworld",
+            "actionSeq": 0,
+            "world": {
+              "x": 37,
+              "y": 75,
+              "z": 98
+            },
+            "part": "main",
+            "block": "minecraft:repeater",
+            "beforeValues": {
+              "gate.touch": 15,
+              "gate.tip": 0,
+              "start": 15,
+              "arrival": 0
+            },
+            "afterValues": {
+              "gate.touch": 15,
+              "gate.tip": 0,
+              "start": 15,
+              "arrival": 0
+            },
+            "samplePhase": "pre"
+          }
+        },
+        "checkpoint": {
+          "applied": true,
+          "cursorVerified": true
+        }
+      }
+    },
+    {
+      "runId": "run-c683a9dc-db4c-478c-85f9-7c31e03a70da",
+      "rootJobId": "job-8ca91455-bb81-40fc-a68a-3cd09943b014",
+      "attempt": 3,
+      "specId": "spec-1bdcbb74-9699-3108-867d-655b19524f65",
+      "planId": "plan-6d98e310-c721-3092-bbc1-1666bcc62b0e",
+      "reservedGt": 24,
+      "mode": "replay",
+      "sealed": true,
+      "offsetNs": {
+        "inputsReady": 49622700,
+        "identityVerified": 43878019300,
+        "judged": 43890784300,
+        "recoveryCompared": 43894252200,
+        "compressionStart": 43895233800,
+        "compressed": 43903095300,
+        "indexed": 43912598700,
+        "reportReady": 43917772600
+      },
+      "observationBytes": 21282,
+      "archiveBytes": 3419,
+      "indexBytes": 220,
+      "trials": [
+        {
+          "trial": "default",
+          "trialIndex": 0,
+          "preparedReuse": true,
+          "fullDecodes": 1,
+          "observationBytes": 21282,
+          "offsetNs": {
+            "prepareStart": 113988200,
+            "dependenciesReady": 118051100,
+            "worldPrepared": 123473200,
+            "processStarted": 150625500,
+            "processExited": 43822765000,
+            "metered": 43837114400,
+            "readStart": 43837131500,
+            "observationsRead": 43854737800
+          },
+          "setupGt": 12,
+          "timelineGt": 12,
+          "teardownGt": 0,
+          "advancedGt": 24,
+          "serverEndTicks": 7689,
+          "levelTicks": 7688,
+          "peakSampledHeapBytes": 673312464,
+          "processId": 372,
+          "processReadBytes": 77369800,
+          "processWriteBytes": 13038678,
+          "processPeakResidentBytes": 1184137216,
+          "nativeOffsetNs": {
+            "prepared": 2129715600,
+            "chunksReady": 2729588200,
+            "installed": 2743440400,
+            "setupStart": 2746331500,
+            "timelineStart": 2757162700,
+            "teardownStart": 2786366000,
+            "observationStart": 2787028800,
+            "observationEnd": 2801511000
+          }
+        }
+      ],
+      "test": "field.delay.Arrival",
+      "status": "PASS",
+      "advancedGt": 24,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "level": "L2",
+      "archiveFormat": "rsl.events/2",
+      "branch": {
+        "parentRunId": "run-c3be60d7-84e3-4a94-8e55-6b069d1a6d16",
+        "trial": "default",
+        "at": 2,
+        "phase": "pre",
+        "mode": "L2",
+        "attemptedLevel": "L2",
+        "recoveryStatus": "PASS",
+        "comparison": "MATCH"
+      },
+      "snapshotAttemptRunId": "run-65d906d8-428d-4595-97bb-f74d47e3faaf"
+    },
+    {
+      "runId": "run-4783babe-c0b3-454b-adc8-cd83b79e4dca",
+      "rootJobId": "job-3d41848d-cefa-4cdb-869b-58c761ff78e3",
+      "attempt": 1,
+      "specId": "spec-c7fbf46f-6576-3a19-8b2e-4a9a0d086ba4",
+      "planId": "plan-85df204a-d1fa-300e-b6c2-84fe5efe6e2b",
+      "reservedGt": 27,
+      "mode": "fresh",
+      "sealed": true,
+      "offsetNs": {
+        "inputsReady": 70628000,
+        "mergeStart": 47851516800,
+        "mergeReady": 47881388900,
+        "identityVerified": 47881614900,
+        "judged": 47996260300,
+        "compressionStart": 47996305000,
+        "compressed": 48020341700,
+        "indexed": 48067732200,
+        "reportReady": 48072417300
+      },
+      "observationBytes": 230430,
+      "archiveBytes": 12454,
+      "indexBytes": 8217,
+      "trials": [
+        {
+          "trial": "case-1",
+          "trialIndex": 0,
+          "preparedReuse": false,
+          "fullDecodes": 1,
+          "observationBytes": 124674,
+          "offsetNs": {
+            "prepareStart": 100919400,
+            "dependenciesReady": 116785800,
+            "worldPrepared": 120822900,
+            "processStarted": 145055200,
+            "processExited": 21640187400,
+            "metered": 21685756000,
+            "readStart": 21691920400,
+            "observationsRead": 21710728300
+          },
+          "setupGt": 13,
+          "timelineGt": 1,
+          "teardownGt": 0,
+          "advancedGt": 14,
+          "serverEndTicks": 1603,
+          "levelTicks": 1602,
+          "peakSampledHeapBytes": 603868544,
+          "processId": 1388,
+          "processReadBytes": 75699295,
+          "processWriteBytes": 13181611,
+          "processPeakResidentBytes": 1037008896,
+          "nativeOffsetNs": {
+            "prepared": 1425073800,
+            "chunksReady": 1521809600,
+            "installed": 1541525600,
+            "setupStart": 1544224300,
+            "timelineStart": 1657253300,
+            "teardownStart": 1669336800,
+            "observationStart": 1669767600,
+            "observationEnd": 1685736200
+          }
+        },
+        {
+          "trial": "case-2",
+          "trialIndex": 1,
+          "preparedReuse": true,
+          "fullDecodes": 1,
+          "observationBytes": 111397,
+          "offsetNs": {
+            "prepareStart": 21771002600,
+            "dependenciesReady": 21778098500,
+            "worldPrepared": 21780974600,
+            "processStarted": 21799593900,
+            "processExited": 47797574100,
+            "metered": 47810094500,
+            "readStart": 47810464300,
+            "observationsRead": 47826172500
+          },
+          "setupGt": 12,
+          "timelineGt": 1,
+          "teardownGt": 0,
+          "advancedGt": 13,
+          "serverEndTicks": 2147,
+          "levelTicks": 2146,
+          "peakSampledHeapBytes": 507771024,
+          "processId": 39352,
+          "processReadBytes": 75582709,
+          "processWriteBytes": 13144854,
+          "processPeakResidentBytes": 959545344,
+          "nativeOffsetNs": {
+            "prepared": 1194053100,
+            "chunksReady": 1303353600,
+            "installed": 1326402700,
+            "setupStart": 1328430100,
+            "timelineStart": 1361675800,
+            "teardownStart": 1381209300,
+            "observationStart": 1381699000,
+            "observationEnd": 1397970300
+          }
+        }
+      ],
+      "test": "verification.rig.Reopen",
+      "status": "PASS",
+      "advancedGt": 27,
+      "semanticRevision": "rsl-1.0-draft.2",
+      "archiveFormat": "rsl.events/2"
+    },
+    {
+      "runId": "run-96b2c492-dae3-4ee6-87b7-5e1a3a58489e",
+      "rootJobId": "job-3e12ae75-c6eb-490a-af3a-d389c9af9016",
+      "attempt": 1,
+      "specId": "spec-c7fbf46f-6576-3a19-8b2e-4a9a0d086ba4",
+      "planId": "plan-85df204a-d1fa-300e-b6c2-84fe5efe6e2b",
+      "reservedGt": 27,
+      "mode": "fresh",
+      "sealed": false,
+      "offsetNs": {
+        "inputsReady": 127436500
+      },
+      "trials": [
+        {
+          "trial": "case-1",
+          "trialIndex": 0,
+          "preparedReuse": false,
+          "fullDecodes": 1,
+          "observationBytes": 124673,
+          "offsetNs": {
+            "prepareStart": 145902600,
+            "dependenciesReady": 157182700,
+            "worldPrepared": 161700100,
+            "processStarted": 191748200,
+            "processExited": 27134837500,
+            "metered": 27161416200,
+            "readStart": 27166600600,
+            "observationsRead": 27179510600
+          },
+          "setupGt": 13,
+          "timelineGt": 1,
+          "teardownGt": 0,
+          "advancedGt": 14,
+          "serverEndTicks": 1263,
+          "levelTicks": 1262,
+          "peakSampledHeapBytes": 756338104,
+          "processId": 53764,
+          "processReadBytes": 75686249,
+          "processWriteBytes": 13166734,
+          "processPeakResidentBytes": 1240621056,
+          "nativeOffsetNs": {
+            "prepared": 1489158800,
+            "chunksReady": 1597291900,
+            "installed": 1612611000,
+            "setupStart": 1614690400,
+            "timelineStart": 1707974200,
+            "teardownStart": 1719518600,
+            "observationStart": 1720090700,
+            "observationEnd": 1734601000
+          }
+        }
+      ]
+    }
+  ],
+  "cancellation": {
+    "sealedCount": 0,
+    "unfinishedCount": 1,
+    "complete": false,
+    "verdictReason": "INCOMPLETE"
+  },
+  "offlineReceiptInjection": {
+    "count": 1,
+    "trials": 4,
+    "status": "PASS",
+    "observationsEqual": true,
+    "archiveEqual": true,
+    "sourceUnchanged": true,
+    "unknownRequiredEventRejected": true,
+    "duplicateChargeIgnored": true,
+    "misboundRejected": true,
+    "conflictingChargeRejected": true,
+    "budget": {
+      "used": 44,
+      "allocated": 44,
+      "remaining": 912,
+      "reservations": {
+        "e7de789a-e485-4f8c-8e79-a205f6134308": {
+          "id": "e7de789a-e485-4f8c-8e79-a205f6134308",
+          "kind": "SIMULATION",
+          "amount": 44,
+          "action": "run run-b496c669-607f-444b-9fe6-e1accd628726 trial 1",
+          "runId": "run-b496c669-607f-444b-9fe6-e1accd628726",
+          "trialIndex": 1,
+          "attempt": 4
+        }
+      }
+    },
+    "resume": {
+      "used": 44,
+      "allocated": 44,
+      "remaining": 912,
+      "reservations": {
+        "e7de789a-e485-4f8c-8e79-a205f6134308": {
+          "id": "e7de789a-e485-4f8c-8e79-a205f6134308",
+          "kind": "SIMULATION",
+          "amount": 44,
+          "action": "run run-b496c669-607f-444b-9fe6-e1accd628726 trial 1",
+          "runId": "run-b496c669-607f-444b-9fe6-e1accd628726",
+          "trialIndex": 1,
+          "attempt": 4
+        }
+      }
+    },
+    "cancelled": {
+      "used": 44,
+      "allocated": 0,
+      "remaining": 956,
+      "reservations": {}
+    },
+    "lowLimit": {
+      "used": 0,
+      "allocated": 0,
+      "remaining": 175,
+      "reservations": {}
+    }
+  }
+}

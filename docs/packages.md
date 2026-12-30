@@ -11,7 +11,7 @@ var candidate = compiler.compile(p.entry()).blueprint();
 var timing = compiler.scenario("demo.twin.Timing", candidate);
 ```
 
-`dev.rsl.project.Project.open` 从指定的目录或源文件逐层寻找 `rsl.toml`。它只读文件。声明依赖后，编译需要工程根目录的 `rsl.lock`。首次生成时运行 `rsl.bat api lock_preview --project <工程目录>`，核对来源、版本和传递依赖后，运行 `rsl.bat api lock_update --project <工程目录>`。没有依赖的工程可以直接打开。
+`dev.rsl.project.Project.open` 从指定的目录或源文件逐层寻找 `rsl.toml`。它只读文件。声明依赖后，编译需要工程根目录的 `rsl.lock`。首次生成时运行 `rsl.bat api lock_preview --project <工程目录>`，核对来源、版本和传递依赖后，运行 `rsl.bat api lock_update --project <工程目录>`。未声明依赖的旧 `draft.2` 工程可直接打开。`draft.3` 工程即使没有依赖，也要在 `[project]` 中声明完整修订名，随附格式 2 的匹配锁。
 
 源码键使用相对路径和正斜线。工程内读取 `src/`、`tests/` 和 `lib/` 下的 RSL 文件，嵌套包按依赖单独解析。引用库时包含该库源码，库的 `tests/` 目录留在库中。标准库先加载 `std.prelude`，其余模块按导入、清单入口、显式入口、测试台或冻结规格目标及其传递引用加载。
 
@@ -19,7 +19,7 @@ var timing = compiler.scenario("demo.twin.Timing", candidate);
 
 Java 调用方按清单编译可沿用 `p.sources()`。选择其他入口或测试台时，把限定名传给 `p.sources(entry, test)`，可省去未指定的名称。读取冻结规格时传入 `scenario.target()`。计算工程修订时用 `p.revisionSources(units)`，它将本次源码和编辑内容与锁定依赖的完整非测试源码按路径合并。只切换入口不会改变工程修订。
 
-清单里的 `language = "1.0"` 选择语言系列。新锁另记 `semanticRevision = "rsl-1.0-draft.2"`。打开缺少语义修订的旧格式锁时，先检查所有锁项、来源、版本和依赖边。能唯一还原时，`originalLock()` 保留原锁文本，`lockWarnings()` 列出缺项，`lock()` 返回供本次重编使用的新锁。磁盘上的旧锁只有在显式更新时才会被替换。旧蓝图和规格仍沿用各自的历史记录，重新编译的结果不能证明当时使用的语义。不能唯一还原时，先按诊断补齐依赖并核对更新预览。
+清单里的 `language = "1.0"` 选择语言系列。示例 `twin` 的锁为 `rsl-1.0-draft.2`，`berth` 的清单与锁均为 `rsl-1.0-draft.3`。升级时可用 `lock_preview` 预览，再用 `lock_update` 指定 `out` [创建迁移副本](v13.md#新旧工程)。打开缺少语义修订的旧格式锁时，先检查所有锁项、来源、版本和依赖边。能唯一还原时，`originalLock()` 保留原锁文本，`lockWarnings()` 列出缺项，`lock()` 返回供本次重编使用的新锁。磁盘上的旧锁只有在显式更新时才会被替换。旧蓝图和规格仍沿用各自的历史记录，重新编译的结果不能证明当时使用的语义。不能唯一还原时，先按诊断补齐依赖并核对更新预览。
 
 ## 依赖与版本
 
@@ -98,7 +98,7 @@ machine Example {
 
 `ProjectArchive.extract(archive, destination)` 解到新目录。导入摘要中的 `missingDependencies` 列出缺失或不完整的锁项，`missingDependencySources` 列出找不到的依赖源码，`missingFiles` 列出缺失的蓝图、规格或档案。新锁保存依赖源码路径清单，旧锁只能检查整个包是否缺少源码。
 
-检查 `missingRevisions`、`revisionConflict` 和 `lockConflict`，可分别看到语义修订缺项、修订冲突和产物内嵌锁冲突。`currentSemantics` 只说明工程锁、蓝图和规格三处修订都与当前工具一致。用摘要中的 `blueprint` 和 `spec` 查阅原候选和规格。依赖齐备后可用 `Project.open(destination)` 离线重编，另行比较源码、实物和规格。
+检查 `missingRevisions`、`revisionConflict` 和 `lockConflict`，可分别看到语义修订缺项、修订冲突和产物内嵌锁冲突。`currentSemantics` 为真表示所需修订齐全且一致，当前工具支持该修订，且没有内嵌锁冲突。重判仍需原始观测、计量和执行回执。用摘要中的 `blueprint` 和 `spec` 查阅原候选和规格。依赖齐备后可用 `Project.open(destination)` 离线重编，另行比较源码、实物和规格。
 
 结构交换由 `dev.rsl.exchange.StructureExchange` 处理。`write(path, bp)` 根据后缀选择原版结构 NBT 或 Litematica，输出文件旁的 `.exchange.json` 记录偏移与格式损失。原版 NBT 把最小角归零。可用 `read(path, profileId, dimension, min)` 恢复局部格位。Litematica 的区域保留原偏移，读取时附加偏移通常为 `Pos.ZERO`。跨维度时按分区输出文件，按转换清单核对维度和各自锚点。
 

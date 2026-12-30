@@ -1,0 +1,190 @@
+[
+  {
+    "work": "furnace",
+    "migration": {
+      "before": "rsl-1.0-draft.2",
+      "after": "rsl-1.0-draft.3",
+      "previousBindings": {
+        "candidates": [],
+        "specs": [],
+        "runs": []
+      },
+      "revision": "rev-5ff27a18-b7d3-3a6a-b89d-278292d30e62",
+      "entry": "workshop.smelter.Smelter",
+      "requiresNewSpec": true
+    },
+    "originalRun": "run-41ac3926-9a51-4899-8420-00ffedcb155c",
+    "newRun": "run-d28176b1-11c4-439d-9378-5e16a35735b9",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identicalSource": [
+      "src/smelter.rsl"
+    ],
+    "identicalPayload": [
+      "blocks/e120bc05.bin",
+      "origins/0_0,0,0.json"
+    ],
+    "rows": [
+      {
+        "semanticRevision": "rsl-1.0-draft.2",
+        "specId": "spec-95f29561-fd43-3bdf-83c8-e23dfb006977",
+        "verdict": "FAIL",
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ],
+        "metrics": [
+          "false",
+          "true",
+          "false",
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          3,
+          7
+        ],
+        "rejudged": true,
+        "runId": "run-41ac3926-9a51-4899-8420-00ffedcb155c"
+      },
+      {
+        "semanticRevision": "rsl-1.0-draft.3",
+        "specId": "spec-3a76fc27-9405-30c0-9374-00f7b05eb1c6",
+        "verdict": "FAIL",
+        "diagnostics": [
+          "ASSERTION_FAILED"
+        ],
+        "metrics": [
+          "false",
+          "true",
+          "false",
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          3,
+          7
+        ],
+        "rejudged": true,
+        "runId": "run-d28176b1-11c4-439d-9378-5e16a35735b9"
+      }
+    ]
+  },
+  {
+    "work": "dense",
+    "migration": {
+      "before": "rsl-1.0-draft.2",
+      "after": "rsl-1.0-draft.3",
+      "previousBindings": {
+        "candidates": [],
+        "specs": [],
+        "runs": []
+      },
+      "revision": "rev-33329413-92b9-3731-aedd-8b6360422192",
+      "entry": "workshop.sorter.Warehouse",
+      "requiresNewSpec": true
+    },
+    "originalRun": "run-e3249986-bbf4-4a92-a846-bdaef3c3b8b4",
+    "newRun": "run-bf2c6beb-0edb-4aa8-9b94-babd71be1998",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identicalSource": [
+      "src/checks.rsl",
+      "src/shelves.rsl",
+      "src/warehouse.rsl"
+    ],
+    "identicalPayload": [
+      "block_entities/0_0,0,0.json",
+      "blocks/98fc80c0.bin",
+      "origins/0_0,0,0.json"
+    ],
+    "rows": [
+      {
+        "semanticRevision": "rsl-1.0-draft.2",
+        "specId": "spec-bf1cb705-1e91-3cc6-9840-d1b2fccd4a9d",
+        "verdict": "PASS",
+        "diagnostics": [],
+        "metrics": [],
+        "rejudged": true,
+        "runId": "run-e3249986-bbf4-4a92-a846-bdaef3c3b8b4"
+      },
+      {
+        "semanticRevision": "rsl-1.0-draft.3",
+        "specId": "spec-be6bc768-2522-3ca9-a015-f8c76c128a32",
+        "verdict": "PASS",
+        "diagnostics": [],
+        "metrics": [],
+        "rejudged": true,
+        "runId": "run-bf2c6beb-0edb-4aa8-9b94-babd71be1998"
+      }
+    ]
+  },
+  {
+    "work": "tower",
+    "migration": {
+      "before": "rsl-1.0-draft.2",
+      "after": "rsl-1.0-draft.3",
+      "previousBindings": {
+        "candidates": [],
+        "specs": [],
+        "runs": []
+      },
+      "revision": "rev-a0de05f4-95ec-3a72-ace8-f0f9a276a3a5",
+      "entry": "workshop.tower.Nightfall",
+      "requiresNewSpec": true
+    },
+    "originalRun": "run-4e79acd3-22fe-429d-b57e-22dbdc412ef3",
+    "newRun": "run-ec289058-b06e-49ee-93f5-9f19512d5ea4",
+    "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+    "identicalSource": [
+      "src/tower.rsl"
+    ],
+    "identicalPayload": [
+      "block_entities/0_0,1,0.json",
+      "block_entities/0_0,2,0.json",
+      "blocks/511e0fe9.bin",
+      "blocks/6edeb04a.bin",
+      "blocks/6fd1387a.bin",
+      "blocks/d1aa78e.bin",
+      "blocks/da9faf85.bin",
+      "origins/0_0,0,0.json",
+      "origins/0_0,1,0.json",
+      "origins/0_0,1,1.json",
+      "origins/0_0,2,0.json",
+      "origins/0_0,2,1.json"
+    ],
+    "rows": [
+      {
+        "semanticRevision": "rsl-1.0-draft.2",
+        "specId": "spec-b391b371-5186-3179-9e2d-bf9f965972af",
+        "verdict": "PASS",
+        "diagnostics": [],
+        "metrics": [
+          8,
+          1,
+          4,
+          11
+        ],
+        "rejudged": true,
+        "runId": "run-4e79acd3-22fe-429d-b57e-22dbdc412ef3"
+      },
+      {
+        "semanticRevision": "rsl-1.0-draft.3",
+        "specId": "spec-8d033e78-07bc-3080-a71a-c2b23af0ab00",
+        "verdict": "PASS",
+        "diagnostics": [],
+        "metrics": [
+          23,
+          9,
+          6,
+          21
+        ],
+        "rejudged": true,
+        "runId": "run-ec289058-b06e-49ee-93f5-9f19512d5ea4"
+      }
+    ]
+  }
+]

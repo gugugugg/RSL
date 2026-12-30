@@ -1,0 +1,52 @@
+{
+  "runId": "run-faca7ada-5064-406b-939f-a2d96f6079b6",
+  "specId": "spec-b01668dd-5745-32a6-abef-080816dc076f",
+  "candidateId": "candidate-f48954fa-9a27-44b0-ba8d-5a39304d3527",
+  "designId": "design-ba06b252-5ee8-3f98-ab34-4ea24f5b945b",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "planId": "plan-ce74ac69-21a5-36f9-b9c8-180317abb9bd",
+  "semanticRevision": "rsl-1.0-draft.3",
+  "test": "relay.sample.Paths",
+  "status": "FAIL",
+  "measurementOnly": false,
+  "complete": true,
+  "checks": [
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":62,"column":9,"start":2155,"end":2193,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":63,"column":9,"start":2202,"end":2244,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"FAIL","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":64,"column":9,"start":2253,"end":2299,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":65,"column":9,"start":2308,"end":2354,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":66,"column":9,"start":2363,"end":2405,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":67,"column":9,"start":2414,"end":2462,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0},
+    {"trial":"default","gt":233,"phase":"post","stage":"timeline","source":{"file":"src/paths.rsl","line":68,"column":9,"start":2471,"end":2515,"path":"Paths","reason":"timeline","chain":["Paths"]},"evaluatedGt":233,"mode":"instant","ports":[],"status":"PASS","window":0}
+  ],
+  "diagnostics": [
+    {"trial":"default","status":"FAIL","code":"ASSERTION_FAILED","source":{"file":"src/paths.rsl","line":63,"column":9,"start":2202,"end":2244,"path":"Paths","reason":"timeline","chain":["Paths"]},"ports":[],"evaluatedGt":233,"firstViolationGt":233,"stage":"evaluation","responsibility":"candidate","basis":"checks"}
+  ],
+  "trial": "default",
+  "trialIndex": 0,
+  "minecraft": "26.4.1",
+  "seed": 0,
+  "duration": 233,
+  "slotRequests": [],
+  "drives": [
+    {"order":1,"gt":-2,"nativeTime":11266,"phase":"action","stage":"setup","requestedPort":"pulse","port":"pulse","requested":0,"driverWorld":{"x":28,"y":79,"z":65},"contactWorld":{"x":29,"y":79,"z":65},"status":"APPLIED","part":"main","dimension":"minecraft:overworld","actionSeq":1,"source":{"file":"src/paths.rsl","line":48,"column":9,"start":1515,"end":1538,"path":"Paths","reason":"setup","chain":["Paths"]},"driver":0,"contact":0,"requestSeq":1,"effectiveGt":-2,"effectiveNativeTime":11266},
+    {"order":2,"gt":0,"nativeTime":11268,"phase":"action","stage":"timeline","requestedPort":"pulse","port":"pulse","requested":15,"driverWorld":{"x":28,"y":79,"z":65},"contactWorld":{"x":29,"y":79,"z":65},"status":"APPLIED","part":"main","dimension":"minecraft:overworld","actionSeq":2,"source":{"file":"src/paths.rsl","line":52,"column":9,"start":1585,"end":1607,"path":"Paths","reason":"timeline","chain":["Paths"]},"driver":15,"contact":15,"requestSeq":2,"effectiveGt":0,"effectiveNativeTime":11268}
+  ],
+  "injections": [
+    {"trial":"default","gt":3,"alias":"tank","part":"main","dimension":"minecraft:overworld","pos":{"x":1,"y":2,"z":1},"world":{"x":30,"y":79,"z":65},"kind":"stack","id":"minecraft:water_bucket","count":1,"before":[],"slot":8,"holderId":"minecraft:dispenser","after":[{"id":"minecraft:water_bucket","count":1,"slot":8}],"request":{"kind":"stack","part":"main","pos":{"x":1,"y":2,"z":1},"id":"minecraft:water_bucket","slot":8,"holderId":"minecraft:dispenser","count":1},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":30,"actionSeq":3,"stage":"timeline","operation":27,"batch":"tank"},
+    {"trial":"default","gt":3,"alias":"bullion","part":"main","dimension":"minecraft:overworld","pos":{"x":7,"y":2,"z":2},"world":{"x":36,"y":79,"z":66},"kind":"stack","id":"minecraft:gold_ingot","count":4,"before":[],"slot":16,"holderId":"minecraft:chest","after":[{"id":"minecraft:gold_ingot","count":4,"slot":16}],"request":{"kind":"stack","part":"main","pos":{"x":7,"y":2,"z":2},"id":"minecraft:gold_ingot","slot":16,"holderId":"minecraft:chest","count":4},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":32,"actionSeq":4,"stage":"timeline","operation":28,"batch":"bullion"},
+    {"trial":"default","gt":3,"alias":"sponge","part":"main","dimension":"minecraft:overworld","pos":{"x":4,"y":1,"z":6},"world":{"x":33,"y":78,"z":70},"kind":"stack","id":"minecraft:wet_sponge","count":1,"before":[],"slot":0,"holderId":"minecraft:furnace","after":[{"id":"minecraft:wet_sponge","count":1,"slot":0}],"request":{"kind":"stack","part":"main","pos":{"x":4,"y":1,"z":6},"id":"minecraft:wet_sponge","slot":0,"holderId":"minecraft:furnace","count":1},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":34,"actionSeq":5,"stage":"timeline","operation":29,"batch":"sponge"},
+    {"trial":"default","gt":3,"alias":"lava","part":"main","dimension":"minecraft:overworld","pos":{"x":5,"y":1,"z":6},"world":{"x":34,"y":78,"z":70},"kind":"stack","id":"minecraft:lava_bucket","count":1,"before":[],"slot":0,"holderId":"minecraft:hopper","after":[{"id":"minecraft:lava_bucket","count":1,"slot":0}],"request":{"kind":"stack","part":"main","pos":{"x":5,"y":1,"z":6},"id":"minecraft:lava_bucket","slot":0,"holderId":"minecraft:hopper","count":1},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":36,"actionSeq":6,"stage":"timeline","operation":30,"batch":"lava"},
+    {"trial":"default","gt":3,"alias":"wrong","part":"main","dimension":"minecraft:overworld","pos":{"x":5,"y":1,"z":9},"world":{"x":34,"y":78,"z":73},"kind":"stack","id":"minecraft:raw_iron","count":1,"before":[],"slot":0,"holderId":"minecraft:hopper","after":[{"id":"minecraft:raw_iron","count":1,"slot":0}],"request":{"kind":"stack","part":"main","pos":{"x":5,"y":1,"z":9},"id":"minecraft:raw_iron","slot":0,"holderId":"minecraft:hopper","count":1},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":38,"actionSeq":7,"stage":"timeline","operation":31,"batch":"wrong"},
+    {"trial":"default","gt":3,"alias":"guest","part":"main","dimension":"minecraft:overworld","pos":{"x":10,"y":11,"z":8},"world":{"x":39,"y":88,"z":72},"kind":"entity","id":"minecraft:slime","count":1,"uuid":"54cb030f-91fa-49e8-930f-a87ececb6d06","request":{"kind":"entity","part":"main","pos":{"x":10,"y":11,"z":8},"id":"minecraft:slime","size":2,"count":1},"nativeTime":11271,"effectiveNativeTime":11271,"effectiveGt":3,"requestSeq":40,"actionSeq":8,"stage":"timeline","batch":"guest"}
+  ],
+  "chunkCommands": [],
+  "readbacks": [
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":2,"y":2,"z":1},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":31,"y":79,"z":65},"loaded":true,"block":"minecraft:water","state":{"level":"0"},"quantity":0,"stacks":[],"entityCounts":{}},
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":1,"y":1,"z":2},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":30,"y":78,"z":66},"loaded":true,"block":"minecraft:barrel","state":{"facing":"north","open":"false"},"quantity":0,"stacks":[],"entityCounts":{}},
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":7,"y":2,"z":2},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":36,"y":79,"z":66},"loaded":true,"block":"minecraft:chest","state":{"facing":"north","type":"RIGHT","waterlogged":"false"},"quantity":0,"stacks":[],"entityCounts":{}},
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":6,"y":1,"z":3},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":35,"y":78,"z":67},"loaded":true,"block":"minecraft:barrel","state":{"facing":"north","open":"false"},"quantity":4,"stacks":[{"id":"minecraft:gold_ingot","count":4,"slot":0}],"entityCounts":{}},
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":4,"y":1,"z":6},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":33,"y":78,"z":70},"loaded":true,"block":"minecraft:furnace","state":{"facing":"north","lit":"true"},"quantity":2,"stacks":[{"id":"minecraft:water_bucket","count":1,"slot":1},{"id":"minecraft:sponge","count":1,"slot":2}],"entityCounts":{}},
+    {"trial":"default","gt":233,"phase":"post","part":"main","pos":{"x":5,"y":1,"z":9},"dimension":"minecraft:overworld","blockTicking":true,"entityTicking":true,"world":{"x":34,"y":78,"z":73},"loaded":true,"block":"minecraft:hopper","state":{"enabled":"true","facing":"west"},"quantity":1,"stacks":[{"id":"minecraft:raw_iron","count":1,"slot":0}],"entityCounts":{}}
+  ]
+}

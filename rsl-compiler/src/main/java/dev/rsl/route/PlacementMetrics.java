@@ -5,6 +5,7 @@ import dev.rsl.core.*;
 import dev.rsl.core.Blueprint.*;
 import dev.rsl.lang.Ast;
 import dev.rsl.lang.SyntaxError;
+import dev.rsl.space.PortOffset;
 import java.util.*;
 
 /** Metric evaluation is shared by layout pruning, final verification and variant selection. */
@@ -54,6 +55,7 @@ public final class PlacementMetrics {
     }
 
     private Long value(JsonObject m) {
+        if(PortOffset.isOffset(m))return PortOffset.read(m);
         String name=m.get("kind").getAsString();
         String path=m.has("target")?m.get("target").getAsString():m.get("path").getAsString();
         String part=m.get("part").getAsString();
@@ -100,6 +102,7 @@ public final class PlacementMetrics {
             if(value==null)continue;
             found=true;
             m.addProperty("measuredValue",value);
+            if(PortOffset.isOffset(m))return PortOffset.satisfies(check,value);
         }
         if(!found)return null;
         Object pass=expression(check.getAsJsonObject("predicate"),observations);
@@ -123,7 +126,8 @@ public final class PlacementMetrics {
             if(result==null) { partial.put(id,check); continue; }
             done.add(id);
             check.addProperty("status","PASS");
-            check.addProperty("basis","assembled cells and partition bounds");
+            check.addProperty("basis",check.has("awaits") && check.getAsJsonArray("awaits").contains(new JsonPrimitive("portOffset"))
+                    ?"assembled port contacts projected on declaring axis":"assembled cells and partition bounds");
         }
         if(commit && metadata.has("pendingChecks")) {
             var remaining=new JsonArray();

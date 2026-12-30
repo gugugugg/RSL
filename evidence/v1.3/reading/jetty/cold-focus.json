@@ -1,0 +1,420 @@
+{
+  "report": "run-34344951-8fd0-49ed-bf35-681306a8ed14",
+  "measurementOnly": false,
+  "runId": "run-34344951-8fd0-49ed-bf35-681306a8ed14",
+  "candidateId": "candidate-050150e8-a6b8-4a67-b117-47ebe0acaa84",
+  "designId": "design-80ceab52-bfa4-3247-b267-d060840d7431",
+  "specId": "spec-6778ad32-b828-3be3-83b6-8613bb6491f6",
+  "planId": "plan-5adafeb2-3df7-3757-a51b-e0a13c573b48",
+  "test": "jetty.parcel.ThreeOrders",
+  "role": "dut",
+  "profileId": "rsl-71a06255-2532-3066-8d08-f4e0813805ac",
+  "semanticRevision": "rsl-1.0-draft.3",
+  "groupRunId": "run-d5061e8f-a49e-4ca4-b0b1-f6b21a1daaed",
+  "member": 1,
+  "rootJobId": "job-a5225627-b30b-4a9e-ac81-72e056b84a70",
+  "specRevision": "rev-36c269a5-633b-3cc9-b4a2-783a337d04ec",
+  "complete": true,
+  "advancedGt": 23,
+  "assertions": 5,
+  "reservedGt": 23,
+  "uncovered": 0,
+  "unexecuted": 0,
+  "verdict": "FAIL",
+  "view": "explain",
+  "viewVersion": 1,
+  "section": "problems",
+  "verified": true,
+  "counts": {
+    "problems": 2,
+    "metrics": 5,
+    "conditions": 9,
+    "gaps": 0
+  },
+  "pageRef": "page-1d987274-1471-3949-b9c1-c9cb432e9995",
+  "total": 1,
+  "offset": 0,
+  "limit": 1,
+  "returned": 1,
+  "next": null,
+  "problems": [
+    {
+      "diagnosticIndex": 1,
+      "trial": "default",
+      "status": "FAIL",
+      "code": "TIMING_LATE",
+      "responsibility": "candidate",
+      "basis": "observations.json#trials/samples, events",
+      "source": {
+        "file": "src/jetty.rsl",
+        "line": 74,
+        "column": 9,
+        "start": 2310,
+        "end": 2356,
+        "path": "ThreeOrders",
+        "reason": "timeline",
+        "chain": [
+          "ThreeOrders"
+        ]
+      },
+      "port": "route",
+      "ports": [
+        "route"
+      ],
+      "partId": "main",
+      "probeWorld": {
+        "x": -31,
+        "y": 98,
+        "z": 33
+      },
+      "probeMachinePos": {
+        "x": -1,
+        "y": 1,
+        "z": 4
+      },
+      "edgeKind": "firstRise",
+      "upstreamStatus": "OBSERVED",
+      "sourceStatus": "KNOWN",
+      "probeEvent": 24,
+      "event": 23,
+      "upstream": "center",
+      "upstreamWorld": {
+        "x": -31,
+        "y": 98,
+        "z": 32
+      },
+      "effectiveValue": "3rt",
+      "upstreamSource": {
+        "file": "src/jetty.rsl",
+        "line": 16,
+        "column": 32,
+        "start": 534,
+        "end": 537,
+        "path": "center.hold",
+        "reason": "delay",
+        "chain": [
+          "center.hold",
+          "center.hold @ src/jetty.rsl:16:11",
+          "center.hold @ src/jetty.rsl:16:32",
+          "center @ src/jetty.rsl:6:49"
+        ]
+      },
+      "diagnosticStage": "evaluation",
+      "trialIndex": 0,
+      "time": {
+        "evaluatedGt": 13,
+        "observedGt": 6,
+        "observedPhase": "pre",
+        "expectedGt": 2,
+        "requestedPhase": "pre",
+        "firstViolationGt": 2,
+        "window": 0,
+        "startGt": 13,
+        "evaluatedPhase": "post",
+        "firstViolationPhase": "pre"
+      },
+      "facts": [
+        {
+          "kind": "READ",
+          "readIndex": 0,
+          "basis": "readSet/0",
+          "op": "firstRise",
+          "stage": "timeline",
+          "gt": 13,
+          "phase": "post",
+          "part": "main",
+          "port": "route",
+          "value": {
+            "tag": "Ok",
+            "items": [
+              {
+                "tag": "Some",
+                "items": [
+                  {
+                    "type": "Edge",
+                    "fields": {
+                      "phase": "pre",
+                      "time": {
+                        "numerator": 6,
+                        "denominator": 1,
+                        "dimension": {
+                          "game": 1,
+                          "wall": 0,
+                          "length": 0,
+                          "angle": 0,
+                          "items": 0
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "recordCount": 13,
+          "evidenceRef": "e.member-100706a2-aa60-3a17-a3ee-eaaa3edaed7a~v-fbbec862-6b80-35e4-a7ac-7efc6219c75a.0"
+        },
+        {
+          "kind": "EDGE",
+          "basis": "report.json#/checks/3/edge",
+          "edgeKind": "firstRise",
+          "port": "route",
+          "outcome": "EDGE",
+          "gt": 6,
+          "phase": "pre",
+          "requestedPhase": "pre",
+          "expected": 2,
+          "prerequisite": "PASS"
+        }
+      ],
+      "hypotheses": [],
+      "gaps": [],
+      "readSet": [
+        {
+          "op": "firstRise",
+          "stage": "timeline",
+          "gt": 13,
+          "phase": "post",
+          "port": "route",
+          "part": "main",
+          "dimension": "minecraft:overworld",
+          "local": [
+            [
+              -1,
+              1,
+              4
+            ]
+          ],
+          "world": [
+            [
+              -31,
+              98,
+              33
+            ]
+          ],
+          "definitions": [
+            {
+              "part": "main",
+              "local": [
+                -1,
+                1,
+                4
+              ],
+              "owner": "center",
+              "blockSource": {
+                "file": "src/jetty.rsl",
+                "line": 7,
+                "column": 19,
+                "start": 209,
+                "end": 225,
+                "path": "center",
+                "reason": "assign",
+                "chain": [
+                  "center"
+                ]
+              }
+            }
+          ],
+          "type": "Signal<Bool>",
+          "requestedPhase": "pre",
+          "samples": [
+            {
+              "port": "route",
+              "fromGt": 0,
+              "fromPhase": "pre",
+              "toGt": 5,
+              "toPhase": "post",
+              "stepBoundaries": 1,
+              "readCount": 12,
+              "level": 0
+            },
+            {
+              "port": "route",
+              "fromGt": 6,
+              "fromPhase": "pre",
+              "toGt": 6,
+              "toPhase": "pre",
+              "readCount": 1,
+              "level": 15
+            }
+          ],
+          "value": {
+            "tag": "Ok",
+            "items": [
+              {
+                "tag": "Some",
+                "items": [
+                  {
+                    "type": "Edge",
+                    "fields": {
+                      "phase": "pre",
+                      "time": {
+                        "numerator": 6,
+                        "denominator": 1,
+                        "dimension": {
+                          "game": 1,
+                          "wall": 0,
+                          "length": 0,
+                          "angle": 0,
+                          "items": 0
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "valueType": "Result",
+          "recordCount": 13,
+          "evidenceRef": "e.member-100706a2-aa60-3a17-a3ee-eaaa3edaed7a~v-fbbec862-6b80-35e4-a7ac-7efc6219c75a.0"
+        }
+      ],
+      "stage": "timeline",
+      "resolvedCheckIndex": 3,
+      "reportCheckIndex": 3,
+      "planCheckIndex": 3,
+      "expressionRef": "scenario.json#/trials/0/checks/3/expression",
+      "mode": "instant",
+      "edge": {
+        "port": "route",
+        "kind": "firstRise",
+        "requestedPhase": "pre",
+        "outcome": "EDGE",
+        "gt": 6,
+        "phase": "pre",
+        "operator": "==",
+        "expected": 2,
+        "prerequisite": "PASS",
+        "requiredComparison": "=="
+      },
+      "queries": [
+        {
+          "port": "route",
+          "kind": "firstRise",
+          "requestedPhase": "pre",
+          "outcome": "EDGE",
+          "gt": 6,
+          "phase": "pre",
+          "operator": "==",
+          "expected": 2,
+          "prerequisite": "PASS",
+          "requiredComparison": "=="
+        }
+      ],
+      "value": false,
+      "object": {
+        "port": "route",
+        "part": "main",
+        "dimension": "minecraft:overworld",
+        "local": [
+          [
+            -1,
+            1,
+            4
+          ]
+        ],
+        "world": [
+          [
+            -31,
+            98,
+            33
+          ]
+        ],
+        "definitions": [
+          {
+            "part": "main",
+            "local": [
+              -1,
+              1,
+              4
+            ],
+            "owner": "center",
+            "blockSource": {
+              "file": "src/jetty.rsl",
+              "line": 7,
+              "column": 19,
+              "start": 209,
+              "end": 225,
+              "path": "center",
+              "reason": "assign",
+              "chain": [
+                "center"
+              ]
+            }
+          }
+        ],
+        "type": "Signal<Bool>"
+      },
+      "comparison": {
+        "operator": "==",
+        "leftType": "Result",
+        "rightType": "Duration",
+        "leftReads": {
+          "offset": 0,
+          "count": 1
+        },
+        "rightReads": {
+          "offset": 1,
+          "count": 0
+        },
+        "result": false,
+        "left": {
+          "tag": "Ok",
+          "items": [
+            {
+              "tag": "Some",
+              "items": [
+                {
+                  "type": "Edge",
+                  "fields": {
+                    "phase": "pre",
+                    "time": {
+                      "numerator": 6,
+                      "denominator": 1,
+                      "dimension": {
+                        "game": 1,
+                        "wall": 0,
+                        "length": 0,
+                        "angle": 0,
+                        "items": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "right": 2,
+        "targetSide": "right",
+        "expected": 2,
+        "unit": "gt",
+        "actual": 6,
+        "delta": 4
+      },
+      "operator": "==",
+      "recordCount": 13,
+      "waveform": {
+        "kind": "PORT_WINDOW",
+        "stage": "timeline",
+        "fromGt": 1,
+        "toGt": 13,
+        "port": "route",
+        "recordCount": 26,
+        "evidenceRef": "e.member-100706a2-aa60-3a17-a3ee-eaaa3edaed7a~v-fbbec862-6b80-35e4-a7ac-7efc6219c75a.1"
+      },
+      "problemRef": "p.member-100706a2-aa60-3a17-a3ee-eaaa3edaed7a~v-fbbec862-6b80-35e4-a7ac-7efc6219c75a.1",
+      "evidenceRef": "e.member-100706a2-aa60-3a17-a3ee-eaaa3edaed7a~v-fbbec862-6b80-35e4-a7ac-7efc6219c75a.0"
+    }
+  ],
+  "access": {
+    "source": "INDEX",
+    "cacheHit": false,
+    "fullDecodes": 1,
+    "observationBytes": 173851,
+    "indexReadBytes": 0,
+    "indexVerificationBytes": 16818,
+    "indexBytes": 16818
+  }
+}

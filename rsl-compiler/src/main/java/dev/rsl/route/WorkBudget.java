@@ -27,7 +27,12 @@ public final class WorkBudget {
         }
     }
 
-    public record Allocation(String id, Kind kind, long amount, String action) {}
+    public record Allocation(String id, Kind kind, long amount, String action,
+                             String runId, Integer trialIndex, Integer attempt) {
+        public Allocation(String id, Kind kind, long amount, String action) {
+            this(id,kind,amount,action,null,null,null);
+        }
+    }
     public record Progress(Limits limits, long used, Map<Kind,Long> counts, String action, boolean cancelled,
                            long allocated, long remaining, Map<String,Allocation> reservations, String meteringVersion) {
         public Progress {
@@ -71,6 +76,7 @@ public final class WorkBudget {
         final EnumMap<Kind,Long> counts = new EnumMap<>(Kind.class);
         final EnumMap<Kind,Long> pending = new EnumMap<>(Kind.class);
         final Map<String,Allocation> reservations = new LinkedHashMap<>();
+        final Map<String,Long> settled = new HashMap<>();
         long used, allocated, lastPublished;
         int verificationDepth;
         volatile boolean cancelled;
@@ -93,6 +99,7 @@ public final class WorkBudget {
             allocated=state.allocated();
             reservations.clear();
             reservations.putAll(state.reservations());
+            settled.clear();
             pending.clear();
             for (var hold:reservations.values()) pending.merge(hold.kind(),hold.amount(),Math::addExact);
         }
@@ -195,6 +202,7 @@ public final class WorkBudget {
         private long actual=-1;
         private Reservation(Allocation allocation) { this.allocation=allocation; }
         public String id() { return allocation.id(); }
+        public long amount() { return allocation.amount(); }
         public void settle(long actual) {
             WorkBudget.this.settle(id(),actual);
             this.actual=actual;
@@ -210,21 +218,43 @@ public final class WorkBudget {
             account.action=what;
             check(true);
             require(kind,amount);
-            var hold=new Allocation(UUID.randomUUID().toString(),kind,amount,what);
-            account.reservations.put(hold.id(),hold);
-            account.allocated+=cost(kind,amount);
-            account.pending.merge(kind,amount,Math::addExact);
-            publish("allocated",hold,0);
-            return new Reservation(hold);
+            return allocate(new Allocation(UUID.randomUUID().toString(),kind,amount,what));
         }
+    }
+    /** Admit the complete member before dispatch, but settle or retain each world independently. */
+    public List<Reservation> reserveTrials(String runId, int attempt, List<Long> planned) {
+        synchronized (account) {
+            account.action="run "+runId;
+            check(true);
+            long total=0;
+            for (long amount:planned) total=Math.addExact(total,cost(Kind.SIMULATION,amount));
+            require(Kind.SIMULATION,total);
+            var tickets=new ArrayList<Reservation>(planned.size());
+            for (int i=0;i<planned.size();i++) {
+                tickets.add(allocate(new Allocation(UUID.randomUUID().toString(),Kind.SIMULATION,planned.get(i),
+                        "run "+runId+" trial "+i,runId,i,attempt)));
+            }
+            return List.copyOf(tickets);
+        }
+    }
+    private Reservation allocate(Allocation hold) {
+        account.reservations.put(hold.id(),hold);
+        account.allocated+=cost(hold.kind(),hold.amount());
+        account.pending.merge(hold.kind(),hold.amount(),Math::addExact);
+        publish("allocated",hold,0);
+        return new Reservation(hold);
     }
     /** A finished child must be settled even if its parent was cancelled while waiting for it. */
     public void settle(String id,long actual) {
         synchronized (account) {
             var hold=account.reservations.get(id);
-            if (hold==null) throw new IllegalArgumentException("Unknown or settled allocation " + id);
+            if (hold==null) {
+                if (Objects.equals(account.settled.get(id),actual)) return;
+                throw new IllegalArgumentException("Unknown allocation or conflicting receipt " + id);
+            }
             if (actual<0 || actual>hold.amount()) throw new IllegalArgumentException("Actual work outside allocation " + id);
             account.reservations.remove(id);
+            account.settled.put(id,actual);
             account.allocated-=cost(hold.kind(),hold.amount());
             account.pending.merge(hold.kind(),-hold.amount(),Math::addExact);
             account.counts.merge(hold.kind(),actual,Math::addExact);

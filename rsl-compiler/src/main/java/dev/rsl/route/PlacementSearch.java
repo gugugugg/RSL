@@ -7,6 +7,7 @@ import dev.rsl.core.Blueprint.*;
 import dev.rsl.core.CandidateReuse;
 import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
+import dev.rsl.core.Semantics;
 import dev.rsl.space.Transform;
 import dev.rsl.space.SpatialRules;
 import dev.rsl.profile.TargetProfile;
@@ -90,18 +91,44 @@ final class PlacementSearch {
             return !sharedMotion.isEmpty() && (sharedMotion.contains(new SharedMotion(first,second,at)) ||
                     sharedMotion.contains(new SharedMotion(second,first,at)));
         }
+        private static String location(Source source) {
+            if(source==null)return "";
+            String path=source.path().isEmpty()?"":source.path()+" ";
+            return path+source.file()+":"+source.line()+":"+source.column();
+        }
+        String conflict(Source first,Pos at,boolean motion) {
+            if(!Semantics.isV3())return "";
+            Source other=null;
+            if(!motion && cells.containsKey(at))other=cells.get(at).origin();
+            if(motion)for(var c:cells.values())
+                if(Objects.equals(motionOwners.get(at),root.get(c.pos())) && SpatialRules.motionEnvelope(c).contains(at)) {
+                    other=c.origin();
+                    break;
+                }
+            if(other==null)for(var entity:entities) {
+                if(!entity.has("source"))continue;
+                if(SpatialRules.entityBounds(entity).contains(at) || List.of("travel","clearance").stream().anyMatch(field->
+                        entity.has(field) && Json.GSON.fromJson(entity.get(field),dev.rsl.space.Region.class).contains(at))) {
+                    other=Json.GSON.fromJson(entity.get("source"),Source.class);
+                    break;
+                }
+            }
+            if(first==null && other==null)return "";
+            return " ["+location(first)+(first!=null && other!=null?" ↔ ":"")+location(other)+"]";
+        }
         void add(Cell c, String owner) {
             if (site.occupied().contains(c.pos())) throw hard("Site " + site.id() + " occupied at " + c.pos().key());
             String moving=motionOwners.get(c.pos());
             if(c.material() && moving!=null && !owner.equals(moving) && !payload(moving,c.pos(),owner) && !common(moving,owner,c.pos()))
-                throw hard("Motion of "+moving+" intersects "+owner+" at "+c.pos().key());
+                throw hard("Motion of "+moving+" intersects "+owner+" at "+c.pos().key()+conflict(c.origin(),c.pos(),true));
             if(entitySpace.stream().anyMatch(r->r.contains(c.pos())) && !SpatialRules.traversable(profile,c))
-                throw hard("Entity space intersects "+owner+" at "+c.pos().key());
+                throw hard("Entity space intersects "+owner+" at "+c.pos().key()+conflict(c.origin(),c.pos(),false));
             Cell old=cells.putIfAbsent(c.pos(),c);
             if(old!=null && claims!=null && old.block().equals(c.block()) &&
                     (Blueprint.AIR.equals(old.block()) || Blueprint.RESERVED.equals(old.block()) &&
                             claims.shareRegion(root.get(c.pos()),owner,c.pos(),transforms)))return;
-            if (old!=null) throw hard("Collision " + old.owner() + " and " + owner + " at " + c.pos().key());
+            if (old!=null) throw hard("Collision " + old.owner() + " and " + owner + " at " + c.pos().key()
+                    +conflict(c.origin(),c.pos(),false));
             root.put(c.pos(),owner);
             if (c.material()) initial=include(initial,c.pos());
             runtime=include(runtime,c.pos());
@@ -112,7 +139,8 @@ final class PlacementSearch {
                         || motionOwners.containsKey(head) && !owner.equals(motionOwners.get(head))
                         && !common(owner,motionOwners.get(head),head)
                         || entitySpace.stream().anyMatch(r->r.contains(head)))
-                    throw hard("Motion of "+owner+" blocked at "+head.key());
+                    throw hard("Motion of "+owner+" blocked at "+head.key()+conflict(c.origin(),head,
+                            oldHead==null && motionOwners.containsKey(head)));
                 motionOwners.put(head,owner);
                 motion.add(head);
                 runtime=include(runtime,head);

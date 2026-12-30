@@ -10,6 +10,7 @@ import dev.rsl.lang.SyntaxError;
 import dev.rsl.profile.TargetProfile;
 import dev.rsl.route.Layout;
 import dev.rsl.space.Region;
+import dev.rsl.space.PortOffset;
 import dev.rsl.space.Transform;
 import java.util.*;
 
@@ -30,6 +31,7 @@ final class SharedLayout implements Layout.CellClaims {
     private final TargetProfile profile;
     private final String part;
     private final List<Match> matches=new ArrayList<>();
+    private final List<OffsetConstraint> offsets=new ArrayList<>();
     private final Set<Key> hidden=new HashSet<>();
     private final Set<Pos> open=new HashSet<>();
 
@@ -69,7 +71,20 @@ final class SharedLayout implements Layout.CellClaims {
         return !hidden.isEmpty() && hidden.contains(new Key(instance,local));
     }
 
+    void offsets(com.google.gson.JsonArray obligations) {
+        for(var item:obligations) {
+            var row=item.getAsJsonObject();
+            if(!row.has("measurements") || !frame.path.equals(row.get("path").getAsString())
+                    || !part.equals(row.get("part").getAsString()))continue;
+            for(var value:row.getAsJsonArray("measurements")) {
+                var measurement=value.getAsJsonObject();
+                if(PortOffset.isOffset(measurement))offsets.add(new OffsetConstraint(frame,row,measurement));
+            }
+        }
+    }
+
     @Override public void check(Map<String,Transform> poses) {
+        for(var offset:offsets)offset.check(poses);
         for(var match:matches) {
             var x=match.first.pose(poses);
             var y=match.second.pose(poses);

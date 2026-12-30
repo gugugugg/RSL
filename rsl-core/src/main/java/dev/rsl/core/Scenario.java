@@ -130,9 +130,11 @@ public record Scenario(String specId, String name, String target, String environ
 
     public void validateContract() {
         if (dependencies==null) throw new IllegalArgumentException("MISSING_DEPENDENCY dependencies");
-        if (!dependencies.has("contractFormat") && !dependencies.has("requiredDefinitions")
+        if (!Semantics.isV3(Semantics.revision(dependencies))
+                && !dependencies.has("contractFormat") && !dependencies.has("requiredDefinitions")
                 && !dependencies.has("inputPolicy") && !dependencies.has("memberSpecId")
-                && (!dependencies.has("compilerBuild") || !Semantics.BUILD.equals(dependencies.get("compilerBuild").getAsString()))) return;
+                && (!dependencies.has("compilerBuild") || !List.of("v1.2-stage8",Semantics.BUILD)
+                        .contains(dependencies.get("compilerBuild").getAsString()))) return;
         var missing=new ArrayList<String>();
         for (var field:List.of("contractFormat","semanticRevision","profileId","fixedParameters","requiredDefinitions","inputPolicy",name,environment))
             if (!dependencies.has(field)) missing.add(field);

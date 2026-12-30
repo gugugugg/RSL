@@ -26,6 +26,10 @@ public final class Main {
                 rsl read <file.rsbp> [--full | --section x,y,z --part <id>]
                 rsl reuse <file.rsbp> [--parent <file>] [--report <file>] [--fresh]
                 rsl job <status|events|result|pause|resume|cancel> <jobId> [--after n --limit n]
+                rsl job result <jobId> --project <dir> --view summary [--attempt n]
+                rsl diagnose --project <dir> --report <run> --view explain [--section gaps | --problem-ref id]
+                rsl trace <run> --project <dir> --view evidence --evidence-ref <id> [--from 0 --to 20]
+                rsl lock <preview|update> --project <dir> [--semantic-revision rev] [--out new-dir]
                 rsl deployment-view <candidate> --world <stopped-world> --deployment-id <id> --plan-revision <n> --out <new.rsbp>
                 rsl installation <candidateId|file.rsbp> [--spec <id> | --spec-from-run <run>] [--part name]
                 rsl space <candidateId|file.rsbp> [--part name --instance path] --local x,y,z [--point --velocity x,y,z --mount @file]
@@ -60,7 +64,8 @@ public final class Main {
             }
             var req=parse(argv);
             JsonObject result=api.execute(req.op,req.args);
-            out.println(json?Json.GSON.toJson(result):readable(req.op,result));
+            var serializer=result.has("viewVersion")?Json.GSON.newBuilder().serializeNulls().create():Json.GSON;
+            out.println(json?serializer.toJson(result):readable(req.op,result));
             exit=switch(str(result,"status","")) {
                 case "FAIL","NO_SOLUTION" -> 1;
                 case "ERROR","BUDGET_EXHAUSTED","CANCELLED" -> 2;
@@ -84,6 +89,12 @@ public final class Main {
             if(arg.equals("--json"))continue;
             if(!arg.startsWith("--")) { pos.add(arg);continue; }
             String key=switch (arg.substring(2)) {
+                case "problem-ref" -> "problemRef";
+                case "evidence-ref" -> "evidenceRef";
+                case "page-ref" -> "pageRef";
+                case "semantic-revision" -> "semanticRevision";
+                case "farm-plan" -> "farmPlan";
+                case "farm-slots" -> "farmSlots";
                 case "root-job-id" -> "rootJobId";
                 case "new-task" -> "newTask";
                 case "spec-id" -> "specId";
@@ -114,7 +125,7 @@ public final class Main {
                 if (value.startsWith("@") || value.startsWith("[") || value.startsWith("{")) args.add(key,read(value));
                 else args.add(key,Json.GSON.toJsonTree(pos(new JsonPrimitive(value))));
             }
-            else if(Set.of("from","to","at","limit","offset","count","page","after","slot","entity","event","maxVolume","maxWidth","maxHeight","maxDepth","maxDelayGt").contains(key))
+            else if(Set.of("from","to","at","attempt","limit","offset","count","page","after","slot","entity","event","maxVolume","maxWidth","maxHeight","maxDepth","maxDelayGt").contains(key))
                 args.addProperty(key,Integer.parseInt(value.replaceFirst("gt$","")));
             else if (key.equals("parameters") || key.equals("testParameters")) {
                 boolean file=value.startsWith("@");
@@ -122,7 +133,7 @@ public final class Main {
                 args.add(key,JsonParser.parseString(raw).getAsJsonObject());
                 args.add(ParameterSource.key(key),Json.GSON.toJsonTree(ParameterSource.locate(file?value.substring(1):"--"+key,raw)));
             }
-            else if(Set.of("group","tests","bindings","reports","changes","budget","inputs","objectives","tags","interfaces","extras","cases","variants","debug","conditions","authorizedNetworks","implementations","mounts","mount","scales","weights","sites","interference","authorization","pairedSites","directions","aggregates","constraints","filters","site","runs","checkpoints","samples","events","queries","checks","plan").contains(key))
+            else if(Set.of("group","tests","bindings","reports","changes","budget","inputs","objectives","tags","interfaces","extras","cases","variants","debug","conditions","authorizedNetworks","implementations","mounts","mount","scales","weights","sites","interference","authorization","pairedSites","directions","aggregates","constraints","filters","site","runs","checkpoints","samples","events","queries","checks","plan","gaps","facts","operations","farmPlan","farmSlots").contains(key))
                 args.add(key,read(value));
             else args.addProperty(key,value);
         }
@@ -137,6 +148,11 @@ public final class Main {
             case "ir" -> {take(args,pos,"entry");yield "design_ir";}
             case "read" -> {take(args,pos,"blueprint");yield "blueprint_read";}
             case "reuse" -> {take(args,pos,"blueprint");yield "reuse_check";}
+            case "lock" -> {
+                if (pos.isEmpty() || !Set.of("preview","update").contains(pos.getFirst()))
+                    throw new IllegalArgumentException("需要 lock preview 或 lock update");
+                yield "lock_"+pos.removeFirst();
+            }
             case "job" -> {
                 if (pos.isEmpty()) throw new IllegalArgumentException("需要任务操作和任务号");
                 String action=pos.removeFirst();
@@ -201,6 +217,7 @@ public final class Main {
         return JsonParser.parseString(value.startsWith("@")?Files.readString(Path.of(value.substring(1))):value);
     }
     private static String readable(String op,JsonObject r) {
+        if (r.has("viewVersion")) return Json.PRETTY.newBuilder().serializeNulls().create().toJson(r);
         StringBuilder s=new StringBuilder();
         s.append(str(r,"status",op)).append("  ").append(str(r,"test",str(r,"entry",str(r,"name",""))));
         for(String key:List.of("cells","blueprint","candidateId","specId","runId","rootJobId","report","revision","code","historicalStatus","assertionStatus","message"))
