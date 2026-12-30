@@ -1,8 +1,0 @@
-module verification.rig
-
-component Surface {
-    part chamber in mc.overworld {self[0,0,0]=mc.stone}
-}
-machine PulseRack {
-    part lower in mc.nether { place Surface() as load at (0,0,0) }
-}

@@ -1,4 +1,0 @@
-module verification.rig
-
-component Settle { entity c = spawn(mc.hopper_minecart, at = Point(-0.5,-0.75,0.5), velocity=Vec(1,0,0)) }
-machine PulseRack { place Settle() as wagon at (-2,0,1) forward +Y }

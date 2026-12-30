@@ -1,4 +1,0 @@
-module verification.rig
-
-machine Runner { self[0,0,0]=mc.stone }
-machine PulseRack { place Runner() as item at (1,0,0) }

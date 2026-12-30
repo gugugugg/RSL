@@ -1,4 +1,0 @@
-module verification.rig
-
-structure Pin { self[0,0,0] = mc.stone }
-machine PulseRack { place Pin() as q at (0,0,0) up +Y forward +Y }

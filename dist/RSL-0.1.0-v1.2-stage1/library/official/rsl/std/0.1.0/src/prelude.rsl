@@ -1,5 +1,0 @@
-module std.prelude
-
-pub fn repeaterDelay(stages: PositiveInt, perStage: Duration) -> Duration {
-    return perStage * stages
-}

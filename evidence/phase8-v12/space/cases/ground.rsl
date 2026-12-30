@@ -1,9 +1,0 @@
-module verification.rig
-
-structure Grounded {
-    self[0,0,0]=mc.stone
-    requires environment {dimension == mc.overworld}
-}
-machine PulseRack {
-    part lower in mc.nether { place Grounded() as load at (0,0,0) }
-}

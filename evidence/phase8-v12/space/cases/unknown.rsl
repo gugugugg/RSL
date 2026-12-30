@@ -1,8 +1,0 @@
-module verification.rig
-
-structure Lamp {
-    self[0,0,0] = mc.observer
-}
-machine PulseRack {
-    place Lamp() as lamp at (-3,2,1) forward +X
-}

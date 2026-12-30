@@ -1,7 +1,0 @@
-module verification.rig
-
-structure Bin {self[0,0,0] = mc.barrel}
-machine PulseRack {
-    place Bin() as bin at (0,0,0)
-    inventory self[0,0,0] {slot[0]=stack(mc.stone,2)}
-}

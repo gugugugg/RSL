@@ -1,1 +1,0 @@
--L qemu/share -name rsl-a10-01 -no-reboot -nodefaults -machine pc,accel=tcg -cpu max -smp 3 -m 5120 -display none -monitor none -nic none -kernel vmlinuz-virt -initrd boot.cpio -append "console=ttyS0,115200 quiet loglevel=4 random.trust_cpu=on rdinit=/init panic=2" -serial file:serial01.log

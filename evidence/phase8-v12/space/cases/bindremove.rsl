@@ -1,8 +1,0 @@
-module verification.rig
-
-structure Bar {
-    self[0,0,0] = mc.barrel
-    bind signal keep: Signal<Power> to self[0,0,0]
-    override self[0,0,0]=mc.barrel
-}
-machine PulseRack { place Bar() as side at (0,0,0) }

@@ -1,9 +1,0 @@
-module consumer
-import demo.twin as kit
-machine Panel {
-    place kit.TwinDelay() as unit at (0,0,0)
-    expose unit.inA as inA
-    expose unit.outA as outA
-    expose unit.inB as inB
-    expose unit.outB as outB
-}

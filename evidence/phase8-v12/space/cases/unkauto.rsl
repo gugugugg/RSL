@@ -1,4 +1,0 @@
-module verification.rig
-
-structure Ghost {entity marker = spawn(mc.marker, at=Point(0,0,0))}
-machine PulseRack {place Ghost() as active in box((-2,0,0),(2,1,0))}

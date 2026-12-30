@@ -1,7 +1,0 @@
-module verification.rig
-
-structure Air { clear self[0,0,0] }
-machine PulseRack {
-    place Air() as first at (-5,1,0)
-    self[-5,1,0] = mc.stone
-}

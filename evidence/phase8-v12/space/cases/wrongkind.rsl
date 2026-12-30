@@ -1,4 +1,0 @@
-module verification.rig
-
-structure Crate(item: Item) { self[0,0,0]=block(item) }
-machine PulseRack {place Crate(mc.stone) as box at (0,0,0)}

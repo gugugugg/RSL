@@ -1,8 +1,0 @@
-module verification.rig
-
-structure Beam {
-    default anchor a = Pos(0,0,0)
-    default anchor b = Pos(1,0,0)
-    self[0,0,0] = mc.stone
-}
-machine PulseRack { place Beam() as mark at (5,0,0) }

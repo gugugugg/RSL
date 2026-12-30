@@ -1,8 +1,0 @@
-module verification.rig
-
-machine PulseRack {
-    for i in 0..<4 {
-        entity roller = spawn(mc.hopper_minecart, at=Point(i*2,0,0))
-        inventory roller {slot[i] = stack(mc.apple,i+1)}
-    }
-}

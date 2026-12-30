@@ -1,8 +1,0 @@
-module verification.rig
-
-structure Pin {self[0,0,0] = mc.glass}
-machine PulseRack {
-    size = Size(1,1,1)
-    let holes=difference(box((-1,0,0),(1,0,0)),box((0,0,0),(0,0,0)))
-    place Pin() as tip in holes
-}

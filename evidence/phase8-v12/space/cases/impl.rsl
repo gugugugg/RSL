@@ -1,8 +1,0 @@
-module field.delay
-
-component Face { self[0,0,0] = mc.stone }
-component Copper { self[0,0,0] = mc.stone }
-impl Copper for Face
-machine PulseRack {
-    place Face() as f using Copper at (0,0,0)
-}

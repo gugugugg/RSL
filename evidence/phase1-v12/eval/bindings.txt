@@ -1,6 +1,0 @@
-values={x=10, y=4, z=6}
-read-order=[count@trace.rsl:10:63, delay@trace.rsl:10:74, x@trace.rsl:3:39, y@trace.rsl:3:43]
-source=[delay=10 @ trace.rsl:10:30, count=4 @ trace.rsl:10:47, x=delay @ trace.rsl:10:74, y=count @ trace.rsl:10:63, z=x - y @ trace.rsl:3:39]
-test args={} cells=[6,0,6]
-test args={delay=14} cells=[10,0,10]
-4 reads=[choose@read.rsl:1:1, count@read.rsl:1:10]

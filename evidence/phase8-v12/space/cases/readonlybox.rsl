@@ -1,8 +1,0 @@
-module verification.rig
-
-structure Shelf { self[0,0,0]=mc.barrel }
-machine PulseRack {
-    place Shelf() as shelf at (-3,0,0)
-    let view: readonly Region = shelf[0,0,0]
-    inventory view {slot[14]=stack(mc.redstone,16)}
-}

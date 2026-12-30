@@ -1,4 +1,0 @@
-module evidence.helpers
-
-fn helper() -> Int { return 4 }
-pub fn resolve(n: Int = helper()) -> Int { return n + helper() }

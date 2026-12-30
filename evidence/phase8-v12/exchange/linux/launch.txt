@@ -1,1 +1,0 @@
-$GUEST_OS\qemu\qemu-system-x86_64.exe -L ..\..\..\a10-vm\qemu\share -name rsl-replay -no-reboot -nodefaults -machine pc,accel=tcg -cpu max -smp 2 -m 4096 -display none -monitor none -nic none -kernel ..\..\..\a10-vm\vmlinuz-virt -initrd boot.cpio -append "console=ttyS0,115200 quiet loglevel=4 random.trust_cpu=on rdinit=/init panic=2" -serial file:serial.log
