@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 360" width="1440" height="360" role="img" aria-labelledby="title desc">
+<title id="title">RSL 红石语言</title>
+<desc id="desc">深蓝色电路板上，开关通过红石线路和中继器点亮两盏灯。</desc>
+<defs>
+  <linearGradient id="ground" x2=".96" y2=".28">
+    <stop stop-color="#0b101b"/><stop offset="1" stop-color="#14263b"/>
+  </linearGradient>
+  <linearGradient id="tileFace" x2=".45" y2="1">
+    <stop stop-color="#405371"/><stop offset="1" stop-color="#293952"/>
+  </linearGradient>
+  <linearGradient id="amber" x2=".25" y2=".9">
+    <stop stop-color="#ffffba"/><stop offset="1" stop-color="#ffa83b"/>
+  </linearGradient>
+  <radialGradient id="halo">
+    <stop stop-color="#ff9136" stop-opacity=".75"/><stop offset=".5" stop-color="#fb6a30" stop-opacity=".32"/><stop offset="1" stop-color="#ff5a19" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="16" cy="16" r="1.4" fill="#6587b7" opacity=".29"/>
+  </pattern>
+  <g id="tile" stroke-linejoin="round" stroke="#101b30" stroke-width="2.5">
+    <path fill="#19253b" d="M-54 0 0 23 54 0V16L0 39-54 16Z"/>
+    <path fill="#10182a" stroke="none" d="M0 24 53 1V15L0 37Z"/>
+    <path fill="url(#tileFace)" d="M-54 0 0-23 54 0 0 23Z"/>
+    <path stroke="#6884a5" stroke-width="1.5" fill="none" opacity=".65" d="m-51 0 51 21 51-21"/>
+  </g>
+  <g id="plate">
+    <path fill="#263144" stroke="#151a29" stroke-width="2" d="M-46 0 0 20 46 0V7L0 27-46 7Z"/>
+    <path fill="#a0b5cb" d="M-46-8 0 12 46-8V0L0 20-46 0Z"/>
+    <path fill="#6684a6" d="M0 12 46-8V0L0 20Z"/>
+    <path fill="#e0e9ec" stroke="#fff" d="M-46-8 0-28 46-8 0 12Z"/>
+  </g>
+  <g id="torch">
+    <path fill="#713b38" d="M-6 0v-18h12V0L0 3Z"/>
+    <path fill="#ffc471" d="M-6-14H0V3L-6 0Z"/>
+    <path fill="#ff222e" d="M-11-16v-12l11-5 11 5v12L0-11Z"/>
+    <path fill="#fff1a9" d="M-11-28 0-33 11-28 0-23Z"/>
+    <path fill="#ff7860" d="M-11-28 0-23v12l-11-5Z"/>
+    <circle cy="-23" r="33" fill="url(#halo)" opacity=".65"/>
+  </g>
+  <g id="gate">
+    <use xlink:href="#plate"/>
+    <path stroke="#d53443" stroke-width="5" d="m-23-18 46 20"/>
+    <path fill="#904553" d="m-5-16 17 8-19 2Z"/>
+    <use xlink:href="#torch" x="-17" y="-15"/>
+    <use xlink:href="#torch" x="17" y="0"/>
+  </g>
+  <g id="lever">
+    <use xlink:href="#plate"/>
+    <path fill="#36516c" d="M-26-8 0-20 26-8 0 4Z"/>
+    <path d="m0-9-18-39" stroke="#291f25" stroke-width="19"/>
+    <path d="m-2-10-18-39" stroke="#efa55f" stroke-width="11"/>
+    <path fill="#f84843" d="m-39-58 20-8 20 8v17l-20 9-20-9Z"/>
+    <path fill="#ff7962" d="m-39-58 20 9v17l-20-9Z"/>
+    <path fill="#ffe0ae" d="m-39-58 20-8 20 8-20 9Z"/>
+  </g>
+  <g id="lamp">
+    <circle cy="-33" r="102" fill="url(#halo)"/>
+    <path fill="#612f29" stroke="#342631" stroke-width="3" d="M-50 0v-51l50-22 50 22V0L0 21Z"/>
+    <g stroke="#a74e2f" stroke-width="4">
+      <path fill="#ffffb0" d="M-50-51 0-73 50-51 0-29Z"/>
+      <path fill="url(#amber)" d="M-50-51 0-29V21L-50 0Z"/>
+      <path fill="#ff992f" d="M0-29 50-51V0L0 21Z"/>
+      <path fill="none" d="m-25-62 50 22V10M25-62-25-40V10M-50-26 0-4 50-26"/>
+    </g>
+    <path fill="none" stroke="#fffacf" stroke-width="2.5" d="M-48-50 0-29 48-50M0-29v47"/>
+    <circle cy="-37" r="81" fill="url(#halo)" opacity=".35"/>
+  </g>
+  <g id="junction">
+    <path fill="#fa342f" stroke="#bc2234" stroke-width="2" d="M-19 0 0-9 19 0 0 9Z"/>
+    <path fill="#fff1bf" d="M-9 0 0-4 9 0 0 4Z"/>
+  </g>
+  <path id="letters" fill-rule="evenodd" d="M0 0H112V16H128V64H112V80H96V96H112V112H128V144H88V120H72V104H56V88H40V144H0ZM40 32V60H88V32ZM168 0H284V32H193V56H268V72H284V128H268V144H152V112H244V88H168V72H152V16H168ZM310 0H350V112H422V144H310Z"/>
+</defs>
+<rect width="1440" height="360" rx="20" fill="url(#ground)"/>
+<rect x="3" y="3" width="1434" height="354" rx="20" fill="url(#grid)"/>
+<g fill="none" stroke="#54769a" stroke-opacity=".3" stroke-width="2.5">
+  <path d="M557 0 770 91 835 63 687 0M657 0 798 60M799 0 901 44M570 360 834 248 597 147 702 102M611 360 873 248M1040 0 1440 170M1188 0 1440 107M1440 225 1125 360M1440 291 1278 360"/>
+  <path d="m1110 360 264-113M734 360 898 290M1440 191l-74-32-42 18"/>
+</g>
+<g fill="#7692af" opacity=".56">
+  <path d="M32 35h18v3H32ZM40 27v19h3V27ZM32 322h18v3H32ZM40 314v19h3v-19ZM1388 35h18v3h-18ZM1396 27v19h3V27ZM1388 322h18v3h-18ZM1396 314v19h3v-19Z"/>
+  <circle cx="597" cy="147" r="5"/><circle cx="798" cy="60" r="5"/><circle cx="1374" cy="247" r="5"/>
+</g>
+<g transform="translate(98 93)">
+  <use xlink:href="#letters" y="8" fill="#41536c"/>
+  <use xlink:href="#letters" fill="#f1f6fa"/>
+  <path fill="#a52431" d="M451 112h40v40h-40Z"/>
+  <path fill="#ff4c46" d="M451 104h40v40h-40Z"/>
+</g>
+<text x="99" y="65" font-size="22" font-weight="bold" letter-spacing="6" font-family="Consolas,monospace" fill="#93b6d7">REDSTONE LANGUAGE</text>
+<text x="96" y="310" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="44" letter-spacing="7" font-weight="bold" fill="#f1f6fa">红石语言</text>
+<path fill="none" stroke="#ff5450" stroke-width="6" d="M333 302H390V277H435V302H486V277H533V302H581"/>
+<rect x="575" y="296" width="12" height="12" fill="#ff9181"/>
+<path fill="#070d18" opacity=".67" d="M712 178 982 63 1360 224 1090 339Z"/>
+<use xlink:href="#tile" x="982" y="63" />
+<use xlink:href="#tile" x="1036" y="86" />
+<use xlink:href="#tile" x="1090" y="109" />
+<use xlink:href="#tile" x="1144" y="132" />
+<use xlink:href="#tile" x="1198" y="155" />
+<use xlink:href="#tile" x="1252" y="178" />
+<use xlink:href="#tile" x="1306" y="201" />
+<use xlink:href="#tile" x="928" y="86" />
+<use xlink:href="#tile" x="982" y="109" />
+<use xlink:href="#tile" x="1036" y="132" />
+<use xlink:href="#tile" x="1090" y="155" />
+<use xlink:href="#tile" x="1144" y="178" />
+<use xlink:href="#tile" x="1198" y="201" />
+<use xlink:href="#tile" x="1252" y="224" />
+<use xlink:href="#tile" x="874" y="109" />
+<use xlink:href="#tile" x="928" y="132" />
+<use xlink:href="#tile" x="982" y="155" />
+<use xlink:href="#tile" x="1036" y="178" />
+<use xlink:href="#tile" x="1090" y="201" />
+<use xlink:href="#tile" x="1144" y="224" />
+<use xlink:href="#tile" x="1198" y="247" />
+<use xlink:href="#tile" x="820" y="132" />
+<use xlink:href="#tile" x="874" y="155" />
+<use xlink:href="#tile" x="928" y="178" />
+<use xlink:href="#tile" x="982" y="201" />
+<use xlink:href="#tile" x="1036" y="224" />
+<use xlink:href="#tile" x="1090" y="247" />
+<use xlink:href="#tile" x="1144" y="270" />
+<use xlink:href="#tile" x="766" y="155" />
+<use xlink:href="#tile" x="820" y="178" />
+<use xlink:href="#tile" x="874" y="201" />
+<use xlink:href="#tile" x="928" y="224" />
+<use xlink:href="#tile" x="982" y="247" />
+<use xlink:href="#tile" x="1036" y="270" />
+<use xlink:href="#tile" x="1090" y="293" />
+<g fill="none" stroke-linejoin="round">
+  <path d="M820 132 874 155 982 109 1090 155 1144 132 1252 178M874 155 1036 224 982 247 1036 270 1090 247 1144 270" stroke="#ab2030" stroke-width="26" opacity=".23"/>
+  <path d="M820 132 874 155 982 109 1090 155 1144 132 1252 178M874 155 1036 224 982 247 1036 270 1090 247 1144 270" stroke="#971728" stroke-width="16" transform="translate(0 2)"/>
+  <path d="M820 132 874 155 982 109 1090 155 1144 132 1252 178M874 155 1036 224 982 247 1036 270 1090 247 1144 270" stroke="#ff3b32" stroke-width="12"/>
+  <path d="M820 132 874 155 982 109 1090 155 1144 132 1252 178M874 155 1036 224 982 247 1036 270 1090 247 1144 270" stroke="#ffb28b" stroke-width="4"/>
+</g>
+<use xlink:href="#junction" x="874" y="155" />
+<use xlink:href="#junction" x="982" y="109" />
+<use xlink:href="#junction" x="1090" y="155" />
+<use xlink:href="#junction" x="1144" y="132" />
+<use xlink:href="#junction" x="1036" y="224" />
+<use xlink:href="#junction" x="982" y="247" />
+<use xlink:href="#junction" x="1036" y="270" />
+<use xlink:href="#junction" x="1090" y="247" />
+<use xlink:href="#lamp" x="1252" y="178" />
+<use xlink:href="#gate" x="1036" y="132" />
+<use xlink:href="#lever" x="820" y="132" />
+<use xlink:href="#gate" x="982" y="201" />
+<use xlink:href="#lamp" x="1144" y="270" />
+</svg>
