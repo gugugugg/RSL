@@ -4,6 +4,13 @@
 
 ## 本地构建
 
+只想编译当前版本时，可以用浅克隆跳过历史发行包和实验记录。
+
+```powershell
+git clone --depth 1 https://github.com/gugugugg/RSL.git
+Set-Location RSL
+```
+
 安装 JDK 25 和 PowerShell 7.2 或更新版本。以下命令在 Windows 上从仓库根目录运行。项目自带 Gradle Wrapper，首次构建需要联网下载依赖。已有完整缓存时可在 Gradle 命令中加 `--offline`。
 
 ```powershell
