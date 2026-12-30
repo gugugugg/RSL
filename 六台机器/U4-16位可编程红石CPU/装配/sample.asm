@@ -1,0 +1,6 @@
+IN
+ST r5
+SHL
+XOR r5
+OUT 0
+HALT

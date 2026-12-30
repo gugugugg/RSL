@@ -1,0 +1,26 @@
+2026-12-30 04:26 UTC
+Python 3.12.8
+
+py -3.12 -B verify.py
+U4/U6  instruction and pixel reference
+probe    29 opcodes, 6 branches taken and not taken
+U4       fib 31 counts, sort 300 lists, muldiv 500 pairs
+calc     1039 calculations/errors, clear, reuse, halt; all frames matched
+bars     60 lists, 664 frames matched
+tide     2352 starts x 4 directions, frames matched; reset and change matched
+         rule graph covers all starts, longest shortest path 12
+beacon   34 inputs, all 32 columns, all frames matched
+
+py -3.12 -B compare_core.py
+U4 logic  steps    IN    OUT present   lamp
+probe        49     1      3       0   7FFF
+fib         222     1     27       0   DA31
+sort       1038    13     12       0   7FFF
+muldiv      335     2      3       0   0008
+muldiv       12     2      2       0   E001
+beacon       19     1      8       1   0000
+beacon       19     1      8       1   001F
+calc       1809    24    294      10   000D
+bars        937    15    172      17   001C
+tide       1947    21    351      18   333B
+6387 reference instructions including HALT, all CPU states and port events matched
