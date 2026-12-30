@@ -4,7 +4,7 @@
 
 ## 复现
 
-在项目根目录运行 `pwsh -File .\scripts\Run-Prototypes.ps1`，会生成新批次并依次完成压测、方案导出、原版测量、反馈改线、重新测量和独立判定。仅复核证据包时使用 `-VerifyOnly`。完整命令见 [项目说明](../README.md)。
+以下命令针对早期原型。请先检出[原型与实验记录](https://github.com/gugugugg/RSL/tree/v1.4-preview.1)，在该副本根目录运行 `pwsh -File .\scripts\Run-Prototypes.ps1`，会生成新批次并依次完成压测、方案导出、原版测量、反馈改线、重新测量和独立判定。仅复核证据包时使用 `-VerifyOnly`。完整命令见 [原型说明](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/README.md)。
 
 单独运行离线求解器时，先使用 JDK 25 和 `.\gradlew.bat :rsl-compiler:classes`。以下命令只生成压测记录与待测布局。
 

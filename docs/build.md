@@ -179,4 +179,4 @@ var progress = BuildBridge.call(preview, "build_status", request);
 
 ## 验收范围
 
-[施工复核步骤与记录](../evidence/phase8-v12/construction/README.md) 分列客户端投影、两名测试玩家的生存交互、分区授权、断线重连、重启对账、停服副本演练和移除模组后的原版操作。客户端与多人操作均由自动化输入完成。半加器和计数器使用实际施工保存的区块。含自定义方块或物品的机器须保留提供它们的模组和数据包。
+[施工复核步骤与记录](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/phase8-v12/construction/README.md) 分列客户端投影、两名测试玩家的生存交互、分区授权、断线重连、重启对账、停服副本演练和移除模组后的原版操作。客户端与多人操作均由自动化输入完成。半加器和计数器使用实际施工保存的区块。含自定义方块或物品的机器须保留提供它们的模组和数据包。

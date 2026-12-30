@@ -36,11 +36,8 @@ try {
     } finally {
         $bundle.Dispose()
     }
-    $core = Join-Path $root 'rsl-core/src/main/java/dev/rsl/core'
-    $sources = @('Pos', 'Json', 'Blueprint', 'ArchiveSection', 'Semantics', 'Scenario', 'BlueprintIO') | ForEach-Object {
-        Join-Path $core "$_.java"
-    }
-    & $javac --release 25 -proc:none -encoding UTF-8 -cp 'lib/*' -d exporter $sources "$PSScriptRoot/ExportCircuit.java"
+    $core = Join-Path $root 'rsl-core/src/main/java'
+    & $javac --release 25 -proc:none -encoding UTF-8 -cp 'lib/*' -sourcepath $core -d exporter "$PSScriptRoot/ExportCircuit.java"
     if ($LASTEXITCODE) { throw 'Could not build blueprint exporter' }
     & $java -cp 'exporter;lib/*' ExportCircuit $run
     if ($LASTEXITCODE) { throw 'Could not read circuit archives' }

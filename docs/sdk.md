@@ -63,7 +63,7 @@ python sdk/python/verify_a02.py --blueprint preview/twin-fail.rsbp --report prev
 
 该脚本各启动一次 `serve` 和 `mcp`，核对蓝图清单与报告中的候选号、规格号和判定结果，再比较两个进程返回的端口诊断、0 至 12 刻轨迹及来源。输出目录包含 `sdk-messages.jsonl`、`mcp-messages.jsonl` 以及两份 `*-results.json`。对不同候选分别指定输出目录。自定义启动命令时在最后附加 `--command java -cp "本地类路径" dev.rsl.tools.Main`。
 
-如果持有完整源码工程，可以复跑已归档的 TwinDelay 原始、修改判据、修复后三组候选。加上 `--split` 按传输方式及候选目录分开保存。
+在[实验归档](https://github.com/gugugugg/RSL/tree/v1.4-preview.1)的源码根目录，还可以复跑 TwinDelay 原始、修改判据、修复后三组候选。加上 `--split` 按传输方式及候选目录分开保存。
 
 ```powershell
 foreach ($case in 'twin', 'tamper', 'repair') {

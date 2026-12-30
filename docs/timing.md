@@ -8,7 +8,7 @@
 require latency(start, arrival, from = rising, to = rising) <= 7gt
 ```
 
-默认按请求先后配对。若实际触发在 0gt、4gt，响应只有 6gt 一笔，第一笔延时 6gt，第二笔到 11gt 仍无响应。响应恰好落在截止刻仍可用。同刻必须有明确的先后关系。同一协议的不同限值共用配对结果，按各自限值分别判读。见[连续两次请求](../evidence/phase8-v12/timing/projects/pair/src/rack.rsl)。
+默认按请求先后配对。若实际触发在 0gt、4gt，响应只有 6gt 一笔，第一笔延时 6gt，第二笔到 11gt 仍无响应。响应恰好落在截止刻仍可用。同刻必须有明确的先后关系。同一协议的不同限值共用配对结果，按各自限值分别判读。见[连续两次请求](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/phase8-v12/timing/projects/pair/src/rack.rsl)。
 
 | `pairing` | 可使用该响应的请求 |
 | --- | --- |
@@ -28,7 +28,7 @@ require latency(start, arrival, from = rising, to = rising,
 
 `ticket` 与 `reply` 可以是两个 `Signal<Power>`，也可以是等宽的多位数字信号或总线。强度按实际读数比较，多位标识按位序逐条读取。布尔端口只有高低两态，编译时不能用作标识。
 
-[比较器工程](../evidence/phase8-v12/timing/checks/keyed.rsl) 用五段中继器传送响应脉冲，另一路比较器传送响应标识。按触发、响应各自所在的采样边界读数配对。重叠等待的两笔请求同号时，无法确认哪一笔得到了响应，报告保留 `LATENCY_AMBIGUOUS_KEY` 与发生冲突的两处边界。缺少标识证据时报告 `LATENCY_KEY_GAP`。两者均不会按有利顺序猜配。前一笔已结束后可以复用标识。
+[比较器工程](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/phase8-v12/timing/checks/keyed.rsl) 用五段中继器传送响应脉冲，另一路比较器传送响应标识。按触发、响应各自所在的采样边界读数配对。重叠等待的两笔请求同号时，无法确认哪一笔得到了响应，报告保留 `LATENCY_AMBIGUOUS_KEY` 与发生冲突的两处边界。缺少标识证据时报告 `LATENCY_KEY_GAP`。两者均不会按有利顺序猜配。前一笔已结束后可以复用标识。
 
 | 请求标识 | 实际触发 | 读到同号响应 | 延时 |
 | --- | --- | --- | --- |
@@ -65,4 +65,4 @@ require latency(start, arrival, from = rising, to = rising,
 
 打开生成的三维页，选中迟到沿后可定位历史世界坐标、机器格、实例和源语句。下方的“上游中继器”和“自动中继器”按钮跳转到已观测到的对应事件，点原诊断可返回输出沿。自动放置的中继器还显示插入依据。原生断点记录同时给出触发事件和实际停机位置，单步推进到下一安全边界。
 
-[完整复核方法与样例](../evidence/phase8-v12/timing/README.md)
+[完整复核方法与样例](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/phase8-v12/timing/README.md)

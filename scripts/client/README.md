@@ -6,12 +6,13 @@
 .\scripts\client\Run-Preview.ps1 -Id preview01
 ```
 
-脚本在 `.lab/client-preview` 创建独立测试世界和资源索引，默认读取 `evidence/02/twin/candidate.rsbp`。结果写入 `.lab/client-preview/results/preview01`，包含世界截图、`projection.json`、`runtime.json` 与 `client.log`。同目录有 `repaired.rsbp` 时还会加载第二份蓝图并记录它的候选编号。
+脚本在 `.lab/client-preview` 创建独立测试世界和资源索引，默认读取 `scripts/fixtures/twin-fail/candidate.rsbp`。结果写入 `.lab/client-preview/results/preview01`，包含世界截图、`projection.json`、`runtime.json` 与 `client.log`。同目录有 `repaired.rsbp` 时还会加载第二份蓝图并记录它的候选编号。
 
 `-InputPath` 和 `-Results` 接受相对项目根目录的路径或绝对路径。用 `-JavaHome` 指定 JDK 25。用 `-ModJar` 让 Fabric Loader 加载指定发行模组，并从类路径排除项目客户端和核心模块的构建输出。
 
 ```powershell
-$release = 'dist/RSL-0.1.0-v1.2-stage8'
+# 将路径改为本机解压后的工具包根目录
+$release = 'dist/RSL-0.1.0-v1.4-preview.1'
 .\scripts\client\Run-Preview.ps1 -Id release01 `
     -InputPath "$release/preview/twin-fail.rsbp" `
     -ModJar "$release/mods/rsl-fabric-0.1.0.jar"

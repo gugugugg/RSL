@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--id', default='prod01')
     parser.add_argument('--runtime', type=Path, required=True, help='Run-Preview.ps1 runtime.json from the local cache')
-    parser.add_argument('--release', type=Path, default=ROOT / 'dist/RSL-0.1.0-v1.3')
+    parser.add_argument('--release', type=Path, default=ROOT / 'dist/RSL-0.1.0-v1.4-preview.1')
     parser.add_argument('--client', type=Path, default=ROOT / '.lab/client.jar', help='Existing Minecraft 26.4.1 client JAR')
     args = parser.parse_args()
     args.release = args.release.resolve()

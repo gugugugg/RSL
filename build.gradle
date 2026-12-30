@@ -11,6 +11,9 @@ subprojects {
         options.encoding = 'UTF-8'
         options.release = 25
     }
+    tasks.withType(Jar).configureEach {
+        from rootProject.file('LICENSE')
+    }
 }
 
 project(':rsl-compiler') { dependencies { implementation project(':rsl-core') } }

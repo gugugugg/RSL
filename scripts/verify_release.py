@@ -50,6 +50,7 @@ def review(kit,output):
         return json.loads(invoke(kit,[kit/'rsl.bat',*args,'--json'],code))
     os.environ['RSL_STATE_HOME']=str(output/'state')
     before=inspect_kit(kit)
+    build=read(kit/'manifest.json').get('build')
     records=[]
     for label,verdict,delay,rc in [('twin-fail','FAIL',10,1),('twin-pass','PASS',8,0)]:
         d=output/label
@@ -93,10 +94,10 @@ def review(kit,output):
         names={tool['name'] for tool in tools}
         assert {'design_impl_repair','design_route_repair','design_repair','sim_branch','sim_batch','job_pause','trace_read'}<=names
         assert len(names)==len(tools)
-        if read(kit/'manifest.json').get('build') in ('v1.2-stage8','v1.3'):
+        if build in ('v1.2-stage8','v1.3','v1.4-preview.1'):
             assert {'installation_read','spec_freeze','space_resolve','history_restore','design_patch_preview',
                     'design_diagnose','design_repair_preview','farm_statistics','logistics_review','build_status','job_resume'}<=names
-        if read(kit/'manifest.json').get('build')=='v1.3':
+        if build in ('v1.3','v1.4-preview.1'):
             for name,view in [('job_result','summary'),('design_diagnose','explain'),('trace_read','evidence')]:
                 props=next(t for t in tools if t['name']==name)['inputSchema']['properties']
                 assert view in props['view']['enum'] and {'pageRef','offset','limit'}<=props.keys()
@@ -109,15 +110,20 @@ def review(kit,output):
             project=toml.parent
             row=client.project_inspect(project)
             target=output/'compiled'/project.name
-            trial=client.design_compile(project=project,out=target)
-            assert trial['status']=='STATIC_OK' and trial['profileId']==records[0]['profileId']
+            trial=client.design_compile(project=project,out=target,budget={'work':1_000_000_000})
+            assert trial['status']=='STATIC_OK' and trial['profileId']==records[0]['profileId'], (project.name, trial.get('status'), trial.get('message'))
             assert (target/'candidate.rsbp').is_file()
             assert trial['cells']==client.design_query(target/'candidate.rsbp')['cells']
             projects.append({k:row[k] for k in ['name','entry','profileId','tests']}|
                             {k:trial[k] for k in ['cells','candidateId','designId','status']})
             print(row['name'],trial['cells'],flush=True)
-    expected_projects = {'v1.2-stage1':11,'v1.2-stage2':13,'v1.2-stage8':14,'v1.3':len(list((Path(__file__).resolve().parents[1]/'examples').glob('*/rsl.toml')))}.get(read(kit/'manifest.json').get('build'),10)
-    assert len(projects) == expected_projects
+    expected_projects = {'v1.2-stage1':11,'v1.2-stage2':13,'v1.2-stage8':14,'v1.3':15,'v1.4-prototype':15}
+    if build == 'v1.4-preview.1':
+        examples = Path(__file__).resolve().parents[1]/'examples'
+        assert {p.parent.name for p in examples.glob('*/rsl.toml')} == {
+            p.parent.name for p in kit.glob('examples/*/rsl.toml')}
+    else:
+        assert len(projects) == expected_projects.get(build,10)
     assert inspect_kit(kit)==before
     save(output/'verification.json',dict(status='PASS',kit=before,projects=projects,samples=records,
         mcpTools=len(tools),unchanged=True))

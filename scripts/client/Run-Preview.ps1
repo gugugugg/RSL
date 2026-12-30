@@ -1,7 +1,7 @@
 #requires -Version 7.2
 [CmdletBinding()]
 param(
-    [string]$InputPath = 'evidence/02/twin/candidate.rsbp',
+    [string]$InputPath = 'scripts/fixtures/twin-fail/candidate.rsbp',
     [string]$Results = '.lab/client-preview/results',
     [string]$Id = 'preview',
     [switch]$BuildReview,

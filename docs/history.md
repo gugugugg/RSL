@@ -51,7 +51,7 @@ $fork = .\rsl.bat history branch $run --project $project --at 0gt --inputs "@$in
 
 ## 早期专用装置
 
-在工程根目录用 JDK 25、PowerShell 7 执行。已有证据放在 `evidence/05/history`，每个运行号占一个目录。下面先构建离线核对工具，再复制一份结果复验。核对器会重建索引和摘要。
+以下命令复查早期实验。请先检出[保留原始记录的标签](https://github.com/gugugugg/RSL/tree/v1.4-preview.1)，在该副本根目录用 JDK 25 和 PowerShell 7 执行。已有证据放在 `evidence/05/history`，每个运行号占一个目录。下面先构建离线核对工具，再复制一份结果复验。核对器会重建索引和摘要。
 
 ```powershell
 .\gradlew.bat :rsl-sim:classes
@@ -80,6 +80,6 @@ java -cp $cp $tool compare "$dir/baseline" "$dir/swap"
 
 L3 覆盖主世界单区块内这个装置的相对时间段。完整清单见 `baseline/coverage.json`。比较移动物品 UUID、年龄、数量、位置与速度，以及铁锭数量和漏斗冷却。全局随机源、绝对世界时钟、其他实体和区块、装置外的方块事件及渲染状态未纳入。通用候选的 `observations.json` 可以用来比对边界和事件，不能据此推定候选也具备这套续跑能力。
 
-跨维度到达另用 `relay` 模式，启动方法和落点见 [A06 复验记录](../evidence/05/history/README.md)。
+跨维度到达另用 `relay` 模式，启动方法和落点见 [A06 复验记录](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/05/history/README.md)。
 
-独立世界的输入、区域覆盖、场地校验、多玩家和区块加载复验见 [独立世界实测](../evidence/05/world/README.md)。
+独立世界的输入、区域覆盖、场地校验、多玩家和区块加载复验见 [独立世界实测](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/evidence/05/world/README.md)。

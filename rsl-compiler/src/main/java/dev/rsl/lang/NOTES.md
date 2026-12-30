@@ -1,6 +1,6 @@
 # RSL 语法与编译期值
 
-`Parser.parse(file, source)` 读取以 `module` 开头的完整源文件，返回 `Ast.Program`。仅解析语句片段或表达式时可用 `parseStatements`、`parseExpression`。三者按[核心文法](../../../../../../../RSL-v1.2-核心文法.md)解析。`Lexer.lex` 保留注释、空白、换行和文件结束标记。每个词法符号与节点都有 `span()`，`start/end` 是 UTF-16 左闭右开偏移，行列从 1 起。可用 `span.text(source)` 读取原文。`SyntaxError.span()` 指向失败处。
+`Parser.parse(file, source)` 读取以 `module` 开头的完整源文件，返回 `Ast.Program`。仅解析语句片段或表达式时可用 `parseStatements`、`parseExpression`。三者按[核心文法](https://github.com/gugugugg/RSL/blob/v1.4-preview.1/RSL-v1.2-核心文法.md)解析。`Lexer.lex` 保留注释、空白、换行和文件结束标记。每个词法符号与节点都有 `span()`，`start/end` 是 UTF-16 左闭右开偏移，行列从 1 起。可用 `span.text(source)` 读取原文。`SyntaxError.span()` 指向失败处。
 
 ## 解析与调用
 

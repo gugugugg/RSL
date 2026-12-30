@@ -13,21 +13,8 @@
 hs_err_pid*
 **/__pycache__/
 
-# Selected evidence contains reproducible reports from isolated runs.
-!/evidence/05/debug/run-*/
-!/evidence/07/assistant/*/runs/run-*/
-!/evidence/07/release/implementation/runs/run-*/
-!/evidence/02/ui/final/client-evidence.log
-!/evidence/02/ui/production/client-evidence.log
-!/evidence/06/build/client/world-lifecycle.log
-!/evidence/06/build/connections/network.log
-!/evidence/06/build/connections/recheck/network.log
-!/evidence/07/archive/guest/jvm.log
-
-# Large downloads are published as GitHub Release assets.
-/dist/RSL-v1.4-preview.1-R16-sample.rsproj
-/dist/RSL-v1.4-preview.1-evidence.zip
-/dist/RSL-v1.4-prototype-evidence.zip
-/dist/RSL-0.1.0-v1.4-prototype/
-/dist/RSL-0.1.0-v1.4-prototype.zip
-/六台机器/六台机器-原版体验包.zip
+# Local builds, experiment archives and private workspaces
+/dist/
+/evidence/
+/六台机器/
+/终极任务/
