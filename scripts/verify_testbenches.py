@@ -1,6 +1,7 @@
 """Run independent testbench programs using the packaged CLI. No user world is used."""
 from pathlib import Path
 import json, shutil, subprocess, sys
+from observations import HISTORY, PLAIN, read_original
 CASES={
     'Inventory':'PASS','WrongQuantity':'FAIL','Ordered':'PASS','ReverseOrder':'FAIL','Measurement':None,
     'Entity':'PASS','EnvironmentOnly':'PASS','StructureOnly':'PASS','RedstoneOnly':'PASS','ComponentOnly':'PASS'
@@ -19,7 +20,7 @@ def run(root,where,names):
     where.mkdir(parents=True,exist_ok=True)
     for name in names:
         case=where/name
-        if (case/'observations.json').exists():raise ValueError('Existing evidence '+str(case))
+        if any((case/f).exists() for f in (PLAIN,HISTORY)):raise ValueError('Existing evidence '+str(case))
         case.mkdir(exist_ok=True)
         result,rc=invoke(tool,['compile','--test',name,'--project',project,'--out',case])
         if rc:
@@ -32,7 +33,7 @@ def run(root,where,names):
             print(name,'No report',str(report)[:380],flush=True)
             continue
         out=Path(report['report']).parent
-        for f in ['execution.json','observations.json','report.json','site.json','gametest.xml','profile-check.json']:
+        for f in ['execution.json',PLAIN,HISTORY,'report.json','site.json','gametest.xml','profile-check.json']:
             if (out/f).exists():shutil.copyfile(out/f,case/f)
         print(name,report.get('status'),report.get('assertions'),report.get('measurementOnly'),report.get('runId'), flush=True)
     verify(where,names)
@@ -45,7 +46,7 @@ def verify(where,names,read_only=False):
         if name=='Inventory':assert [x['value'] for x in r['metrics']]==[4,7]
         if name=='Measurement':assert r['measurementOnly'] and [x['value'] for x in r['metrics']]==[0,4]
         if name=='EnvironmentOnly':assert r.get('candidateId') is None and r['fixtureId'].startswith('fixture-')
-        raw=read(case/'observations.json')
+        raw=read_original(case)
         for key in ['specId','runId','profileId','designId']: assert r[key]==raw[key]
         assert r.get('candidateId',r.get('fixtureId'))==raw['candidateId']
         rows.append({k:r.get(k) for k in ['test','status','measurementOnly','specId','candidateId','fixtureId','runId','assertions','runs','metrics']})

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/gugugugg/RSL/releases/tag/v1.3"><strong>下载稳定版</strong></a> ·
-  <a href="https://github.com/gugugugg/RSL/releases/tag/v1.4-preview.1">v1.4 预览版</a> ·
+  <a href="https://github.com/gugugugg/RSL/releases/tag/v1.5-preview.1">v1.5 预览版</a> ·
   <a href="docs/README.md">文档</a> ·
   <a href="examples/README.md">示例</a> ·
   <a href="docs/mcp.md">MCP</a> ·
@@ -11,6 +11,8 @@
 </p>
 
 **RSL 是一门为 Minecraft Java 版设计的红石编程语言。** 你可以用代码搭建机器，声明输入和预期输出，再让 Minecraft 在独立世界里逐刻运行。遇到延迟或接线问题，可以从出错的信号追到方块，再追到源码。
+
+**[下载 v1.5 预览工具包](https://github.com/gugugugg/RSL/releases/download/v1.5-preview.1/RSL-0.1.0-v1.5-preview.1.zip)**　安装可选的[电路预检组件](docs/circuit-preview.md)后，可以先在本机找出迟到的信号，再用原版验收。分享工程时可选[兼容包或紧凑包](docs/packages.md)。[查看实测结果](docs/design/v1.5-implementation.md)
 
 ## 写一条延时线
 
@@ -28,7 +30,7 @@ redstone Track(tail: Duration = 2rt) {
 
 [双路延时线示例](examples/twin/src/twin.rsl#L25-L32)把它用了两次。A 路在第 8 游戏刻亮起，B 路迟了两刻。用下面的命令找出是哪个方块造成的。
 
-1. 安装 **JDK 25**，下载并解压 [v1.3 稳定版工具包](https://github.com/gugugugg/RSL/releases/download/v1.3/RSL-0.1.0-v1.3.zip)。
+1. 安装 **JDK 25**，解压上面的 v1.5 工具包。以下示例也适用于 [v1.3 稳定版](https://github.com/gugugugg/RSL/releases/download/v1.3/RSL-0.1.0-v1.3.zip)。
 2. 在解压目录打开 PowerShell 7.2 或更新版本，运行以下命令。编译和定位都可以离线完成。
 
 ```powershell
@@ -45,7 +47,8 @@ $b = .\rsl.bat compile --project examples/twin --test Timing --json | ConvertFro
 | 用 AI 设计和调试机器 | 让外部客户端在工具包目录启动 `rsl.bat mcp`。[连接配置与调用示例](docs/mcp.md) |
 | 编写和组合元件 | [语言教程](docs/language.md) · [19 个示例工程](examples/README.md) |
 | 跑原版试验或投影施工 | [准备 Minecraft 26.4.1 和 Fabric](docs/engine.md) · [投影与施工](docs/build.md) |
-| 预演 16 位机器和编写处理器程序 | [下载 v1.4 预览工具包](https://github.com/gugugugg/RSL/releases/download/v1.4-preview.1/RSL-0.1.0-v1.4-preview.1.zip) · [逐拍调试](docs/v14.md) · [R16 源码](examples/r16/src/R16.rsl) |
+| 检查接线与延时 | [电路预检](docs/circuit-preview.md) · [回看原版信号](docs/history.md) |
+| 预演 16 位机器和编写处理器程序 | [逐拍调试](docs/v14.md) · [R16 源码](examples/r16/src/R16.rsl) |
 
 ## 在原版世界里试玩
 

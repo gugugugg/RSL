@@ -1,6 +1,6 @@
 # RSL 本地工具与 Python SDK
 
-v1.4 增加 `client.logic_preview(project, test)`。在解压目录可用 `examples/logic-lab` 与 `bench.word.Issue`。使用 `client.job_result` 续读时，保留原任务的 `attempt` 和上一页给出的 `pageRef`。参见[预演与原版比较](v14.md)。
+用 `client.logic_preview(project, test)` [逐拍预演源码](v14.md)。编译后，用 `client.circuit_preview(project, candidate_id, spec_id)` [检查接线后的信号](circuit-preview.md)。两种请求都返回任务，分别用 `client.job_result` 的 `view="logic"` 或 `view="circuit"` 读取。导出含原版记录的工程时，可用 `client.project_export(..., compact=True)` [只携带一份压缩观测](packages.md#携带蓝图与验收记录)。
 
 在工程根目录运行。已构建的工具需要 Java 25，Python 3.10 或更新版本即可直接导入 `sdk/python/rsl.py`，只用标准库。接入外部客户端、查看工具模式与复验补丁的完整示例见 [MCP 工作流](mcp.md)。
 
@@ -37,7 +37,7 @@ with Client() as client:
 
 ## 用已有报告查找末级中继器
 
-将下面路径替换为同一轮的候选和验收报告，原始观测 `observations.json` 应与 `report.json` 放在一起。
+将下面路径替换为同一轮的候选和验收报告，保留[完整运行目录](history.md)。工具按记录读取 `history.rsev` 内嵌的观测或旧版 `observations.json`。
 
 ```python
 from rsl import Client
@@ -89,6 +89,7 @@ foreach ($case in 'twin', 'tamper', 'repair') {
 |---|---|
 | 工程与元件 | `project_inspect`、`project_export`、`project_import`、`lock_preview`、`lock_update`、`library_search`、`library_compare` |
 | 编译 | `design_check`、`design_compile`、`design_ir`、`design_optimize`、`profile_compare`、`reuse_check` |
+| 预演与预检 | `logic_preview`、`circuit_preview` |
 | 验收与仿真 | `spec_freeze`、`spec_read`、`acceptance_review`、`sim_run`、`sim_batch`、`sim_branch` |
 | 蓝图与证据 | `blueprint_read`、`design_diff`、`design_query`、`trace_read`、`source_locate`、`profile_compare`、`reuse_check` |
 | 修订 | `design_patch_preview`、`design_patch`、`candidate_save` |

@@ -8,6 +8,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.zip.*;
 
 import static dev.rsl.core.Json.obj;
 import static dev.rsl.tools.Arguments.*;
@@ -18,6 +19,8 @@ final class TrialRunner {
     private final boolean direct,offline;
     private NativeEngine engine;
     dev.rsl.history.TrialArchive.Original original;
+    private final Map<Path,Long> childrenRead=new LinkedHashMap<>();
+    private final List<Path> scratch=new ArrayList<>();
 
     TrialRunner(JsonObject request) {
         this(home(),yes(request,"offline",true),File.separatorChar=='/' ||
@@ -67,6 +70,8 @@ final class TrialRunner {
     JsonObject run(Path dir,Path input,Scenario spec,Jobs.Context job,Account account,JsonObject reservation,
                    RunTiming timing,Blueprint physical) throws Exception {
         original=null;
+        childrenRead.clear();
+        scratch.clear();
         String id=dir.getFileName().toString();
         boolean multi=spec.trials().size()>1;
         var children=new ArrayList<TrialArchive.Isolated>();
@@ -87,6 +92,7 @@ final class TrialRunner {
                 row.addProperty("tier1",NativeEngine.tier1());
                 timing.mark(row,"dependenciesReady");
                 command=engine.command(target,input,id,spec);
+                scratch.add(command.directory().toPath());
                 timing.mark(row,"worldPrepared");
             } else {
                 Path script=release.resolve("scripts/Run-World.ps1");
@@ -95,6 +101,10 @@ final class TrialRunner {
                         "-Id",id,"-Results",target.toString(),"-InputPath",input.toString(),"-JavaHome",System.getProperty("java.home")));
                 if(offline)args.add("-Offline");
                 command=new ProcessBuilder(args);
+                String batch=UUID.randomUUID().toString().replace("-","");
+                command.environment().put("RSL_EXECUTION_BATCH",batch);
+                scratch.add(Files.isRegularFile(release.resolve("gradlew.bat"))?
+                        release.resolve(".lab/runs").resolve(batch).resolve(id):target.resolve(".engine").resolve(batch));
                 row.addProperty("runner","powershell");
             }
             if(multi)command.environment().put("RSL_TRIAL_INDEX",Integer.toString(i));
@@ -178,9 +188,80 @@ final class TrialRunner {
         }
         timing.mark("mergeStart");
         Files.writeString(dir.resolve("gametest.xml"),suite.append("</testsuite>\n"));
-        var raw=TrialArchive.merge(dir,children);
+        var checksum=new CRC32C();
+        var raw=TrialArchive.merge(dir,children,checksum);
+        original=new dev.rsl.history.TrialArchive.Original(dir.resolve(ObservationArchive.PLAIN),raw,checksum.getValue());
         timing.mark("mergeReady");
         return raw;
+    }
+
+    /** Called only after the report has committed. Never infer child paths from imported JSON. */
+    void releaseCopies() {
+        var raw=original.data();
+        for(var entry:childrenRead.entrySet())removeUnchanged(entry.getKey(),entry.getValue());
+        if(raw.has("logicTrace")) {
+            var spool=original.file().resolveSibling("internal-events.jsonl.gz");
+            try {
+                var internal=raw.getAsJsonObject("logicTrace").getAsJsonObject("internal");
+                if(Files.isRegularFile(spool,LinkOption.NOFOLLOW_LINKS) && samePayload(spool,internal))Files.delete(spool);
+            } catch(IOException ex) { System.err.println("Retained internal events: "+ex); }
+        }
+        removeUnchanged(original.file(),original.checksum());
+    }
+
+    /** Only the generated server workspaces for this invocation. Keep logs and
+     * copied world inputs. No directory scan of earlier runs or user projects. */
+    void releaseScratch(Scenario plan) {
+        var world=plan.conditions().getAsJsonObject("world");
+        boolean empty=world!=null && "empty".equals(str(world,"kind","")) && !world.has("overlays");
+        for (Path cwd:scratch) {
+            if (!Files.isDirectory(cwd,LinkOption.NOFOLLOW_LINKS)) continue;
+            for (String child:empty?List.of(".fabric","tmp","world"):List.of(".fabric","tmp")) {
+                Path path=cwd.resolve(child);
+                if (!Files.isDirectory(path,LinkOption.NOFOLLOW_LINKS)) continue;
+                try {
+                    Files.walkFileTree(path,new SimpleFileVisitor<>() {
+                        @Override public FileVisitResult visitFile(Path f,java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
+                            Files.delete(f);
+                            return FileVisitResult.CONTINUE;
+                        }
+                        @Override public FileVisitResult postVisitDirectory(Path d,IOException error) throws IOException {
+                            if (error!=null) throw error;
+                            Files.delete(d);
+                            return FileVisitResult.CONTINUE;
+                        }
+                    });
+                } catch (IOException ex) { System.err.println("Retained server workspace "+path+": "+ex); }
+            }
+        }
+        scratch.clear();
+    }
+    private static void removeUnchanged(Path file,long checksum) {
+        if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS))return;
+        try {
+            try(var in=new CheckedInputStream(Files.newInputStream(file),new CRC32C())) {
+                in.transferTo(OutputStream.nullOutputStream());
+                if(in.getChecksum().getValue()!=checksum)return;
+            }
+            Files.delete(file);
+        } catch(IOException ex) { System.err.println("Retained original "+file+": "+ex); }
+    }
+    private static boolean samePayload(Path spool,JsonObject internal) throws IOException {
+        if(internal==null || !spool.getFileName().toString().equals(str(internal,"file",""))
+                || !"gzip+base64".equals(str(internal,"encoding","")) || !internal.has("payload"))return false;
+        String payload=internal.get("payload").getAsString();
+        var encoder=Base64.getEncoder();
+        int offset=0;
+        try(var stream=Files.newInputStream(spool)) {
+            byte[] buffer=new byte[3*16384];
+            int n;
+            while((n=stream.readNBytes(buffer,0,buffer.length))!=0) {
+                var part=encoder.encodeToString(n==buffer.length?buffer:Arrays.copyOf(buffer,n));
+                if(!payload.startsWith(part,offset))return false;
+                offset+=part.length();
+            }
+        }
+        return offset==payload.length();
     }
 
     private record Readback(JsonObject bill,long ticks,JsonObject data,JsonObject execution) {}
@@ -205,9 +286,11 @@ final class TrialRunner {
         if(!success && Files.notExists(file))return new Readback(bill,ticks,null,null);
         timing.mark(row,"readStart");
         JsonObject data;
-        if(success && spec.trials().size()==1) {
-            original=dev.rsl.history.TrialArchive.Original.read(file);
-            data=original.data();
+        if(success) {
+            var decoded=dev.rsl.history.TrialArchive.Original.read(file);
+            if(spec.trials().size()==1)original=decoded;
+            else childrenRead.put(file,decoded.checksum());
+            data=decoded.data();
         } else data=readReceipt(file,success);
         if(data==null)return new Readback(bill,ticks,null,null);
         timing.mark(row,"observationsRead");

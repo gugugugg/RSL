@@ -37,8 +37,12 @@ repeat() {
 repeat by-spec --spec "$SPECID"
 repeat by-run --spec-from-run "$RUNID"
 echo RSL_PORTABLE_EVIDENCE_BEGIN
+set --
+for original in by-*/run-*/observations.json by-*/run-*/history.rsev; do
+   if [ -f "$original" ]; then set -- "$@" "$original"; fi
+done
 tar -czf - jvm.log import.json compile.json diff.json old.json by-*.json \
-   by-*/run-*/report.json by-*/run-*/observations.json by-*/run-*/execution.json \
+   by-*/run-*/report.json "$@" by-*/run-*/execution.json \
    by-*/run-*/site.json by-*/run-*/profile-check.json by-*/run-*/gametest.xml \
    by-*/run-*/tick-usage.json by-*/run-*/installation.json by-*/run-*/acceptance.json | base64
 echo RSL_PORTABLE_EVIDENCE_END

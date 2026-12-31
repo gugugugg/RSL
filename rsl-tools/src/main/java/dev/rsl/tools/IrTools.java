@@ -2,6 +2,7 @@ package dev.rsl.tools;
 
 import com.google.gson.*;
 import dev.rsl.bridge.Jobs;
+import dev.rsl.compiler.IrFiles;
 import dev.rsl.compiler.RslCompiler;
 import dev.rsl.core.*;
 import dev.rsl.profile.ProfileComparison;
@@ -50,7 +51,8 @@ final class IrTools {
         } else {
             for(String key:List.of("entry","parameters","test","testParameters","spec","revision"))
                 if(args.has(key))throw new IllegalArgumentException("IR_SELECTOR --from 已固定 "+key);
-            var prior=Json.read(source);
+            source=IrFiles.locate(source);
+            var prior=IrFiles.read(source);
             originalStage=require(prior,"stage");
             if(originalStage.equals("layout") && (yes(args,"newTask",false) || Jobs.current()!=null && prior.has("rootJobId")
                     && !Jobs.current().jobId().equals(require(prior,"rootJobId"))))prior.addProperty("candidateCharged",false);
@@ -66,8 +68,8 @@ final class IrTools {
                 "obligations",archive.getAsJsonObject("metadata").getAsJsonArray("obligations").size());
         for(String key:List.of("previous","lineage","revision","candidateId","parts","ports","rootJobId"))
             if(archive.has(key))result.add(key,archive.get(key));
-        if(args.has("compare")) {
-            var comparison=RslCompiler.affected(Json.read(path(args,"compare")),archive);
+        if(args.has("compare"))try(var scope=Semantics.bind(Semantics.revision(archive))) {
+            var comparison=RslCompiler.affected(IrFiles.read(IrFiles.locate(path(args,"compare"))),archive);
             result.add("comparison",comparison);
             result.add("invalidated",comparison.get("invalidated"));
         }
@@ -95,7 +97,7 @@ final class IrTools {
         }
         if(args.has("pos") || args.has("instance"))result.add("selection",select(args,archive));
         if(out!=null) {
-            Json.write(out,archive);
+            IrFiles.write(out,archive);
             result.addProperty("ir",out.toString());
         } else if(source!=null && stage.equals(originalStage))result.addProperty("ir",source.toString());
         if(yes(args,"full",false) || out==null && !result.has("ir") && file==null)result.add("archive",archive);

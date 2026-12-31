@@ -1,6 +1,7 @@
 """Exercise the installed CLI from a separate copy of the source, preserving the original specification."""
 import argparse, json, shutil, subprocess
 from pathlib import Path
+from observations import HISTORY, PLAIN, read_original
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
@@ -61,8 +62,9 @@ def run(tool,where):
                    '--results',where/'runs','--offline',rc=1 if expected=='FAIL' else 0)
         assert result['status']==expected
         actual=Path(result['report']).parent
-        for file in ['candidate.rsbp','execution.json','gametest.xml','report.json','observations.json',
-                     'profile-check.json','scenario.json','site.json']:
+        optional = (PLAIN,HISTORY,'reservation.json','acceptance.json','profile.json','installation.json','tick-usage.json')
+        for file in ['candidate.rsbp','execution.json','gametest.xml','report.json','profile-check.json',
+                     'scenario.json','site.json',*(f for f in optional if (actual/f).is_file())]:
             if (directory/file).is_file():
                 assert (directory/file).read_bytes()==(actual/file).read_bytes(),file
                 continue
@@ -85,7 +87,7 @@ def review(where):
     for case,status,delay in [('twin','FAIL',10),('tamper','FAIL',10),('alternative','PASS',10),('repair','PASS',8)]:
         d=where/case
         r=load(d/'report.json')
-        obs=load(d/'observations.json')
+        obs=read_original(d)
         spec=load(d/'scenario.json')
         for key in ['profileId','specId','candidateId','designId','planId','runId']:assert r[key]==obs[key]
         assert r['specId']==spec['specId'] and r['status']==status and r['ports']['outA']=='PASS'

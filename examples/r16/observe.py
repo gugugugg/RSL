@@ -9,118 +9,12 @@ import io
 import json
 from pathlib import Path
 import re
+import sys
 import zipfile
 
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-class Stream:
-    """Parse containers incrementally. Only a single sample, event or selected field is decoded at once."""
-    decoder = json.JSONDecoder()
-    special = re.compile(r'["\\]')
-
-    def __init__(self, file):
-        self.file, self.buf, self.pos = file, "", 0
-
-    def more(self):
-        chunk = self.file.read(512 * 1024)
-        require(chunk, "truncated JSON record")
-        self.buf = self.buf[self.pos:] + chunk
-        self.pos = 0
-
-    def peek(self):
-        while True:
-            if self.pos == len(self.buf):
-                self.more()
-            ch = self.buf[self.pos]
-            if ch not in " \t\r\n":
-                return ch
-            self.pos += 1
-
-    def take(self, ch):
-        require(self.peek() == ch, "expected JSON " + ch)
-        self.pos += 1
-
-    def value(self):
-        self.peek()
-        while True:
-            try:
-                item, end = self.decoder.raw_decode(self.buf, self.pos)
-                if end < len(self.buf):
-                    self.pos = end
-                    return item
-            except json.JSONDecodeError as exc:
-                if exc.pos < len(self.buf) - 12 and not exc.msg.startswith("Unterminated string"):
-                    raise
-            self.more()
-
-    def fields(self):
-        self.take("{")
-        if self.peek() != "}":
-            while True:
-                key = self.value()
-                self.take(":")
-                yield key
-                if self.peek() == "}":
-                    break
-                self.take(",")
-        self.take("}")
-
-    def indices(self):
-        self.take("[")
-        if self.peek() != "]":
-            index = 0
-            while True:
-                yield index
-                if self.peek() == "]":
-                    break
-                self.take(",")
-                index += 1
-        self.take("]")
-
-    def rows(self):
-        for index in self.indices():
-            yield index, self.value()
-
-    def skip(self):
-        ch = self.peek()
-        if ch == "{":
-            for _ in self.fields():
-                self.skip()
-        elif ch == "[":
-            for _ in self.indices():
-                if self.peek() in ('"', '['):
-                    self.skip()
-                else:
-                    self.value()
-        elif ch == '"':
-            self.take('"')
-            while True:
-                token = self.special.search(self.buf, self.pos)
-                if token is None:
-                    self.pos = len(self.buf)
-                    self.more()
-                else:
-                    self.pos = token.end()
-                    if token[0] == '"':
-                        return
-                    if self.pos == len(self.buf):
-                        self.more()
-                    self.pos += 1
-        else:
-            self.value()
-
-    def select(self, fields):
-        data = {}
-        for key in self.fields():
-            if key in fields:
-                data[key] = self.value()
-            else:
-                self.skip()
-        return data
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from observations import HISTORY, PLAIN, Stream, check_binding, check_events, check_history, is_embedded, member_directory, require
 
 
 def pick(path, *fields):
@@ -383,6 +277,7 @@ class Trial:
             self.missing("end of lamp timeline", stamp(end))
 
     def trial(self, stream):
+        self.history = {}
         for field in stream.fields():
             if field in ("id", "warmup", "duration", "nativeT0", "complete", "skipped", "inputVersion"):
                 self.meta[field] = stream.value()
@@ -395,6 +290,14 @@ class Trial:
                     self.counts[field] = index + 1
             elif field == "outputLamps":
                 self.lamps(stream)
+            elif field == "history":
+                for name in stream.fields():
+                    if name in ("semanticRevision", "requiredCapabilities", "capabilities", "snapshots"):
+                        self.history[name] = stream.value()
+                    else:
+                        if name == "operations":
+                            self.history[name] = stream.peek() == "["
+                        stream.skip()
             elif field == "driveReadbacks":
                 for index, row in stream.rows():
                     self.counts["driveReadbacks"] = index + 1
@@ -412,7 +315,7 @@ class Trial:
     def parse(self, stream):
         for field in stream.fields():
             if field in ("candidateId", "designId", "specId", "runId", "profileId", "semanticRevision",
-                         "planId", "minecraft", "dimension", "advancedGt", "eventCounts"):
+                         "planId", "minecraft", "dimension", "advancedGt", "eventCounts", "requiredCapabilities"):
                 self.raw[field] = stream.value()
             elif field == "ports":
                 self.read_ports(stream.value())
@@ -422,6 +325,15 @@ class Trial:
                         self.read_storage(stream.value())
                     elif key == "eventScope":
                         self.raw[key] = stream.value()
+                    elif key == "internal":
+                        self.internal = {}
+                        for name in stream.fields():
+                            if name == "count":
+                                self.internal[name] = stream.value()
+                            else:
+                                if name == "payload":
+                                    self.internal[name] = True
+                                stream.skip()
                     else:
                         stream.skip()
             elif field == "trials":
@@ -645,7 +557,47 @@ class Trial:
                     comparison="MISMATCH" if self.differences else "INCOMPLETE" if self.issues else "MATCH")
 
 
+def read_trial(directory, trial, report):
+    plain, packed = directory / PLAIN, directory / HISTORY
+    if not is_embedded(report or {}, packed):
+        raw = plain if plain.exists() else directory / "observations.json.gz"
+        with (gzip.open if raw.suffix == ".gz" else open)(raw, "rt", encoding="utf-8-sig") as src:
+            stream = Stream(src)
+            trial.parse(stream)
+            stream.finish()
+        check_events(trial.raw)
+        check_events(trial.history)
+        return raw
+
+    with gzip.open(packed, "rt", encoding="utf-8-sig") as src:
+        stream = Stream(src)
+        index, branch, found = None, None, False
+        for name in stream.fields():
+            if name == "index":
+                index = stream.value()
+            elif name == "branch":
+                branch = stream.value()
+            elif name == "observations":
+                require(not found, "duplicate observations")
+                found = True
+                with stream.check_copy(plain):
+                    trial.parse(stream)
+            else:
+                stream.skip()
+        stream.finish()
+    require(found and index, "HISTORY_FORMAT")
+    check_history(trial.history, trial.raw["semanticRevision"], trial.history.get("operations"))
+    counts = dict(trial=trial.meta["id"], duration=trial.meta["duration"], samples=trial.counts.get("samples", 0),
+                  events=trial.counts.get("events", 0), snapshots=trial.history.get("snapshots", []))
+    binding = trial.raw.copy()
+    if "eventScope" in binding:
+        binding["logicTrace"] = dict(eventScope=binding["eventScope"], internal=trial.internal)
+    check_binding(report, index, binding, branch, [counts])
+    return packed
+
+
 def compare(compile_file, preview_file, directory):
+    directory = member_directory(directory)
     compiled = pick(compile_file, "status", "candidateId", "designId", "profileId", "semanticRevision", "compilerBuild",
                     "revision", "specId", "entry", "parameters", "ports", "cells", "blueprint")
     preview = pick(preview_file, "kind", "complete", "designId", "revision", "semanticRevision", "profileId",
@@ -676,18 +628,15 @@ def compare(compile_file, preview_file, directory):
         blueprint = Path(compiled["blueprint"])
     info, registers, direct = archive(blueprint, compiled)
     trial = Trial(compiled, preview, info, registers, direct)
-    raw = directory/"observations.json"
-    if not raw.exists():
-        raw = directory/"observations.json.gz"
-    with (gzip.open if raw.suffix == ".gz" else open)(raw, "rt", encoding="utf-8-sig") as src:
-        trial.parse(Stream(src))
     receipt = pick(directory/"reservation.json", "runId", "candidateId", "specId", "planId", "role", "member", "attempt")
-    same(trial.raw, receipt, ("runId", "candidateId", "specId", "planId"), "reservation")
     report = None
     if (directory/"report.json").exists():
         report = pick(directory/"report.json", "runId", "candidateId", "designId", "profileId", "planId", "specId",
                       "test", "status", "assertionStatus", "assertions", "measurementOnly", "complete", "advancedGt", "candidateRevision",
-                      "semanticRevision", "role", "member", "attempt")
+                      "semanticRevision", "role", "member", "attempt", "history", "trace", "branch")
+    raw = read_trial(directory, trial, report)
+    same(trial.raw, receipt, ("runId", "candidateId", "specId", "planId"), "reservation")
+    if report is not None:
         same(trial.raw, report, ("runId", "candidateId", "designId", "profileId", "specId", "planId", "semanticRevision"), "report")
         same(preview, report, ("test",), "report test")
         if "candidateRevision" in report:

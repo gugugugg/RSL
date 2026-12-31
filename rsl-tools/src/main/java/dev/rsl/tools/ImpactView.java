@@ -2,6 +2,7 @@ package dev.rsl.tools;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
+import dev.rsl.compiler.IrFiles;
 import dev.rsl.compiler.RslCompiler;
 import dev.rsl.core.*;
 
@@ -85,6 +86,7 @@ final class ImpactView {
             sources.add(file);
             sources.add(sidecars(file).resolve("ir/logic.json"));
             sources.add(sidecars(file).resolve("ir/physical.json"));
+            sources.add(sidecars(file).resolve("ir/physical.json.gz"));
         }
         sources.add(sidecars(child).resolve("compile.json"));
         String spec=args.has("spec")?text(args,"spec"):null;
@@ -215,7 +217,7 @@ final class ImpactView {
     // Physical IR can contain hundreds of thousands of cell records. Only its lineage header is needed.
     private static JsonObject header(Path file,Set<String> fields)throws IOException {
         var out=new JsonObject();
-        try(var reader=new JsonReader(Files.newBufferedReader(file))) {
+        try(var reader=new JsonReader(IrFiles.reader(file))) {
             reader.beginObject();
             while(reader.hasNext()) {
                 String key=reader.nextName();
@@ -237,9 +239,9 @@ final class ImpactView {
 
     private record LinkedIr(JsonObject logic,JsonObject physical) {}
 
-    private static LinkedIr logic(Path file,BlueprintIO.Manifest m)throws IOException {
+    private static LinkedIr logic(Path file,Path physicalFile,BlueprintIO.Manifest m)throws IOException {
         Path ir=sidecars(file).resolve("ir");
-        var physical=header(ir.resolve("physical.json"),Set.of("stage","designId","profileId","lineage","candidateId","budget","materialization"));
+        var physical=header(physicalFile,Set.of("stage","designId","profileId","lineage","candidateId","budget","materialization"));
         var logic=Json.read(ir.resolve("logic.json"));
         if(!"physical".equals(str(physical,"stage",null))||!m.candidateId().equals(str(physical,"candidateId",null))||
                 !m.designId().equals(str(physical,"designId",null))||!m.profileId().equals(str(physical,"profileId",null))||
@@ -254,18 +256,21 @@ final class ImpactView {
     }
 
     private void dependencies(Path parent,BlueprintIO.Manifest a,Path child,BlueprintIO.Manifest b) {
-        String source="ir/logic.json + ir/physical.json#lineage";
+        Path leftFile=IrFiles.stored(sidecars(parent).resolve("ir/physical.json"));
+        Path rightFile=IrFiles.stored(sidecars(child).resolve("ir/physical.json"));
+        String source="ir/logic.json + ir/"+leftFile.getFileName()+"#lineage";
+        if(!leftFile.getFileName().equals(rightFile.getFileName()))source+=" → ir/"+rightFile.getFileName()+"#lineage";
         JsonObject diff,oldLogic,newLogic;
         try {
             if(!Objects.equals(a.semanticRevision(),b.semanticRevision()))throw new IOException("SEMANTIC_REVISION_MISMATCH");
             try(var scope=Semantics.bind(b.semanticRevision())) {
-                var left=logic(parent,a);
-                var right=logic(child,b);
+                var left=logic(parent,leftFile,a);
+                var right=logic(child,rightFile,b);
                 oldLogic=left.logic();
                 newLogic=right.logic();
                 diff=RslCompiler.affected(oldLogic,newLogic);
-                result.getAsJsonObject("parent").add("workSnapshot",workSnapshot(left.physical()));
-                result.getAsJsonObject("child").add("workSnapshot",workSnapshot(right.physical()));
+                result.getAsJsonObject("parent").add("workSnapshot",workSnapshot(left.physical(),leftFile));
+                result.getAsJsonObject("child").add("workSnapshot",workSnapshot(right.physical(),rightFile));
             }
         }catch(IOException|RuntimeException unavailable) {
             result.add("dependencies",obj("status","UNAVAILABLE","reason",unavailable.getMessage(),"source",source));
@@ -302,9 +307,9 @@ final class ImpactView {
         if(!changed.isEmpty())unknown("logic","environment","逻辑依赖图不覆盖所有邻接接触、机械及外部时序行为",source);
     }
 
-    private static JsonObject workSnapshot(JsonObject physical) {
+    private static JsonObject workSnapshot(JsonObject physical,Path file) {
         var budget=object(physical,"budget");
-        var snapshot=obj("source","ir/physical.json","evidence",RECEIPT,
+        var snapshot=obj("source","ir/"+file.getFileName(),"evidence",RECEIPT,
                 "coverage","候选完成物理阶段时的账本快照，不是本次父子比较的增量收益");
         for(String key:List.of("meteringVersion","action","used","counts"))
             if(budget.has(key))snapshot.add(key,budget.get(key));

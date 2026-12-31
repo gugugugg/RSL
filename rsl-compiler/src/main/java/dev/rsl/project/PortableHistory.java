@@ -3,9 +3,14 @@ package dev.rsl.project;
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
+import dev.rsl.core.Blueprint;
+import dev.rsl.core.Installation;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationArchive;
 import dev.rsl.core.ObservationJson;
 import dev.rsl.core.Semantics;
+import dev.rsl.core.Scenario;
+import dev.rsl.core.TrialArchive;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -15,7 +20,7 @@ import java.util.zip.*;
 
 /** Only public, named execution records may accompany a selected blueprint. */
 final class PortableHistory {
-    private static final Set<String> RUN_FILES=Set.of("acceptance.json","scenario.json","report.json","observations.json",
+    static final Set<String> RUN_FILES=Set.of("acceptance.json","scenario.json","report.json","observations.json",
             "profile-check.json","tick-usage.json","reservation.json","execution.json","site.json","history.rsev",
             "installation.json","native-started.json","branch.json");
     private static final Set<String> OBSERVED=words("runId designId candidateId fixtureId profileId profileCheck specId planId receipt "+
@@ -24,6 +29,8 @@ final class PortableHistory {
             "playerParticipation chunkCommands transfers overlays portalLinks semanticRevision trialIndex "+
             "keepExisting initialStateChanges capabilities requiredCapabilities world sitesByTrial worldsByTrial isolation");
     private static final Set<String> HISTORY_INDEX=words("format runId file trials semanticRevision capabilities requiredCapabilities");
+    private static final Set<String> TRACE_INDEX=words("format runId file trials semanticRevision capabilities requiredCapabilities "+
+            "eventScope internalEvents internalEventsEmbedded");
     private static final Set<String> TRACE_FIELDS=words("format eventScope storage internal");
     private static final Set<String> STORAGE_FIELDS=words("phase part local world source installedLit block observedLit");
     private static final Set<String> SOURCE_FIELDS=words("file line column start end path reason chain");
@@ -70,17 +77,44 @@ final class PortableHistory {
                 && path[5].matches("pre--?[0-9]+[.]rssp");
     }
     private final JsonObject bundle;
+    private final boolean compact;
     private final List<String> included,omitted;
     private final JsonArray redactions=new JsonArray(), external=new JsonArray();
     private final LinkedHashSet<String> runs=new LinkedHashSet<>();
+    private final Set<String> pins=new HashSet<>(),contacts=new HashSet<>(),trials=new HashSet<>();
+    private final List<JsonObject> mappings=new ArrayList<>(),installed=new ArrayList<>();
     private String checkedPayload;
     private Set<String> checkedParts;
     private long checkedCount;
 
-    PortableHistory(JsonObject bundle,List<String> included,List<String> omitted) {
+    PortableHistory(JsonObject bundle,List<String> included,List<String> omitted,boolean compact,
+                    Blueprint bp,List<JsonObject> plans) {
         this.bundle=bundle;this.included=included;this.omitted=omitted;
+        this.compact=compact;
         bundle.add("redactions",redactions);
         bundle.add("externalBaselines",external);
+        // Scope exceptional names to the selected physical blueprint, not a key supplied by the report.
+        for(var port:bp.ports())if(privateField(port.name()))pins.add(port.name());
+        var trace=bp.metadata().getAsJsonObject("traceData");
+        if(trace!=null && trace.has("ports"))for(var item:trace.getAsJsonArray("ports")) {
+            var row=item.getAsJsonObject();
+            String name=string(row,"name");
+            if(row.has("pos") && row.has("part") && privateField(name))contacts.add(name);
+        }
+        if(!pins.isEmpty())for(var plan:plans) {
+            var spec=Json.GSON.fromJson(plan,Scenario.class);
+            for(var trial:spec.trials())trials.add(trial.id());
+            mappings.add(spec.mapping(bp));
+            var installation=Installation.of(bp,spec);
+            var expected=new JsonObject();
+            for(var p:bp.ports())if(pins.contains(p.name())) {
+                var port=Json.obj("part",p.part(),"direction",p.direction(),"type",p.type(),"face",p.face(),
+                        "local",p.pos(),"world",installation.world(p.part(),p.pos()));
+                if(Installation.electricalInput(p))port.add("drive",Json.GSON.toJsonTree(installation.world(p.part(),p.outside())));
+                expected.add(p.name(),port);
+            }
+            installed.add(expected);
+        }
     }
 
     private static boolean privateField(String key) {
@@ -107,8 +141,8 @@ final class PortableHistory {
         if (record.has("branch") && record.get("branch").isJsonObject())
             select(record.getAsJsonObject("branch"),BRANCH,label);
     }
-    private void scrub(JsonElement node,String label) {
-        new Scrubber(label).visit(node);
+    private void scrub(JsonElement node,String label) throws IOException {
+        new Scrubber(label).visit(node,null);
     }
 
     /** The observation decoder shares only equal pin maps. Inspect each one
@@ -120,39 +154,88 @@ final class PortableHistory {
 
         Scrubber(String label) { this.label=label; }
 
-        private void pins(JsonObject values) {
+        private void pins(JsonObject values,String path) throws IOException {
             var prior=checkedPins.get(values);
             if(prior!=null) {
                 prior.forEach(redactions::add);
                 return;
             }
             int before=redactions.size();
-            visit(values);
+            visit(values,path);
             checkedPins.put(values,before==redactions.size()?List.of():
                     List.copyOf(redactions.asList().subList(before,redactions.size())));
         }
 
-        void visit(JsonElement node) {
+        private String child(String path,String key) {
+            if(path==null || pins.isEmpty() && contacts.isEmpty())return null;
+            if(path.equals("report.inputs"))return trials.contains(key)?"report.inputs.*":null;
+            if(key.contains("."))return null;
+            if(path.equals("report") && key.equals("members"))return "report";
+            return path.isEmpty()?key:path+"."+key;
+        }
+
+        private boolean port(String path,String key,JsonElement value) throws IOException {
+            if(path==null || LOCAL.matcher(key).find())return false;
+            if(path.equals("report.observedEdges")) {
+                for(String separator:List.of("/", ".")) {
+                    int first=key.indexOf(separator),last=key.lastIndexOf(separator);
+                    if(first>0 && last>first && trials.contains(key.substring(0,first)) &&
+                            pins.contains(key.substring(first+1,last)) &&
+                            Set.of("firstRise","firstFall").contains(key.substring(last+1))) {
+                        if(value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber() &&
+                                value.getAsString().matches("-?[0-9]+"))return true;
+                        throw new IOException("NONPORTABLE_PORT_EVIDENCE "+label+" "+path+" "+key);
+                    }
+                }
+                return false;
+            }
+            boolean contact=path.endsWith(".contacts") || path.endsWith(".beforeValues") || path.endsWith(".afterValues");
+            if(!pins.contains(key) && !(contact && contacts.contains(key)))return false;
+            var scalar=value.isJsonPrimitive()?value.getAsJsonPrimitive():null;
+            boolean valid;
+            switch(path) {
+                case "observations.ports" -> valid=installed.stream().anyMatch(row->value.equals(row.get(key)));
+                case "report.mapping" -> valid=mappings.stream().anyMatch(row->value.equals(row.get(key)));
+                case "report.ports" -> valid=scalar!=null && scalar.isString() &&
+                        Set.of("PASS","FAIL","INCONCLUSIVE","ERROR").contains(scalar.getAsString());
+                case "observations.trials.samples.values","observations.trials.samples.contacts","observations.trials.samples.drivers",
+                     "observations.trials.setupSamples.values","observations.trials.setupSamples.contacts","observations.trials.setupSamples.drivers",
+                     "observations.trials.events.beforeValues","observations.trials.events.afterValues",
+                     "report.diagnostics.upstreamPath.beforeValues","report.diagnostics.upstreamPath.afterValues",
+                     "report.inputs.*","report.checks.trials.observations.initial","report.checks.trials.observations.observed",
+                     "report.obligations.trials.cycles.inputs","report.obligations.trials.cycles.expected",
+                     "report.obligations.trials.cycles.observed","report.obligations.initialState.trials.observations.initial",
+                     "report.obligations.initialState.trials.observations.observed" ->
+                        valid=scalar!=null && (scalar.isBoolean() || scalar.isNumber() && scalar.getAsString().matches("[0-9]|1[0-5]"));
+                case "report.obligations.model.outputBits" ->
+                        valid=scalar!=null && scalar.isNumber() && scalar.getAsString().matches("[0-9]+");
+                default -> {return false;}
+            }
+            if(!valid)throw new IOException("NONPORTABLE_PORT_EVIDENCE "+label+" "+path+" "+key);
+            return true;
+        }
+
+        void visit(JsonElement node,String path) throws IOException {
             if(node.isJsonObject()) {
                 for(var it=node.getAsJsonObject().entrySet().iterator();it.hasNext();) {
                     var pair=it.next();
                     String key=pair.getKey();
                     var value=pair.getValue();
-                    if(privateNames.computeIfAbsent(key,k->privateField(k) || LOCAL.matcher(k).find()) ||
+                    if(privateNames.computeIfAbsent(key,k->privateField(k) || LOCAL.matcher(k).find()) && !port(path,key,value) ||
                             local(value) || localLocator(key,value)) {
                         it.remove();
                         redactions.add(label+"#"+(LOCAL.matcher(key).find()?"local-path":key));
                     } else if(value.isJsonObject() && switch(key) {
                         case "values","contacts","drivers","beforeValues","afterValues" -> true;
                         default -> false;
-                    })pins(value.getAsJsonObject());
-                    else visit(value);
+                    })pins(value.getAsJsonObject(),child(path,key));
+                    else if(!value.isJsonPrimitive())visit(value,child(path,key));
                 }
             } else if(node.isJsonArray()) {
                 for(var it=node.getAsJsonArray().iterator();it.hasNext();) {
                     var value=it.next();
                     if(local(value)) { it.remove();redactions.add(label+"#local-path"); }
-                    else visit(value);
+                    else visit(value,path);
                 }
             }
         }
@@ -257,9 +340,7 @@ final class PortableHistory {
                             raw.getAsJsonObject("dimensions").keySet()))
                 throw new IOException();
             if(index!=null) {
-                var keys=new HashSet<>(HISTORY_INDEX);
-                keys.addAll(Set.of("eventScope","internalEvents","internalEventsEmbedded"));
-                select(index,keys,label);
+                select(index,TRACE_INDEX,label);
                 if(!scope.get("eventScope").equals(index.get("eventScope")) || !inner.get("count").equals(index.get("internalEvents"))
                         || !new JsonPrimitive(true).equals(index.get("internalEventsEmbedded")))throw new IOException();
             }
@@ -317,7 +398,40 @@ final class PortableHistory {
         return document;
     }
 
+    private void portableSummary(JsonObject summary) throws IOException {
+        if(compact || summary==null || !ObservationArchive.declared(summary))return;
+        for(String name:List.of("capabilities","requiredCapabilities")) {
+            var values=summary.getAsJsonArray(name);
+            values.asList().removeIf(new JsonPrimitive(ObservationArchive.EMBEDDED)::equals);
+            if(values.isEmpty())summary.remove(name);
+        }
+    }
+
+    private void portableReport(JsonObject report,String label) throws IOException {
+        var summary=report.getAsJsonObject("history");
+        if(summary!=null && ObservationArchive.declared(summary)) {
+            select(summary,summary.has("eventScope")?TRACE_INDEX:HISTORY_INDEX,label);
+            portableSummary(summary);
+            report.addProperty("trace",compact?"history.rsev":"observations.json");
+        }
+    }
+
+    private void plain(ZipOutputStream zip,String path,JsonObject record) throws IOException {
+        if(included.contains(path))return;
+        zip.putNextEntry(new ZipEntry(path));
+        var writer=new BufferedWriter(new OutputStreamWriter(zip,StandardCharsets.UTF_8),65536);
+        (record.has("logicTrace")?Json.GSON:Json.PRETTY).toJson(record,writer);
+        writer.flush();
+        zip.closeEntry();
+        included.add(path);
+    }
+
     private boolean compressed(ZipOutputStream zip,Path file,String path,String label,String id) throws IOException {
+        if(ObservationArchive.embedded(file.getParent())) {
+            var record=ObservationArchive.readEmbedded(file.getParent());
+            writeArchive(zip,path,label,id,record,true);
+            return true;
+        }
         try (var source=new BufferedInputStream(Files.newInputStream(file))) {
             source.mark(2);
             if (source.read()!=0x1f || source.read()!=0x8b) return false;
@@ -335,32 +449,43 @@ final class PortableHistory {
                     !id.equals(string(header.getAsJsonObject(),"runId")) || !id.equals(string(payload.getAsJsonObject(),"runId"))) {
                 omitted.add(label);return true;
             }
-            var index=header.getAsJsonObject();
-            String format=string(index,"format");
-            if ("rsl.events/3".equals(format)) {
-                if (!Semantics.isV3(Semantics.revision(index)) || !Objects.equals(index.get("semanticRevision"),bundle.get("semanticRevision")))
-                    throw new IOException("SEMANTIC_REVISION "+label+" "+format);
-            } else if (!"rsl.events/2".equals(format) || Semantics.isV3(Semantics.revision(bundle))) {
-                throw new IOException("HISTORY_FORMAT "+label+" "+format);
-            }
-            checkCandidate(payload.getAsJsonObject(),id);
-            select(record,Set.of("index","observations","branch"),label);
-            observations(payload.getAsJsonObject(),index,label);
-            scrub(record,label);
-            zip.putNextEntry(new ZipEntry(path));
-            // Close the gzip member without closing its containing project ZIP.
-            var member=new FilterOutputStream(zip) {
-                @Override public void write(byte[] b,int start,int length) throws IOException { out.write(b,start,length); }
-                @Override public void close() throws IOException { flush(); }
-            };
-            try(var output=new BufferedWriter(new OutputStreamWriter(
-                    new GZIPOutputStream(member,65536),StandardCharsets.UTF_8),65536)) {
-                Json.GSON.toJson(record,output);
-            }
-            zip.closeEntry();
-            included.add(path);
+            writeArchive(zip,path,label,id,record,false);
             return true;
         }
+    }
+
+    private void writeArchive(ZipOutputStream zip,String path,String label,String id,JsonObject record,
+                              boolean embedded) throws IOException {
+        var index=record.getAsJsonObject("index");
+        var payload=record.getAsJsonObject("observations");
+        String format=string(index,"format");
+        if ("rsl.events/3".equals(format)) {
+            if (!Semantics.isV3(Semantics.revision(index)) || !Objects.equals(index.get("semanticRevision"),bundle.get("semanticRevision")))
+                throw new IOException("SEMANTIC_REVISION "+label+" "+format);
+        } else if (!"rsl.events/2".equals(format) || Semantics.isV3(Semantics.revision(bundle))) {
+            throw new IOException("HISTORY_FORMAT "+label+" "+format);
+        }
+        checkCandidate(payload,id);
+        select(record,Set.of("index","observations","branch"),label);
+        observations(payload,index,label);
+        portableSummary(index);
+        new Scrubber(label).visit(record,"");
+        if(embedded && payload.getAsJsonArray("trials").size()>1 && !TrialArchive.canReconstruct(payload))
+            throw new IOException("MISSING_ISOLATED_OBSERVATIONS "+id);
+        if(embedded && !compact && runs.contains(id))
+            plain(zip,"out/runs/"+id+"/observations.json",payload);
+        zip.putNextEntry(new ZipEntry(path));
+        // Close the gzip member without closing its containing project ZIP.
+        var member=new FilterOutputStream(zip) {
+            @Override public void write(byte[] b,int start,int length) throws IOException { out.write(b,start,length); }
+            @Override public void close() throws IOException { flush(); }
+        };
+        try(var output=new BufferedWriter(new OutputStreamWriter(
+                new GZIPOutputStream(member,65536),StandardCharsets.UTF_8),65536)) {
+            Json.GSON.toJson(record,output);
+        }
+        zip.closeEntry();
+        included.add(path);
     }
 
     static void bind(Path root,Path file) throws IOException {
@@ -425,6 +550,7 @@ final class PortableHistory {
                     if (!id.equals(string(record,"runId"))) throw new IOException("RUN_SCOPE_MISMATCH "+label+" runId");
                     observations(record,null,label);
                 } else select(record,FIELDS.get(name),label);
+                if(name.equals("report.json"))portableReport(record,label);
                 if (name.equals("report.json") && record.has("snapshotAttempt")) {
                     var retry=record.getAsJsonObject("snapshotAttempt");
                     select(retry,Set.of("runId","report","branch"),label);
@@ -437,18 +563,18 @@ final class PortableHistory {
                     for (var member:record.getAsJsonArray("members")) {
                         var child=member.getAsJsonObject();
                         select(child,REPORT,label);
+                        portableReport(child,label);
                         child.addProperty("report","../"+string(child,"runId")+"/report.json");
                     }
                 }
-                scrub(record,label);
+                new Scrubber(label).visit(record,switch(name) {
+                    case "observations.json" -> "observations";
+                    case "report.json" -> "report";
+                    default -> null;
+                });
             }
             if(name.equals("observations.json")) {
-                zip.putNextEntry(new ZipEntry(path));
-                var writer=new BufferedWriter(new OutputStreamWriter(zip,StandardCharsets.UTF_8),65536);
-                (record.has("logicTrace")?Json.GSON:Json.PRETTY).toJson(record,writer);
-                writer.flush();
-                zip.closeEntry();
-                included.add(path);
+                plain(zip,path,record);
                 return;
             }
             content=Json.PRETTY.toJson(record);
@@ -468,7 +594,7 @@ final class PortableHistory {
         String id=string(report,"runId");
         if (!id.matches("[a-zA-Z0-9_-]+") || !dir.endsWith(id)) throw new IOException("SNAPSHOT_RUN_MISMATCH "+location);
         checkCandidate(report,id);
-        var observed=ObservationJson.read(dir.resolve("observations.json"));
+        var observed=ObservationArchive.readOriginal(dir);
         var image=Json.read(file);
         if (!"rsl.pre/2".equals(string(image,"format")) || !"pre".equals(string(image,"phase"))
                 || !id.equals(string(image,"parent")) || !id.equals(string(observed,"runId")))
@@ -511,7 +637,12 @@ final class PortableHistory {
         boolean directory=Files.isDirectory(item,LinkOption.NOFOLLOW_LINKS);
         Path dir=directory?item:item.getParent();
         var reportFile=dir.resolve("report.json");
-        if (!Files.isRegularFile(reportFile,LinkOption.NOFOLLOW_LINKS)) {omitted.add(item.getFileName().toString());return;}
+        if (!Files.isRegularFile(reportFile,LinkOption.NOFOLLOW_LINKS)) {
+            if(compact && (item.endsWith("history.rsev") || item.endsWith("observations.json")))
+                throw new IOException("COMPACT_RUN_REQUIRED "+dir.getFileName()+" 请选取完整运行或改用兼容导出");
+            omitted.add(item.getFileName().toString());
+            return;
+        }
         var report=Json.read(reportFile);
         String id=string(report,"runId");
         if (!id.matches("[a-zA-Z0-9_-]+") || !Objects.equals(report.get("specId"),bundle.get("specId")))
@@ -522,13 +653,25 @@ final class PortableHistory {
         } else checkCandidate(report,id);
         if (directory) {
             if (!runs.add(id)) return;
+            boolean embedded=!report.has("members") && ObservationArchive.embedded(dir);
+            if(compact && !embedded && !report.has("members"))
+                throw new IOException("COMPACT_RUN_REQUIRED "+id+" 请改用兼容导出或重新选择运行");
             try (var files=Files.list(dir)) {
-                for (var file:files.sorted().toList()) include(zip,file,id);
+                for (var file:files.sorted().toList()) {
+                    if(embedded && file.endsWith("observations.json"))continue;
+                    include(zip,file,id);
+                }
             }
+            if(embedded && !included.contains("out/runs/"+id+"/history.rsev"))
+                throw new IOException("MISSING_EMBEDDED_OBSERVATIONS "+id);
             // Preserve the legacy marker when only history.rsev carries the independent branch record.
             if (report.has("branch") && !Files.exists(dir.resolve("branch.json"))) omitted.add(id+"/branch.json");
             if (report.has("snapshotAttempt") && !Files.exists(dir.resolve("snapshot-attempt.json"))) omitted.add(id+"/snapshot-attempt.json");
-        } else include(zip,item,id);
+        } else {
+            if(compact && !runs.contains(id))
+                throw new IOException("COMPACT_RUN_REQUIRED "+id+" 请选取完整运行或改用兼容导出");
+            if(!compact || !item.endsWith("observations.json"))include(zip,item,id);
+        }
         bundle.add("runs",Json.GSON.toJsonTree(runs));
     }
     private void checkRevision(JsonObject record,String run) throws IOException {

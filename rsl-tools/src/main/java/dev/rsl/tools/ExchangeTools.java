@@ -81,7 +81,8 @@ public final class ExchangeTools {
         return switch (operation) {
             case "candidate_save" -> save(a);
             case "library_promote" -> {
-                var target=new Library(project(a)).promote(require(a,"id"),require(a,"version"));
+                var target=new Library(project(a)).promote(require(a,"id"),require(a,"version"),
+                        run->Simulations.verify(obj("report",run.toString())));
                 yield obj("status","PROMOTED","path",target.toString(),"promotion",Json.read(target.resolve("promotion.json")));
             }
             case "project_export" -> pack(a);
@@ -90,6 +91,9 @@ public final class ExchangeTools {
                 var report=ProjectArchive.extract(path(a,"archive"),destination);
                 String revision=Semantics.revision(report);
                 try (var scope=Semantics.use(Semantics.supported(revision)?revision:null)) {
+                    if(report.has("requiredCapabilities") && report.getAsJsonArray("requiredCapabilities")
+                            .contains(new JsonPrimitive(ObservationArchive.EMBEDDED)))
+                        verifyCompactImport(destination,report);
                     yield Acceptance.imported(report,destination);
                 }
             }
@@ -104,6 +108,32 @@ public final class ExchangeTools {
             case "structure_import" -> physical(a);
             default -> throw new IllegalArgumentException("未知本地交换操作 "+operation);
         };
+    }
+
+    private static void verifyCompactImport(Path project,JsonObject bundle) throws IOException {
+        var root=project.resolve("out/runs");
+        var ids=bundle.getAsJsonArray("runs");
+        for(var id:ids) {
+            var dir=root.resolve(id.getAsString());
+            var report=Json.read(dir.resolve("report.json"));
+            if(report.has("groupRunId") && !report.has("members")) {
+                var group=report.get("groupRunId");
+                if(!ids.contains(group))throw new IOException("MISSING_GROUP "+id+" "+group);
+                var parent=Json.read(root.resolve(group.getAsString()).resolve("report.json"));
+                if(!parent.has("members") || parent.getAsJsonArray("members").asList().stream()
+                        .noneMatch(row->id.equals(row.getAsJsonObject().get("runId"))))
+                    throw new IOException("GROUP_RUN_MISMATCH "+id);
+                continue; // The group is verified together with all its members.
+            }
+            if(report.has("branch") && report.getAsJsonObject("branch").has("parentRunId")
+                    && !ids.contains(report.getAsJsonObject("branch").get("parentRunId")))
+                throw new IOException("MISSING_RESTORE_PARENT "+id);
+            if(report.has("snapshotAttempt") && !ids.contains(report.getAsJsonObject("snapshotAttempt").get("runId")))
+                throw new IOException("MISSING_RESTORE_ATTEMPT "+id);
+            var verified=Simulations.verify(obj("report",dir.toString(),"spec",bundle.get("specId")));
+            if(yes(verified,"historicalOnly",false) || !id.equals(verified.get("runId")))
+                throw new IOException("COMPACT_RUN_REQUIRED "+id);
+        }
     }
 
     private static JsonObject physical(JsonObject a) throws IOException {
@@ -165,19 +195,28 @@ public final class ExchangeTools {
         var group=Acceptance.readGroup(spec);
         var selected=new LinkedHashMap<String,Path>();
         var extras=new LinkedHashSet<Path>();
-        for (String run:strings(a,"runs")) include(project,file,group,run,selected,new HashSet<>());
+        boolean compact=yes(a,"compact",false);
+        var refs=new LinkedHashSet<>(strings(a,"runs"));
         for (String extra:strings(a,"extras")) {
             var input=Path.of(extra).toAbsolutePath().normalize();
             if (Files.isDirectory(input) && Files.isRegularFile(input.resolve("report.json"))
-                    || input.endsWith("report.json")) include(project,file,group,extra,selected,new HashSet<>());
+                     || input.endsWith("report.json")) refs.add(extra);
             else {
                 var owner=ProjectArchive.snapshotOwner(input);
-                if (owner.isPresent()) include(project,file,group,owner.get().toString(),selected,new HashSet<>());
+                owner.ifPresent(path->refs.add(path.toString()));
                 extras.add(input);
             }
         }
-        extras.addAll(selected.values());
-        return ProjectArchive.export(project,path(a,"out"),file,spec,List.copyOf(extras),edited);
+        for(String ref:refs) {
+            try { include(project,file,group,ref,selected,new HashSet<>()); }
+            catch(IOException failure) {
+                if(!compact)throw failure;
+                throw new IOException("COMPACT_RUN_REQUIRED "+ref+" "+failure.getMessage()+" 请改用兼容导出或重新选择运行",failure);
+            }
+        }
+        var attachments=new LinkedHashSet<>(selected.values());
+        attachments.addAll(extras);
+        return ProjectArchive.export(project,path(a,"out"),file,spec,List.copyOf(attachments),edited,compact);
     }
 
     private static void remember(Map<String,Path> runs,String id,Path dir) throws IOException {
@@ -352,16 +391,12 @@ public final class ExchangeTools {
             Json.write(dir.resolve("scenario.json"),group.plan(0));
         }
         for (var entry:runs.entrySet()) {
-            var target=Files.createDirectories(dir.resolve("runs").resolve(entry.getKey()));
-            for (String side:List.of("report.json","observations.json","candidate.rsbp","profile.json","scenario.json","acceptance.json")) {
-                var src=entry.getValue().resolve(side);
-                if (Files.isRegularFile(src)) Files.copy(src,target.resolve(side));
-            }
+            var target=dir.resolve("runs").resolve(entry.getKey());
+            Library.copyRun(entry.getValue(),target);
+            if(!Files.isRegularFile(target.resolve("candidate.rsbp")) && Files.isRegularFile(target.resolve("scenario.json")))
+                Files.copy(file,target.resolve("candidate.rsbp"));
         }
-        if (runs.size()==1) for (String side:List.of("report.json","observations.json")) {
-            var src=runs.values().iterator().next().resolve(side);
-            if (Files.isRegularFile(src)) Files.copy(src,dir.resolve(side));
-        }
+        if(runs.size()==1)Library.singleReport(dir,dir.resolve("runs").resolve(runs.keySet().iterator().next()));
         return obj("status","SAVED","candidateId",bp.candidateId(),"tier","candidates","path",dir.toString(),"card",card);
     }
 }

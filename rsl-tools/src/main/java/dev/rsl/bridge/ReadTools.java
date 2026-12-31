@@ -3,10 +3,11 @@ package dev.rsl.bridge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.rsl.compiler.IrFiles;
 import dev.rsl.core.Blueprint;
 import dev.rsl.core.BlueprintIO;
 import dev.rsl.core.Json;
-import dev.rsl.core.ObservationJson;
+import dev.rsl.core.ObservationArchive;
 import dev.rsl.core.Pos;
 import dev.rsl.core.Semantics;
 import dev.rsl.history.TrialArchive;
@@ -15,11 +16,8 @@ import dev.rsl.sim.SourceIndex;
 import dev.rsl.space.Transform;
 
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.lang.ref.SoftReference;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.zip.CheckedInputStream;
 import java.util.zip.CRC32C;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -197,8 +195,9 @@ public final class ReadTools {
             Path adjacent = file.resolveSibling(file.getFileName()+".files");
             Path layout = (Files.isDirectory(adjacent) ? adjacent : file.toAbsolutePath().getParent())
                     .resolve("ir").resolve("layout.json");
+            layout=IrFiles.stored(layout);
             if (!Files.isRegularFile(layout)) throw new IllegalArgumentException("No instance transforms for "+instance);
-            JsonObject ir = Json.read(layout);
+            JsonObject ir = IrFiles.read(layout);
             if (!bp.candidateId().equals(required(ir,"candidateId")))
                 throw new IllegalArgumentException("TRACE_EVIDENCE_MISMATCH Mismatched candidateId in layout");
             placements = ir.getAsJsonArray("placements");
@@ -287,7 +286,8 @@ public final class ReadTools {
             return state.equals(before) && checksum==before.checksum() && state.equals(FileState.of(file));
         }
     }
-    private static volatile SoftReference<Decoded<JsonObject>> recent=new SoftReference<>(null);
+    private record Readings(JsonObject report,Decoded<JsonObject> original) {}
+    private static volatile SoftReference<Readings> recent=new SoftReference<>(null);
     private static volatile SoftReference<Decoded<SourceIndex>> recentIndex=new SoftReference<>(null);
 
     private static SourceIndex traceIndex(Path file)throws IOException {
@@ -300,17 +300,27 @@ public final class ReadTools {
         recentIndex=new SoftReference<>(new Decoded<>(before,checksum,index));
         return index;
     }
-    private static JsonObject observations(Path file)throws IOException {
+    private static JsonObject observations(Path dir,JsonObject report)throws IOException {
+        Path file=ObservationArchive.originalFile(dir);
         var before=FileState.of(file);
+        boolean paired=file.endsWith(ObservationArchive.HISTORY) && Files.isRegularFile(dir.resolve(ObservationArchive.PLAIN));
         var cached=recent.get();
-        if(cached!=null && cached.matches(before,file))return cached.data;
-        try(var input=new CheckedInputStream(Files.newInputStream(file),new CRC32C());
-                var reader=new InputStreamReader(input,StandardCharsets.UTF_8.newDecoder())) {
-            var raw=ObservationJson.read(reader);
-            if(!before.equals(FileState.of(file)))throw new IOException("STALE_REFERENCE 读取期间原始观测已变化");
-            recent=new SoftReference<>(new Decoded<>(before,input.getChecksum().getValue(),raw));
-            return raw;
-        }
+        if(!paired && cached!=null && report.equals(cached.report) && cached.original.matches(before,file))
+            return cached.original.data;
+        var raw=ObservationArchive.readOriginal(dir);
+        long checksum=before.checksum();
+        if(!before.equals(FileState.of(file)))throw new IOException("STALE_REFERENCE 读取期间原始观测已变化");
+        if(!paired)recent=new SoftReference<>(new Readings(report,new Decoded<>(before,checksum,raw)));
+        return raw;
+    }
+
+    private static Path reportPath(JsonObject args)throws IOException {
+        Path path=Path.of(required(args,"report")).toAbsolutePath().normalize();
+        if(!Files.exists(path))throw new IOException("MISSING_RUN "+path);
+        Path folder=Files.isDirectory(path)?path:path.getParent();
+        if(path.equals(folder)||path.endsWith("report.json")||path.endsWith(ObservationArchive.HISTORY))
+            return ObservationArchive.resolveMember(folder).resolve("report.json");
+        return path;
     }
 
     private record Evidence(JsonObject report,JsonObject raw) {
@@ -318,7 +328,7 @@ public final class ReadTools {
             var report=Json.read(reportFile);
             if (report.has("members") && report.has("groupRunId"))
                 throw new IllegalArgumentException("AMBIGUOUS_RUN 请选择验收组内一个具体运行的报告 "+report.get("groupRunId"));
-            var raw=observations(reportFile.resolveSibling("observations.json"));
+            var raw=observations(reportFile.getParent(),report);
             requireSame(report,raw,"candidateId","designId","profileId","specId","runId");
             if (report.has("planId") && raw.has("planId")) requireSame(report,raw,"planId");
             if (index!=null) {
@@ -367,7 +377,7 @@ public final class ReadTools {
         Blueprint bp=index.blueprint();
         if (args.has("state") && args.has("slot")) throw new IllegalArgumentException("Choose state or slot");
         if (args.has("event") && !args.has("report")) throw new IllegalArgumentException("Missing report for event");
-        Evidence evidence=args.has("report")?Evidence.load(Path.of(required(args,"report")),index):null;
+        Evidence evidence=args.has("report")?Evidence.load(reportPath(args),index):null;
         if (evidence!=null) evidence.identify(result);
         Selected selected=args.has("event")?evidence.select(index,args):null;
         if (selected!=null) selected.attach(result);
@@ -512,7 +522,7 @@ public final class ReadTools {
     }
 
     private static JsonObject trace(JsonObject args) throws IOException {
-        Path reportFile = Path.of(required(args,"report"));
+        Path reportFile=reportPath(args);
         Path candidate=args.has("blueprint")?Path.of(required(args,"blueprint")):BlueprintIO.forEvidence(reportFile.toAbsolutePath().getParent());
         SourceIndex index=Files.isRegularFile(candidate)?traceIndex(candidate):null;
         if (index==null && (args.has("blueprint") || args.has("network") || args.has("pos") ||

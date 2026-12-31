@@ -27,6 +27,7 @@ Set-Location RSL
 | 语法、类型、参数展开、逻辑综合和自动布线 | [rsl-compiler](rsl-compiler/src/main/java/dev/rsl) |
 | 蓝图、坐标变换、验收条件和运行计划 | [rsl-core](rsl-core/src/main/java/dev/rsl) |
 | 从观测中判定时序、复盘运行、统计农场产量 | [rsl-sim](rsl-sim/src/main/java/dev/rsl) |
+| 预检已编译的电路 | [预检日程与读数](rsl-sim/src/main/java/dev/rsl/sim/CircuitPreview.java) · [可选组件](scripts/circuit) · [安装与实测](docs/circuit-preview.md) |
 | Minecraft 世界操作、实体与物品采样 | [rsl-fabric 服务端](rsl-fabric/src/main/java/dev/rsl) |
 | 世界投影、选格和施工 | [rsl-fabric 客户端](rsl-fabric/src/client/java/dev/rsl/client) |
 | 命令行、MCP 服务和任务调度 | [rsl-tools](rsl-tools/src/main/java/dev/rsl) · [Python SDK](sdk/python/rsl.py) |

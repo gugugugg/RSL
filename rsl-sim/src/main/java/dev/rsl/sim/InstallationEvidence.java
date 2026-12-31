@@ -6,14 +6,15 @@ import dev.rsl.core.Json;
 import dev.rsl.core.Installation;
 import dev.rsl.core.Pos;
 import dev.rsl.core.Scenario;
+import dev.rsl.core.TrialArchive;
 import java.util.*;
 
 /** Match each installation requirement to the selected run. The native installer writes cells
  * only after checking the installed type, settings and canSurvive without the input fixtures. */
 final class InstallationEvidence {
     private record Group(String part,String owner,String block) {}
-    private final Map<Group,Set<Pos>> required=new HashMap<>(),installed=new HashMap<>();
-    private final Set<Group> duplicates=new HashSet<>();
+    private final Map<Group,Set<Pos>> required=new HashMap<>();
+    private final Set<Group> supported=new HashSet<>();
     private final JsonObject site;
     private final boolean siteSatisfied;
     private final Blueprint bp;
@@ -33,7 +34,43 @@ final class InstallationEvidence {
         for (var part:bp.parts()) offsets.put(part.id(),scenario.mount(part.id()).sub(part.anchor()));
         for (var c:bp.cells()) if (c.material())
             required.computeIfAbsent(new Group(c.part(),c.owner(),c.block()),k->new HashSet<>()).add(c.pos());
-        if (!"COMPATIBLE".equals(text(raw.getAsJsonObject("profileCheck"),"status"))) return;
+        supported.addAll(required.keySet());
+        if(!raw.has("isolation")) {
+            if(compatible(raw,bp))confirm(raw,offsets);
+            else supported.clear();
+        } else {
+            var verified=Collections.newSetFromMap(new IdentityHashMap<JsonArray,Boolean>());
+            var seen=new HashSet<String>();
+            for(var entry:rows(raw,"trials")) {
+                String id=text(entry.getAsJsonObject(),"id");
+                if(!seen.add(id)) {supported.clear();break;}
+                var observed=TrialArchive.observationsFor(raw,id);
+                if(!compatible(observed,bp)) {supported.clear();break;}
+                if(verified.add(observed.getAsJsonArray("cells")))confirm(observed,offsets);
+            }
+            if(scenario.trials().stream().anyMatch(t->!seen.contains(t.id())))supported.clear();
+        }
+    }
+    static boolean compatible(JsonObject raw,Blueprint bp) {
+        var check=raw.getAsJsonObject("profileCheck");
+        return "COMPATIBLE".equals(text(check,"status")) &&
+                (!check.has("compiled") || bp.profileId().equals(text(check,"compiled"))) &&
+                rows(check,"conflicts").isEmpty();
+    }
+    /** Each world's native receipt also covers material without a support obligation. */
+    static String trialIssue(Blueprint bp,JsonObject raw,JsonObject selected) {
+        if(!raw.has("isolation"))return null;
+        if(raw.has("profileCheck") && !compatible(selected,bp))return "TRIAL_PROFILE_MISMATCH";
+        if(rows(raw,"cells").size()!=rows(selected,"cells").size())return "TRIAL_INSTALLATION_MISMATCH";
+        for(var item:rows(selected,"cells")) {
+            var cell=item.getAsJsonObject();
+            if(!text(cell,"actualState").startsWith("Block{"+text(cell,"block")+"}") ||
+                    !new JsonPrimitive(true).equals(cell.get("canSurvive")))return "TRIAL_INSTALLATION_MISMATCH";
+        }
+        return null;
+    }
+    private void confirm(JsonObject raw,Map<String,Pos> offsets) {
+        var installed=new HashMap<Group,Set<Pos>>();
         for (var entry:rows(raw,"cells")) {
             var row=entry.getAsJsonObject();
             var key=new Group(text(row,"part"),text(row,"owner"),text(row,"block"));
@@ -44,13 +81,14 @@ final class InstallationEvidence {
             if (!text(row,"actualState").startsWith("Block{"+key.block+"}") ||
                     !new JsonPrimitive(true).equals(row.get("canSurvive"))) continue;
             if (!installed.computeIfAbsent(key,k->new HashSet<>()).add(local))
-                duplicates.add(key);
+                supported.remove(key);
         }
+        supported.removeIf(group->!required.get(group).equals(installed.get(group)));
     }
     private boolean support(JsonObject check) {
         var key=new Group(text(check,"part"),text(check,"owner"),text(check,"block"));
         var cells=required.get(key);
-        return cells!=null && !duplicates.contains(key) && cells.equals(installed.get(key)) &&
+        return cells!=null && supported.contains(key) &&
                 check.has("count") && check.get("count").getAsInt()==cells.size();
     }
     private boolean environment(JsonObject check) {

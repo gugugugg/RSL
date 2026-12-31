@@ -1,8 +1,10 @@
 """Compare serialized observations from the disconnected guest with the exact archive shipped to it."""
-import argparse, base64, io, json, re, tarfile
+import argparse, base64, io, json, re, sys, tarfile
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, Path as ZipPath
 from xml.etree import ElementTree
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from observations import read_original
 
 def loads(b):
     return json.loads(b.decode('utf-8-sig'))
@@ -23,8 +25,9 @@ def verify(log,archive,dest):
         files={f.name:package.extractfile(f).read() for f in package if f.isfile()}
     with ZipFile(archive) as z:
         bundle=loads(z.read('bundle.json'))
-        windows=loads(z.read('out/runs/repair/report.json'))
-        former=loads(z.read('out/runs/repair/observations.json'))
+        report, = (name for name in z.namelist() if name.startswith('out/runs/') and name.endswith('/report.json'))
+        windows=loads(z.read(report))
+        former=read_original(ZipPath(z, report).parent)
     restored=loads(files['import.json'])
     assert restored['missingDependencies']==restored['missingFiles']==[]
     build=loads(files['compile.json'])
@@ -42,7 +45,9 @@ def verify(log,archive,dest):
     assert now['status']==windows['status']=='PASS'
     assert now['planId']==windows['planId']==raw['planId']
     assert raw['profileCheck']['status']=='COMPATIBLE'
-    assert now['observedEdges']==windows['observedEdges']=={'default.outA.firstRise':8,'default.outB.firstRise':8}
+    edges=now['observedEdges']
+    assert edges==windows['observedEdges']
+    assert {key.replace('.', '/'):v for key,v in edges.items()}=={'default/outA/firstRise':8,'default/outB/firstRise':8}
     assert now['assertions']==windows['assertions']==7 and now['checks']==windows['checks']
     assert len(former['trials'])==len(raw['trials'])==1
     a,b=former['trials'][0],raw['trials'][0]

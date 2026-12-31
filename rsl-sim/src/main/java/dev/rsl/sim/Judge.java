@@ -112,9 +112,14 @@ public final class Judge {
 
     public static JsonObject verify(Path candidate,Path spec,Path folder) throws IOException {
         var judge=new Judge(BlueprintIO.read(candidate),Json.read(spec,Scenario.class),
-                dev.rsl.history.ObservationReader.read(folder.resolve("observations.json")));
+                ObservationArchive.readOriginal(folder));
         var report=judge.evaluate();
-        Json.write(folder.resolve("report.json"),report);
+        var source=ObservationArchive.originalFile(folder);
+        var file=source.resolveSibling("report.json");
+        if(source.endsWith(ObservationArchive.HISTORY)) {
+            report.addProperty("trace",ObservationArchive.HISTORY);
+            report.add("history",Json.read(file).get("history"));
+        } else if(!Files.exists(file))Json.write(file,report);
         return report;
     }
     private JsonObject record(Status s,String code,String message) {
@@ -263,6 +268,15 @@ public final class Judge {
             var actual=modern?trialRows.get(trial):trials.get(i).getAsJsonObject();
             if(actual==null)continue;
             if(!str(actual,"id").equals(trial)) {record(Status.ERROR,"TRIAL_ID",trial);continue;}
+            var selected=dev.rsl.core.TrialArchive.observationsFor(raw,trial);
+            var problem=InstallationEvidence.trialIssue(bp,raw,selected);
+            if(problem!=null) {
+                var diagnostic=record(Status.ERROR,problem,"独立试次的安装或档案读回不一致 "+trial);
+                diagnostic.addProperty("stage","installation");
+                diagnostic.addProperty("responsibility","evidence");
+                diagnostic.addProperty("basis","observations.json#isolation");
+                continue;
+            }
             if(Semantics.isV3(revision) && actual.has("history")) {
                 var history=actual.getAsJsonObject("history");
                 if((history.has("semanticRevision") || Semantics.isV4(revision)) && !revision.equals(Semantics.revision(history)))
@@ -272,7 +286,7 @@ public final class Judge {
                 transport.add(observed);
             }
             try {
-                plan=InputAudit.resolve(bp,spec,plan,actual,raw,this::record);
+                plan=InputAudit.resolve(bp,spec,plan,actual,selected,this::record);
                 if (plan==null) continue;
                 prepare(plan,actual);
                 if(!modern) {

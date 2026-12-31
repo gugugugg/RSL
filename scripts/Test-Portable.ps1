@@ -17,18 +17,47 @@ function Invoke-RslCli {
     if ($LASTEXITCODE) { throw "RSL 执行失败 $LASTEXITCODE $data" }
     return $data|ConvertFrom-Json -Depth 100 -AsHashtable
 }
-function Compare-RslRecord($x,$y,[string]$field) {
+function Compare-RslRecord($x,$y,[string]$field,[bool]$AcrossRuns=$false) {
     if ($x -is [Collections.IDictionary]) {
         if ($y -isnot [Collections.IDictionary] -or $x.Count -ne $y.Count) {throw "字段有变化 $field"}
         foreach($key in $x.Keys){
             if(!$y.Contains($key)){throw "缺失 $field.$key"}
-            if ($key -ceq 'nativeTime' -and $x.Contains('gt') -and $x.Contains('phase') -and $x.Contains('seq')) { continue }
-            Compare-RslRecord $x[$key] $y[$key] "$field.$key"
+            if ($AcrossRuns -and $key -ceq 'nativeTime' -and $x.Contains('gt') -and $x.Contains('phase') -and $x.Contains('seq')) { continue }
+            Compare-RslRecord $x[$key] $y[$key] "$field.$key" $AcrossRuns
         }
     } elseif ($x -is [Array]) {
         if ($y -isnot [Array] -or $x.Length -ne $y.Length) {throw "记录数有变化 $field"}
-        for($i=0;$i -lt $x.Length;$i++){Compare-RslRecord $x[$i] $y[$i] "$field[$i]"}
+        for($i=0;$i -lt $x.Length;$i++){Compare-RslRecord $x[$i] $y[$i] "$field[$i]" $AcrossRuns}
     } elseif ($x -cne $y) {throw "记录有变化 $field，原为 $x，现为 $y"}
+}
+function Read-RslObservation([string]$Folder) {
+    $report=Get-Content -LiteralPath "$Folder/report.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 100
+    $plain=Join-Path $Folder 'observations.json'
+    $tag='observations.embedded/1'
+    $embedded=$report.history.requiredCapabilities -ccontains $tag
+    if($embedded -ne ($report.history.capabilities -ccontains $tag) -or $embedded -ne ($report.trace -ceq 'history.rsev')) {
+        throw "观测载体声明不一致 $Folder"
+    }
+    if(!$embedded) {
+        return Get-Content -LiteralPath $plain -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 100
+    }
+    $file=[IO.File]::OpenRead("$Folder/history.rsev")
+    try {
+        $gzip=[IO.Compression.GZipStream]::new($file,[IO.Compression.CompressionMode]::Decompress)
+        $reader=[IO.StreamReader]::new($gzip,[Text.Encoding]::UTF8)
+        try { $record=$reader.ReadToEnd() | ConvertFrom-Json -AsHashtable -Depth 100 }
+        finally { $reader.Dispose() }
+    } finally { $file.Dispose() }
+    Compare-RslRecord $report.history $record.index 'history'
+    Compare-RslRecord $report.branch $record.branch 'branch'
+    foreach($key in 'candidateId','designId','specId','planId','profileId','runId','advancedGt') {
+        Compare-RslRecord $report[$key] $record.observations[$key] $key
+    }
+    if(Test-Path -LiteralPath $plain) {
+        $copy=Get-Content -LiteralPath $plain -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 100
+        Compare-RslRecord $record.observations $copy 'observations'
+    }
+    return $record.observations
 }
 $oldLibrary=$env:RSL_LIBRARY
 $enc=[Console]::OutputEncoding
@@ -67,10 +96,10 @@ try {
             if($now[$key] -cne $prior[$key]){throw "本轮结果与原记录不同 $key"}
         }
         if($now.runId -eq $prior.runId){throw '未取得独立运行号'}
-        $former=Get-Content -LiteralPath "$old/observations.json" -Raw -Encoding utf8|ConvertFrom-Json -AsHashtable -Depth 100
-        $fresh=Get-Content -LiteralPath "$dest/runs/$($now.runId)/observations.json" -Raw -Encoding utf8|ConvertFrom-Json -AsHashtable -Depth 100
-        Compare-RslRecord $former.trials[0].samples $fresh.trials[0].samples 'samples'
-        Compare-RslRecord $former.trials[0].events $fresh.trials[0].events 'events'
+        $former=Read-RslObservation $old
+        $fresh=Read-RslObservation "$dest/runs/$($now.runId)"
+        Compare-RslRecord $former.trials[0].samples $fresh.trials[0].samples 'samples' $true
+        Compare-RslRecord $former.trials[0].events $fresh.trials[0].events 'events' $true
         Compare-RslRecord $prior.observedEdges $now.observedEdges 'observedEdges'
         $result.native=$now.status
         $result.runId=$now.runId

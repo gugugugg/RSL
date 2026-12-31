@@ -42,8 +42,8 @@ try {
     $env:JAVA_HOME=$jdk
     $env:Path="$jdk\bin;$oldPath"
     if ([IO.Path]::GetFileName($Id) -ne $Id -or $Id -in '.','..') { throw '运行号不能是路径' }
-    $batch=[guid]::NewGuid().ToString('N')
-    $dir=New-Item -ItemType Directory -Path ".lab/runs/$batch/$Id" -Force
+    $batch=if ($env:RSL_EXECUTION_BATCH -cmatch '^[a-f0-9]{32}$') { $env:RSL_EXECUTION_BATCH } else { [guid]::NewGuid().ToString('N') }
+    $dir=New-Item -ItemType Directory -Path ".lab/runs/$batch/$Id"
     $env:TMP=$env:TEMP=(New-Item -ItemType Directory -Path "$dir/tmp" -Force).FullName
     $out=Join-Path $dest $Id
     if (Test-Path -LiteralPath "$out/execution.json") { throw "已有此运行号 $out" }

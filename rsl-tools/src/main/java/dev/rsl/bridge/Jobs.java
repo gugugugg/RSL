@@ -2,6 +2,7 @@ package dev.rsl.bridge;
 
 import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
+import dev.rsl.compiler.IrFiles;
 import dev.rsl.core.Json;
 import dev.rsl.route.WorkBudget;
 import dev.rsl.tools.JobSummary;
@@ -110,7 +111,7 @@ public final class Jobs implements AutoCloseable {
         Context active=current();
         if (operation.equals("design_ir") && args.has("from")) {
             String stage=null,root=null;
-            try (var reader=new JsonReader(Files.newBufferedReader(Path.of(args.get("from").getAsString())))) {
+            try (var reader=new JsonReader(IrFiles.reader(IrFiles.locate(Path.of(args.get("from").getAsString()))))) {
                 reader.beginObject();
                 while (reader.hasNext()) {
                     switch (reader.nextName()) {
@@ -147,16 +148,16 @@ public final class Jobs implements AutoCloseable {
                 throw new IllegalArgumentException("INVALID_SELECTOR includeRequirements 需要布尔值");
         }
         if (args.has("view") && (!summary || !(new JsonPrimitive("summary").equals(args.get("view")) ||
-                new JsonPrimitive("logic").equals(args.get("view")))))
-            throw new IllegalArgumentException("INVALID_VIEW job_result 仅支持 summary 或 logic");
+                new JsonPrimitive("logic").equals(args.get("view")) || new JsonPrimitive("circuit").equals(args.get("view")))))
+            throw new IllegalArgumentException("INVALID_VIEW job_result 仅支持 summary、logic 或 circuit");
         if (op.equals("job_result") && !summary &&
                 (args.has("attempt") || args.has("pageRef") || args.has("offset") || args.has("limit")))
-            throw new IllegalArgumentException("INVALID_VIEW 指定提交或分页需使用 job_result 的 summary 或 logic 视图");
+            throw new IllegalArgumentException("INVALID_VIEW 指定提交或分页需使用 job_result 的 summary、logic 或 circuit 视图");
         try {
             JobLedger ledger=JobLedger.find(id,args);
             if (summary) {
                 JobSummary selected=ledger.read(e->e.select(args));
-                if ("logic".equals(args.get("view").getAsString())) return selected.logic(args);
+                if (!"summary".equals(args.get("view").getAsString())) return selected.preview(args);
                 return selected.read(args,summaries);
             }
             if (Set.of("job_pause","job_resume","job_cancel").contains(op))
@@ -210,7 +211,7 @@ public final class Jobs implements AutoCloseable {
                 JsonObject data=obj("event",change.event(),"progress",change.progress());
                 if (change.allocation()!=null) {
                     data.add("allocation",Json.GSON.toJsonTree(change.allocation()));
-                    if ("settled".equals(change.event())) data.addProperty("actual",change.actual());
+                    if ("settled".equals(change.event()) || "partial".equals(change.event())) data.addProperty("actual",change.actual());
                 }
                 e.event("progress",data);
                 return null;
@@ -331,7 +332,15 @@ public final class Jobs implements AutoCloseable {
                     output.addProperty("stopReason","deadline at "+budget.progress().action());
                 }
                 String verdict=output.has("status")?output.get("status").getAsString():"";
-                if ("logic_preview".equals(submitted.get("operation").getAsString()) &&
+                if ("circuit_preview".equals(submitted.get("operation").getAsString())) {
+                    output.addProperty("kind","circuit");
+                    output.add("verdict",JsonNull.INSTANCE);
+                    if (!output.has("previewGt")) output.addProperty("previewGt",0);
+                    if (!output.has("simulationTicks")) output.addProperty("simulationTicks",0);
+                    if (!output.has("candidates")) output.addProperty("candidates",0);
+                    if (budget.cancelled() || detached || budget.expired() || "BUDGET_EXHAUSTED".equals(verdict)) output.remove("nextAction");
+                }
+                if (Set.of("circuit_preview","logic_preview").contains(submitted.get("operation").getAsString()) &&
                         Set.of("BUDGET_EXHAUSTED","CANCELLED","INTERRUPTED","ERROR").contains(verdict))
                     output.addProperty("complete",false);
                 String state=Set.of("CANCELLED","INTERRUPTED").contains(verdict)?verdict:

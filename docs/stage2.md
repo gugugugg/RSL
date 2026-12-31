@@ -77,13 +77,13 @@ $failed = $fresh.members[0].runId
 
 需要为单个成员传测试形参时，在该成员内写 `testParameters` 对象。对应的机器形参受工程编辑范围和验收约束限制。绑定到固定槽、锚点和区域的条件会在重测前检查。用例中的注入、临时驱动和玩家动作保存在计划与历史里。
 
-`examples/dispatch` 同时提供固定日程和反馈策略。对 `lag` 分别取 `1rt` 和 `2rt`，按原组执行。固定日程都在 4gt 驱动 `start`。反馈策略在 `post(3)` 或 `post(5)` 首次读到 `ready`，下一刻才驱动 `start`。查看各成员 `observations.json` 的 `trials[].feedback` 和 `driveReadbacks`。同刻命令保留各次请求顺序及读回。
+`examples/dispatch` 同时提供固定日程和反馈策略。对 `lag` 分别取 `1rt` 和 `2rt`，按原组执行。固定日程都在 4gt 驱动 `start`。反馈策略在 `post(3)` 或 `post(5)` 首次读到 `ready`，下一刻才驱动 `start`。查看各成员[原始观测](history.md#保留哪些文件)里的 `trials[].feedback` 和 `driveReadbacks`。同刻命令保留各次请求顺序及读回。反馈会改变后续输入时，直接使用原版试验。
 
 复制世界会保留基线修订和文件清单。原生检查发现已用规则变化时，查看 `profile-check.json` 与 `active-profile.json`。把现场档案放进新工程副本的目标档案路径，重新编译和冻结后再测。不要覆盖用于旧报告的档案。缺少外部底本时仍可离线查看已保存的观测。
 
 ## 四、从中间结果继续
 
-下面继续使用第二步的工程。每条命令都可独立执行，不依赖上一个 Java 进程。中间文件包含后续生成所需的定义与档案。
+下面继续使用第二步的工程。每条命令都可独立执行，不依赖上一个 Java 进程。中间文件包含后续生成所需的定义与档案。v1.5 的常规编译把布局与物理结果压缩为 `ir/layout.json.gz` 和 `ir/physical.json.gz`。下例通过 `ir --out` 单独导出各阶段的 JSON 文件。
 
 ```powershell
 $ir = Join-Path $workspace "ir"

@@ -60,7 +60,7 @@ final class LiteralLayout {
     // These tables are not a source of cells on this path and are never rehydrated.
     static JsonObject header(Path path) throws IOException {
         JsonObject summary=new JsonObject();
-        try(var input=new JsonReader(Files.newBufferedReader(path))) {
+        try(var input=new JsonReader(IrFiles.reader(path))) {
             input.beginObject();
             boolean templates=false,stamps=false;
             while(input.hasNext()) {

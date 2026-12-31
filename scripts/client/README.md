@@ -12,7 +12,7 @@
 
 ```powershell
 # 将路径改为本机解压后的工具包根目录
-$release = 'dist/RSL-0.1.0-v1.4-preview.1'
+$release = 'dist/RSL-0.1.0-v1.5-preview.1'
 .\scripts\client\Run-Preview.ps1 -Id release01 `
     -InputPath "$release/preview/twin-fail.rsbp" `
     -ModJar "$release/mods/rsl-fabric-0.1.0.jar"

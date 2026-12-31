@@ -6,7 +6,7 @@
 
 准备 JDK 25 和 PowerShell 7.2 或更新版本，在包含 `rsl.bat` 的根目录运行命令。
 
-- **使用发布包**　解压 [v1.4 预览版完整工具包](https://github.com/gugugugg/RSL/releases/download/v1.4-preview.1/RSL-0.1.0-v1.4-preview.1.zip)，里面已有命令行工具和全部 19 个示例。
+- **使用发布包**　解压 [v1.5 预览版完整工具包](https://github.com/gugugugg/RSL/releases/download/v1.5-preview.1/RSL-0.1.0-v1.5-preview.1.zip)，里面已有命令行工具和全部 19 个示例。
 - **使用源码**　首次运行前，联网执行 `.\gradlew.bat :rsl-tools:installDist` 构建命令行工具。
 
 ```powershell

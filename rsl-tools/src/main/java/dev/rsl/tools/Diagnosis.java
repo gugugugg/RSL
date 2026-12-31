@@ -56,7 +56,7 @@ final class Diagnosis {
             if (props.size()!=1) continue;
             String key=props.getFirst();
             int gt=d.get("evaluatedGt").getAsInt();
-            var raw=ObservationJson.read(dir.resolve("observations.json"));
+            var raw=ObservationArchive.readOriginal(dir);
             Integer measured=null;
             for (var trialNode:raw.getAsJsonArray("trials")) {
                 var record=trialNode.getAsJsonObject();

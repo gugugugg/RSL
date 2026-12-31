@@ -27,7 +27,8 @@ public final class Main {
                 rsl reuse <file.rsbp> [--parent <file>] [--report <file>] [--fresh]
                 rsl job <status|events|result|pause|resume|cancel> <jobId> [--after n --limit n]
                 rsl logic-preview <test> --project <dir> [--test-parameters @file] [--json]
-                rsl job result <jobId> --project <dir> --view summary|logic [--attempt n] [--include-requirements]
+                rsl circuit-preview --project <dir> --candidate-id <id> --spec-id <id> [--root-job-id <id>] [--budget @file] [--json]
+                rsl job result <jobId> --project <dir> --view summary|logic|circuit [--attempt n] [--include-requirements]
                 rsl locate <blueprint> --project <dir> --view logic --part-id <part> --instance <path|.> --symbol <name> [--word n] [--bit n]
                 rsl diagnose --project <dir> --report <run> --view explain [--section gaps|requirements|comparison|flow | --problem-ref id]
                 rsl diagnose --project <dir> --report <run> --view explain --section flow --trial <id> --plan-check-index <n>
@@ -49,7 +50,7 @@ public final class Main {
                 rsl locate <file.rsbp> [--instance b.path.bed --pos 2,1,0 | --port outB | --entity n] [--slot n | --state key | --report <run> --event n]
                 rsl diff <parent.rsbp> <child.rsbp> [--view impact [--spec <id> [--role <name>]]]
                 rsl search [query] | compare <name> <name> | inspect | optimize [entry]
-                rsl pack <file.rsproj> --blueprint <file.rsbp> --spec <file>
+                rsl pack <file.rsproj> --blueprint <file.rsbp> --spec <file> [--compact]
                 rsl unpack <file.rsproj> --out <dir>
                 rsl export <file.rsbp> --out <file.nbt|file.litematic>
                 rsl import <file.nbt|file.litematic> --out <file.rsbp>
@@ -67,7 +68,9 @@ public final class Main {
             }
             var req=parse(argv);
             JsonObject result=api.execute(req.op,req.args);
-            var serializer=result.has("viewVersion")?Json.GSON.newBuilder().serializeNulls().create():Json.GSON;
+            if (argv[0].equals("circuit-preview")) result=CircuitTool.summary(result);
+            var serializer=result.has("viewVersion") || req.op.equals("circuit_preview") || req.op.equals("job_result")
+                    ?Json.GSON.newBuilder().serializeNulls().create():Json.GSON;
             out.println(json?serializer.toJson(result):readable(req.op,result));
             exit=switch(str(result,"status","")) {
                 case "FAIL","NO_SOLUTION" -> 1;
@@ -121,7 +124,7 @@ public final class Main {
                 default -> arg.substring(2);
             };
             if (args.has(key)) throw new IllegalArgumentException("SELECTOR_CONFLICT 重复选项 "+arg);
-            if(Set.of("ast","offline","candidates","includeCandidates","point","full","fresh","newTask","compareFull","includeRequirements").contains(key)) {args.addProperty(key,true);continue;}
+            if(Set.of("ast","offline","candidates","includeCandidates","point","full","fresh","newTask","compareFull","includeRequirements","compact").contains(key)) {args.addProperty(key,true);continue;}
             if(key.equals("online")) { args.addProperty("offline",false);continue; }
             if(++i==argv.length)throw new IllegalArgumentException("选项缺值 "+arg);
             String value=argv[i];
@@ -149,6 +152,7 @@ public final class Main {
             case "check" -> {take(args,pos,"source");yield "design_check";}
             case "inspect" -> "project_inspect";
             case "logic-preview" -> {take(args,pos,"test");yield "logic_preview";}
+            case "circuit-preview" -> "circuit_preview";
             case "compile" -> {take(args,pos,"entry");yield "design_compile";}
             case "optimize" -> {take(args,pos,"entry");yield "design_optimize";}
             case "freeze" -> {take(args,pos,"test");yield "spec_freeze";}
@@ -226,7 +230,7 @@ public final class Main {
         return JsonParser.parseString(value.startsWith("@")?Files.readString(Path.of(value.substring(1))):value);
     }
     private static String readable(String op,JsonObject r) {
-        if (r.has("viewVersion")) return Json.PRETTY.newBuilder().serializeNulls().create().toJson(r);
+        if (r.has("viewVersion") || op.equals("circuit_preview")) return Json.PRETTY.newBuilder().serializeNulls().create().toJson(r);
         StringBuilder s=new StringBuilder();
         s.append(str(r,"status",op)).append("  ").append(str(r,"test",str(r,"entry",str(r,"name",""))));
         for(String key:List.of("cells","blueprint","candidateId","specId","runId","rootJobId","report","revision","code","historicalStatus","assertionStatus","message"))

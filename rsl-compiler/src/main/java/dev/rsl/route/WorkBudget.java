@@ -226,6 +226,22 @@ public final class WorkBudget {
             WorkBudget.this.settle(id(),actual);
             this.actual=actual;
         }
+        /** An interrupted preview may have confirmed the first calls but lost one reply.
+         * Charge that prefix and keep only the sent, unacknowledged call outstanding. */
+        public void interruptedVerification(long confirmed,long pending) {
+            synchronized (account) {
+                if (allocation.kind()!=Kind.VERIFY || account.reservations.get(id())!=allocation ||
+                        confirmed<0 || pending<=0 || pending>amount() || confirmed>amount()-pending)
+                    throw new IllegalArgumentException("Invalid interrupted verification "+id());
+                var unknown=new Allocation(id(),Kind.VERIFY,pending,allocation.action());
+                account.reservations.put(id(),unknown);
+                account.allocated-=amount()-pending;
+                account.pending.merge(Kind.VERIFY,pending-amount(),Math::addExact);
+                account.counts.merge(Kind.VERIFY,confirmed,Math::addExact);
+                account.used+=confirmed;
+                publish("partial",unknown,confirmed);
+            }
+        }
         long settledTicks(WorkBudget budget) {
             if (account!=budget.account || allocation.kind()!=Kind.SIMULATION || actual<0)
                 throw new IllegalArgumentException("Missing simulation settlement");

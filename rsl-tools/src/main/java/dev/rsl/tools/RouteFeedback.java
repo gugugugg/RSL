@@ -58,7 +58,7 @@ final class RouteFeedback {
             var row=fields(member,"test","role","member","specId","candidateId","profileId","status","inputs");
             signature.add(row);
             if(!"FAIL".equals(value(member,"status")))continue;
-            var evidence=ObservationJson.read(Path.of(require(member,"report")).resolveSibling("observations.json"));
+            var evidence=ObservationArchive.readOriginal(Path.of(require(member,"report")).toAbsolutePath().getParent());
             row.add("conditions",fields(evidence,"planId","dimension","dimensions","seed","mounts","chunkMode"));
             var failures=new JsonArray();
             row.add("failures",failures);
@@ -122,7 +122,7 @@ final class RouteFeedback {
                 if(local.equals(sink) || exposed.has(external) && owner(local).equals(owner(sink)))candidates.put(network,sink);
             }
         }
-        var data=ObservationJson.read(Path.of(require(run,"report")).resolveSibling("observations.json"));
+        var data=ObservationArchive.readOriginal(Path.of(require(run,"report")).toAbsolutePath().getParent());
         String runId=require(run,"runId");
         if(!runId.equals(value(data,"runId")) || !parent.candidateId().equals(value(data,"candidateId")) ||
                 !parent.profileId().equals(value(data,"profileId")) || !specId.equals(value(data,"specId")))return null;

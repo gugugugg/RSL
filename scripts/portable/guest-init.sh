@@ -49,7 +49,9 @@ tool compile --project restored --test Timing --out /work/compiled >compile.json
 tool diff "$BP" /work/compiled/candidate.rsbp >diff.json || die diff
 cat diff.json
 echo "RSL_ARCHIVE_REVIEW"
-tool test --blueprint "$BP" --spec "$SPEC" --report /work/restored/out/runs/repair/report.json >old.json || die replay
+set -- /work/restored/out/runs/*/report.json
+[ "$#" = 1 ] && [ -s "$1" ] || die "expected one packaged run"
+tool test --blueprint "$BP" --spec "$SPEC" --report "$1" >old.json || die replay
 mkdir -p /work/actual /work/world-process
 run="run-$(cat /proc/sys/kernel/random/uuid)"
 ln -s /work/actual "/work/$run"

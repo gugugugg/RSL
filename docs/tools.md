@@ -24,6 +24,14 @@ $c | Select-Object status, entry, cells, revision, candidateId, specId, blueprin
 
 `inspect` 列出入口、测试和可编辑参数。`check` 静态展开入口。`compile` 写出蓝图，指定 `--test Timing` 后同时冻结测试。这里应看到 `demo.twin.TwinDelay`、16 格、`STATIC_OK`。`locate` 将实例局部格 `(2,1,0)` 映射为机器格 `(2,1,2)`，`sources.delay.path` 指向 `b.tail`。省略 `--instance` 时直接传 `--pos 2,1,2`。跨分区查格可加 `--partId`，从端口查起用 `--port outB`。
 
+### 可选的电路预检
+
+安装[本机预检组件](circuit-preview.md)后，可以先模拟刚编译的电路。用 `firstMismatch` 查看首个差异，用 `firstUncovered` 查看未覆盖的要求。预检没有原版判定。
+
+```powershell
+.\rsl.bat circuit-preview --project $project --candidate-id $c.candidateId --spec-id $c.specId --root-job-id $c.rootJobId --json
+```
+
 ### 运行一次原生测试
 
 新仿真需要本机已有 Minecraft Java 26.4.1 服务端和对应的 Fabric 运行依赖。按[离线引擎说明](engine.md)准备本机文件。检查脚本优先使用 `RSL_ENGINE_HOME`，未设置时读取 `GRADLE_USER_HOME` 下的缓存或 `$HOME/.gradle`。
@@ -61,7 +69,7 @@ $run = [pscustomobject]@{
 .\rsl.bat test --blueprint $run.blueprint --report $run.report
 ```
 
-`query` 读取判定和诊断，`trace` 读取原始采样。这里 8gt、9gt 的 `pre` 和 `post` 都为 0，10gt 的两次采样均为 15。`test --report` 用同目录的 `observations.json` 和 `scenario.json` 重新判定，不启动世界。应保留整轮目录，不能把其他候选的报告与本轮蓝图混用。查询失败报告也会返回退出码 1。
+`query` 读取判定和诊断，`trace` 读取原始采样。这里 8gt、9gt 的 `pre` 和 `post` 都为 0，10gt 的两次采样均为 15。`test --report` 用同一轮的[原始观测](history.md#保留哪些文件)和冻结计划重新判定，不启动世界。应保留整轮目录，不能把其他候选的报告与本轮蓝图混用。查询失败报告也会返回退出码 1。
 
 `trace` 的时间区间包含两端。多组试验可用 `--trial` 选择，长轨迹用 `--limit 100 --offset 0` 分页。响应若有 `next`，将它作为下次 `--offset`。自定义过 `--results` 时，直接传报告文件路径最方便。
 
@@ -92,7 +100,7 @@ $patched.specId -eq $c.specId
 |---|---|
 | `compile.json`、`candidate.rsbp`、`ir/` | 编译摘要、可读取的蓝图、中间结果。`revision` 标识工程修订，`candidateId` 区分候选 |
 | `profile.json`、`scenario.json`、`acceptance.json` | 目标档案、当前成员计划和带来源修订的完整验收组。比较报告时核对 `profileId` 与 `specId` |
-| `observations.json`、`report.json`、`server.log` | 实际观测、判定结果和服务端日志。每次新运行有自己的 `runId` |
+| `history.rsev`、`report.json`、`server.log` | 新封存的原始观测、判定结果和服务端日志。旧记录可从 `observations.json` 读取实际观测。每次新运行有自己的 `runId` |
 
 省略 `--out` 时，编译写到工程的 `out/candidates/<候选号>/`。若指定 `--out x.rsbp`，配套文件会放在 `x.rsbp.files/`。候选已存在时换一个输出路径。省略 `--results` 时，指定了工程的新运行默认写到工程内的 `out/runs/`。
 

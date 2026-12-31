@@ -8,8 +8,8 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.StandardOpenOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -63,21 +63,22 @@ final class IrStages extends AbstractMap<String,JsonObject> {
                 meta.addProperty("revision",revision);
                 meta.add("editPolicy",bp.metadata().get("editPolicy").deepCopy());
             }
-            var file=directory.resolve(name+".json");
+            var file=IrFiles.output(directory,name);
             if(streamed==null || !(streamed.localWrites.containsKey(name) || "physical".equals(name) && !stage.has("cells") ||
-                    "layout".equals(name) && !stage.has("stamps")))Json.write(file,stage);
+                    "layout".equals(name) && !stage.has("stamps")))IrFiles.write(file,stage);
             else streamed.write(file,stage,name,written);
         }
     }
     /** Within one publication the structure, logic and physical lists may
      * describe the exact same cells. Keep separate self-contained IR files
-     * but encode the array only once. Offsets are bytes in the UTF-8 file. */
+     * but encode the array only once. Only the plain stages supply byte
+     * ranges. A compressed destination receives them through its encoder. */
     private static final class WrittenCells {
         private List<Blueprint.Cell> prior;
         private Path source;
         private long offset, length;
 
-        void write(com.google.gson.stream.JsonWriter output,FileChannel channel,Path file,
+        void write(com.google.gson.stream.JsonWriter output,WritableByteChannel channel,Path file,
                    List<Blueprint.Cell> rows) throws IOException {
             output.beginArray();
             output.flush();
@@ -91,12 +92,15 @@ final class IrStages extends AbstractMap<String,JsonObject> {
                 }
             } else {
                 var adapter=Json.GSON.getAdapter(Blueprint.Cell.class);
-                offset=channel.position();
+                long start=channel instanceof FileChannel plain?plain.position():0;
                 for(var cell:rows)adapter.write(output,cell);
-                output.flush();
-                length=channel.position()-offset;
-                source=file;
-                prior=rows;
+                if(channel instanceof FileChannel plain) {
+                    output.flush();
+                    offset=start;
+                    length=plain.position()-offset;
+                    source=file;
+                    prior=rows;
+                }
             }
             output.endArray();
         }
@@ -104,8 +108,7 @@ final class IrStages extends AbstractMap<String,JsonObject> {
 
     private void write(Path file,JsonObject header,String name,WrittenCells written) throws IOException {
         var gson=Json.GSON;
-        try(var channel=FileChannel.open(file,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,
-                    StandardOpenOption.WRITE);
+        try(var channel=IrFiles.channel(file);
             var raw=new BufferedWriter(Channels.newWriter(channel,StandardCharsets.UTF_8),65536);
             var output=gson.newJsonWriter(raw)) {
             output.beginObject();

@@ -78,7 +78,7 @@ python -B -X utf8 examples/r16/native.py $kit $work sample --phase read
 
 ## 回读一次原版试次
 
-[observe.py](observe.py) 用 Python 标准库流式读取 `observations.json`。它只读已有档案，可用于 `sample`、`fib`、`handshake` 和盲例 `DoublePress`。在本目录运行下面的命令，传入该次的编译回执、逻辑预演响应和含 `observations.json` 的成员试次目录。
+[observe.py](observe.py) 使用随包的 [observations.py](../../scripts/observations.py) 流式读取新档 `history.rsev` 或旧档 `observations.json`（含 gzip 版本）。它只读已有档案，可用于 `sample`、`fib`、`handshake` 和盲例 `DoublePress`。在本目录运行下面的命令，传入该次的编译回执、逻辑预演响应和含原始观测的成员试次目录。
 
 ```powershell
 python -B -X utf8 observe.py COMPILE.json PREVIEW.json TRIAL_DIRECTORY --out readings.json

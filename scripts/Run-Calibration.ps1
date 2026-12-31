@@ -22,5 +22,5 @@ foreach ($pose in $poses) {
         & $engine @settings -Mode $mode -Id "$($pose.id)-$mode" -InputPath "$folder/profile/$($pose.id)"
     }
 }
-& python "$PSScriptRoot/verify_calibration.py" $folder --write
+& python -B "$PSScriptRoot/verify_calibration.py" $folder --write
 if ($LASTEXITCODE) { throw "校准比对未通过，请查阅 $folder/comparison.json 和各轮原始记录" }

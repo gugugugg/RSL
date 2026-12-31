@@ -4,6 +4,7 @@ import com.google.gson.*;
 import dev.rsl.bridge.Jobs;
 import dev.rsl.bridge.ReadTools;
 import dev.rsl.core.*;
+import dev.rsl.project.Library;
 import dev.rsl.project.Project;
 import dev.rsl.route.WorkBudget;
 import java.io.*;
@@ -215,8 +216,9 @@ final class Repair {
         if (!verdict.has("members") && dir.startsWith(root) && !Files.exists(dir.resolve("report.json"))
                 && Files.isRegularFile(dir.resolve("scenario.json")) && Json.read(dir.resolve("scenario.json")).get("specId").equals(verdict.get("specId"))) {
             var run=path(verdict,"report").getParent();
-            Files.copy(run.resolve("observations.json"),dir.resolve("observations.json"),StandardCopyOption.REPLACE_EXISTING);
-            Files.copy(run.resolve("report.json"),dir.resolve("report.json"));
+            var member=dir.resolve("runs").resolve(require(verdict,"runId"));
+            Library.copyRun(run,member);
+            Library.singleReport(dir,member);
         }
         return verdict;
     }

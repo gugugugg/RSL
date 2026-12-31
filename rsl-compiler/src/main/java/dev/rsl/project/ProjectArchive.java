@@ -3,6 +3,7 @@ package dev.rsl.project;
 import com.google.gson.*;
 import dev.rsl.core.BlueprintIO;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationArchive;
 import dev.rsl.core.Semantics;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -34,13 +35,18 @@ public final class ProjectArchive {
 
     public static JsonObject export(Project project, Path output, Path blueprint, Path spec, List<Path> extras,
                                     Map<String,String> revised) throws IOException {
+        return export(project,output,blueprint,spec,extras,revised,false);
+    }
+
+    public static JsonObject export(Project project, Path output, Path blueprint, Path spec, List<Path> extras,
+                                    Map<String,String> revised,boolean compact) throws IOException {
         try (var scope=Semantics.bind(project.semanticRevision())) {
-            return write(project,output,blueprint,spec,extras,revised);
+            return write(project,output,blueprint,spec,extras,revised,compact);
         }
     }
 
     private static JsonObject write(Project project, Path output, Path blueprint, Path spec, List<Path> extras,
-                                    Map<String,String> revised) throws IOException {
+                                    Map<String,String> revised,boolean compact) throws IOException {
         var bp = BlueprintIO.read(blueprint);
         JsonObject scenario = Json.read(spec);
         var plans=members(scenario);
@@ -70,7 +76,7 @@ public final class ProjectArchive {
         if (summary.has("lockConflict")) throw new IOException("所选产物与工程依赖锁不一致：" + summary.get("lockConflict"));
         var selected = new ArrayList<String>();
         var omitted = new ArrayList<String>();
-        var history=new PortableHistory(summary,selected,omitted);
+        var history=new PortableHistory(summary,selected,omitted,compact,bp,plans);
         if (bp.metadata().has("revision")) summary.add("revision",bp.metadata().get("revision"));
         summary.add("sourceFiles",Json.GSON.toJsonTree(sources.keySet()));
         summary.add("runs",new JsonArray());
@@ -97,6 +103,8 @@ public final class ProjectArchive {
                 add(zip, BLUEPRINT, blueprint);
                 add(zip,SPEC,Json.PRETTY.toJson(history.portableSpec(scenario,true)));
                 for (Path item:extras) history.add(zip,item);
+                if(compact && !summary.getAsJsonArray("runs").isEmpty())
+                    summary.add("requiredCapabilities",Json.GSON.toJsonTree(List.of(ObservationArchive.EMBEDDED)));
                 summary.add("included", Json.GSON.toJsonTree(selected));
                 summary.add("omitted", Json.GSON.toJsonTree(omitted));
                 add(zip,"bundle.json",Json.PRETTY.toJson(summary));
@@ -247,6 +255,9 @@ public final class ProjectArchive {
             var included=new HashSet<String>();
             try (var input=new java.io.InputStreamReader(zip.getInputStream(zip.getEntry("bundle.json")),StandardCharsets.UTF_8)) {
                 var bundle=JsonParser.parseReader(input).getAsJsonObject();
+                if(bundle.has("requiredCapabilities")) for(var capability:bundle.getAsJsonArray("requiredCapabilities"))
+                    if(!ObservationArchive.EMBEDDED.equals(capability.getAsString()))
+                        throw new IOException("UNSUPPORTED_BUNDLE_CAPABILITY "+capability);
                 if (bundle.has("included")) for (var item:bundle.getAsJsonArray("included")) included.add(item.getAsString());
             }
             Files.createDirectories(root);
@@ -270,6 +281,8 @@ public final class ProjectArchive {
             }
         }
         JsonObject report = Json.read(root.resolve("bundle.json"));
+        boolean compact=report.has("requiredCapabilities") &&
+                report.getAsJsonArray("requiredCapabilities").contains(new JsonPrimitive(ObservationArchive.EMBEDDED));
         var lock = Json.read(root.resolve("rsl.lock"));
         var declared=new Manifest(root).get("project.semanticRevision",null);
         String pinned=Semantics.revision(lock);
@@ -283,14 +296,28 @@ public final class ProjectArchive {
             var run=root.resolve("out/runs").resolve(id);
             for (String field:List.of("scenario.json","acceptance.json")) PortableHistory.bind(root,run.resolve(field));
             var file=run.resolve("report.json");
-            if (!Files.isRegularFile(file)) continue;
+            if (!Files.isRegularFile(file)) {
+                if(compact)throw new IOException("MISSING_REPORT "+id);
+                continue;
+            }
             var saved=Json.read(file);
             if (!id.equals(saved.get("runId").getAsString()) || !Objects.equals(saved.get("specId"),report.get("specId")))
                 throw new IOException("BUNDLE_RUN_MISMATCH "+id);
             checkRevision(saved,pinned,"report "+id);
             if (saved.has("members")) {
-                for (var item:saved.getAsJsonArray("members")) checkRevision(item.getAsJsonObject(),pinned,"member "+id);
+                for (var item:saved.getAsJsonArray("members")) {
+                    var member=item.getAsJsonObject();
+                    checkRevision(member,pinned,"member "+id);
+                    if(compact && !report.getAsJsonArray("runs").contains(member.get("runId")))
+                        throw new IOException("MISSING_GROUP_MEMBER "+id+" "+member.get("runId"));
+                }
                 continue;
+            }
+            if(compact!=ObservationArchive.declared(saved.getAsJsonObject("history")))
+                throw new IOException("BUNDLE_OBSERVATION_MISMATCH "+id);
+            if(compact) {
+                if(!ObservationArchive.embedded(run))throw new IOException("MISSING_EMBEDDED_HISTORY "+id);
+                if(Files.exists(run.resolve("observations.json")))throw new IOException("DUPLICATE_OBSERVATIONS "+id);
             }
             var candidate=saved.has("fixtureId")?saved.get("fixtureId"):saved.get("candidateId");
             if (!Objects.equals(candidate,report.get("candidateId")))

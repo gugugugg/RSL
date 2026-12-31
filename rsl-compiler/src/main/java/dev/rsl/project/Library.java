@@ -1,7 +1,9 @@
 package dev.rsl.project;
 
 import com.google.gson.*;
+import dev.rsl.core.BlueprintIO;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationArchive;
 import dev.rsl.lang.Parser;
 import dev.rsl.profile.TargetProfile;
 import java.io.IOException;
@@ -106,6 +108,7 @@ public final class Library {
         for (var item:card.getAsJsonArray("coverage")) {
             var row=item.getAsJsonObject();
             var gaps=new ArrayList<String>();
+            if(row.has("historicalOnly") && row.get("historicalOnly").getAsBoolean())gaps.add("HISTORICAL_ONLY");
             for (var request:requested.entrySet()) {
                 String key=request.getKey();
                 JsonElement actual=row.get(key);
@@ -246,8 +249,96 @@ public final class Library {
         return directory;
     }
 
-    /** Explicit user action. The original candidate and its evidence remain unchanged. */
+    /** Local copies keep the frozen inputs, receipts and named checkpoints, never the server directory. */
+    public static List<String> copyRun(Path source,Path destination) throws IOException {
+        var retained=stageRun(source,destination);
+        if(ObservationArchive.embedded(destination))ObservationArchive.readOriginal(destination);
+        return retained;
+    }
+
+    private static List<String> stageRun(Path source,Path destination) throws IOException {
+        source=ObservationArchive.resolveMember(source);
+        var retained=new ArrayList<String>();
+        var file=source.resolve("report.json");
+        var report=Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)?Json.read(file):new JsonObject();
+        boolean embedded=!report.has("members") && ObservationArchive.embedded(source);
+        if(embedded && Files.isRegularFile(source.resolve(ObservationArchive.PLAIN)))
+            ObservationArchive.readOriginal(source); // Compare both carriers before omitting the duplicate.
+        var selected=new TreeSet<>(PortableHistory.RUN_FILES);
+        selected.addAll(List.of("candidate.rsbp","snapshot-attempt.json","history-request.json"));
+        if(embedded)selected.remove(ObservationArchive.PLAIN);
+        var history=report.getAsJsonObject("history");
+        if(history!=null && history.has("trials"))for(var item:history.getAsJsonArray("trials")) {
+            var trial=item.getAsJsonObject();
+            if(!trial.has("snapshots"))continue;
+            for(var cut:trial.getAsJsonArray("snapshots")) {
+                var row=cut.getAsJsonObject();
+                if(!row.has("path") || !row.has("saved") || !row.get("saved").getAsBoolean())continue;
+                String name=row.get("path").getAsString();
+                if(!name.matches("history/[0-9]+/pre--?[0-9]+[.]rssp"))throw new IOException("INVALID_SNAPSHOT "+name);
+                selected.add(name);
+            }
+        }
+        Files.createDirectories(destination);
+        for(String name:selected) {
+            Path from=name.equals("candidate.rsbp")?BlueprintIO.forEvidence(source):source.resolve(name);
+            if(!Files.isRegularFile(from,LinkOption.NOFOLLOW_LINKS))continue;
+            if(name.startsWith("history/") && !from.toRealPath().startsWith(source.toRealPath()))
+                throw new IOException("SNAPSHOT_OUTSIDE_RUN "+name);
+            var to=destination.resolve(name);
+            Files.createDirectories(to.getParent());
+            Files.copy(from,to);
+            retained.add(name);
+        }
+        if(embedded && (!retained.contains(ObservationArchive.HISTORY) || !retained.contains("report.json")))
+            throw new IOException("MISSING_EMBEDDED_HISTORY "+source);
+        return retained;
+    }
+
+    /** Convenience access to the single run, without copying the compressed evidence twice. */
+    public static void singleReport(Path directory,Path member) throws IOException {
+        if(ObservationArchive.embedded(member)) {
+            var report=Json.read(member.resolve("report.json"));
+            report.addProperty("trace","runs/"+member.getFileName()+"/"+ObservationArchive.HISTORY);
+            Json.write(directory.resolve("report.json"),report);
+        } else {
+            Files.copy(member.resolve(ObservationArchive.PLAIN),directory.resolve(ObservationArchive.PLAIN));
+            Files.copy(member.resolve("report.json"),directory.resolve("report.json"));
+        }
+    }
+
+    private static void missingRunFiles(Path runs,String id,JsonArray missing,boolean group) throws IOException {
+        var run=runs.resolve(id);
+        var file=run.resolve("report.json");
+        if(!Files.isRegularFile(file)) {
+            missing.add(id+"/report.json");
+            return;
+        }
+        var report=Json.read(file);
+        if(group && report.has("members")) {
+            if(!Files.isRegularFile(run.resolve("acceptance.json")))missing.add(id+"/acceptance.json");
+            for(var item:report.getAsJsonArray("members")) {
+                String child=item.getAsJsonObject().get("runId").getAsString();
+                if(!child.matches("[a-zA-Z0-9_-]+"))throw new IOException("INVALID_RUN_ID "+child);
+                missingRunFiles(runs,child,missing,false);
+            }
+            return;
+        }
+        for(var name:List.of("candidate.rsbp","scenario.json"))if(!Files.isRegularFile(run.resolve(name)))missing.add(id+"/"+name);
+        if(!ObservationArchive.hasOriginal(run))missing.add(id+"/"+ObservationArchive.PLAIN);
+    }
+
+    /** The tools module supplies the same offline verifier used by sim_run(report). */
+    @FunctionalInterface public interface EvidenceVerifier {
+        JsonObject verify(Path run) throws IOException;
+    }
+
     public Path promote(String id, String version) throws IOException {
+        return promote(id,version,null);
+    }
+
+    /** Explicit user action. The original candidate and its evidence remain unchanged. */
+    public Path promote(String id,String version,EvidenceVerifier verifier) throws IOException {
         Manifest.checkId(id, version);
         Path candidate = root.resolve("candidates").resolve(id).resolve(version);
         Path destination = root.resolve("personal").resolve(id).resolve(version);
@@ -308,7 +399,6 @@ public final class Library {
             Files.writeString(path,s.getValue());
         }
         Files.writeString(personal.resolve("rsl.toml"), manifest.text);
-        Json.write(personal.resolve("cards.json"), cards);
         var retained = new ArrayList<String>();
         for (String name : List.of("candidate.rsbp","profile.json","scenario.json","acceptance.json","patch.json",
                 "repair.json","report.json","observations.json")) {
@@ -319,19 +409,54 @@ public final class Library {
             }
         }
         var runs=candidate.resolve("runs");
+        var pending=new LinkedHashSet<Path>();
         if (Files.isDirectory(runs, LinkOption.NOFOLLOW_LINKS)) try (var history=Files.list(runs)) {
             for (var run:history.filter(p->Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS)).sorted().toList()) {
-                for (var name:List.of("candidate.rsbp","profile.json","scenario.json","acceptance.json","report.json","observations.json")) {
-                    var file=run.resolve(name);
-                    if (!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)) continue;
-                    var relative=candidate.relativize(file);
-                    var dst=personal.resolve(relative);
-                    Files.createDirectories(dst.getParent());
-                    Files.copy(file,dst);
-                    retained.add(relative.toString().replace('\\','/'));
+                var relative=candidate.relativize(run);
+                var staged=personal.resolve(relative);
+                for(var name:stageRun(run,staged))
+                    retained.add(relative.resolve(name).toString().replace('\\','/'));
+                if(ObservationArchive.embedded(staged))pending.add(staged);
+            }
+        }
+        ObservationArchive.resolveMember(personal);
+        for(var item:cards) {
+            var card=item.getAsJsonObject();
+            if(!card.has("coverage"))continue;
+            for(var entry:card.getAsJsonArray("coverage")) {
+                var row=entry.getAsJsonObject();
+                if(!row.has("runId") && !row.has("report"))continue;
+                if(!row.has("runId") || !row.get("runId").getAsString().matches("[a-zA-Z0-9_-]+"))
+                    throw new IOException("INVALID_RUN_ID "+row.get("runId"));
+                String runId=row.get("runId").getAsString();
+                var staged=personal.resolve("runs").resolve(runId);
+                var missing=new JsonArray();
+                missingRunFiles(staged.getParent(),runId,missing,true);
+                if(missing.isEmpty()) {
+                    if(verifier==null)missing.add("offline verification");
+                    else {
+                        var checked=verifier.verify(staged);
+                        if(checked.has("historicalOnly") && checked.get("historicalOnly").getAsBoolean())
+                            missing.add("HISTORICAL_ONLY");
+                        else {
+                            verifyCoverage(card,row,checked);
+                            pending.remove(staged);
+                            if(checked.has("members"))for(var member:checked.getAsJsonArray("members"))
+                                pending.remove(staged.resolveSibling(member.getAsJsonObject().get("runId").getAsString()));
+                        }
+                    }
+                }
+                if(!missing.isEmpty()) {
+                    row.addProperty("historicalOnly",true);
+                    row.add("missing",missing);
                 }
             }
         }
+        for(var staged:pending) {
+            if(verifier!=null)verifier.verify(staged);
+            else ObservationArchive.readOriginal(staged);
+        }
+        Json.write(personal.resolve("cards.json"), cards);
         Json.write(personal.resolve("promotion.json"),Json.obj("from","candidates","to","personal","id",id,
                 "version",version,"project",project.name(),"time",java.time.Instant.now().toString(),
                 "exportedEntries",exported,"evidence",retained,"dependencies",dependencies,
@@ -339,5 +464,19 @@ public final class Library {
                 "candidateId",cards.get(0).getAsJsonObject().get("candidateId")));
         Files.createDirectories(destination.getParent());
         return Files.move(personal,destination);
+    }
+
+    private static void verifyCoverage(JsonObject card,JsonObject row,JsonObject checked) throws IOException {
+        String id=row.get("runId").getAsString();
+        for(String key:List.of("runId","specId"))
+            if(!Objects.equals(row.get(key),checked.get(key)))throw new IOException("COVERAGE_MISMATCH "+id+" "+key);
+        var candidate=card.get("candidateId");
+        boolean matches=checked.has("bindings")
+                ?checked.getAsJsonObject("bindings").asMap().values().stream().allMatch(candidate::equals)
+                :candidate.equals(checked.get(checked.has("fixtureId")?"fixtureId":"candidateId"));
+        if(!matches || !candidate.equals(row.get("candidateId")))
+            throw new IOException("COVERAGE_MISMATCH "+id+" candidateId");
+        var status=checked.has("status")?checked.get("status"):new JsonPrimitive("MEASURE");
+        if(!status.equals(row.get("status")))throw new IOException("COVERAGE_MISMATCH "+id+" status");
     }
 }

@@ -8,6 +8,7 @@ import zipfile
 from collections import Counter
 from itertools import zip_longest
 from pathlib import Path
+from observations import read_original
 
 
 MODES = ("reference-on", "runner-on", "reference-off", "runner-off")
@@ -103,7 +104,7 @@ def reference(folder, points, chunks):
 
 
 def runner(folder, points, chunks, manifest, plan):
-    info = read(folder / "observations.json")
+    info = read_original(folder)
     trial, = info["trials"]
     require(info["specId"] == plan["specId"] and info["mounts"] == plan["mounts"] and
             all(info[k] == manifest[k] for k in ("candidateId", "designId", "profileId")), "运行器候选或规格不一致")

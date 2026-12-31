@@ -5,6 +5,7 @@ import dev.rsl.core.Blueprint;
 import dev.rsl.core.Blueprint.Cell;
 import dev.rsl.core.Json;
 import dev.rsl.core.Pos;
+import dev.rsl.core.TrialArchive;
 import java.util.*;
 import static dev.rsl.core.Json.obj;
 
@@ -42,10 +43,13 @@ public final class PowerTrace {
     public PowerTrace(SourceIndex index,JsonObject raw,JsonObject trial) {
         this.index=index;
         observed=true;
+        boolean checked=raw.has("profileCheck");
+        if(trial!=null)raw=TrialArchive.observationsFor(raw,text(trial,"id"));
         var mounts=raw.getAsJsonObject("mounts");
         var actual=raw.getAsJsonObject("dimensions");
         for(var part:index.blueprint().parts())dimensions.put(part.id(),
                 actual!=null && actual.has(part.id())?text(actual,part.id()):part.dimension());
+        if((checked || raw.has("profileCheck")) && !InstallationEvidence.compatible(raw,index.blueprint()))return;
         var conflicts=new HashSet<World>();
         if (raw.has("cells")) for (var e:raw.getAsJsonArray("cells")) {
             var row=e.getAsJsonObject();
@@ -53,6 +57,8 @@ public final class PowerTrace {
             var cell=index.cell(part,pos(row.get("local")));
             if (cell==null || !cell.block().equals(text(row,"block"))) continue;
             if (row.has("owner") && !Objects.equals(cell.owner(),text(row,"owner"))) continue;
+            if(row.has("actualState") && !text(row,"actualState").startsWith("Block{"+cell.block()+"}"))continue;
+            if(row.has("canSurvive") && !new JsonPrimitive(true).equals(row.get("canSurvive")))continue;
             if (cell.block().equals(REPEATER) && row.has("actualState")) {
                 var installedState=text(row,"actualState");
                 if (!installedState.contains("delay="+cell.state().get("delay")) ||

@@ -1,6 +1,6 @@
 # 从外部 MCP 客户端检查并修复 RSL 工程
 
-在 v1.4 中，可先调用 `logic_preview`，传入 `project` 和 `test`。把返回的 `rootJobId`、`revision` 与 `profileId` 交给 `design_compile`，沿用同一修订和预算。预演页、实测比较和来源查询见[逐拍示例](v14.md)。
+需要[逐拍预演](v14.md)时，可在编译前调用 `logic_preview`，传入 `project` 和 `test`。把返回的 `rootJobId`、`revision` 与 `profileId` 交给 `design_compile`，沿用同一修订和预算。想检查实际接线时，可从编译开始。
 
 用随包的 [双路延时线](../examples/twin/src/twin.rsl) 跑一遍完整流程。两路都应在第 8 游戏刻上升。初始 B 路晚了 2 刻。最终要看到原机故障复现、新候选按同一规格通过，以及 B 路上游中继器的实际改动。
 
@@ -66,6 +66,12 @@ with Client(mcp=True) as c:
 ```
 
 `library_search` 先按接口、版本和尺寸等硬条件过滤。可加 `interfaces`、`maxVolume` 或 `maxDelayGt`。按名称比较用 `library_compare`。选定元件后在源码中导入，依赖与锁文件见[元件和交换](packages.md)。`design_check` 静态检查工程，`design_compile` 写出候选蓝图，并按 `Timing` 冻结验收。保存这次返回的 `revision`、`candidateId`、`specId` 和 `blueprint`。工程在检查后变更时，重新读取修订并决定是否重新编译。
+
+## 可选的电路预检
+
+将上一步的 `project`、`candidateId`、`specId` 传给 `circuit_preview`。沿用同一项工作的额度时，带上 `rootJobId`。预检只使用指定的候选和冻结规格，无需再传测试名。可选组件的安装位置由启动 MCP 的进程配置。
+
+等 `job_status` 返回 `done=true`，向 `job_result` 传 `project`、`jobId`、`attempt` 和 `view="circuit"`。先看 `complete`、`firstUncovered` 和 `firstMismatch`，再翻阅 `checks`。预检的 `verdict` 为空，正式测试仍需单独请求 `sim_run`。参见[安装、示例代码和分页](circuit-preview.md)。
 
 ## 读取报告与实际信号
 

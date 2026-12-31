@@ -275,7 +275,7 @@ final class CompatibilityTools {
                                  Set<String> samples,Set<String> runs) throws IOException {
         var plan=prior.plans.get(index);
         var original=Json.read(dir.resolve("scenario.json"),Scenario.class);
-        var raw=ObservationJson.read(dir.resolve("observations.json"));
+        var raw=ObservationArchive.readOriginal(dir);
         var report=Json.read(dir.resolve("report.json"));
         String run=require(raw,"runId");
         requireEvidence(run.equals(require(report,"runId")) && runs.add(run),"DUPLICATE_OR_MISMATCHED_MEMBER "+run);
@@ -328,6 +328,17 @@ final class CompatibilityTools {
         for (int i=0;i<trials.size();i++) {
             var expected=plan.trials().get(i);
             var observed=trials.get(i).getAsJsonObject();
+            var source=dev.rsl.core.TrialArchive.view(raw,i).data();
+            var actual=source.getAsJsonObject("profileCheck");
+            if(!Objects.equals(profile,actual)) {
+                requireEvidence(actual!=null && "COMPATIBLE".equals(str(actual,"status",""))
+                        && prior.bp.profileId().equals(str(actual,"compiled","")) && !str(actual,"running","").isBlank()
+                        && actual.has("conflicts") && actual.getAsJsonArray("conflicts").isEmpty(),
+                        "MISSING_PROFILE_CHECK "+run+"/"+expected.id());
+                requireEvidence(ProfileComparison.runtimeCompatible(prior.compiled,prior.bp,plan,actual),
+                        "RUNTIME_RULES_CHANGED "+run+"/"+expected.id());
+            }
+            requireEvidence(!source.has("fixtureSwap"),"DIAGNOSTIC_ONLY "+run+"/"+expected.id());
             // verify() has replayed waits from post samples. Only those waits can shorten the frozen window.
             int duration=observed.has("duration")?observed.get("duration").getAsInt():-1;
             boolean resolved=duration==expected.duration() || (duration>=0 && duration<expected.duration()
@@ -346,7 +357,10 @@ final class CompatibilityTools {
         var query=obj("report",ref,"project",Acceptance.root(args,prior.file).toString());
         Path dir=runDir(query);
         Path file=dir.resolve("report.json");
-        if (Files.isRegularFile(Path.of(ref))) requireEvidence(Files.isSameFile(Path.of(ref),file),"EXPECTED_RUN_REPORT "+ref);
+        Path requested=Path.of(ref);
+        if (Files.isRegularFile(requested))
+            requireEvidence(requested.endsWith("report.json") || requested.endsWith(ObservationArchive.HISTORY)
+                    || Files.isSameFile(requested,file),"EXPECTED_RUN_REPORT "+ref);
         var report=Json.read(file);
         String id=require(report,"runId");
         if (ref.matches("[a-zA-Z0-9_-]+") && !Files.exists(Path.of(ref))) requireEvidence(ref.equals(id),"RUN_ID_MISMATCH "+ref);

@@ -2,6 +2,14 @@
 
 [文档首页](../README.md) · [源码构建](../../CONTRIBUTING.md) · [所有发行版](https://github.com/gugugugg/RSL/releases)
 
+## v1.5 预览版
+
+- [发行说明与下载](https://github.com/gugugugg/RSL/releases/tag/v1.5-preview.1)提供含 19 个示例的工具包，电路预检组件可按需安装。
+- [实现与验收记录](v1.5-implementation.md)逐项对照设计目标，列出复判、空间、性能和未覆盖范围。实际用法见[电路预检](../circuit-preview.md)。
+- [总体方案](v1.5.md)说明从物理蓝图快速预检电路、压缩档案与保留原版复判的做法。
+- [接口、验收与复核](v1.5-review.md)列出原型要验证的风险、兼容要求和交付判据。
+- [三个技术原型的实测](v1.5-prototype.md)记录独立预检、压缩复判和大电路规模边界。
+
 ## v1.4 预览版
 
 - [语言设计](v1.4.md)和[接口与验收条件](acceptance.md)描述逻辑预演、字阵列、时钟和增量编译。

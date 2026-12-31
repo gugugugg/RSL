@@ -119,6 +119,12 @@ public final class InputAudit {
             var script=new TrialScript(bp,spec,plan,values);
             var events=array(actual,"events");
             var coverage=raw.getAsJsonObject("eventCounts");
+            // A missing request shifts every subsequent action in the replay queue.
+            // Detect a declared gap before comparing the remaining actions' timestamps.
+            if (coverage!=null && coverage.has(plan.id()) && !matches(coverage,plan.id(),events.size())) {
+                findings.record(Status.INCONCLUSIVE,"MISSING_DATA","事件数量与记录不一致 "+plan.id());
+                return null;
+            }
             script.eventsComplete(coverage!=null && matches(coverage,plan.id(),events.size()));
             var evals=array(actual,"evaluations");
             var applied=new ArrayDeque<JsonObject>();

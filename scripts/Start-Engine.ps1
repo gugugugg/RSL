@@ -46,7 +46,8 @@ elseif ($Mode -in 'execute','batch') {
     $origin=$TrialPlan.conditions.world
     if ($origin.kind -in 'copy','backup','seed' -or $origin.overlays) { $World=Join-Path $inputRef 'scenario.json' }
 }
-$dir=Join-Path $dest ".engine/$([guid]::NewGuid().ToString('N'))"
+$batch=if ($env:RSL_EXECUTION_BATCH -cmatch '^[a-f0-9]{32}$') { $env:RSL_EXECUTION_BATCH } else { [guid]::NewGuid().ToString('N') }
+$dir=(New-Item -ItemType Directory -Path (Join-Path $dest ".engine/$batch")).FullName
 $tmp=[IO.Directory]::CreateDirectory("$dir/tmp").FullName
 Set-Content -LiteralPath "$dir/server.properties" -Encoding ascii -Value @(
     'server-ip=127.0.0.1', 'server-port=0', 'level-name=world')

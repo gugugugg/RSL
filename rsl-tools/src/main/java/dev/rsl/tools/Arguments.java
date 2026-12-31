@@ -44,7 +44,10 @@ final class Arguments {
             actual=saved!=null && Files.isDirectory(saved)?saved:root.resolve("out/runs").resolve(ref);
         }
         if (!Files.exists(actual)) throw new IOException("MISSING_RUN "+ref+" "+actual);
-        return Files.isDirectory(actual)?actual:actual.getParent();
+        if (Files.isRegularFile(actual) && actual.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".rsev")
+                && !actual.getFileName().toString().equals(ObservationArchive.HISTORY))
+            throw new IOException("DETACHED_HISTORY 独立历史仅供 history_show 回看，请指定运行目录或对应的 report.json");
+        return ObservationArchive.resolveMember(Files.isDirectory(actual)?actual:actual.getParent());
     }
     static Pos pos(JsonElement v) {
         if(v.isJsonObject())return Json.GSON.fromJson(v,Pos.class);

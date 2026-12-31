@@ -175,7 +175,7 @@ final class RunIndex {
             if(!previous.matches("run-[a-zA-Z0-9_-]+"))throw new IOException("RESTORE_ATTEMPT_MISMATCH 关联运行号无效");
             Path failed=dir.resolveSibling(previous);
             if(Files.isSymbolicLink(failed))throw new IOException("RESTORE_ATTEMPT_MISMATCH 关联目录已改变");
-            for(String name:List.of("report.json","branch.json","observations.json","reservation.json"))
+            for(String name:List.of("report.json","branch.json","observations.json","history.rsev","reservation.json"))
                 files.add(failed.resolve(name));
         }
         Path bp=BlueprintIO.forEvidence(dir);
@@ -184,8 +184,16 @@ final class RunIndex {
     }
 
     static String inputStamp(Path dir,JsonObject report)throws IOException {
+        return inputStamp(dir,report,false);
+    }
+
+    private static String inputStamp(Path dir,JsonObject report,boolean publishing)throws IOException {
         var s=new StringBuilder(dir.toRealPath().toString()).append('\n');
-        for(Path file:inputs(dir,report))s.append(file).append('=').append(stamp(file)).append('\n');
+        // The staging copy still exists while the index is built. Once published, any
+        // surviving or reintroduced plain copy must trigger a fresh check of both originals.
+        Path temporary=publishing && ObservationArchive.HISTORY.equals(str(report,"trace",""))
+                ? dir.resolve(ObservationArchive.PLAIN):null;
+        for(Path file:inputs(dir,report))s.append(file).append('=').append(file.equals(temporary)?"-":stamp(file)).append('\n');
         return s.toString();
     }
 
@@ -201,7 +209,7 @@ final class RunIndex {
         dir=dir.toRealPath();
         var derived=EvidenceData.build(bp,spec,observed,report,facts);
         derived.requirements=RequirementReview.freeze(bp,spec,report);
-        var snapshot=derived.finish(dir,binding(dir,report),true);
+        var snapshot=derived.finish(dir,binding(inputStamp(dir,report,true),report),true);
         CACHE.put(dir,new SoftReference<>(snapshot));
     }
 
@@ -231,7 +239,7 @@ final class RunIndex {
         if(!binding.equals(binding(dir,Json.read(dir.resolve("report.json")))))
             throw new IOException("STALE_REFERENCE 复核期间归档发生变化");
         CACHE.put(dir,new SoftReference<>(verified[0]));
-        return new Open(verified[0],false,Files.size(dir.resolve("observations.json")),inspected[0]);
+        return new Open(verified[0],false,Files.size(ObservationArchive.originalFile(dir)),inspected[0]);
     }
 
     /** Every evidence view compares the same sealed representation, including portable source redactions. */

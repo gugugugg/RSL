@@ -21,7 +21,7 @@ public final class RslApi implements AutoCloseable {
 
     private static boolean metered(String op,JsonObject args) {
         return switch (op) {
-            case "logic_preview","design_ir","design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview",
+            case "circuit_preview","logic_preview","design_ir","design_check","design_compile","design_optimize","design_patch","design_patch_preview","design_repair_preview",
                     "design_repair","design_route_repair","design_impl_repair",
                     "sim_batch","sim_branch","history_restore","spec_freeze" -> true;
             case "sim_run" -> !args.has("report");
@@ -30,7 +30,7 @@ public final class RslApi implements AutoCloseable {
     }
     public JsonObject call(String operation,JsonObject args) throws Exception {
         boolean async=yes(args,"background",false) && metered(operation,args)
-                || Set.of("logic_preview","sim_batch","sim_branch","history_restore","design_optimize","design_repair","design_route_repair","design_impl_repair").contains(operation)
+                || Set.of("circuit_preview","logic_preview","sim_batch","sim_branch","history_restore","design_optimize","design_repair","design_route_repair","design_impl_repair").contains(operation)
                 || operation.equals("sim_run") && !args.has("report");
         return dispatch(operation,args,async);
     }
@@ -40,6 +40,10 @@ public final class RslApi implements AutoCloseable {
     }
     private JsonObject dispatch(String operation,JsonObject args,boolean async) throws Exception {
         try {
+            if (operation.equals("circuit_preview")) CircuitTool.validate(args);
+            if (operation.equals("project_export") && args.has("compact") &&
+                    (!args.get("compact").isJsonPrimitive() || !args.getAsJsonPrimitive("compact").isBoolean()))
+                throw new IllegalArgumentException("INVALID_SELECTOR compact 需要布尔值");
             if (operation.startsWith("job_")) return jobs.dispatch(operation,args);
             if (async) {
                 var request=args.deepCopy();
@@ -55,7 +59,7 @@ public final class RslApi implements AutoCloseable {
     /** Enter on the worker thread. Pure historical operations select their own frozen revision. */
     private static Semantics.Scope requestScope(String operation,JsonObject a) throws IOException {
         boolean source=switch(operation) {
-            case "project_inspect","logic_preview","design_check","design_compile","design_optimize","design_patch",
+            case "project_inspect","circuit_preview","logic_preview","design_check","design_compile","design_optimize","design_patch",
                  "design_patch_preview","design_repair_preview","design_repair","design_route_repair",
                  "design_impl_repair","spec_freeze","library_promote","library_compare","library_search",
                  "structure_import","sim_batch","project_export","candidate_save" -> true;
@@ -80,6 +84,7 @@ public final class RslApi implements AutoCloseable {
 
     private JsonObject invoke(String operation,JsonObject a,Jobs.Context job) throws Exception {
         try (var scope=requestScope(operation,a)) {
+            if (operation.equals("circuit_preview")) return CircuitTool.run(a,job);
             if (operation.equals("logic_preview")) return Design.preview(a,Design.budget(a,job));
             if (operation.equals("design_diagnose")) {
                 if ("explain".equals(str(a,"view",""))) return EvidenceView.explain(a);

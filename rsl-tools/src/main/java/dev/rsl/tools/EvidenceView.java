@@ -111,7 +111,7 @@ public final class EvidenceView {
         dir=dir.toRealPath();
         String binding=binding(dir,report);
         String version=RunIndex.id("member",root.toRealPath()+"\n"+dir+"\n"+str(report,"runId",""))+"~"+
-                RunIndex.id("v","evidence/1.3.4\n"+binding+"\n"+RunIndex.stamp(dir.resolve("report.json")));
+                RunIndex.id("v","evidence/1.5\n"+binding+"\n"+RunIndex.stamp(dir.resolve("report.json")));
         return new Selection(root,dir,report,version,binding);
     }
 
@@ -398,8 +398,8 @@ public final class EvidenceView {
         result.addProperty("section",section);
         int selected=args.has("problemRef")?s.parse(require(args,"problemRef"),"p"):-1;
         var missing=new JsonArray();
-        for(String file:List.of("scenario.json","observations.json"))
-            if(!Files.isRegularFile(s.dir.resolve(file)))missing.add(file);
+        if(!Files.isRegularFile(s.dir.resolve("scenario.json")))missing.add("scenario.json");
+        if(!ObservationArchive.hasOriginal(s.dir))missing.add("observations.json");
         if(!Files.isRegularFile(BlueprintIO.forEvidence(s.dir)))missing.add("candidate.rsbp");
         if(!Semantics.supported(str(s.report,"semanticRevision",null)))missing.add("semanticRevision");
         if("comparison".equals(section)||"flow".equals(section))return referencePage(args,s,result,section,missing);
@@ -543,7 +543,7 @@ public final class EvidenceView {
         if(require(args,"evidenceRef").startsWith("c."))return factPage(args,s,"c");
         if(require(args,"evidenceRef").startsWith("f."))return factPage(args,s,"f");
         int selected=s.parse(require(args,"evidenceRef"),"e");
-        if(!Files.isRegularFile(s.dir.resolve("observations.json")))throw new IOException("STALE_REFERENCE 原始观测不可用");
+        if(!ObservationArchive.hasOriginal(s.dir))throw new IOException("STALE_REFERENCE 原始观测不可用");
         int from=integer(args,"from",Integer.MIN_VALUE),to=integer(args,"to",Integer.MAX_VALUE);
         if(from>to)throw new IllegalArgumentException("INVALID_WINDOW 起点晚于终点");
         var opened=RunIndex.open(s.root,s.dir,s.report,s.binding);

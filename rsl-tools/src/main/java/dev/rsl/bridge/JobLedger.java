@@ -118,8 +118,8 @@ final class JobLedger {
     private void write(String name,JsonObject data) throws IOException {
         Path target=dir.resolve(name);
         Path tmp=dir.resolve(name+".pending");
-        // Logic observations distinguish an unknown value (explicit null) from an absent field.
-        boolean preview=name.startsWith("result-") && "logic_preview".equals(value(data,"operation"));
+        // Previews distinguish an explicit null from an absent field.
+        boolean preview=name.startsWith("result-") && Set.of("logic_preview","circuit_preview").contains(value(data,"operation"));
         Files.writeString(tmp,preview?data.toString():Json.GSON.toJson(data));
         for (int retry=0;;retry++) {
             try {

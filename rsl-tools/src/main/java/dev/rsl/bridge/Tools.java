@@ -67,7 +67,7 @@ final class Tools {
             properties.add("candidateId",text("candidateId","Expected server candidate ID. With no local blueprint, supply the server name when planning.").schema);
         }
         if (name.equals("job_result") || name.equals("design_diagnose"))
-            properties.getAsJsonObject("view").add("enum",obj("v",name.equals("job_result")?List.of("summary","logic"):List.of("explain")).get("v"));
+            properties.getAsJsonObject("view").add("enum",obj("v",name.equals("job_result")?List.of("summary","logic","circuit"):List.of("explain")).get("v"));
         if(name.equals("design_diff"))properties.getAsJsonObject("view").add("enum",obj("v",List.of("impact")).get("v"));
         if(name.equals("source_locate"))properties.getAsJsonObject("view").add("enum",obj("v",List.of("logic")).get("v"));
         if(name.equals("trace_read"))properties.getAsJsonObject("view").add("enum",
@@ -122,6 +122,7 @@ final class Tools {
                 "properties",obj("x",obj("type","integer"),"y",obj("type","integer"),"z",obj("type","integer")),
                 "additionalProperties",false))));
         tool("project_export","Export the selected candidate with its frozen acceptance and chosen history files.",false,
+                new Field("compact","boolean","Require sealed embedded observations for every selected run. Defaults to compatible export."),
                 project,blueprint,spec,revision,items("runs","string","Selected archived run IDs or directories"),text("out*","Destination .rsproj file"),items("extras","string","Local selected history files or run directories"));
         tool("project_import","Import an RSL project and register the selected artifacts and history.",false,
                 text("archive*","Local .rsproj file"),text("out*","New project directory"));
@@ -153,6 +154,10 @@ final class Tools {
                 items("names*","string","Component names to compare"));
         tool("profile_compare","Compare two target catalogs against the supplied physical candidate and scenario.",true,
                 blueprint,spec,project,text("profile*","Target catalog path"),text("compiledProfile","Catalog used to compile this candidate"));
+        tool("circuit_preview","Preview the published physical candidate against one frozen spec. Returns a job. Only sim_run issues a native verdict.",false,
+                text("project*","Local RSL project directory"),text("candidateId*","Published candidate ID"),
+                text("specId*","Frozen specification ID"),text("rootJobId","Continue with this task's remaining budget"),
+                data("budget","Initial shared limits, immutable on continuation"));
         tool("logic_preview","Evaluate deterministic testbench values on the logical model before layout. Returns a job, never a native verdict.",false,
                 text("project*","Local RSL project directory"),text("test*","Qualified testbench name"),testParameters);
         tool("design_check","Check RSL source and return diagnostics with source locations.",false,
@@ -316,9 +321,9 @@ final class Tools {
         tool("job_pause","Request a cooperative pause at the next safe search boundary.",false,job);
         tool("job_resume","Continue a paused job with its existing budget.",false,job);
         tool("job_cancel","Request cancellation while preserving completed results.",false,job);
-        tool("job_result","Read the full job result, one native summary or logical checkpoints.",true,job,
+        tool("job_result","Read the full result, a native summary, logical checkpoints or circuit checks.",true,job,
                 new Field("includeRequirements","boolean","Include pending requirements for view=summary"),
-                text("view","summary or logic"),number("attempt","One-based submission. Required with pageRef for summary and logic. Omit on the first page to select the latest."),pageRef,pageStart,pageSize);
+                text("view","summary, logic or circuit"),number("attempt","One-based submission. Required with pageRef. Omit on the first page to select the latest."),pageRef,pageStart,pageSize);
     }
 
     static boolean known(String name) { return TOOLS.containsKey(name); }

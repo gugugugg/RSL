@@ -94,6 +94,28 @@ machine Example {
 
 运行号列表 `runs` 选择原始运行。未改输入的恢复记录会连同父运行一起导出，保留恢复方式和对照结果。恢复记录不会增加原验收的独立样本数。改过输入的探索分支须按自己的诊断规格留存。
 
+### 为接收方选择观测格式
+
+默认的兼容导出可供旧版工具使用。对于[已封存的新运行](history.md#保留哪些文件)，导出器在包中写出旧版所需的 `observations.json` 和历史记录，源目录保持原样。旧版缺失的观测不会因此补齐。
+
+接收方支持 `observations.embedded/1` 时，可以紧凑导出。每次运行的完整观测只存一份，随 `history.rsev` 一起保留。导入后可直接读取，不必保留一份解压后的明文。两种格式选取的范围相同，均不转移本机授权或可用预算。
+
+以下命令沿用[工具教程](tools.md)里的输出目录 `$dir`、工程 `$project`、编译结果 `$c` 和对应的原版运行 `$run`。用 `--extras` 指定报告，`--compact` 选择紧凑格式。省略 `--compact` 则按兼容格式导出。
+
+```powershell
+$files = Join-Path $dir 'runs.json'
+ConvertTo-Json -InputObject @($run.report) | Set-Content $files -Encoding utf8NoBOM
+.\rsl.bat pack "$dir/twin-compact.rsproj" --project $project --blueprint $c.blueprint `
+    --spec $c.spec --extras "@$files" --compact
+.\rsl.bat unpack "$dir/twin-compact.rsproj" --out "$dir/twin-compact"
+```
+
+通过 MCP 或 Java 调用 `project_export` 时传 `compact=true`。Python SDK 可用 `client.project_export(blueprint, out, project=project, spec=spec, extras=[report], compact=True)`。这里的 `report` 是原版报告路径。电路预检没有原版报告。
+
+紧凑导出需要所选运行和关联成员都具备完整、可复判的内嵌观测。只带旧明文或只能回看的记录会令导出停止。根据提示的运行号改选记录，或使用兼容格式导出。
+
+### 快照和导入检查
+
 要让另一台电脑从相同边界续跑，先检查 `history_show` 的 `snapshots`，把实际需要的 `history/0/pre-8.rssp` 等文件的完整路径逐个填入 `extras`。单选运行目录会携带报告和事件，快照需要单选。导出器核对快照对应的运行、候选、规格、试验、时刻和脚本游标。`snapshots` 清单记录随包携带的文件。导入后，`saved` 表示采集时曾写入文件，`available` 表示当前位置仍能读取。查看 `missingAttachments` 可知清单里哪些运行附件缺失。
 
 `ProjectArchive.extract(archive, destination)` 解到新目录。导入摘要中的 `missingDependencies` 列出缺失或不完整的锁项，`missingDependencySources` 列出找不到的依赖源码，`missingFiles` 列出缺失的蓝图、规格或档案。新锁保存依赖源码路径清单，旧锁只能检查整个包是否缺少源码。

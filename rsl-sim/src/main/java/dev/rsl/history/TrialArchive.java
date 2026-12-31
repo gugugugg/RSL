@@ -13,13 +13,17 @@ import static dev.rsl.core.Json.obj;
 public final class TrialArchive {
     private static final String FORMAT="rsl.events/2";
     private static final String OPERATIONS="rsl.events/3";
-    private static final List<String> CAPABILITIES=List.of("inventory.operations/1","inventory.flows/1");
-    private static final String FILE="history.rsev";
+    public static final String EMBEDDED=ObservationArchive.EMBEDDED;
+    private static final String FILE=ObservationArchive.HISTORY;
     private static final List<String> TOP=List.of("injections","spatialSamples","players","chunkCommands","transfers");
     private static final List<String> PERIODS=List.of("playerParticipation","chunkActivity");
     private static final List<String> TRIAL=List.of("samples","events","driveReadbacks","evaluations","feedback","skipped","uncovered");
     private static final List<String> TRACK=List.of("events","operations","facts","motion","gaps");
     private TrialArchive() {}
+    public static boolean hasOriginal(Path run) throws IOException {return ObservationArchive.hasOriginal(run);}
+    public static Path originalFile(Path run) throws IOException {return ObservationArchive.originalFile(run);}
+    public static boolean embedded(Path run) throws IOException {return ObservationArchive.embedded(run);}
+    public static JsonObject readOriginal(Path run) throws IOException {return ObservationArchive.readOriginal(run);}
     private static String text(JsonObject o,String key,String d) {
         return o!=null && o.has(key) && !o.get(key).isJsonNull()?o.get(key).getAsString():d;
     }
@@ -33,6 +37,8 @@ public final class TrialArchive {
         return Files.isRegularFile(run) && run.getFileName().toString().endsWith(".rsev")?run:run.resolve(FILE);
     }
     public static boolean exists(Path run) throws IOException {
+        if(Files.isDirectory(run))run=ObservationArchive.resolveMember(run);
+        if((Files.isDirectory(run)||FILE.equals(run.getFileName().toString())) && embedded(run))return true;
         if(Files.isRegularFile(run.resolve("observations.json")))return true;
         Path file=archiveFile(run);
         if(!Files.isRegularFile(file))return false;
@@ -69,6 +75,15 @@ public final class TrialArchive {
         return write(run,raw,branch,null);
     }
     public static JsonObject write(Path run,JsonObject raw,JsonObject branch,Original original) throws IOException {
+        return write(run,raw,branch,original,null);
+    }
+    /** Prepare one complete carrier. The caller publishes report.json last. */
+    public static void seal(Path run,JsonObject report,Original original) throws IOException {
+        if(original==null || !original.file().equals(run.resolve(ObservationArchive.PLAIN)))
+            throw new IOException("MISSING_OBSERVATIONS "+run);
+        write(run,original.data(),report.getAsJsonObject("branch"),original,report);
+    }
+    private static JsonObject write(Path run,JsonObject raw,JsonObject branch,Original original,JsonObject report) throws IOException {
         var index=new JsonArray();
         for(var e:array(raw,"trials")) {
             var t=e.getAsJsonObject();
@@ -79,13 +94,20 @@ public final class TrialArchive {
         String revision=text(raw,"semanticRevision",null);
         boolean modern=Semantics.isV3(revision);
         var summary=obj("format",modern?OPERATIONS:FORMAT,"runId",raw.get("runId"),"file",FILE,"trials",index);
-        if(modern) {
-            summary.addProperty("semanticRevision",revision);
-            summary.add("capabilities",Json.GSON.toJsonTree(CAPABILITIES));
-            summary.add("requiredCapabilities",Json.GSON.toJsonTree(CAPABILITIES));
-        }
+        if(modern)summary.addProperty("semanticRevision",revision);
+        var capabilities=new ArrayList<String>();
+        if(modern)capabilities.addAll(ObservationArchive.EVENTS);
+        if(report!=null)capabilities.add(EMBEDDED);
+        if(!capabilities.isEmpty())for(String k:List.of("capabilities","requiredCapabilities"))
+            summary.add(k,Json.GSON.toJsonTree(capabilities));
         describeScope(summary,raw);
         validate(raw,summary);
+        if(report!=null) {
+            report.add("history",summary);
+            report.addProperty("trace",FILE);
+            ObservationArchive.verifyBinding(report,summary,raw,branch);
+            verifySnapshots(run,raw,summary);
+        }
         Path staging=run.resolve(FILE+".partial");
         try(var compressed=new GZIPOutputStream(Files.newOutputStream(staging),65536) {
                 { def.setLevel(Deflater.BEST_SPEED); }
@@ -107,59 +129,61 @@ public final class TrialArchive {
             }
             output.write('}');
         }
-        Files.move(staging,run.resolve(FILE),StandardCopyOption.REPLACE_EXISTING);
+        if(report==null)Files.move(staging,run.resolve(FILE),StandardCopyOption.REPLACE_EXISTING);
+        else {
+            Path target=Files.move(staging,run.resolve(FILE));
+            verifyBytes(target,summary,original,branch);
+        }
         return summary;
     }
-    public static JsonObject read(Path run) throws IOException {
-        if(Files.isRegularFile(run.resolve("observations.json"))) {
-            var raw=ObservationReader.read(run.resolve("observations.json"));
-            validate(raw,null);
-            return raw;
+    private static void verifySnapshots(Path dir,JsonObject raw,JsonObject index) throws IOException {
+        int trialIndex=0;
+        for(var trial:array(index,"trials")) {
+            var row=trial.getAsJsonObject();
+            for(var item:array(row,"snapshots")) {
+                var cut=item.getAsJsonObject();
+                if(!cut.has("path") && !new JsonPrimitive(true).equals(cut.get("saved")))continue;
+                String relative="history/"+trialIndex+"/pre-"+num(cut,"gt",0)+".rssp";
+                var file=dir.resolve(relative);
+                if(!relative.equals(text(cut,"path","")) || !Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)
+                        || !file.toRealPath().startsWith(dir.toRealPath()))throw new IOException("SNAPSHOT_FILE_MISSING "+file);
+                var image=Json.read(file);
+                if(image==null || !"rsl.pre/2".equals(text(image,"format","")) ||
+                        !Objects.equals(image.get("parent"),raw.get("runId")) ||
+                        !Objects.equals(image.get("trial"),row.get("trial")) ||
+                        !image.has("worlds"))throw new IOException("SNAPSHOT_MISMATCH "+file);
+                for(String k:List.of("gt","phase","trial","cursors"))
+                    if(!Objects.equals(image.get(k),cut.get(k)))throw new IOException("SNAPSHOT_MISMATCH "+k);
+                for(String k:List.of("candidateId","profileId","specId"))
+                    if(!Objects.equals(image.get(k),raw.get(k)))throw new IOException("SNAPSHOT_MISMATCH "+k);
+            }
+            trialIndex++;
         }
-        return compressed(run).getAsJsonObject("observations");
     }
-    private static void required(JsonObject record) throws IOException {
-        if(record==null || !record.has("requiredCapabilities"))return;
-        if(!record.get("requiredCapabilities").isJsonArray())throw new IOException("HISTORY_CAPABILITIES");
-        for(var capability:record.getAsJsonArray("requiredCapabilities"))
-            if(!CAPABILITIES.contains(capability.getAsString()))
-                throw new IOException("UNSUPPORTED_REQUIRED_EVENT "+capability);
+    // Verify the published bytes, including the gzip footer, without rebuilding another native object tree.
+    private static void verifyBytes(Path file,JsonObject index,Original original,JsonObject branch) throws IOException {
+        byte[] head=("{\"index\":"+Json.GSON.toJson(index)+",\"observations\":").getBytes(StandardCharsets.UTF_8);
+        byte[] tail=((branch==null?"":",\"branch\":"+Json.GSON.toJson(branch))+"}").getBytes(StandardCharsets.UTF_8);
+        try(var packed=new GZIPInputStream(Files.newInputStream(file),65536);
+            var raw=new CheckedInputStream(Files.newInputStream(original.file()),new CRC32C())) {
+            if(!Arrays.equals(packed.readNBytes(head.length),head))throw new IOException("HISTORY_SUMMARY_MISMATCH");
+            byte[] a=new byte[65536],b=new byte[a.length];
+            int n;
+            while((n=raw.read(a))!=-1)
+                if(packed.readNBytes(b,0,n)!=n || !Arrays.equals(a,0,n,b,0,n))
+                    throw new IOException("EVIDENCE_MISMATCH "+file);
+            if(raw.getChecksum().getValue()!=original.checksum() ||
+                    !Arrays.equals(packed.readNBytes(tail.length),tail) || packed.read()!=-1)
+                throw new IOException("EVIDENCE_MISMATCH "+file);
+        }
+    }
+    public static JsonObject read(Path run) throws IOException {
+        if(Files.isDirectory(run))run=ObservationArchive.resolveMember(run);
+        if(Files.isDirectory(run) && hasOriginal(run))return readOriginal(run);
+        return ObservationArchive.readHistory(run).getAsJsonObject("observations");
     }
     public static void validate(JsonObject raw,JsonObject index) throws IOException {
-        required(raw);
-        required(index);
-        String revision=text(raw,"semanticRevision",Semantics.V2);
-        if(!Semantics.supported(revision))throw new IOException("SEMANTIC_REVISION "+revision);
-        boolean modern=Semantics.isV3(revision);
-        if(index!=null) {
-            if(!(modern?OPERATIONS:FORMAT).equals(text(index,"format","")))throw new IOException("HISTORY_FORMAT");
-            if(!Objects.equals(index.get("runId"),raw.get("runId")))throw new IOException("HISTORY_RUN_MISMATCH");
-            if(!revision.equals(text(index,"semanticRevision",Semantics.V2)))
-                throw new IOException("SEMANTIC_REVISION history index");
-            if(modern && (!supportsOperations(index,"capabilities") || !supportsOperations(index,"requiredCapabilities")))
-                throw new IOException("HISTORY_CAPABILITIES");
-        }
-        for(var item:array(raw,"trials")) {
-            var history=item.getAsJsonObject().getAsJsonObject("history");
-            required(history);
-            if(!revision.equals(text(history,"semanticRevision",Semantics.V2)))
-                throw new IOException("SEMANTIC_REVISION trial history");
-            if(modern && (history==null || !supportsOperations(history,"capabilities") ||
-                    !history.has("operations") || !history.get("operations").isJsonArray()))
-                throw new IOException("MISSING_REQUIRED_EVENT inventory.operations/1");
-        }
-    }
-    private static boolean supportsOperations(JsonObject record,String key) {
-        var capabilities=array(record,key);
-        return CAPABILITIES.stream().allMatch(name->capabilities.contains(new JsonPrimitive(name)));
-    }
-    private static JsonObject compressed(Path run) throws IOException {
-        try(var input=new InputStreamReader(new GZIPInputStream(Files.newInputStream(archiveFile(run)),65536),StandardCharsets.UTF_8)) {
-            var data=ObservationReader.read(input);
-            if(!data.has("index") || !data.has("observations"))throw new IOException("HISTORY_FORMAT");
-            validate(data.getAsJsonObject("observations"),data.getAsJsonObject("index"));
-            return data;
-        }
+        ObservationArchive.validate(raw,index);
     }
 
     private static void describeScope(JsonObject target,JsonObject raw) {
@@ -171,16 +195,25 @@ public final class TrialArchive {
         target.addProperty("internalEventsEmbedded",internal.has("payload"));
     }
 
+    private static JsonObject installation(dev.rsl.core.TrialArchive.View view) {
+        var installed=new JsonObject();
+        for(String k:List.of("cells","ports","dimension","dimensions","mounts","powerDrivers","profileCheck"))
+            if(view.data().has(k))installed.add(k,view.data().get(k));
+        if(!view.driversKnown())installed.addProperty("powerDriversKnown",false);
+        return installed;
+    }
+
     public static JsonObject show(Path run,int gt,String phase) throws IOException {
         return show(run,gt,phase,null);
     }
     public static JsonObject show(Path run,int gt,String phase,String selected) throws IOException {
         if(!Set.of("pre","post","tick","action","any").contains(phase))throw new IllegalArgumentException("Unknown phase "+phase);
+        if(Files.isDirectory(run))run=ObservationArchive.resolveMember(run);
         Path folder=Files.isDirectory(run)?run:run.toAbsolutePath().getParent();
         boolean original=Files.isRegularFile(folder.resolve("observations.json"))
-                &&(Files.isDirectory(run)||run.getFileName().toString().equals(FILE));
-        var archive=original?null:compressed(run);
-        var raw=original?read(folder):archive.getAsJsonObject("observations");
+                &&(Files.isDirectory(run)||run.getFileName().toString().equals(FILE)) && !embedded(folder);
+        var archive=original?null:ObservationArchive.readHistory(run);
+        var raw=original?readOriginal(folder):archive.getAsJsonObject("observations");
         if(Files.isRegularFile(folder.resolve("report.json"))&&
                 (Files.isDirectory(run)||run.getFileName().toString().equals(FILE))) {
             var manifest=Json.read(folder.resolve("report.json"));
@@ -192,22 +225,25 @@ public final class TrialArchive {
         }
         var result=obj("level","L1","runId",raw.get("runId"),"candidateId",raw.get("candidateId"),
                 "specId",raw.get("specId"),"gt",gt,"phase",phase);
-        for(String k:List.of("profileId","minecraft","seed","dimensions","mounts","planId","semanticRevision"))
+        for(String k:List.of("profileId","minecraft","dimensions","mounts","planId","semanticRevision"))
             if(raw.has(k))result.add(k,raw.get(k));
-        var installed=new JsonObject();
-        for(String k:List.of("cells","ports","dimension","dimensions","mounts"))
-            if(raw.has(k))installed.add(k,raw.get(k));
-        if(!installed.isEmpty())result.add("installation",installed);
         result.addProperty("evidenceSource",original?"observations.json":FILE);
         describeScope(result,raw);
         if(archive!=null && archive.has("branch"))result.add("branch",archive.get("branch"));
         else if(original&&Files.isRegularFile(folder.resolve("branch.json")))
             result.add("branch",Json.read(folder.resolve("branch.json")));
         var rows=new JsonArray();
-        for(var entry:array(raw,"trials")) {
-            var trial=entry.getAsJsonObject();
+        var trials=array(raw,"trials");
+        var observations=raw;
+        for(int i=0;i<trials.size();i++) {
+            var trial=trials.get(i).getAsJsonObject();
             if(selected!=null && !selected.equals(text(trial,"id","")))continue;
+            var view=dev.rsl.core.TrialArchive.view(raw,i);
+            if(selected!=null)observations=view.data();
             var row=obj("id",trial.get("id"),"duration",trial.get("duration"),"warmup",trial.get("warmup"));
+            if(view.data().has("seed"))row.add("seed",view.data().get("seed"));
+            var installed=installation(view);
+            if(!installed.isEmpty())row.add("installation",installed);
             for(String k:TRIAL)row.add(k,at(trial,k,gt,phase));
             var samples=array(trial,"samples");
             if(!samples.isEmpty()) {
@@ -239,9 +275,17 @@ public final class TrialArchive {
             rows.add(row);
         }
         if(rows.isEmpty())throw new IllegalArgumentException("找不到已记录的试次 "+selected);
+        // Keep common installation data once. A selected trial has the same shape as a single run.
+        for(String k:List.of("seed","installation")) {
+            var value=rows.get(0).getAsJsonObject().get(k);
+            if(value!=null && rows.asList().stream().allMatch(r->value.equals(r.getAsJsonObject().get(k)))) {
+                result.add(k,value);
+                for(var row:rows)row.getAsJsonObject().remove(k);
+            }
+        }
         result.add("trials",rows);
         for(var keys:List.of(TOP,PERIODS))for(String name:keys) {
-            var observed=at(raw,name,gt,phase);
+            var observed=at(observations,name,gt,phase);
             if(selected!=null)observed.asList().removeIf(e->!selected.equals(text(e.getAsJsonObject(),"trial",selected)));
             result.add(name,observed);
         }
@@ -465,7 +509,7 @@ public final class TrialArchive {
     }
 
     /** The exclusive suffix starts at the action phase of the requested boundary. */
-    public static JsonObject compare(JsonObject reference,JsonObject child,String selected,Integer boundary) {
+    public static JsonObject compare(JsonObject reference,JsonObject child,String selected,Integer boundary) throws IOException {
         var result=obj("reference",reference.get("runId"),"runId",child.get("runId"),
                 "range",boundary==null?"complete":"through pre("+boundary+")");
         JsonObject first=null;
@@ -478,7 +522,7 @@ public final class TrialArchive {
             if(first==null && reference.has("logicTrace")!=child.has("logicTrace"))
                 first=obj("path","logicTrace/eventScope","reason","DIFFERENT_EVENT_SCOPE");
         }
-        if(first==null)for(String field:List.of("candidateId","profileId","minecraft","seed","dimensions","mounts","cells","ports")) {
+        if(first==null)for(String field:List.of("candidateId","profileId","minecraft","dimensions","mounts","ports")) {
             if(!Objects.equals(reference.get(field),child.get(field))) {
                 first=obj("path",field,"expected",reference.get(field),"observed",child.get(field));
                 break;
@@ -503,10 +547,26 @@ public final class TrialArchive {
                 break;
             }
             String prefix="trials/"+trial+"/";
+            var left=dev.rsl.core.TrialArchive.view(reference,array(reference,"trials").asList().indexOf(a));
+            var right=dev.rsl.core.TrialArchive.view(child,array(child,"trials").asList().indexOf(b));
+            String physical=reference.has("isolation") || child.has("isolation")?prefix:"";
+            var fields=physical.isEmpty()?List.of("seed","cells","powerDrivers"):
+                    List.of("seed","cells","powerDrivers","profileCheck");
+            for(String key:fields) {
+                if(key.equals("powerDrivers") && (!left.driversKnown() || !right.driversKnown())) {
+                    first=obj("path",physical+key,"trial",trial,"reason","MISSING_TRIAL_DRIVERS");
+                    break;
+                }
+                if(!Objects.equals(left.data().get(key),right.data().get(key))) {
+                    first=obj("path",physical+key,"trial",trial,"expected",left.data().get(key),"observed",right.data().get(key));
+                    break;
+                }
+            }
+            if(first!=null)break;
             first=earlier(first,contacts(a,b,prefix,trial,boundary));
             for(String key:TRIAL)first=earlier(first,difference(a,b,prefix,key,trial,boundary));
-            for(String key:TOP)first=earlier(first,difference(reference,child,"",key,trial,boundary));
-            for(String key:PERIODS)first=earlier(first,difference(reference,child,"",key,trial,boundary));
+            for(String key:TOP)first=earlier(first,difference(left.data(),right.data(),"",key,trial,boundary));
+            for(String key:PERIODS)first=earlier(first,difference(left.data(),right.data(),"",key,trial,boundary));
             var ah=a.getAsJsonObject("history");
             var bh=b.getAsJsonObject("history");
             if((ah==null)!=(bh==null)) {

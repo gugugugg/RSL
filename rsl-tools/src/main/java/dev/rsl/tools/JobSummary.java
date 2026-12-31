@@ -3,6 +3,7 @@ package dev.rsl.tools;
 import com.google.gson.*;
 import dev.rsl.core.BlueprintIO;
 import dev.rsl.core.Json;
+import dev.rsl.core.ObservationArchive;
 import dev.rsl.core.Semantics;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -318,8 +319,9 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
         source.versions.add(stamp(entry));
         source.versions.add(stamp(receipt));
         source.versions.add(RunIndex.stamp(dir.resolve("execution.json")));
-        for (String name:List.of("report.json","observations.json","scenario.json","profile.json","acceptance.json"))
+        for (String name:List.of("report.json","scenario.json","profile.json","acceptance.json"))
             require(Files.isRegularFile(dir.resolve(name),LinkOption.NOFOLLOW_LINKS));
+        require(Files.isRegularFile(ObservationArchive.originalFile(dir),LinkOption.NOFOLLOW_LINKS));
         return new Member(head,report,file);
     }
     private static void metricPreview(JsonObject head,JsonObject report) {
@@ -503,16 +505,20 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
     }
 
     /** A logical submission has no simulation members and cannot mint a native evidence reference. */
-    public JsonObject logic(JsonObject args) throws IOException {
+    public JsonObject preview(JsonObject args) throws IOException {
+        String view=str(args,"view","");
+        boolean circuit="circuit".equals(view);
+        String operation=circuit?"circuit_preview":"logic_preview";
+        String entries=circuit?"checks":"checkpoints";
         for(String key:args.keySet()) if (!Set.of("jobId","project","rootJobId","jobsDir","view","attempt",
                 "offset","limit","pageRef").contains(key))
-            throw new IllegalArgumentException("INVALID_SELECTOR logic 不接受 "+key);
-        if (!"logic_preview".equals(str(request,"operation","")))
-            throw new IllegalArgumentException("NOT_LOGIC_PREVIEW 选中的提交不是逻辑预演");
+            throw new IllegalArgumentException("INVALID_SELECTOR "+view+" 不接受 "+key);
+        if (!operation.equals(str(request,"operation","")))
+            throw new IllegalArgumentException(circuit?"NOT_CIRCUIT_PREVIEW 选中的提交不是电路预检":"NOT_LOGIC_PREVIEW 选中的提交不是逻辑预演");
         int offset=number(args,"offset",0,0),limit=number(args,"limit",20,1);
         if(args.has("pageRef") && !args.has("attempt"))
             throw new IllegalArgumentException("REFERENCE_MISMATCH 预演续页需传回首页的 attempt、pageRef 和相同的 limit，offset 使用上一页的 next");
-        var out=obj("view","logic","viewVersion",1,"kind","logic","jobId",root.get("jobId"),
+        var out=obj("view",view,"viewVersion",1,"kind",view,"jobId",root.get("jobId"),
                 "rootJobId",root.get("jobId"),"attempt",attempt,"complete",false);
         out.add("verdict",JsonNull.INSTANCE);
         boolean finished=attempt<root.get("attempt").getAsInt() || root.has("endedEpochMs");
@@ -524,30 +530,41 @@ public record JobSummary(Path directory, Path project, JsonObject root, int atte
         Path file=directory.resolve("result-"+attempt+".json");
         if (!Files.isRegularFile(file)) throw invalid(args.has("pageRef"));
         var record=Json.read(file);
-        if (number(record,"attempt",0,1)!=attempt || !"logic_preview".equals(str(record,"operation","")))
+        if (number(record,"attempt",0,1)!=attempt || !operation.equals(str(record,"operation","")))
             throw invalid(args.has("pageRef"));
         var result=record.has("result")?record.getAsJsonObject("result"):new JsonObject();
         if (!result.has("rootJobId") || !root.get("jobId").equals(result.get("rootJobId")) ||
                 number(result,"attempt",0,1)!=attempt) throw invalid(args.has("pageRef"));
         out.add("job",obj("status",record.get("status"),"done",true));
-        for (var e:result.entrySet()) if (!Set.of("checkpoints","edges","drives","jobsDir","verdict").contains(e.getKey()))
+        for (var e:result.entrySet()) if (!Set.of(entries,"edges","drives","jobsDir","verdict","observations","reports").contains(e.getKey()))
             out.add(e.getKey(),e.getValue());
         if (record.has("error")) out.add("error",record.get("error"));
-        var list=rows(result,"checkpoints");
+        var list=new JsonArray();
+        list.addAll(rows(result,entries));
+        if (circuit && result.has("reports") && !result.getAsJsonArray("reports").isEmpty()) {
+            list.addAll(result.getAsJsonArray("reports"));
+            list.asList().sort(Comparator.comparingInt(row->row.getAsJsonObject().get("checkIndex").getAsInt()));
+        }
         int total=list.size();
-        String token=stamp(obj("view","logic","version",1,"ledger",directory.toString(),
+        String token=stamp(obj("view",view,"version",1,"ledger",directory.toString(),
                 "project",String.valueOf(project),"limit",limit,"request",request,"record",record.toString()));
         if (args.has("pageRef") ? !new JsonPrimitive(token).equals(args.get("pageRef"))
                 : offset!=0) throw mismatch();
         int end=(int)Math.min((long)offset+limit,total);
         var page=new JsonArray();
-        for (int i=offset;i<end;i++) page.add(list.get(i));
-        out.add("checkpoints",page);
+        var reports=new JsonArray();
+        for (int i=offset;i<end;i++) {
+            var row=list.get(i);
+            if (circuit && "report".equals(str(row.getAsJsonObject(),"mode",""))) reports.add(row);
+            else page.add(row);
+        }
+        out.add(entries,page);
+        if (circuit) out.add("reports",reports);
         out.addProperty("pageRef",token);
         out.addProperty("limit",limit);
         out.addProperty("offset",offset);
         out.addProperty("total",total);
-        out.addProperty("returned",page.size());
+        out.addProperty("returned",page.size()+reports.size());
         out.add("next",end<total?new JsonPrimitive(end):JsonNull.INSTANCE);
         return out;
     }

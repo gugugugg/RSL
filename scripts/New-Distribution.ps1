@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-$build=if ($PrototypeBase) { 'v1.4-prototype' } else { 'v1.4-preview.1' }
+$build=if ($PrototypeBase) { 'v1.4-prototype' } else { 'v1.5-preview.1' }
 if (!$Destination) { $Destination=Join-Path $root "dist/RSL-$Version-$build" }
 $target=[IO.Path]::GetFullPath($Destination,(Get-Location).Path)
 if ((Test-Path -LiteralPath $target) -or ($Archive -and (Test-Path -LiteralPath "$target.zip"))) { throw "输出目录或归档已存在，请指定新目录 $target" }
@@ -23,8 +23,14 @@ foreach($module in 'rsl-core','rsl-compiler','rsl-sim','rsl-tools') {
 Copy-Item -Path "$root/rsl-tools/build/install/rsl/lib/gson-*.jar","$root/rsl-tools/build/install/rsl/lib/error_prone_annotations-*.jar" -Destination "$target/tools/lib"
 Copy-Item -LiteralPath "$root/rsl-fabric/build/libs/rsl-fabric-$Version.jar" -Destination "$target/mods"
 Copy-Item -LiteralPath "$root/rsl.bat","$root/LICENSE" -Destination $target
-foreach($script in 'Run-World.ps1','World-Trials.ps1','Start-Engine.ps1','Prepare-Engine.ps1','ReadCandidate.java','Test-Portable.ps1','Run-Calibration.ps1','verify_calibration.py') {
+foreach($script in 'Run-World.ps1','World-Trials.ps1','Start-Engine.ps1','Prepare-Engine.ps1','ReadCandidate.java','Test-Portable.ps1','Run-Calibration.ps1','verify_calibration.py','observations.py') {
    Copy-Item -LiteralPath "$PSScriptRoot/$script" -Destination "$target/scripts"
+}
+if (!$PrototypeBase) {
+    [void][IO.Directory]::CreateDirectory("$target/scripts/circuit")
+    foreach($file in 'Install-Circuit.ps1','Test-Circuit.ps1','worker.py') {
+        Copy-Item -LiteralPath "$PSScriptRoot/circuit/$file" -Destination "$target/scripts/circuit"
+    }
 }
 [IO.File]::WriteAllText("$target/rsl",[IO.File]::ReadAllText("$root/scripts/rsl-unix.sh").Replace("`r`n","`n"),[Text.UTF8Encoding]::new($false))
 $fixtures=Join-Path $PSScriptRoot 'fixtures'
@@ -36,6 +42,10 @@ if (!$Development) {
         Copy-Item -LiteralPath "$from/candidate.rsbp" -Destination $file
         [IO.Directory]::CreateDirectory("$file.files") | Out-Null
         foreach($part in 'report.json','observations.json','scenario.json','acceptance.json','profile.json','installation.json','history.rsev') {
+            if ($part -eq 'observations.json' -and !(Test-Path -LiteralPath "$from/$part")) {
+                $report=Get-Content -LiteralPath "$from/report.json" -Raw -Encoding utf8 | ConvertFrom-Json -Depth 100
+                if ($report.trace -eq 'history.rsev' -and 'observations.embedded/1' -in $report.history.requiredCapabilities) { continue }
+            }
             Copy-Item -LiteralPath "$from/$part" -Destination "$file.files"
         }
     }

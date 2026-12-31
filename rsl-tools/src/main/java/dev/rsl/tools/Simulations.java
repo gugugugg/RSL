@@ -92,8 +92,8 @@ final class Simulations {
             throw new IllegalArgumentException("报告对应测试为 "+frozen.name());
         var physical=BlueprintIO.read(bp);
         var issues=new ArrayList<>(Semantics.gaps(physical,frozen));
-        if(!Files.isRegularFile(dir.resolve("observations.json")))
-            issues.add("MISSING_OBSERVATIONS 缺少原始 observations.json，只能回看已有历史");
+        if(!TrialArchive.hasOriginal(dir))
+            issues.add("MISSING_OBSERVATIONS 缺少原始观测，只能回看已有历史");
         else if(!BranchEvidence.verify(dir,archived,frozen))
             issues.add("MISSING_BRANCH_RECORD 缺少可独立核对的分支记录，只能回看已有历史");
         if (!issues.isEmpty()) {
@@ -109,12 +109,15 @@ final class Simulations {
             return archived;
         }
         frozen.requireCompatible(physical);
-        JsonObject observed=TrialArchive.read(dir);
+        JsonObject observed=TrialArchive.readOriginal(dir);
         verifyObserved(dir,frozen,archived,observed);
         var judge=new Judge(physical,frozen,observed);
         if(receiver!=null)judge.collectExplanations();
         JsonObject result=judge.evaluate();
         if(archived!=null) {
+            if (ObservationArchive.declared(archived.getAsJsonObject("history")))
+                RunIndex.requireFields(dir,archived,result,"checks","diagnostics","uncovered","unexecuted",
+                        "measurementOnly","sampleCoverage","assertions","metrics");
             if(result.has("fixtureId") && !archived.has("fixtureId") && archived.has("candidateId"))
                 archived.add("fixtureId",archived.remove("candidateId"));
             for(String k:List.of("runId","candidateId","fixtureId","profileId","specId","designId","status"))
@@ -137,7 +140,7 @@ final class Simulations {
                     if((Semantics.isV3() || archived.has(field)) && !Objects.equals(result.get(field),archived.get(field)))
                         throw new IOException("RECEIPT_MISMATCH "+field);
             }
-            for (var field:List.of("member","role","specRevision","rootJobId","groupRunId","branch","history",
+            for (var field:List.of("member","role","specRevision","rootJobId","groupRunId","branch","history","trace",
                     "attempt","caseIndex","baseSpecId","level","snapshotAttempt"))
                 if (archived.has(field)) result.add(field,archived.get(field));
         }
@@ -474,17 +477,28 @@ final class Simulations {
                 Json.write(dir.resolve("branch.json"),branch);
             }
             timing.mark("compressionStart");
+            boolean compact;
             try {
-                report.add("history",TrialArchive.write(dir,observed,branch,runner.original));
+                verifyObserved(dir,src.spec,report,observed);
+                if(!BranchEvidence.verify(dir,report,src.spec))throw new IOException("MISSING_BRANCH_RECORD "+id);
+                compact=src.spec.trials().size()==1 || dev.rsl.core.TrialArchive.canReconstruct(observed);
+                if(compact)TrialArchive.seal(dir,report,runner.original);
+                else report.add("history",TrialArchive.write(dir,observed,branch,runner.original));
                 timing.mark("compressed");
                 timing.bytes("archiveBytes",dir.resolve("history.rsev"));
                 RunIndex.create(dir,physical,src.spec,observed,report,judge.explanations());
                 timing.mark("indexed");
                 if(Files.isRegularFile(dir.resolve("evidence.rsi")))timing.bytes("indexBytes",dir.resolve("evidence.rsi"));
-            } catch(FileSystemException | JsonIOException failure) {
+                publish(dir,report);
+            } catch(IOException | RuntimeException failure) {
+                try {
+                    Json.write(dir.resolve("archive-failure.json"),obj("runId",id,"advancedGt",advanced,
+                            "code","ENGINE_ARCHIVE_FAILED","reason",failure.toString()));
+                } catch(IOException | RuntimeException note) {failure.addSuppressed(note);}
                 throw new IOException("ENGINE_ARCHIVE_FAILED "+id+" "+failure,failure);
             }
-            publish(dir,report);
+            if(compact)runner.releaseCopies();
+            runner.releaseScratch(src.spec);
             double elapsed=timing.sealed();
             if(job!=null) {
                 var retained=obj("report",dir.resolve("report.json").toString(),"elapsedMs",elapsed,
@@ -723,7 +737,8 @@ final class Simulations {
         Path parent=Files.isDirectory(origin)?origin:origin.getParent();
         if(a.has("project"))EvidenceView.requireOwner(Acceptance.root(a,null),parent);
         // The standard archive and the run folder select the same original, as in history_show.
-        boolean hasOriginal=Files.isRegularFile(parent.resolve("observations.json"));
+        boolean hasOriginal=(origin.equals(parent) || origin.equals(parent.resolve(ObservationArchive.HISTORY)))
+                && TrialArchive.hasOriginal(parent);
         if(hasOriginal && origin.equals(parent.resolve("history.rsev")))origin=parent;
         int at=a.get("at").getAsInt();
         if(!TrialArchive.exists(origin)) {
@@ -732,7 +747,13 @@ final class Simulations {
             result.addProperty("reason","HISTORICAL_OBSERVATIONS_ONLY");
             return result;
         }
-        var raw=TrialArchive.read(origin);
+        if(!hasOriginal) {
+            var result=TrialArchive.show(origin,at,"pre",str(a,"trial",null));
+            result.addProperty("status","INCONCLUSIVE");
+            result.addProperty("reason","HISTORICAL_OBSERVATIONS_ONLY");
+            return result;
+        }
+        var raw=TrialArchive.readOriginal(parent);
         var original=TrialArchive.trial(raw,str(a,"trial",null));
         String trial=require(original,"id");
         if(!original.has("samples") || original.getAsJsonArray("samples").asList().stream().map(JsonElement::getAsJsonObject)
@@ -752,21 +773,19 @@ final class Simulations {
         }
         var plan=Json.read(parent.resolve("scenario.json"),Scenario.class);
         try(var scope=Semantics.use(Semantics.revision(plan.dependencies()))) {
-            if(hasOriginal) {
-                Path file=parent.resolve("report.json");
-                var archived=Files.isRegularFile(file)?Json.read(file):null;
-                if(archived!=null) {
-                    requireRevision(archived,"parent report");
-                    String subject=archived.has("fixtureId")?"fixtureId":"candidateId";
-                    for(String name:List.of("runId",subject,"profileId","designId","specId","planId","advancedGt"))
-                        if((Semantics.isV3() || archived.has(name)) &&
-                                !Objects.equals(archived.get(name),raw.get(name.equals(subject)?"candidateId":name)))
-                            throw new IOException("HISTORY_RUN_MISMATCH "+name);
-                }
-                if(!BranchEvidence.verify(parent,archived,plan))
-                    return obj("status","INCONCLUSIVE","level","L1","runId",raw.get("runId"),"reason","MISSING_BRANCH_RECORD");
-                verifyObserved(parent,plan,archived,raw);
+            Path file=parent.resolve("report.json");
+            var archived=Files.isRegularFile(file)?Json.read(file):null;
+            if(archived!=null) {
+                requireRevision(archived,"parent report");
+                String subject=archived.has("fixtureId")?"fixtureId":"candidateId";
+                for(String name:List.of("runId",subject,"profileId","designId","specId","planId","advancedGt"))
+                    if((Semantics.isV3() || archived.has(name)) &&
+                            !Objects.equals(archived.get(name),raw.get(name.equals(subject)?"candidateId":name)))
+                        throw new IOException("HISTORY_RUN_MISMATCH "+name);
             }
+            if(!BranchEvidence.verify(parent,archived,plan))
+                return obj("status","INCONCLUSIVE","level","L1","runId",raw.get("runId"),"reason","MISSING_BRANCH_RECORD");
+            verifyObserved(parent,plan,archived,raw);
             return replayFrozen(a,job,changed,origin,parent,at,raw,original,trial,candidate,plan);
         }
     }
@@ -846,7 +865,7 @@ final class Simulations {
     }
 
     private record Recovery(JsonObject parent,String trial,int at,boolean changed,JsonObject recording,JsonObject failed) {
-        void finish(JsonObject current,JsonObject branch,JsonObject report) {
+        void finish(JsonObject current,JsonObject branch,JsonObject report) throws IOException {
             var actual=TrialArchive.trial(current,trial);
             var attempt=checkpoint(actual,at);
             var comparison=TrialArchive.compare(parent,current,trial,changed?at:null);

@@ -80,8 +80,9 @@ public final class IncrementalLayout implements AutoCloseable {
         var archive=old==null?null:BlueprintIO.readParent(old,Semantics.current());
         var bp=archive==null?null:archive.blueprint();
         boolean flat=bp!=null && Semantics.isV4() && LiteralLayout.flat(bp);
+        if(file!=null && file.toString().endsWith(".json"))file=IrFiles.stored(file);
         var saved=file==null || !java.nio.file.Files.isRegularFile(file)?null:
-                Semantics.isV4() && bp!=null?LiteralLayout.header(file):Json.read(file);
+                Semantics.isV4() && bp!=null?LiteralLayout.header(file):IrFiles.read(file);
         boolean streamed=bp!=null && Semantics.isV4() && saved!=null;
         if(flat && saved!=null && saved.has("literalBlueprintCrc32c") &&
                 saved.get("literalBlueprintCrc32c").getAsLong()!=LiteralLayout.checksum(old))

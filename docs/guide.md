@@ -1,6 +1,6 @@
 # RSL 0.1.0 上手指南
 
-本包为 **v1.4 预览版**。先按[字表和处理器教程](v14.md)跑一次 16 位机器，或直接打开 [R16 源码](../examples/r16/src/R16.rsl)。新工程可以选择 `rsl-1.0-draft.4`。已有的 `draft.2`、`draft.3` 工程继续按原修订运行。[诊断、证据与迁移](v13.md)介绍新增入口。第一次使用时可从双路延时线开始。使用外部工具时，按 [MCP 工作流](mcp.md)接入、查库、编译，查看实测故障并复验修复后的副本。要对照不同候选，按[验收与复核教程](review.md)冻结要求并查原始事件。
+第一次使用时，先看下面的双路延时线。想试一台 16 位机器，可以按[字表和处理器教程](v14.md)逐拍预演，或直接打开 [R16 源码](../examples/r16/src/R16.rsl)。v1.5 沿用 `rsl-1.0-draft.4`。已有的 `draft.2`、`draft.3` 工程继续按原修订运行。参见[诊断、证据与迁移](v13.md)和[验收与复核](review.md)。
 
 RSL 用 `.rsl` 源码描述空间、元件、机器、运行环境和验收条件。编译器生成独立蓝图 `.rsbp`。Minecraft 服务端执行动作并记录信号，判定器按冻结规格检查。可以通过 MCP 或命令行读取轨迹、追到源码，再将同一份蓝图投影到世界中核对。
 
@@ -33,6 +33,8 @@ $c = .\rsl.bat compile --project examples/twin --test Timing --json | ConvertFro
 
 `gt` 是游戏刻，`rt` 是红石刻，这个样例里 1rt 等于 2gt。两份候选只有局部坐标 `(2,1,2)` 的中继器延迟不同。第一个测试故意保留错误，适合练习从报告追到源码。
 
+想在改线后先看看新信号，可以安装可选的[电路预检组件](circuit-preview.md)。它在本机模拟已编译的电路，无需启动游戏。上面的 `trace` 和 `test --report` 只读取已有记录，无需安装这个组件。
+
 ## 在独立世界中复测与修复
 
 先按[离线引擎说明](engine.md)检查本机已有的游戏服务端、Fabric 和 GameTest 依赖。发行包里没有游戏本体。运行测试时只为这轮实验创建独立世界。
@@ -52,7 +54,7 @@ $fixed = .\rsl.bat patch $c.blueprint --project examples/twin --baseRevision $c.
 .\rsl.bat test --project examples/twin --blueprint $fixed.blueprint --spec $c.spec --offline
 ```
 
-应得到 `PASS`。保留两次运行的 `report.json` 和 `observations.json` 可按实际 `runId` 回查。`STATIC_OK` 表示生成成功。`FAIL` 指实测违反验收，`ERROR` 指输入、工程或执行错误，`INCONCLUSIVE` 表示缺少判断依据。纯测量仅报告测量值。
+应得到 `PASS`。保留两次运行的[完整目录](history.md)，可按实际 `runId` 回查。`STATIC_OK` 表示生成成功。`FAIL` 指实测违反验收，`ERROR` 指输入、工程或执行错误，`INCONCLUSIVE` 表示缺少判断依据。纯测量仅报告测量值。
 
 ## 在世界里核对蓝图
 

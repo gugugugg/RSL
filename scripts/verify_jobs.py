@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "sdk/python"))
 from rsl import Client
+from observations import read_original
 
 
 def read(path):
@@ -125,7 +126,7 @@ def optimize(client, project, cancel):
 def load_run(row, selected):
     directory = Path(row["report"]).parent
     report = read(directory/"report.json")
-    raw = read(directory/"observations.json")
+    raw = read_original(directory)
     for key in ("runId", "specId", "profileId", "candidateId", "designId"):
         assert raw[key] == report[key]
     assert report["candidateId"] == selected["candidateId"]

@@ -148,9 +148,11 @@ class Client:
         return self._invoke("project_inspect", project=project)
 
     def project_export(self, blueprint, out, *, project=None, spec=None, spec_id=None,
-                       spec_from_run=None, extras=None, revision=None, runs=None) -> dict:
+                       spec_from_run=None, extras=None, revision=None, runs=None, compact=None) -> dict:
+        """Set compact=True to export embedded observations without a legacy copy."""
         return self._invoke("project_export", project=project, blueprint=blueprint, out=out, spec=spec,
-                            specId=spec_id, specFromRun=spec_from_run, extras=extras, revision=revision, runs=runs)
+                            specId=spec_id, specFromRun=spec_from_run, extras=extras, revision=revision,
+                            runs=runs, compact=compact)
 
     def project_import(self, archive, out) -> dict:
         return self._invoke("project_import", archive=archive, out=out)
@@ -198,6 +200,11 @@ class Client:
         """Submit a logic-only job. Read checkpoints with job_result(view="logic")."""
         return self._invoke("logic_preview", project=project, test=test, testParameters=test_parameters,
                             revision=revision, profileId=profile_id, budget=budget, rootJobId=root_job_id)
+
+    def circuit_preview(self, project, candidate_id, spec_id, *, root_job_id=None, budget=None) -> dict:
+        """Submit a compiled circuit and frozen spec. Read checks with job_result(view="circuit")."""
+        return self._invoke("circuit_preview", project=project, candidateId=candidate_id, specId=spec_id,
+                            rootJobId=root_job_id, budget=budget)
 
     def design_compile(self, entry=None, *, project=None, test=None, out=None, parameters=None, revision=None,
                        budget=None, spec=None, spec_id=None, spec_from_run=None, test_parameters=None,
@@ -448,7 +455,7 @@ class Client:
 
     def job_result(self, job_id, *, project=None, view=None, attempt=None, page_ref=None, offset=None, limit=None,
                    include_requirements=None) -> dict:
-        """Request view='summary' or view='logic' and pass attempt, page_ref, the same limit and offset=next for each later page."""
+        """Read a summary, logic or circuit page. Keep attempt, page_ref and limit, then pass offset=next."""
         return self._invoke("job_result", jobId=job_id, project=project, view=view, attempt=attempt,
                             includeRequirements=include_requirements,
                             pageRef=page_ref, offset=offset, limit=limit)

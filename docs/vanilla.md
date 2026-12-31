@@ -6,7 +6,7 @@
 
 ## 运行
 
-在工程根目录打开 PowerShell 7，传入半加器、四位计数器的候选文件和本地服务端发行包。Java 25 可通过 `JAVA_HOME` 或 `-JavaHome` 指定。
+在[源码仓库](https://github.com/gugugugg/RSL)根目录打开 PowerShell 7，传入半加器、四位计数器的候选文件和本地服务端发行包。下方 `.lab` 路径是示例，请替换为本地文件的位置。Java 25 可通过 `JAVA_HOME` 或 `-JavaHome` 指定。
 
 ```powershell
 ./scripts/vanilla/Run-Vanilla.ps1 `
